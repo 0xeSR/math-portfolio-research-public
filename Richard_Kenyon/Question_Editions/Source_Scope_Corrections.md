@@ -225,3 +225,15 @@ Sharp finite law total variation comparison conditioned on one cycle and given r
 **Marked paths and proposed higher area moments from marked loop-erased paths.** [Source](https://arxiv.org/pdf/1203.4858v2#page=9) · [Revised paper](kenyon-082/kenyon-082.pdf) · [Lean](kenyon-082/Kenyon082.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732305).
 
 Exact finite marked Wilson recursion, two-mark Green normalization, C2 sine series and moment reconstruction. For k>2 proposed integrals rely on unverified moving-slit conditional convergence; requested higher constants not evaluated; sampling variance does not bound discretization error. Finite identities and conditional statements, not moving-domain continuum limit.
+
+## K020
+
+**Optimal constants for square tilings of rectangles.** [Source](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised paper](kenyon-020/kenyon-020.pdf) · [Lean](kenyon-020/Kenyon020.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731979).
+
+Upper sharp coefficient in integer-size convention identified; lower constant is characterized by certified arbitrary-precision enclosures, not explicitly evaluated. No closed-form lower value claimed. Encoding, upper bound and error estimates checked; geometric and network arguments written.
+
+## K053
+
+**A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
+
+Complete unreﬂected geodesic flow has no invariant probability; rooted forward digit decoder samples specified dimer cylinder law at stated information cost. Intrinsic canonical entropy-preserving dynamical geometric identification remains open. Coding/countable-orbit statements, not intrinsic geometric equivalence.

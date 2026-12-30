@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **226** | **32** |
+| **258** | **224** | **34** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -27,7 +27,7 @@
 | **K015** | Recovering lamination coefficients from a dimer determinant | Complete resolution | [✅ Yes](kenyon-015/Kenyon015.zip) | [Paper](kenyon-015/kenyon-015.pdf) | [10.5281/zenodo.25731966](https://doi.org/10.5281/zenodo.25731966) |
 | **K016** | Extracting reduced web coefficients in rank three | Complete resolution | [✅ Yes](kenyon-016/Kenyon016.zip) | [Paper](kenyon-016/kenyon-016.pdf) | [10.5281/zenodo.25731969](https://doi.org/10.5281/zenodo.25731969) |
 | **K017** | A symmetry-invariant probability law on embedded reduced webs | Complete resolution | [✅ Yes](kenyon-017/Kenyon017.zip) | [Paper](kenyon-017/kenyon-017.pdf) | [10.5281/zenodo.25731973](https://doi.org/10.5281/zenodo.25731973) |
-| **K020** | Optimal constants for square tilings of rectangles | Complete resolution | [✅ Yes](kenyon-020/Kenyon020.zip) | [Paper](kenyon-020/kenyon-020.pdf) | [10.5281/zenodo.25731979](https://doi.org/10.5281/zenodo.25731979) |
+| **K020** | Optimal constants for square tilings of rectangles | Partial resolution (sharp upper constant; effective lower enclosure) | [Supporting statements](kenyon-020/Kenyon020.zip) · [Scope correction](Source_Scope_Corrections.md#k020) | [Revised paper](kenyon-020/kenyon-020.pdf) | [10.5281/zenodo.25731979](https://doi.org/10.5281/zenodo.25731979) (prior edition) |
 | **K021** | Spanning-tree maxima at fixed size and an effective planar growth bound | Partial resolution | [Supporting statements](kenyon-021/Kenyon021.zip) · [Scope correction](Source_Scope_Corrections.md#k021) | [Revised paper](kenyon-021/kenyon-021.pdf) | [10.5281/zenodo.25811060](https://doi.org/10.5281/zenodo.25811060) (v2) |
 | **K022** | Computing minimum cube tilings and the eventual law for long boxes | Complete resolution | [✅ Yes](kenyon-022/Kenyon022.zip) | [Paper](kenyon-022/kenyon-022.pdf) | [10.5281/zenodo.25731994](https://doi.org/10.5281/zenodo.25731994) |
 | **K023** | Optimal rates for successive rectangle cuts | Partial resolution (specified cuts/strips) | [Supporting statements](kenyon-023/Kenyon023.zip) · [Scope correction](Source_Scope_Corrections.md#k023) | [Revised paper](kenyon-023/kenyon-023.pdf) | [10.5281/zenodo.25731996](https://doi.org/10.5281/zenodo.25731996) (prior edition) |
@@ -50,7 +50,7 @@
 | **K050** | Strict excess over the large-detuning limit | Complete resolution | [✅ Yes](kenyon-050/Kenyon050.zip) | [Paper](kenyon-050/kenyon-050.pdf) | [10.5281/zenodo.25732103](https://doi.org/10.5281/zenodo.25732103) |
 | **K051** | Finite determination of both mean edge extrema | Complete resolution | [✅ Yes](kenyon-051/Kenyon051.zip) | [Paper](kenyon-051/kenyon-051.pdf) | [10.5281/zenodo.25732107](https://doi.org/10.5281/zenodo.25732107) |
 | **K052** | Zigzag crossings with boundary circumcenters | Complete resolution | [✅ Yes](kenyon-052/Kenyon052.zip) | [Paper](kenyon-052/kenyon-052.pdf) | [10.5281/zenodo.25732116](https://doi.org/10.5281/zenodo.25732116) |
-| **K053** | A geodesic-ray construction of a dimer tiling | Complete resolution | [✅ Yes](kenyon-053/Kenyon053.zip) | [Paper](kenyon-053/kenyon-053.pdf) | [10.5281/zenodo.25732124](https://doi.org/10.5281/zenodo.25732124) |
+| **K053** | A geodesic-ray construction of a dimer tiling | Partial resolution (rooted decoder; no invariant complete flow) | [Supporting statements](kenyon-053/Kenyon053.zip) · [Scope correction](Source_Scope_Corrections.md#k053) | [Revised paper](kenyon-053/kenyon-053.pdf) | [10.5281/zenodo.25732124](https://doi.org/10.5281/zenodo.25732124) (prior edition) |
 | **K055** | Uniform area on a dimer amoeba from independent slope samples | Complete resolution | [✅ Yes](kenyon-055/Kenyon055.zip) | [Paper](kenyon-055/kenyon-055.pdf) | [10.5281/zenodo.25732130](https://doi.org/10.5281/zenodo.25732130) |
 | **K056** | A translation obstruction for height fluctuations under varying wire frames | Complete resolution | [✅ Yes](kenyon-056/Kenyon056.zip) | [Paper](kenyon-056/kenyon-056.pdf) | [10.5281/zenodo.25732139](https://doi.org/10.5281/zenodo.25732139) |
 | **K057** | Fluctuations across frozen facets and the effect of a single layer | Partial resolution | [Supporting statements](kenyon-057/Kenyon057.zip) · [Scope correction](Source_Scope_Corrections.md#k057) | [Revised paper](kenyon-057/kenyon-057.pdf) | [10.5281/zenodo.25732142](https://doi.org/10.5281/zenodo.25732142) (original v1) |
