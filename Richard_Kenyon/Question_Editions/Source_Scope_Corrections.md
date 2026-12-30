@@ -122,7 +122,7 @@ Threshold for stated higher-difference height family, not general higher-dimensi
 
 **Exact area probabilities and sharp length tails for a spanning unicycle.** [Original question](https://arxiv.org/pdf/1203.4858v1#page=3) · [Revised PDF](kenyon-239/kenyon-239.pdf) · [Lean package](kenyon-239/Kenyon239.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733223). · [Fresh exact arithmetic supplement](kenyon-239/K239_Exact_Arithmetic_Supplement.zip).
 
-Exact finite shape determinant method credited to Kassel–Kenyon–Wu v1. New explicit polynomial degree bound and area/perimeter small-shape probabilities, correcting v1 printed perimeter values; finite-box independent corroboration. Original area/length asymptotic theorem remains candidate pending source-to-proof audit. Fresh core Lean 4.37 verification of six supporting determinant and perimeter arithmetic statements, separate archive. Original historical supporting sources retained; analytical determinant-to-law bridge and asymptotic arguments are written, no end-to-end Lean claim.
+Exact finite shape probability law and corrected small-perimeter values established; the original area and length asymptotics remain candidate pending specialist proof audit. Fresh core Lean supporting determinant arithmetic; full asymptotic theorem not independently verified.
 
 ## K251
 
@@ -146,8 +146,7 @@ Exact finite determinant size/perimeter law answers the finite-law question; str
 
 **Double-dimer paths between corners of the even square.** [Original question](https://arxiv.org/pdf/math/0106036#page=46) · [Revised PDF](kenyon-256/kenyon-256.pdf) · [Lean package](kenyon-256/Kenyon256.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733313).
 
-Exact finite signed-current identity; proposed continuum square-corner SLE4 theorem depends on companion half-plane/exterior-observable identity (K187) and additional written scaling comparison. Continuum conclusion remains a candidate pending source-to-proof verification. Finite current and arithmetic statements checked; new continuum comparison and K187 bridge not formalized end to end.
-
+Exact finite signed-current identity; proposed continuum corner SLE4 relies on companion K187 exterior-observable identity and additional unverified written scaling comparison. Finite arithmetic and signed-current identities; no end-to-end continuum Lean proof.
 
 ## K264
 
@@ -160,3 +159,9 @@ Restricted monomial MacMahon/Euler product classes excluded. The open-ended phra
 **The joint law and conditional area tail of square-grid double-dimer loops.** [Source](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised paper](kenyon-014/kenyon-014.pdf) · [Lean package](kenyon-014/Kenyon014.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731959).
 
 Unconditional finite joint loop distribution extends Kenyon’s credited one-loop method. Large-area coefficient and spatial law are conditional on Goel v2 whole-plane spherical CLE4 convergence; continuum proof and preprint not independently established here. Direct finite two-sample probability and conditional limit statements; full continuum result not end-to-end Lean. Original historical sources and reports retained.
+
+## K159
+
+**Rational Realization of Marked Maps and the Cost of Exact Coefficients.** [Source](https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf#page=24) · [Revised paper](kenyon-159/kenyon-159.pdf) · [Lean](kenyon-159/Kenyon159.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732788).
+
+Rational realization degree obstruction excludes polynomial-time dense exact coefficient output, but broader succinct or approximate output and general marking-recognition efficiency remain unresolved. Checked CriticalDegree.irreducible/degreeR supporting coefficient-field degree bound; general efficiency theorem not formalized.
