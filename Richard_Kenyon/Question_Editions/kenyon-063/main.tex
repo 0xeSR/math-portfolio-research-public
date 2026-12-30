@@ -12,7 +12,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
 pdfauthor={Sai Suhas Rangineeni},
-pdftitle={Computing the angular volume of an individual polymer tree},
+pdftitle={Certified angular-volume enclosures for an individual planar polymer tree},
 pdfsubject={Kenyon research questions, no. 63}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -35,27 +35,29 @@ pdfsubject={Kenyon research questions, no. 63}}
   \else
     \usebox{\eqmeasure}%
   \fi}
-\title{\textbf{Computing the angular volume\\of an individual polymer tree}\\[0.4em]
+\title{\textbf{Certified angular-volume enclosures for an\\individual planar polymer tree}\\[0.4em]
 \large Kenyon research questions, no. 63}
 \author{Sai Suhas Rangineeni}
-\date{}
+\date{Corrected edition, 30 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 
-For every labeled tree and positive radii we give lower counts converging to its volume. A two-angle shell estimate gives an explicit upper error of order $M^{-1/2}$ for a grid with $M$ angular choices per edge.
+For every labeled tree and fixed positive radii we establish convergent lower angular sums with a written explicit $O(M^{-1/2})$ error estimate. We also evaluate specified cyclic-order strata of an eight-vertex equal-disk tree. This gives a certified approximation method and a special-case exact calculation, not a general evaluated volume formula nor a proof of rationality for equal radii. The Lean package verifies the stated mesh convergence, displacement and conditional window results; integration and the union bound are written arguments. This revised edition corrects the earlier catalog classification of the work as a complete answer to Kenyon--Winkler Question 2.
 
 \end{abstract}
 
 \section*{Question and result}
 
-What is the planar angular volume of the region corresponding to each contact tree?~\cite{QuestionSource}
+Kenyon and Winkler ask for the individual-tree volumes in the planar model in the 2007 preprint~\cite{QuestionSource}. The published version~\cite{Published} additionally asks whether for equal disks the volumes are rational multiples of $(2\pi)^{n-1}$. This manuscript does not settle either general evaluation or the rationality question. The original parametrization already makes numerical integration in principle possible. Our contribution here is the explicit lower-sum error control.
+
+Shin~\cite{Shin} investigated the fixed-tangency-graph problem and proved rational normalized volumes for trees of diameter at most three. The arbitrary-tree case is not resolved here.
 
 A nonedge constraint only involves the signed path joining its endpoints. Retaining cells strictly inside all of these constraints gives a lower bound valid even for unrealizable trees. The midpoint estimate supplies the opposite bound without a regularity hypothesis on the entire contact boundary. The enclosed integer program computes examples for unit contact distance.
 
-\section{An exact count limit for each tree}
+\section{A convergent lower count for each tree}
 
 Use every labeled tree once, rooted at disk 1. Fix an ordering of its $d=n-1$ edges and index the nonedges by $s$. On the unique path joining the endpoints of $s$, use signed step lengths $a_{se}$ (sum of the two radii, signed by traversal direction), zero elsewhere. Let $r_s$ be the sum of the endpoint radii. Define
 \[
@@ -69,7 +71,7 @@ Then
 \[\mathfit{L_T(M)=w^d N_T(M)\ \le\ \operatorname{vol}BP_R(T),\qquad
 \lim_{M\to\infty}L_T(M)=\operatorname{vol}BP_R(T).}\]
 
-The factor 2 is deliberately conservative. In a half-open box based at $wb$ the distance changes by at most $K_sw$. Thus the counted boxes lie inside the required region and cover every point whose gaps exceed $2K_sw$. These inner regions increase to the exact tree region because nonedges must be strictly separated. Continuity of measure from below finishes the proof. There is no assumption that any given tree is realizable. Individual counts need not increase monotonically.
+The factor 2 is deliberately conservative. In a half-open box based at $wb$ the distance changes by at most $K_sw$. Thus the counted boxes lie inside the required region and cover every point whose gaps exceed $2K_sw$. These inner regions increase to the exact tree region because nonedges must be strictly separated. The buffer regions increase to the strict region as $M$ increases. Continuity of measure from below and the squeeze theorem finish the proof. There is no assumption that any given tree is realizable. Individual counts need not increase monotonically.
 
 Mesh63 proves disjointness, coverage and Lebesgue volume of the boxes. Contact63 checks the inclusions and the limit. Volume63 proves the displacement bound and instantiates the general theorem for signed paths. The Lean index is $M-1$. All inequalities use exact real numbers.
 
@@ -90,9 +92,52 @@ Thus the angular probability of the shell is at most $\sqrt{(2r_st+t^2)/(4a_s R)
 
 Lean checks the cosine inequality and the conditional angular window estimate. Integration, rotation symmetry and the union bound are in prose.
 
+\section*{An exact diameter-four rotation stratum}
+Consider the labelled tree on eight vertices with a central vertex $O$ of degree five and two additional leaves, $X$ attached to one central neighbor $A$ and $Y$ attached to another central neighbor $C$. All disks have equal radii, and we scale their contact distance to one. Fix a counterclockwise cyclic order of the five neighbors of $O$ in which $A,C$ are not consecutive. The angular volume of the corresponding stratum is
+\[
+ (2\pi)^7\frac{43}{8398080}.
+\]
+This computes one family of strata; it does not claim the volume of all of $BP(T)$.
+
+\paragraph{Proof.} Set $t=\pi/3$. Consecutive central gaps $g_i$ must satisfy $g_i>t$ and $\sum_i g_i=6t$, ignoring contact boundaries of angular measure zero. Write $g_i=t+s_i$, so $s_i>0$ and $\sum_i s_i=t$. In particular, $t<g_i<2t$. Fix the radial angle of one specified neighbor as the overall rotation, of measure $2\pi$; the remaining four central edge angles have unit Jacobian with respect to $(s_1,\ldots,s_4)$ in the fixed cyclic order.
+
+At a marked central neighbor whose radial angle is zero, let the grandchild's outgoing angle be $\gamma\in(-\pi,\pi]$. The grandchild center in complex coordinates is $1+e^{i\gamma}$. Nonoverlap with $O$ requires $|\gamma|<2t$. Let $\alpha,\beta$ be the previous and next central gaps. The center of the next central neighbor, measured from the marked parent, is $e^{i\beta}-1=2\sin(\beta/2)e^{i(\beta/2+\pi/2)}$. Thus the grandchild excludes this neighbor precisely when $\cos(\gamma-\beta/2-\pi/2)>\sin(\beta/2)$, i.e. when $\beta<\gamma<\pi$ modulo $2\pi$. Within the admissible range of $\gamma$, strict noncontact therefore imposes $\gamma<\beta$. The preceding neighbor imposes $\gamma>-\alpha$. In the resulting interval $(-\alpha,\beta)$, the grandchild's polar angle is $\gamma/2$ and radial distance is $2\cos(\gamma/2)>1$. All nonadjacent central neighbors are angularly separated from that sector by more than $t$: in either circular direction the first half-gap and an additional whole gap must be traversed. Two radial points with radii $r,s\ge1$ separated by circular angle at least $t$ have squared distance at least $r^2+s^2-rs=(r-s)^2+rs\ge1$, strictly if either radius is greater than one. Hence all those nonedge constraints hold.
+
+The two marked central rays are not consecutive, so in either direction between the corresponding polar half-gap sectors the separation is at least half the sum of the first and last central gaps on that arc, which is greater than $t$. Consequently the two grandchildren cannot overlap, and their outgoing-angle intervals vary independently. The four central gaps adjacent to the marked rays are distinct. Relabelling their slack variables $s_1,s_2,s_3,s_4$, the angular volume equals
+\[
+ 2\pi\!\int_{s_i>0,\,\sum_{i=1}^4s_i<t}
+ (2t+s_1+s_2)(2t+s_3+s_4)\,ds_1\cdots ds_4.
+\]
+The simplex has volume $t^4/24$. The five slacks including $s_5=t-\sum_{i=1}^4s_i$ are symmetric, with uniform simplex averages $\mathbb E s_i=t/5$ and $\mathbb E(s_is_j)=t^2/30$ for distinct $i,j$, by elementary integration. The product average is $(4+8/5+4/30)t^2=86t^2/15$. The desired volume is therefore $(2\pi)t^6(43/180)$. Dividing by $(2\pi)^7$ gives $43/(180\cdot6^6)=43/8398080$.
+\hfill$\square$
+
+There are $4!=24$ cyclic orders of the labelled central neighbors, of which twelve have $A,C$ nonconsecutive. Their aggregate contribution to the normalized volume is $43/699840$. The other twelve orders include a nonlinear grandchild--grandchild exclusion constraint and are not evaluated here.
+
+\paragraph{Reduction of the adjacent strata.} For completeness their volume reduces to a single explicit weighted collision integral, without any claim about its arithmetic value. Let consecutive marked radial angles be $0,\beta$ and let the predecessor of the first and successor of the second be separated from them by $\alpha,\delta$, respectively, with all gaps as above. If the relative outgoing angles of $X,Y$ are $\gamma_X,\gamma_Y$, put $u=\beta-\gamma_X$ and $v=\beta+\gamma_Y$. The intervals from the preceding proof become $0<u<\beta+\alpha$, $0<v<\beta+\delta$. The grandchild displacement is $(1-e^{iv})+e^{i\beta}(e^{-iu}-1)$, of squared length
+\[
+ D^2(u,v;\beta)=4\sin^2(u/2)+4\sin^2(v/2)
+ +8\sin(u/2)\sin(v/2)\cos\!\left(\beta-\frac{u+v}{2}\right).
+\]
+The full intervals satisfy $u,v<\pi$, with $u+v<2\beta+\pi$ because $\alpha+\delta<\pi$. If either $u$ or $v$ is at least $t$, then $\beta-(u+v)/2<2t-t/2=\pi/2$ and $\beta-(u+v)/2>-\pi/2$. The cosine is nonnegative and the corresponding first or second squared-sine term is at least one. Therefore every overlap lies inside the fixed square $0<u,v<t$, which lies in the full intervals for all the allowed gap values. Define the collision area
+\[
+ F(\beta)=\int_0^t\!\int_0^t \mathbf{1}_{\{D^2(u,v;\beta)<1\}}\,du\,dv.
+\]
+The available outgoing-angle area is $(\alpha+\beta)(\beta+\delta)-F(\beta)$. The simplex expectation of the product is $[4+8/5+5/30]t^2=(173/30)t^2$ (the square of the shared gap slack has expectation $2t^2/30$). For fixed $\beta$, the simplex of the other four slacks has coordinate volume $(2t-\beta)^3/6$. Consequently each adjacent stratum has volume
+\[
+ 2\pi\left[\frac{173}{720}t^6-\frac16\int_t^{2t}(2t-\beta)^3 F(\beta)\,d\beta\right].
+\]
+Summing all 24 cyclic orders, the entire fixed-labelled tree has volume
+\[
+ 2\pi\left[\frac{23}{4}t^6-2\int_t^{2t}(2t-\beta)^3 F(\beta)\,d\beta\right].
+\]
+The collision integral has not been evaluated in closed form, and its rationality after normalization has not been established.
+
+\section*{Scope and remaining question}
+An exact convergent limit formula need not give an evaluated closed-form volume, and numerical enclosures cannot decide rationality of the normalized value without an independent structural theorem. Both the general evaluation and equal-radius rationality question remain open in this work.
+
 \subsection*{Reproducible source identification}
 
-{\raggedright \texttt{Polymer.exact\_count}, \texttt{Polymer.displacement} and \texttt{Polymer.individual} verify the mesh construction, displacement control and volume limit. \texttt{ContactRates.window} gives the two-angle estimate. The final integration and finite union bound are proved here.\par}
+{\raggedright \texttt{Polymer.exact\_count}, \texttt{Polymer.displacement} and \texttt{Polymer.individual} verify the mesh construction, displacement control and volume limit. \texttt{ContactRates.window} gives the two-angle estimate. The final integration and finite union bound are written mathematical arguments, not Lean statements.\par}
 
 The accompanying \texttt{Kenyon063.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
 
@@ -102,6 +147,8 @@ The accompanying \texttt{Kenyon063.zip} contains the Lean~4.37.0 project, its de
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{K} Richard Kenyon, Peter Winkler, \href{https://arxiv.org/pdf/0709.2325}{\emph{Branched Polymers}}.
+\bibitem{Published} R. Kenyon and P. Winkler, \emph{Branched Polymers}, American Mathematical Monthly 116 (2009), 612--628, \href{https://math.dartmouth.edu/~pw/papers/polymer.pdf}{Section 8, Question 2}.
+\bibitem{Shin} T. Shin, \emph{On the Space of Planar Branched Polymers with Fixed Tangency Graph} (MIT UROP+ report, 2020), \href{https://math.mit.edu/research/undergraduate/urop-plus/documents/2020/Shin.pdf}{report}.
 \bibitem{QuestionSource} Richard Kenyon, Peter Winkler, \href{https://arxiv.org/pdf/0709.2325v1\#page=16}{Branched Polymers, \S{}4, item 2}.
 \end{thebibliography}
 
