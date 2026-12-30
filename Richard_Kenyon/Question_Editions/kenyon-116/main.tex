@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=27mm]{geometry}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{array,graphicx}
@@ -12,7 +12,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
 pdfauthor={Sai Suhas Rangineeni},
-pdftitle={A Three-Block Entropy Witness Against Every Bipodal Competitor},
+pdftitle={A Counterexample to the Edge--Triangle Symmetry-Family Conjecture},
 pdfsubject={Kenyon research questions, no. 116}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -35,52 +35,171 @@ pdfsubject={Kenyon research questions, no. 116}}
   \else
     \usebox{\eqmeasure}%
   \fi}
-\title{\textbf{A Three-Block Entropy Witness\\Against Every Bipodal Competitor}\\[0.4em]
+\title{\textbf{A Counterexample to the Edge--Triangle\\Symmetry-Family Conjecture}\\[0.4em]
 \large Kenyon research questions, no. 116}
 \author{Sai Suhas Rangineeni}
 \date{}
 
 \begin{document}
-\begin{titlepage}
-\section*{K116: Scope correction}
-\textbf{A Three-Block Entropy Witness Against Every Bipodal Competitor}
-
-Sai Suhas Rangineeni
-
-This edition corrects the scope classification. It is a partial result toward the source question, not a complete resolution. The original mathematical text follows without alterations; the correction does not itself independently validate every written proof.
-
-\subsection*{Original source}
-Kenyon, Radin, Ren and Sadun, The phases of large networks with edge and triangle constraints, Figure 1 and \S{}6, pp. 2–4 and 20–21 (arXiv:1701.04444v2).
-
-\subsection*{Actual contribution}
-The manuscript gives a rational three-block entropy witness and a strict comparison against every bipodal competitor at the same edge and triangle densities. A small-deficit argument addresses a specified low-density region. It credits earlier work of Neeman, Radin and Sadun excluding the symmetric candidate.
-
-\subsection*{Remaining scope and limitation}
-A counterexample disproves the proposed phase diagram as a universal forecast. This is a valid negative result, but the original diagram and symmetry classification have not been completely determined: the manuscript explicitly leaves the identity of true optimizers, other phase families and the transition curves unresolved. It should not be represented as a complete phase-diagram classification.
-
-\subsection*{Formal verification}
-Triangle116.worse verifies the explicit real two-block comparison, and NearPods.separate verifies a separation inequality. Open-region asymptotics and cut-distance arguments are written. This correction preserves the exact counterexample and does not independently establish every analytic claim.
-
-\href{https://arxiv.org/pdf/1701.04444v2\#page=2}{Primary source.}
-
-The earlier Lean sources and reports are retained unchanged. This edition updates their scope metadata; it does not claim a new replay. The following pages reproduce the prior manuscript for transparency.
-\end{titlepage}
-
 \maketitle
-
 \begin{abstract}
-
-We exhibit an interior three-block graphon whose entropy strictly exceeds that of every bipodal graphon at its edge and triangle densities. A neighborhood argument excludes the predicted symmetric bipodal phase immediately below the independent-edge curve at low edge density.
-
+We disprove the conjecture that entropy-maximizing states in the edge--triangle model belong to the proposed symmetry families. At edge density $10^{-12}$ we construct a rational asymmetric three-pode graphon whose entropy strictly exceeds that of every graphon at the same densities with at most two groups of equally sized, internally exchangeable podes, uniformly over arbitrary pode counts. The argument excludes all proposed $A(n,0)$, $B(n,1)$ and $C(n,2)$ types on a nonempty open undersaturated region. We establish this through a degree-corrected localized core, a uniform symmetric-core trace estimate and a two-group spectral decomposition. This is a negative answer to the universal symmetry prediction, not a replacement classification of all phases. We also retain the earlier exact bipodal counterexample and quantitative distance bound. Lean checks the stated old comparison and fresh exact supporting arithmetic; the full all-family proof is written.
 \end{abstract}
-
 \section*{Question and result}
+The source~\cite{QuestionSource} asks about the proposed edge--triangle phase diagram and universal symmetry classes. We prove that prediction false, even allowing arbitrary finite numbers of podes in each of the conjectured symmetry groups. The identities of the actual maximizing graphons and the full alternative phase diagram remain open. Prior literature and exact scope are explained below.
+\section{A uniform counterexample to the proposed symmetry families}
 
-Verify the proposed edge--triangle phase diagram and symmetry classes~\cite{QuestionSource}.
+The earlier witness against bipodality (Sections 6--9) does not by itself refute the proposed abstract symmetry families. Here we give a stronger negative answer using an unequal, localized core. It excludes \emph{every} step graphon whose podes fall into at most two groups, each consisting of equally sized, fully exchangeable podes; the two group sizes may differ. In particular this encompasses all $A(n,0)$, $B(n,1)$ and $C(n,2)$ from \cite[pp.~2--4 and 20--21]{QuestionSource}, for arbitrary $n$. It does not assume that the actual optimizer is multipodal.
 
-The source gives a schematic diagram. The obstruction applies on an open region with arbitrarily small positive triangle deficit, so it does not require numerical coordinates read off a drawing. It disproves that part of the proposed diagram. It does not classify the actual optimizer or exclude every one of the proposed families elsewhere.
+For a symmetric measurable $G:[0,1]^2\to[0,1]$, write $e=\int G$ and $t=\int G(x,y)G(y,z)G(z,x)$. Use ordered-pair entropy $H(G)=\int h(G)$, where $h(x)=-x\log x-(1-x)\log(1-x)$. For $w=G-e$ of mean zero, set
+\[
+ L(G)=h(e)-H(G)=\int D_e(e+w),\qquad
+ D_e(x)=x\log(x/e)+(1-x)\log((1-x)/(1-e)).
+\]
+The half-normalized entropy in the original question gives the same comparisons. The convention at the endpoints is by continuity. Write $\operatorname{tr}(w^3)=\int w(x,y)w(y,z)w(z,x)$ and $\|w\|_2$ for the square-integral norm.
 
-\href{https://arxiv.org/pdf/1701.04444}{Kenyon, Radin, Ren and Sadun, Figure 1 and Section 1} depict the low-edge-density region just below the Erd\H{o}s--Rényi curve as $A(2,0)$, the symmetric two-block phase. The diagram as a whole cannot hold. \href{https://arxiv.org/pdf/2211.10498\#page=2}{Neeman, Radin and Sadun, Theorem 3} exclude the symmetric two-block candidate for small deficits when $0<e<(3-\sqrt3)/6$. The \href{https://www.cambridge.org/core/books/abs/emergence-and-phase-transitions-in-uniform-random-graphs/undersaturated-graphs-in-the-edgetriangle-model/25F415F174A64345CBCD7913155A3E1D}{later account of undersaturated graphs} also discusses the exclusion of bipodality. Here we give a direct size-uniform inequality, an exact instance and a Lean certificate against \textbf{every} two-block choice, including unbalanced block sizes.
+\begin{theorem}\label{allfamily}
+Put $e_0=10^{-12}$, $p=e_0/100$ and $c=e_0^3$. There is an explicit rational three-pode graphon $G_*$ of masses $cp,c(1-p),1-c$, specified in Section 2, with $e(G_*)=e_0$ and $t_0=t(G_*)<e_0^3$, whose entropy strictly exceeds that of every two-exchangeable-group step graphon at densities $(e_0,t_0)$. The number of equally sized podes in either group is unrestricted.
+
+In fact for every
+\[
+e\in(e_0/2,2e_0),\qquad 0<e^3-t<(e_0/2)^{11}/100,
+\]
+no entropy maximizer belongs to any of those symmetry families. This disproves the universal symmetry-family prediction, independently of the exact transition curves drawn in the original schematic phase portrait.
+\end{theorem}
+
+Neeman--Radin--Sadun~\cite{NRS} previously excluded the proposed symmetric bipodal phase for small deficits at $e<(3-\sqrt3)/6$. DiCarlo--Sadun~\cite{DS} numerically explored the $(2,1)$-symmetric tripodal model. Their equations (8)--(11) describe a general localized degree-corrected core construction. We use that construction with a highly unequal core, make the degree correction exact, and establish a comparison with \emph{all} two-group symmetry classes using a pod-count-independent trace bound. Section 5 of their paper expressly leaves open the possibility of more general structures. The arguments below do not identify the actual entropy-maximizing graphon, a new transition curve or a replacement complete phase portrait.
+
+\section{The rational unequal core}
+
+Fix $e\in[e_0/2,2e_0]$, $p=e/100$ and $0<c\le e^3$. On a normalized square define $G_0$ to be the complete bipartite graphon with two parts of masses $p,1-p$. Let $w_0=G_0-e$, $d(x)=\int w_0(x,y)\,dy$ and $m=\int d(x)\,dx$. Put $Z=[0,c]$ and define $G_*=e+w_*$ by
+\[
+w_*(x,y)=\begin{cases}
+ w_0(x/c,y/c),& x,y\in Z,\\
+ -cd(x/c)/(1-c),& x\in Z,\ y\notin Z,\\
+ -cd(y/c)/(1-c),& y\in Z,\ x\notin Z,\\
+ c^2m/(1-c)^2,& x,y\notin Z.
+\end{cases}
+\]
+Every row integral of $w_*$ is exactly zero: for a core point the two terms cancel; for an outer point the cross and outer integrals are $-c^2m/(1-c)$ and $c^2m/(1-c)$. Since $|d|,|m|\le1$, the cross and outer signed values have magnitudes at most $2c$ and $4c^2$, respectively, both at most $e/2$. Hence $G_*$ is admissible; core entries are exactly zero or one and all other entries are in $[e/2,3e/2]$. The degree function is constant $e$.
+
+Write $\delta^3=e^3-t(G_*)=-\operatorname{tr}(w_*^3)>0$. For the normalized core the exact quantity is
+\[
+ C=-\operatorname{tr}(w_0^3)=e^3[p^3+(1-p)^3]+3e(1-e)^2p(1-p)\ge e^2/50,
+\]
+because $(1-e)^2(1-p)\ge2/3$. Terms of the full trace involving two core coordinates have absolute total at most $3c^2(2c)^2=12c^4$. The terms with one core coordinate have absolute total at most $3c(2c)^2(4c^2)=48c^5$, and those with none at most $(4c^2)^3=64c^6$. Thus
+\begin{equation}\label{new:delta}
+ \delta^3\ge c^3(e^2/50-124c)\ge c^3e^2/100>0,
+\end{equation}
+since $c\le e^3$ and $e\le1/12400$.
+
+The normalized core loss is
+\[
+ L_0=[p^2+(1-p)^2]\log(1/(1-e))+2p(1-p)\log(1/e)<3e.
+\]
+Indeed $\log(1/(1-e))\le2e$ for $e\le1/2$, and on our interval $\log(1/e)<30$. For the latter bound use $\log 2<1$ and $\log 10<12/5$, the last inequality following from the first six terms of the positive exponential series. Since $D_e(e)=D_e'(e)=0$ and $D_e''(x)=1/[x(1-x)]\le4/e$ for $x\in[e/2,3e/2]$, the noncore entries satisfy $D_e(e+u)\le 2u^2/e$. Their cross and outer loss contributions are at most $16c^3/e$ and $32c^4/e$, respectively. Therefore
+\begin{equation}\label{new:loss}
+ L_*=L(G_*)\le3e c^2+48c^3/e\le4e c^2,
+\end{equation}
+because $c\le e^3$ and $48e\le1$. These bounds use no asymptotic entropy expansion.
+
+\section{A trace bound uniform in the number of symmetric podes}
+
+\begin{lemma}\label{new:core}
+Let $U$ have $j\ge1$ equally sized podes, with signed value $x\in[-e,1-e]$ within podes and value $y\in[-e,1-e]$ between different podes. For $0<e\le1/3$, let
+\[
+ E_j=\int D_e(e+U),\qquad T_j=\operatorname{tr}(U^3).
+\]
+Then $((-T_j)_+)^{2/3}\le 12e^{2/3} E_j$, independently of $j$.
+\end{lemma}
+\begin{proof}
+The exact triple count, quadratic norm, and loss are
+\begin{align*}
+ T_j&=\frac{x^3+3(j-1)xy^2+(j-1)(j-2)y^3}{j^2},\\
+ \|U\|_2^2&=\frac{x^2+(j-1)y^2}{j},\\
+ E_j&=\frac{D_e(e+x)+(j-1)D_e(e+y)}j.
+\end{align*}
+By integral Taylor bounds using $D_e''$, $D_e(e+z)\ge z^2/(2e)$ for $-e\le z\le0$, and $D_e(e+z)\ge z^2/[2(e+z)]$ for $0\le z\le1-e$. In particular if $|z|\le e$, $D_e(e+z)\ge z^2/(4e)$, and if $z\ge e$, $D_e(e+z)\ge z/4$. The bounds include endpoints by continuity.
+
+For $j=1$ the assertion follows from the negative-$z$ bound. Assume $j\ge2$. If $x,y\ge0$ the trace is nonnegative. If both are nonpositive, $|T_j|\le\|U\|_2^3$ by the finite symmetric operator eigenvalue inequality, so the claimed bound holds with $2e$ in place of $12e^{2/3}$. If $x\ge0\ge y$, only the last term of the trace can be negative; its coefficient is at most one. Thus $((-T_j)_+)^{2/3}\le y^2\le4eE_j$ since $(j-1)/j\ge1/2$. If $x\le0\le y\le e$, the norm bound gives the same result with $4e$.
+
+It remains $x\le0$ and $y\ge e$. Discard the nonnegative last term and use subadditivity of the $2/3$ power to obtain
+\begin{align*}
+ ((-T_j)_+)^{2/3}
+ &\le \frac{|x|^2}{j^{4/3}}+
+ 3^{2/3} e^{2/3} y^{4/3}\frac{(j-1)^{2/3}}{j^{4/3}}\\
+ &\le 2e E_j+4\cdot3^{2/3}e^{2/3}E_j
+ <12e^{2/3}E_j.
+\end{align*}
+For the last step use $|x|^2/j\le2eE_j$, $y^{4/3}\le y$, $(j-1)^{2/3}/j^{4/3}\le(j-1)/j$, and $D_e(e+y)\ge y/4$. This proves the bound with no assumption on the number of podes.
+\end{proof}
+
+\section{Comparison with all two-exchangeable-group graphons}
+
+Suppose a competing graphon $G$ has the densities of $G_*$ and its entropy is at least that of $G_*$. Thus $L=L(G)\le L_*\le4e c^2$. It has two groups of masses $\alpha,\beta=1-\alpha$, with $n$ and $m$ equally sized podes in the groups, respectively. On within-group blocks let $U_A,U_B$ be their normalized signed cores of Lemma~\ref{new:core}, with signed diagonal and off-diagonal values $x_A,y_A$ and $x_B,y_B$, and means $u,v$. The signed cross-group value $z$ is constant. We assume positive group masses for now. For $w=G-e$, the operator on the normalized group-indicator space is
+\[
+ M=\begin{pmatrix}\alpha u&\sqrt{\alpha\beta}z\\\sqrt{\alpha\beta}z&\beta v\end{pmatrix}.
+\]
+The other nonzero eigenvalues are $\lambda_A=\alpha(x_A-y_A)/n$ with multiplicity $n-1$, and $\lambda_B=\beta(x_B-y_B)/m$ with multiplicity $m-1$. Indeed the zero-sum pod-constant subspace in each group diagonalizes its equal-off-diagonal matrix, while functions of zero average on every individual pode are killed.
+
+In the orthonormal basis $k=(\sqrt\alpha,\sqrt\beta)$, $l=(\sqrt\beta,-\sqrt\alpha)$, where $k$ corresponds to the constant function, $M$ has matrix $\begin{pmatrix}0&b\\b&a\end{pmatrix}$ since $\int w=0$. We have
+\begin{align}
+ \|w1\|_2^2=b^2,\quad \operatorname{tr}M^3&=a^3+3ab^2, \notag\\
+ \alpha u=a\beta+2b\sqrt{\alpha\beta},\quad
+ \beta v&=a\alpha-2b\sqrt{\alpha\beta}. \label{new:tracebasis}
+\end{align}
+The triangle identity $t=e^3+3e\|w1\|_2^2+\operatorname{tr}(w^3)$ gives
+\begin{equation}\label{new:deltafull}
+ \delta^3=-[a^3+3(e+a)b^2+(n-1)\lambda_A^3+(m-1)\lambda_B^3].
+\end{equation}
+Since $D_e''\ge4$, the loss bound gives $R=\|w\|_2\le\sqrt{2e}\,c$. Matrix entries in either basis satisfy $|a|,|b|,|\alpha u|,|\beta v|\le R<e$. Also
+\[
+ 3e b^2=-\delta^3-\operatorname{tr}(w^3)\le R^3,
+ \qquad |b|\le e^{1/4}c^{3/2}.
+\]
+The last inequality uses $2^{3/2}/3<1$. The $b^2$ term in (\ref{new:deltafull}) is consequently nonnegative.
+
+Equations (\ref{new:tracebasis}) imply $|\alpha u-a\beta|,|\beta v-a\alpha|\le|b|$. Using the difference-of-cubes inequality within the range $[-R,R]$ gives
+\[
+ (\alpha u)^3+(\beta v)^3\le a^3(\alpha^3+\beta^3)+6R^2|b|.
+\]
+For either sign of $a$, this implies $a^3\ge (\alpha u)^3+(\beta v)^3-a_-^3-6R^2|b|$, since $\alpha^3+\beta^3\le1$ and their sum is nonnegative. The scaled traces of the individual cores are exactly $\alpha^3\operatorname{tr}(U_A^3)=(\alpha u)^3+(n-1)\lambda_A^3$ and the counterpart for group $B$. Discarding favorable positive terms in (\ref{new:deltafull}) thus gives
+\begin{equation}\label{new:bound}
+ \delta^3\le a_-^3+\alpha^3(-\operatorname{tr}(U_A^3))_+
+    +\beta^3(-\operatorname{tr}(U_B^3))_++6R^2|b|.
+\end{equation}
+
+The mean contribution $a_-\le\alpha u_-+\beta v_-$ satisfies $a_-^2\le2(\alpha^2u_-^2+\beta^2v_-^2)\le4eL$ by Jensen on both within-group squares and the negative-$z$ relative entropy bound. Let $L_A=\alpha^2 E_n$ and $L_B=\beta^2 E_m$ be those squares' loss contributions, so $L_A+L_B\le L$. Lemma~\ref{new:core} gives
+\[
+ \alpha^3(-\operatorname{tr}(U_A^3))_++\beta^3(-\operatorname{tr}(U_B^3))_+
+ \le12^{3/2}e(L_A^{3/2}+L_B^{3/2})\le12^{3/2}eL^{3/2}.
+\]
+Using $(4e)^{3/2}\le8e$ and $12^{3/2}<42$, inequality (\ref{new:bound}) becomes
+\begin{equation}\label{new:final}
+ \delta^3\le64e L^{3/2}+6R^2|b|
+ \le512e^{5/2}c^3+12e^{5/4}c^{7/2}.
+\end{equation}
+If only one group has positive mass, its row-mean is zero because the edge density is $e$, so directly $\delta^3=-\operatorname{tr}(U^3)$ and Lemma~\ref{new:core} implies the same bound (even without the error terms). This avoids any normalization of a zero-mass indicator.
+
+\section{Exact contradiction and open region}
+
+Dividing (\ref{new:final}) by the positive lower bound (\ref{new:delta}) forces
+\[
+ 1\le51200\sqrt e+1200e^{-3/4}\sqrt c
+ \le51200\sqrt e+1200e^{3/4},
+\]
+because $c\le e^3$. At $e=e_0=10^{-12}$ the right side is exactly $0.0512012=128003/2500000<1$. For $e\in[e_0/2,2e_0]$ it is bounded by twice this number, still less than one. This contradicts the assumed entropy comparison and proves the first assertion of Theorem~\ref{allfamily}. All the bounds are uniform in both group masses and both pode counts.
+
+At $e=e_0,p=e_0/100,c=e_0^3$ every entry and every mass of the witness is rational. The exact edge and triangle densities can equivalently be evaluated by the finite formulas
+\[
+ e=\sum_{i,j} m_i m_j (G_*)_{ij},\qquad
+ t_0=\sum_{i,j,k}m_i m_j m_k(G_*)_{ij}(G_*)_{jk}(G_*)_{ki}.
+\]
+The accompanying \texttt{K116\_exact\_certificate.json} records these exact rational values and the verification script checks them, as well as separate rational spectral identities. The six supplementary Lean declarations in \texttt{K116AllFamilies.lean} check cleared-denominator parameter bounds, the exponential-series comparison and the strict final ratio. They are not an end-to-end formal proof of the all-family theorem, whose graphon and spectral inequalities are given above.
+
+For the open-region assertion, vary $c$ continuously from zero to $e^3$ with fixed $e$ and $p=e/100$. The graphon is constant at $c=0$ in the limiting density; its deficit is continuous (finite polynomial/rational formula with $1-c>0$). By (\ref{new:delta}) its deficit at $c=e^3$ is at least $e^{11}/100>0$. The intermediate-value theorem therefore realizes every deficit between zero and $(e_0/2)^{11}/100$ for each $e\in(e_0/2,2e_0)$. Every such witness satisfies the same strict comparison. This proves the open-region assertion and supplies a negative resolution of the proposed universal symmetry classification. In particular it is not just a counterexample at a possible transition curve. Neither the optimal alternative symmetry, the identity of true maximizing graphons, nor the actual transition curves are determined here.
+
+The rest of the manuscript preserves the earlier separate exact bipodal obstruction at $e=1/10$ and the broader low-density existence and distance estimates. Those results are independent of this all-family comparison.
 
 \section{A rational witness}
 
@@ -148,7 +267,7 @@ This follows by expanding the three moments, using $\int v^3=0,\int v^2w=\sqrt{(
 
 Even an equal-block model with constant within-block and constant between-block probabilities, $A(k,0)$ for any $k\ge2$, fails in this region. Its nonconstant eigenvalues are $-t$ repeated $k-1$ times when the deficit is positive. Its centered cubic integral is nonpositive and its centered second moment is $(k-1)t^2=(k-1)^{1/3}D^{2/3}$. The same global cubic lower bound applies.
 
-This disproves the forecast for the low-density region. It leaves open the identity of the true optimizer there, whether the proposed abstract families exhaust other possibilities, and the classification of all transition curves. The small-deficit expansion in this last section is in prose. The explicit counterexample and its comparison with every two-block competitor have the Lean proof described above.
+This earlier argument by itself disproves the bipodal forecast for the low-density region. The stronger all-family exclusion is established in Sections 1--5 above. The identity of the true optimizer and the classification of transition curves remain open. The small-deficit expansion in this last section is in prose. The explicit counterexample and its comparison with every two-block competitor have the Lean proof described above.
 
 
 \section{Distance to the two-block class}
@@ -167,7 +286,7 @@ Indeed the deficit is still positive. If the nonconstant eigenvalue magnitude pa
 
 {\raggedright \texttt{Triangle116.worse} checks the explicit entropy comparison against all real two-block probabilities and proportions, using the logarithmic derivatives and moment bounds in the project. \texttt{NearPods.separate} checks a separation inequality. The open-region asymptotics and cut-distance reduction are in the text.\par}
 
-The accompanying \texttt{Kenyon116.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+The accompanying \texttt{Kenyon116.zip} preserves the original Lean~4.37.0 project and its dependency reports, with the additional independently replayed core-Lean source \texttt{K116AllFamilies.lean}, certificate and exact verification script. The six new arithmetic declarations and historical two-block entropy comparisons are supporting formal results, not a complete Lean formalization of Theorem~\ref{allfamily}.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
@@ -176,6 +295,8 @@ The accompanying \texttt{Kenyon116.zip} contains the Lean~4.37.0 project, its de
 \raggedright
 \bibitem{S116} Richard Kenyon, Charles Radin, Kui Ren, Lorenzo Sadun, \href{https://arxiv.org/pdf/1701.04444}{\emph{The phases of large networks with edge and triangle constraints}}.
 \bibitem{QuestionSource} Richard Kenyon, Charles Radin, Kui Ren, Lorenzo Sadun, \href{https://arxiv.org/pdf/1701.04444v2\#page=2}{The phases of large networks with edge and triangle constraints, Figure 1 and discussion, pp. 2--4 and 20--21}.
+\bibitem{NRS} J. Neeman, C. Radin and L. Sadun, \href{https://arxiv.org/abs/2211.10498}{\emph{Existence of a symmetric bipodal phase in the edge-triangle model}}.
+\bibitem{DS} W. DiCarlo and L. Sadun, \href{https://arxiv.org/abs/2508.16797}{\emph{Tripodal structure in undersaturated random graphs}}, Online J. Anal. Comb. 20 (2025), paper 4.
 \end{thebibliography}
 
 \normalsize

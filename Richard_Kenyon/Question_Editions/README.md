@@ -8,7 +8,7 @@ Open [index.html](index.html) in a browser after extracting the collection. Sear
 
 [GitHub table](CATALOG.md) · [Zenodo register](ZENODO_REGISTER.csv) · [Additional scope corrections](Source_Scope_Corrections.md)
 
-**Zenodo publication:** 258 individual records published (165 written-result/exact-method papers, 49 explicitly attributed literature notes and 40 partial research notes and 4 source-confirmation-pending manuscripts). Partial or source-confirmation-pending entries: K001, K003, K004, K020, K021, K023, K024, K053, K057, K063, K064, K069, K081, K082, K086, K089, K090, K092, K110, K113, K114, K115, K116, K120, K126, K137, K147, K148, K154, K155, K159, K181, K191, K203, K214, K218, K219, K220, K221, K222, K223, K239, K251, K263. [Scope correction for K063/K064](Polymer_Questions_Correction.md). See the [Zenodo register](ZENODO_REGISTER.csv).
+**Zenodo publication:** 258 individual records published (166 written-result/exact-method papers, 49 explicitly attributed literature notes and 39 partial research notes and 4 source-confirmation-pending manuscripts). Partial or source-confirmation-pending entries: K001, K003, K004, K020, K021, K023, K024, K053, K057, K063, K064, K069, K081, K082, K086, K089, K090, K092, K110, K113, K114, K115, K120, K126, K137, K147, K148, K154, K155, K159, K181, K191, K203, K214, K218, K219, K220, K221, K222, K223, K239, K251, K263. [Scope correction for K063/K064](Polymer_Questions_Correction.md). See the [Zenodo register](ZENODO_REGISTER.csv).
 
 
 
@@ -68,7 +68,7 @@ A written result is an argument in the stated setting. An exact method is an eff
 
 ## Manuscripts and Lean
 
-There are 258 individual PDFs totaling 1,519 pages. Each question folder contains the PDF, main.tex, a matching single-file TeX source archive, an independent Lean project archive, review.json and SHA256SUMS. The source is suitable for local LaTeX compilation. The published Zenodo editions carry the precise source attribution and scope.
+There are 258 individual PDFs totaling 1,522 pages. Each question folder contains the PDF, main.tex, a matching single-file TeX source archive, an independent Lean project archive, review.json and SHA256SUMS. The source is suitable for local LaTeX compilation. The published Zenodo editions carry the precise source attribution and scope.
 
 Each archived project passed its own Lake build check. The 5,708 recorded declaration checks include repeated dependencies. Deduplicating by module and declaration name yields 917 distinct source modules and 4,425 distinct reported declarations. The build used Lean 4.37.0 and Mathlib at commit 6111d4cc08ee82f5ff37ea57ea1340cbbdfad446. Only the standard dependencies propext, Classical.choice and Quot.sound occur in the audited axiom reports.
 

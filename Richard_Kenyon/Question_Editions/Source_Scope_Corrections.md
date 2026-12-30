@@ -86,7 +86,7 @@ Nonexistence of finite simple multiloop limit in stated uniform/magnetic regimes
 
 **A Three-Block Entropy Witness Against Every Bipodal Competitor.** [Original question](https://arxiv.org/pdf/1701.04444v2#page=2) · [Revised PDF](kenyon-116/kenyon-116.pdf) · [Lean package](kenyon-116/Kenyon116.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732503).
 
-Three-block counterexample refutes the proposed universal forecast; identity of true optimizers, all phase families and transition curves not determined. Triangle116.worse and NearPods.separate check stated comparisons, not all phase families.
+The literal universal symmetry-family prediction in Kenyon–Radin–Ren–Sadun 1701.04444v2 is false. An exact rational three-podal asymmetric graphon at edge density 10^-12 strictly exceeds the entropy of every finite-step graphon in at most two groups of equal-size exchangeable pods at the same densities, uniformly over all group sizes and arbitrary pod counts. The proof supplies a nonempty open undersaturated region excluding every A(n,0), B(n,1), C(n,2) family, not just symmetric bipodal examples. The actual optimal states and alternative phase portrait remain undetermined. The general localized core construction of DiCarlo–Sadun is credited; new all-family exclusion is supported by independent written review and exact polynomial checks, not specialist peer review or certified novelty. Historical finite bipodal comparison Lean remains unchanged. Fresh K116AllFamilies.lean checks six exact supporting scalar arithmetic identities axiom-free with Lean 4.37.0 trust-zero and separate kernel checker. Independent exact rational tests and written proof reviews passed. The full entropy/graphon theorem is not end-to-end Lean formalized.
 
 ## K154
 
