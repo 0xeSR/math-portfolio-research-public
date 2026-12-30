@@ -53,13 +53,13 @@ pdfsubject={Kenyon research questions, no. 38}}
 
 \begin{abstract}
 
-With a common physical cutoff, the starting-edge estimate of Kenyon's Lemma~7 is incompatible with subdivision at fixed index. We establish the exact logarithmic fixed-index profiles at straight-edge and concave-corner starts in bounded polygons, and derive the interior Schwarzian coefficient from the infinitesimal conformal map.
+With a common physical cutoff, the starting-edge estimate of Kenyon's Lemma~7 is incompatible with subdivision at fixed index. We prove intrinsic logarithmic energy profiles at both straight-edge and concave-corner starts and ends, and derive the interior Schwarzian coefficient and integrated energy formula from conformal variation. The literal printed statement has a negative answer; its corrected leading-energy formulation has an intrinsic proof. New exact arithmetic is Lean checked; the analytic argument is written.
 
 \end{abstract}
 
 \section*{Question and result}
 
-\paragraph{Scope.} The original question asks for a more natural proof of Lemma 7. Its printed fixed-index endpoint precision fails, as seen both directly from source equation (33) and from subdivision with the physical cutoff. Here we prove the logarithmic fixed-index profile in the straight-edge half-plane model and arbitrary rectilinear polygons at straight-edge and concave-corner starts, and a separate intrinsic differential formula under the stated differentiable conformal-family assumptions. We do not assert full uniform estimates across all starting and ending configurations or that the determinant asymptotic is false. The Lean project checks the algebraic subdivision, uniqueness and Schwarzian statements, not the analytic conformal energy computation.
+\paragraph{Scope.} The original question asks for a more natural proof of Lemma 7. Its printed fixed-index endpoint precision fails, as seen both directly from source equation (33) and from subdivision with the physical cutoff. Here we prove the corrected physical-cutoff formula for both starting and terminal cases, and the integrated intrinsic Schwarzian formula for the interior. The false pointwise endpoint error is replaced by a summable logarithmic increment and a telescoping renormalized-energy expansion; the first and last finite end-step constants are universal at fixed proportional cutoff. This does not refute the determinant asymptotic or repair the separate discrete probability estimates of Lemma 6. The Lean project checks algebraic subdivision, uniqueness, Schwarzian statements and exact corner-coefficient arithmetic, not the entire analytic conformal energy computation.
 
 Can one give an intrinsic proof of the slit-energy increment formula of Lemma~7?~\cite{QuestionSource}
 
@@ -73,10 +73,10 @@ There is an intrinsic explanation for the interior term. For a differentiable Sc
 \[
 V=1/(2z)+v_0+v_1z,\qquad v_0=-3b/4,\quad v_1=9b^2/8-c.
 \]
-At a fixed corner $f=w_i+A_i(z-z_i)^{\beta_i}+\cdots$, comparison of coefficients gives $\partial_t\log A_i=\beta_i V'(z_i)$, with $-\beta_\infty v_1$ in the reciprocal coordinate at infinity. Put $\alpha_i=\beta_i-1$ at finite corners, $\alpha_\infty=-1-\beta_\infty$ and $r_i=z_i^{-2},\,r_\infty=0$. The tip exponent is 1 in $f'$ and the other exponents sum to $-1$. The linear coefficient in the regular part of $f''/f'$ gives $\sum\alpha_i r_i=9b^2/4-4c$.
+At a fixed corner $f=w_i+A_i(z-z_i)^{\beta_i}+\cdots$, comparison of coefficients gives $\partial_t\log A_i=\beta_i V'(z_i)$, with $-\beta_\infty v_1$ in the reciprocal coordinate at infinity. Put $\alpha_i=\beta_i-1$ at finite corners, $\alpha_\infty=-1-\beta_\infty$ and $r_i=z_i^{-2},\,r_\infty=0$. The tip exponent is 1 in $f'$; since its behavior at infinity is $z^{\alpha_\infty}$, the other finite exponents sum to $\alpha_\infty-1$. The linear coefficient in the regular part of $f''/f'$ gives $\sum\alpha_i r_i=9b^2/4-4c$.
 
 In Kenyon's boundary expression for normalized energy use the conjugate $-2\log|f'|/\pi$ at the jumps $-2\alpha_i$. A fixed physical cutoff contributes $\log|A_i|/\beta_i$ to the finite part of $\log|f'|$ at a finite corner. At infinity the sign reverses. The tip coefficient is fixed. Thus the energy derivative is
-\[\mathfit{-\tfrac4\pi\operatorname{Re}\sum_{i\ne{\rm tip}}\alpha_i(v_1-r_i/2)
+\[\mathfit{-\tfrac4\pi\operatorname{Re}\left[\sum_{i\text{ finite},\ i\ne{\rm tip}}\alpha_i(v_1-r_i/2)-\alpha_\infty v_1\right]
 =-\tfrac4\pi\operatorname{Re}(3c-9b^2/4)
 =-\tfrac4\pi\operatorname{Re}S\sqrt{f_t-t}(0).}\]
 
@@ -241,10 +241,7 @@ then $\rho\to0$, and using the model scaling gives
  \boxed{\lim\left(E_\delta(u_{q_2})-E_\delta(u_{q_1})\right)
       =\frac6\pi\log\lambda.}
 \]
-This derives the exact fixed-index polygonal straight-edge
-increment for the physical slit lengths of the source. It does
-not establish the full uniform endpoint estimates for a cut
-starting or ending at a concave corner or finishing at an edge.
+This derives the exact fixed-index polygonal straight-edge increment for the physical slit lengths of the source. The concave start and both terminal cases are proved separately below.
 
 \section{Concave-corner starting model and polygon}
 The same comparison also gives the fixed-index limit at a
@@ -312,9 +309,7 @@ $q_1\to0$ and $\delta/\min(q_1,q_2)\to0$,
 In particular for source index $j\ge3$ the exact fixed-index
 increment is $\frac{10}{3\pi}\log((j-1)/(j-2))$, rather than
 the derivative $10/(3\pi j)$ with vanishing fixed-index error.
-This treats both starting geometries of Section~5.3; it does not
-supply the uniform intermediate-size error estimate or the
-terminal-cut estimates.
+This treats both starting geometries of Section~5.3; the terminal estimates and aggregate integrated formulation follow below.
 
 \subsection{The only candidate compatible with subdivision}
 
@@ -330,9 +325,93 @@ There is a quantitative obstruction at the first comparison. If the coarse incre
 
 Lean proves the logarithmic subdivision rule, uniqueness from the equivalent ratio limit and the three-error inequality.
 
+\section{Intrinsic terminal profiles and the integrated increment}
+Let $U$ be a fixed bounded simply connected rectilinear polygon, with basepoint away from the cut, and let $\gamma$ be the horizontal or vertical cut of the source, parametrized by its physical length $s\in(0,L)$. Write $q=L-s$ for the distance still to go. In this section cutoff disks are always Euclidean physical disks; all asymptotics for positive $q$ use $\delta/q\to0$.
+
+\begin{theorem}[Terminal profile]\label{terminal}
+If $q_1,q_2\downarrow0$, with $q_2/q_1=\lambda>0$ fixed and $\delta/\min(q_1,q_2)\to0$, then the terminal increments obey
+\[
+ E_\delta(h_{L-q_2})-E_\delta(h_{L-q_1})
+ =-C_{\rm end}\log\lambda+o(1),
+\]
+where $C_{\rm end}=18/\pi$ for a straight-edge end and $46/(3\pi)$ for a concave-corner end. More precisely for the renormalized energy
+$\mathcal E(s)=\lim_{\delta\downarrow0}(E_\delta(h_s)-A\log(1/\delta))$,
+where $A$ is the sum of the corner and basepoint angular coefficients for $0<s<L$, there is a finite constant $c_U$ (depending on the cut and domain) such that
+\[
+ \mathcal E(L-q)=-C_{\rm end}\log q+c_U+o(1).
+\]
+This gives the logarithmic increment with the correct physical remaining lengths, independently of any map fitted to the discrete terminal index.
+\end{theorem}
+
+\begin{proof}
+Rotate and translate the terminal point to the wedge vertex $0$, so the incoming slit is a radial ray. Locally the domain is a wedge $W$ of opening $\omega=\pi$ or $3\pi/2$, minus the radial segment from distance $q$ out to the boundary of a fixed disk. Its scaling model is the unbounded wedge with its ray from $q$ to infinity removed. Let $H_1$ be the bounded harmonic function there with the actual constant height values on the two wall rays and both slit sides. Existence follows by solving the bounded Dirichlet problem in the simply connected slit wedge using a map to a disk and the Poisson integral; uniqueness of bounded solutions follows since individual boundary points, including prime ends at infinity, have zero harmonic measure. These constants do not depend on $q$: walking along the boundary gives the turning-height values of Section 2.3 of the source. Set $H_q(z)=H_1(z/q)$.
+
+For a bounded harmonic function with constant side values differing by $J$ in a wedge of angle $\vartheta$, its angular interpolation has energy coefficient $J^2/\vartheta$ per unit logarithmic radius. Subtract the interpolation and use the power coordinate and odd reflection: at a finite corner the remainder has gradient $O(r^{\pi/\vartheta-1})$. In an exterior wedge the same argument with inversion gives $O(r^{-1-\pi/\vartheta})$ at infinity. Hence the energy after subtracting each indicated logarithmic term has a finite limit. In the model at scale one, the finite singularities are the old terminal vertex and the tip of the ray. At the tip the jump has magnitude two and the angle is $2\pi$. The old vertex has no jump for a straight edge and jump magnitude one for a concave corner. The sum of the finite singular coefficients is therefore
+\[
+ A_{\rm in}=2/\pi\quad\hbox{or}\quad 2/\pi+2/(3\pi).
+\]
+At infinity the ray divides the large annulus into two wedges. The jumps of their angular functions are exactly the turning-height jumps in the two pieces after the full cut. In the component containing the old basepoint the terminal corner is ordinary; in the other component that terminal point carries a basepoint jump of $-4$ in addition to its ordinary turning contribution. To check the latter fact without presupposing the energy, traverse the boundary of that component as a closed oriented polygon: its signed turning increments sum to four, and it contains no old basepoint, so the surviving jump must subtract four. At a straight-edge end both new angles are $\pi/2$: the jumps have magnitudes one and three. At a concave end the new angles are $\pi$ and $\pi/2$: if the first contains the new basepoint the magnitudes are four and one, respectively; otherwise they are zero and three. Thus the outer coefficient is
+\[
+ A_{\rm out}=\frac{1+9}{\pi/2}=\frac{20}{\pi}
+ \quad\hbox{or}\quad
+ A_{\rm out}=\frac{16}{\pi}+\frac{1}{\pi/2}
+              =\frac{9}{\pi/2}=\frac{18}{\pi}.
+\]
+Consequently $C_{\rm end}=A_{\rm out}-A_{\rm in}$ is exactly as stated. For a fixed local radius $\rho$, scale by $q$:
+\[
+ \int_{W_q\cap B_\rho\,\setminus\,\text{cutoff disks}}
+ |\nabla H_q|^2
+ =A_{\rm in}\log(q/\delta)+A_{\rm out}\log(\rho/q)
+       +c_{\rm mod}+o(1).
+\]
+The error tends to zero whenever $\delta/q\to0$ and $q/\rho\to0$, since the two remainders are integrable at the finite singularities and at infinity.
+
+We compare the model with the actual height $u_q=h_{L-q}$ in the local disk of radius $R$. Their difference $d_q=u_q-H_q$ is bounded, zero on the walls and the slit, and harmonic. By the maximum principle its absolute value is bounded by a constant times the harmonic measure of the outer circular arc of the \emph{unslit} wedge; the wedge power and reflection give
+$|d_q(z)|\le C|z|^\gamma$ for $|z|<R/2$, with $\gamma=\pi/\omega>0$, uniformly in $q$. For $2q<|z|<\rho$, interior or reflected boundary gradient estimates at scale $|z|$ give
+$|\nabla d_q|\le C|z|^{\gamma-1}$ and $|\nabla H_q|\le C/|z|$. At $|z|<2q$ scale by $q$; $d_q(qw)$ is bounded by $Cq^\gamma$ on a fixed enlargement, with zero boundary data on the sides. Near the two finite corners, reflection after the appropriate wedge power bounds its scaled gradient by
+$Cq^\gamma r^{\pi/\vartheta-1}$,
+and bounds the model gradient by $C/r$; away from corners use a fixed local radius. Integrating these estimates gives
+\[
+ \left|\int_{U_{L-q}\cap B_\rho}|\nabla u_q|^2
+       -\int_{W_q\cap B_\rho}|\nabla H_q|^2\right|
+ \le C(\rho^\gamma+\rho^{2\gamma}+q^\gamma),
+\]
+with the common omitted cutoff disks understood. In particular the comparison error is uniformly small as $\rho\downarrow0$, independently of smaller $q$ and $\delta$.
+
+Outside a fixed disk about the terminal point, the domains agree with the two final components, up to the slit sides themselves. Choose the limiting heights on the two components by the inherited boundary constants, fixing independent additive constants if necessary. The difference from $u_q$ on each component is harmonic, zero on its unchanged boundary, and uniformly bounded on its artificial circle of radius $2q$. The logarithmic barrier used in the starting-edge argument applies to the portion outside that circle, so the difference tends uniformly to zero on the complement of any fixed disk. Interior gradient estimates and odd reflection along unchanged sides give local gradient convergence, and near each fixed corner the difference vanishes on both rays. The wedge estimates there give an integrable cross-energy bound with coefficient tending to zero, uniformly in the deleted corner cutoff. Thus the renormalized energy outside a fixed neighborhood has a limit. Combining this fact with the model estimate shows that $\mathcal E(L-q)+C_{\rm end}\log q$ is Cauchy as $q\downarrow0$: the limsup of any two differences is bounded by $C(\rho^\gamma+\rho^{2\gamma})$, for every $\rho>0$. This proves the constant term and the asserted fixed-ratio profile.
+\end{proof}
+
+\paragraph{Removal of the conformal-family differentiability hypothesis.}
+For a strictly interior time $s_0$ choose a smooth real-valued bump $\chi$ supported in a small physical disk centered at the tip, equal to one on a smaller disk and zero near the old starting point and all fixed vertices. In coordinates in which the slit grows on the real line, the map
+$\Phi_s(z)=z+(s-s_0)\chi(z)$
+is an orientation-preserving diffeomorphism for $s$ close to $s_0$, monotone on the slit and mapping the old slit domain onto the new one. In particular it is a translation on the tip neighborhood and the identity near the fixed vertices. Pull its complex dilatation back by the fixed Riemann map $f_{s_0}$. Reflect the resulting Beltrami coefficient to the opposite half-plane, imposing the reflection symmetry across the imaginary axis. It is zero near zero and infinity, is supported away from all the fixed corner preimages, and is differentiable in $L^\infty$ with respect to $s$. By the parameter dependence in the normalized measurable Riemann mapping theorem (Ahlfors--Bers~\cite{AB}), the normalized solution $\psi_s$ of this reflected Beltrami equation, fixing zero, infinity and one other boundary point, depends differentiably on $s$. Reflection symmetry makes it preserve the right half-plane. The map
+$\Phi_s\circ f_{s_0}\circ\psi_s^{-1}$
+is conformal onto the new physical domain; it sends the tip to $s$ and the basepoint to infinity. It is analytic near the tip by reflection, with leading coefficient positive. A positive scalar precomposition restores the quadratic coefficient to one, and differentiability of this scalar follows from Cauchy's formula on the fixed reflected tip neighborhood. At each fixed vertex the same local uniform convergence and Cauchy formula in the wedge coordinate give differentiability of the corner coefficient. This supplies the differentiable conformal family used in the intrinsic Schwarzian calculation above, at every interior time.
+
+The derivative formula therefore applies on each compact subinterval of $(0,L)$. In particular integrating it between two interior physical lengths gives
+\[
+ \mathcal E(b)-\mathcal E(a)
+ =-\frac4\pi\int_a^b\operatorname{Re}S\sqrt{f_s-s}(0)\,ds,
+ \qquad 0<a<b<L.
+\]
+Together with the starting and terminal logarithmic profiles this is an intrinsic, integrated slit-energy formula, rather than the fixed-index derivative approximation in the printed lemma. For endpoint regions $s\le \xi$ and $L-s\le\xi$, the constant-plus-$o(1)$ renormalized expansions yield aggregate errors tending to zero by telescoping, even if the last mesh index grows as $\xi/\epsilon$. Interior Riemann sums converge for a fixed separation $\xi>0$ by continuity of the conformal family, and a diagonal choice of $\xi\downarrow0$ gives the corresponding integrated formula down to vanishing endpoint regions. This does not assert the false pointwise $O(\epsilon)$ endpoint term or automatically repair each discrete probability estimate of Lemma 6. The original precise Lemma 7 cannot have a proof as printed; its natural corrected leading-energy statement now has intrinsic derivations for both starts, both ends and the interior.
+
+\paragraph{First and last mesh steps at a proportional cutoff.}
+The proof also supplies the universality of the finite end-step constant under the cutoff convention in which $\delta/q$ tends to a fixed positive number $\kappa$; this is the mesh-sized convention used when the source subsequently puts $\delta=\epsilon$. At either start or terminal model of size one, keep the physical cutoff disks of radius $\kappa$ (take their union if they overlap) and subtract its exterior angular coefficient times $\log R$ from the energy inside $B_R$. Denote the resulting limit as $R\to\infty$ by $F(\kappa)$. It exists by the same reflected-wedge decay at infinity; the cutoff leaves no finite jump singularity. The prior local-to-global estimates, which were uniform even for larger omitted neighborhoods, apply unchanged. Scale by $q$, and compare to the unslit initial angular wedge or the two fully separated terminal angular sectors. At a start the first-step difference tends to
+\[
+ F_{\rm start}(\kappa)+A_{\rm old}\log\kappa,
+\]
+where $A_{\rm old}=0$ or $2/(3\pi)$ is the angular coefficient before the slit. At a terminal point the last-step difference tends to
+\[
+ -F_{\rm end}(\kappa)-A_{\rm out}\log\kappa .
+\]
+The continuity in $\kappa>0$ used here follows by dominated convergence on bounded annuli away from removed jump points, since the boundaries of the disks have area zero. These are universal constants for the given local geometry, jump convention, and physical ratio. If instead $\delta\ll q$ at the final step, the formula includes the nonconstant $C_{\rm end}\log(q/\delta)$ term; a universal mesh-end constant without specifying the cutoff convention would be false.
+
+The same Cauchy argument as in Theorem~\ref{terminal}, with the local straight-edge or concave starting model and the unchanged outer harmonic height already treated above, proves the full renormalized starting expansion $\mathcal E(q)=C_{\rm start}\log q+c_{\rm start}+o(1)$ for $C_{\rm start}=6/\pi$ or $10/(3\pi)$, not merely the fixed-ratio increments. This justifies the telescoping endpoint assertion in the integrated formula.
+
 \subsection*{Reproducible source identification}
 
-{\raggedright \texttt{Slit38.literal} checks the mesh-halving contradiction. \texttt{SlitConsistency.unique} and \texttt{SlitConsistency.errors} give the subdivision and quantitative error implications. \texttt{Slit38.sqrt\_schwarzian} checks the jet algebra. Differentiability of the conformal family is a hypothesis in the separate variation calculation.\par}
+{\raggedright \texttt{Slit38.literal} checks the mesh-halving contradiction. \texttt{SlitConsistency.unique} and \texttt{SlitConsistency.errors} give the subdivision and quantitative error implications. \texttt{Slit38.sqrt\_schwarzian} checks the jet algebra. The standalone \texttt{TerminalCoefficients.lean} checks the five exact angular-coefficient identities; fresh Lean 4.37.0 trust-zero compilation and independent kernel check passed. The analytic model comparison, Ahlfors--Bers parameter dependence and geometric boundary jumps remain written mathematics.\par}
 
 The accompanying \texttt{Kenyon038.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
 
@@ -342,6 +421,7 @@ The accompanying \texttt{Kenyon038.zip} contains the Lean~4.37.0 project, its de
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/math-ph/0011042}{\emph{The asymptotic determinant of the discrete Laplacian}}.
+\bibitem{AB} L. Ahlfors and L. Bers, Riemann's mapping theorem for variable metrics, Annals of Mathematics 72 (1960), 385--404.
 \bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math-ph/0011042v1\#page=34}{The asymptotic determinant of the discrete Laplacian, \S{}8, item 3}.
 \end{thebibliography}
 

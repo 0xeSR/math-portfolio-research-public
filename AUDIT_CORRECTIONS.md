@@ -2,9 +2,9 @@
 
 **Audit in progress, 30 December 2026.** This ledger records confirmed revisions to the public portfolio. [Machine-readable correction and DOI queue](AUDIT_CORRECTIONS.csv). Original DOI families are preserved. A pending entry is not a published new version. Scope changes do not by themselves prove new mathematical claims.
 
-**Kenyon review status:** 267 complete written answers or internally reviewed proof candidates, including 66 credited literature notes; 48 partial or scope-limited answers; 4 awaiting exact original-source confirmation (K001, K003, K004, K214). All 319 catalog IDs accounted for. Internal AI-assisted review is not independent specialist peer review, and the archived Lean declarations do not in general formalize the entire source question.
+**Kenyon review status:** 269 complete written answers or internally reviewed proof candidates, including 66 credited literature notes; 46 partial or scope-limited answers; 4 awaiting exact original-source confirmation (K001, K003, K004, K214). All 319 catalog IDs accounted for. Internal AI-assisted review is not independent specialist peer review, and the archived Lean declarations do not in general formalize the entire source question.
 
-The 52 partial/pending entries include four source-retrieval limitations, not four established mathematical errors. The finite counting results K154–K156 and one-cycle law K072 remain valid within their stated exact scope; broader source interpretations remain open. No count of complete end-to-end Lean proofs is implied by the written-answer total.
+The 50 partial/pending entries include four source-retrieval limitations, not four established mathematical errors. The finite counting results K154–K156 and one-cycle law K072 remain valid within their stated exact scope; broader source interpretations remain open. No count of complete end-to-end Lean proofs is implied by the written-answer total.
 
 - [Kenyon polymer corrections K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md): revised Zenodo v2 editions live; K063 v3 and K064 v4 contain additional independently reviewed mathematics and fresh finite Lean checks; Zenodo version synchronization pending.
 - [Additional Kenyon scope corrections](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md): revised GitHub files; K021 v2 live, remaining DOI updates pending.

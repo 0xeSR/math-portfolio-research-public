@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **208** | **50** |
+| **258** | **210** | **48** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -38,7 +38,7 @@
 | **K034** | Colored domino patterns on patches approaching a flat side | Complete resolution | [✅ Yes](kenyon-034/Kenyon034.zip) | [Paper](kenyon-034/kenyon-034.pdf) | [10.5281/zenodo.25732014](https://doi.org/10.5281/zenodo.25732014) |
 | **K035** | Why domino entropy equals the volume of an ideal pyramid | Complete resolution | [✅ Yes](kenyon-035/Kenyon035.zip) | [Paper](kenyon-035/kenyon-035.pdf) | [10.5281/zenodo.25732016](https://doi.org/10.5281/zenodo.25732016) |
 | **K036** | A uniform remainder for Temperleyan polygons by heat-trace comparison | Complete resolution | [✅ Yes](kenyon-036/Kenyon036.zip) | [Paper](kenyon-036/kenyon-036.pdf) | [10.5281/zenodo.25732022](https://doi.org/10.5281/zenodo.25732022) |
-| **K038** | Subdivision of slit increments and the interior Schwarzian variation | Partial resolution (corrected fixed-index slit energy) | [Supporting statements](kenyon-038/Kenyon038.zip) · [Scope correction](Source_Scope_Corrections.md#k038) | [Revised paper](kenyon-038/kenyon-038.pdf) | [10.5281/zenodo.25732029](https://doi.org/10.5281/zenodo.25732029) (prior edition) |
+| **K038** | Subdivision of slit increments and the interior Schwarzian variation | Complete written negative/corrected answer | [Supporting statements](kenyon-038/Kenyon038.zip) · [Scope correction](Source_Scope_Corrections.md#k038) | [Revised paper](kenyon-038/kenyon-038.pdf) | [10.5281/zenodo.25732029](https://doi.org/10.5281/zenodo.25732029) (prior edition) |
 | **K042** | Three limiting partition sums for Fibonacci tori | Complete resolution | [✅ Yes](kenyon-042/Kenyon042.zip) | [Paper](kenyon-042/kenyon-042.pdf) | [10.5281/zenodo.25732040](https://doi.org/10.5281/zenodo.25732040) |
 | **K043** | Conditional loop counts and lengths at Fibonacci periods | Complete resolution | [✅ Yes](kenyon-043/Kenyon043.zip) | [Paper](kenyon-043/kenyon-043.pdf) | [10.5281/zenodo.25732042](https://doi.org/10.5281/zenodo.25732042) |
 | **K044** | The infimum of the critical path partition function | Complete resolution | [✅ Yes](kenyon-044/Kenyon044.zip) | [Paper](kenyon-044/kenyon-044.pdf) | [10.5281/zenodo.25732049](https://doi.org/10.5281/zenodo.25732049) |
@@ -217,7 +217,7 @@
 | **K254** | Algebraic relations among dimer and Ising energy correlations | Complete concrete written answer | [Supporting statements](kenyon-254/Kenyon254.zip) · [Scope correction](Source_Scope_Corrections.md#k254) | [Revised paper](kenyon-254/kenyon-254.pdf) | [10.5281/zenodo.25733303](https://doi.org/10.5281/zenodo.25733303) (prior edition) |
 | **K256** | Double-dimer paths between corners of the even square | Complete written candidate (internal review) | [Supporting statements](kenyon-256/Kenyon256.zip) · [Scope correction](Source_Scope_Corrections.md#k256) | [Revised paper](kenyon-256/kenyon-256.pdf) | [10.5281/zenodo.25733313](https://doi.org/10.5281/zenodo.25733313) (original v1) |
 | **K263** | Random Beltrami Coefficients in Small Disks on a Torus | Partial resolution | [Supporting statements](kenyon-263/Kenyon263.zip) · [Scope correction](Source_Scope_Corrections.md#k263) | [Revised paper](kenyon-263/kenyon-263.pdf) | [10.5281/zenodo.25733322](https://doi.org/10.5281/zenodo.25733322) (original v1) |
-| **K264** | Exponent Growth in Cyclically Colored Plane Partitions | Partial resolution | [Supporting statements](kenyon-264/Kenyon264.zip) · [Scope correction](Source_Scope_Corrections.md#k264) | [Revised paper](kenyon-264/kenyon-264.pdf) | [10.5281/zenodo.25733331](https://doi.org/10.5281/zenodo.25733331) (original v1) |
+| **K264** | Exponent Growth in Cyclically Colored Plane Partitions | Complete concrete negative answer (finite monomial product class) | [Supporting statements](kenyon-264/Kenyon264.zip) · [Fresh supporting Lean](kenyon-264/K264_PrimitiveLineCover_Lean.zip) · [Fresh supporting Lean](kenyon-264/K264_PrimitiveLineCover_Lean.zip) · [Scope correction](Source_Scope_Corrections.md#k264) | [Revised paper](kenyon-264/kenyon-264.pdf) | [10.5281/zenodo.25733331](https://doi.org/10.5281/zenodo.25733331) (original v1) |
 | **K266** | The Topology Distribution of a Marked Spanning-Tree Hull | Complete resolution | [✅ Yes](kenyon-266/Kenyon266.zip) | [Paper](kenyon-266/kenyon-266.pdf) | [10.5281/zenodo.25733337](https://doi.org/10.5281/zenodo.25733337) |
 | **K267** | Ordered Visits of the Infinite Loop-Erased Walk | Complete resolution | [✅ Yes](kenyon-267/Kenyon267.zip) | [Paper](kenyon-267/kenyon-267.pdf) | [10.5281/zenodo.25733344](https://doi.org/10.5281/zenodo.25733344) |
 | **K268** | The Size and Perimeter Law of a Typical Spanning-Tree Bush | Exact finite law (asymptotics conditional) | [Restricted direct theorem](kenyon-268/Kenyon268.zip) · [Scope correction](Source_Scope_Corrections.md#k268) | [Revised paper](kenyon-268/kenyon-268.pdf) | [10.5281/zenodo.25733353](https://doi.org/10.5281/zenodo.25733353) (original v1) |

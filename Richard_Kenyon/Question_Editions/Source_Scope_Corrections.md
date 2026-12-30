@@ -150,9 +150,9 @@ Exact Rohde–Schramm Problem 9.8 asks weak convergence modulo reparametrization
 
 ## K264
 
-**Exponent Growth in Cyclically Colored Plane Partitions.** [Original question](https://arxiv.org/pdf/0802.3948v2#page=27) · [Revised PDF](kenyon-264/kenyon-264.pdf) · [Lean package](kenyon-264/Kenyon264.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733331).
+**Exponent Growth in Cyclically Colored Plane Partitions.** [Original question](https://arxiv.org/pdf/0802.3948v2#page=27) · [Revised PDF](kenyon-264/kenyon-264.pdf) · [Lean package](kenyon-264/Kenyon264.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733331). · [Fresh supporting Lean](kenyon-264/K264_PrimitiveLineCover_Lean.zip).
 
-Restricted monomial MacMahon/Euler product classes excluded. The open-ended phrase nice product formula in the source does not fix a class, so other product forms are not excluded. Supporting finite exponent identities; no formal unrestricted product nonexistence claim.
+Source Young arXiv:0802.3948v2 §8 reports Kenyon's informal prediction of no nice product formula. New coefficient-independent theorem rules out every finite affine-line-supported binomial product, even arbitrary complex coefficient/power growth and Laurent monomial shifts in positive total grading; thus no finite product or quotient of standard shifted/weighted monomial MacMahon blocks. Primitive face-log coefficients and finite-line obstruction independently checked. This is a decisive written negative for the standard comparable monomial-product class, not all imaginable meanings of 'nice' or nonmonomial arguments. Original finite combinatorial and arithmetic evidence retained. Fresh standalone Lean 4.37 finite-affine-line noncoverage of the primitive cone, independently kernel checked, with formal coefficient extraction written.
 
 ## K014
 
@@ -200,7 +200,7 @@ Exact linear forced blue facet and parabolic largest possible blue facet for neu
 
 **Subdivision of slit increments and the interior Schwarzian variation.** [Source](https://arxiv.org/pdf/math-ph/0011042v1#page=34) · [Revised paper](kenyon-038/kenyon-038.pdf) · [Lean](kenyon-038/Kenyon038.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732029).
 
-Printed fixed-index precision fails under common physical cutoff. New exact logarithmic fixed-index limits for straight-edge and concave-corner starts in polygons and separate interior Schwarzian variation. Broader terminal and uniform corrected estimates, determinant asymptotic not settled. Checked algebraic subdivision, uniqueness and Schwarzian statements; analytic conformal energy computation written, not fully formalized.
+The literal printed Lemma 7 fixed-index endpoint estimate is impossible by exact physical-cutoff subdivision. New intrinsic terminal matched-wedge proof establishes both endpoint constants 18/pi and 46/(3pi), both starting profiles and uniform renormalized energy expansions; quasiconformal parameter dependence removes the interior differentiability assumption; signed infinity term corrected. Proportional cutoff first and last constants are universal for the chosen local geometry. Independent internal mathematical review found no concrete gap. This answers the precise source request negatively as printed and gives an intrinsic proof of its corrected integrated energy formula, not a claim about separate Lemma 6 or peer-reviewed full formal proof. Original subdivision, uniqueness and jet identities retained, five new endpoint coefficient identities freshly trust-zero and independently leanchecker verified. Wedge comparisons, Ahlfors–Bers deformation and analytic energy formula are written mathematical arguments.
 
 ## K241
 

@@ -38,11 +38,11 @@ pdfsubject={Kenyon research questions, no. 264}}
 
 \begin{abstract}
 
-The coordinate-sum coloring modulo three admits no finite combination of the usual monomial MacMahon blocks and their inverses. More generally every Euler product of the stated type has exponential total exponent weight, and the canonical exponent series is not D-finite.
+The coordinate-sum coloring modulo three admits no finite product of monomial MacMahon blocks and their inverses, even with arbitrary complex scalar coefficients and exponent weights, and with Laurent monomial substitutions of positive total degree. More generally every Euler product of the stated type has exponential total exponent weight, and the canonical exponent series is not D-finite.
 
 \end{abstract}
 
-\paragraph{Scope correction (30 December 2026).} The source (Young, arXiv:0802.3948v2, section 8, p. 27) records Kenyon's informal prediction that no nice product formula exists in the cyclic three-color example. The manuscript proves obstructions for explicitly specified monomial MacMahon blocks and bounded-modulus Euler products with controlled exponent weight, as well as non-D-finiteness of the stated exponent series. These results substantiate a precise interpretation of the prediction; they do not exclude all conceivable product formulas or formulas using nonmonomial arguments. The source does not specify a technical notion of simplicity. The checked Lean statements concern supporting finite combinatorics and arithmetic, not all analytic arguments. This is a partial response to the original research outlook.
+\paragraph{Scope correction (30 December 2026).} The source (Young, arXiv:0802.3948v2, section 8, p. 27) records Kenyon's informal prediction that no nice product formula exists in the cyclic three-color example. The manuscript proves obstructions for explicitly specified monomial MacMahon blocks and bounded-modulus Euler products with controlled exponent weight, as well as non-D-finiteness of the stated exponent series. A new coefficient-independent argument excludes every finite affine-line-supported binomial product, even with unrestricted scalar coefficients and powers and Laurent shifts. These results substantiate a precise interpretation of the prediction; they do not exclude all conceivable product formulas or formulas using nonmonomial arguments. The source does not specify a technical notion of simplicity. The checked Lean statements concern supporting finite combinatorics and arithmetic, not all analytic arguments. The new obstruction completely resolves the standard finite monomial MacMahon-product interpretation. The wider informal outlook is not a precisely quantified mathematical claim; we do not claim a negative result for nonmonomial formulas or arbitrary two-dimensional product supports.
 
 
 \section*{Question and result}
@@ -118,6 +118,33 @@ If the mixed partial derivatives of $E$ spanned a finite-dimensional space over 
 
 Algebraic series in characteristic zero are D-finite since differentiation stays in their finite field extension. Finally $(1+M)=(1-M^2)/(1-M)$ for any monomial $M$. A signed product would express $E$ as a linear combination of the two exponent series and one with variables squared. These operations preserve D-finiteness by the chain rule.
 \end{proof}
+
+\section{A coefficient-independent obstruction to all finite affine-line products}
+The growth restriction in Theorem~\ref{weights} can be removed entirely if the factor supports have the finite-line structure of monomial MacMahon formulas. This addresses a substantially larger class than the bounded-weight products above.
+
+Work in the positive-total-degree completion of the Laurent-polynomial ring in $x,y,z$: a formal series has finitely many Laurent monomials in each total degree, and every nonconstant argument of a binomial factor below has strictly positive total degree. This permits negative coordinate exponents and cancellations; ordinary formal power series are a subring. The class of formulas in the next theorem allows arbitrary complex coefficients and powers, even ones increasing faster than exponentially.
+
+\begin{theorem}[Finite affine-line product obstruction]
+There is no identity
+\[
+ F(x,y,z)=\prod_{\nu}(1-c_\nu x^{i_\nu}y^{j_\nu}z^{k_\nu})^{-a_\nu}
+\]
+in this completion if the integral exponent vectors $(i_\nu,j_\nu,k_\nu)$ lie in a finite union of affine lines in $\mathbb R^3$, have strictly positive total degree, and only finitely many factors occur at each degree. The scalars $c_\nu$ and powers $a_\nu$ may be arbitrary complex numbers. In particular no finite product or quotient of ordinary, shifted, signed, or weighted monomial MacMahon blocks can give $F$, even with unrestricted weights or scalar arguments and with Laurent monomial substitutions allowed whenever the resulting product is defined in the completion.
+\end{theorem}
+\begin{proof}
+For integer $i,j\ge1$ with $\gcd(i,j)=1$ and $j\le i$, the face polynomial gives
+\[
+ [x^i y^j z^0]\log F
+   =\frac{(-1)^{i-1}}{i}{3i\choose j}\ne0 .
+\]
+The formal logarithm of a binomial factor is supported on the positive integral multiples of its exponent vector. Therefore the indicated primitive exponent $(i,j,0)$ must occur as the exponent vector of a factor itself. Indeed, if $(i,j,0)=r(i_\nu,j_\nu,k_\nu)$ with positive integer $r$, then $r$ divides both $i$ and $j$, forcing $r=1$. This reasoning does not require positivity of individual coordinate exponents and does not require evaluating any Laurent factor at $z=0$.
+
+Intersect the asserted finite union of affine lines with the plane $z=0$. Each intersection is empty, a point, or an affine line. Any line containing fewer than two integer points can be replaced, for the purpose of covering the integer points, by a vertical line through its only integer point (or discarded if empty). Every other planar affine line is given by one equation $a i+b j=c$ with integers $a,b,c$, $(a,b)\ne(0,0)$.
+
+Suppose there are $N$ such planar lines. Write $D=(N+1)!$. For an arbitrary prescribed bound $M$, choose a positive integer $R$ so large that $i=1+RD$ exceeds $M$, $N+1$, and every $|c|$ in the finite list. Then for every $1\le j\le N+1$ one has $\gcd(i,j)=1$, because $j$ divides $D$. A vertical line $b=0$ cannot contain a point in this column, since $a\ne0$ and $|a i|>|c|$. Each remaining line contains at most one point in the column. The $N$ lines cannot cover its $N+1$ primitive candidates. This contradicts the forced nonzero coefficient for the uncovered candidate and proves the theorem.
+\end{proof}
+
+The same argument applies whenever a purported product has finitely many affine-line families of exponents, regardless of periodic signs or index-dependent weights. It is not a statement about formulas with genuinely two-dimensional exponent supports or nonmonomial arguments. A separate Lean~4.37.0 supplement, \texttt{PrimitiveLineCover.lean}, proves the entire finite integer-line noncoverage lemma with an arbitrary lower bound on the first coordinate, using an explicit factorial construction and list pigeonhole argument; the formal logarithm coefficient extraction remains the written argument above.
 
 \section*{Scope and checks}
 The argument uses a two-color specialization, so it works as well for the cyclic coloring by coordinate sum modulo any integer at least three after all colors beyond the first two have been suppressed. It does not exclude other notions of a closed formula. \texttt{CyclicBoxes.lean} checks the lower-ideal restriction, the slice polynomial identity and growth from the displayed recurrence. \texttt{PrimitiveBoxes.lean} checks primitivity and the binomial lower bound. Extraction of the logarithmic coefficients and meromorphic continuation are proved above.
