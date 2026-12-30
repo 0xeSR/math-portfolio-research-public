@@ -7,6 +7,7 @@
 
 | Entry | Correction | GitHub revision | Zenodo |
 |---|---|---|---|
+| R184 | Partial response to broader Problem 1; proposed isolated-peak subclaim retained; stale conflicting earlier family note corrected. | [Source-scope audit](Charles_Smart/R184/SOURCE_SCOPE_AUDIT.md) | Metadata correction pending |
 | R182 | Consolidated smooth existence example and previous finite stress and alignment theorem into both-clause written answer; full named real/PDE formalization not freshly replayed. | [Consolidated manuscript](Charles_Smart/R182/README.md) | Held; no DOI |
 | R202 | Complete affirmative smaller-than-cubic bound via Yim (2026), fresh supporting Lean and stronger weighted example, optimal exponent open. | [Revised manuscript and verification](Anna_Gilbert/R202/README.md) | Pending version |
 | PR-SEY-01 | Corrected earlier Davis/Hossain attribution; seven fresh finite Lean checks, not original discovery. | [Revised literature note](Princeton/Paul_Seymour/Tournament_Triangles/README.md) | Pending version |

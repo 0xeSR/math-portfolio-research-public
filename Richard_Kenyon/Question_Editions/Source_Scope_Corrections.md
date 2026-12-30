@@ -201,3 +201,27 @@ Exact linear forced blue facet and parabolic largest possible blue facet for neu
 **Subdivision of slit increments and the interior Schwarzian variation.** [Source](https://arxiv.org/pdf/math-ph/0011042v1#page=34) · [Revised paper](kenyon-038/kenyon-038.pdf) · [Lean](kenyon-038/Kenyon038.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732029).
 
 Printed fixed-index precision fails under common physical cutoff. New exact logarithmic fixed-index limits for straight-edge and concave-corner starts in polygons and separate interior Schwarzian variation. Broader terminal and uniform corrected estimates, determinant asymptotic not settled. Checked algebraic subdivision, uniqueness and Schwarzian statements; analytic conformal energy computation written, not fully formalized.
+
+## K241
+
+**Spanning Unicycles on the Triangular and Honeycomb Lattices.** [Source](https://arxiv.org/pdf/1203.4858v1#page=31) · [Revised paper](kenyon-241/kenyon-241.pdf) · [Lean](kenyon-241/Kenyon241.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25734394).
+
+Cross-lattice finite spanning-unicycle identities and mean cycle lengths, including explicit Kassel–Wilson 2016 citation and Kassel–Kenyon–Wu title. No sharp tail asymptotic claim. Original supporting Lean statements, archive unchanged; literature-derived finite moments not new discovery.
+
+## K068
+
+**Scaling of the square-grid dimer height exponential.** [Source](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised paper](kenyon-068/kenyon-068.pdf) · [Lean](kenyon-068/Kenyon068.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732238).
+
+Subcritical neutral-moment convergence and tightness for 0<|s|<1/2 in stated zero-slope uniform dimer case. Critical half-charge determinant defect-frame and magnetic estimates retained as unverified candidate; full general charge question remains incomplete. Conditional determinant, moment and scalar estimates, not continuum endpoint proof.
+
+## K072
+
+**Curvature and the probability of a cycle in a surface network.** [Source](https://arxiv.org/pdf/1001.4028v3#page=35) · [Revised paper](kenyon-072/kenyon-072.pdf) · [Lean](kenyon-072/Kenyon072.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732260).
+
+Sharp finite law total variation comparison conditioned on one cycle and given real angle lift; source open-ended probabilistic effects question receives concrete answer, not complete unconditioned or continuum characterization. Finite scalar comparison checked; geometry uses referenced parallel-transport formula.
+
+## K082
+
+**Marked paths and proposed higher area moments from marked loop-erased paths.** [Source](https://arxiv.org/pdf/1203.4858v2#page=9) · [Revised paper](kenyon-082/kenyon-082.pdf) · [Lean](kenyon-082/Kenyon082.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732305).
+
+Exact finite marked Wilson recursion, two-mark Green normalization, C2 sine series and moment reconstruction. For k>2 proposed integrals rely on unverified moving-slit conditional convergence; requested higher constants not evaluated; sampling variance does not bound discretization error. Finite identities and conditional statements, not moving-domain continuum limit.
