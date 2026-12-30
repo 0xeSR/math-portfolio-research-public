@@ -146,7 +146,7 @@ Exact finite determinant size/perimeter law answers the finite-law question; str
 
 **Double-dimer paths between corners of the even square.** [Original question](https://arxiv.org/pdf/math/0106036#page=46) · [Revised PDF](kenyon-256/kenyon-256.pdf) · [Lean package](kenyon-256/Kenyon256.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733313).
 
-Exact finite signed-current identity; proposed continuum corner SLE4 relies on companion K187 exterior-observable identity and additional unverified written scaling comparison. Finite arithmetic and signed-current identities; no end-to-end continuum Lean proof.
+Exact Rohde–Schramm Problem 9.8 asks weak convergence modulo reparametrization of an even-square two-corner double-dimer path. Independent structural reviews of the marked transfer and companion K187 cofactor and field argument found no concrete gap, conditional on the expressly cited September 2026 ordinary half-plane double-dimer loop theorem. The proof candidate covers the literal source question, but is not independently peer-reviewed and is not a complete Lean formalization. Finite marked-current and comparison estimates are checked; the ordinary loop theorem is an external literature input, and analytic path transfer, GFF identification and conformal limit are written arguments.
 
 ## K264
 
@@ -285,3 +285,15 @@ The claimed glued independent Catalan polygon triangulation diameter exponent is
 **The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
 
 Source 1511.04068v2 Remark 1 contains distinct finite-second-moment and broad exceptional-regime characterization questions. The finite-second-moment Brownian excursion result, Brownian versus non-Brownian dichotomy, empirical frequencies and escaped degree were independently structurally reviewed without concrete defect; finer scaling limits and law-by-law characterization in exceptional regimes remain open. Both clauses share this catalog entry. The archive supports the specified renewal and finite inequalities, but the conditioned excursion convergence, escape analysis and exceptional-map characterization are written arguments, not end-to-end Lean.
+
+## K181
+
+**Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
+
+Source Kenyon–Wilson §4.2 asks simultaneous growth of p,q,A,alpha, explicitly whether p and q can grow like n^(1/3), and also discusses singular order-zero integrals. The negative uniform cube-root answer and sharp separated bounded-detuning ranges were independently reviewed; general varying detuning and singular approach are not established. Finite exact identities and quadrature-related supporting estimates; written asymptotic regime and counterfamilies not end-to-end Lean.
+
+## K191
+
+**Dense double-dimer chords and the Dirichlet arc loop ensemble.** [Source](https://arxiv.org/pdf/1007.2006v2#page=17) · [Revised paper](kenyon-191/kenyon-191.pdf) · [Lean](kenyon-191/Kenyon191.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732940).
+
+Original Kenyon–Wilson Figure 6 asks Möbius invariance of the dense square-box double-dimer chord law. The sequential continuum-node limit proof is internally supported, including compatible sign laws, boundary residue measures and the arc-ensemble identification. The simultaneous lattice limit relies on companion K183/K256/K187 analytic transfer estimates, themselves written candidates, plus the cited ordinary half-plane theorem. That broader lattice claim remains explicitly conditional pending independently established companion arguments. Supporting finite determinant, symmetries and normalization statements; continuum arc law and simultaneous lattice transfer are not end-to-end Lean.
