@@ -18,6 +18,8 @@
 
 [K239 exact logarithmic-average area coefficient](Richard_Kenyon/Question_Editions/kenyon-239/Area_Logarithmic_Average/K239_exact_log_average.md) proves sum(k≤K) k P(A=k)=(2/π) log K+O(log log K), and an improved cumulative tail bound. Pointwise and length conjectures remain open.
 
+[K251 atomic conditional-influence and resampling obstruction](Richard_Kenyon/Question_Editions/kenyon-251/Atomic_Resampling_Obstructions/K251_worst_case_atomic.md) refutes uniform far-observation forgetting and the unqualified alternating-resampling mixing assertion for one full-support law. The arbitrary-law mean conditional influence question remains open.
+
 **Kenyon review status:** 277 complete written answers or internally reviewed proof candidates, including 66 credited literature notes; 38 partial or scope-limited answers; 4 awaiting exact original-source confirmation (K001, K003, K004, K214). All 319 catalog IDs accounted for. Internal AI-assisted review is not independent specialist peer review, and the archived Lean declarations do not in general formalize the entire source question.
 
 [K057 fresh frozen-layer Gaussian bridge supplement](Richard_Kenyon/Question_Editions/kenyon-057/Frozen_Layer_CLT/RESULT.md): a second-scale central limit theorem for a one-layer perturbation at any positive aspect ratio; written probability proof and freshly checked supporting arithmetic. K057 remains partial.
