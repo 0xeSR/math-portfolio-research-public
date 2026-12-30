@@ -1,5 +1,7 @@
 # Richard Kenyon · Career supplement
 
+> **Source-to-proof audit in progress (30 December 2026).** Catalog classifications are provisional and are not independent certifications that the original research questions have been fully resolved. A checked Lean statement proves its own formal proposition under its stated hypotheses; it does not automatically prove the entire source question. Corrections will be published as revised editions, preserving the DOI history.
+
 **61 manuscripts** · 43 written answers or exact methods · 18 credited literature notes
 
 **61/61 public DOI records; 0 unpublished.**
