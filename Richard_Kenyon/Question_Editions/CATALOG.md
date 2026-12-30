@@ -4,9 +4,9 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **257** | **1** |
+| **258** | **255** | **3** |
 
-*Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
+[Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
 [Searchable reader](index.html) · [Catalog CSV](questions.csv) · [Formal scope](formal-scope.csv) · [Declaration index](declarations.csv) · [Zenodo register](ZENODO_REGISTER.csv)
 
@@ -56,8 +56,6 @@
 | **K059** | Weak mixing and topological mixing for primitive substitutions | Complete resolution | [✅ Yes](kenyon-059/Kenyon059.zip) | [Paper](kenyon-059/kenyon-059.pdf) | [10.5281/zenodo.25732156](https://doi.org/10.5281/zenodo.25732156) |
 | **K061** | Spectral continuity and a double point on a frozen boundary | Complete resolution | [✅ Yes](kenyon-061/Kenyon061.zip) | [Paper](kenyon-061/kenyon-061.pdf) | [10.5281/zenodo.25732171](https://doi.org/10.5281/zenodo.25732171) |
 | **K062** | Normal motion at a polymer contact and recovery from two measurements | Complete resolution | [✅ Yes](kenyon-062/Kenyon062.zip) | [Paper](kenyon-062/kenyon-062.pdf) | [10.5281/zenodo.25732178](https://doi.org/10.5281/zenodo.25732178) |
-| **K063** | Computing the angular volume of an individual polymer tree | Complete resolution | [✅ Yes](kenyon-063/Kenyon063.zip) | [Paper](kenyon-063/kenyon-063.pdf) | [10.5281/zenodo.25732186](https://doi.org/10.5281/zenodo.25732186) |
-| **K064** | Graph and Euclidean diameters of planar branched polymers | Complete resolution | [✅ Yes](kenyon-064/Kenyon064.zip) | [Paper](kenyon-064/kenyon-064.pdf) | [10.5281/zenodo.25732192](https://doi.org/10.5281/zenodo.25732192) |
 | **K066** | One-step construction of self-affine tilings with prescribed expansion | Complete resolution | [✅ Yes](kenyon-066/Kenyon066.zip) | [Paper](kenyon-066/kenyon-066.pdf) | [10.5281/zenodo.25732203](https://doi.org/10.5281/zenodo.25732203) |
 | **K067** | Real invariant three-planes and a Jordan obstruction for tile expansions | Complete resolution | [✅ Yes](kenyon-067/Kenyon067.zip) | [Paper](kenyon-067/kenyon-067.pdf) | [10.5281/zenodo.25732211](https://doi.org/10.5281/zenodo.25732211) |
 | **K068** | Scaling of the square-grid dimer height exponential | Complete resolution | [✅ Yes](kenyon-068/Kenyon068.zip) | [Paper](kenyon-068/kenyon-068.pdf) | [10.5281/zenodo.25732238](https://doi.org/10.5281/zenodo.25732238) |
@@ -269,6 +267,8 @@
 | **K261** | Conformal-Radius Decrements as Exponential Sums | Complete resolution (via literature notes) | [✅ Yes](kenyon-261/Kenyon261.zip) | [Paper](kenyon-261/kenyon-261.pdf) | [10.5281/zenodo.25734453](https://doi.org/10.5281/zenodo.25734453) |
 | **K262** | Electrical Thickness of Nested Loops and the Corrected Transform | Complete resolution (via literature notes) | [✅ Yes](kenyon-262/Kenyon262.zip) | [Paper](kenyon-262/kenyon-262.pdf) | [10.5281/zenodo.25734457](https://doi.org/10.5281/zenodo.25734457) |
 | **K265** | Paired Cover Towers with Increasing Injectivity Radii | Complete resolution (via literature notes) | [✅ Yes](kenyon-265/Kenyon265.zip) | [Paper](kenyon-265/kenyon-265.pdf) | [10.5281/zenodo.25734466](https://doi.org/10.5281/zenodo.25734466) |
+| **K063** | Computing the angular volume of an individual polymer tree | Partial resolution | [Supporting statements](kenyon-063/Kenyon063.zip) · [Scope correction](Polymer_Questions_Correction.md#k063) | [Paper](kenyon-063/kenyon-063.pdf) | [10.5281/zenodo.25732186](https://doi.org/10.5281/zenodo.25732186) |
+| **K064** | Graph and Euclidean diameters of planar branched polymers | Partial resolution | [Supporting statements](kenyon-064/Kenyon064.zip) · [Scope correction](Polymer_Questions_Correction.md#k064) | [Paper](kenyon-064/kenyon-064.pdf) | [10.5281/zenodo.25732192](https://doi.org/10.5281/zenodo.25732192) |
 | **K115** | Square-ice tours, Gaussian locality and boundary forces | Partial resolution | [✅ Yes](kenyon-115/Kenyon115.zip) | [Paper](kenyon-115/kenyon-115.pdf) | [10.5281/zenodo.25790054](https://doi.org/10.5281/zenodo.25790054) |
 
 K115 is restricted: the ordinary chordal law is excluded for the illustrated square, but convergence to a corrected force-point law and the bulk scaling limit remain open. [Additional tightness analysis](K115_Tightness_Obstruction.md).

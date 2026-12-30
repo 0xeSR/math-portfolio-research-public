@@ -4,7 +4,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **319** | **318** | **1** |
+| **319** | **316** | **3** |
 
 [**View all 319 manuscripts →**](CATALOG.md)
 
@@ -12,9 +12,11 @@
 
 [Original searchable reader](Question_Editions/index.html) · [Original Lean verification](Question_Editions/formal-scope.csv) · [Supplement Lean verification](Career_Supplement/formal-scope.csv) · [Zenodo register](ZENODO_REGISTER.csv)
 
-The 318 catalog-classified answers include 252 written results or exact methods and 66 credited literature answers. The separately held open questions and supporting papers are not included in these manuscript totals. *Lean verified* links to checked formal statements; see the verification index for exact theorem coverage.
+The 316 catalog-classified answers include 250 written results or exact methods and 66 credited literature answers. The separately held open questions and supporting papers are not included in these manuscript totals. *Lean verified* links to checked formal statements; see the verification index for exact theorem coverage.
 
-**Publication coverage:** 319 distinct public DOI records: 252 written-result/exact-method research preprints, 66 attributed literature-derived notes and 1 partial research note(s). 0 manuscripts remain unpublished. Publication does not imply full principal-proof Lean verification; see the formal-scope registers. [R118](R118/README.md) is covered by K010/K011 and not counted again.
+**Publication coverage:** 319 distinct public DOI records: 250 written-result/exact-method research preprints, 66 attributed literature-derived notes and 3 partial research notes. 0 manuscripts remain unpublished. Publication does not imply full principal-proof Lean verification; see the formal-scope registers. [R118](R118/README.md) is covered by K010/K011 and not counted again.
+
+[Scope correction for Kenyon–Winkler polymer questions K063 and K064](Question_Editions/Polymer_Questions_Correction.md). Both are partial research notes, not complete answers.
 
 ## Additional source comparisons
 

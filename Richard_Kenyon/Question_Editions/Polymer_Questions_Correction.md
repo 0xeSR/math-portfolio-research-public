@@ -1,0 +1,19 @@
+# Scope correction: Kenyon–Winkler polymer questions K063 and K064
+
+**30 December 2026.** The earlier catalog classified these manuscripts as complete resolutions. That classification was too strong. Both are now listed as **partial resolutions**. The published files and historical verification receipts are preserved; the corrected scope is stated here and in the machine-readable indexes.
+
+Source: Richard Kenyon and Peter Winkler, [*Branched Polymers*, arXiv v1, §4 items 2–3](https://arxiv.org/pdf/0709.2325v1#page=16); also the [published 2009 version, §8 questions 2–3](https://math.dartmouth.edu/~pw/papers/polymer.pdf#page=15). The latter explicitly asks whether equal-radius individual volumes are rational multiples of the full angular-volume factor.
+
+## K063
+
+[Manuscript](kenyon-063/kenyon-063.pdf) · [Original DOI](https://doi.org/10.5281/zenodo.25732186) · [Lean supporting statements](kenyon-063/Kenyon063.zip)
+
+The manuscript gives a convergent mesh lower sum and an explicit written shell-error estimate of order \(M^{-1/2}\) for fixed tree and positive radii. It does not supply a general evaluated individual-tree volume formula or settle the equal-radius rationality question in the published version. The Lean evidence checks the mesh construction, displacement, convergence and conditional angular-window inequalities. It does not resolve the complete original question.
+
+## K064
+
+[Manuscript](kenyon-064/kenyon-064.pdf) · [Original DOI](https://doi.org/10.5281/zenodo.25732192) · [Lean supporting statements](kenyon-064/Kenyon064.zip)
+
+The finite angular quadrature gives enclosures of expected graph and Euclidean diameters for fixed size. The manuscript also contains a proposed written sublinear Euclidean bound and tail estimate, which require further independent mathematical review. It does not determine the asymptotic order or exponent of either expected diameter. The Lean evidence checks finite weighted-sum, maximum-stability and scalar inequalities, not the claimed asymptotic theorem.
+
+**Neither manuscript is claimed to settle the respective open question.** The finite approximation methods are retained for their actual scope. This reclassification follows scrutiny of the original questions; it does not claim independent validation of the other manuscripts in the collection. Feedback identifying an overstated claim is appreciated.

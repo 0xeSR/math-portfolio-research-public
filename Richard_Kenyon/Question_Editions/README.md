@@ -6,7 +6,7 @@ Open [index.html](index.html) in a browser after extracting the collection. Sear
 
 [GitHub table](CATALOG.md) · [Zenodo register](ZENODO_REGISTER.csv)
 
-**Zenodo publication:** 257 individual records published and verified (209 written-result/exact-method papers and 48 explicitly attributed literature notes). K115 remains held as partial. See the [Zenodo register](ZENODO_REGISTER.csv).
+**Zenodo publication:** 258 individual records published (207 written-result/exact-method papers, 48 explicitly attributed literature notes and 3 partial research notes). K063, K064 and K115 are partial. [Scope correction for K063/K064](Polymer_Questions_Correction.md). See the [Zenodo register](ZENODO_REGISTER.csv).
 
 
 

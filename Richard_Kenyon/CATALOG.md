@@ -4,9 +4,9 @@
 
 | Manuscripts | Complete catalog answers | Partial manuscript | Public DOIs |
 | ---: | ---: | ---: | ---: |
-| **319** | **318** | **1** | **319** |
+| **319** | **316** | **3** | **319** |
 
-318 complete catalog answers, including 66 credited literature notes; one partial manuscript. The 61 new supplement answers are included in their stated scopes. The Lean links identify exact checked statements, not necessarily end-to-end proofs.
+316 complete catalog-classified answers, including 66 credited literature notes; 3 partial manuscripts. [Correction: K063/K064](Question_Editions/Polymer_Questions_Correction.md). The 61 new supplement answers are included in their stated scopes. The Lean links identify exact checked statements, not necessarily end-to-end proofs.
 
 ## Verification
 
@@ -58,8 +58,6 @@
 | **K059** | Weak mixing and topological mixing for primitive substitutions | Complete resolution | [✅ Yes](Question_Editions/kenyon-059/Kenyon059.zip) | [Paper](Question_Editions/kenyon-059/kenyon-059.pdf) | [10.5281/zenodo.25732156](https://doi.org/10.5281/zenodo.25732156) |
 | **K061** | Spectral continuity and a double point on a frozen boundary | Complete resolution | [✅ Yes](Question_Editions/kenyon-061/Kenyon061.zip) | [Paper](Question_Editions/kenyon-061/kenyon-061.pdf) | [10.5281/zenodo.25732171](https://doi.org/10.5281/zenodo.25732171) |
 | **K062** | Normal motion at a polymer contact and recovery from two measurements | Complete resolution | [✅ Yes](Question_Editions/kenyon-062/Kenyon062.zip) | [Paper](Question_Editions/kenyon-062/kenyon-062.pdf) | [10.5281/zenodo.25732178](https://doi.org/10.5281/zenodo.25732178) |
-| **K063** | Computing the angular volume of an individual polymer tree | Complete resolution | [✅ Yes](Question_Editions/kenyon-063/Kenyon063.zip) | [Paper](Question_Editions/kenyon-063/kenyon-063.pdf) | [10.5281/zenodo.25732186](https://doi.org/10.5281/zenodo.25732186) |
-| **K064** | Graph and Euclidean diameters of planar branched polymers | Complete resolution | [✅ Yes](Question_Editions/kenyon-064/Kenyon064.zip) | [Paper](Question_Editions/kenyon-064/kenyon-064.pdf) | [10.5281/zenodo.25732192](https://doi.org/10.5281/zenodo.25732192) |
 | **K066** | One-step construction of self-affine tilings with prescribed expansion | Complete resolution | [✅ Yes](Question_Editions/kenyon-066/Kenyon066.zip) | [Paper](Question_Editions/kenyon-066/kenyon-066.pdf) | [10.5281/zenodo.25732203](https://doi.org/10.5281/zenodo.25732203) |
 | **K067** | Real invariant three-planes and a Jordan obstruction for tile expansions | Complete resolution | [✅ Yes](Question_Editions/kenyon-067/Kenyon067.zip) | [Paper](Question_Editions/kenyon-067/kenyon-067.pdf) | [10.5281/zenodo.25732211](https://doi.org/10.5281/zenodo.25732211) |
 | **K068** | Scaling of the square-grid dimer height exponential | Complete resolution | [✅ Yes](Question_Editions/kenyon-068/Kenyon068.zip) | [Paper](Question_Editions/kenyon-068/kenyon-068.pdf) | [10.5281/zenodo.25732238](https://doi.org/10.5281/zenodo.25732238) |
@@ -332,4 +330,6 @@
 | **K314** | Deletion and contraction for rotor-routing actions | Complete resolution (via literature notes) | [✅ Yes](Career_Supplement/kenyon-314/Kenyon314.zip) | [Paper](Career_Supplement/kenyon-314/kenyon-314.pdf) | [10.5281/zenodo.25790955](https://doi.org/10.5281/zenodo.25790955) |
 | **K323** | The dimension spectrum of binary dyadic products | Complete resolution (via literature notes) | [✅ Yes](Career_Supplement/kenyon-323/Kenyon323.zip) | [Paper](Career_Supplement/kenyon-323/kenyon-323.pdf) | [10.5281/zenodo.25791026](https://doi.org/10.5281/zenodo.25791026) |
 | **K326** | Returns of periodic resistor networks in spectral coordinates | Complete resolution (via literature notes) | [✅ Yes](Career_Supplement/kenyon-326/Kenyon326.zip) | [Paper](Career_Supplement/kenyon-326/kenyon-326.pdf) | [10.5281/zenodo.25791039](https://doi.org/10.5281/zenodo.25791039) |
+| **K063** | Computing the angular volume of an individual polymer tree | Partial resolution | [Supporting statements](Question_Editions/kenyon-063/Kenyon063.zip) · [Scope correction](Question_Editions/Polymer_Questions_Correction.md#k063) | [Paper](Question_Editions/kenyon-063/kenyon-063.pdf) | [10.5281/zenodo.25732186](https://doi.org/10.5281/zenodo.25732186) |
+| **K064** | Graph and Euclidean diameters of planar branched polymers | Partial resolution | [Supporting statements](Question_Editions/kenyon-064/Kenyon064.zip) · [Scope correction](Question_Editions/Polymer_Questions_Correction.md#k064) | [Paper](Question_Editions/kenyon-064/kenyon-064.pdf) | [10.5281/zenodo.25732192](https://doi.org/10.5281/zenodo.25732192) |
 | **K115** | Square-ice tours, Gaussian locality and boundary forces | Partial resolution | [✅ Yes](Question_Editions/kenyon-115/Kenyon115.zip) | [Paper](Question_Editions/kenyon-115/kenyon-115.pdf) | [10.5281/zenodo.25790054](https://doi.org/10.5281/zenodo.25790054) |
