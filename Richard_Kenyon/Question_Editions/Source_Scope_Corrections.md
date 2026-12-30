@@ -303,3 +303,9 @@ Original Kenyon–Wilson Figure 6 asks Möbius invariance of the dense square-bo
 **Path and graph metric limits of uniform bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=24) · [Revised paper](kenyon-114/kenyon-114.pdf) · [Lean](kenyon-114/Kenyon114.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732499).
 
 KMSW §4.2 asks stronger uniform embedded-path convergence and a separate ordinary graph-metric GHPU convergence. The coarse conformal embedding transfer, based on the express Holden–Yu theorem, was independently reviewed. The original graph-metric candidate's local passage rigidity and extensive subsequent conditioning chain still lack complete independent proof review. Preserve both the supported conformal result and explicit unverified candidate for the stronger metric claim. Finite coupling, counting and comparison lemmas. No end-to-end formalization of the conformal or graph-metric scaling theorem.
+
+## K254
+
+**Algebraic relations among dimer and Ising energy correlations.** [Source](https://arxiv.org/pdf/1404.1354v2#page=2) · [Revised paper](kenyon-254/kenyon-254.pdf) · [Lean](kenyon-254/Kenyon254.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733303).
+
+Kenyon–Pemantle 1404.1354v2 p2 deliberately asks in what sense local identities exhaust relations. The fixed-graph toric support, universal dimer ideal with urban-renewal auxiliary charts, and Ising energy ideal via Pfaffian condensation answer the expressly stated algebraic interpretation. No assertion that physical Yang–Baxter moves suffice for arbitrary marked interior bonds. Supporting algebraic identities in the Lean archive; the full geometric and universal ideal construction is written.

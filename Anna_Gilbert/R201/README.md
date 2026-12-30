@@ -10,7 +10,7 @@ Faculty research matches: Anna C. Gilbert
 
 [Formal proof and mathematical evidence](frozen_reviewed/) · [Historical research archive](archived_research/) · [Supporting source documents](frozen_attachment/)
 
-**Original-question coverage:** Partial or pending review. Finite color/path count and mean estimates are verified; full random-graph asymptotic argument is not yet approved for release.
+**Original-question coverage:** Complete written candidate for Gilbert–Yim §6.1 qualitative logarithmic fatness in fixed and barely supercritical regimes. Source and written stochastic metric arguments independently reviewed without a concrete gap. Finite mean/count identities checked; no complete principal named real-probability Lean replay. Held from Zenodo under strict publication gate.
 
 Finite truncated colour/path count and mean inequalities independently replayed; new full written young-giant proof with weighted-tree moment bounds, anchor size-bias transfer and coarse colour net passed independent principal mathematical audit. Critical-window counterpoint uses prior measured-metric convergence; no complete new triangle-statistic distribution or end-to-end named real-probability Lean claim.
 

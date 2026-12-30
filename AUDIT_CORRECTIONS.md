@@ -7,6 +7,8 @@
 
 | Entry | Correction | GitHub revision | Zenodo |
 |---|---|---|---|
+| R201 | Source §6.1 qualitative logarithmic fatness answer internally supported in fixed and barely-supercritical regimes; named real-probability formalization not complete. | [Scope](Anna_Gilbert/R201/README.md) | Held; no DOI |
+| OMP-ALGORITHM5 | Exact nonconvergence counterexample retained, reclassified as related because the source does not pose a convergence conjecture. | [Research scope](Daniel_Spielman/OMP-ALGORITHM5/README.md) | Metadata correction pending |
 | R184 | Partial response to broader Problem 1; proposed isolated-peak subclaim retained; stale conflicting earlier family note corrected. | [Source-scope audit](Charles_Smart/R184/SOURCE_SCOPE_AUDIT.md) | Metadata correction pending |
 | R182 | Consolidated smooth existence example and previous finite stress and alignment theorem into both-clause written answer; full named real/PDE formalization not freshly replayed. | [Consolidated manuscript](Charles_Smart/R182/README.md) | Held; no DOI |
 | R202 | Complete affirmative smaller-than-cubic bound via Yim (2026), fresh supporting Lean and stronger weighted example, optimal exponent open. | [Revised manuscript and verification](Anna_Gilbert/R202/README.md) | Pending version |
