@@ -1,5 +1,7 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=27mm]{geometry}
 \usepackage[expansion=false]{microtype}
@@ -15,6 +17,7 @@ pdfsubject={Kenyon research questions, no. 137}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -43,7 +46,7 @@ pdfsubject={Kenyon research questions, no. 137}}
 
 \begin{abstract}
 
-The edge field at large multiplicity converges under the stated spatial hypotheses to weighted white noise projected off gradients and local constants. On tori we give every Fourier covariance. We include the boundary-degenerate Aztec diamond and a test criterion for nonuniform sequences. The extension to arbitrary connected periodic finite cells uses an effective tensor computed by eliminating the local cell potentials, with a matching variational limit on regular spatial domains.
+We give a general continuum variational framework for Gaussian multinomial edge fluctuations on arbitrary embedded weighted graph sequences with bounded normalized variance mass. A necessary-and-sufficient current-energy convergence criterion specifies the covariance of every spatial Gaussian limit. We evaluate this for regular periodic finite cells, the boundary-degenerate Aztec diamond, and arbitrary degeneration rates on cell-constant periodic tori by a finite exterior-minor formula. We also give connected simple short-edge graphs with identical limiting local marked data and all critical weights fixed at one third, but distinct explicitly computed spatial Gaussian fields. This is a complete written candidate for the source's unspecified scaling-limit question as a general characterization with evaluated cases and nonuniqueness, not a universal geometry-free limiting law. Independent specialist verification remains pending; the Lean archive checks supporting statements only.
 
 \end{abstract}
 
@@ -51,7 +54,7 @@ The edge field at large multiplicity converges under the stated spatial hypothes
 
 Continuum limit of Gaussian edge fluctuations~\cite{QuestionSource}.
 
-Multiplicity tends to infinity at each fixed graph before spatial scaling. The result covers arbitrary connected periodic finite cells with locally positive regular critical weights, but does not determine all possible limits for irregular or degenerating graph sequences. It is therefore a partial result toward the unrestricted source question. Elimination of the white-site multipliers leaves a quadratic energy of the black-site differences. Its limiting variational form specifies both the projection and the boundary condition. A separate compactness criterion treats sequences without a regular limiting energy.
+Multiplicity tends to infinity at each fixed graph before spatial scaling. The source does not prescribe the graph sequence, spatial geometry, boundary conditions or normalization. The original regular-environment formulas are retained, and Sections 5--8 extend the answer to an exact variational criterion for arbitrary embedded graph sequences, a fixed-positive-weight nonuniqueness obstruction and arbitrary cell-constant periodic degeneracy rates. Independent internal AI-assisted review checked the general criterion and the positive-weight example, with clarifications incorporated. Specialist verification remains pending, and the new continuum arguments are written proofs, not end-to-end Lean theorems. No priority claim or unique universal limit is asserted.
 
 \section{Continuum limit of the edge field}
 
@@ -225,13 +228,195 @@ This is the physical-current zero-mode variance per spatial cell. Every nonzero 
 The infimum in \eqref{eq:multicell} is the projection off the closure of the continuum gradient space in $L^2(C)$; this interpretation also covers a minimizing sequence when an actual potential need not attain the infimum. In the physical-current case the residual projected flux is $j=C(f-\nabla u)$ when a minimizer exists, and otherwise the same expression is defined from the projected limit of gradients. The normal equation is
 $\int_Rj\cdot\nabla v\,dX=0$ for every smooth $v$ up to the boundary (periodic in the torus case). In particular the divergence vanishes distributionally in the interior and the normal flux vanishes in the weak boundary sense. Boundedness of $C$ makes this integral continuous in the weighted energy norm. This is the correct free-boundary conclusion for fixed vertex constraints; it does not assert additional regularity of the flux.
 
-The multi-cell theorem covers arbitrary connected periodic finite cells, including spatially varying locally positive critical weights under the stated domain and density assumptions. Uncontrolled cracks, degenerate interior weights without compactness, and nonregular graph sequences may have other limits, as the previous abstract quadratic-form criterion indicates. The multi-cell extension is a written proof; the existing Lean checks of elementary projection, elimination and Fourier algebra do not establish the full convergence theorem.
+The multi-cell theorem covers arbitrary connected periodic finite cells, including spatially varying locally positive critical weights under the stated domain and density assumptions. Uncontrolled cracks, degenerate interior weights without compactness, and nonregular graph sequences may have other limits; Sections 5--8 supply a general variational criterion and explicit further cases. The multi-cell extension is a written proof; the existing Lean checks of elementary projection, elimination and Fourier algebra do not establish the full convergence theorem.
+
+\section{A general continuum current-energy characterization}
+
+Question 10.3 does not specify a spatial sequence, an observation geometry, or a normalization. The following result gives a general necessary-and-sufficient variational characterization under bounded normalized variance mass; the periodic formulas above are explicit evaluations in regular environments. In particular the question does not select a single universal limiting law.
+
+Let $K$ be a compact metric space of edge-location and type marks, $z_e\in K$ the marks on a finite graph at size $n$, $p_e>0$ the fixed-graph critical Gaussian weights (forced-zero edges are omitted), and $c_n>0$ a prescribed test normalization. Write $D_n$ for the signed incidence constraint, from edge currents to vertices. Put
+\[
+ Z_n(F)=c_n\sum_e F(z_e)Y_e,\qquad
+ \mu_n=c_n^2\sum_e p_e\delta_{z_e},\qquad
+ \sup_n\mu_n(K)<\infty.
+\]
+At fixed graph the Gaussian input used in Section 1 says that $Y$ is the Gaussian on $\ker D_n$ with precision $\sum_e Y_e^2/p_e$. If $P=\operatorname{diag}p_e$, its test variance is the squared norm of the projection of $c_nP^{1/2}F$ onto $\ker(D_nP^{1/2})$. Completing the square on this subspace proves both exact forms
+\[
+\begin{split}
+ Q_n(F)&=c_n^2\inf_\lambda\sum_e p_e
+      [F(z_e)-(D_n^{\mathsf T}\lambda)_e]^2\\
+ &=c_n^2\sup_{y\in\ker D_n}
+    \left[2\sum_e F(z_e)y_e-\sum_e y_e^2/p_e\right].
+\end{split} \tag{10}
+\]
+Both hold for disconnected graphs and arbitrary vertex multiplicities in the fixed-graph Gaussian theorem.
+
+Pass, if necessary, to a subsequence on which $\mu_n$ converges weakly to a finite measure $\mu$. Such subsequences exist on compact metric $K$. Since $0\le Q_n(F)\le\int F^2\,d\mu_n$, the square-root seminorms of $Q_n$ are uniformly Lipschitz in supremum norm. Separability of $C(K)$ and diagonal selection on a countable rational dense space show that every subsequence has a further subsequence with all continuous test variances convergent. Polarization gives the mixed covariances; the Gaussian characteristic functions give finite-test convergence, and prove the converse. The limit is represented by a bounded positive self-adjoint contraction $B$ on $L^2(\mu)$:
+\[
+ Q(F)=\langle F,BF\rangle_{L^2(\mu)},\qquad 0\preceq B\preceq I.
+\]
+Indeed the positive polarized form is bounded by the product of the two $L^2(\mu)$ norms, so extends by density and Riesz representation.
+
+For a compact spatial subset of an enclosing $d$-dimensional torus, with finitely many edge types, take the corresponding finite direct sum of Sobolev spaces. Regard $Z_n=c_n\sum_e Y_e\delta_{z_e}$ as a random distribution. For $s>d/2$, choose $d/2<s'<s$. The unprojected bound for every Fourier test gives uniformly bounded $\mathbb E\|Z_n\|_{H^{-s'}}^2$. Compact inclusion proves tightness in $H^{-s}$. Hence convergence of the covariance tests is necessary and sufficient for convergence of the random distributions there, and every limit is Gaussian. For abstract compact mark spaces the continuous-test statement above does not require a choice of Sobolev structure.
+
+\subsection{Exact variational criterion}
+
+In the spatial setting, fix $s>d/2$ and let $\mathcal H=H^{-s}$ with dual $H^s$. For $D_ny=0$ introduce the normalized current measure
+\[
+ \nu_n(y)=c_n^2\sum_e y_e\delta_{z_e},\qquad
+ E_n(\nu)=\inf_{\substack{D_ny=0\\\nu_n(y)=\nu}}c_n^2\sum_e y_e^2/p_e,
+\]
+where an empty infimum is $+\infty$. Colliding edge marks cause no difficulty. This is a proper nonnegative lower semicontinuous convex extended quadratic form, by least-norm quotient in the finite-dimensional weighted Hilbert space. Equation (10) says exactly
+\[
+ Q_n(F)=\sup_{\nu\in\mathcal H}\{2\langle F,\nu\rangle-E_n(\nu)\}.\tag{11}
+\]
+Cauchy--Schwarz gives $\|\nu\|_{\rm TV}^2\le \mu_n(K)E_n(\nu)$ for every finite-energy current. Bounded total variation sets are relatively compact in $H^{-s}$: all Fourier coefficients are uniformly bounded and the squared weighted tails are uniformly summable. Thus the $E_n$ are equicoercive with common compact sublevel containers. Completing the square edgewise, without using the constraints, also gives
+\[
+ E_n(\nu)\ge 2\langle F,\nu\rangle-\int F^2\,d\mu_n.\tag{12}
+\]
+
+\begin{theorem}[General graph-sequence criterion]
+For sequences as above, every subsequence admits a further subsequence for which $E_n$ converges in the strong $\Gamma$ sense, equivalently in the Mosco sense on $\mathcal H$, to a proper lower semicontinuous convex extended quadratic form $E$. Here strong $\Gamma$ convergence means the liminf inequality along every strongly converging sequence and existence of a strongly converging recovery sequence at every point; Mosco convergence strengthens the liminf to weak convergence. The following are equivalent:
+\begin{enumerate}
+\item The current energies $E_n$ converge in this sense to a single $E$.
+\item The test covariances converge on every smooth test, or equivalently on a fixed countable rational uniformly dense test space.
+\item The corresponding Gaussian random distributions converge in law in $H^{-s}$.
+\end{enumerate}
+The limiting covariance is precisely $Q(F)=\sup_\nu(2\langle F,\nu\rangle-E(\nu))$. When $\mu_n\Rightarrow\mu$, any finite-energy $\nu$ has the form $f\mu$ with $f\in L^2(\mu)$, and
+\[
+ E(f\mu)=\|B^{-1/2}f\|_{L^2(\mu)}^2
+\]
+on $\operatorname{ran}B^{1/2}$, with the inverse on the orthogonal complement of $\ker B$, and is infinite off this domain, where $B$ represents $Q$ as above.
+\end{theorem}
+
+\begin{proof}
+For completeness, sequential $\Gamma$ compactness follows by a diagonal extraction on a countable base of open balls in the separable Hilbert space: choose a subsequence on which the infima of $E_n$ on each base ball converge in $[0,\infty]$. Define $E(\nu)$ as the supremum of the limiting infima over balls containing $\nu$. Eventual membership in every such ball proves the liminf inequality. At a point of finite $E$, take shrinking base balls containing it and choose approximate minimizers along a sufficiently slow diagonal schedule to obtain recovery; where $E=\infty$ recovery is vacuous. The same base formula gives lower semicontinuity. Equicoercivity and recovery give compact sublevels and $E(0)=0$.
+
+Combining recovery sequences with fixed coefficients gives convexity. Scaling recovery sequences for $\nu$ and for $a\nu$ in opposite directions gives $E(a\nu)=a^2E(\nu)$ for $a\ne0$. The finite parallelogram identity, applied to recovery sequences for $\nu,\eta$, gives
+\[
+ E(\nu+\eta)+E(\nu-\eta)\le2E(\nu)+2E(\eta).
+\]
+Recovery instead for $\nu+\eta,\nu-\eta$ and taking half-sum and half-difference gives the reverse inequality. The finite domain is linear by convexity and homogeneity; hence $E$ is an extended quadratic form. Equicoercivity upgrades the strong liminf to the weak one: a weakly converging sequence of bounded energy has a strongly convergent subsubsequence along its liminf, with the same limit. Recovery is already strong.
+
+Take (12) along recovery and use $\mu_n\Rightarrow\mu$. Its supremum over smooth $F$ is $\|d\nu/d\mu\|_{L^2(\mu)}^2$, interpreted as infinity if there is no $L^2$ density. To see this, a finite supremum bounds the test functional by a constant times its $L^2(\mu)$ norm by optimizing over scalar multiplication. Smooth tests are dense in $L^2(\mu)$ on the enclosing torus, so Riesz represents $\nu=f\mu$; completing the square and density give the claimed supremum.
+
+For $F\in H^s$ the supremum in (11) can be restricted to a uniformly bounded energy sublevel by
+$2\langle F,\nu\rangle\le2\|F\|_\infty\sqrt{CE_n(\nu)}$ and the zero competitor. For near-maximizers equicoercivity and the liminf inequality give the upper bound on (11); recovery for each finite-energy $\nu$ gives the lower bound. Thus $\Gamma$ convergence implies the stated dual convergence. Conversely covariance convergence on smooth tests extends to all $H^s$ tests by Sobolev embedding and the uniform supremum-norm Lipschitz bound. Any two $\Gamma$ cluster forms then have the same dual and are equal by Fenchel--Moreau on $\mathcal H$: $E(\nu)=\sup_F(2\langle F,\nu\rangle-Q(F))$. The subsequence compactness just proved implies convergence of the entire sequence to that unique cluster form. For instance, any failing liminf subsequence has a further cluster giving the required liminf, and recovery follows by the same shrinking-base-ball argument on infima, since every subsequence has the same cluster form. This proves equivalence of the energy and covariance criteria; the Gaussian discussion above gives the distributional equivalence.
+
+Finally finiteness of the dual supremum
+$\sup_g(2\langle g,f\rangle-\|B^{1/2}g\|^2)$
+is equivalent to continuity of $g\mapsto\langle g,f\rangle$ in the seminorm $\|B^{1/2}g\|$. By Riesz on the closure of the range of $B^{1/2}$ this is equivalent to $f=B^{1/2}h$ for some $h\perp\ker B$, and the supremum equals $\|h\|^2$ by density of that range. This proves the last formula.
+\end{proof}
+
+This criterion determines the limiting law through explicit liminf and recovery problems for finite graph current energies, not by assuming a limit of the Gaussian processes. It does not assert that the limiting variance measure, a rooted local graph law, or a collection of microscopic edge probabilities determines these effective energies. The following counterexample makes this distinction even with fixed positive weights.
+
+\section{Exact nonuniqueness under fixed positive weights and short edges}
+
+Take $n=k^2$ cells on the circle at $x_i=i/n$, with two white and two black vertices $w_i^s,b_i^s$, $s=1,2$. There are six edge types per cell:
+\[
+ d_s:w_i^s b_i^s,\qquad
+ c_s:w_i^s b_i^{3-s},\qquad
+ m_s:w_i^s b_{\pi(i)}^s,\quad s=1,2.
+\]
+Every critical weight is exactly $1/3$ (vertex sums are one, as for the critical gauge of constant original activities). In graph A, $\pi(i)=i+1$ modulo $n$. In graph B, divide the cells into $k$ successive blocks of $k$ cells and cycle forward within each block. In B, between consecutive blocks swap the two cross edges $c_1$ at the last cell $i$ of the first and first cell $j$ of the next: replace $w_i^1b_i^2,w_j^1b_j^2$ by $w_i^1b_j^2,w_j^1b_i^2$. Do not swap between final and first blocks. For $k\ge3$ modified cells are distinct. Both graphs are simple, connected and 3-regular bipartite. Inside any B block the two minus/diagonal cycles are connected by the unchanged $c_2$ edges, and swaps connect consecutive blocks. Every edge length in the spatial circle tends to zero (at most $k/n$ up to vanishing within-cell offsets).
+
+Only $O(k)$ edges differ between A and B. In a fixed-radius rooted neighborhood the probability of seeing a changed endpoint is $O_R(k/n)$, since degrees are bounded. The limiting rooted local laws, including labels, weights and microscopic cell displacements, are the same. The normalized edge-type and white-location measures are exactly equal, and marking both endpoint locations also changes only a vanishing fraction. All weights stay fixed and positive.
+
+Let $D_0$ be the cell \emph{gradient} (edge-by-vertex) matrix of the unmodified graph as in Section 4, let $W=I/3$, and $P_0$ be the weighted orthogonal projection off its range. The offset column is $A_0=(0,0,0,0,1,1)^{\mathsf T}$ in the order diagonal, cross, minus. Its projection $v=P_0A_0$ equals $-1/3$ on the four plus edges and $2/3$ on the two minus edges: subtract the type-gradient with white height zero and black height $1/3$. Direct vertex-sum checking gives $D_0^{\mathsf T}Wv=0$. Therefore $C=\|v\|_W^2=4/9$.
+
+Graph A is a constant periodic graph. Its full field limit is given by the earlier theorem. For an independent direct check, at a fixed nonzero frequency with $\theta=2\pi k/n$ (here $k$ in the frequency is independent of the block size), the within-cell plus edges force any left null vector of the incidence to be constant across its four vertex types in the oriented convention, while the minus phase $e^{i\theta}\ne1$ forces this constant to vanish. Hence the incidence rank is four. Summing cell vertex constraints gives $(1-e^{\pm i\theta})\sum_s y_{m_s}=0$ for every mode flow, with the sign depending on Fourier convention. As $n\to\infty$ the two-dimensional mode kernels therefore tend to the two-dimensional subspace $\ker D_0^{\mathsf T}\cap\{\sum_s y_{m_s}=0\}$ (the zero-frequency cell kernel has dimension three, and the added constraint is independent by $v$). Dimension and compactness of the Grassmannian justify equality, not just containment. In the weighted test space this is the additional projection off $v$ at nonzero frequencies. If $r=P_0F$, $a(x)=\langle r(x),v\rangle_W$,
+\[
+ V_{\mathrm A}(F)=\int\|r\|_W^2-
+        \frac1C\int\left(a-\int a\right)^2 .
+\]
+In particular summing both types' white and black constraints at adjacent spatial cells also shows directly that the aggregate minus flow is constant in A.
+
+Graph B, by contrast, has the exact full field limit
+\[
+ V_{\mathrm B}(F)=\int\|P_0F(x)\|_W^2\,dx .
+\]
+To prove it, first replace smooth $F$ by block-constant values $F_j$; the square-root variance error tends to zero by the unprojected bound, since block diameter is $1/k$. Write $r_j=P_0F_j$. For an upper bound use a bounded cell corrector $\chi_j$ with $D_0\chi_j=F_j-r_j$, given by the fixed cell weighted least-squares solution. Give each vertex in its block the indicated type potential. On every unchanged edge the residual is $r_j$. The $O(k)$ modified cross edges have uniformly bounded residuals, hence cost $o(1)$ after normalization $1/n$. This yields the stated integral as a limsup.
+
+For a lower bound use the dual current formula (10). Start with the cell-constant flow $y=Wr_j$ at each cell of block $j$ on the unmodified block graph. It satisfies every constraint because $D_0^{\mathsf T}Wr_j=0$ and both incoming and outgoing minus flows are constant by subindex inside each block. At each cell touched by a cross swap, set both cross flows to zero and each diagonal plus flow to the negative of its corresponding minus flow. Leave the minus flows unchanged. Both white and black sums are now zero at these cells, and the actual swapped edges have zero current. Thus the flow is feasible on the connected B graph. Only $O(k)$ entries change by bounded amounts, so the dual objective differs from the original per-cell sum by $O(k)/n=o(1)$. The original per-cell dual value is $\|r_j\|_W^2$, using the orthogonality of $Wr_j$ to the incidence gradients. This gives the matching lower bound.
+
+Polarization and tightness prove full field convergence in both cases. In particular the minus-only test $F=A_0f$ has variance $C(\int f)^2$ in A and $C\int f^2$ in B. For $f(x)=\cos(2\pi x)$ the former is zero (indeed the finite observation vanishes) and the latter is $2/9$. Thus even fixed positive critical weights, connected graphs, short physical edges, identical local marked laws and identical limiting edge measures do not determine the scaling process. Actual macroscopic connectivity information is needed.
+
+\section{All degeneration rates on cell-constant periodic tori}
+
+Keep the fixed finite periodic cell graph of Section 4 but allow arbitrary bounded nonnegative cell-constant weights $p_{n,e}$ varying with $n$, including weights tending to zero at arbitrary rates. Forced-zero types are omitted. Along any subsequence, pass further so its positive support $S=\{e:p_{n,e}>0\}$ is fixed and $p_{n,e}\to p_{*,e}$ (which may vanish on $S$). For each fixed frequency $k\in\mathbb Z^d$, write $t=1/n$ and take the analytic block on rows $S$,
+\[
+ (D_k(t)\chi)_e=e^{2\pi i t k\cdot a_e}\chi_{b_e}-\chi_{w_e},\qquad
+ M_{n,k}=W_n^{1/2}D_k(1/n).
+\]
+The exact mode variance is $\|(I-P_{n,k})W_n^{1/2}F\|^2$, where $P_{n,k}$ is the ordinary Hermitian projection onto the range of $M_{n,k}$ and $W_n=\operatorname{diag}(p_{n,e})_{e\in S}$. This follows by the same finite Fourier decomposition, without ellipticity.
+
+The analytic matrix $D_k(t)$ has an eventual constant rank $r_k$: select its largest nonidentically-zero analytic minor, which is nonzero for sufficiently small positive $t$, while all larger minors vanish identically. At $k=0$ the matrix is constant. Select the corresponding independent columns $J_k$, which span its range for all large $n$; positive diagonal weighting preserves rank. If $r_k=0$ the projection vanishes.
+
+For each $r_k$-element row set $I$, expand its minor in those columns:
+\[
+ \det D_k(t)[I,J_k]=c_{I,k}t^{m_{I,k}}+O(t^{m_{I,k}+1}),
+\]
+or ignore the identically-zero minor. Here $c_{I,k}\ne0$ and $m_{I,k}$ is a nonnegative integer. The normalized exterior (Pl\"ucker) vector of the weighted column space has coordinates proportional to these minors times $\prod_{e\in I}\sqrt{p_{n,e}}$. In particular it differs by $o(1)$ in Euclidean norm from the vector of coordinates
+\[
+ \omega_{n,I,k}=\frac{c_{I,k}}{|c_{I,k}|}\sqrt{b_{n,I,k}},\quad
+ b_{n,I,k}=\frac{|c_{I,k}|^2 n^{-2m_{I,k}}\prod_{e\in I}p_{n,e}}
+                 {\sum_L |c_{L,k}|^2 n^{-2m_{L,k}}\prod_{e\in L}p_{n,e}} .
+\]
+The relative analytic error is $O(1/n)$ separately for each of the finitely many nonzero minors, regardless of the rates of $p_{n,e}$; hence the norm of the total weighted error is $O(1/n)$ times the leading norm, and normalization preserves convergence. This gives explicit simplex-valued ratios at each frequency.
+
+An orthogonal projection is determined continuously by its normalized exterior vector: if $\omega=u_1\wedge\cdots\wedge u_r$ up to phase for an orthonormal frame, then
+\[
+ P_{ij}=\sum_{R:\,|R|=r-1}\omega_{i,R}\overline{\omega_{j,R}},
+\]
+where $i,R$ denotes the signed exterior coordinate with $i$ prefixed and repeated indices yield zero. Expanding the orthonormal wedge gives the sum $\sum_a u_a(i)\overline{u_a(j)}$, proving the formula. Unit decomposable wedges form a compact set as images of orthonormal frames, so the same formula holds for their limits.
+
+For a fixed sequence the set of possible field limits is now specified exactly by the joint cluster points of the explicit simplex ratios $b_{n,I,k}$, the limiting weights, and finitely many support patterns. For each such cluster, diagonal selection over the countable frequencies gives the limiting projections $P_k$ by the exterior-coordinate formula, and limiting covariance $\|(I-P_k)W_*^{1/2}F\|^2$ at mode $k$. Every cluster is realized along its defining subsequence. Conversely every convergent field subsequence has a further ratio-convergent subsequence yielding that same law. The ratios need not be identifiable from the law when some test weights vanish. Distinct Fourier blocks are orthogonal, with the usual conjugate symmetry for real fields. Fourier approximation via the unprojected bound and the negative Sobolev tightness proved above establish full field convergence for each joint cluster. This is an exact finite-matrix degeneration-rate classification on cell-constant periodic tori, not an assumption of limiting positive weights.
+
+For example, in graph A of Section 6 let the two diagonal and two minus weights be $q=s=(1-\epsilon_n)/2$, and the two cross weights $\epsilon_n$, where $\epsilon_n>0$ tends to zero. The sums are one at every vertex. Use the antisymmetric minus test with components $F,-F$ at a fixed Fourier frequency $k$ and all plus tests zero. Exchange symmetry of the vertex types allows restriction to antisymmetric potentials $(w,-w)$ and $(b,-b)$. Put $a=b-w$, $c=b+w$, $u=(e^{2\pi i k/n}+1)/2$, $v=(e^{2\pi i k/n}-1)/2$. The exact mode variance is
+\[
+2\min_{a,c}\{q|a|^2+\epsilon_n|c|^2+s|F-ua-vc|^2\}
+=\frac{2s|F|^2}{1+s(|u|^2/q+|v|^2/\epsilon_n)} .
+\]
+The squared norm of the functional $ua+vc$ for the weighted two-variable inner product is $|u|^2/q+|v|^2/\epsilon_n$, giving the minimum by a scalar completion of the square. For $k\ne0$, if $n^2\epsilon_n\to\lambda\in[0,\infty]$, its limit is
+\[
+ \frac{2\lambda}{4\lambda+\pi^2k^2}|F|^2
+\]
+(with coefficients zero and $1/2$ at zero and infinity respectively), because $|v|^2=\sin^2(\pi k/n)\sim\pi^2k^2/n^2$. At zero frequency the coefficient tends to $1/2$ for all rates. Hence identical limiting degenerate critical weights can give a continuum family of crossover covariances. Simply setting vanishing edges to zero before taking the spatial limit can be incorrect.
+
+Together the arbitrary-sequence criterion, the evaluated regular and singular periodic limits, and the fixed-positive-weight obstruction give a general framework for the source's unspecified scaling-limit question. They do not infer a universal spatial geometry, characterize every possible realizable continuum tensor from local data, or assert a unique limit for arbitrary sequences.
+
+\section{An intrinsic Hilbert-space criterion without a raw variance-mass bound}
+
+The bound on $\mu_n(K)$ is a convenient sufficient condition, not necessary for an arbitrary normalization. There is also an exact tightness criterion in a specified spatial Hilbert space $\mathcal H=H^{-s}$, $s>d/2$. Let $\mathcal K_n$ be the (finite-rank, positive) covariance operator of $Z_n$ on $\mathcal H$, and let $\Pi_m$ project onto the first $m$ members of any fixed complete orthonormal basis. The centered Gaussian laws on $\mathcal H$ are tight if and only if
+\[
+ \sup_n\operatorname{tr}\mathcal K_n<\infty,\qquad
+ \lim_{m\to\infty}\sup_n
+  \operatorname{tr}((I-\Pi_m)\mathcal K_n)=0 .\tag{13}
+\]
+Indeed for any centered Gaussian vector $U$ in a Hilbert space,
+$\mathbb E\|U\|^4\le3(\mathbb E\|U\|^2)^2$, by diagonalizing its covariance and using the scalar Gaussian fourth moments. Paley--Zygmund gives
+$\mathbb P(\|U\|^2\ge\mathbb E\|U\|^2/2)\ge1/12$ when its mean squared norm is nonzero. Tightness bounds the total norm in probability, implying the first condition by this inequality. On any compact set, the high-mode norm $\|(I-\Pi_m)x\|$ tends uniformly to zero; tightness and the same inequality applied to $(I-\Pi_m)Z_n$ then imply the second condition. Conversely Markov's inequality and (13) give uniformly high probability of a common bounded norm and of tail norms at a sequence $m_j\to\infty$ bounded by numbers tending to zero, with a summable allocation of exceptional probabilities. The resulting closed norm-and-tail constrained set is compact, by finite-dimensional approximation. This proves tightness.
+
+The energy criterion also applies in this intrinsic setting. Write $Z_n=T_ng_n$ where $g_n$ is standard Gaussian on the finite-dimensional Euclidean subspace $\ker(D_nP_n^{1/2})$, $P_n=\operatorname{diag}p_e$, and $T_ng=c_n\sum_e (P_n^{1/2}g)_e\delta_{z_e}$. Then $\mathcal K_n=T_nT_n^*$ and the same current energy is
+\[
+ E_n(\nu)=\inf\{\|g\|^2:T_ng=\nu,\ 
+                  g\in\ker(D_nP_n^{1/2})\}.
+\]
+Indeed substitute $g=c_nP_n^{-1/2}y$ in the current definition in Section 5. On an energy sublevel, $\|\nu\|^2\le E_n(\nu)\operatorname{tr}\mathcal K_n$ and
+\[
+ \|(I-\Pi_m)\nu\|^2\le
+ E_n(\nu)\operatorname{tr}((I-\Pi_m)\mathcal K_n).
+\]
+Thus (13) gives equicoercivity of the same current energies in $\mathcal H$, without a bound on the raw variance mass. The diagonal $\Gamma$ compactness and quadratic-limit proof in Section 5 use only this equicoercivity. The dual convergence proof uses instead
+$|\langle F,\nu\rangle|\le\|F\|_{\mathcal H^*}
+\sqrt{E_n(\nu)\operatorname{tr}\mathcal K_n}$,
+so near-maximizers are uniformly bounded in energy at each fixed test. The same Fenchel--Moreau uniqueness argument applies. Conversely under tightness, covariance convergence on a countable norm-dense space of linear tests implies convergence on all linear tests by the uniform trace bound. This is equivalent to convergence of the tight Gaussian laws. Thus under (13) the necessary-and-sufficient $\Gamma$/Mosco and covariance characterization remains valid for arbitrary normalizations even without $\mu_n$ bounded; the additional $L^2(\mu)$ density formula requires the finite limiting measure hypothesis of Section 5. The raw mass bound is an easy sufficient corollary of (13) by the Fourier estimates above, and is not necessary (for example a graph with trivial cycle space has identically zero fluctuations regardless of that mass).
 
 \subsection*{Reproducible source identification}
 
 {\raggedright \texttt{Scale137.separate}, \texttt{Scale137.pairwise} and \texttt{Scale137.frequency} verify local elimination and the Fourier calculation. \texttt{Scale137.aztec} checks the tensor of the example. The discrete Gaussian input and the compactness and Sobolev convergence arguments are in the text. The new multivertex-cell extension, including the Bloch range limit, local correctors, continuum recovery and lower bound, is an written proof, not a fresh end-to-end Lean theorem.\par}
 
-The accompanying \texttt{Kenyon137.zip} contains the original Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements. The separate \texttt{K137\_CellProjection\_Fresh\_Lean.zip} contains the newly checked finite rational example and its verification receipts. Neither archive establishes an end-to-end formal continuum limit.
+The accompanying \texttt{Kenyon137.zip} contains the original Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements. The separate \texttt{K137\_CellProjection\_Fresh\_Lean.zip} contains the newly checked finite rational example and its verification receipts. Neither archive establishes an end-to-end formal continuum limit. The arbitrary-sequence energy criterion, uniform-weight obstruction, arbitrary-rate periodic classification and intrinsic tightness criterion are written proofs and are not claimed to be in either Lean archive.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}

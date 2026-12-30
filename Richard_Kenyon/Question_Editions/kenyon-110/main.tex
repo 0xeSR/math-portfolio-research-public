@@ -46,13 +46,13 @@ pdfsubject={Kenyon research questions, no. 110}}
 
 \begin{abstract}
 
-For every feasible pair of densities of $12$ and $123$ we express the maximum entropy and all maximizing distribution functions by explicit scalar limits of finite sums. Selection uses iterated directional limits without equality comparisons of limiting values. Near the uniform permuton the unique maximizer is analytic and we give the cubic entropy expansion.
+For every feasible pair of densities of $12$ and $123$ we express the maximum entropy and all maximizing distribution functions by explicit scalar limits of finite sums. Selection uses iterated directional limits without equality comparisons of limiting values. Near the uniform permuton the unique maximizer is analytic and we give the cubic entropy expansion. A new global written proof candidate proves all interior constrained maximizing densities strictly positive and jointly real-analytic, local subanalyticity and generic analyticity of the entropy, and terminating certified two-sided value computation and exact-feasible near-optimal constructions. An explicit analytic phase classification remains open.
 
 \end{abstract}
 
 \section*{Question and result}
 
-\paragraph{Scope of the entropy formula.} The global result is an exact representation by nested limits of finite sums, without a general finite-time convergence or error bound. The local analytic uniqueness and cubic expansion at the uniform permuton give a separate genuine explicit result. The original source notes that the maximizing permutons and entropy function are not known explicitly. The nested-limit representation does not supply global closed analytic formulas or identify every phase in the feasible region. We distinguish this rigorous global characterization and local solution from a complete explicit global analytical classification. The Lean statements verify the listed finite and local algebraic steps.
+\paragraph{Scope of the entropy formula.} The first global formula uses nested finite sums. The new last section and detailed proof appendices give an internally reviewed complete written candidate for global interior spatial analyticity, structural regularity and certified numerical computation of the optimal entropy and exact-feasible near-optimizers. Closed analytic branch formulas, uniqueness and transition classification remain open. The previous Lean archive checks supporting finite and local identities, not the full global analytic result.
 
 Explicit entropy and maximizing permutons for prescribed 12 and 123 densities~\cite{QuestionSource}.
 
@@ -203,6 +203,40 @@ The second-order entropy term is $-\|z_1\|_2^2/2$. The third is
    =9aQ_2+400b(Q_3-3Q_2/4)+\tfrac16\int z_1^3.
 \]
 Substitution proves the expansion. Negative definiteness of the quadratic part and continuity of the Hessian give strict concavity after reducing the neighborhood. \qed
+
+\section{Global interior analyticity and certified entropy computation}
+
+The preceding nested-limit formula did not guarantee a finite-time error bound. We now give a global structural and constructive result for every interior pair of pattern densities, not just canonical optimizers or a neighborhood of the uniform permuton. The proof appendices following the article contain all detailed analytic and algorithmic arguments; their scope is distinguished from the earlier Lean archive.
+
+\begin{theorem}[Global written proof candidate]
+Let $(\alpha,\beta)$ be any interior feasible pair of increasing two- and three-pattern densities. Every maximizing permuton for the constrained entropy admits a strictly positive jointly real-analytic density on a neighborhood of the closed square. Its projected gradients of the two constraints are independent; it has finite stationarity multipliers, without requiring global canonical maximality. The optimal entropy $S(\alpha,\beta)$ is continuous, locally subanalytic, locally semiconvex and real-analytic on an open dense subset of the interior. On sufficiently small neighborhoods of each interior pair, the maximizing densities are uniformly positive and bounded and their multipliers bounded. The stationary solutions containing all nearby maximizers lie in finitely many finite-dimensional analytic parameter charts.
+
+For computable interior $(\alpha,\beta)$, the entropy is a computable real: a certified upper/lower procedure terminates at every requested positive rational accuracy. It also yields an exactly feasible computable step permuton within that entropy accuracy of the optimum. The entire compact optimizer set is described by explicit finite outer approximations with exact limiting intersection. No computable Hausdorff error modulus, exact selection of every optimizer, or elementary closed analytic phase formula is claimed.
+\end{theorem}
+
+The central new ingredients are summarized here; the full appended arguments give the precise supporting-vector, Hessian, inverse-function and convergence steps.
+
+For an absolutely continuous permuton $f$, let $F(x,y)$ be its cumulative mass on the lower-left rectangle and $R_+(x,y)=1-x-y+F(x,y)$. Write $I=F+R_+$, and let $W(z,z')$ indicate comparable pairs. The first variations $G_2,G_3$ of the increasing-pattern densities satisfy
+\[
+ G_2=2I,\quad G_3\le 3I^2,\qquad
+ (G_2)_{xy}=4f,\quad
+ (G_3)_{xy}=6(2If-F_x-F_y+2F_xF_y).
+\]
+The derivatives here are distributional. The kernels are continuous and Lipschitz in the distinguished coordinates by uniform marginal laws.
+
+A finite-entropy maximizer exists at every interior point: the continuous parameter-triangle construction in \cite[Theorem 15]{KKRW} traces the feasible-region boundary with winding one. Smooth all its permutons by fine cell averaging. The pattern errors are uniformly small, so the degree argument still realizes the exact fixed interior point by a bounded density.
+
+Insert bounded densities with small positive weights; after applying the two marginal CDFs both pattern densities are unchanged and entropy does not decrease. If the insertion direction hull contains zero in its interior, one can make an exact pattern-preserving perturbation adding $\varepsilon$ uniform mass at only $O(\varepsilon)$ other entropy cost. The gain on any zero set of positive area is of order $\varepsilon\log(1/\varepsilon)$, excluding such zeros.
+
+If the hull has a supporting line, take a nonzero $P=aG_2+bG_3$ with $P\le M$ everywhere and equality on the positive support of $f$. The displayed mixed derivatives imply $P_{xy}=0$ almost everywhere on that support. If $b>0$, submodularity forces comparable pairs of maximum points to have maximum cross corners. This produces maximum points approaching the incomparable corner with $I>0$ tending to zero, contradicting $G_3\le3I^2$ and $a<0$. The case $b=0$ is excluded by corner values. The remaining $b<0$ case has a subset of positive support where $a+3b I<0$. In two tiny totally comparable subsquares within a density-point square, put an equal positive and negative signed mass. The quadratic comparability form tends to $-1$. Consequently the normal Hessian coefficient for $aT_2+bT_3$ is strictly positive. Subtracting an $O(h)$ tangential correction yields vanishing first variations exactly, preserving that quadratic sign. A two-sided exact-feasible curve using a positive mixture of order $t^2$ establishes vanishing linear entropy derivative in this direction. Then a perturbation of size $t=O(\sqrt{\varepsilon})$ repairs the negative normal displacement of newly added uniform mass at $O(\varepsilon)$ entropy cost. The same zero-set entropy gain rules out zeros in this case as well.
+
+At every positive optimizer the two double-centered gradients have full rank: a proportional mixed-derivative identity would force $I$ bounded away from zero, contradicting its value at an incomparable corner. Supported four-corner perturbations give finite multipliers via the ordinary implicit function theorem, and the stationarity equation factors the density into positive marginal scalings times $\exp(uG_2+vG_3)$. The finite Volterra polynomial Banach ODE for ordered integrations gives separate spatial holomorphy with uniform bounds; double Chebyshev expansion gives joint holomorphy. This argument even applies to general finite canonical pattern collections, not only to the two increasing patterns.
+
+Nearby maximizing pairs are compact in continuous density and multiplier topology by continuity of the value, relative entropy convergence, the rank-two tests and the normalized factorization. The derivative of the projected stationarity equation is an invertible centered multiplication operator plus compact integral operators. Analytic range elimination gives finite-dimensional charts by Lyapunov--Schmidt reduction. A finite compact cover of the nearby maximizing densities suffices: maximizing the analytic entropy over those compact chart boxes with exact pattern constraints recovers the true value, proving local subanalyticity and the open dense analytic locus. Uniform local constraint corrections give semiconvexity and the exact right directional derivative as the maximum of minus the optimizing multiplier covectors evaluated at the direction. Differentiability is equivalent to agreement of those multiplier pairs; uniqueness of density is not implied.
+
+Finally upper certificates enumerate rational histograms with exact marginals and retained approximate pattern values. Entropy concavity plus certified rounding gives rigorous upper bounds converging to $S$. Lower certificates enumerate positive rational histograms and perturbation mixtures, verifying by a two-coordinate interval contraction that there is an exact root of the constraint equations. At an analytic positive optimizer rank and positive insertion span guarantee arbitrarily accurate successful certificates, so the two bounds eventually meet any target accuracy. Detailed proofs and the effective outer description are in the computation appendix.
+
+The new assertions establish the analytic-density phenomenon reported in \cite[Section 9]{KKRW} and replace the earlier uncontrolled limits by terminating certified value/near-optimizer computation on the entire feasible interior. They do not classify all phase transitions, multiplier degeneracies or exact maximizing branches in elementary functions. The main mathematical proofs have passed separate internal adversarial review; specialist checking and end-to-end Lean verification remain pending.
 
 \subsection*{Reproducible source identification}
 

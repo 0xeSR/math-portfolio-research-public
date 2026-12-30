@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **218** | **40** |
+| **258** | **220** | **38** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -92,7 +92,7 @@
 | **K106** | A Visual-Angle Law for Right-Angled Hexagons | Complete resolution | [✅ Yes](kenyon-106/Kenyon106.zip) | [Paper](kenyon-106/kenyon-106.pdf) | [10.5281/zenodo.25732451](https://doi.org/10.5281/zenodo.25732451) |
 | **K107** | Recognizing the Unmarked Hyperbolic Hexagon Tiling Law | Complete resolution | [✅ Yes](kenyon-107/Kenyon107.zip) | [Paper](kenyon-107/kenyon-107.pdf) | [10.5281/zenodo.25732453](https://doi.org/10.5281/zenodo.25732453) |
 | **K108** | Invariant Random Tilings by a Nonregular Trigonometric Hexagon | Complete resolution | [✅ Yes](kenyon-108/Kenyon108.zip) | [Paper](kenyon-108/kenyon-108.pdf) | [10.5281/zenodo.25732461](https://doi.org/10.5281/zenodo.25732461) |
-| **K110** | Entropy and All Maximizing Permutons for Two Increasing Patterns | Partial resolution (exact nested representation and local analytic solution) | [Supporting statements](kenyon-110/Kenyon110.zip) · [Scope correction](Source_Scope_Corrections.md#k110) | [Revised paper](kenyon-110/kenyon-110.pdf) | [10.5281/zenodo.25732465](https://doi.org/10.5281/zenodo.25732465) (prior edition) |
+| **K110** | Entropy and All Maximizing Permutons for Two Increasing Patterns | Complete written structural/computational answer candidate (all interior 12/123; phases unclassified) | [Supporting statements](kenyon-110/Kenyon110.zip) · [Scope correction](Source_Scope_Corrections.md#k110) | [Revised paper](kenyon-110/kenyon-110.pdf) | [10.5281/zenodo.25732465](https://doi.org/10.5281/zenodo.25732465) (prior edition) |
 | **K111** | Analytic Phases for Two Graph Densities: Complete Written Proof Candidate | Complete written proof candidate (all regimes; specialist review pending) | [Supporting statements](kenyon-111/Kenyon111.zip) · [Scope correction](Source_Scope_Corrections.md#k111) | [Revised paper](kenyon-111/kenyon-111.pdf) | [10.5281/zenodo.25732474](https://doi.org/10.5281/zenodo.25732474) (prior edition) |
 | **K112** | Coupling the Two Interface Walks of Weighted Bipolar Maps | Complete resolution | [✅ Yes](kenyon-112/Kenyon112.zip) | [Paper](kenyon-112/kenyon-112.pdf) | [10.5281/zenodo.25732481](https://doi.org/10.5281/zenodo.25732481) |
 | **K113** | Four Alternating Poles and Marked Toroidal Bipolar Maps | Partial resolution | [Supporting statements](kenyon-113/Kenyon113.zip) · [Scope correction](Source_Scope_Corrections.md#k113) | [Revised paper](kenyon-113/kenyon-113.pdf) | [10.5281/zenodo.25732492](https://doi.org/10.5281/zenodo.25732492) (original v1) |
@@ -117,7 +117,7 @@
 | **K134** | Scalar Exchange Tests for Multideterminantal Polynomials | Complete resolution | [✅ Yes](kenyon-134/Kenyon134.zip) | [Paper](kenyon-134/kenyon-134.pdf) | [10.5281/zenodo.25732648](https://doi.org/10.5281/zenodo.25732648) |
 | **K135** | Closed Critical Gauges for Laminar Bipartite Graphs | Complete resolution | [✅ Yes](kenyon-135/Kenyon135.zip) · [Update](kenyon-135/K135-Actual-Matching-Critical-Covers-Exact-Lean.zip) | [Paper](kenyon-135/kenyon-135.pdf) | [10.5281/zenodo.25732654](https://doi.org/10.5281/zenodo.25732654) |
 | **K136** | A Saturated Slice and a Nonsmooth Multinomial Limit Shape | Complete resolution | [✅ Yes](kenyon-136/Kenyon136.zip) | [Paper](kenyon-136/kenyon-136.pdf) | [10.5281/zenodo.25732661](https://doi.org/10.5281/zenodo.25732661) |
-| **K137** | Scaling Limits of Gaussian Multinomial Edge Fields | Partial resolution (general regular periodic finite cells) | [Supporting statements](kenyon-137/Kenyon137.zip) · [Fresh supporting Lean](kenyon-137/K137_CellProjection_Fresh_Lean.zip) · [Scope correction](Source_Scope_Corrections.md#k137) | [Revised paper](kenyon-137/kenyon-137.pdf) | [10.5281/zenodo.25732669](https://doi.org/10.5281/zenodo.25732669) (prior edition) |
+| **K137** | Scaling Limits of Gaussian Multinomial Edge Fields | Complete written framework candidate (general scaling limits and explicit examples) | [Supporting statements](kenyon-137/Kenyon137.zip) · [Fresh supporting Lean](kenyon-137/K137_CellProjection_Fresh_Lean.zip) · [Scope correction](Source_Scope_Corrections.md#k137) | [Revised paper](kenyon-137/kenyon-137.pdf) | [10.5281/zenodo.25732669](https://doi.org/10.5281/zenodo.25732669) (prior edition) |
 | **K138** | Frozen corners at every finite multiplicity in the Aztec diamond | Complete resolution | [✅ Yes](kenyon-138/Kenyon138.zip) | [Paper](kenyon-138/kenyon-138.pdf) | [10.5281/zenodo.25732678](https://doi.org/10.5281/zenodo.25732678) |
 | **K139** | Velocities and Counts of Infinite Paths in Dimer Overlays | Complete resolution | [✅ Yes](kenyon-139/Kenyon139.zip) | [Paper](kenyon-139/kenyon-139.pdf) | [10.5281/zenodo.25732685](https://doi.org/10.5281/zenodo.25732685) |
 | **K140** | The Multinomial Square-Ice Limit | Complete resolution | [✅ Yes](kenyon-140/Kenyon140.zip) | [Paper](kenyon-140/kenyon-140.pdf) | [10.5281/zenodo.25732689](https://doi.org/10.5281/zenodo.25732689) |
