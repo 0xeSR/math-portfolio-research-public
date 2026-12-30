@@ -34,7 +34,7 @@ Mathematical and quantum research manuscripts, organized by faculty research are
 
 | Professor | Collection entries | Complete resolution | Partial resolution | Related research | Lean evidence | Papers |
 | :--- | ---: | ---: | ---: | ---: | :---: | :--- |
-| **Richard Kenyon** | **319** | **277** | **42** | 0 | [✅ Yes](Richard_Kenyon/CATALOG.md#verification) | [**View all →**](Richard_Kenyon/CATALOG.md) |
+| **Richard Kenyon** | **319** | **276** | **43** | 0 | [✅ Yes](Richard_Kenyon/CATALOG.md#verification) | [**View all →**](Richard_Kenyon/CATALOG.md) |
 | **Charles Smart** | **25** | **17** | **8** | 0 | [✅ Yes](Charles_Smart/README.md) | [View →](Charles_Smart/README.md) |
 | **Anna C. Gilbert** | **8** | **7** | **1** | 0 | [✅ Yes](Anna_Gilbert/README.md) | [View →](Anna_Gilbert/README.md) |
 | **Aleksander Kubica** | **7** | 0 | 0 | **7**<br>quantum error correction and many-body physics | [✅ Yes](Aleksander_Kubica/README.md) | [View →](Aleksander_Kubica/README.md) |
@@ -73,7 +73,7 @@ Formerly at Yale University; currently at [The University of Hong Kong (HKU)](ht
 
 [**View all 319 manuscripts →**](Richard_Kenyon/CATALOG.md) · [Original edition verification](Richard_Kenyon/Question_Editions/formal-scope.csv) · [Supplement verification](Richard_Kenyon/Career_Supplement/formal-scope.csv) · [Zenodo register](Richard_Kenyon/ZENODO_REGISTER.csv)
 
-277 provisional complete catalog-classified answers, including 66 credited literature notes; 42 partial manuscripts. [Correction: K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md) · [Additional scope corrections](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md). The 61 supplement manuscripts are included under their current classifications. The Lean links identify exact checked statements, not necessarily end-to-end proofs.
+276 provisional complete catalog-classified answers, including 66 credited literature notes; 43 partial manuscripts. [Correction: K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md) · [Additional scope corrections](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md). The 61 supplement manuscripts are included under their current classifications. The Lean links identify exact checked statements, not necessarily end-to-end proofs.
 
 | ID | Research problem | Answer status | Lean verified | Manuscript | Zenodo DOI |
 | :---: | :--- | :--- | :---: | :---: | :---: |
@@ -159,7 +159,7 @@ Formerly at Yale University; currently at [The University of Hong Kong (HKU)](ht
 | **K111** | Analytic Phases for Two Graph Densities: Above-Curve Result and General Candidate | Partial resolution (above-curve theorem; all-regime candidate) | [Supporting statements](Richard_Kenyon/Question_Editions/kenyon-111/Kenyon111.zip) · [Scope correction](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md#k111) | [Revised paper](Richard_Kenyon/Question_Editions/kenyon-111/kenyon-111.pdf) | [10.5281/zenodo.25732474](https://doi.org/10.5281/zenodo.25732474) (prior edition) |
 | **K112** | Coupling the Two Interface Walks of Weighted Bipolar Maps | Complete resolution | [✅ Yes](Richard_Kenyon/Question_Editions/kenyon-112/Kenyon112.zip) | [Paper](Richard_Kenyon/Question_Editions/kenyon-112/kenyon-112.pdf) | [10.5281/zenodo.25732481](https://doi.org/10.5281/zenodo.25732481) |
 | **K113** | Four Alternating Poles and Marked Toroidal Bipolar Maps | Partial resolution | [Supporting statements](Richard_Kenyon/Question_Editions/kenyon-113/Kenyon113.zip) · [Scope correction](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md#k113) | [Revised paper](Richard_Kenyon/Question_Editions/kenyon-113/kenyon-113.pdf) | [10.5281/zenodo.25732492](https://doi.org/10.5281/zenodo.25732492) (original v1) |
-| **K114** | Path and graph metric limits of uniform bipolar maps | Complete resolution | [✅ Yes](Richard_Kenyon/Question_Editions/kenyon-114/Kenyon114.zip) | [Paper](Richard_Kenyon/Question_Editions/kenyon-114/kenyon-114.pdf) | [10.5281/zenodo.25732499](https://doi.org/10.5281/zenodo.25732499) |
+| **K114** | Path and graph metric limits of uniform bipolar maps | Partial resolution | [Supporting statements](Richard_Kenyon/Question_Editions/kenyon-114/Kenyon114.zip) · [Scope correction](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md#k114) | [Revised paper](Richard_Kenyon/Question_Editions/kenyon-114/kenyon-114.pdf) | [10.5281/zenodo.25732499](https://doi.org/10.5281/zenodo.25732499) (prior edition) |
 | **K116** | A Three-Block Entropy Witness Against Every Bipodal Competitor | Partial resolution | [Supporting statements](Richard_Kenyon/Question_Editions/kenyon-116/Kenyon116.zip) · [Scope correction](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md#k116) | [Revised paper](Richard_Kenyon/Question_Editions/kenyon-116/kenyon-116.pdf) | [10.5281/zenodo.25732503](https://doi.org/10.5281/zenodo.25732503) (original v1) |
 | **K117** | Massive Crossing Limits for Free-Sided Square-Grid Strips | Complete resolution | [✅ Yes](Richard_Kenyon/Question_Editions/kenyon-117/Kenyon117.zip) | [Paper](Richard_Kenyon/Question_Editions/kenyon-117/kenyon-117.pdf) | [10.5281/zenodo.25732507](https://doi.org/10.5281/zenodo.25732507) |
 | **K118** | Recognition Criteria for Polygonal Subdivision Rules | Complete resolution | [✅ Yes](Richard_Kenyon/Question_Editions/kenyon-118/Kenyon118.zip) | [Paper](Richard_Kenyon/Question_Editions/kenyon-118/kenyon-118.pdf) | [10.5281/zenodo.25732515](https://doi.org/10.5281/zenodo.25732515) |
@@ -532,7 +532,7 @@ Reference and development records are preserved for research continuity; they ar
 
 [Kenyon original formal scope](Richard_Kenyon/Question_Editions/formal-scope.csv) · [Kenyon supplement formal scope](Richard_Kenyon/Career_Supplement/formal-scope.csv) · Other collections link to their individual proof and verification materials.
 
-**Faculty publication coverage:** 435 of 490 indexed faculty manuscripts have public Zenodo DOI records, including 319 Kenyon records (211 written-result/exact-method preprints, 66 attributed literature-derived notes, 42 partial). The remaining faculty DOI total is 116; 11 independent papers bring the distinct public-paper total to 446. Publication as an unrefereed preprint does not imply that all principal proofs are fully Lean-formalized. The accompanying source and formal-scope registers state exact coverage.
+**Faculty publication coverage:** 435 of 490 indexed faculty manuscripts have public Zenodo DOI records, including 319 Kenyon records (210 written-result/exact-method preprints, 66 attributed literature-derived notes, 43 partial). The remaining faculty DOI total is 116; 11 independent papers bring the distinct public-paper total to 446. Publication as an unrefereed preprint does not imply that all principal proofs are fully Lean-formalized. The accompanying source and formal-scope registers state exact coverage.
 
 - [Previously published mathematics: DOI, original repositories and verification scope](Independent_Research/Previously_Published/README.md).
 

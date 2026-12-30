@@ -297,3 +297,9 @@ Source Kenyon–Wilson §4.2 asks simultaneous growth of p,q,A,alpha, explicitly
 **Dense double-dimer chords and the Dirichlet arc loop ensemble.** [Source](https://arxiv.org/pdf/1007.2006v2#page=17) · [Revised paper](kenyon-191/kenyon-191.pdf) · [Lean](kenyon-191/Kenyon191.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732940).
 
 Original Kenyon–Wilson Figure 6 asks Möbius invariance of the dense square-box double-dimer chord law. The sequential continuum-node limit proof is internally supported, including compatible sign laws, boundary residue measures and the arc-ensemble identification. The simultaneous lattice limit relies on companion K183/K256/K187 analytic transfer estimates, themselves written candidates, plus the cited ordinary half-plane theorem. That broader lattice claim remains explicitly conditional pending independently established companion arguments. Supporting finite determinant, symmetries and normalization statements; continuum arc law and simultaneous lattice transfer are not end-to-end Lean.
+
+## K114
+
+**Path and graph metric limits of uniform bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=24) · [Revised paper](kenyon-114/kenyon-114.pdf) · [Lean](kenyon-114/Kenyon114.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732499).
+
+KMSW §4.2 asks stronger uniform embedded-path convergence and a separate ordinary graph-metric GHPU convergence. The coarse conformal embedding transfer, based on the express Holden–Yu theorem, was independently reviewed. The original graph-metric candidate's local passage rigidity and extensive subsequent conditioning chain still lack complete independent proof review. Preserve both the supported conformal result and explicit unverified candidate for the stronger metric claim. Finite coupling, counting and comparison lemmas. No end-to-end formalization of the conformal or graph-metric scaling theorem.

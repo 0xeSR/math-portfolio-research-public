@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **218** | **40** |
+| **258** | **217** | **41** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -96,7 +96,7 @@
 | **K111** | Analytic Phases for Two Graph Densities: Above-Curve Result and General Candidate | Partial resolution (above-curve theorem; all-regime candidate) | [Supporting statements](kenyon-111/Kenyon111.zip) · [Scope correction](Source_Scope_Corrections.md#k111) | [Revised paper](kenyon-111/kenyon-111.pdf) | [10.5281/zenodo.25732474](https://doi.org/10.5281/zenodo.25732474) (prior edition) |
 | **K112** | Coupling the Two Interface Walks of Weighted Bipolar Maps | Complete resolution | [✅ Yes](kenyon-112/Kenyon112.zip) | [Paper](kenyon-112/kenyon-112.pdf) | [10.5281/zenodo.25732481](https://doi.org/10.5281/zenodo.25732481) |
 | **K113** | Four Alternating Poles and Marked Toroidal Bipolar Maps | Partial resolution | [Supporting statements](kenyon-113/Kenyon113.zip) · [Scope correction](Source_Scope_Corrections.md#k113) | [Revised paper](kenyon-113/kenyon-113.pdf) | [10.5281/zenodo.25732492](https://doi.org/10.5281/zenodo.25732492) (original v1) |
-| **K114** | Path and graph metric limits of uniform bipolar maps | Complete resolution | [✅ Yes](kenyon-114/Kenyon114.zip) | [Paper](kenyon-114/kenyon-114.pdf) | [10.5281/zenodo.25732499](https://doi.org/10.5281/zenodo.25732499) |
+| **K114** | Path and graph metric limits of uniform bipolar maps | Partial resolution | [Supporting statements](kenyon-114/Kenyon114.zip) · [Scope correction](Source_Scope_Corrections.md#k114) | [Revised paper](kenyon-114/kenyon-114.pdf) | [10.5281/zenodo.25732499](https://doi.org/10.5281/zenodo.25732499) (prior edition) |
 | **K116** | A Three-Block Entropy Witness Against Every Bipodal Competitor | Partial resolution | [Supporting statements](kenyon-116/Kenyon116.zip) · [Scope correction](Source_Scope_Corrections.md#k116) | [Revised paper](kenyon-116/kenyon-116.pdf) | [10.5281/zenodo.25732503](https://doi.org/10.5281/zenodo.25732503) (original v1) |
 | **K117** | Massive Crossing Limits for Free-Sided Square-Grid Strips | Complete resolution | [✅ Yes](kenyon-117/Kenyon117.zip) | [Paper](kenyon-117/kenyon-117.pdf) | [10.5281/zenodo.25732507](https://doi.org/10.5281/zenodo.25732507) |
 | **K118** | Recognition Criteria for Polygonal Subdivision Rules | Complete resolution | [✅ Yes](kenyon-118/Kenyon118.zip) | [Paper](kenyon-118/kenyon-118.pdf) | [10.5281/zenodo.25732515](https://doi.org/10.5281/zenodo.25732515) |
