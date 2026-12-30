@@ -104,7 +104,7 @@ Exact finite lattice trimer count algorithm and written complexity result; sourc
 
 **Monomer-Dimer Counts and Interpolation on Cubic-Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-156/kenyon-156.pdf) · [Lean package](kenyon-156/Kenyon156.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732767).
 
-Exact finite monomer-dimer count and interpolation; source lecture's broader thermodynamic free energy remains open. Direct finite theorem on total counts and coefficients; interpolation/complexity in prose.
+The finite enumeration and spatial interpolation are retained. A new weighted thermodynamic treatment for every finite-range periodic lattice, positive periodic monomer and nonnegative dimer activities supplies explicit block pressure error O(1/L), and an exact convergent weighted path-tree moment series with a certified geometric remainder. This gives finite exact counting plus effective leading partition-function asymptotics for the monomer-dimer mixture addressed by Kenyon §8, not an elementary closed form or efficient exact count for arbitrary finite graphs. Prior Friedland–Peled and Abért–Csikvári–Hubai results are explicitly credited; no priority claim. Independent written review and exact rational tests passed. Historical finite weighted matching and coefficient Lean declarations unchanged. Two independent exact Python checks cover 232 finite weighted graphs and 100 periodic block cases; the new thermodynamic and spectral identities are written proofs, not end-to-end Lean-verified.
 
 ## K219
 

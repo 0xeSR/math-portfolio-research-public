@@ -12,7 +12,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
 pdfauthor={Sai Suhas Rangineeni},
-pdftitle={Monomer-Dimer Counts and Interpolation on Cubic-Lattice Regions},
+pdftitle={Exact Monomer-Dimer Counts and Pressure on Periodic Lattices},
 pdfsubject={Kenyon research questions, no. 156}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -28,48 +28,27 @@ pdfsubject={Kenyon research questions, no. 156}}
 \allowdisplaybreaks[1]
 % Author edition, Colin de Verdiere reference layout.
 
-\title{\textbf{Monomer-Dimer Counts and\\Interpolation on Cubic-Lattice Regions}\\[0.4em]
+\title{\textbf{Exact Monomer-Dimer Counts and\\Pressure on Periodic Lattices}\\[0.4em]
 \large Kenyon research questions, no. 156}
 \author{Sai Suhas Rangineeni}
 \date{}
 
 \begin{document}
-\begin{titlepage}
-\section*{K156: Scope correction}
-\textbf{Monomer-Dimer Counts and Interpolation on Cubic-Lattice Regions}
 
-Sai Suhas Rangineeni
-
-This edition corrects the scope classification. It is a partial result toward the source question, not a complete resolution. The original mathematical text follows without alterations; the correction does not itself independently validate every written proof.
-
-\subsection*{Original source}
-Richard Kenyon, Pavages aléatoires par dimères (2001), \S{}8, third counting question. The original introduction explicitly frames a solved statistical-mechanics model as one with known growing-size partition-function asymptotics.
-
-\subsection*{Actual contribution}
-The manuscript computes exact finite monomer-dimer generating polynomials by transfer and describes a spatial interpolation reduction from matching counts. It credits the existing work on monomer-dimer complexity.
-
-\subsection*{Remaining scope and limitation}
-This is an exact finite counting procedure, not a general statistically tractable or closed-form thermodynamic solution. The original lecture asks these questions in the context of partition-function asymptotics; the finite procedure does not determine the large regular-lattice partition function or free-energy density. The claim of exact finite counting stands, but it is partial toward the broader original problem. This does not retract the finite results.
-
-\subsection*{Formal verification}
-ExactPlacements.generated, ExactPlacements.partition, CubicExact.spec, CubicExact.mixed and CubicExact.coefficient verify finite weighted counts and coefficients. Interpolation and complexity arguments are in prose.
-
-\href{https://www.cmls.polytechnique.fr/xups/xups01.03.pdf}{Primary source.}
-
-The earlier Lean sources and reports are retained unchanged. This edition updates their scope metadata; it does not claim a new replay. The following pages reproduce the prior manuscript for transparency.
-\end{titlepage}
 
 \maketitle
 
 \begin{abstract}
 
-A finite transfer with singleton and pair placements computes all monomer--dimer counts by monomer number. Odd induced paths of different lengths recover the matching polynomial of a cubic bipartite graph from unweighted spatial counts.
+A finite transfer with singleton and pair placements computes all monomer--dimer counts by monomer number. Odd induced paths recover matching polynomials from unweighted spatial counts. For every finite-range periodic lattice with positive periodic monomer activities and nonnegative dimer activities, the pressure is determined by explicit finite-block enclosures and a convergent weighted path-tree moment series with certified error. Known matching-measure and entropy methods are credited.
 
 \end{abstract}
 
 \section*{Question and result}
 
 How can one count configurations mixing monomers and dimers on a lattice?~\cite{QuestionSource}
+
+\textbf{Scope.} We answer the exact finite counting problem and explicitly compute the leading thermodynamic free energy for general finite-range periodic networks with positive monomer activities. This is an effective asymptotic answer, not a claim of elementary closed form or first discovery. The earlier finite Lean archive is supporting evidence; the new thermodynamic and spectral proofs are written.
 
 A rank-one term of the local path matrix accounts for independent endpoint choices. Its correction forces a matched pair. Factoring the unmatched vertex contributions then produces an ordinary polynomial at distinct rational evaluation points.
 
@@ -166,6 +145,52 @@ kernel reduction. The executable recursion is a reference
 implementation. The separate Python program merges equal
 frontier masks for larger calculations.
 
+\section{Thermodynamic counting on every finite-range periodic network}
+
+We now address the asymptotic partition-function interpretation of Kenyon's third question, not just the finite exact-cover problem. The block pressure enclosure below is elementary and relates to the computational entropy bounds in~\cite{FP,FP2}; the spectral approach builds on the matching-measure theorem of Ab\'ert, Csikv\'ari and Hubai~\cite{ACH} and the matching-polynomial methods of Heilmann--Lieb. We supply a direct weighted derivation so that arbitrary finite-range periodic lattices and arbitrary positive periodic monomer weights are covered. We make no priority claim for computability of monomer--dimer entropy, nor a claim of a finite elementary closed form for every graph.
+
+Represent a periodic graph by vertices $(x,a)$ with $x\in\mathbb Z^d$ and $a\in\{1,\ldots,m\}$, and a finite list of undirected edge orbits $e$ from $(x,a_e)$ to $(x+b_e,c_e)$, $b_e\in\mathbb Z^d$. Use one representative for every orbit, counting parallel edges individually if present. There are no self-loops. Let the monomer weight at type $a$ be $u_a>0$ and the dimer weight of orbit $e$ be $v_e\ge0$. Factoring $u_a$ at each vertex reduces to matching activities $t_e=v_e/(u_{a_e}u_{c_e})$. Let $Z_L$ be the normalized weighted matching sum on the induced $L^d$-cell cube. Its exact finite value is computed by the transfer in the earlier section (or the usual vertex-deletion matching recursion). Write $U=\sum_a\log u_a$ and $a_L=L^{-d}\log Z_L$.
+
+\begin{theorem}
+The free energy per fundamental cell exists, for ordinary and periodic cubes, with the same value $P$, and for every $L\ge1$
+\[
+ U+a_L\le P\le U+a_L+\frac1L\sum_e \|b_e\|_1\log(1+t_e).
+\]
+Thus $P$ is specified by an exact finite algorithm with an explicit error tending to zero (for computable input weights, or given an oracle for their values). The enclosure itself holds for arbitrary weights under these sign restrictions. For the ordinary weight convention per site, divide by $m$. In particular the result applies to any square, triangular, honeycomb, cubic, or other fixed finite-range periodic graph.
+\end{theorem}
+\begin{proof}
+Partition a large cube into disjoint $L$-cell blocks and leftover sites. Independent matchings in the blocks, together with monomers at leftover sites, are valid global configurations. Divide their log partition sum by the number of cells and take a liminf to obtain the lower bound. The same construction works on the periodic cube for all sufficiently large sides.
+
+Conversely remove all matched edges joining different blocks; take leftover sites separately. The resulting block matchings and the list of removed edges determine the original configuration. Summing over all subsets of potential removed edges, without their compatibility restriction, supplies the upper factor $\prod_{e'}(1+t_{e'})$ over edges crossing the block partition. For an orbit with displacement $b_e$, the fraction of start cells crossing a regular block seam perpendicular to coordinate $j$ is at most $\min(1,|b_{e,j}|/L)$. This is the count of residue classes in $\{0,\ldots,L-1\}$ for which adding $b_{e,j}$ exits the corresponding interval; a union bound over $j$ gives at most $\|b_e\|_1/L$. Edge effects due to leftover sites and the periodic seam are $O_{L,G}(N^{d-1})$ for an $N$-cell cube. On dividing by $N^d$ and passing to the limsup we obtain the upper bound. The gap is $O(1/L)$ for each fixed network and weights. Sending $L$ to infinity forces the liminf and limsup of both boundary conventions to coincide. The factors $u_a$ contribute exactly $U$ per cell.
+\end{proof}
+
+\section{An exact convergent spectral series for the same pressure}
+
+For a finite graph $G$ with normalized activities $t_{uv}\ge0$, let
+\[
+\mu_G(z)=\sum_{M\text{ matching}}(-1)^{|M|}\Bigl(\prod_{e\in M}t_e\Bigr)z^{|V(G)|-2|M|}.
+\]
+Parallel edges can equivalently be combined by summing their weights. For each vertex $v$ the weighted self-avoiding-walk tree $T(G,v)$ has vertices the simple paths from $v$, rooted at the zero-edge path consisting of $v$. Its symmetric adjacency matrix $B$ has entry $\sqrt{t_{xy}}$ between a path ending at $x$ and its extension to $y$. Define $r_{G,v}(z)=\mu_{G-v}(z)/\mu_G(z)$. Vertex deletion gives the identity of rational functions
+\[
+ r_{G,v}(z)=\left(z-\sum_{w\sim v}t_{vw}r_{G-v,w}(z)\right)^{-1}.
+\]
+The diagonal resolvent entry at the root of the tree has exactly the same recursion by the Schur complement, and the one-vertex base case is $1/z$. Induction therefore identifies $r_{G,v}$ with that entry. Direct differentiation of the matching polynomial also gives $\mu_G'=\sum_v\mu_{G-v}$, since a monomial for a matching of size $k$ occurs once for every vertex not covered by the matching, exactly $|V|-2k$ times. Consequently the averaged resolvent equals $\mu'_G/(|V|\mu_G)$. Its poles are real and uniformly bounded in absolute value by $\Delta\sqrt{t_{\max}}$, by the symmetric tree-matrix row-sum norm bound, where $\Delta$ is the maximum degree after combining parallel edges. Every root of $\mu_G$, with any positive multiplicity, is a pole of the logarithmic derivative. Thus all roots are real in this interval and their empirical probability law equals the average root spectral measure of the finite path trees. This also proves the needed weighted version of the matching-measure identity directly.
+
+Let $A=\Delta^2 t_{\max}$, using the combined activities and setting $A=0$ when no edges remain. The weighted moments $\nu_j$ of the limiting probability measure are computed by averaging the length-$j$ weighted closed walk counts at the path-tree root over the $m$ vertex types. Each walk explores only a finite graph neighborhood, and every edge in a tree is traversed an even number of times by a closed walk, so the weight is a product of integer powers of the activities. For the periodic lattice, all but a vanishing fraction of vertices of the finite boxes have exactly the corresponding bounded-radius neighborhood; the same is true in periodic boxes. All the spectral measures are supported on $[-\sqrt A,\sqrt A]$, hence polynomial approximation gives weak convergence to the unique compactly supported measure $\rho$ with those calculated moments. This argument works also for a bounded-degree locally convergent weighted graph sequence with bounded weights and a limiting distribution of rooted weighted neighborhoods.
+
+Evaluation at $z=i$ gives $|\mu_G(i)|=Z_G$, the normalized weighted matching partition function. Factoring the polynomial at its real roots and using $\log|i-x|=\tfrac12\log(1+x^2)$ gives the per-vertex free energy formula and, for the lattice,
+\[
+ P=U+\frac m2\int\log(1+x^2)\,d\rho(x).
+\]
+If $A=0$, this is just $U$. Otherwise put $q=A/(1+A)<1$. Expanding the log around $1+A$, uniformly for $x^2\le A$, yields
+\[
+ P=U+\frac m2\log(1+A)-\frac m2\sum_{k\ge1}\frac{q^k}{k}\sum_{j=0}^{k}(-1)^j\binom{k}{j}\frac{\nu_{2j}}{A^j}.
+\]
+Indeed the inner coefficient is $\int(1-x^2/A)^k\,d\rho\in[0,1]$. The omitted tail after $K$ terms is nonpositive and at least $-m q^{K+1}/(2(K+1)(1-q))$. Thus this is an explicit convergent series with finite local combinatorial coefficients and a certified error, as well as the simpler block enclosure above. The conventional unweighted matching measure formula already appears in~\cite{ACH}; here the normalized periodic weighted case and both error certificates are made explicit. The computation determines the leading exponential term, not a universal closed form or a polynomial-time exact count on arbitrary large finite graphs. A model with a vanishing monomer weight is a hard constraint rather than a genuine positive-activity mixture, and is not covered by the positive normalization theorem.
+
+The finite partition identities in the accompanying Lean project are supporting statements. The spectral recursion, real-root proof and thermodynamic limits are established in writing, not formally verified end to end.
+
+
 \subsection*{Reproducible source identification}
 
 {\raggedright \texttt{ExactPlacements.generated} and \texttt{ExactPlacements.partition} verify placement generation, termination by structural recursion and equality of the computed weighted sum with the sum over exact covers. \texttt{CubicExact.spec} characterizes the configurations directly on integer triples. \texttt{CubicExact.mixed} and \texttt{CubicExact.coefficient} verify the total and every coefficient by monomer number. \texttt{SmallPlacements.monomerCube} checks the cube total directly. The interpolation and complexity argument is separate.\par}
@@ -180,7 +205,10 @@ The accompanying \texttt{Kenyon156.zip} contains the Lean~4.37.0 project, its de
 \bibitem{K} R.~Kenyon, \emph{Pavages al\'eatoires par dim\`eres}, Journ\'ees X-UPS (2001), 101--116, \href{https://doi.org/10.5802/xups.2001-03}{doi:10.5802/xups.2001-03}.
 \bibitem{J} M.~Jerrum, \emph{Two-dimensional monomer-dimer systems are computationally intractable}, \href{https://doi.org/10.1007/BF01010403}{doi:10.1007/BF01010403}.
 \bibitem{PY} I.~Pak and J.~Yang, \emph{The complexity of generalized domino tilings}, \href{https://mathcs.bethel.edu/yang/papers/domino.pdf}{Theorems~1.3, 1.4 and 2.1}.
-\bibitem{QuestionSource} Richard Kenyon, \href{https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf\#page=17}{Pavages aléatoires par dimères, \S{}8, printed p. 116, third counting question}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://www.cmls.polytechnique.fr/xups/xups01.03.pdf\#page=13}{Pavages aléatoires par dimères, \S{}8, preprint printed p. 103 (PDF p. 13), third counting question}.
+\bibitem{ACH} M. Ab\'ert, P. Csikv\'ari, T. Hubai, \emph{Matching measure, Benjamini--Schramm convergence and the monomer--dimer free energy}, \href{https://arxiv.org/abs/1405.6740}{arXiv:1405.6740}.
+\bibitem{FP} S. Friedland and U. N. Peled, \emph{Theory of computation of multidimensional entropy with an application to the monomer--dimer problem}, \href{https://arxiv.org/abs/math/0402009}{arXiv:math/0402009}.
+\bibitem{FP2} S. Friedland and U. N. Peled, \emph{The pressure, densities and first order phase transitions associated with multidimensional SOFT}, \href{https://arxiv.org/abs/0906.5176}{arXiv:0906.5176}.
 \end{thebibliography}
 
 \normalsize

@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **212** | **46** |
+| **258** | **213** | **45** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -133,7 +133,7 @@
 | **K152** | Two periodic-boundary obstructions for honeycomb dimers | Complete resolution | [✅ Yes](kenyon-152/Kenyon152.zip) · [Update](kenyon-152/K152-Actual-Boundary-Exhaustion-Complete-Principal-Lean.zip) | [Paper](kenyon-152/kenyon-152.pdf) | [10.5281/zenodo.25732752](https://doi.org/10.5281/zenodo.25732752) |
 | **K154** | Exact Dimer Counts on Three-Dimensional Lattice Regions | Exact finite algorithm (bulk limit open) | [Restricted direct theorem](kenyon-154/Kenyon154.zip) · [Scope correction](Source_Scope_Corrections.md#k154) | [Revised paper](kenyon-154/kenyon-154.pdf) | [10.5281/zenodo.25732758](https://doi.org/10.5281/zenodo.25732758) (original v1) |
 | **K155** | Counting Lattice Trimers by a Finite Transfer | Exact finite algorithm (bulk limit open) | [Restricted direct theorem](kenyon-155/Kenyon155.zip) · [Scope correction](Source_Scope_Corrections.md#k155) | [Revised paper](kenyon-155/kenyon-155.pdf) | [10.5281/zenodo.25732764](https://doi.org/10.5281/zenodo.25732764) (original v1) |
-| **K156** | Monomer-Dimer Counts and Interpolation on Cubic-Lattice Regions | Exact finite algorithm (bulk limit open) | [Restricted direct theorem](kenyon-156/Kenyon156.zip) · [Scope correction](Source_Scope_Corrections.md#k156) | [Revised paper](kenyon-156/kenyon-156.pdf) | [10.5281/zenodo.25732767](https://doi.org/10.5281/zenodo.25732767) (original v1) |
+| **K156** | Exact Monomer-Dimer Counts and Pressure on Periodic Lattices | Complete written effective counting and bulk-pressure answer | [Restricted direct theorem](kenyon-156/Kenyon156.zip) · [Scope correction](Source_Scope_Corrections.md#k156) | [Revised paper](kenyon-156/kenyon-156.pdf) | [10.5281/zenodo.25732767](https://doi.org/10.5281/zenodo.25732767) (original v1) |
 | **K157** | Typical and expected diameter of two glued polygon triangulations | Complete written candidate (internal review) | [Supporting statements](kenyon-157/Kenyon157.zip) · [Scope correction](Source_Scope_Corrections.md#k157) | [Revised paper](kenyon-157/kenyon-157.pdf) | [10.5281/zenodo.25732772](https://doi.org/10.5281/zenodo.25732772) (prior edition) |
 | **K158** | Boundary Recurrences for the Dual Diamond and Two Triangles | Complete resolution | [✅ Yes](kenyon-158/Kenyon158.zip) | [Paper](kenyon-158/kenyon-158.pdf) | [10.5281/zenodo.25732782](https://doi.org/10.5281/zenodo.25732782) |
 | **K159** | Rational Realization of Marked Maps and the Cost of Exact Coefficients | Partial resolution (dense exact-output obstruction) | [Supporting statements](kenyon-159/Kenyon159.zip) · [Scope correction](Source_Scope_Corrections.md#k159) | [Revised paper](kenyon-159/kenyon-159.pdf) | [10.5281/zenodo.25732788](https://doi.org/10.5281/zenodo.25732788) (prior edition) |
