@@ -1,5 +1,6 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=27mm]{geometry}
 \usepackage[expansion=false]{microtype}
@@ -40,12 +41,20 @@ pdfsubject={Kenyon research questions, no. 64}}
   \else
     \usebox{\eqmeasure}%
   \fi}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\labelitemii}{\ensuremath{\circ}}
+\DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\DeclareFontShape{T1}{lmr}{b}{n}{<->ec-lmbx10}{}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+\DeclareFontShape{OT1}{lmr}{b}{n}{<->rm-lmbx10}{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 
-We give certified angular sums approximating the expected graph and Euclidean diameters at every fixed finite size, with explicit vanishing errors. For equal disks, we give a packing lower bound, a path-counting upper tail bound for graph diameter, a strictly sublinear power upper bound for the Euclidean diameter and exact cut-area and cut-perimeter identities for geometric pair moments and graph distances. The actual large-size asymptotic orders of the two diameters remain unresolved; this is a partial result toward Question 3 of Kenyon and Winkler, not a complete resolution.
+We give certified angular sums approximating the expected graph and Euclidean diameters at every fixed finite size, with explicit vanishing errors. For equal disks, we give a packing lower bound, a path-counting upper tail bound for graph diameter, a strictly sublinear power upper bound for the Euclidean diameter, supplemental linear-scale exponential tails and exact cut-area and cut-perimeter identities for geometric pair moments and graph distances. The actual large-size asymptotic orders of the two diameters remain unresolved; this is a partial result toward Question 3 of Kenyon and Winkler, not a complete resolution.
 
 \end{abstract}
 
@@ -449,11 +458,152 @@ More generally, for every deterministic nonnegative symmetric function $g(i,j)=g
 \]
 For $g\equiv1$ the left-hand side is $n-1$, giving an exact normalization constraint on the expected forbidden-set perimeters. These are additional written identities for graph pair distances and edge splits; bounding the expected graph diameter to matching asymptotic order remains open.
 
+\section*{Improved linear upper tails for both diameters}
+We retain equal disks of radius $1/2$, so contacting centers are at
+distance one. Write $D_n$ for center diameter and $G_n$ for graph
+diameter. These are partial asymptotic bounds, not a matching growth
+exponent.
+
+\paragraph{A marked-path bound with arbitrary angular tests.}
+For any ordered list of $k+1$ distinct labels and any measurable
+condition $A$ on its $k$ directed edge angles, the volume argument of
+the preceding proposition, deleting the path edges and retaining
+only internal component constraints, gives
+\[
+ \Pr(\text{the designated path exists and its angles belong to }A)
+ \le \frac{\mu^{\otimes k}(A)}{k!},
+ \qquad \mu(d\theta)=\frac{d\theta}{2\pi}.
+\]
+Indeed the unlisted vertices allocate to $k+1$ components in weak
+compositions; each product of their polymer volumes times its number
+of allocations is $(n-k-1)!(2\pi)^{n-k-1}$. There are
+$\binom{n-1}{k}$ compositions. The angular integral on the path is
+$(2\pi)^k\mu^{\otimes k}(A)$, and the total volume is
+$(n-1)!(2\pi)^{n-1}$. This also bounds expectations of any
+nonnegative function of the path angles by integration.
+
+\paragraph{Euclidean diameter.}
+For $s>0$ let
+\[
+ I_0(s)=\frac1{2\pi}\int_0^{2\pi} e^{s\cos\theta}\,d\theta
+       =\sum_{j\ge0}\frac{(s^2/4)^j}{(j!)^2}.
+\]
+For a fixed direction, the angular product probability that the
+projected end displacement of a $k$-edge path is at least $L$ is at
+most $e^{-sL} I_0(s)^k$. Union over ordered paths (both orientations)
+therefore gives
+\[
+ \Pr(\text{some pair has directed projection at least }L)
+ \le n e^{-sL}\sum_{k=1}^{n-1}\binom{n-1}{k}I_0(s)^k
+ \le n e^{-sL}(1+I_0(s))^{n-1}.
+\]
+In the first inequality we used
+$n!/[k!(n-k-1)!]=n\binom{n-1}{k}$.
+For any $\varepsilon>0$ a fixed finite collection of directions
+has one within angle $\varepsilon$ of every vector. Consequently
+for $d\cos\varepsilon>\log(1+I_0(s))/s$,
+\[
+ \Pr(D_n\ge dn)\le C_\varepsilon n e^{-c n}
+\]
+with $c>0$. As $D_n\le n-1$, this proves
+\[
+ \boxed{\limsup_{n\to\infty}\frac{\mathbb E D_n}{n}
+ \le \inf_{s>0}\frac{\log(1+I_0(s))}{s}<\frac7{12}.}
+\]
+The strict rational bound can be certified without numerical
+special functions: take $s=5/2$, $a=25/16$. For $j\ge7$ the
+ratio of successive terms of the power series is at most $a/64$.
+Direct rational arithmetic gives
+\[
+ 1+\sum_{j=0}^6\frac{a^j}{(j!)^2}
+ +\frac{a^7/(7!)^2}{1-a/64}
+ < \sum_{j=0}^6\frac{(35/24)^j}{j!}<e^{35/24}.
+\]
+This also gives an exponential upper tail at $(7/12)n$. The rational arithmetic here and in the comparison $\tan(1/8)<1/7$ is freshly kernel-checked by the standalone \texttt{DiameterRational.lean}; the analytic argument is written.
+
+\paragraph{Three-edge exclusions and graph diameter.}
+For a path with consecutive directed angles, the turns
+$\phi_i\in[-\pi,\pi)$ are independent uniform variables under the
+unconstrained angular product measure. Two-edge non-overlap requires
+$|\phi_i|\le 2\pi/3$. A three-edge path with successive turns
+$x,y$ has squared displacement minus one equal to
+\[
+ 8\cos(x/2)\cos(y/2)\cos((x+y)/2).
+\]
+Within $[-2\pi/3,2\pi/3]$ the first two factors are positive, so
+three-edge non-overlap requires $|x+y|\le\pi$.
+These local two- and three-edge constraints also appear in Shin\cite[\S3.1, Corollary 3.5]{Shin}. Set $a=2\pi/3$, $b=\pi/3$, and define the positive integral operator
+\[
+  (Tf)(x)=\frac1{2\pi}\int_{-a}^a
+   \mathbf1_{\{|x+y|\le\pi\}} f(y)\,dy
+ \qquad (-a\le x\le a).
+\]
+Let $t_0$ be the unique root in $(0,1/2)$ of
+\[
+ \tan(\pi/4-t_0/2)=t_0+1/2,
+ \qquad r=t_0+1/2,\qquad \lambda=\frac1{6t_0}.
+\]
+Existence and uniqueness follow from the opposite monotonicity
+of the two sides. The positive even function
+\[
+ f(x)=\begin{cases}
+  1,& |x|\le b,\\
+  \cos((|x|-b)/(2\pi\lambda))
+   -r\sin((|x|-b)/(2\pi\lambda)),& b\le |x|\le a
+ \end{cases}
+\]
+satisfies $Tf=\lambda f$ and $r\le f\le1$. To check this let
+$u=(x-b)/(2\pi\lambda)$ on $b\le x\le a$.
+The root relation gives
+$\cos t_0-r\sin t_0=r$ and
+$\sin t_0+r\cos t_0=1$.
+Thus $f(a)=r$ and
+$\lambda f'(x)=-f(\pi-x)/(2\pi)=(Tf)'(x)$.
+For $|x|\le b$, direct integration gives
+$Tf=(b+(1-r)2\pi\lambda)/\pi=\lambda$,
+since $b/(2\pi\lambda)=t_0$ and $t_0+1-r=1/2$.
+This proves the identity everywhere.
+
+Since $1\le r^{-1}f$, positivity yields
+$T^m1\le r^{-1}\lambda^m f$.
+Hence the product angular mass satisfying all consecutive two- and
+three-edge constraints is at most
+$(2/3)r^{-1}\lambda^{k-2}$ for $k\ge2$.
+Applying the marked-path estimate and union over unordered paths,
+\[
+ \Pr(G_n\ge k)\le
+ \min\left(1,\frac n{3r}\binom{n-1}{k}\lambda^{k-2}\right)
+ \qquad(k\ge2).
+\]
+It follows by the entropy bound, exactly as in the preceding
+proposition, that
+\[
+ \limsup_{n\to\infty}\frac{\mathbb E G_n}{n}\le \rho_*',
+ \quad H(\rho_*')+\rho_*'\log\lambda=0,
+ \quad H(u)=-u\log u-(1-u)\log(1-u),
+\]
+where $\rho_*'\in(0,1)$ is the unique positive root.
+This improves the previous coefficient $\rho_*$ since
+$t_0>1/4$, hence $\lambda<2/3$. For the inequality $t_0>1/4$,
+at $t=1/4$ the left side is greater than $3/4$:
+$\tan(1/8)<1/7$ follows from
+$\sin(1/8)\le1/8$ and $\cos(1/8)\ge1-1/128$.
+Numerically $\lambda\approx0.629212$ and
+$\rho_*'\approx0.862854$ (approximations only).
+
+The original packing lower bound remains $\sqrt n-1$. The
+Euclidean linear-scale exponential tail supplements the stronger
+sublinear moment bound in the preceding sections; it does not improve
+that sublinear expectation estimate. Whether graph diameter has linear
+or sublinear growth remains unresolved, and neither asymptotic
+exponent is determined.
+
+
 \section*{Scope of formal verification and correction}
 
-The earlier edition was categorized as an exact procedure or characterization. That description applies only to finite-size angular enumeration. The revised edition is explicitly a partial result, not a complete solution of Kenyon and Winkler's Question 3. The sublinear Euclidean moment estimate from the first edition is restored after independent written-proof review. The stronger uniform tail estimate remains omitted. The new pair-moment and graph cut-perimeter identities are likewise written proofs. Together these results improve the bounds but do not determine the asymptotic orders requested in Question 3. The Lean files check supporting finite and analytic inequalities only; no end-to-end formal proof of these new identities or either asymptotic statement is claimed.
+The earlier edition was categorized as an exact procedure or characterization. That description applies only to finite-size angular enumeration. The revised edition is explicitly a partial result, not a complete solution of Kenyon and Winkler's Question 3. The sublinear Euclidean moment estimate from the first edition is restored after independent written-proof review. The earlier stronger uniform tail estimate remains omitted. The supplemental linear-scale exponential upper tails and three-edge transfer bound are separate results. The new pair-moment and graph cut-perimeter identities are likewise written proofs. Together these results improve the bounds but do not determine the asymptotic orders requested in Question 3. The Lean files check supporting finite and analytic inequalities only; no end-to-end formal proof of these new identities or either asymptotic statement is claimed.
 
-\texttt{Polymer.diameter} checks the finite family estimate. The declarations \texttt{Geometric64.diameter} and \texttt{Geometric64.certificate} give maximum stability and the residual bound for Euclidean diameter. The continuum integration and probability arguments are written in prose. The accompanying \texttt{Kenyon064.zip} includes the original Lean 4.37.0 sources and compiler reports with updated scope metadata; the mathematical source statements themselves are unchanged.
+\texttt{Polymer.diameter} checks the finite family estimate. The declarations \texttt{Geometric64.diameter} and \texttt{Geometric64.certificate} give maximum stability and the residual bound for Euclidean diameter. The continuum integration and probability arguments are written in prose. The accompanying \texttt{Kenyon064.zip} includes the original Lean 4.37.0 sources and compiler reports with updated scope metadata; the original mathematical source statements themselves are unchanged. The added standalone rational-arithmetic evidence is freshly replayed; no full-project replay is claimed for this edition.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
@@ -461,6 +611,7 @@ The earlier edition was categorized as an exact procedure or characterization. T
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{KW} R. Kenyon and P. Winkler, \emph{Branched polymers}, Amer. Math. Monthly \textbf{116} (2009), 612--628, \href{https://arxiv.org/abs/0709.2325}{arXiv:0709.2325}.
+\bibitem{Shin} T. Shin, \emph{On the Space of Planar Branched Polymers with Fixed Tangency Graph} (MIT UROP+ report, 2020), \href{https://math.mit.edu/research/undergraduate/urop-plus/documents/2020/Shin.pdf}{report}.
 \bibitem{QuestionSource} Richard Kenyon, Peter Winkler, \href{https://math.dartmouth.edu/~pw/papers/polymer.pdf\#page=15}{Branched Polymers, published version, \S{}8, Question 3, p.~626}.
 \end{thebibliography}
 

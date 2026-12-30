@@ -339,3 +339,15 @@ Frolov arXiv:2311.05775v2 credits the archived Kenyon question and supports the 
 **Square Tilings and the Invariant of a Branched Torus Cover.** [Source](https://citeseerx.ist.psu.edu/document?doi=eec731c9882dcb80a2fb1dbe2073b85e3ed13753&repid=rep1&type=pdf#page=19) · [Revised paper](kenyon-214/kenyon-214.pdf) · [Lean](kenyon-214/Kenyon214.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733065).
 
 Two independent internal reviews support the written genus-three branched square-torus counterexample to the catalogued symmetry/nonnegativity sufficiency condition. The Kenyon original Section 5 end was not directly retrievable; E. Chien's MIT dissertation independently corroborates the higher-genus necessary J-invariant context, not the exact question wording. Source confirmation pending. Finite branch-pattern, phase, tensor and genus arithmetic supporting checks; geometric covering argument is written.
+
+## K063
+
+**Certified angular-volume enclosures for an individual planar polymer tree.** [Source](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised paper](kenyon-063/kenyon-063.pdf) · [Lean](kenyon-063/Kenyon063.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25810591).
+
+New exact adjacent-stratum reduction removes the implicit overlap indicator and gives an explicit collision-area quadrature for the complete fixed labelled 8-vertex tree; general nonconsecutive two-branch strata yield six rational formulas. Independent mathematical review passed. The arbitrary-tree volume evaluation and equal-radius rationality remain open. Original mesh, displacement and conditional window checks retained. Fresh Lean 4.37.0 standalone StratumMoments.lean exact six rational arithmetic certificates and separate leanchecker pass; analytic collision quadrature and geometric reduction in prose.
+
+## K064
+
+**Finite-size bounds for graph and Euclidean diameters of planar branched polymers.** [Source](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised paper](kenyon-064/kenyon-064.pdf) · [Lean](kenyon-064/Kenyon064.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25810646).
+
+New marked-path Bessel exponential Euclidean tail at 7n/12 and three-step turn transfer eigenfunction give an improved graph linear upper-tail threshold about 0.862854n, crediting Shin's prior local turn constraints. Independent review passed. Preserve prior sublinear Euclidean expectation bound and cut identities; geometric and graph asymptotic orders remain unresolved. Original finite diameter and geometry checks retained. Fresh Lean 4.37.0 standalone DiameterRational.lean exact rational certificates and separate leanchecker pass; marked-path and operator proofs in prose.

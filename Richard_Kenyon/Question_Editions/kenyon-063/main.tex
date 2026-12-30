@@ -40,18 +40,26 @@ pdfsubject={Kenyon research questions, no. 63}}
 \author{Sai Suhas Rangineeni}
 \date{Corrected edition, 30 December 2026}
 
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\labelitemii}{\ensuremath{\circ}}
+\DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\DeclareFontShape{T1}{lmr}{b}{n}{<->ec-lmbx10}{}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+\DeclareFontShape{OT1}{lmr}{b}{n}{<->rm-lmbx10}{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 
-For every labeled tree and fixed positive radii we establish convergent lower angular sums with a written explicit $O(M^{-1/2})$ error estimate. We also evaluate specified cyclic-order strata of an eight-vertex equal-disk tree. This gives a certified approximation method and a special-case exact calculation, not a general evaluated volume formula nor a proof of rationality for equal radii. The Lean package verifies the stated mesh convergence, displacement and conditional window results; integration and the union bound are written arguments. This revised edition corrects the earlier catalog classification of the work as a complete answer to Kenyon--Winkler Question 2.
+For every labeled tree and fixed positive radii we establish convergent lower angular sums with a written explicit $O(M^{-1/2})$ error estimate. We also give an explicit quadrature for the entire eight-vertex equal-disk tree and evaluate a family of six distinct rational cyclic-order stratum values for diameter-four trees. This gives a certified approximation method and a special-case exact calculation, not a general evaluated volume formula nor a proof of rationality for equal radii. The Lean package verifies the stated mesh convergence, displacement and conditional window results; integration and the union bound are written arguments. This revised edition corrects the earlier catalog classification of the work as a complete answer to Kenyon--Winkler Question 2.
 
 \end{abstract}
 
 \section*{Question and result}
 
-Kenyon and Winkler ask for the individual-tree volumes in the planar model in the 2007 preprint~\cite{QuestionSource}. The published version~\cite{Published} additionally asks whether for equal disks the volumes are rational multiples of $(2\pi)^{n-1}$. This manuscript does not settle either general evaluation or the rationality question. The original parametrization already makes numerical integration in principle possible. Our contribution here is the explicit lower-sum error control.
+Kenyon and Winkler ask for the individual-tree volumes in the planar model in the 2007 preprint~\cite{QuestionSource}. The published version~\cite{Published} additionally asks whether for equal disks the volumes are rational multiples of $(2\pi)^{n-1}$. This manuscript does not settle either general evaluation or the rationality question. The original parametrization already makes numerical integration in principle possible. Our contributions include the explicit lower-sum error control, the full special-tree quadrature, and rational stratum formulas.
 
 Shin~\cite{Shin} investigated the fixed-tangency-graph problem and proved rational normalized volumes for trees of diameter at most three. The arbitrary-tree case is not resolved here.
 
@@ -130,10 +138,117 @@ Summing all 24 cyclic orders, the entire fixed-labelled tree has volume
 \[
  2\pi\left[\frac{23}{4}t^6-2\int_t^{2t}(2t-\beta)^3 F(\beta)\,d\beta\right].
 \]
-The collision integral has not been evaluated in closed form, and its rationality after normalization has not been established.
+The collision integral is reduced to explicit quadrature below; its evaluation in closed form and rationality after normalization remain unresolved.
+
+\section*{Explicit evaluation of the adjacent-stratum collision area}
+Retain the notation of the adjacent-stratum reduction, and set
+\[
+ a=(u+v)/2,\qquad b=(u-v)/2,\qquad t=\pi/3.
+\]
+The Jacobian from $(a,b)$ to $(u,v)$ has absolute value two, and the
+square $0<u,v<t$ becomes $0<a<t$, $|b|<\min(a,t-a)$. The squared
+distance is
+\[
+D^2=4\{1-\cos a\cos(\beta-a)+[\cos(\beta-a)-\cos a]\cos b\}.
+\]
+For $a\le\beta/2$ its minimum occurs at $b=0$ and it increases with
+$|b|$. For $a<t/2$ the maximum over the permitted $b$ occurs at
+$|b|=a$ and equals $4\sin^2 a<1$. This contributes the triangle
+of area $t^2/2$ in $(u,v)$ coordinates.
+
+For $t/2\le a\le\beta/2$ the minimum over $b$ is
+\[
+ D^2(a,0;\beta)=4\bigl(\sin(\beta/2)+\sin(a-\beta/2)\bigr)^2 .
+\]
+The quantity inside the square is nonnegative and strictly increasing
+with $a$. It is at most $1/2$ at $a=t/2$ for $t\le\beta\le2t$:
+equivalently $4\sin(t/4)\cos((\beta-t/2)/2)\le1$,
+with equality at $\beta=t$. At $a=\beta/2$ it is
+$\sin(\beta/2)\ge1/2$. Hence the threshold is
+\[
+ a_0(\beta)=\frac\beta2+\arcsin\Bigl(\frac12-\sin(\beta/2)\Bigr),
+ \qquad t/2\le a_0(\beta)\le\beta/2 .
+\]
+For $a\ge\beta/2$, the coefficient of $\cos b$ is nonnegative, so
+the minimum occurs at $|b|=t-a$ (since $a\ge t/2$). This is an edge
+of the square, where one of $u,v$ is $t$ and $D^2\ge1$ by the
+previous exclusion proof. There is therefore no further collision.
+
+In the remaining band $t/2<a<a_0(\beta)$ the collision inequality is
+\[
+ |b|<\arccos\left(
+ \frac{3/4-\cos a\cos(\beta-a)}
+ {\cos a-\cos(\beta-a)}\right).
+\]
+The right side does not exceed $t-a$, because the minimum permitted
+cosine at $|b|=t-a$ gives $D^2\ge1$. Cases with a zero denominator
+are endpoints of the interval and irrelevant to its integral.
+Thus the exact collision area is the one-variable quadrature
+\[
+\boxed{ F(\beta)=\frac{t^2}{2}
+ +4\int_{t/2}^{a_0(\beta)}
+ \arccos\left(
+ \frac{3/4-\cos a\cos(\beta-a)}
+ {\cos a-\cos(\beta-a)}\right)\,da. }
+\]
+At $\beta=t$ the integral is zero. Substituting into the stated
+adjacent-stratum and full-tree formulas eliminates the implicit
+two-dimensional collision indicator. This is an exact explicit
+quadrature for the entire labelled diameter-four eight-vertex tree.
+It does not establish that its normalized value is rational, or
+give a closed form for every labelled tree.
+
+\section*{A family of further exact rational rotation strata}
+There is a direct extension of the nonconsecutive-stratum
+calculation. Give $A$ exactly $p$ labelled leaves and $C$ exactly
+$q$ labelled leaves, where $1\le p,q\le3$, and again fix a cyclic
+order of the five central neighbors in which $A,C$ are not adjacent.
+This gives $n=6+p+q$ labelled vertices and diameter four.
+The prior sector separation argument applies to every leaf pair on
+different parents. On one parent, the $p$ outgoing angles lie in an
+interval of length $L=2t+s_i+s_j<3t=\pi$ and must be mutually separated
+by more than $t$. Order these angles and subtract $(h-1)t$ from the
+$h$th. The ordered volume is $(L-(p-1)t)^p/p!$; multiplying by the
+$p!$ orders of the labels gives $(L-(p-1)t)^p$. The same applies
+to the other parent.
+
+Let $S,T$ be the sums of the two adjacent slacks divided by $t$
+on the two parents. The uniform four-simplex of five normalized
+slacks gives the grouped Dirichlet parameters $(2,2,1)$:
+elementary simplex integration gives
+$\mathbb E[S^i T^j]=(2)_i(2)_j/(5)_{i+j}$, where
+$(c)_i=c(c+1)\cdots(c+i-1)$ and $(c)_0=1$.
+Thus the angular volume of each such fixed cyclic-order stratum,
+normalized by $(2\pi)^{n-1}$, is exactly
+\[
+ \frac{1}{24\cdot 6^{4+p+q}}
+ \sum_{i=0}^{p}\sum_{j=0}^{q}
+ \binom pi\binom qj(3-p)^{p-i}(3-q)^{q-j}
+ \frac{(2)_i(2)_j}{(5)_{i+j}} .
+\]
+Here $0^0=1$. The six distinct values up to exchanging the parents are
+\[
+\begin{array}{c|c|c}
+ p&q&\text{normalized volume}\\\hline
+ 1&1&43/8398080\\
+ 1&2&31/44089920\\
+ 1&3&1/156764160\\
+ 2&2&227/2418647040\\
+ 2&3&19/25395793920\\
+ 3&3&1/380936908800
+\end{array}
+\]
+The elementary rational arithmetic of this table, conditional on
+the displayed formula, is kernel-checked by the new standalone
+\texttt{StratumMoments.lean} module. The geometric decomposition
+and simplex integration are written arguments. Adjacent marked
+parents need additional nonlinear cross-branch exclusions;
+these table entries therefore do not assert the whole-tree
+rationality conjecture.
+
 
 \section*{Scope and remaining question}
-An exact convergent limit formula need not give an evaluated closed-form volume, and numerical enclosures cannot decide rationality of the normalized value without an independent structural theorem. Both the general evaluation and equal-radius rationality question remain open in this work.
+An exact convergent limit formula need not give an evaluated closed-form volume, and numerical enclosures cannot decide rationality of the normalized value without an independent structural theorem. The explicit eight-vertex quadrature and six rational cyclic-order strata extend the finite enclosures. Both the general evaluation and equal-radius full-tree rationality question remain open in this work.
 
 \subsection*{Reproducible source identification}
 

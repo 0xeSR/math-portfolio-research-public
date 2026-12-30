@@ -6,7 +6,7 @@
 
 The 52 partial/pending entries include four source-retrieval limitations, not four established mathematical errors. The finite counting results K154–K156 and one-cycle law K072 remain valid within their stated exact scope; broader source interpretations remain open. No count of complete end-to-end Lean proofs is implied by the written-answer total.
 
-- [Kenyon polymer corrections K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md): revised Zenodo v2 editions live; K064 has a strengthened v3 GitHub manuscript pending Zenodo version synchronization.
+- [Kenyon polymer corrections K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md): revised Zenodo v2 editions live; K063 v3 and K064 v4 contain additional independently reviewed mathematics and fresh finite Lean checks; Zenodo version synchronization pending.
 - [Additional Kenyon scope corrections](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md): revised GitHub files; K021 v2 live, remaining DOI updates pending.
 
 | Entry | Correction | GitHub revision | Zenodo |
