@@ -12,7 +12,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
 pdfauthor={Sai Suhas Rangineeni},
-pdftitle={A common-noise coupling of a bundle Gaussian field and random forests},
+pdftitle={Gaussian-driven magnetic forests and an infinite-curvature hierarchy},
 pdfsubject={Kenyon research questions, no. 89}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -35,7 +35,7 @@ pdfsubject={Kenyon research questions, no. 89}}
   \else
     \usebox{\eqmeasure}%
   \fi}
-\title{\textbf{A common-noise coupling of a bundle\\Gaussian field and random forests}\\[0.4em]
+\title{\textbf{Gaussian-driven magnetic forests\\and an infinite-curvature hierarchy}\\[0.4em]
 \large Kenyon research questions, no. 89}
 \author{Sai Suhas Rangineeni}
 \date{}
@@ -47,13 +47,13 @@ pdfsubject={Kenyon research questions, no. 89}}
 
 \begin{abstract}
 
-The complex bundle Gaussian free field is a conditional average of forest interpolants of a single edge-noise sample. We bound the covariance for a finite average and express the relative forest normalizations by an exponential observable of the field.
+We give exact finite couplings of line-bundle Gaussian free fields with magnetic cycle-rooted spanning forests, including a Gaussian-driven sequential sampler, a conditional forest density, and joint cycle probabilities from marginal Gaussian zero densities. We also construct a deterministic infinite-curvature connection on a fixed wired square, represented by an integrable one-form whose distributional curvature has infinite total variation. The window-contained loops admit a subsequential joint law supported on genuine multiloops, with loops at every sufficiently fine geometric scale almost surely. This is a complete written proof candidate answering the finite relation and an explicit existential all-scales interpretation of the source question, not a canonical limit of the full infinite-curvature ensemble or an identification with Gaussian level lines. It has undergone independent internal AI-assisted review; specialist verification remains pending. The unchanged Lean archive verifies earlier supporting finite identities only.
 
 \end{abstract}
 
 \section*{Question and result}
 
-\paragraph{Scope of the source question.} The original question asks for the relation of the line-bundle loop models to the associated Gaussian free field, and specifically discusses the infinite-curvature regime. This manuscript gives a finite-network identity coupling the field to forest interpolants and a normalization ratio. It does not construct a continuum infinite-curvature loop law or establish loops at all scales. The Lean evidence is for the finite linear-algebra statements described below.
+\paragraph{Scope of the source question.} The source asks how the loop models relate to the bundle GFF and expects loops at all scales for some choice of infinite curvature. Sections 1--2 retain the original finite coupling and normalization. Sections 3--5 give a direct Gaussian-driven sampler and a joint window limit in an explicit deterministic curvature hierarchy. The exact finite laws and the existential geometric-scale statement are the proposed answers; a canonical full infinite-curvature law and GFF-level-line interpretation remain outside the scope. An independent internal AI-assisted review found no unresolved mathematical step in these arguments; specialist verification remains pending. No priority claim is made; the Gaussian sampler is a specialization of projection-DPP sampling, and the local tightness input is the cited source theorem. The Lean project is unchanged and does not formalize the new principal claims.
 
 Relation to the bundle Gaussian free field~\cite{QuestionSource}.
 
@@ -67,7 +67,7 @@ Cauchy--Binet and Cramer's rule give
 \[\mathfit{\mathbb E[X_f\mid\eta]=\Delta^{-1}D^*\eta,\qquad
 (\Delta^{-1}D^*)(\Delta^{-1}D^*)^*=\Delta^{-1}.}\]
 
-Thus the average of these interpolants at fixed noise is a complex bundle GFF. Singular samples have mass zero. Binet89 and Field89 check the matrix equalities including the singular minors. Gaussianity follows from linearity in Gaussian noise. The answer gives a finite coupling and leaves infinite-curvature scaling outside its scope.
+Thus the average of these interpolants at fixed noise is a complex bundle GFF. Singular samples have mass zero. Binet89 and Field89 check the matrix equalities including the singular minors. Gaussianity follows from linearity in Gaussian noise. This finite identity alone does not address infinite-curvature scaling; Section 5 develops a separate construction.
 
 
 Let the bundle derivative have $m$ rows and $n\ge1$ independent columns. Use one common white noise and average $r$ independent volume-sampled forest interpolants conditional on that noise. With $G=(D^*D)^{-1}$ the covariance of the average lies between $G$ and
@@ -89,9 +89,130 @@ Let $L=D^*D$ and let $L'$ arise from a second unitary connection on the same net
 \]
 Indeed the density is $\pi^{-|V|}\det L\,e^{-\phi^*L\phi}$ in complex Lebesgue coordinates. Multiplication by the indicated factor replaces the exponent by that of $L'$, and integration proves the identity. Thus the relative normalizations of the two forest ensembles are also determined by a single expectation in the first field. This identity only requires that the two Gaussian integrals be finite. It does not assume a common support of the two forest laws.
 
+\section{An exact Gaussian-driven CRSF sampler}
+
+There is also a direct sampling relation, not just an average of forest interpolants. Let $D$ have $N$ independent columns, let $G=(D^*D)^{-1}$ and $K=DGD^*$, and put $H=\operatorname{ran}D$. The edge gradient $Z=D\Phi$ of the standard circular complex bundle GFF $\Phi$ is a standard isotropic complex Gaussian in $H$, whose orthogonal projection is $K$.
+
+Let $S$ be a set of already selected independent edge rows. Write
+\[
+H_S=H\cap\{z:z_e=0\ (e\in S)\},\qquad P_S=\operatorname{proj}_{H_S}.
+\]
+The conditional Gaussian given $(D\Phi)_e=0$ for $e\in S$ means precisely the push-back under $D^{-1}:H\to\mathbb C^N$ of an isotropic Gaussian in $H_S$. This specifies the conditional law at zero unambiguously. Sample a fresh such field, then choose an edge $e$ with probability $|Z_e|^2/\|Z\|^2$. Continue until $N$ edges are selected. The initial field is the ordinary unconditioned bundle GFF.
+
+Since a normalized isotropic Gaussian direction in a complex subspace of dimension $N-|S|$ has second moment $P_S/(N-|S|)$, the unconditional probability of next choosing $e$ at this stage is
+\[
+\frac{(P_S)_{ee}}{N-|S|}.
+\]
+Already selected and linearly dependent rows have zero probability. For independent $S$,
+\[
+P_S=K-K[:,S]K[S,S]^{-1}K[S,:].
+\]
+This follows by subtracting the orthogonal projection onto the span of the columns $K[:,S]$. Its $e$-th diagonal is the Schur complement of $K[S,S]$ in $K[S\cup\{e\},S\cup\{e\}]$. The successive products of these diagonals telescope to $\det K[T,T]$. The denominators telescope to $N!$. Thus an ordered output with edge set $T$ has probability $\det K[T,T]/N!$, and the unordered law is
+\[
+\mu(T)=\det K[T,T]=\frac{|\det D_T|^2}{\det(D^*D)}.
+\]
+Singular sets have zero mass; the bundle matrix-tree theorem identifies this law with the CRSF. In particular this gives an exact Gaussian-driven forest sampler, a specialization of projection-determinantal sampling, not a priority claim for DPP theory.
+
+More explicitly, conditional on the initial field, the forest law is
+\[
+\mathbb P(F=T\mid\Phi)=\mu(T)
+\sum_{e\in T:K_{ee}>0}\frac{|(D\Phi)_e|^2}{\|D\Phi\|^2K_{ee}}.
+\]
+The first edge has marginal $K_{ee}/N$, and subsequent choices given it produce the forest law conditional on its inclusion, by the same telescope. Mixture gives the displayed formula. It also gives the reverse conditional field density given $T$: multiply the original GFF density by the displayed sum.
+
+\section{Exact joint cycle law and useful comparisons}
+
+For disjoint simple cycles $\gamma_1,\ldots,\gamma_m$, let $T$ be the union of their vertex sets. At unit conductances their exact joint inclusion probability is
+\[
+\mathbb P(\gamma_1,\ldots,\gamma_m\subset F)
+=\left(\prod_i\alpha(\gamma_i)\right)
+\frac{\det L_{V\setminus T}}{\det L}
+=\left(\prod_i\alpha(\gamma_i)\right)\det G[T,T],
+\qquad \alpha(\gamma)=2-2\cos\theta_\gamma.
+\]
+For weighted edges, include the product of their conductances. This is the bundle matrix-tree expansion on the complement with the marked cycle vertices pinned, followed by Jacobi's identity. The pinned degree diagonal retains all edges to the deleted vertices. Different cycles sharing a vertex cannot occur together.
+
+The circular complex Gaussian marginal $\Phi_T$ has Lebesgue density at zero $p_T(0)=1/(\pi^{|T|}\det G[T,T])$. The joint cycle probability is therefore the product of cycle weights divided by $\pi^{|T|}p_T(0)$ (with conductance factors as appropriate). Inclusion-exclusion gives the entire finite cycle law from these data. This is an exact relation to the Gaussian density, not an identification as its level lines.
+
+Two consequences are useful below. For a local induced vertex domain $B$ containing $T$, $G[B,B]\succeq L_B^{-1}$ by the Schur complement. Hence every event of inclusion of a specified local cycle or disjoint cycle family has probability at least its probability in the locally wired law. Second, the Hadamard--Fischer inequality gives nonpositive pairwise covariance for distinct cycle indicators: for disjoint cycles, apply it to the two vertex minors, and for intersecting cycles the joint probability is zero. More generally the probability of including any family of distinct cycles is at most the product of their individual probabilities, by iterating the determinant inequality. Thus any finite count $X$ of specified cycles satisfies
+\[
+\operatorname{Var}X\le\mathbb EX,\qquad
+\mathbb E\binom Xk\le\frac{(\mathbb EX)^k}{k!}.
+\]
+
+\section{A deterministic diverging-curvature hierarchy with loops at all fine scales}
+
+The source also asks for a choice of infinite curvature with loops at all scales. We give an explicit existential interpretation on the fixed wired unit square $Q$, using a sequence of smooth connections of diverging curvature. The result will be a subsequential joint law of multiloops in countably many specified annular windows, with loops at every sufficiently fine geometric scale almost surely. It is not a full embedded-ensemble limit.
+
+Fix positive integers $M,b$, and let $N_j=M2^j$, $r_j=2^{-2j-b}$ for $j\ge1$. For sufficiently large $b$, place $N_j$ closed disks of radius $r_j$ in each horizontal row of height $4r_j$, separated within the row by $4r_j$ and between rows by positive gaps. The maximum row width $4N_jr_j$ and the sum of row heights can both be made less than $1/4$, so this can be done in a fixed interior compact subset of $Q$ with dyadic centers. The rows accumulate toward a line; every fixed disk is separated from all the others.
+
+On the unit disk put the smooth form
+\[
+A_0= \frac{\theta}{2\pi}\chi(|z|)\,d\arg z,\qquad \theta=\pi/3,
+\]
+where $\chi$ is smooth, zero near zero and outside radius one, equal to one on $[1/4,3/4]$, and nonconstant in the inner and outer transitions. Extend by zero. The interior flux is compensated by the opposite exterior flux. In each disk use the pullback under translation and dilation by $r_j^{-1}$. The sum $A^{(J)}$ of these disjointly supported forms over $j\le J$ is smooth and has supremum curvature of order $r_J^{-2}$; its total absolute curvature also diverges. There is also a single fixed singular connection, not just its smooth truncations. Each pulled-back patch has $L^1$ norm $O(r_j)$, and $\sum_j N_j r_j<\infty$. Thus the infinite sum converges in $L^1(Q)$ to a real form $A$. As a distribution $dA$ restricts on each patch to that smooth patch curvature. Each patch has the same strictly positive integral of the absolute curvature. Disjointly supported smooth tests of supremum norm at most one on finitely many patches can approximate the sign of their curvature in each; their sum still has supremum norm at most one. Their pairing with $dA$ is unbounded as the number of patches increases. Thus $dA$ is not a finite-total-variation measure on $Q$ (even on the fixed interior compact set containing the patches).
+
+To discretize $A$ directly, extend it by zero outside $Q$. By Fubini, for almost every horizontal line the first component is absolutely integrable along the line, and for almost every vertical line the same holds for the second component. Choose a fixed mesh translation $s=(s_1,s_2)$ outside the countable union of null sets for lines $x=s_1+k2^{-n}$ and $y=s_2+k2^{-n}$, over integer $k$ and positive integer $n$. Every horizontal and vertical edge integral on this translated dyadic sequence is then finite. Exponentiating gives a well-defined unitary mesh connection for all $n$; the wired Laplacians are positive definite regardless of the phases. Locally in each annulus this connection agrees exactly with the smooth patch form since no other supports intersect it. Hence all the subsequent estimates apply both to smooth finite truncations and to the fixed $L^1$ form on this generically translated grid. The form is not asserted smooth at the accumulation set, nor is a canonical self-adjoint continuum operator claimed.
+
+Within each patch take two concentric annuli: the small window $U$ with radii $r_j/3,2r_j/3$ and the larger window $B$ with radii $5r_j/16,11r_j/16$. Their respective vertex-induced lattice domains are used with the original degree diagonal (wired exterior). For mesh $h$ sufficiently small compared with $r_j$, all their internal edges remain within the flat middle plateau. Each contractible simple cycle there has weight zero; each noncontractible simple cycle winds once in either orientation and has weight $2-2\cos(\pi/3)=1$. Thus the local laws are the source's uniform incompressible essential CRSFs, $P_{\rm nonc}$. All cycles counted in the small window stay within it, up to an $O(h)$ edge interpolation margin, and have diameter in $[r_j/2,2r_j]$ for fine mesh, since they separate the center from infinity.
+
+\subsection{Uniform positive local probability}
+
+The exact no-cycle probability in the small wired window is $\det L_{\rm id}/\det L_A$. Expanding the logarithmic determinant by traces, its negative logarithm is
+\[
+\sum_{\ell}m(\ell)(1-\cos\theta_\ell),
+\]
+where rooted walks of length $t$ returning to their root and staying in the window have weight $4^{-t}/t$, equivalently unrooted random-walk loop measure with multiplicities. This expansion follows from $L=4(I-P)$ and the strictly subunit scalar killed transition spectral radius; magnetic powers are dominated by scalar powers.
+
+There is a uniformly positive contribution from winding-one walks. Here are details avoiding any moving-domain limit. In lattice units put $R=r_j/h$. Choose starting roots in a small disk about a point at radius $R/2$, and even durations $R^2\le t\le 2R^2$. There are at least $cR^2$ roots and $cR^2$ such durations for large $R$. For each root choose a circular trajectory of radius $R/2$ translated by the root's displacement from that nominal point; a strict uniform tube of width $\eta R$ around it stays in the small annulus and winds once, for sufficiently small fixed root disk and $\eta$. The return probability is at least $c/R^2$ by the planar local central limit theorem. Conditional on return, the rescaled walk bridge converges in law to a Brownian bridge along each sequence for which $t/R^2$ converges in $[1,2]$. Indeed, Donsker's theorem and the local central limit theorem give convergence of the first $(1-\delta)t$ steps via the density $p_{t-k}(X_k,x)/p_t(x,x)$ relative to the free walk, uniformly bounded at fixed $\delta>0$ and converging to the Brownian heat-kernel ratio; parity is understood on reachable sites. Tightness at the other endpoint follows by reversal and the same bounded-density argument. Brownian bridges have positive probability of the strict tube by their Gaussian support (or a partition into finitely many positive-density increments with small intervening bridge deviations). Compactness of duration ratios and root translations gives a uniform positive lower bound on the conditional tube probability. Thus the rooted contribution at each selected duration and root is at least $(c/R^2)/t$. Summing gives a fixed positive lower bound. Winding-one paths have $1-\cos\theta=1/2$.
+
+Equivalently the positive mass follows from the source's Theorem 7 and Brownian loop measure, using an open tube of strictly positive clearance as in the loop-soup convergence of Lawler and Trujillo Ferreras~\cite{LF}. Consequently there is a fixed $p>0$ such that the local probability of at least one cycle is at least $p$ at sufficiently fine normalized mesh. The rescaled annulus is identical at all scales. For dyadic centers on an untranslated mesh the rescaled local domains agree; for the generic translated mesh the same estimates are uniform over the translation of the unit-normalized lattice by at most one mesh step (the root counts and bridge tube bounds above are uniform).
+
+Let $X_j$ count global cycles lying wholly inside any small annular window of scale $j$. The comparison and covariance estimates in the preceding section give
+\[
+\mathbb EX_j\ge pN_j,\qquad
+\mathbb P(X_j=0)\le\frac{1}{\mathbb EX_j}\le \frac{1}{pM2^j}.
+\]
+The first inequality follows by summing individual cycle probabilities, since the expected count in each local wired window is at least its probability of a cycle. The second is Chebyshev with $\operatorname{Var}X_j\le\mathbb EX_j$. Choose a subsequence of dyadic meshes $h_J$ tending to zero fast enough that every window of $j\le J$ is resolved to the threshold above, using either the finite smooth hierarchy $A^{(J)}$ or the fixed integrable $A$ on the generic translated grid. No convergence rate is required for this existential choice. Then
+\[
+\mathbb P(\text{some scale }K\le j\le J\text{ has no cycle})
+\le \frac{2^{1-K}}{pM}.
+\]
+This simultaneous statement at arbitrarily many resolved physical scales already holds in the finite meshes, without independence of the patch events.
+
+\subsection{Joint limit of genuine multiloops in the windows}
+
+Fix any one window $U$ and its larger annulus $B$. A bound independent of mesh and of the outside curvature is available for any disjoint family $\Gamma$ of cycles wholly in $U$:
+\[
+\mathbb P_Q(\Gamma\subset F)\le C_j\mathbb P_B(\Gamma\subset F),
+\]
+where $C_j<\infty$ can depend on its fixed scale but not on the number of cycles or their total vertex count. To see this, compare logarithmic magnetic Green minors on the union $T$ of their vertices by the trace-log expansion. Contributions of loops staying in $B$ cancel; the remaining signed phased loop sum has absolute value bounded by the scalar mass in $Q$ of loops touching $U$ and leaving $B$. The separation of $U$ from both boundaries of $B$ is $R$ in lattice units up to fixed factors, where now $R$ is a fixed multiple of $r_j/h$. For $t\le R^2$, a rooted return path touching $U$ and leaving $B$ has maximum displacement at least $R/2$ and at least its initial distance to $U$. Split the bridge at half time, use the Gaussian maximal-displacement bound for a first half and the two-dimensional heat kernel bound $Ct^{-1}$ for the second, and reverse for the other half. Summing roots with the Gaussian decay gives at most $CR^2t^{-1}e^{-cR^2/t}$ before division by $t$, so the loop sum is $O(1)$. For $t\ge R^2$, the crude free heat kernel trace bound on the entire killed square is $Ch^{-2}/t$. After division by $t$ its tail is $O(h^{-2}/R^2)=O(r_j^{-2})$, finite at fixed scale. Exponentiating the log comparison and using the joint inclusion identity proves the claim. In particular no uniform bounds on the connection outside $B$ have been used.
+
+The local annular law is $P_{\rm nonc}$. The source's Theorem 13 gives its tightness in the space of simple multiloops (Section 4.2, uniform curve distance modulo reparameterization and permutation). For completeness we independently bound its count tails. Write $N_B$ for its count. The no-loop probability is bounded below by $e^{-C}$, since nonzero-holonomy random walk loops in the annulus must wind and have displacement at least $cR$. For $t\le R^2$ the same bridge estimate bounds the log determinant contribution by
+$CR^2\sum_{t\le R^2}t^{-2}e^{-cR^2/t}=O(1)$; for larger $t$, the free heat kernel gives total rooted mass $CR^2/t$, so the loop sum is again bounded. The factor $1-\cos$ is at most two. Chebyshev and the nonpositive covariance yield $\mathbb P_B(N_B=0)\le 1/\mathbb EN_B$, when the mean is positive. Hence $\mathbb EN_B\le e^C$. Iterating Fischer as above bounds all factorial moments, and for every $a\ge1$,
+\[
+\mathbb E_B a^{N_B}\le \exp((a-1)\mathbb EN_B)
+\le \exp((a-1)e^C).
+\]
+In particular $2^{N_B}$ is uniformly integrable. This gives the needed count-tail input without a separate reliance on the source's Lemma 10.
+
+Take a compact set $\mathcal C$ of local simple multiloops from tightness, adjoin the empty configuration, and let $\mathcal C'$ consist of all their subcollections. This set is compact: a convergent sequence of full configurations has eventually fixed count, and after matching its loops and taking a subsequence the same subset of matching indices defines each subcollection. If the full global configuration restricted to $U$ is outside $\mathcal C'$, it is one of the subcollections outside $\mathcal C'$. Sum probabilities of including every such family and use the comparison for arbitrary unions of cycle vertices. This yields
+\[
+\mathbb P_Q(F|_U\notin\mathcal C')\le
+C_j\mathbb E_B\big[2^{N_B}\mathbf1_{\{F_B\notin\mathcal C\}}\big].
+\]
+Uniform integrability and local tightness make this as small as desired at the fixed scale. Any finitely many coarse meshes can be absorbed by adjoining their finite supports. Note that this controls the compactness of genuine simple, disjoint multiloops, rather than merely convergence of their traces.
+
+For an explicit ambient topology, take the completion of the source's separable metric of simple multiloops, adjoining the empty configuration as isolated and using a fixed positive distance between distinct component counts (truncate the intra-count distance if necessary). This is Polish. Its compact subsets just constructed remain compact and consist of actual simple multiloops. For each of the countably many small windows the marginal laws are tight there; in not-yet-represented windows insert an empty configuration. The countable product of Polish spaces is Polish, and coordinate tightness gives joint tightness by a summable allocation of exceptional probabilities and compactness of the product of compact sets. Prokhorov yields a subsequential joint limit. Closed compact concentration in every coordinate ensures that, almost surely, every coordinate consists of genuine simple disjoint loops, not degenerate elements of the completion. The windows are physically separated from each other. Limits stay in the closed corresponding small annulus, still wind once (uniform curve closeness away from the center preserves winding), and satisfy the diameter bounds.
+
+For each fixed $j$ the event that all $N_j$ windows contain no cycles is open and closed in these count coordinates, so its bound passes to the limit. By the first Borel--Cantelli lemma, only finitely many scales are missing almost surely. More explicitly with probability at least $1-2^{1-K}/(pM)$ every scale from $K$ onward contains a loop of diameter between $r_j/2$ and $2r_j$. Since $M$ is arbitrary at the construction stage, one can prescribe the confidence for simultaneous occupation of all scales beginning with $j=1$.
+
+This gives an explicit fixed singular connection (also approximated by smooth curvature truncations) and a rigorous joint subsequential law of its window-contained loops at every sufficiently fine geometric scale, in a precise existential sense of the source's expectation. We do not identify or assert convergence of any additional loops crossing these windows, a unique full infinite-curvature law, a stationary conformal loop ensemble, or GFF level lines. These broader interpretations are not determined by the finite Gaussian coupling.
+
+
 \subsection*{Reproducible source identification}
 
-{\raggedright \texttt{Bundle89.binet}, \texttt{Bundle89.conditional\_mean} and \texttt{Bundle89.covariance} check the matrix identities. \texttt{ForestNoise.averaging} checks the finite covariance comparison. The Gaussian integral follows by changing the quadratic form.\par}
+{\raggedright \texttt{Bundle89.binet}, \texttt{Bundle89.conditional\_mean} and \texttt{Bundle89.covariance} check the matrix identities. \texttt{ForestNoise.averaging} checks the finite covariance comparison. The Gaussian integral follows by changing the quadratic form. The Gaussian-driven sampler, cycle-density identities and infinite-curvature hierarchy are written arguments, not additional end-to-end Lean theorems.\par}
 
 The accompanying \texttt{Kenyon089.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
 
@@ -102,6 +223,7 @@ The accompanying \texttt{Kenyon089.zip} contains the Lean~4.37.0 project, its de
 \raggedright
 \bibitem{KK} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974}{\emph{Random curves on surfaces induced from the Laplacian determinant}}.
 \bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028}{\emph{Spanning forests and the vector bundle Laplacian}}.
+\bibitem{LF} Gregory F. Lawler, Jose A. Trujillo Ferreras, \href{https://arxiv.org/abs/math/0409291}{\emph{Random walk loop soup}}.
 \bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974v2\#page=32}{Random curves on surfaces induced from the Laplacian determinant, \S{}6, item 4}.
 \end{thebibliography}
 
