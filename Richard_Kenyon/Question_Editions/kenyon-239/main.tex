@@ -42,7 +42,7 @@ An exact finite determinant sum determines the joint area and perimeter law at f
 
 \end{abstract}
 
-\paragraph{Independent-audit scope update (30 December 2026).} The source is specifically the long-tail prediction in Kassel--Kenyon--Wu, arXiv:1203.4858v1, p. 3; the prediction is not repeated in the substantially rewritten v2. The determinant identity below determines each fixed-size shape probability. The strong area and natural-length asymptotics later in this preprint are proposed arguments awaiting independent specialist verification, particularly the uniform annular comparison, geometric and resampling lemmas and the high-moment and local-limit steps. The checked Lean declarations establish finite inequalities and conditional algebraic implications, not these probabilistic estimates or the complete asymptotic theorem. The finite identity and the obstruction to a deterministic length bound do not depend on those new asymptotic arguments.
+\paragraph{Independent-audit scope update (30 December 2026).} The source is specifically the long-tail prediction in Kassel--Kenyon--Wu, arXiv:1203.4858v1, p. 3; the prediction is not repeated in the substantially rewritten v2. The determinant identity below determines each fixed-size shape probability. The strong area and natural-length asymptotics later in this preprint are proposed arguments awaiting independent specialist verification, particularly the uniform annular comparison, geometric and resampling lemmas and the high-moment and local-limit steps. The original checked Lean declarations establish finite inequalities and conditional algebraic implications, not these probabilistic estimates or the complete asymptotic theorem. A separately replayed Lean supplement now checks five small-shape determinant polynomial identities and a perimeter arithmetic bound. The finite identity and the obstruction to a deterministic length bound do not depend on those new asymptotic arguments.
 
 
 \section*{Question and result}
@@ -96,7 +96,60 @@ where $a$ is the square-lattice potential kernel, normalized for the combinatori
  \mathbb P(A=k,L=l)
    =8\sum_{C\in\mathcal C_{k,l}}\det K_{C\setminus\{e_C\}}.
 \]
-Indeed removing a prescribed edge of a unicycle gives a bijection with trees containing the rest of the polygon, as in (\ref{del}). The transfer-current theorem evaluates that tree inclusion probability by the displayed determinant. The normalization by eight follows from the cited square-grid unicycle-to-tree ratio. The choice of edge cannot matter by the deletion bijection. A polygon of area $k$ consists of $k$ enclosed unit cells, so its perimeter is at most $4k$ and its diameter is at most $k+1$ in each coordinate. Consequently the classes can be enumerated in a fixed finite box by connected cell sets with a simple polygonal boundary. Summing over $l\le4k$ gives the exact area mass. This finite calculation does not require a new scaling or local-limit theorem. In particular, for the thin $1$ by $k$ rectangle the same successive edge-contraction argument given later in the paper shows $\mathbb P(A=k,L=2k+2)\ge8\cdot 4^{-(2k+1)}>0$, excluding a deterministic length bound of order $k^{5/8}$.
+Indeed removing a prescribed edge of a unicycle gives a bijection with trees containing the rest of the polygon, as in (\ref{del}). This deletion and transfer-current method is already described in \cite{KKW}, pp.~3--4; the exact computation below makes its normalization and arithmetic consequences explicit. The normalization by eight follows from the cited square-grid unicycle-to-tree ratio. The choice of edge cannot matter by the deletion bijection. A polygon of area $k$ consists of $k$ enclosed unit cells, so its perimeter is at most $4k$ and its diameter is at most $k+1$ in each coordinate. Consequently the classes can be enumerated in a fixed finite box by connected cell sets with a simple polygonal boundary. Summing over $l\le4k$ gives the exact area mass. This finite calculation does not require a new scaling or local-limit theorem. In particular, for the thin $1$ by $k$ rectangle the same successive edge-contraction argument given later in the paper shows $\mathbb P(A=k,L=2k+2)\ge8\cdot 4^{-(2k+1)}>0$, excluding a deterministic length bound of order $k^{5/8}$.
+
+\subsection*{Exact arithmetic of all fixed-area masses}
+\begin{theorem}
+For each $k\geq1$, the probability of area $k$ is a rational-coefficient polynomial in $X$ of degree at most $2k+1$. The same holds with additional fixed perimeter restriction, and for each unnormalized conditional integral moment $\mathbb E[L^j\mathbf1_{A=k}]$, $j\geq0$. Consequently the integral moments conditioned on $A=k$ are rational functions in $X$.
+\end{theorem}
+\begin{proof}
+The classical diagonal potential-kernel identity (see \cite{LL}, Section 4.4) is
+\[
+a(n,n)=X\sum_{j=1}^{n}\frac{1}{2j-1}.
+\]
+The factor of four from the random-walk convention is absorbed into the combinatorial-Laplacian normalization used here. Symmetry and lattice harmonicity propagate the diagonal values. To see this explicitly, order nonnegative points by their coordinate sum $s$. For an even $s$, the diagonal point is known. For odd $s\geq3$ the two central points coincide by symmetry, and harmonicity at the diagonal point of shell $s-1$ expresses their common value using shells $s-1,s-2$. Shell $s=1$ is given by the normalization. Moving away from either central point along each shell uses harmonicity at the intervening point of the preceding shell: the two forward neighboring values sum to four times that preceding value minus its two backward neighboring values. Thus all potential-kernel entries are rational affine polynomials in $X$.
+
+The enclosed unit cells of a simple lattice polygon form an edge-connected set: the open interior is connected and an interior path between face centers can be perturbed to avoid lattice vertices. If $e$ denotes the number of pairs of enclosed cells sharing an edge and $k$ the number of cells, connectedness gives $e\ge k-1$. Edge counting gives
+$L=4k-2e\le2k+2$.
+Equality is attained by the straight width-one strip of $k$ cells. Every transfer-current minor therefore has at most $2k+1$ rows and entries affine in $X$. Its determinant has degree at most $2k+1$. Finite enumeration of the area-$k$ classes gives the result; weighting each class by the integer perimeter moment does not affect this degree bound. The denominator in conditional moments is positive since each width-one strip has positive probability.
+\end{proof}
+
+\subsection*{The first three areas}
+The only area-one class is the unit square. There are two translation classes of dominoes (horizontal and vertical), two of straight triominoes, and four of bent triominoes. There are no other simple-enclosed cell sets of these areas, because their cell-adjacency graph is connected. The following table gives the probability of \emph{one translation class} in each family:
+\[
+\begin{array}{ll}
+\toprule
+\text{Family}&\text{Probability}\\
+\midrule
+\text{Square}&16X^2(1-2X)\\
+\text{Domino}&(4X-3)(4X-1)(8X-3)(8X-1)/4\\
+\bottomrule
+\end{array}
+\]
+The straight triomino has probability
+\[
+\frac{(16X-3)(64X^2-108X+27)(64X^2-36X+3)(128X^2-124X+27)}{162},
+\]
+and the bent triomino has probability
+\[
+-\frac{(4X-1)(8X-3)^2(8X-1)(128X^2-120X+23)}{18}.
+\]
+Summing with the above multiplicities gives
+\[
+\mathbb P(A=1)\approx0.5890898364,\quad
+\mathbb P(A=2)\approx0.1654577140,\quad
+\mathbb P(A=3)\approx0.0657518399.
+\]
+\subsection*{A discrepancy in printed perimeter probabilities}
+The original online version of Kassel--Kenyon--Wu \cite{KKW}, pp.~3--4, already describes the deletion/transfer-current method. It also gives numerical perimeter probabilities about $0.294$, $0.136$, and $0.071$ for lengths $4,6,8$, respectively. The values obtained directly from that method and the stated normalization are different. For lengths $4$ and $6$, they coincide with the area-one and area-two values above. For length $8$, the only additional shape beyond the six triomino classes is the area-four square, with probability
+\[
+-\frac{16(4X-1)(8X-3)^3(8X-1)^2(32X-9)}{81}.
+\]
+Indeed the isoperimetric bound $L\ge4\sqrt A$ follows by bounding the horizontal and vertical spans by $L/2$ in sum and using $A\le wh$. When $L=8$, this forces $A\le4$; equality forces a filled $2\times2$ square. Hence our length-eight value is $0.0800313277$.
+A separate numerical sanity check forms the free-grid grounded Laplacian, solves it for three or five edge incidence vectors, and evaluates the corresponding Gram determinant. At side length $127$, eight times the unit-square determinant is $0.5892154511$. Sixteen times the horizontal domino determinant is $0.1655264670$. This agrees with the symbolic values as boundary distance increases. No claim is made about the cause of the earlier source discrepancy. These printed values do not appear in the substantially revised version two.
+ 
+The exact polynomial coefficients are computed independently by determinant expansion in the supplied Python program and checked in Lean~4.37.0. The separately supplied \texttt{K239\_Exact\_Arithmetic\_Supplement.zip} contains \texttt{SmallShapes.lean}, which evaluates the polynomial determinant of the twelve-times-scaled kernel by a proof-producing kernel computation. Its five coefficient identities use only the standard logical axioms listed by \texttt{\#print axioms}; the perimeter bound checks the arithmetic consequence of cell connectivity and edge counting. The probabilistic transfer-current theorem, potential-kernel identity, and general grid connectivity argument are used as written mathematical inputs and have not been formalized in this supplement.
+
 
 \paragraph{Plan.}
 We first bound the cost of changing the outside graph. Two descriptions of an area-biased measure will then give a geometric estimate and a resampling estimate. The proof uses the scaling theorem of Kassel and Kenyon \cite{KK}, Schramm's trunk theorem \cite{S}, the annular crossing estimate of \cite{ABNW}, and a planar escape estimate of Lawler and Viklund \cite{LV}. The annular comparison and resampling at the Fourier scale adapt arguments developed for square-grid double-dimer loops. We include those arguments here and use no scaling theorem for double dimers.

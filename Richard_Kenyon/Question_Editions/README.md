@@ -68,7 +68,7 @@ A written result is an argument in the stated setting. An exact method is an eff
 
 ## Manuscripts and Lean
 
-There are 258 individual PDFs totaling 1,485 pages. Each question folder contains the PDF, main.tex, a matching single-file TeX source archive, an independent Lean project archive, review.json and SHA256SUMS. The source is suitable for local LaTeX compilation. The published Zenodo editions carry the precise source attribution and scope.
+There are 258 individual PDFs totaling 1,488 pages. Each question folder contains the PDF, main.tex, a matching single-file TeX source archive, an independent Lean project archive, review.json and SHA256SUMS. The source is suitable for local LaTeX compilation. The published Zenodo editions carry the precise source attribution and scope.
 
 Each archived project passed its own Lake build check. The 5,708 recorded declaration checks include repeated dependencies. Deduplicating by module and declaration name yields 917 distinct source modules and 4,425 distinct reported declarations. The build used Lean 4.37.0 and Mathlib at commit 6111d4cc08ee82f5ff37ea57ea1340cbbdfad446. Only the standard dependencies propext, Classical.choice and Quot.sound occur in the audited axiom reports.
 

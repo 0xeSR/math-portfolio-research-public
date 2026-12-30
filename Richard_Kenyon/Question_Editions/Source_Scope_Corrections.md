@@ -120,9 +120,9 @@ Threshold for stated higher-difference height family, not general higher-dimensi
 
 ## K239
 
-**Exact area probabilities and sharp length tails for a spanning unicycle.** [Original question](https://arxiv.org/pdf/1203.4858v1#page=3) · [Revised PDF](kenyon-239/kenyon-239.pdf) · [Lean package](kenyon-239/Kenyon239.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733223).
+**Exact area probabilities and sharp length tails for a spanning unicycle.** [Original question](https://arxiv.org/pdf/1203.4858v1#page=3) · [Revised PDF](kenyon-239/kenyon-239.pdf) · [Lean package](kenyon-239/Kenyon239.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733223). · [Fresh exact arithmetic supplement](kenyon-239/K239_Exact_Arithmetic_Supplement.zip).
 
-Exact finite probability formula independent of candidate scaling argument; claimed asymptotic area and length theorems remain proposed written results pending specialist proof audit, not fully Lean-formalized. Supporting finite determinant and scalar estimates; new asymptotic probability proof not end-to-end formalized.
+Exact finite shape determinant method credited to Kassel–Kenyon–Wu v1. New explicit polynomial degree bound and area/perimeter small-shape probabilities, correcting v1 printed perimeter values; finite-box independent corroboration. Original area/length asymptotic theorem remains candidate pending source-to-proof audit. Fresh core Lean 4.37 verification of six supporting determinant and perimeter arithmetic statements, separate archive. Original historical supporting sources retained; analytical determinant-to-law bridge and asymptotic arguments are written, no end-to-end Lean claim.
 
 ## K251
 
@@ -154,3 +154,9 @@ Exact finite signed-current identity; proposed continuum square-corner SLE4 theo
 **Exponent Growth in Cyclically Colored Plane Partitions.** [Original question](https://arxiv.org/pdf/0802.3948v2#page=27) · [Revised PDF](kenyon-264/kenyon-264.pdf) · [Lean package](kenyon-264/Kenyon264.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733331).
 
 Restricted monomial MacMahon/Euler product classes excluded. The open-ended phrase nice product formula in the source does not fix a class, so other product forms are not excluded. Supporting finite exponent identities; no formal unrestricted product nonexistence claim.
+
+## K014
+
+**The joint law and conditional area tail of square-grid double-dimer loops.** [Source](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised paper](kenyon-014/kenyon-014.pdf) · [Lean package](kenyon-014/Kenyon014.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731959).
+
+Unconditional finite joint loop distribution extends Kenyon’s credited one-loop method. Large-area coefficient and spatial law are conditional on Goel v2 whole-plane spherical CLE4 convergence; continuum proof and preprint not independently established here. Direct finite two-sample probability and conditional limit statements; full continuum result not end-to-end Lean. Original historical sources and reports retained.

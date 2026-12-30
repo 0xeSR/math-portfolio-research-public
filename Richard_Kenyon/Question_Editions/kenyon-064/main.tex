@@ -45,7 +45,7 @@ pdfsubject={Kenyon research questions, no. 64}}
 
 \begin{abstract}
 
-We give certified angular sums approximating the expected graph and Euclidean diameters at every fixed finite size, with explicit vanishing errors. For equal disks, we give a packing lower bound, a path-counting upper tail bound for graph diameter, a strictly sublinear power upper bound for the Euclidean diameter and an exact cut-area identity for pair moments. The actual large-size asymptotic orders of the two diameters remain unresolved; this is a partial result toward Question 3 of Kenyon and Winkler, not a complete resolution.
+We give certified angular sums approximating the expected graph and Euclidean diameters at every fixed finite size, with explicit vanishing errors. For equal disks, we give a packing lower bound, a path-counting upper tail bound for graph diameter, a strictly sublinear power upper bound for the Euclidean diameter and exact cut-area and cut-perimeter identities for geometric pair moments and graph distances. The actual large-size asymptotic orders of the two diameters remain unresolved; this is a partial result toward Question 3 of Kenyon and Winkler, not a complete resolution.
 
 \end{abstract}
 
@@ -158,7 +158,7 @@ There are $\binom{m+k}{k}$ weak compositions of $m$ into $k+1$ parts. Dividing b
 There are $n!/(2(n-k-1)!)$ possible paths up to reversal. The union bound proves the stated inequality. If $\rho>\rho_*$ and $k=\lceil\rho(n-1)\rceil$, the usual binomial entropy bound shows that the right-hand side is exponentially small as $n\to\infty$, since $H(\rho)-\rho\log(3/2)<0$. The uniqueness of $\rho_*$ follows from strict concavity, the positive value for sufficiently small positive $\rho$, and the negative value at $\rho=1$. Because $G_n\le n-1$, this implies $\limsup \mathbb E[G_n]/n\le\rho$ for each $\rho>\rho_*$. Letting $\rho\downarrow\rho_*$ proves the assertion.
 \end{proof}
 
-These bounds do not give the actual asymptotic order of either diameter. The path-counting proposition and packing argument are proofs in prose and are not covered by the attached Lean declarations. The next sections establish a stronger Euclidean upper bound and an exact identity for pair moments.
+These bounds do not give the actual asymptotic order of either diameter. The path-counting proposition and packing argument are proofs in prose and are not covered by the attached Lean declarations. The next sections establish a stronger Euclidean upper bound and exact identities for pair moments and graph distances.
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\E}{\mathbb E}
@@ -398,7 +398,7 @@ Dilating all center vectors gives derivative $pF_{n,p}$, the sum of derivatives 
 
 The distributional Laplacian in two dimensions is $\Delta |z|^p=p^2|z|^{p-2}$ for $p>0$, which is locally integrable. To justify using the divergence theorem on this union of disks, first use the smooth regularizations $(|z|^2+\varepsilon^2)^{p/2}$ for each term. Their gradients converge uniformly on $\partial U$, where all pair distances are at least one, and their Laplacians are
 $p(p|z|^2+2\varepsilon^2)(|z|^2+\varepsilon^2)^{p/2-2}$.
-On the bounded integration domain, these are dominated by a constant times $|z|^{p-2}$ for $0<p<2$, and by a constant for $p\ge2$ (for $0<\varepsilon\le1$). The divergence theorem applies to the piecewise circular boundary, component by component, outside null degeneracies described in Lemma~\ref{cut}. Dominated convergence gives the flux identity for $f$. Divide the resulting expectation of the dilation derivative by $p$ and use the split prefactor $n/(4\pi i(n-i))$.
+On the bounded integration domain, these are dominated by a constant times $|z|^{p-2}$ for $0<p<2$, and by a constant for $p\ge2$ (for $0<\varepsilon\le1$). Gauss--Green applies to the finite-perimeter union of disks; crossings and tangencies form a set of zero arclength. Coincident-circle degeneracies are null as described in Lemma~\ref{cut}. Dominated convergence gives the flux identity for $f$. Divide the resulting expectation of the dilation derivative by $p$ and use the split prefactor $n/(4\pi i(n-i))$.
 \end{proof}
 
 For example, $n=2$ gives $\mathbb E F_{2,2}=1$. For $n=3$, each forbidden set is the union of two open disks of radius one whose center separation is one, of area $4\pi/3+\sqrt3/2$. Thus $\mathbb E F_{3,2}=4+3\sqrt3/(2\pi)$, also obtained directly by integrating the middle-vertex angle.
@@ -410,9 +410,48 @@ By Brunn--Minkowski, since $U_{i,j}=(A_i+B^\circ(0,1/2))-(B_j+B^\circ(0,1/2))$ a
 \]
 where the Riemann sum uses $\int_0^1\sqrt{z(1-z)}\,dz=\pi/8$.
 This yields a nontrivial lower bound for mean squared pair distance, rather than a matching diameter asymptotic. All results of this section are written mathematical proofs, not Lean theorems.
+
+\section{An exact cut-perimeter identity for graph pair distances}
+Let $d_T(a,b)$ be the number of edges on the unique graph path between two distinct polymer labels, and put $H_n=\sum_{a<b} d_T(a,b)$. Write $P(U)$ for the total length of the boundary of a finite union of open disks, including the boundaries of its holes. Almost surely the contact-circle degeneracies discussed in Lemma~\ref{cut} are absent.
+\begin{theorem}\label{graphpair}
+For $n\ge2$,
+\[
+ \mathbb E H_n=\frac{n}{4\pi}\sum_{i=1}^{n-1}\mathbb E P(U_{i,n-i}).
+\]
+With $F_{n,2}$ as in Theorem~\ref{pairmom},
+\[
+ \mathbb E H_n\le \mathbb E F_{n,2},\qquad
+ \liminf_{n\to\infty}\frac{\mathbb E H_n}{n^{5/2}}\ge\frac13.
+\]
+\end{theorem}
+\begin{proof}
+For any fixed contact tree, $H_n=\sum_e i_e(n-i_e)$, where the two components after deleting the edge $e$ have orders $i_e$ and $n-i_e$. Each pair of labels contributes one for each edge separating it. Sum this weighted edge count over the polymer measure. After a cut into independent internal configurations of sizes $i,j=n-i$, all possible cross contacts are exposed unit-circle arcs on $\partial U_{i,j}$. Their angular measure is exactly their arclength. Apply the same counting ratio $n/(4\pi ij)$ from Lemma~\ref{cut} and multiply by the weight $ij$. This proves the identity.
+
+For a finite union $U$ of unit open disks, $P(U)\le 2\operatorname{area}(U)$. To verify this, assign each exposed circular boundary arc to its generating center $c$ and consider the radial unit sector inside that disk subtended by the arc. If $c+u$ ($|u|=1$) belongs to an exposed arc, it is at least as near $c$ as any other center $c'$. For $0\le r\le1$ the difference
+\[
+ |c+ru-c'|^2-|ru|^2=|c-c'|^2+2r\,u\cdot(c-c')
+\]
+is affine in $r$, nonnegative at both endpoints, and therefore nonnegative throughout. Thus each sector lies in its center's nearest-center Voronoi region. Distinct regions are disjoint up to lines of zero area; sectors of one center are disjoint up to rays of zero area. Each sector has area one-half of its arc length. Summing proves the bound, including exposed arcs on hole boundaries. The upper comparison now follows from Theorem~\ref{pairmom}.
+
+For the lower comparison, Brunn--Minkowski as in the preceding section gives $\operatorname{area}(U_{i,j})\ge\frac\pi4(\sqrt i+\sqrt j)^2$. The planar isoperimetric inequality gives $P(U_{i,j})\ge2\sqrt{\pi\operatorname{area}(U_{i,j})}\ge\pi(\sqrt i+\sqrt j)$. Hence
+\[
+ \mathbb E H_n\ge\frac n2\sum_{i=1}^{n-1}\sqrt i,
+\]
+and the asserted limit follows from the Riemann sum.
+\end{proof}
+For $n=2$ the single forbidden disk has perimeter $2\pi$, giving $\mathbb E H_2=1$. For $n=3$, the boundary of two overlapping unit circles at distance one has length $8\pi/3$: each contributes an exposed angular interval of length $4\pi/3$. The identity gives $\mathbb E H_3=4$, as it must for a three-vertex path. In particular the expected graph distance for a uniformly sampled unordered pair of distinct labels is bounded below asymptotically by $(2/3+o(1))\sqrt n$.
+
+More generally, for every deterministic nonnegative symmetric function $g(i,j)=g(j,i)$ of the component sizes, the same proof gives
+\[
+ \mathbb E\sum_e g(i_e,n-i_e)
+  =\frac{n}{4\pi}\sum_{i=1}^{n-1}
+     \frac{g(i,n-i)}{i(n-i)}\mathbb E P(U_{i,n-i}).
+\]
+For $g\equiv1$ the left-hand side is $n-1$, giving an exact normalization constraint on the expected forbidden-set perimeters. These are additional written identities for graph pair distances and edge splits; bounding the expected graph diameter to matching asymptotic order remains open.
+
 \section*{Scope of formal verification and correction}
 
-The earlier edition was categorized as an exact procedure or characterization. That description applies only to finite-size angular enumeration. The revised edition is explicitly a partial result, not a complete solution of Kenyon and Winkler's Question 3. The sublinear Euclidean moment estimate from the first edition is restored after independent written-proof review. The stronger uniform tail estimate remains omitted. The new pair-moment identity is likewise a written proof. Together these results improve the bounds but do not determine the asymptotic orders requested in Question 3. The Lean files check supporting finite and analytic inequalities only; no end-to-end formal proof of either asymptotic statement is claimed.
+The earlier edition was categorized as an exact procedure or characterization. That description applies only to finite-size angular enumeration. The revised edition is explicitly a partial result, not a complete solution of Kenyon and Winkler's Question 3. The sublinear Euclidean moment estimate from the first edition is restored after independent written-proof review. The stronger uniform tail estimate remains omitted. The new pair-moment and graph cut-perimeter identities are likewise written proofs. Together these results improve the bounds but do not determine the asymptotic orders requested in Question 3. The Lean files check supporting finite and analytic inequalities only; no end-to-end formal proof of these new identities or either asymptotic statement is claimed.
 
 \texttt{Polymer.diameter} checks the finite family estimate. The declarations \texttt{Geometric64.diameter} and \texttt{Geometric64.certificate} give maximum stability and the residual bound for Euclidean diameter. The continuum integration and probability arguments are written in prose. The accompanying \texttt{Kenyon064.zip} includes the original Lean 4.37.0 sources and compiler reports with updated scope metadata; the mathematical source statements themselves are unchanged.
 

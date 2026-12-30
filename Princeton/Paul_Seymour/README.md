@@ -9,13 +9,13 @@ Classification follows the supplied written answers. Private working drafts; Lea
 
 | ID | Research problem | Answer status | Lean verified | Manuscript | Zenodo DOI |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| **PR-SEY-01** | [Two-sided cyclic triangles in 4-chromatic tournaments](Tournament_Triangles) | Complete resolution | [✅ Yes](Tournament_Triangles/lean) | [Paper](Tournament_Triangles/tournament_two_sided_triangles.pdf) | [10.5281/zenodo.25733517](https://doi.org/10.5281/zenodo.25733517) |
+| **PR-SEY-01** | [Two-sided cyclic triangles in 4-chromatic tournaments](Tournament_Triangles) | Complete resolution (credited literature) | [Fresh finite checks](Tournament_Triangles/Published_Verification/tournament_two_sided_triangles_Lean_and_Source.zip) | [Paper](Tournament_Triangles/tournament_two_sided_triangles.pdf) | [10.5281/zenodo.25733517](https://doi.org/10.5281/zenodo.25733517) (prior edition) |
 | **PR-SEY-02** | [Distance-two sets in triangle-free graphs](Distance_Two) | Complete resolution | [✅ Yes](Distance_Two/lean) | [Paper](Distance_Two/distance_two_sets.pdf) | [10.5281/zenodo.25733520](https://doi.org/10.5281/zenodo.25733520) |
 | **PR-SEY-03** | [Edge-disjoint perfect-graph partitions](Perfect_Partitions) | Complete resolution | [✅ Yes](Perfect_Partitions/lean) | [Paper](Perfect_Partitions/perfect_edge_partitions.pdf) | [10.5281/zenodo.25733525](https://doi.org/10.5281/zenodo.25733525) |
 
 ## Evidence and scope
 
-- **PR-SEY-01:** Barbados 2024 Problem 24; reported main and answer_is_yes.
+- **PR-SEY-01:** Barbados 2024 Problem 24; earlier exact affirmative answer credited to Claude and Cinna Davis (Dec 27); upstream full Lean verification contributed by Farzan Ahmed Hossain (merge Dec 28). Fresh finite sharpness and isomorphism checks only.
 - **PR-SEY-02:** Barbados 2016 Problem 19; reported answer_is_no.
 - **PR-SEY-03:** Barbados 2018 Problem 6(e); quoted perfection of comparability graphs.
 

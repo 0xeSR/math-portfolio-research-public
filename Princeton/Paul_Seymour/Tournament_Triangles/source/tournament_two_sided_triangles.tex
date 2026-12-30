@@ -1,122 +1,46 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1.1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Np}{N^+}\newcommand{\Nm}{N^-}\newcommand{\To}{\Rightarrow}
-\title{Tournaments with chromatic number four have a vertex\\ with cyclic triangles on both sides}
-\author{Sai Suhas Rangineeni}\date{December 2026}
-\hypersetup{pdftitle={Tournaments with chromatic number four have a vertex with cyclic triangles on both sides},pdfauthor={Sai Suhas Rangineeni}}
-\begin{document}\maketitle
-\begin{abstract}\noindent
-Nguyen, Scott and Seymour asked whether every tournament with chromatic number $4$ has a vertex whose outneighbours include a cyclic triangle and whose inneighbours include a cyclic triangle. The answer was known to be yes for chromatic number at least $5$ and no for chromatic number at most $3$. We prove that it is yes for $4$. Equivalently, if each vertex of a tournament has a transitive outneighbourhood or a transitive inneighbourhood, then the vertex set is the union of three transitive sets. The proof gives a polynomial-time algorithm that finds them.
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\newtheorem{theorem}{Theorem}
+\title{Tournaments with chromatic number four have a vertex\\with cyclic triangles on both sides\\\large Literature-resolution and verification note}
+\author{Sai Suhas Rangineeni (portfolio compiler)}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Problem 24 of the 2024 Barbados Graph Theory Workshop, posed by Tung Nguyen, Alex Scott and Paul Seymour, has an affirmative answer. A public solution posted by Claude and Cinna Davis on December 27, 2026 and a Lean formalization contributed by Farzan Ahmed Hossain (with Claude Sonnet 5.6) provide the prior result. This revised portfolio note documents that result and its verification coverage; it does not claim discovery priority or attribute the earlier proof or formalization to the portfolio compiler.
 \end{abstract}
 
-\section{Introduction}
-The \emph{chromatic number} $\chi(T)$ of a tournament $T$ is the least number of transitive sets with union $V(T)$, where a set of vertices is \emph{transitive} if it contains no cyclic triangle. Nguyen, Scott and Seymour asked the following \cite[Problem 24]{B}: is there necessarily a vertex whose outneighbours include a cyclic triangle and whose inneighbours include a cyclic triangle? They note that the answer is no if $\chi(T)\le3$ and yes if $\chi(T)\ge5$, and ask about $\chi(T)=4$. For results on related questions see \cite{NSS,CW}.
-\begin{theorem}\label{main}
-Let $T$ be a tournament such that for each vertex $v$ one of $\Np(v),\Nm(v)$ is transitive. Then $\chi(T)\le3$.
+\section{Exact question and result}
+A tournament is a complete directed graph with one directed edge for each unordered pair of distinct vertices. Its chromatic number $\chi(T)$ is the least number of transitive vertex sets in a partition of its vertices, where transitive means containing no directed three-cycle. Problem 24 in \cite{problem} asks whether, when $\chi(T)=4$, there must be a vertex with a cyclic triangle among its out-neighbours and a cyclic triangle among its in-neighbours. The answer was already known to be affirmative for $\chi(T)\ge5$ and not universally affirmative for $\chi(T)\le3$.
+
+\begin{theorem}[Public result of Claude and Cinna Davis, \cite{davis}]
+Every finite tournament of chromatic number at least four has a vertex whose out-neighbourhood and in-neighbourhood each contain a cyclic triangle. The threshold four is sharp.
 \end{theorem}
-\begin{corollary}
-Every tournament with $\chi(T)\ge4$ has a vertex $v$ such that $\Np(v)$ and $\Nm(v)$ both contain a cyclic triangle.
-\end{corollary}
-\noindent The bound $3$ is best possible. The tournament with vertices $0,\dots,7$ and
-\[\begin{array}{llll}\Np(0)=\{1,2,3\},&\Np(1)=\{2,5,7\},&\Np(2)=\{5,6\},&\Np(3)=\{1,2,4\},\\ \Np(4)=\{0,1,2\},&\Np(5)=\{0,3,4,6\},&\Np(6)=\{0,1,3,4,7\},&\Np(7)=\{0,2,3,4,5\}\end{array}\]
-has chromatic number $3$, and $\Np(v)$ is transitive for $v\le4$ and $\Nm(v)$ for $v\ge5$. By a computer search no smaller example exists.
 
-We write $x\to y$ for an edge from $x$ to $y$, and $A\To B$ if $x\to y$ for all $x\in A$, $y\in B$. The \emph{source} and the \emph{sink} of a transitive set are its first and last vertex. $\Nm[v]$ is $\Nm(v)\cup\{v\}$, and similarly for $\Np[v]$. We often use the following: if $S$ is transitive, $x,y,z\in S$ and $x\to y\to z$, then $x\to z$.
+Equivalently, any tournament in which every vertex has a transitive out-neighbourhood or a transitive in-neighbourhood admits a partition into at most three transitive sets. The proof in \cite{davis} first separates the vertices according to which neighbourhood is transitive. The nontransitive part on each side has a strongly connected component with a circular order in which both neighbourhoods are intervals; all other vertices of that side are ordered transitively. Cross-neighbourhoods satisfy interval and transitivity constraints. A suitable partition of the two circular orders then constructs three transitive classes. The complete reference proof and its detailed checks are linked in \cite{davis,formal}. The result is distinct from the complete-pair and bounded-local-partition questions addressed by Chen and Wang \cite{cw}.
 
-\section{Structure}
-Let $T$ be as in the theorem, let $P$ be the set of vertices $v$ with $\Np(v)$ transitive, and let $Q$ be the set of the others. So $\Nm(v)$ is transitive for $v\in Q$. Reversing all edges exchanges the two properties, so statements about $P$ have a mirror image for $Q$.
-\begin{lemma}\label{str}
-Suppose that $P$ is not transitive. Then $P$ is the disjoint union of sets $C\To L$, where $T[C]$ is strongly connected and not transitive, and $L$ is transitive. For $c\in C$ the set $\Nm(c)\cap C$ is transitive. There is a cyclic order of $C$ in which, for each $c\in C$, the vertices of $\Np(c)\cap C$ are those immediately after $c$, and the vertices of $\Nm(c)\cap C$ are those immediately before $c$.
-\end{lemma}
-\begin{proof}
-Let $C$ be the first strong component of $T[P]$ and $L$ the rest. For $c\in C$ we have $L\subset\Np(c)$, so $L$ is transitive. If $|C|=1$, then $P\subset\Np[c]$ is transitive. So $|C|\ge3$, and $T[C]$ is strongly connected and not transitive.
+\section{A finite certificate and attribution}
+The prior work's eight-vertex example has the following out-neighbour lists, on vertices $0,\ldots,7$:
+\[
+\begin{array}{c|l}
+0&1,3,4,5,7\\1&2,4,5\\2&0,6\\3&1,2,5,6,7\\
+4&2,3,6\\5&2,4,7\\6&0,1,5,7\\7&1,2,4
+\end{array}
+\]
+The example in the previous portfolio edition is isomorphic to this tournament: the old labels $0,\ldots,7$ map in order to $1,4,2,5,7,6,0,3$. The supplied earlier portfolio manuscript uses related structural arguments but a different final coloring construction. This note makes no claim about the priority or authorship of that supplied alternative. It credits the documented December 27 public result and the December 28 merged formalization.
 
-Suppose that $c\in C$ and $\Nm(c)$ contains a cyclic triangle $\Delta\subset C$. Let $Z\ni c$ be the set of $v\in C\setminus\Delta$ with $\Delta\To\{v\}$. There is an edge $v\to w$ with $v\in Z$ and $w\in C\setminus Z$, and $w\notin\Delta$. Since $w\in P$, not all vertices of $\Delta$ are outneighbours of $w$, and since $w\notin Z$, not all are inneighbours. So there is an edge $b\to b'$ of $\Delta$ with $b\to w\to b'$. Then $\Np(b)$ contains the cyclic triangle $v\to w\to b'\to v$, a contradiction.
+\section{Formal-verification coverage}
+Hossain's formalization in \cite{formal} checks the universal result and sharpness in Lean. The earlier supplied portfolio Lean source has separate endpoint declarations \texttt{main} and \texttt{answer\_is\_yes}; it is preserved unchanged as an archival supplied source. Its existing reported receipts are not a fresh kernel replay for this correction, and the provenance of that separate source is not established by this note. The credited upstream Lean module is \texttt{Conjectures.TournamentTrianglesBothSides}; see the public pull request for its declaration audit, exact scope, and source history.
 
-Take $c_0\in C$. Let $c_1,\dots,c_r$ be $\Np(c_0)\cap C$ in its transitive order, and let $c_{r+1},\dots,c_{k-1}$ be $\Nm(c_0)\cap C$ in its transitive order. Both sets are nonempty. We show that $\Np(x)\cap C$ consists of vertices immediately after $x$, for $x\in C$. For $x=c_0$ this is clear. Let $x\in\Np(c_0)$. We need that $x\to z'$ implies $x\to z$ if $z,z'\in\Nm(c_0)\cap C$ and $z\to z'$. If $z\to x$, then $\Np(z)$ contains the cyclic triangle $c_0\to x\to z'\to c_0$. Let $x\in\Nm(c_0)$. We need that $x\to w'$ implies $x\to w$ if $w,w'\in\Np(c_0)\cap C$ and $w\to w'$. If $w\to x$, then $\Nm(w')\cap C$ contains the cyclic triangle $c_0\to w\to x\to c_0$. The statement on $\Nm(c)$ follows.
-\end{proof}
-\begin{lemma}\label{easy}
-If $P$ or $Q$ is transitive, then $\chi(T)\le3$.
-\end{lemma}
-\begin{proof}
-Let $Q$ be transitive. If $P$ is not, take $c\in C$. Then $P$ is the union of the transitive sets $\Np[c]\cap P\supset L$ and $\Nm(c)\cap C$. The other case is the mirror image.
-\end{proof}
-From now on $P$ and $Q$ are not transitive. Let $P=C\cup L$ as in Lemma \ref{str}, and by its mirror image $Q=M\cup C'$ with $M\To C'$, where $M$ is transitive and $C'$ has the properties of $C$. So $C'$ is strongly connected and has a cyclic order as in Lemma \ref{str}, and $\Np(y)\cap C'$ is transitive for $y\in C'$. An \emph{interval} of $C$ or $C'$ is a set of consecutive vertices in the cyclic order. For $x\in C$ and $y\in C'$ let
-\[O(x)=\Np(x)\cap C',\qquad I(y)=\Nm(y)\cap C .\]
-These sets are transitive. So they are not all of $C'$ or $C$.
-\begin{lemma}\label{arcs}
-Let $x,x'\in C$ and $y,y'\in C'$.
-\begin{enumerate}\itemsep0pt
-\item[(a)] If $y$ has an inneighbour in $L$, then $I(y)=\emptyset$.
-\item[(b)] $I(y)$ is an interval that starts with its source, and $O(x)$ is an interval that ends with its sink (if they are not empty).
-\item[(c)] If $x\to x'$, $y\to y'$, $x\to y$, $x\to y'$ and $x'\to y$, then $x'\to y'$.
-\item[(d)] If $x\to x'$, $y\to y'$, $x\to y'$, $x'\to y'$ and $x'\to y$, then $x\to y$.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-(a) Let $\ell\in L$, $\ell\to y$ and $x\in I(y)$. For $w\in\Np(x)\cap C$ we have $w\to\ell\to y$, and $w,\ell,y\in\Np(x)$, so $w\to y$. So $I(y)$ is closed under taking outneighbours in $C$. Since $T[C]$ is strongly connected, $I(y)=C$, a contradiction.
-(b) Let $s$ be the source of $I(y)$, $x\in I(y)\setminus\{s\}$, $w\in C$ and $s\to w\to x$. Then $w,x,y\in\Np(s)$ and $w\to x\to y$, so $w\in I(y)$. By Lemma \ref{str}, $I(y)$ is an interval that starts with $s$. Let $t$ be the sink of $O(x)$, $y\in O(x)\setminus\{t\}$, $w\in C'$ and $y\to w\to t$. Then $x,y,w\in\Nm(t)$ and $x\to y\to w$, so $w\in O(x)$.
-(c) $x',y,y'\in\Np(x)$ and $x'\to y\to y'$.
-(d) $x,x',y\in\Nm(y')$ and $x\to x'\to y$.
-\end{proof}
-
-\section{A sufficient condition}
-\begin{lemma}\label{col}
-Let $C=U\cup X$ be a partition into transitive intervals, and let $U$ start with $p$, where $U\subset\Np[p]$. Let $Y$ be the set of all $y\in C'\setminus O(p)$ that have an inneighbour in $U$ and an inneighbour in $X$. Suppose that $Y=\emptyset$, or that $O(p)\ne\emptyset$ and the sink $e$ of $O(p)$ satisfies $\{e\}\To Y$. Then $\chi(T)\le3$.
-\end{lemma}
-\begin{proof}
-If $O(p)\neq\emptyset$, let $e$ be its sink and let $q$ be the sink of $\Np(e)\cap C'$. Otherwise let $q$ be any vertex of $C'$. Put
-\[W=U\cup L\cup O(p),\qquad Y_0=\{y\in\Np(q)\cap C':\ \{y\}\To W\},\qquad Y_1=(\Np(q)\cap C')\setminus(O(p)\cup Y_0).\]
-$W\subset\Np[p]$ is transitive, and so is $Y_0\subset\Np(q)\cap C'$. So $S_1=Y_0\cup W$ is transitive. $S_2=\Nm[q]$ is transitive and contains $M$. The remaining vertices are in $S_3=(X\setminus\Nm(q))\cup Y_1$. Here $X$ and $Y_1$ are transitive. We show that $Y_1\To X\setminus \Nm(q)$; then $S_3$ is transitive and the proof is complete.
-
-Suppose that $x\to y$ with $x\in X$ and $y\in Y_1$. By the definition of $Y_1$ there is $u\in W$ with $u\to y$. By Lemma \ref{arcs}(a), $u\notin L$. If $u\in U$, then $y\in Y$, so $O(p)\neq\emptyset$ and $e\to y$. If $u\in O(p)$, then $e\to y$ too: this is clear for $u=e$, and otherwise $y\to e$ would give $p,u,y\in\Nm(e)$ and $p\to u\to y$, so $y\in O(p)$, a contradiction. So $y\in\Np(e)\cap C'$, and $y=q$ or $y\to q$, because $q$ is the sink of this set. But $q\to y$, a contradiction.
-\end{proof}
-
-\section{Proof of Theorem \ref{main}}
-For $c\in C$ let $c^+$ be the next vertex in the cyclic order. By Lemma \ref{str}, $c\to c^+$.
-
-\medskip\noindent\emph{Case 1: $O(c)\cap O(c^+)=\emptyset$ for some $c\in C$.} Let $U=\Nm[c]\cap C$ and $X=\Np(c)\cap C$. These are transitive intervals. $U$ starts with its source $p$ and ends with $c$, and $X$ starts with $c^+$. Let $y\in C'\setminus O(p)$ have inneighbours in $U$ and in $X$. By Lemma \ref{arcs}(b), $I(y)$ is an interval. It does not contain $p$, so it contains $c$ and $c^+$. So $y\in O(c)\cap O(c^+)$, a contradiction. Hence $Y=\emptyset$ in Lemma \ref{col}, and $\chi(T)\le3$.
-
-\medskip\noindent\emph{Case 2: $O(c)\cap O(c^+)\ne\emptyset$ for all $c\in C$.} Let $e(c)$ be the sink of $O(c)$. We use two simple facts.
-\begin{enumerate}\itemsep0pt
-\item[(i)] If $x,x',w\in C$, $x\to x'$, $x\to w\to x'$ and $x,x'\in I(y)$, then $w\in I(y)$, because $w,x',y\in\Np(x)$ and $w\to x'\to y$. In the same way, if $y,y',w\in C'$, $y\to y'$, $y\to w\to y'$ and $y,y'\in O(x)$, then $w\in O(x)$.
-\item[(ii)] $e(c)\in O(c^+)$. To see this take $y\in O(c)\cap O(c^+)$. If $y\ne e(c)$, then $y\to e(c)$, and Lemma \ref{arcs}(c) for $c,c^+,y,e(c)$ gives $c^+\to e(c)$. In particular $e(c)=e(c^+)$ or $e(c)\to e(c^+)$.
-\end{enumerate}
-We also need the following.
-
-\smallskip\noindent(iii) \emph{Let $x\to x'$ in $C$, let $y,z\in O(x)$ with $y\to z$, and let $y\in O(x')$. Then $z\in O(x')$.} We go from $x$ to $x'$ in steps from $c$ to $c^+$. By (i), $y\in O(c)$ for all these $c$. Suppose that $z\in O(c)$. If $z=e(c)$, then $z\in O(c^+)$ by (ii). Otherwise $y\to z\to e(c)$ and $y\to e(c)$, and $y,e(c)\in O(c^+)$, so $z\in O(c^+)$ by (i).
-
-\smallskip For $p\in C$ let $a(p)$ be the sink of $\Np(p)\cap C$, and put $U=\Np[p]\cap C$, $X=\Nm(p)\cap C$. These are transitive intervals, $U$ starts with $p$ and ends with $a(p)$. Suppose that the condition of Lemma \ref{col} fails for this partition. We claim that then, with $a=a(p)$,
-\begin{equation}\label{back}e(a)\to e(p)\quad\text{and}\quad e(p)\notin O(a).\end{equation}
-There is $y\in C'\setminus O(p)$ with inneighbours in $U$ and $X$ and with $y\to e(p)$. As in Case 1, $I(y)$ is an interval without $p$, so it contains $a$. If $a\to e(p)$, then $p,a,y\in\Nm(e(p))$ and $p\to a\to y$ give $p\to y$, a contradiction. So $e(p)\notin O(a)$. If $y=e(a)$, then (\ref{back}) holds. Otherwise $y\to e(a)$. If $e(p)\to e(a)$, then $a,y,e(p)\in\Nm(e(a))$ and $a\to y\to e(p)$ give $a\to e(p)$, a contradiction. So (\ref{back}) holds.
-
-Now take any $p\in C$ and let $a=a(p)$, $b=a(a)$. We show that the condition cannot fail both for $p$ and for $a$. Suppose that it does, and write $e_p,e_a,e_b$ for the sinks of $O(p),O(a),O(b)$. By (\ref{back}),
-\[e_b\to e_a\to e_p,\qquad e_p\notin O(a),\qquad e_a\notin O(b).\]
-We have $p\to a\to b\to p$: if $p\to b$, then $b\to a$ because $a$ is the sink of $\Np(p)\cap C$.
-
-\emph{$e_b$ is in neither $O(a)$ nor $O(p)$.} If $e_b\in O(a)$, then (iii) for $a\to b$ and $e_b\to e_a$ gives $e_a\in O(b)$, a contradiction. In the same way $e_a\in O(p)$ would give $e_p\in O(a)$ by (iii) for $p\to a$ and $e_a\to e_p$; so $e_a\notin O(p)$. If $e_b\in O(p)$, then $e_b\to e_p$, since $e_p$ is the sink and $e_b\ne e_p$. With $e_b\to e_a\to e_p$ and (i) we get $e_a\in O(p)$, a contradiction.
-
-\emph{There is $c\in\Np(p)\cap C$ with $c\to e_b$.} Suppose not. Go from $p$ to $a$ in steps from $c$ to $c^+$; no $O(c)$ on the way contains $e_b$. If $e(c)\to e_b$, then $e(c^+)\to e_b$: otherwise $e(c)\to e_b\to e(c^+)$ and $e(c),e(c^+)\in O(c^+)$, and (i) gives $e_b\in O(c^+)$. Since $e_b\to e_a=e(a)$, it follows that $e_b\to e(c)$ for all $c$ from $p$ to $a$. These $e(c)$ are in the transitive set $\Np(e_b)\cap C'$, and by (ii) each is equal to the next one or points to it. So $e_p=e_a$ or $e_p\to e_a$, a contradiction.
-
-\emph{Conclusion.} We have $c\ne a$, since $e_b\notin O(a)$, and so $c\to a$. Also $c\ne b$, since $p\to c$ and $b\to p$. Both $b$ and $c$ are in $I(e_b)$. If $c\to b$, then $c\to a\to b$ and (i) give $a\in I(e_b)$. If $b\to c$, then $b\to p\to c$ and (i) give $p\in I(e_b)$. Both are impossible.
-
-So the condition of Lemma \ref{col} holds for $p$ or for $a(p)$, and $\chi(T)\le3$. This proves Theorem \ref{main}. All steps can be carried out in polynomial time, so we also get an algorithm that finds the three transitive sets.
-
-\section*{Verification and provenance}
-\noindent\textbf{Lean.} Theorem \ref{main} and its corollary are completely verified in Lean 4 (version 4.37, with Mathlib): theorems \texttt{main} and \texttt{answer\_is\_yes} in \texttt{TournamentTriangles.lean}, with the standard axioms only. The formal proof follows the text, but it uses only relations between few vertices and no cyclic orders. The example with $8$ vertices is not part of it.
-
-\noindent An earlier version of the proof, which differs in Case 2, was turned into a program that follows it step by step and builds the three sets. It was run on about $297{,}000$ random tournaments of the kind considered, with up to about $40$ vertices, among them $528$ in Case 2. All colourings were correct. The example with $8$ vertices and its minimality were found with a SAT solver.
-
-\noindent  
-
-\noindent The accompanying source package preserves the supplied Lean project and its original reported check results. The project uses Lean 4.37.0 and Mathlib v4.37.0. This preparation of the preprint did not rerun the Lean project.
+The accompanying new core/Std module \texttt{SharpExample.lean} checks the two explicit adjacency tables, the relabeling isomorphism, each vertex's transitive-neighbourhood condition, exclusion of all 256 binary masks as partitions into two transitive classes, and the explicit three-color partition with classes $\{0,1,2,3\}$, $\{4,5,6\}$ and $\{7\}$. The module was freshly compiled in Lean 4.37.0 with trust zero and separately replayed by \texttt{leanchecker}; endpoint axiom reports use only standard axioms. These finite statements are independent checks of the sharpness example, not a replacement for the credited universal theorem.
 
 \begin{thebibliography}{9}\small
-\bibitem{B} \emph{Open problems for the 2024 Barbados Graph Theory Workshop}, version of 22 March 2024, \href{https://people.maths.ox.ac.uk/nguyent/2024bbd.pdf}{people.maths.ox.ac.uk/nguyent/2024bbd.pdf}.
-\bibitem{CW} G.~Chen, S.~Wang, \emph{Coloring, complete pairs, and domination in tournaments}, \href{https://arxiv.org/abs/2612.23355}{arXiv:2612.23355}.
-\bibitem{NSS} T.~Nguyen, A.~Scott, P.~Seymour, \emph{Some results and problems on tournament structure}, \href{https://arxiv.org/abs/2306.02364}{arXiv:2306.02364}.
+\bibitem{problem} Open problems for the 2024 Barbados Graph Theory Workshop, Problem 24. \url{https://people.maths.ox.ac.uk/nguyent/2024bbd.pdf}.
+\bibitem{davis} Claude and Cinna Davis, \emph{Nguyen--Scott--Seymour on cyclic triangles on both sides of a vertex}, December 27, 2026. \url{https://itsdavis.com/solved-conjectures/results/tournament-triangles-both-sides/}.
+\bibitem{formal} Farzan Ahmed Hossain, with Claude Sonnet 5.6, \emph{Formalize cyclic triangles on both sides of a vertex in Lean}, pull request 3343, opened December 27 and merged December 28, 2026. \url{https://github.com/1337isnot1337/solved-conjectures/pull/3343}.
+\bibitem{cw} G.~Chen and S.~Wang, \emph{Coloring, complete pairs, and domination in tournaments}, \url{https://arxiv.org/abs/2612.23355}.
 \end{thebibliography}
 \section*{AI assistance}
-I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+AI tools assisted in preparing this correction, checking the explicit example and documenting verification scope. This note does not claim external peer review.
 \end{document}

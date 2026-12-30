@@ -7,6 +7,8 @@
 
 | Entry | Correction | GitHub revision | Zenodo |
 |---|---|---|---|
+| R202 | Complete affirmative smaller-than-cubic bound via Yim (2026), fresh supporting Lean and stronger weighted example, optimal exponent open. | [Revised manuscript and verification](Anna_Gilbert/R202/README.md) | Pending version |
+| PR-SEY-01 | Corrected earlier Davis/Hossain attribution; seven fresh finite Lean checks, not original discovery. | [Revised literature note](Princeton/Paul_Seymour/Tournament_Triangles/README.md) | Pending version |
 | GE-SYMMETRIC-MASKED-56 | Earlier standalone partial-pivot question answered; later complete-pivot clause remains open. Original proofs preserved. | [Revised manuscript and package](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/README.md) | Pending version |
 | CO-CON-01/02 | Stronger written Q4 sign-preserving construction obstruction; geometric existence unchanged; new Lean candidate uncompiled. | [Correction](Cornell/Robert_Connelly/Rigidity/Q4_SOURCE_CORRECTION.md) | Pending version of shared manuscript |
 | H005 | Preserved exact origin-preserving obstruction; new permissive two-site transition kernel independently checked, five new Lean endpoints freshly replayed. | [Revised manuscript and package](Harvard/Lauren_Williams/Dec30_Question_Intake/H005/README.md) | Pending version |

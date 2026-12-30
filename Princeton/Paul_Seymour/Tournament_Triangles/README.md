@@ -1,18 +1,8 @@
-# Paul Seymour (Princeton), with Nguyen and Scott
+# Literature-resolution and verification note: cyclic triangles on both sides
+Portfolio compiler: Sai Suhas Rangineeni. Revised December 30, 2026.
+The exact affirmative answer to Problem 24 (2024 Barbados Graph Theory Workshop) was publicly documented by Claude and Cinna Davis on December 27, 2026, https://itsdavis.com/solved-conjectures/results/tournament-triangles-both-sides/. Farzan Ahmed Hossain, with Claude Sonnet 5.6, contributed the full Lean proof upstream; https://github.com/1337isnot1337/solved-conjectures/pull/3343 (merged December 28). No discovery priority or authorship of that result is claimed by the portfolio compiler.
+The previous portfolio example is isomorphic to the Davis example. The mapping of old labels 0–7 to Davis labels is [1,4,2,5,7,6,0,3]. The supplied alternative manuscript had related structure arguments and a different final coloring argument; no authorship or priority claim is made regarding the alternative.
+`source/tournament_two_sided_triangles.tex` is the corrected literature note. The earlier supplied Lean source in `lean/`, computation scripts in `code/` and its original reported check excerpt in `verification/` are retained unchanged as archival supplied material. They have not been freshly replayed in this correction, and the provenance of the separate supplied source is not established here.
+`Verification_Supplement/` contains new core/Std finite checks, verified with Lean 4.37.0 trust zero and independently replayed by leanchecker. This confirms the isomorphic sharpness example and all two-color masks independently, not the entire universal theorem. See the credited upstream source for the latter.
 
-| Question | Answer |
-|---|---|
-| Barbados list 2024, Problem 24: does every tournament with chromatic number 4 have a vertex with a cyclic triangle among its outneighbours and one among its inneighbours? | Yes |
-
-Manuscript: [tournament_two_sided_triangles.pdf](tournament_two_sided_triangles.pdf) (LaTeX in `source/`).
-
-## Checked in Lean
-
-Lean checks the whole theorem (`main`, `answer_is_yes`). Uses only Lean's three standard axioms.
-Lean 4.37.0 with Mathlib v4.37.0. With Lean installed: `cd lean`, `lake exe cache get`, `lake build`.
-
-## Programs
-
-The programs test an earlier version of the proof and the 8-vertex example.
-
-Not refereed. Results, proofs, programs and text were produced by AI systems.
+[Corrected literature note PDF](tournament_two_sided_triangles.pdf) · [New finite verification archive](Published_Verification/tournament_two_sided_triangles_Lean_and_Source.zip) · [Prior Zenodo DOI](https://doi.org/10.5281/zenodo.25733517). Revised Zenodo version pending.
