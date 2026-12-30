@@ -4,7 +4,7 @@
 
 ## K021
 
-**Spanning-tree maxima at fixed size and an effective planar growth bound.** [Original question](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised PDF](kenyon-021/kenyon-021.pdf) · [Lean package](kenyon-021/Kenyon021.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731990).
+**Spanning-tree maxima at fixed size and an effective planar growth bound.** [Original question](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised PDF](kenyon-021/kenyon-021.pdf) · [Lean package](kenyon-021/Kenyon021.zip) · [Corrected v2 DOI](https://doi.org/10.5281/zenodo.25811060) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731990).
 
 Fixed-edge-count exact enumeration and an effective planar growth enclosure. Unrestricted sharp rate credited to Majchrzak. The planar extremal value and square-grid sharpness are not determined. Supporting rate and recursion bounds; planar embedding and separately cited unrestricted sharpness theorem not independently formalized here.
 
@@ -49,3 +49,95 @@ Multicolor currents and marked pairwise transition limits on specified half-plan
 **Real Schubert solutions from a semiclassical web transfer family.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=21) · [Revised PDF](kenyon-223/kenyon-223.pdf) · [Lean package](kenyon-223/Kenyon223.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733128).
 
 Rational spectral realization using Schubert reality and Gaudin correspondence as inputs. General higher-rank Loewner evolution and stochastic semiclassical web scaling are not established. Supporting finite operator identities, not full spectral and analytic correspondence.
+
+## Second correction batch
+
+## K057
+
+**Fluctuations across frozen facets and the effect of a single layer.** [Original question](https://arxiv.org/pdf/math-ph/0405052v2#page=6) · [Revised PDF](kenyon-057/kenyon-057.pdf) · [Lean package](kenyon-057/Kenyon057.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732142).
+
+Expectation-centered height fluctuations in stated regular interlacing/polygonal classes, with connected-liquid and obstacle hypotheses; general faceted-domain fluctuation law remains open. Supporting row moments and covariance estimates; general field convergence not formalized.
+
+## K069
+
+**All-order dimer expansions and a parity gap for polygonal regions.** [Original question](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised PDF](kenyon-069/kenyon-069.pdf) · [Lean package](kenyon-069/Kenyon069.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732249).
+
+All-order partition expansions for Figure 16 polygon and cut hexagons, parity obstruction for regions with a hole; no arbitrary-polygon asymptotic expansion. Supporting algebraic and asymptotic ingredients; no universal polygon theorem.
+
+## K089
+
+**A common-noise coupling of a bundle Gaussian field and random forests.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-089/kenyon-089.pdf) · [Lean package](kenyon-089/Kenyon089.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732370).
+
+Finite network common-noise forest and bundle GFF identity; does not establish infinite-curvature continuum loop law or loops at all scales. Supporting checked finite linear algebra and conditional covariance formula.
+
+## K090
+
+**The full loop-count law by determinant interpolation.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-090/kenyon-090.pdf) · [Lean package](kenyon-090/Kenyon090.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732380).
+
+Exact finite loop-count law by interpolation and conditional continuum count convergence; broader Levi-Civita loop-law framework not established. Restricted direct theorem verifies finite law and conditional limit; no complete continuum framework.
+
+## K092
+
+**Microscopic cycles obstruct finite multiloop limits in higher dimensions.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-092/kenyon-092.pdf) · [Lean package](kenyon-092/Kenyon092.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732399).
+
+Nonexistence of finite simple multiloop limit in stated uniform/magnetic regimes; smooth magnetic d=3 and alternative topology limits remain open. Supporting overwrite probabilities and conditional topology implication, not all scaling limits.
+
+## K116
+
+**A Three-Block Entropy Witness Against Every Bipodal Competitor.** [Original question](https://arxiv.org/pdf/1701.04444v2#page=2) · [Revised PDF](kenyon-116/kenyon-116.pdf) · [Lean package](kenyon-116/Kenyon116.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732503).
+
+Three-block counterexample refutes the proposed universal forecast; identity of true optimizers, all phase families and transition curves not determined. Triangle116.worse and NearPods.separate check stated comparisons, not all phase families.
+
+## K154
+
+**Exact Dimer Counts on Three-Dimensional Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-154/kenyon-154.pdf) · [Lean package](kenyon-154/Kenyon154.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732758).
+
+Exact finite lattice dimer count algorithm; published lecture statistical-mechanical context also concerns thermodynamic asymptotics, which are not determined. Direct finite theorem on integer lattice enumeration; no asymptotic theorem.
+
+## K155
+
+**Counting Lattice Trimers by a Finite Transfer.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-155/kenyon-155.pdf) · [Lean package](kenyon-155/Kenyon155.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732764).
+
+Exact finite lattice trimer count algorithm and written complexity result; thermodynamic free energy remains open. Direct finite theorem on lattice trimer counts; complexity result written separately.
+
+## K156
+
+**Monomer-Dimer Counts and Interpolation on Cubic-Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-156/kenyon-156.pdf) · [Lean package](kenyon-156/Kenyon156.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732767).
+
+Exact finite monomer-dimer count and interpolation; thermodynamic free energy remains open. Direct finite theorem on total counts and coefficients; interpolation/complexity in prose.
+
+## K219
+
+**Gaussian fluctuation classes for higher differences of random heights.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-219/kenyon-219.pdf) · [Lean package](kenyon-219/Kenyon219.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733095).
+
+Specific higher-difference height family yields Gaussian limits and other examples, not general universality classification. Same mathematical body as K220, two question associations. Supporting orthogonality and comparison estimates, not complete field convergence.
+
+## K220
+
+**A dimension threshold for deterministic interface shapes.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-220/kenyon-220.pdf) · [Lean package](kenyon-220/Kenyon220.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733099).
+
+Threshold for stated higher-difference height family, not general higher-dimensional limit-shape theory. Same mathematical body as K219, two question associations. Supporting minimization and dimension comparisons, not general probabilistic convergence.
+
+## K239
+
+**Exact area probabilities and sharp length tails for a spanning unicycle.** [Original question](https://arxiv.org/pdf/1203.4858v1#page=3) · [Revised PDF](kenyon-239/kenyon-239.pdf) · [Lean package](kenyon-239/Kenyon239.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733223).
+
+Exact finite probability formula independent of candidate scaling argument; claimed asymptotic area and length theorems remain proposed written results pending specialist proof audit, not fully Lean-formalized. Supporting finite determinant and scalar estimates; new asymptotic probability proof not end-to-end formalized.
+
+## K251
+
+**Exponential decay of conditional influence along a hextree boundary.** [Original question](https://arxiv.org/pdf/1503.05510v1#page=8) · [Revised PDF](kenyon-251/kenyon-251.pdf) · [Lean package](kenyon-251/Kenyon251.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733266).
+
+Unconditional independence and conditional result for continuous positive input densities, not all full-support input laws. Supporting formulas and restricted conditional results, not full arbitrary-input claim.
+
+## K263
+
+**Random Beltrami Coefficients in Small Disks on a Torus.** [Original question](https://aimath.org/WWN/randomzeros/arcc2.pdf#page=2) · [Revised PDF](kenyon-263/kenyon-263.pdf) · [Lean package](kenyon-263/Kenyon263.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733322).
+
+A specified disk deformation addressing a collective workshop research direction; no general model or probability law was specified by source. Supporting finite derivative/geometry identities, not generalized workshop research direction.
+
+## K268
+
+**The Size and Perimeter Law of a Typical Spanning-Tree Bush.** [Original question](https://arxiv.org/pdf/1001.4028v3#page=4) · [Revised PDF](kenyon-268/kenyon-268.pdf) · [Lean package](kenyon-268/Kenyon268.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733353).
+
+Exact finite determinant size/perimeter law answers the finite-law question; stronger mass and tail asymptotics depend on K239 candidate, not an independently proved asymptotic theorem. Direct theorem for stated finite determinant expression and conditional limits; stronger tail development uses K239 candidate.

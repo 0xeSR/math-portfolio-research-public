@@ -38,15 +38,18 @@ pdfsubject={Kenyon research questions, no. 239}}
 
 \begin{abstract}
 
-In the infinite-volume shape law of the uniform square-grid spanning unicycle the area probability at every integer $k$ is asymptotic to $2/(\pi k^2)$. Conditional on that area, the cycle length divided by $k^{5/8}$ has a uniform upper tail bounded by $C\exp(-c x^{8/3})$ at threshold $x$. No higher power works uniformly. We combine a two-mark forest law, resampling at the Fourier scale and a moment bound for cycle visits to arbitrary sets of edges. We also identify a positive limiting law of the scaled length and convergence of all its positive moments.
+An exact finite determinant sum determines the joint area and perimeter law at fixed integer area in the infinite-volume square-grid spanning unicycle, and thin rectangles rule out a deterministic $O(k^{5/8})$ perimeter estimate. We give proposed arguments for area mass asymptotics $2/(\pi k^2)$, a conditional stretched-exponential length tail with power $8/3$, and convergence of the scaled conditional length. The new probabilistic local-limit and scaling steps remain subject to independent specialist validation; the supplied Lean checks verify supporting identities and implications.
 
 \end{abstract}
+
+\paragraph{Independent-audit scope update (30 December 2026).} The source is specifically the long-tail prediction in Kassel--Kenyon--Wu, arXiv:1203.4858v1, p. 3; the prediction is not repeated in the substantially rewritten v2. The determinant identity below determines each fixed-size shape probability. The strong area and natural-length asymptotics later in this preprint are proposed arguments awaiting independent specialist verification, particularly the uniform annular comparison, geometric and resampling lemmas and the high-moment and local-limit steps. The checked Lean declarations establish finite inequalities and conditional algebraic implications, not these probabilistic estimates or the complete asymptotic theorem. The finite identity and the obstruction to a deterministic length bound do not depend on those new asymptotic arguments.
+
 
 \section*{Question and result}
 
 In a uniform square-grid spanning unicycle, is the mass at area $k$ of order $k^{-2}$, and how should one understand the proposed length bound $O(k^{5/8})$?~\cite{QuestionSource}
 
-Take the box limit before the area limit. The predicted length bound holds in conditional mean and with the stronger tail bound of Theorem~\ref{cond-tail}. The same assertion interpreted as a deterministic upper bound is false, already for thin rectangles. Theorem~\ref{mink239} identifies the limiting conditional length distribution by a continuum area window.
+Take the box limit before the area limit. The subsequent proposed proof aims to establish the predicted conditional mean and stronger tail bound of Theorem~\ref{cond-tail}. The same assertion interpreted as a deterministic upper bound is false, already for thin rectangles. Theorem~\ref{mink239} is the proposed limiting conditional length identification via a continuum area window.
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\PP}{\mathbb{P}}
@@ -60,7 +63,7 @@ Take the box limit before the area limit. The predicted length bound holds in co
 \section{The question and the limit convention}
 Take a connected spanning subgraph with a unique cycle, uniformly among such subgraphs of the square grid in a box. Let $A$ count the enclosed unit faces and $L$ the edges of the cycle. The questions are from the introduction of Kassel, Kenyon and Wu \cite{KKW}. The length prediction calls for a probabilistic interpretation. Indeed a rectangle of width one and length $k$ has perimeter $2k+2$ and occurs with positive limiting probability for each fixed $k$.
 
-\begin{theorem}\label{main}
+\begin{theorem}[Candidate asymptotic result]\label{main}
 In the limiting shape distribution, as the integer $k$ tends to infinity,
 \[
        \PP(A=k)\sim\frac{2}{\pi k^2},
@@ -82,6 +85,18 @@ By the square lattice unicycle to tree ratio \cite{LP,KKW}, the limiting probabi
   \nu(A=k)=\tfrac18 k\PP(A=k),\qquad
   \nu(L\,\ind_{A=k})=\tfrac18 k\E[L\,\ind_{A=k}].
 \end{equation}
+
+\paragraph{Exact finite-area formula independent of the proposed asymptotics.}
+For each pair of positive integers $k,l$ let $\mathcal C_{k,l}$ be the finite set of translation classes of simple lattice polygons enclosing $k$ unit faces and having $l$ edges. For each representative $C$ choose one edge $e_C$. Choose arbitrary orientations for the edge list and set
+\[
+ K((x,y),(u,v))=a(y-u)-a(x-u)-a(y-v)+a(x-v),
+\]
+where $a$ is the square-lattice potential kernel, normalized for the combinatorial Laplacian by $a(1,0)=1/4$. The ordinary transfer-current theorem for the infinite uniform spanning tree gives
+\[
+ \mathbb P(A=k,L=l)
+   =8\sum_{C\in\mathcal C_{k,l}}\det K_{C\setminus\{e_C\}}.
+\]
+Indeed removing a prescribed edge of a unicycle gives a bijection with trees containing the rest of the polygon, as in (\ref{del}). The transfer-current theorem evaluates that tree inclusion probability by the displayed determinant. The normalization by eight follows from the cited square-grid unicycle-to-tree ratio. The choice of edge cannot matter by the deletion bijection. A polygon of area $k$ consists of $k$ enclosed unit cells, so its perimeter is at most $4k$ and its diameter is at most $k+1$ in each coordinate. Consequently the classes can be enumerated in a fixed finite box by connected cell sets with a simple polygonal boundary. Summing over $l\le4k$ gives the exact area mass. This finite calculation does not require a new scaling or local-limit theorem. In particular, for the thin $1$ by $k$ rectangle the same successive edge-contraction argument given later in the paper shows $\mathbb P(A=k,L=2k+2)\ge8\cdot 4^{-(2k+1)}>0$, excluding a deterministic length bound of order $k^{5/8}$.
 
 \paragraph{Plan.}
 We first bound the cost of changing the outside graph. Two descriptions of an area-biased measure will then give a geometric estimate and a resampling estimate. The proof uses the scaling theorem of Kassel and Kenyon \cite{KK}, Schramm's trunk theorem \cite{S}, the annular crossing estimate of \cite{ABNW}, and a planar escape estimate of Lawler and Viklund \cite{LV}. The annular comparison and resampling at the Fourier scale adapt arguments developed for square-grid double-dimer loops. We include those arguments here and use no scaling theorem for double dimers.
@@ -309,7 +324,7 @@ The preceding result can be strengthened from one conditional moment
 to the following tail bound. Constants in this section are independent
 of the moment order.
 
-\begin{theorem}\label{cond-tail}
+\begin{theorem}[Candidate sharp tail]\label{cond-tail}
 For absolute constants $c,C>0$, all integers $k\ge1$ and all $x\ge0$,
 \[
           \PP\{L\ge x k^{5/8}\mid A=k\}
@@ -491,7 +506,7 @@ We can sharpen the length statement from bounds to a
 limit. The normalization below uses the edge count itself,
 without the lattice constant for Minkowski content.
 
-\begin{theorem}\label{mink239}
+\begin{theorem}[Candidate natural-length limit]\label{mink239}
 There is a probability law $\rho$ on $(0,\infty)$ such
 that
 \[
