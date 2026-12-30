@@ -53,17 +53,17 @@ pdfsubject={Kenyon research questions, no. 68}}
 
 \begin{abstract}
 
-For subcritical charge in the full-plane zero-slope uniform dimer law we obtain the distributional scaling limit up to common phase. The critical half-charge extension below is proposed, not independently established.
+For every constant charge in the full-plane zero-slope uniform square-grid dimer law we obtain the distributional scaling limit up to common phase. The critical half-charge case is established by a local face-flip projection onto Ising order/disorder fields, their exact mixed moments and a uniform collision estimate. Integer shifts account for all lattice frequencies.
 
 \end{abstract}
 
 \section*{Question and result}
 
-\paragraph{Established and unresolved scaling regimes.} The subcritical neutral-moment convergence for $0<|s|<1/2$, including the close-point bounds and resulting distributional tightness, is the audited written result. It uses the separated-correlator theorem of Dubedat cited below. The proposed treatment at half charge additionally needs the precise critical determinant-defect-space convergence and local pole-frame or magnetic estimates. These steps have not been independently established, and the endpoint argument is retained below as a proposed extension rather than a verified complete answer. The source asks about general constant charge, so the complete endpoint claim remains open in this audit. The Lean statements verify conditional determinant, scalar and moment estimates, not the continuum endpoint.
+\paragraph{Source scope and verification.} The subcritical neutral moment argument and the independent half-charge construction below cover all constant charges modulo the deterministic lattice frequency, in the full-plane uniform square-grid model asked about by Kenyon. There is a separate statement for ordinary uncorrected averages. The proof uses published bosonization and Ising correlation results. The accompanying Lean statements concern finite local identities, charge modulation and supporting moment estimates; they do not constitute an end-to-end formalization of either field convergence theorem.
 
 What rotation law and scaling limit does the height exponential have on the uniform square grid?~\cite{QuestionSource}
 
-Our height increments use occupation minus the reference quarter flow. The separated electric theorem \cite[Theorem 24]{D} applies strictly below half charge. At the endpoint the proof uses the single-defect bound of \cite[Lemma 26]{D}, finite determinant ratios and the local variation of monomer correlations. The final averaging statement specifies the effect of an integer shift of charge, since a microscopic modulation can change an averaged limit.
+Our height increments use occupation minus the reference quarter flow. The separated electric theorem \cite[Theorem 24]{D} applies strictly below half charge. At the endpoint we use the local face-flip identity with published Ising order/disorder correlation asymptotics. This replaces the proposed resonant determinant argument of the preceding edition. The final averaging statement specifies the effect of an integer shift of charge, since a microscopic modulation can change an averaged limit.
 
 \section{The field and its moments}
 
@@ -101,7 +101,7 @@ For a fixed pair of faces in a finite planar approximation, delete the two point
 |\mathbb E e^{i\pi(h(x)-h(y))}|
 \le |\mathbb E e^{2\pi i t(h(x)-h(y))}|\qquad(0<t<1/2).
 \]
-Take the planar local limit at fixed faces, for instance growing simply connected Temperleyan domains at flat bulk slope. Only the edges of a fixed connecting path are needed. \href{https://arxiv.org/pdf/1110.2808\#page=75}{Dubédat, Proposition 23} bounds the right side by $C_t(1+|x-y|)^{-2t^2}$. This proves the mean-square zero limit for ordinary mesh-area averages, with mean square $O_t(N^{-2t^2})$ for every such $t$. The separate spinor calculation distinguishes the two lifts at critical normalization.
+Take the planar local limit at fixed faces, for instance growing simply connected Temperleyan domains at flat bulk slope. Only the edges of a fixed connecting path are needed. \href{https://arxiv.org/pdf/1110.2808\#page=75}{Dubédat, Proposition 23} bounds the right side by $C_t(1+|x-y|)^{-2t^2}$. This proves the mean-square zero limit for ordinary mesh-area averages, with mean square $O_t(N^{-2t^2})$ for every such $t$. The separate local projection below establishes the nonzero critical normalization.
 
 Collisions68 checks the inclusion-exclusion identity, the saving exponent, absorption and Bernoulli comparison. Spin68 verifies the matching bound on the determinant power, uniform moment induction and passage from separated tests to a full limit given a vanishing error. The input asymptotic, cluster counting, Hölder and field tightness arguments are outside Lean.
 
@@ -123,155 +123,380 @@ For any prescribed grids with at most $K4^j$ centers at scale $2^{-j}$, take $t=
 Lean checks the finite exponential-moment summation for weighted samples and the geometric grid bound. The integral moment estimate and probability limits use the existing field formula.
 
 \bigskip
-\section*{Part II. The two lifts}
+\section*{Part II. A complete endpoint construction}
 
-\href{https://arxiv.org/pdf/0910.3129\#page=54}{Kenyon, Lectures on dimers, Section 12, question 1} asks about the exponentiated height. This part treats the missing endpoint of the field argument. The model is the full-plane, zero-slope uniform square grid with height increments equal to signed occupation minus the quarter-flow. We give the field modulo a common phase, equivalently multiplying by an independent uniform unit complex number $\xi$. Global additive normalization has no effect with this convention.
-
-\section{Result at half charge}
-
-Let $V(f)=\exp(i\pi h(f))$. There is a lattice constant $c>0$ such that
+\paragraph{A local reduction at half charge (avoiding resonant Kasteleyn estimates).}
+Use the square-lattice bosonization of Dub\'edat~\cite{Boson},
+Sections 2.4--2.5. Its medial square lattice $M$ has faces corresponding
+to the primal Ising graph and the dual graph, and its vertices correspond
+to crossing pairs of primal and dual edges. The dimer vertices are the
+midpoints of medial edges; one class of dimer faces corresponds to the
+faces of $M$, the complementary class to the vertices of $M$.
+Write the half-charge field $V=e^{i\pi h}$ with a global height
+normalization under which represented primal faces are real signs $R$
+and represented dual faces are imaginary values $iI$ ($I$ real signs).
+A global independent uniform phase may be restored after the argument;
+one may additionally randomize the global sign at the outset.
+Dub\'edat's Lemma 3, with its normalization by the empty correlator,
+and the convention in Lemma 1 give, for any even numbers of distinct
+primal and dual faces,
 \[
-Z_N(\psi)=c^{-1/2}\xi N^{-7/4}\sum_{f}\psi(f/N)V(f)
+ \mathbb E\prod_{a\in A}R(a)\prod_{b\in B}I(b)
+ =\left\langle\prod_{a\in A}\sigma(a)
+                  \prod_{b\in B}\mu(b)\right\rangle^2 .
 \]
-converges in law as a random distribution. The limit has zero unbalanced moments. For $p$ copies and $p$ conjugate copies its moment kernel at positions $x_1,\ldots,x_{2p}$ is
-\[\mathfit{F_A(x)=
- \left|
- \frac{\prod_{i<j\in A}(x_j-x_i)\prod_{i<j\notin A}(x_j-x_i)}
-      {\prod_{i\in A,\ j\notin A}(x_j-x_i)}
- \right|^{1/2},
- \qquad\mathrm{(1)}}\]
+If either count is odd the moment is zero. This can also be seen
+without any convention about odd disorder insertions: Section 3 of
+Dub\'edat (arXiv:1112.4399, page 32 of the PDF, final discussion)
+explicitly observes that arrow reversal in the six-vertex mapping
+gives discrete invariance of the represented height $\phi\leftrightarrow
+-\phi$. In his notation $\phi=2\pi h$ on the represented faces,
+with $R=\cos(\phi/2)$ and $I=\sin(\phi/2)$ (Section 2.1). This
+reflection preserves $R$ and negates $I$. Use the invariant measure
+and choose the global height sign fairly. The common sign flip
+negates both fields, so combining it with reflection also negates
+only $R$. These symmetries prove vanishing whenever either count is
+odd. The even identity holds in the full-plane limit. Repeated
+identical factors cancel.
 
-where $A$ specifies the unbarred insertions. Thus the averaged field is rotationally invariant. This formula holds after averaging the four face classes. At fixed microscopic parity all the equal-energy lifts contribute and a pointwise assertion omitting them would be false. The proof below also specifies the lattice constant by the two-point function.
-
-\section{Magnetic input and determinants on a finite defect space}
-
-Use the real Kasteleyn gauge of \href{https://arxiv.org/pdf/1110.2808}{Dubédat, \emph{Dimers and families of Cauchy--Riemann operators I}, Sections 3, 6 and 8}. The black vertices are the primal and dual grid sites, and the whites are their edge midpoints in the double graph. This double graph is just a rescaled, rotated square grid. Use the paper's unit rhombus side in the local kernel computations, and measure the final $x$'s in ordinary dimer spacings, absorbing a fixed length conversion into the constants.
-
-For $2p$ separated faces choose one adjacent white $w_i$ at each. Change the signs of Kasteleyn entries along dual cuts joining the faces in pairs. Denote the resulting operator by $K$, the untwisted one by $K_0$. The determinant ratio is the expectation of minus one to the number of dimers crossing the cuts. For an equal number of positive and negative height charges the only other factor is the deterministic phase of the reference flow. For any $p$-set $I_0$, remove black $b_i$ adjacent to face $i$ for $i\in I_0$ and white $w_j$ for $j\notin I_0$. The absolute determinant ratio to $K_0$ is the corresponding monomer correlation. This is the usual defect-line correction to Kasteleyn signs. It applies even if both ends of a cut have the same color, since the sign condition around each removed vertex is local, or one can change the cuts by gauge transformations.
-
-Here is the magnetic estimate we use. If the rescaled positions converge to a separated configuration in a compact set and all distances are comparable to $N$, the monomer correlation is
+For an unrepresented face $c$, choose its deterministic phase
+$\theta_c=e^{i\pi a_c}$ with $a_c=1/4$ or $-1/4$, and put
+$S_c=V(c)/\theta_c\in\{-1,1\}$. Its four neighbors in cyclic order are
+the two primal endpoints $v,v'$ of an edge and its two dual endpoints
+$f,f'$. Subtract the deterministic quarter-flow phase across each
+edge incident to $c$, defining four real neighbor signs $s_j$; then
+$s_j=S_c(-1)^{n_j}$ where $n_j\in\{0,1\}$ indicates the occupancy of
+the corresponding edge on the perimeter of $c$. For $a_c=1/4$, the
+four $s_j$ are $R(v),R(v'),I(f),I(f')$; for $a_c=-1/4$ replace
+the two $I$ signs by their negatives. These statements follow directly
+from the alternate $\pm1/4$ height increments around the face.
+There are at most two occupied edges, and if there are two they are
+opposite. For zero or one, the majority of the four signs is exactly
+$S_c$; for two, the signs tie. In the tied case the two matching configurations are paired by
+the elementary dimer face flip: interchange the two opposite edges
+with the other opposite pair. This involution preserves the uniform
+dimer Gibbs measure, all heights outside the central face (taking
+the height reference outside it), and the four neighbor signs.
+It negates $S_c$. Hence for every observable $Y$ of the other
+faces, the tied configurations contribute zero to
+$\mathbb E[S_cY]$. On the non-tied configurations majority is exact.
+Consequently
 \[
-(c_p+o(1))N^{-p/2}F_{I_0}(x),\qquad c_p>0.
- \qquad\mathrm{(2)}
+ \mathbb E[S_cY]
+ =\mathbb E\left[Y\frac{3\sum_j s_j-\sum_{j<k<\ell}s_js_ks_\ell}{8}\right].
 \]
-There is an indexing issue in the last display of the \href{https://arxiv.org/pdf/1110.2808\#page=91}{general monomer argument in Section 8.3}. The printed restriction $i\ne j$ in the cross denominator would even give an empty denominator for one pair. Here is precisely how (2) follows from the \textbf{preceding local variation estimate} instead. Moving a black monomer at $b_i$ by an elementary diagonal $d$ changes the log correlation by
-\[\mathfit{\frac12\Re\left[d\left(\sum_{k\ne i}\frac1{b_i-b_k}
-                    -\sum_j\frac1{b_i-w_j}\right)\right]+O(N^{-1-\epsilon}).}\]
+This identity uses only the three supported neighbor sign counts:
+all equal, majority three, and a tie.
 
-In the paper's regular part $\hat r_i$, the term with its own partner is the separate $1/(2\pi(y_i-x_i))$. This explains why every cross pair occurs. Shifting a nearby face center to its vertex costs only $O(N^{-2})$ in the increment. On a square grid color interchange gives the white moves. The formula is the first difference of the logarithm of the full product (1), up to the summable error. Join any two configurations in a fixed compact separated family by $O(N)$ elementary diagonal moves staying at distances comparable to $N$. This is possible by path connectedness in the plane, approximation by the diagonal grid and a finite cover for uniformity. The same estimate joins a reference configuration at $N$ to one at $2N$, at cost $O(N^{-\epsilon})$ in the log ratio to (1) in lattice distances. Summing on dyadic scales and comparing intervening scales gives the positive constant and uniformity in (2). In particular this use of Section 8.3 does not assume factorization of $c_p$.
-
-For determinant comparisons in infinite volume, take the space $\mathcal H_N$ of real functions on black vertices decaying at infinity that solve $Kf=0$ away from the $2p$ white rows $w_i$. Each such function is $K_0^{-1}q$ for $q$ supported on the finite set of changed rows and these whites. Indeed $K_0 f$ is so supported, and uniqueness follows by harmonicity on the two black sublattices and decay. In these finite coordinates the rows other than the changed set remain the identity. Impose the common equations on the changed set except the $2p$ whites. The nonzero monomer determinant (2) proves their independence, hence $\dim_{\mathbb R}\mathcal H_N=2p$ for sufficiently large $N$. This is also obtained by exhaustion since all finite determinant updates use only the entries of $K_0^{-1}$ on the fixed defect set for each $N$.
-
-Let $T_i(f)=(Kf)(w_i)$ and $B_i(f)=f(b_i)$. Completion with every $T_i$ gives the electric determinant. Completion with both $T_i,B_i$ for $i\in I_0$ gives, up to ordering sign, the monomer determinant. To see this, replace the deleted white rows by coordinate functionals on the deleted black columns and expand those rows. Thus the ratio is a ratio of ordinary real determinants on $\mathcal H_N$. In particular if we move any of the faces around its chosen white, only that row of the electric completion changes. The same fixed reference monomer determinant can be used as denominator throughout those moves.
-
-\section{The scaling space of pole coefficients}
-
-We give compactness details at the half-integer resonance. Locally cuts can be moved by a sign gauge, and a circuit around one defect changes the sign. The needed discrete inputs are the local pole of \href{https://arxiv.org/pdf/1110.2808\#page=87}{Dubédat, Section 6 and the evaluations in Section 8.2}, the decay estimate in the first item of the a priori lemma in Section 8.2, and ordinary discrete harmonic convergence away from the punctures.
-
-At a single face $x_i$ and chosen white $w_i$, let $g_i$ be the complex pole with $Kg_i=\delta_{w_i}$, with a local branch that does not run across the two incident edges of the face at that white. Its asymptotic on the black sites $b$ is
-\[\mathfit{g_i(b)=e^{i\nu(b)}\,C_i\,(b-x_i)^{-1/2}+O(|b-x_i|^{-3/2}),
- \quad C_i=\frac{e^{i\nu(w_i)}}{2\sqrt\pi\,\sqrt{w_i-x_i}}.
- \qquad\mathrm{(3)}}\]
-
-The black phases are 1 and $i$ on the two lattices. The white direction is the direction of the associated oriented primal edge. In particular $|C_i|$ is constant. For an adjacent black $b_i$ we have $|\Im g_i(b_i)|=1/2$. Thus one can uniquely subtract $\Re(c_i g_i)$ from $f\in\mathcal H_N$ so that the remainder is holomorphic at the white row too and vanishes at $b_i$. In these coordinates
+Let $g$ be a far-away primal face and consider the covariance with
+$R(g)$. The linear terms involving the two $I$'s and the cubic terms
+involving two $R$'s and one $I$ all vanish, by odd counts in Lemma 1.
+For either local primal endpoint $v$ the remaining cubic covariance is
+exactly
 \[
-T_i(f)=\Re c_i,\qquad B_i(f)=\Re(c_i g_i(b_i)).
- \qquad\mathrm{(4)}
+ \mathbb E[R(v)I(f)I(f')R(g)]
+ =\langle\sigma(v)\sigma(g)\mu(f)\mu(f')\rangle^2
+ =\left(\sqrt2\langle\sigma(v)\sigma(g)\rangle
+       -\langle\sigma(v')\sigma(g)\rangle\right)^2 .
 \]
-The determinant of the real two-coordinate map in (4) has absolute value $1/2$.
-
-Normalize $f$ by the maximum of all $|c_i|$ and $\sqrt N$ times its supremum off disks of radius $\rho N$, with $4\rho$ smaller than the least scaled separation. The remainder just constructed is $O(N^{-1/2})$ on each disk's boundary by (3). The local vanishing estimate bounds it inside by
+The last identity follows by choosing the single dual edge $ff'$
+as the disorder line, whose insertion is
+$e^{-2\beta_c\sigma(v)\sigma(v')}=
+\sqrt2-\sigma(v)\sigma(v')$; any sign convention disappears on
+squaring. The other endpoint formula is symmetric. The same identity
+with $R,I$ exchanged follows by duality. In the planar scaling regime
+with macroscopic locations separated, the pure two-point asymptotic
+implies the shifted spin two-point functions have the same leading
+value. Write $A|x-y|^{-1/2}$ for the scaled same-class covariance
+of $R$ or $I$ (the spin two-point function squared). Each surviving
+cubic term has scaled covariance $(\sqrt2-1)^2 A|x-y|^{-1/2}$.
+Consequently
 \[
-C N^{-1/2} (|b-x_i|/N)^\epsilon
+ N^{1/2}\mathbb E[S_c R(g)]\to \frac{1}{\sqrt2}A|x-y|^{-1/2},\qquad
+ N^{1/2}\mathbb E[S_c I(g)]\to \frac{\operatorname{sgn}(a_c)}{\sqrt2}A|x-y|^{-1/2}.
 \]
-with a constant depending on $\rho$. One can take the outer contour one lattice layer beyond the disk. Thus after scaling by $\sqrt N$ the only possible singular terms are those of (3). At infinity choose cuts inside a fixed multiple of $N$ and cut the function off to zero inside a still larger circle. Applying $K_0$ to that cutoff leaves $O(N)$ boundary sources of size $O(N^{-1/2})$. The ordinary inverse kernel is $O(1/\mathrm{distance})$. Consequently outside twice that circle the unscaled function is $O(\sqrt N/|b|)$, ruling out escape of the norm to infinity.
-
-Take subsequential limits off the punctures. In local branches the two black restrictions are harmonic conjugates, so interior compactness and discrete Cauchy--Riemann convergence give real observations of a holomorphic spinor $G$. Use the convention $\Re(e^{i\nu(b)}G)$ for these two observations. This can also be seen by taking the interior derivative estimates for the square-grid Laplacian separately on the two sublattices and passing the conjugacy equations to the limit. The preceding bounds give
-\[\mathfit{G(z)=\frac{Q(z)}{\sqrt{\prod_{j=1}^{2p}(z-x_j)}},
- \qquad \deg Q\le p-1 ,
- \qquad\mathrm{(5)}}\]
-
-where now $x_i$ denotes a limiting position. Indeed multiplying by the square root removes the sign changes, the punctures become removable, and the growth condition at infinity gives the degree bound. In a local determination the coefficient of $(z-x_i)^{-1/2}$ is $C_i c_i$, with a common length conversion if coordinates have been rescaled. A norm-one sequence cannot converge to zero by the coefficient bounds, the convergence on compact annuli and the estimate at infinity.
-
-In particular the coefficient map has a uniformly bounded inverse on its image for large $N$. Otherwise normalize a violating sequence and all limiting coefficients would vanish. Choose bases orthonormal for the real coefficient norm $\sum|c_i|^2$, then pass to a convergent subsequence. Their limits remain independent, so by dimension they span the whole $2p$-real-dimensional space (5). This identifies limits of the finite determinant ratios without a choice of global square-root branch. The same sequential argument gives uniformity on compact separated families.
-
-\section{Real parts, local signs and all lifts}
-
-Begin with all marked faces in one fixed parity class of the two-by-two lattice. Each adjacent white gives the same $C_i$ up to sign, after choosing consistent local coordinates. In fact the two whites of a given face differ in angular direction by $\pi$ around the face and their primal directions differ by $\pi/2$ modulo $\pi$. Translating the face by its period preserves these phases up to sign. Absorb the common factor in $Q$ and local signs in the rows. The limiting subspace of possible $c$'s is the complex space
-\[\mathfit{\mathcal V=\left\{\left(\frac{Q(x_i)}{\sqrt{P'(x_i)}}\right)_{i=1}^{2p}:
-                \deg Q<p\right\},\qquad P(z)=\prod_j(z-x_j).}\]
-
-It is isotropic for the bilinear dot product without conjugation. Lagrange interpolation of $Q_1Q_2$ shows that $\sum_i Q_1(x_i)Q_2(x_i)/P'(x_i)=0$, because the degree is at most $2p-2$. In particular $\|\Re c\|^2=\|c\|^2/2$ on this space.
-
-Let $U$ be an orthonormal complex frame for $\mathcal V$. Then $[U,\overline U]$ is unitary. Write $U_I$ for the square restriction to $p$ rows. By the Vandermonde formula,
+Indeed $[6-2(\sqrt2-1)^2]/8=1/\sqrt2$.
+The same-class covariance of either central sign field equals that
+of $R$ by translation invariance of the dimer height differences
+(translations that reverse the bipartite color conjugate the
+centered height, but same-class correlations are real).
+The full-plane isotropic spin two-point asymptotics in the cited results therefore establish the central-field projection by a second-moment computation.
+Normalize sums over each parity class by a common factor
+$N^{-7/4}$, using the same test function. The equal-class second
+moment bounds follow directly from $C(1+|x-y|)^{-1/2}$.
+For cross-class sums over near pairs, partition a bounded support
+into $O(\eta^{-2})$ boxes of side $\eta N$ and sum over neighboring
+boxes. The absolute value of the expected product of two
+box-restricted normalized tests is at most $C\eta^{7/2}$ by
+Cauchy--Schwarz and the same-class bounds, so the total is
+$O(\eta^{3/2})$. For the far part use the separated covariance
+limits above. Every parity class has the same density. As the
+distances between macroscopic positions stay positive, the
+covariances prove
 \[
-|\det U_I|^2=\frac{a(x)}{\prod_{i\in I,j\notin I}|x_i-x_j|},
- \qquad\mathrm{(6)}
+ S_{+,N}(\psi)-\frac{R_N(\psi)+I_N(\psi)}{\sqrt2}
+ \longrightarrow0\quad\hbox{in }L^2,\qquad
+ S_{-,N}(\psi)-\frac{R_N(\psi)-I_N(\psi)}{\sqrt2}
+ \longrightarrow0\quad\hbox{in }L^2 .
 \]
-where the same $a(x)>0$ works for every $I$. In the numerator of the defect-space determinant ratio the real map $c\mapsto\Re c$ has determinant of absolute value $2^{-p}$ in this frame. The denominator using $I_0$ has determinant of absolute value $2^{-p}|\det U_{I_0}|^2$ by (4). Its nonvanishing is also the elementary fact that a polynomial of degree less than $p$ cannot vanish at those $p$ distinct points without being zero.
+Here $+$ and $-$ index the two unrepresented classes;
+$\mathbb E[R_N(\psi)I_N(\psi)]=0$.
+It follows on adding the four face classes that the averaged
+half-charge field differs in $L^2$ from
+$2(R_N+iI_N)$ (up to the stated common convention), since
+$e^{i\pi/4}(R+I)/\sqrt2+e^{-i\pi/4}(R-I)/\sqrt2=R+iI$.
+This reduction requires only two-point mixed-class asymptotics,
+not convergence of a resonant determinant defect space.
 
-\subsection{Moving a face}
+\paragraph{Remaining identification of the represented pair.}
+Dub\'edat's exact bosonization of the critical Ising order/disorder
+correlations, arXiv:1112.4399, Section 2.5 and Section 3.2, reduces
+all these correlations to separated monomer and trimer correlations.
+The explicit normalization of their kernel is obtained below.
+Using those separated limits, the pure-type spin pairing bound and
+the integrated collision argument proves convergence of all mixed
+represented sign tests. This is detailed next, including the
+moment determinacy and exact normalization.
 
-Move one of the marked faces counterclockwise around its chosen white, changing the sign of the crossed edge $wb$. Its row becomes $T_i-2K(w,b)B_b$. In the local pole frame the observation changes from $\Re c$ to $\Re(e^{i\pi/4}c)$ in the indicated rotation convention, or to its conjugate convention if the axes are reversed.
 
-For clarity one can compute this without transporting a global sign. In the representative square take the white to be the midpoint of a horizontal primal edge, the face northwest of it, and cross the edge going west. In the real gauge $K(w,b)=-1/\sqrt2$ and $g(b)=-(\sqrt2-1)/2+i/2$, from the local evaluation $(e^{i\theta}-1)/(2\sin\theta)$ with $\theta=\pi/4$. Thus $1-2K(w,b)g(b)=(1+i)/\sqrt2$. The other crossing of that face gives the conjugate. Equivalently, the pole for the new face and the old one have the same space of solutions away from the white row. At fixed leading coefficient their normalized source directions differ by $\pm\pi/4$ modulo $\pi$, by (3). The real part of their ratio is positive because the absolute value of $2K(w,b)g(b)$ is $\sqrt{2-\sqrt2}<1$ for either incident edge. The angle is therefore the continuous half-angle. This applies at every turn, using the gauge with the cut locally out of the way. The movement fixes the behavior on the exterior annulus. After four turns the row has changed sign, as it should. This computation is for the whole two-dimensional local pole space. The bounded remainder in the local pole calculation makes a vanishing contribution to each such row.
+\paragraph{Mixed collisions, explicit justification.}
+For completeness, the moment passage for the represented pair does not
+require estimates for mixed order/disorder correlations at colliding points.
+Fix total degree $q$ and take $2m\ge q$ even. The pure-type Ising
+pairing inequality, squared and expanded by Cauchy--Schwarz over pairings,
+gives
+\[
+ \mathbb E\left|N^{-7/4}\sum_{v\in B}a_vR(v)\right|^{2m}
+ \le C_m\left(\frac{r}{N}\right)^{7m/2}
+\]
+for $|a_v|\le1$, $B$ any box of side $r$ lattice units, $r\ge1$.
+Indeed the sum of $(1+|u-v|)^{-1/2}$ over pairs in such a box is
+$O(r^{7/2})$, and each paired factor has this bound. The same holds for
+$I$ by duality. For an entire fixed macroscopic support take $r=O(N)$.
+Odd real linear tests or lower powers are bounded by H\"older from these
+even estimates. The moment of a pure sign product is nonnegative for
+every tuple (zero for odd length); when a lattice point is repeated the
+same bosonization identity applies after canceling repeated signs.
 
-For unit row phases $D=\operatorname{diag}(d_i)$, these changes multiply the electric determinant by the \textbf{signed} factor
-\[\mathfit{\frac{\det[DU,\overline D\,\overline U]}
-      {\det[U,\overline U]}
- =\left(\prod_i\overline d_i\right)\det(U^*D^2U)
- =\sum_{|I|=p}|\det U_I|^2
-                   \prod_{i\in I}d_i\prod_{i\notin I}\overline d_i .
- \qquad\mathrm{(7)}}\]
+Divide the support into $O(\eta^{-2})$ squares of side $\eta N$. In
+a mixed moment group all terms with at least one near pair of boxes
+using inclusion-exclusion over the $\binom q2$ pairs of labels. For a
+nonempty specified edge set, let $j$ be its number of nonisolated labels
+and $c$ its number of connected components on those labels. Assign box
+indices along a spanning tree in each component. This gives
+$O_q(\eta^{-2c})$ assignments, since one root box is arbitrary and each
+remaining adjacent box has at most nine choices. Each assigned term is
+the expectation of a product of $q$ linear tests, the $j$ specified
+ones box-restricted and the others unrestricted. H\"older and the
+preceding pure-type moment estimates bound this expectation by
+$O_q(\eta^{7j/4})$. Since $2c\le j$ and $j\ge2$, the total
+bound is $O_q(\eta^{3/2})$. This also works for signed or complex
+coefficients and depends neither on positivity of mixed correlators nor
+on a pointwise mixed-collision estimate.
+The separated squared-order/disorder limits of Dub\'edat,
+arXiv:1112.4399, Lemmas 1 and 3 and Theorem 4, now imply convergence of
+the mixed moments on every compact set away from these neighboring
+boxes. Sending $\eta\to0$ proves convergence of each full mixed
+integrated moment. The limit is integrable: apply the same estimates
+first at fixed mesh with nonnegative coefficients, using nonnegative
+mixed moments for even counts of each type from Lemma 3 of that source,
+and then take mesh limits. If either count is odd the correlation is
+zero by the order/disorder parity convention in Lemma 1. This derives
+the full joint represented field, rather than only the two marginal
+laws. For a bounded test with fixed compact support the pure-type
+pairing bound gives the absolute $2m$-th moments of either component
+at most $C^m[(2m-1)!!]^2$. The same follows for every real linear
+combination of finitely many smooth tests by Minkowski's inequality.
+The $2m$-th roots are $O(m)$, so Carleman's criterion gives moment
+determinacy for each such real linear combination. Cram\'er--Wold
+then gives uniqueness and convergence of the joint linear-test
+laws. Uniform second-moment bounds for bounded test coefficients,
+including the central parity classes by translation invariance,
+bound the Fourier-coefficient second moments on each compact
+window. Summing these against $(1+|k|^2)^{-s}$ for $s>1$ gives
+bounded expected $H^{-s}$ norm on the window. Compact embedding in
+any weaker local Sobolev space yields tightness, and thus the
+joint field convergence as distributions, not just convergence
+of moments.
 
-The real-to-complex change of columns in the ratio cancels. Factor out $\overline D$ and multiply by the inverse unitary frame to get a block triangular matrix. The last equality is Cauchy--Binet. In particular the real sign has been carried through the computation even at zeros of the numerator.
+This supplies a separate endpoint convergence mechanism based on known
+Ising correlations, the finite local projection and the displayed
+uniform integrated collision bound. The endpoint theorem is a distinct
+written derivation; it does not purport to prove the cited Ising
+correlation results in Lean.
 
-\subsection{Restoring the centered phase}
+\paragraph{Explicit normalization of all represented mixed moments.}
+Let $A>0$ be the two-point coefficient in dimer-face lattice units:
+$\mathbb E[R(v)R(w)]\sim A|v-w|^{-1/2}$. The identical coefficient
+holds for $I$ by duality. For $2p=2m+2n$ marked positions $z_j$, the
+monomer/trimer formula just before Section 2.6 of Dub\'edat 1112.4399
+states that the separated monomer/trimer asymptotic has a common
+constant $c_p$ times $\alpha^k$, where $k$ is the number of trimers
+and $\alpha=1$ in the square-lattice conventions there. In Section
+3.2, each sign list in the expansion of the squared $2m$ order,
+$2n$ disorder correlator is one such term of the same total degree,
+with sign $(-1)^n\prod_{j\in I}s_j$, where $I$ is the set of its
+$2n$ disorder insertions and $s_j\in\{-1,1\}$. Thus the separated
+normalized kernel of the represented fields is
+\[
+ c_p(-1)^n\sum_{s:\,\sum_j s_j=0}
+       \left(\prod_{j\in I}s_j\right)
+       \prod_{i<j}|z_i-z_j|^{s_i s_j/2}.
+\]
+This uses the original monomer/trimer expansion, not a possibly
+undefined relative asymptotic at a zero of the signed kernel.
+That expansion gives additive convergence there by summing the
+finitely many individual monomer/trimer asymptotics. The constants
+$c_p$ depend only on $p$, not on the choice of $I$. The sign and
+phase in the displayed kernel are precisely the expansion of real
+and imaginary parts of a complex charge field. For odd counts of
+either type the moment is zero, by Lemma 1 of the same paper
+(with the height sign randomized in the bosonization convention).
 
-Let $A$ index the positive charges and its complement the negative ones. For a move with signed height change $\eta(\mathbf1_{\rm occupied}-1/4)$, the additional deterministic factor for a charge $\epsilon_i=\pm1$ is $\exp(-i\eta\epsilon_i\pi/4)$. Around a white vertex the sign $\eta$ is constant in a fixed direction of travel. Choose the orientation in (7), by interchanging $I,I^c$ if necessary, so that the row factors cancel this reference phase when the selected signs agree with the charges. If they disagree one obtains a fourth-root factor. In detail let
-$\chi(f)=e^{2\pi i(h(f)-h(f_*))}$, with $f_*$ any fixed face of the initial parity class. This is deterministic and runs through all four fourth roots in the four classes. For the assignment $I$ the surviving modulation is
-$\prod_{i\in A\setminus I}\chi(f_i)\prod_{i\in I\setminus A}\overline{\chi(f_i)}$, up to simultaneous conjugation with the opposite convention. The starting faces of one parity have integer relative heights, so on them the balanced product is real and independent of which $p$ signs are positive.
+We now determine the previously unspecified constants by a
+pure-order argument. Take $p$ pairs of points, each pair separated
+by one unit in a fixed diagonal Ising-lattice direction, with
+distinct pair centers separated by order $M$. For each fixed $M$,
+take the dimer mesh to zero. By the pure-order formula the
+normalized $2p$-point function is $c_p$ times the positive neutral
+sum above. Write $Q_a=s_{2a-1}+s_{2a}$ for the total charge in pair
+$a$. Since $\sum_a Q_a=0$, the cross-pair factors have total power
+\[
+ \frac12\sum_{a<b}Q_aQ_b=-\frac14\sum_aQ_a^2.
+\]
+As $M\to\infty$ only charge lists with every $Q_a=0$ survive.
+On these lists the cross-pair factors tend to one and all
+within-pair distances equal one. There are exactly $2^p$ such
+lists, hence the iterated limiting neutral sum is $2^p$.
 
-Combining (2), (6) and (7) therefore gives, for marked faces in a compact separated family,
-\[\mathfit{\mathbb E\prod_{i\in A}V(f_i)\prod_{i\notin A}\overline{V(f_i)}
- =\varepsilon\,c_p N^{-p/2}
- \sum_{|I|=p} F_I(x)
- \prod_{i\in A\setminus I}\chi(f_i)
- \prod_{i\in I\setminus A}\overline{\chi(f_i)}
- +o(N^{-p/2}).
- \qquad\mathrm{(8)}}\]
+Independently the squared Ising $2p$-spin correlation of the
+same pairs is bounded by the products of the squared pair
+correlations in disjoint large disks, first with free boundaries
+and then with wired boundaries. Here is the justification. On a
+finite large Ising domain containing the disks, cut all couplings
+between the disks and their exterior. By Griffiths' second
+inequality the even spin-product expectation decreases, and
+factorizes into the free-disk correlations. For the upper bound
+add arbitrarily strong ferromagnetic bonds wiring together the
+boundary vertices of each disk. By the same inequality the
+spin-product expectation increases. In the infinite coupling
+limit condition on the common boundary sign of each disk. Its
+interior is then independent of the other disks and the exterior.
+Each disk contains an even pair product whose conditional mean
+does not depend on the common sign. Thus the upper product is the
+product of the plus-disk pair correlations. These bounds persist
+in the full-plane limit and can be squared because every
+correlation in the comparison is nonnegative.
 
-Indeed $F_I$ equals the square root of the absolute full Vandermonde divided by the product of cross distances. Hence the denominator in (6) for $I_0$ cancels exactly against (2).
+Let the disks have radius, say, $M/4$ in macroscopic coordinates.
+The diagonal two-point comparison in Chelkak--Hongler--Izyurov,
+\cite[Lemma 5.28]{CHIM}, implies that, for arbitrarily large
+$M$, the normalized free- and plus-disk pair correlations are both
+arbitrarily close to the same full-plane coefficient, whose square
+is $A$. Strictly, choose the radii tending to infinity along a
+sequence furnished by that lemma after rescaling its disks to unit
+radius, and choose the pair centers at separation four times the
+radius. This suffices for the identification because the neutral
+sum above has the same limit along every such sequence. The
+squared $2p$-spin correlation, normalized by $N^{p/2}$, is then
+squeezed to $A^p$ in the iterated limits. Therefore
+\[
+ c_p\,2^p=A^p,\qquad c_p=(A/2)^p .
+\]
+There is no need for a uniform dimer mixing estimate for unbounded
+renormalized fields. The Ising comparison is for the actual
+microscopic pure spin products and is multiplicative.
 
-\subsection{Fixing the one remaining sign}
+In square dimer-face coordinates with side one, the Ising primal
+and dual face sublattices both have mesh two (density $1/4$ of the
+dimer-face sites). The mesh parameter of 2103.10263 is the
+nearest-neighbor spacing divided by $\sqrt2$; its spin constant
+$C_\sigma$ is specified by (1.8), with $\delta^{-1/4}$ for two
+spins. Thus in dimer units
+$A=2^{1/4}C_\sigma^4$, with
+$C_\sigma=2^{1/6}\exp(3\zeta'(-1)/2)$.
+Equivalently, regardless of geometric coordinate convention,
+$A$ is fixed by the directly measurable same-class two-point
+coefficient just defined.
 
-The possible sign $\varepsilon$ in (8) is common to all choices of one face at each of the chosen whites. This follows from multilinearity on the \textbf{same} finite defect space and the deterministic relative phases just computed. For any such tuple of white neighborhoods take all faces of one class. The sum is then strictly positive, namely $\sum_I F_I$, so the sign is unambiguous at large separation. Two tuples differing by moving one white to a diagonal neighboring white share one face at that location. Choose that face and, at each other location, the face of its class. Both sign determinations must agree since their asymptotic magnitudes are bounded away from zero after scaling. Diagonal neighbor steps connect the white lattice. As in the monomer argument, chains of moves can join any two macroscopically separated configurations in a fixed compact family, staying in an enlarged separated family. The comparison concerns a discrete sign and has no accumulated approximation error.
+Define a normalized complex field $W$ by the following neutral
+correlation kernels (unbalanced moments vanish):
+\[
+ \mathbb E\left[\prod_{i=1}^p W(x_i)
+     \prod_{j=1}^p\overline{W(y_j)}\right]
+ =\left|\frac{\prod_{i<i'}(x_i-x_{i'})\prod_{j<j'}(y_j-y_{j'})}
+                  {\prod_{i,j}(x_i-y_j)}\right|^{1/2}.
+\]
+The expression denotes moments of smoothed fields by integration,
+not pointwise random values. Existence also follows from the
+represented-pair limiting law just constructed: set
+$W=4(R+iI)/\sqrt{2A}$, where $R,I$ denote the joint limits of the
+class sums $N^{-7/4}\sum f(v/N)R(v)$ and its $I$ counterpart.
+Indeed these sums each have density $1/4$ in the chosen area
+coordinates. On expanding the real and imaginary parts of $W$
+into $W$ and $\overline W$, the coefficient is
+$(1/2)^{2p}(-1)^n\prod_{j\in I}s_j$ and the kernel agrees with the
+mixed represented moments above, since $(\sqrt{2A}/4)^{2p}/2^{2p}
+=(1/4)^{2p}(A/2)^p$. When both types have odd counts this expansion
+cancels by reversing all charges. Hence the neutral moments
+and the vanishing unbalanced moments are exactly those of $W$,
+as follows also by inverting that real/imaginary multilinear
+expansion. The moment-integrability and determinacy estimates
+above show uniqueness for the corresponding distributional law.
+For comparison the same charge kernel is the imaginary Gaussian
+vertex kernel of charge dimension $1/4$.
 
-To see that this common sign is positive, use the nonnegative moment of a sum over just one parity class with a nonzero nonnegative smooth test. The absolute separated bound in (8), independent of the sign, already gives uniform moment bounds and removal of the near-diagonal part by the collision argument, now with scaling dimension $1/4$. Choose the excluded neighborhood small enough that its uniform error is less than half the separated positive integral, and join the remaining configurations to the chosen reference configuration as above. A negative sign along a subsequence would give a negative moment. Thus $\varepsilon=+1$ eventually on every fixed compact separated family.
+The full averaged endpoint field, which was shown to differ from
+$2(R_N+iI_N)$ in $L^2$, thus converges to $\sqrt{A/2}\,W$.
+This gives the explicit endpoint normalization in all orders,
+including the averaged two-point coefficient $A/2$.
+The original open question in Kenyon 0910.3129 Section 12 item 1
+asks for the exponentiated-height scaling limit; the half-charge
+field has now been described in terms of an explicit neutral
+kernel with exact normalization.
 
-\section{The constants and the field}
 
-We give details of the decorrelation input for the square grid. The full-plane Temperley correspondence realizes the uniform flat dimer as a uniform spanning tree and its dual, both oriented toward infinity. Each white midpoint is matched to the tail of the tree edge present in the primal or dual tree. This follows also by taking the rooted finite correspondence in \href{https://arxiv.org/pdf/math/9903025}{Kenyon--Propp--Wilson} on expanding Temperleyan boxes. The planar uniform trees are one-ended, and the local dimer inverse is the decaying full-plane kernel. In the limit, bounded functions of dimers in two windows of radius $N$ with centers separated by $MN$ have mixing error tending to zero as $M\to\infty$, uniformly for large $N$. Here is one proof.
+\paragraph{All integer shifts without invoking the resonant determinant.}
+The preceding projection also recovers the modulation conclusions.
+Choose the deterministic character $\chi=V_{1/2}^2$ to have the values
+$1,-1,i,-i$ on $R,I,S_+,S_-$, respectively. As the unmodulated class
+sums were defined with the same spatial normalization, put
+$R_N=R_N(f)$, $I_N=I_N(f)$ and likewise $S_{\pm,N}$.
+Then the averaged charge $s=k+1/2$ is
+\[
+ R_N + (-1)^k i I_N + i^k e^{i\pi/4}S_{+,N}
+       + (-i)^k e^{-i\pi/4}S_{-,N}.
+\]
+Substitute the two proven $L^2$ projections. For $k\equiv0$ modulo
+four the result is $2(R_N+iI_N)+o_{L^2}(1)$;
+for $k\equiv3$ it is $2(R_N-iI_N)+o_{L^2}(1)$;
+for $k\equiv1,2$ it is $o_{L^2}(1)$.
+The limit for the two nonzero cases is the corresponding represented
+pair combination, with a common independent uniform phase if the
+height itself is unanchored. Rotation invariance as a random
+distribution follows since all the separated mixed Ising moment
+kernels depend only on Euclidean distances and therefore all the
+integrated mixed moments are invariant under coordinate rotations.
+The coefficient density of a parity class merely fixes a shared
+constant if one changes from lattice units to geometric area units.
+Thus together with the previously established subcritical and integral
+charge cases, the alternate route describes the distributional scaling
+limit at every charge in the model of the question.
 
-\begin{itemize}
-\item In the concentric intermediate window of radius $R=\sqrt M N$, the orientations needed in the $N$-window are determined from the unoriented primal tree there except if a primal or dual vertex in the smaller window has two branches reaching the intermediate boundary. Indeed follow the unique neighbor that can continue to that boundary after the vertex is removed. The failure event requires two disjoint crossings of an annulus with radii $2N,R/2$. Its probability tends to zero by \href{https://arxiv.org/pdf/math/9904022\#page=36}{Schramm, Lemma 8.2 and its use in (8.8)}, applied also to the dual. An extra layer of sites can be included at either boundary.
-\item On the intermediate window, the conditional unoriented edge law given the outside of the concentric box of radius $D=MN/3$ is sandwiched in stochastic order by the free and wired UST laws of the larger box. This is the spatial Markov property and Rayleigh monotonicity in its spanning-tree form. For a direct coupling justification, exterior connections give a boundary partition. Merging two blocks is obtained by adding a very large conductance, then conditioning its inclusion. On the other edges, the transfer-current projection process decreases under this conditioning, by its rank-one projection update and \href{https://arxiv.org/pdf/math/0204325}{stochastic domination for ordered determinantal kernels}. Take finite-volume limits.
-\item The difference between free and wired inclusion probabilities at any intermediate edge is $O(D^{-2})$. For the wired estimate use the unit dipole potential on the plane, normalized to vanish at infinity. It is $O(1/|z|)$ with gradient $O(1/|z|^2)$ away from the source by the square lattice potential kernel or its difference estimates. Cut it off between radii $D/4,D/2$ around the edge. The cost in the Dirichlet variational formula $\sup_f[2(f(a)-f(b))-\mathcal E(f)]$ for effective resistance is $O(D^{-2})$, by the squared gradient bound for the removed tail and the cutoff. Transfer current identifies resistance with the unit-edge inclusion probability. Use planar tree duality for the free estimate, with a wired exterior dual face. By monotone coupling the probability of any discrepancy in the intermediate window is at most the sum $O(R^2/D^2)$ of these differences.
-
-\end{itemize}
-Apply this argument to the local unoriented approximations in the two windows. Their supports fit in disjoint larger boxes. This proves the mixing assertion. It is important that the relative size of the windows can be fixed while the mesh is refined.
-
-Average (8) on all four parity classes, with bounded smooth tests. For separated points Riemann sums on the four grids give equal weights to the four phases independently at each insertion. Every $I\ne A$ averages to zero. Near collisions the inclusion-exclusion argument for electric moments in Part I applies because all finitely many kernels (1) are bounded on separated compact sets. It gives convergence of the smeared balanced moments, with coefficient $c_p$, before fixing normalization.
-
-Let $Z_N^0$ denote the mesh-area sum multiplied by $N^{1/4}$ without the constant normalization. Use two nonnegative nonzero tests of bounded support with centers separated by $M$ in macroscopic units. Each variable $|Z_N^0(\psi)|^{2p}$ depends only on dimers in the corresponding window. The common phase cancels and one can take all height differences inside that window. The uniform higher-moment bounds permit truncation, so mixing gives factorization of a product of powers $2p,2q$ as $M\to\infty$, uniformly for large $N$. Taking $N\to\infty$ first in the same product gives the kernel with coefficient $c_{p+q}$. As $M\to\infty$ the cross-distance factors tend uniformly to one by separate charge balance, and the two positive integrals factor. Thus $c_{p+q}=c_p c_q$, proving $c_p=c^p$ with $c=c_1$. Equivalently $c$ is half the leading two-point constant for two faces of the same class in the chosen distance units.
-
-The modulus of a Cauchy determinant to the power $1/2$ gives (1), so its integral on a fixed compact set is at most $p!C^p$, as in the strictly subcritical proof. With the constants fixed this implies moment determinacy for linear tests. Polarization and the same local negative-Sobolev tightness argument give convergence in law of the field. This identifies the half-charge observable without an endpoint assumption in the strictly subcritical electric theorem.
-
-\section{Checks}
-
-Pole68.lean checks local pole independence, one-edge angle algebra, real determinants and phase cancellation. Residue68.lean proves the Lagrange isotropy for every number of distinct branch points, uniqueness from a half-set of evaluations, and real-part injectivity. Lifts68.lean proves the signed block determinant compression, cancellation of the reference choice, phase projection and the constant recursion. They import the previous collision and moment checks.
-
-spin68.py separately uses a finite Fourier approximation to the infinite square-lattice inverse, with antiperiodic frequencies in both directions. On a square of separation 64 it gave a four-point ratio $1.00000291$ to the same-class prediction calibrated from the two-point value, and a vanishing diagonal-neighbor amplitude up to numerical accuracy. These calculations are diagnostics. They do not establish the limit. The discrete analytic compactness, monomer estimate input, passage between measures and continuum field argument remain proofs in prose.
+\paragraph{Local phase check and formal arithmetic.}
+In dimer-face units choose the deterministic height offsets modulo
+one as $0,1/4,1/2,-1/4$ in a $2\times2$ period for the four
+classes. These are the offsets obtained by integrating the signed
+quarter-flow along adjacent oriented dual edges. Subtracting the
+deterministic increment leaves the matching indicator, and its
+half-charge sign is $(-1)^{n_j}$. Heights are referenced off the
+central face for the flip argument. The sign-majority identity on
+all sixteen neighbor sign patterns and the four integer residue
+identities (after writing each projected complex contribution as an
+integer pair multiplied by two) are independently checked in
+\texttt{EndpointLocal.lean} using Lean 4.37.0 at trust zero.
+The analytic correlation theorems and the probabilistic passage
+remain cited/written, not end-to-end formalized.
 
 \section{Integer translations of the charge}
 Write a charge as $s=k+t$ with $k\in\mathbb Z$ and $-1/2<t\le1/2$. With a common phase chosen at the reference face we have
@@ -279,13 +504,14 @@ $V_s(f)=\chi(f)^k V_t(f)$. Thus the limits already proved apply at the correspon
 
 For $0<|t|<1/2$ the leading limit survives precisely when $k$ is divisible by four. Indeed on separated boxes the deterministic factors average independently over the four classes. Each average is the sum of the four corresponding powers of the fourth roots of unity divided by four. If this vanishes even the second moment tends to zero after removal of the near part. The same argument at $t=0$ is a deterministic Riemann sum.
 
-At $t=1/2$ the two choices at a positive insertion in (8) carry exponents $k,k+1$ of $\chi$, and at a negative insertion the exponents are their negatives. For $k\equiv0\pmod4$ the subset $I=A$ survives. For $k\equiv3\pmod4$ its complement survives, with the same limiting kernel since $F_{A^c}=F_A$. In the other two cases the averaged field vanishes in the limit at this scale. All estimates for removing near collisions are unchanged since these multipliers have modulus one. This distinction concerns averaging across parities, not correlations of point values with an indefinitely fixed lattice parity.
+
+At $t=1/2$ the preceding local projection gives the ordinary averaged residues without using the earlier proposed determinant proof.
 
 \subsection*{Reproducible source identification}
 
 {\raggedright \texttt{Electric68.uniform} and \texttt{Electric68.remove} check the collision estimates from their inputs. \texttt{Twist68.isotropic}, \texttt{Twist68.compress} and \texttt{Twist68.project} verify the interpolation and determinant steps. \texttt{Parity68.selection} and \texttt{Parity68.lifts} check the character test. The discrete analytic estimates and convergence as distributions are proved or cited in the text.\par}
 
-The accompanying \texttt{Kenyon068.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+The accompanying \texttt{Kenyon068.zip} preserves the earlier Lean~4.37.0 project and dependency reports, and includes the standalone \texttt{EndpointLocal.lean} module with fresh independent trust-zero and kernel replay. The older pole-frame modules are preserved as historical supporting statements, not relied on to prove the endpoint here.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
@@ -296,6 +522,8 @@ The accompanying \texttt{Kenyon068.zip} contains the Lean~4.37.0 project, its de
 \bibitem{D} J. Dub\'edat, \emph{Dimers and analytic torsion I}, \href{https://arxiv.org/abs/1110.2808}{arXiv:1110.2808}.
 \bibitem{KPW} R. Kenyon, J. Propp and D. Wilson, \emph{Trees and matchings}, \href{https://arxiv.org/abs/math/9903025}{arXiv:math/9903025}.
 \bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129v1\#page=54}{Lectures on Dimers, \S{}12, item 1}.
+\bibitem{Boson} J. Dub\'edat, \emph{Exact bosonization of the Ising model}, \href{https://arxiv.org/abs/1112.4399}{arXiv:1112.4399}, Sections 2.4--2.5 and 3.2.
+\bibitem{CHIM} D. Chelkak, C. Hongler and K. Izyurov, \emph{Correlations of primary fields in the critical Ising model}, \href{https://arxiv.org/abs/2103.10263}{arXiv:2103.10263}, Lemma 5.28 and (1.8).
 \end{thebibliography}
 
 \normalsize
