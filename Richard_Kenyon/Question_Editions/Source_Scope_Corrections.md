@@ -92,19 +92,19 @@ Three-block counterexample refutes the proposed universal forecast; identity of 
 
 **Exact Dimer Counts on Three-Dimensional Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-154/kenyon-154.pdf) · [Lean package](kenyon-154/Kenyon154.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732758).
 
-Exact finite lattice dimer count algorithm; published lecture statistical-mechanical context also concerns thermodynamic asymptotics, which are not determined. Direct finite theorem on integer lattice enumeration; no asymptotic theorem.
+Exact finite lattice dimer count algorithm; source lecture's statistical-mechanical context concerns thermodynamic asymptotics, which are not determined. The finite enumeration question is completely addressed, not a bulk solution. Direct finite theorem on integer lattice enumeration; no asymptotic theorem.
 
 ## K155
 
 **Counting Lattice Trimers by a Finite Transfer.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-155/kenyon-155.pdf) · [Lean package](kenyon-155/Kenyon155.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732764).
 
-Exact finite lattice trimer count algorithm and written complexity result; thermodynamic free energy remains open. Direct finite theorem on lattice trimer counts; complexity result written separately.
+Exact finite lattice trimer count algorithm and written complexity result; source lecture's broader thermodynamic free energy remains open. Direct finite theorem on lattice trimer counts; complexity result written separately.
 
 ## K156
 
 **Monomer-Dimer Counts and Interpolation on Cubic-Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-156/kenyon-156.pdf) · [Lean package](kenyon-156/Kenyon156.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732767).
 
-Exact finite monomer-dimer count and interpolation; thermodynamic free energy remains open. Direct finite theorem on total counts and coefficients; interpolation/complexity in prose.
+Exact finite monomer-dimer count and interpolation; source lecture's broader thermodynamic free energy remains open. Direct finite theorem on total counts and coefficients; interpolation/complexity in prose.
 
 ## K219
 
@@ -218,7 +218,7 @@ Subcritical neutral-moment convergence and tightness for 0<|s|<1/2 in stated zer
 
 **Curvature and the probability of a cycle in a surface network.** [Source](https://arxiv.org/pdf/1001.4028v3#page=35) · [Revised paper](kenyon-072/kenyon-072.pdf) · [Lean](kenyon-072/Kenyon072.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732260).
 
-Sharp finite law total variation comparison conditioned on one cycle and given real angle lift; source open-ended probabilistic effects question receives concrete answer, not complete unconditioned or continuum characterization. Finite scalar comparison checked; geometry uses referenced parallel-transport formula.
+Sharp finite total variation comparison conditioned on one cycle and given real angle lift. The source's broad natural-connection probabilistic question receives a concrete answer, not a general unconditioned or continuum law. Finite scalar comparison and angle inequalities checked; geometry uses cited parallel transport, not the entire random-forest question.
 
 ## K082
 
@@ -309,3 +309,33 @@ KMSW §4.2 asks stronger uniform embedded-path convergence and a separate ordina
 **Algebraic relations among dimer and Ising energy correlations.** [Source](https://arxiv.org/pdf/1404.1354v2#page=2) · [Revised paper](kenyon-254/kenyon-254.pdf) · [Lean](kenyon-254/Kenyon254.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733303).
 
 Kenyon–Pemantle 1404.1354v2 p2 deliberately asks in what sense local identities exhaust relations. The fixed-graph toric support, universal dimer ideal with urban-renewal auxiliary charts, and Ising energy ideal via Pfaffian condensation answer the expressly stated algebraic interpretation. No assertion that physical Yang–Baxter moves suffice for arbitrary marked interior bonds. Supporting algebraic identities in the Lean archive; the full geometric and universal ideal construction is written.
+
+## K148
+
+**Gibbs laws, torus limits and coexistence in the periodic five-vertex model.** [Source](https://arxiv.org/pdf/2101.04195v3#page=4) · [Revised paper](kenyon-148/kenyon-148.pdf) · [Lean](kenyon-148/Kenyon148.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732736).
+
+Kenyon–Prause arXiv:2101.04195v3 §§2.1–2.2 asks existence, uniqueness and selection across fixed-winding/field ensembles. Independently checked Part I concrete answers include coordinate-side nonuniqueness, explicit smooth-field nonuniqueness, positive-diagonal equal mixture, approach to full occupancy and distinct full/one-vacancy limits above one, including a floor-sector nonconvergence counterexample. Parts II–VI retain proposed liquid/coexistence classification proofs; the largest-past gate strictness and determinant-response-entropy chain have not received complete independent review. Individual gate, finite comparison and algebraic supporting statements are verified. Long-range Gibbs uniqueness, contour selection and ensemble limit theorems are written candidate arguments, rather than end-to-end Lean.
+
+## K001
+
+**An exact minimum for square tilings of an integer rectangle.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-001/kenyon-001.pdf) · [Lean](kenyon-001/Kenyon001.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731785).
+
+The written square-minimality algorithm and original Kenyon tiling paper math/9411215 corroborate the mathematical problem; exact wording of archived Yale problem 1 was not directly retrievable. No concrete defect found in the checked written construction. Classify source alignment as pending, not as a false proof. Named Lean finite minimum/exact half-open geometry implications retained; source wording is distinct from formal proposition.
+
+## K003
+
+**A determinant criterion for signed ternary expansions.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-003/kenyon-003.pdf) · [Lean](kenyon-003/Kenyon003.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731893).
+
+The written signed ternary classification is consistent with the Matula algorithm credited in the primary Lagarias abstract; exact archived Yale item 3 not directly accessible. Pending exact-source confirmation only, not a detected defect. CompleteTernary.classification formally relates the test to all integer representations; the original target wording is not directly confirmed.
+
+## K004
+
+**Finiteness of equal-area triangulations of a fixed triangle.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-004/kenyon-004.pdf) · [Lean](kenyon-004/Kenyon004.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731905).
+
+Frolov arXiv:2311.05775v2 credits the archived Kenyon question and supports the fixed-area finiteness context, with the written augmentation addressing additional boundary vertices. Exact archived Yale item 4 was not directly retrievable. No concrete mathematical defect found. DissectionCount arithmetic/count inequalities and fixed geometric statements are supporting evidence; general valuation argument is written.
+
+## K214
+
+**Square Tilings and the Invariant of a Branched Torus Cover.** [Source](https://citeseerx.ist.psu.edu/document?doi=eec731c9882dcb80a2fb1dbe2073b85e3ed13753&repid=rep1&type=pdf#page=19) · [Revised paper](kenyon-214/kenyon-214.pdf) · [Lean](kenyon-214/Kenyon214.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733065).
+
+Two independent internal reviews support the written genus-three branched square-torus counterexample to the catalogued symmetry/nonnegativity sufficiency condition. The Kenyon original Section 5 end was not directly retrievable; E. Chien's MIT dissertation independently corroborates the higher-genus necessary J-invariant context, not the exact question wording. Source confirmation pending. Finite branch-pattern, phase, tensor and genus arithmetic supporting checks; geometric covering argument is written.
