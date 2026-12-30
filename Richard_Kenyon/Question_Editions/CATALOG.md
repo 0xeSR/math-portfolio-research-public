@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **229** | **29** |
+| **258** | **228** | **30** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -38,7 +38,7 @@
 | **K034** | Colored domino patterns on patches approaching a flat side | Complete resolution | [✅ Yes](kenyon-034/Kenyon034.zip) | [Paper](kenyon-034/kenyon-034.pdf) | [10.5281/zenodo.25732014](https://doi.org/10.5281/zenodo.25732014) |
 | **K035** | Why domino entropy equals the volume of an ideal pyramid | Complete resolution | [✅ Yes](kenyon-035/Kenyon035.zip) | [Paper](kenyon-035/kenyon-035.pdf) | [10.5281/zenodo.25732016](https://doi.org/10.5281/zenodo.25732016) |
 | **K036** | A uniform remainder for Temperleyan polygons by heat-trace comparison | Complete resolution | [✅ Yes](kenyon-036/Kenyon036.zip) | [Paper](kenyon-036/kenyon-036.pdf) | [10.5281/zenodo.25732022](https://doi.org/10.5281/zenodo.25732022) |
-| **K038** | Subdivision of slit increments and the interior Schwarzian variation | Complete resolution | [✅ Yes](kenyon-038/Kenyon038.zip) | [Paper](kenyon-038/kenyon-038.pdf) | [10.5281/zenodo.25732029](https://doi.org/10.5281/zenodo.25732029) |
+| **K038** | Subdivision of slit increments and the interior Schwarzian variation | Partial resolution (corrected fixed-index slit energy) | [Supporting statements](kenyon-038/Kenyon038.zip) · [Scope correction](Source_Scope_Corrections.md#k038) | [Revised paper](kenyon-038/kenyon-038.pdf) | [10.5281/zenodo.25732029](https://doi.org/10.5281/zenodo.25732029) (prior edition) |
 | **K042** | Three limiting partition sums for Fibonacci tori | Complete resolution | [✅ Yes](kenyon-042/Kenyon042.zip) | [Paper](kenyon-042/kenyon-042.pdf) | [10.5281/zenodo.25732040](https://doi.org/10.5281/zenodo.25732040) |
 | **K043** | Conditional loop counts and lengths at Fibonacci periods | Complete resolution | [✅ Yes](kenyon-043/Kenyon043.zip) | [Paper](kenyon-043/kenyon-043.pdf) | [10.5281/zenodo.25732042](https://doi.org/10.5281/zenodo.25732042) |
 | **K044** | The infimum of the critical path partition function | Complete resolution | [✅ Yes](kenyon-044/Kenyon044.zip) | [Paper](kenyon-044/kenyon-044.pdf) | [10.5281/zenodo.25732049](https://doi.org/10.5281/zenodo.25732049) |
@@ -117,7 +117,7 @@
 | **K134** | Scalar Exchange Tests for Multideterminantal Polynomials | Complete resolution | [✅ Yes](kenyon-134/Kenyon134.zip) | [Paper](kenyon-134/kenyon-134.pdf) | [10.5281/zenodo.25732648](https://doi.org/10.5281/zenodo.25732648) |
 | **K135** | Closed Critical Gauges for Laminar Bipartite Graphs | Complete resolution | [✅ Yes](kenyon-135/Kenyon135.zip) · [Update](kenyon-135/K135-Actual-Matching-Critical-Covers-Exact-Lean.zip) | [Paper](kenyon-135/kenyon-135.pdf) | [10.5281/zenodo.25732654](https://doi.org/10.5281/zenodo.25732654) |
 | **K136** | A Saturated Slice and a Nonsmooth Multinomial Limit Shape | Complete resolution | [✅ Yes](kenyon-136/Kenyon136.zip) | [Paper](kenyon-136/kenyon-136.pdf) | [10.5281/zenodo.25732661](https://doi.org/10.5281/zenodo.25732661) |
-| **K137** | Scaling Limits of Gaussian Multinomial Edge Fields | Partial resolution (specified Gaussian limits) | [Supporting statements](kenyon-137/Kenyon137.zip) · [Scope correction](Source_Scope_Corrections.md#k137) | [Revised paper](kenyon-137/kenyon-137.pdf) | [10.5281/zenodo.25732669](https://doi.org/10.5281/zenodo.25732669) (prior edition) |
+| **K137** | Scaling Limits of Gaussian Multinomial Edge Fields | Partial resolution (general regular periodic finite cells) | [Supporting statements](kenyon-137/Kenyon137.zip) · [Fresh supporting Lean](kenyon-137/K137_CellProjection_Fresh_Lean.zip) · [Scope correction](Source_Scope_Corrections.md#k137) | [Revised paper](kenyon-137/kenyon-137.pdf) | [10.5281/zenodo.25732669](https://doi.org/10.5281/zenodo.25732669) (prior edition) |
 | **K138** | Frozen corners at every finite multiplicity in the Aztec diamond | Complete resolution | [✅ Yes](kenyon-138/Kenyon138.zip) | [Paper](kenyon-138/kenyon-138.pdf) | [10.5281/zenodo.25732678](https://doi.org/10.5281/zenodo.25732678) |
 | **K139** | Velocities and Counts of Infinite Paths in Dimer Overlays | Complete resolution | [✅ Yes](kenyon-139/Kenyon139.zip) | [Paper](kenyon-139/kenyon-139.pdf) | [10.5281/zenodo.25732685](https://doi.org/10.5281/zenodo.25732685) |
 | **K140** | The Multinomial Square-Ice Limit | Complete resolution | [✅ Yes](kenyon-140/Kenyon140.zip) | [Paper](kenyon-140/kenyon-140.pdf) | [10.5281/zenodo.25732689](https://doi.org/10.5281/zenodo.25732689) |

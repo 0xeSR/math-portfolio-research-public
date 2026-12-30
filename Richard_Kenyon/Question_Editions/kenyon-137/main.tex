@@ -1,10 +1,8 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=27mm]{geometry}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{array,graphicx}
@@ -41,36 +39,11 @@ pdfsubject={Kenyon research questions, no. 137}}
 \date{}
 
 \begin{document}
-\begin{titlepage}
-\section*{K137: Scope correction}
-\textbf{Scaling Limits of Gaussian Multinomial Edge Fields}
-
-Sai Suhas Rangineeni
-
-This edition corrects the scope classification. It is a partial result toward the source question, not a complete resolution. The original mathematical text follows without alterations; the correction does not itself independently validate every written proof.
-
-\subsection*{Original source}
-Richard Kenyon and Catherine Wolfram, The multinomial dimer model, Section 10, Question 10.3, arXiv:2506.12171v3, PDF p. 66.
-
-\subsection*{Actual contribution}
-The manuscript identifies a continuum Gaussian field as weighted white noise projected off local constants and gradients, gives Fourier covariance on positive homogeneous tori, treats regular domains under explicit gradient-density hypotheses including a boundary-degenerate Aztec example, and gives an abstract quadratic-form convergence criterion.
-
-\subsection*{Remaining scope and limitation}
-The source asks for scaling limits of the Gaussian critical-edge processes generally. The spatial limit theorem here assumes one white and one black vertex per cell, constant weights or specific spatial convergence, lattice approximation and weighted-gradient density conditions. Uncontrolled cracks, microscopic degeneracies, arbitrary periodic multi-vertex cells and general irregular spatial sequences are not supplied. The abstract form criterion describes when a limit exists but does not identify all such limits. The specific continuum results remain contributions toward the source question.
-
-\subsection*{Formal verification}
-Scale137.separate, Scale137.pairwise, Scale137.frequency and Scale137.aztec check local elimination, Fourier covariance and the example tensor. The discrete Gaussian input and compactness, homogenization and Sobolev convergence are in prose, not a complete formalization of the principal stochastic limits.
-
-\href{https://arxiv.org/pdf/2506.12171v3\#page=66}{Primary source.}
-
-The earlier Lean sources and reports are retained unchanged. This edition updates their scope metadata; it does not claim a new replay. The following pages reproduce the prior manuscript for transparency.
-\end{titlepage}
-
 \maketitle
 
 \begin{abstract}
 
-The edge field at large multiplicity converges under the stated spatial hypotheses to weighted white noise projected off gradients and local constants. On tori we give every Fourier covariance. We include the boundary-degenerate Aztec diamond and a test criterion for nonuniform sequences.
+The edge field at large multiplicity converges under the stated spatial hypotheses to weighted white noise projected off gradients and local constants. On tori we give every Fourier covariance. We include the boundary-degenerate Aztec diamond and a test criterion for nonuniform sequences. The extension to arbitrary connected periodic finite cells uses an effective tensor computed by eliminating the local cell potentials, with a matching variational limit on regular spatial domains.
 
 \end{abstract}
 
@@ -78,7 +51,7 @@ The edge field at large multiplicity converges under the stated spatial hypothes
 
 Continuum limit of Gaussian edge fluctuations~\cite{QuestionSource}.
 
-Multiplicity tends to infinity at each fixed graph before spatial scaling. Elimination of the white-site multipliers leaves a quadratic energy of the black-site differences. Its limiting variational form specifies both the projection and the boundary condition. A separate compactness criterion treats sequences without a regular limiting energy.
+Multiplicity tends to infinity at each fixed graph before spatial scaling. The result covers arbitrary connected periodic finite cells with locally positive regular critical weights, but does not determine all possible limits for irregular or degenerating graph sequences. It is therefore a partial result toward the unrestricted source question. Elimination of the white-site multipliers leaves a quadratic energy of the black-site differences. Its limiting variational form specifies both the projection and the boundary condition. A separate compactness criterion treats sequences without a regular limiting energy.
 
 \section{Continuum limit of the edge field}
 
@@ -141,11 +114,124 @@ Indeed the quadratic forms are Gaussian variances by finite orthogonal projectio
 
 For a simple example showing why a macroscopic specification is needed, take two directions on a one-dimensional periodic chain, with offsets zero and one. At a constant test on the second direction the variance is $p(1-p)$ when its critical fraction is $p$. Alternating between $p=1/2$ and $p=1/4$ at successive sizes gives two different limits. The characterization and the regular-environment formula distinguish these situations.
 
+\section{Extension to arbitrary finite periodic cells}
+\setcounter{equation}{1}
+The one-white/one-black cell assumption above is unnecessary. We now give the full periodic-cell formula, including locally varying weights and regular outer boundaries. The order of limits is still the one in the source question: first take the fixed-graph large-multiplicity Gaussian field, and then take a spatial limit.
+
+Let a connected infinite bipartite graph have a free cofinite translation action of $\mathbb Z^d$. Assume finitely many vertex types $\mathcal V=\mathcal W\sqcup\mathcal B$ and finitely many edge types $\mathcal E$, directed white to black. The edge of type $e=(w_e,b_e,a_e)$ from cell $x$ runs from $(x,w_e)$ to $(x+a_e,b_e)$, with $a_e\in\mathbb Z^d$. All offsets are fixed. Multiple edges are allowed. Use unit coordinate covolume. Define the two fixed linear maps
+\[
+ D_0\chi=(\chi_{b_e}-\chi_{w_e})_{e\in\mathcal E},\qquad
+ A\xi=(a_e\cdot\xi)_{e\in\mathcal E}.
+\]
+For positive edge variances $p_e(X)$ let $W(X)=\operatorname{diag}(p_e(X))$ and let $P_X$ be the orthogonal projection in the inner product $\langle v,z\rangle_{W(X)}=v^{\mathsf T}W(X)z$ onto the orthogonal complement of $\operatorname{im}D_0$. Thus $P_X^2=P_X$ and $P_X^{\mathsf T}W(X)=W(X)P_X$. Set
+\[
+ C(X)=A^{\mathsf T}W(X)P_X A .
+\]
+At every positive-weight point this is a positive definite $d$-by-$d$ matrix. Indeed, $P_X A\xi=0$ would say $a_e\cdot\xi=\chi_{b_e}-\chi_{w_e}$ for every edge, for some cell potential $\chi$. Follow an arbitrary finite graph path from a fixed vertex type in cell $0$ to the same type in cell $e_i$. The sum of its signed offsets is $e_i$, whereas the cell potential differences telescope to zero. Such a path exists by connectedness of the infinite graph. Hence $\xi_i=0$ for each coordinate $i$.
+
+\begin{theorem}[Connected periodic finite cells]\label{thm:multicell}
+Consider either of the following spatial settings.
+\begin{enumerate}
+\item The graph on the $n$-torus has constant positive variances $p_e$ independent of $n$.
+\item $R\subset\mathbb R^d$ is a bounded connected Lipschitz domain. At scale $1/n$ use subsets of the periodic graph, such that all vertices and all edges in any compact interior cell region are eventually present. Write $R_\delta=\{X\in R:\operatorname{dist}(X,\partial R)\ge\delta\}$. Require $\lim_{\delta\downarrow0}\limsup_{n\to\infty} n^{-d}\#\{x:\text{some present edge starts in cell }x,\ x/n\notin R_\delta\}=0$; all cells lie within an $o(1)$ spatial neighborhood of $\overline R$. It suffices, for example, to use ordinary lattice approximations differing from the full interior graph only in a vanishing rescaled boundary layer. Edge variances $p_{n,e}(x)$ converge locally uniformly to continuous strictly positive $p_e(X)$ in $R$, and are uniformly bounded on all present edges. Absent or forced-zero edges have zero contribution in the boundary region. The stated local positivity and eventual presence hypotheses exclude forced-zero or missing edge types on compact interior regions for all sufficiently large $n$. Assume smooth functions on a neighborhood of $\overline R$ are dense in the seminorm
+$\left(\int_R (\nabla u)^{\mathsf T}C(X)\nabla u\,dX\right)^{1/2}$
+among locally $H^1$ functions of finite energy, modulo constants. This holds in particular when the limiting effective tensor is uniformly positive definite, by the ordinary density and Poincar\'e theorems on Lipschitz domains.
+\end{enumerate}
+Then for smooth edge tests $F=(F_e)_{e\in\mathcal E}$, the limiting variance of the normalized Gaussian field is
+\begin{equation}\label{eq:multicell}
+ \mathcal V(F)=\inf_u\int_R\|P_X(F(X)-A\nabla u(X))\|_{W(X)}^2\,dX .
+\end{equation}
+On the torus $R=\mathbb T^d$ the potential is periodic. On the region the potential has free boundary values; no winding or flux total is fixed beyond the specified vertex counts. Mixed covariances are obtained by polarization. For physical current tests $F=Af$ the expression is $\inf_u\int_R(f-\nabla u)^{\mathsf T}C(f-\nabla u)$. The same formula results if within-cell vertex positions are incorporated into the edge offsets, since their differences lie in $\operatorname{im}D_0$.
+
+On constant-weight tori the covariance at each nonzero fixed Fourier frequency $k\in\mathbb Z^d$ is the $W$-orthogonal projection onto the complement of
+\[
+ \operatorname{im}D_0+\operatorname{span}\{Ak\}
+\]
+as a quadratic form in edge-test coordinates. At frequency zero the projection is $P$. In physical-current coordinates its ordinary covariance matrix is
+\[
+ C-Ck(k^{\mathsf T}Ck)^{-1}k^{\mathsf T}C
+\]
+at $k\ne0$, and $C$ at zero. Fixing additional winding totals would alter the zero mode and is not included in this assertion.
+\end{theorem}
+
+\begin{proof}
+At fixed graph the conditional-normal covariance used above applies to any finite number of vertex types. Multiplying the white or black vertex constraint by minus one changes the two endpoint multiplier sum to an oriented difference, without changing the projected field. Write $\psi_v(x)$ for these signed potentials. For the field tested by
+$n^{-d/2}\sum_{x,e} F_e(x/n)Y_{x,e}$, the exact variance is
+\begin{equation}\label{eq:multi_discrete}
+ \mathcal V_n(F)=n^{-d}\inf_\psi\sum_{x,e}
+ p_{n,e}(x)\big|F_e(x/n)-[\psi_{b_e}(x+a_e)-\psi_{w_e}(x)]\big|^2 .
+\end{equation}
+The sum is over present edges, and the fixed-graph Gaussian field is considered after the large-multiplicity limit. All arguments below concern this finite quadratic form.
+
+\textit{Constant-weight torus.}
+The unitary discrete Fourier transform sends the oriented incidence in \eqref{eq:multi_discrete} to the block
+\[
+ (D_\theta\chi)_e=e^{i\theta\cdot a_e}\chi_{b_e}-\chi_{w_e},
+ \qquad \theta=2\pi k/n .
+\]
+The quotient graph on vertex types is connected, since the lifted graph is connected. Therefore $\ker D_0$ is the constant line. Choose a basis of a complement of this line in $\mathbb C^{\mathcal V}$. The images of these $|\mathcal V|-1$ basis vectors under $D_\theta$ converge to an independent basis of $\operatorname{im}D_0$. For fixed $k\ne0$, the extra vector
+\[
+ \frac{n}{2\pi i}D_{2\pi k/n}{\bf1}\longrightarrow Ak
+\]
+is independent modulo that range by the positivity argument for $C$. The rescaling does not change the span for any finite $n$. Consequently, for all sufficiently large $n$, the displayed vectors form a basis of the full range of $D_{2\pi k/n}$, and their limits form a basis of the claimed limiting subspace. The projection matrix in any such basis is given by its weighted Gram inverse; continuity of the inverse at the positive definite limiting Gram matrix proves convergence of the projections. At $k=0$ the matrix is exactly $D_0$.
+
+This shows the covariance convergence for every finite collection of Fourier modes. The unconstrained variance bound in \eqref{eq:multi_discrete} bounds errors in approximating smooth tests by Fourier polynomials. The limiting quadratic form is the infimum in \eqref{eq:multicell}: first minimize cellwise over $\chi$ to apply $P$, then minimize over periodic gradients. The physical-current covariance formula follows by minimizing the remaining positive quadratic form in its one scalar Fourier potential. The zero mode contains no periodic gradient.
+
+\textit{Variable weights and ordinary regions: upper bound.}
+For any smooth $u$ on a neighborhood of the closed region and any smooth compactly supported cell potential $\chi(X)$ take the trial discrete potentials
+$\psi_v(x)=nu(x/n)+\chi_v(x/n)$.
+Extend these functions smoothly over the vanishing exterior collar as needed. The discrete edge increment converges uniformly on the closed region to $a_e\cdot\nabla u+\chi_{b_e}-\chi_{w_e}$; in particular it stays uniformly bounded. The hypothesized bounded weights and vanishing normalized boundary-layer volume control the omitted collars. Riemann sums on compact interior regions give
+\[
+ \limsup_n\mathcal V_n(F)\le
+ \int_R\|F-A\nabla u-D_0\chi\|_{W(X)}^2\,dX .
+\]
+For fixed such $u$, choose the local least-squares minimizer $\chi_*(X)$ with the coordinate of a fixed anchor vertex type set to zero. It exists uniquely at every interior point because the connected quotient incidence has only constant kernel and the weights are positive. It is continuous on compact interior sets by the inverse weighted Gram formula. The contribution $D_0\chi_*$ is the $W(X)$-orthogonal projection of $F-A\nabla u$ onto $\operatorname{im}D_0$, hence its squared weighted norm is at most that of $F-A\nabla u$. Multiplying $\chi_*$ by an interior cutoff and then uniformly approximating on compact support by smooth functions gives the same infimum over smooth compactly supported $\chi$. Indeed the lost weighted norm on the outer collar tends to zero by this bound, and the approximation on a compact support has bounded weights. The resulting upper bound is the right-hand side of \eqref{eq:multicell} minimized over smooth $u$. For general locally $H^1$ finite-energy $u$, use the stated density assumption. The difference of the projected edge gradients has squared norm exactly the $C$-energy of the difference of gradients, so the infimum is unchanged.
+
+\textit{Lower bound and gauge.}
+Take a subsequence attaining the lower limit, with near-minimizing potentials in \eqref{eq:multi_discrete}. Their energies are bounded by testing zero potentials. On any compact interior subregion, uniform positivity of the finitely many local edge weights bounds the normalized sum of the squares of the unscaled edge increments by a constant, using
+$|\Delta\psi|^2\le2|F-\Delta\psi|^2+2|F|^2$.
+
+Fix an anchor vertex type $v_0$. By connectedness of the lifted graph, choose once and for all finite paths from $(0,v_0)$ to $(e_i,v_0)$ for each coordinate, and to $(0,v)$ for every vertex type $v$. Translate these paths to every cell in a compact interior region. For all sufficiently large $n$ all their edges lie in a slightly larger compact interior region and are present. Along a path, the potential difference is the sum of its signed edge increments. Squaring and applying Cauchy--Schwarz gives, after summing over translated paths, local bounds on
+\[
+ n^{-d}\sum_x|\psi_{v_0}(x+e_i)-\psi_{v_0}(x)|^2,
+ \qquad
+ n^{-d}\sum_x|\psi_v(x)-\psi_{v_0}(x)|^2 .
+\]
+The summation constant is independent of $n$: the finite fixed offsets of each chosen path give only a bounded multiplicity for each translated edge. Remove the common additive gauge by subtracting the mean of the raw anchor potential $\psi_{v_0}$ on one fixed interior cube from every raw potential $\psi_v$; then divide the raw anchor potential by $n$. Put
+\[
+ u_n(x)=\psi_{v_0}(x)/n,\qquad
+ \chi_{n,v}(x)=\psi_v(x)-\psi_{v_0}(x).
+\]
+The first bounds control the rescaled discrete coordinate gradients of $u_n$ in local $L^2$. Discrete Poincar\'e on cubes gives local $L^2$ bounds after normalization. To transport the bound from the fixed cube to any other interior compact set, cover it by finitely many interior cubes and connect their centers to the normalization cube by chains of overlapping interior cubes, possible because $R$ is open and connected. Differences of adjacent means are bounded by the $L^2$ oscillations on the overlaps. Piecewise affine interpolation on cubical simplices therefore gives a local weak $H^1$ limit $u$ along a diagonal subsequence. Piecewise constant interpolants converge to the same local weak limit, since their local $L^2$ difference from affine interpolants is bounded by the mesh times the gradient norm. The second bounds give local weak $L^2$ limits $\chi_v$ of the correctors, with $\chi_{v_0}=0$.
+
+For a fixed offset $a_e$, the discrete difference $n(u_n(x+a_e)-u_n(x))$ is bounded locally in $L^2$ by telescoping along a fixed coordinate path. Summation by parts against a smooth compactly supported test and the weak limit of $u_n$ identify its weak limit as $a_e\cdot\nabla u$. Similarly $\chi_{n,v}(x+a_e)$ has the same local weak limit as $\chi_{n,v}(x)$, by translating the smooth compactly supported test by $a_e/n$. Hence every edge increment converges weakly locally to $a_e\cdot\nabla u+\chi_{b_e}-\chi_{w_e}$. Local uniform weight convergence and weak lower semicontinuity give, by exhaustion,
+\[
+ \liminf_n\mathcal V_n(F)\ge
+ \int_R\|F-A\nabla u-D_0\chi\|_{W(X)}^2\,dX
+ \ge\int_R\|P_X(F-A\nabla u)\|_{W(X)}^2\,dX .
+\]
+Finite right-hand energy implies $u$ has finite $C$-energy, since $F$ has bounded weighted norm and $P_X$ is a contraction. Thus $u$ belongs to the admissible class. This completes the matching lower bound. There is no boundary constraint on $u$: the vertex constraints in the finite incidence leave all endpoint potentials free, and the recovery trial above samples arbitrary smooth potentials up to the boundary. This is precisely the natural no-through-current boundary condition in the projected field, interpreted weakly below.
+
+Finally both settings have convergence of all finite test covariances by polarization and hence of their centered Gaussian laws. On a fixed enclosing torus or box (extend by zero in the region case), the unprojected bound and the uniform number and weight of edges per cell give a uniform second-moment bound on each Fourier test of any fixed edge type. For every $s>d/2$ choose $d/2<s'<s$; summing the $(1+|k|^2)^{-s'}$-weighted bounds gives tightness in $H^{-s}$ by compact embedding. Smooth-test limits identify every subsequential law, proving distributional convergence in those negative Sobolev orders.
+\end{proof}
+
+
+\paragraph{A two-white, two-black example.}
+In dimension one take the four edge types $(w_1,b_1,0)$, $(w_2,b_1,0)$, $(w_2,b_2,0)$ and $(w_1,b_2,-1)$, with every variance equal to $1/2$. The infinite graph is an alternating chain and is connected. The orthogonal complement of $\operatorname{im}D_0$ is the span of $(1,-1,1,-1)$, because the row-by-vertex incidence has rank three and this vector has zero vertex divergence. Projecting the offset vector $(0,0,0,-1)$ gives one-quarter of this signed cycle vector, hence
+$C=\|(1/4)(1,-1,1,-1)\|_W^2=1/8$.
+This is the physical-current zero-mode variance per spatial cell. Every nonzero physical-current frequency has zero variance by the one-dimensional transverse projection formula. The example explicitly exhibits the cell elimination rather than treating the individual offsets as independent. A fresh Lean 4.37.0 check of this exact finite rational witness establishes the orthogonality to every cell-incidence column, the offset decomposition, and the weighted squared norm $1/8$ (\texttt{CellProjection.orthogonal\_to\_cell\_columns}, \texttt{CellProjection.offset\_decomposes}, \texttt{CellProjection.effective\_tensor}). The separate supplement contains the source and trust-zero and kernel-check receipts. This checks the finite example, not the general continuum theorem.
+
+\paragraph{Boundary condition and current interpretation.}
+The infimum in \eqref{eq:multicell} is the projection off the closure of the continuum gradient space in $L^2(C)$; this interpretation also covers a minimizing sequence when an actual potential need not attain the infimum. In the physical-current case the residual projected flux is $j=C(f-\nabla u)$ when a minimizer exists, and otherwise the same expression is defined from the projected limit of gradients. The normal equation is
+$\int_Rj\cdot\nabla v\,dX=0$ for every smooth $v$ up to the boundary (periodic in the torus case). In particular the divergence vanishes distributionally in the interior and the normal flux vanishes in the weak boundary sense. Boundedness of $C$ makes this integral continuous in the weighted energy norm. This is the correct free-boundary conclusion for fixed vertex constraints; it does not assert additional regularity of the flux.
+
+The multi-cell theorem covers arbitrary connected periodic finite cells, including spatially varying locally positive critical weights under the stated domain and density assumptions. Uncontrolled cracks, degenerate interior weights without compactness, and nonregular graph sequences may have other limits, as the previous abstract quadratic-form criterion indicates. The multi-cell extension is a written proof; the existing Lean checks of elementary projection, elimination and Fourier algebra do not establish the full convergence theorem.
+
 \subsection*{Reproducible source identification}
 
-{\raggedright \texttt{Scale137.separate}, \texttt{Scale137.pairwise} and \texttt{Scale137.frequency} verify local elimination and the Fourier calculation. \texttt{Scale137.aztec} checks the tensor of the example. The discrete Gaussian input and the compactness and Sobolev convergence arguments are in the text.\par}
+{\raggedright \texttt{Scale137.separate}, \texttt{Scale137.pairwise} and \texttt{Scale137.frequency} verify local elimination and the Fourier calculation. \texttt{Scale137.aztec} checks the tensor of the example. The discrete Gaussian input and the compactness and Sobolev convergence arguments are in the text. The new multivertex-cell extension, including the Bloch range limit, local correctors, continuum recovery and lower bound, is an written proof, not a fresh end-to-end Lean theorem.\par}
 
-The accompanying \texttt{Kenyon137.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+The accompanying \texttt{Kenyon137.zip} contains the original Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements. The separate \texttt{K137\_CellProjection\_Fresh\_Lean.zip} contains the newly checked finite rational example and its verification receipts. Neither archive establishes an end-to-end formal continuum limit.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}

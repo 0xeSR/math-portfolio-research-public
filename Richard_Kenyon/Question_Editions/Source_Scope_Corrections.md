@@ -174,9 +174,9 @@ Homogeneous-box five-vertex path ensemble with specified free/fixed endpoint pre
 
 ## K137
 
-**Scaling Limits of Gaussian Multinomial Edge Fields.** [Source](https://arxiv.org/pdf/2506.12171v3#page=66) · [Revised paper](kenyon-137/kenyon-137.pdf) · [Lean](kenyon-137/Kenyon137.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732669).
+**Scaling Limits of Gaussian Multinomial Edge Fields.** [Source](https://arxiv.org/pdf/2506.12171v3#page=66) · [Revised paper](kenyon-137/kenyon-137.pdf) · [Lean](kenyon-137/Kenyon137.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732669). · [Fresh supporting Lean](kenyon-137/K137_CellProjection_Fresh_Lean.zip).
 
-Gaussian critical-edge scaling under one-white/one-black per cell with positive or convergent weighted regular domain and gradient-density hypotheses; arbitrary periodic cells, uncontrolled cracks and irregular sequences remain open. Scale137 supporting local elimination, Fourier covariance and example tensor; discrete Gaussian inputs, compactness, homogenization and Sobolev convergence written.
+New written covariance and homogenization theorem removes one-white/one-black restriction, covers arbitrary connected finite periodic cells, locally positive regular-domain variances with gradient-density hypotheses and effective C=A^T W P A. Arbitrary irregular or degenerate graph sequences not classified. Fresh Lean 4.37 trust-zero and separate kernel replay verify exact finite four-edge incidence witness: orthogonality, offset decomposition and tensor C=1/8. General real/stochastic continuum theorem written; old supporting sources preserved.
 
 ## K111
 
@@ -195,3 +195,9 @@ Sharp optima for stated two-move menu and prefactor conventions; wider transvers
 **Extremal blue facets in a quadratic five-vertex example.** [Source](https://arxiv.org/pdf/1812.11934v3#page=29) · [Revised paper](kenyon-203/kenyon-203.pdf) · [Lean](kenyon-203/Kenyon203.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733002).
 
 Exact linear forced blue facet and parabolic largest possible blue facet for neutral variational continuations of same outer trace; actual microscopic probabilistic selected blue-white boundary remains unresolved. Supporting red characteristic and gap estimates; microscopic selection is not formalized.
+
+## K038
+
+**Subdivision of slit increments and the interior Schwarzian variation.** [Source](https://arxiv.org/pdf/math-ph/0011042v1#page=34) · [Revised paper](kenyon-038/kenyon-038.pdf) · [Lean](kenyon-038/Kenyon038.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732029).
+
+Printed fixed-index precision fails under common physical cutoff. New exact logarithmic fixed-index limits for straight-edge and concave-corner starts in polygons and separate interior Schwarzian variation. Broader terminal and uniform corrected estimates, determinant asymptotic not settled. Checked algebraic subdivision, uniqueness and Schwarzian statements; analytic conformal energy computation written, not fully formalized.

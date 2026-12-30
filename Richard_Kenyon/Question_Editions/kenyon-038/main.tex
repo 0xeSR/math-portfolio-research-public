@@ -40,16 +40,26 @@ pdfsubject={Kenyon research questions, no. 38}}
 \author{Sai Suhas Rangineeni}
 \date{}
 
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\labelitemii}{\ensuremath{\circ}}
+\DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\DeclareFontShape{T1}{lmr}{b}{n}{<->ec-lmbx10}{}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+\DeclareFontShape{OT1}{lmr}{b}{n}{<->rm-lmbx10}{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 
-With a common physical cutoff, the starting-edge estimate of Kenyon's Lemma~7 is incompatible with subdivision at fixed index. We prove a necessary logarithmic profile and derive the interior Schwarzian coefficient from the infinitesimal conformal map.
+With a common physical cutoff, the starting-edge estimate of Kenyon's Lemma~7 is incompatible with subdivision at fixed index. We establish the exact logarithmic fixed-index profiles at straight-edge and concave-corner starts in bounded polygons, and derive the interior Schwarzian coefficient from the infinitesimal conformal map.
 
 \end{abstract}
 
 \section*{Question and result}
+
+\paragraph{Scope.} The original question asks for a more natural proof of Lemma 7. Its printed fixed-index endpoint precision fails, as seen both directly from source equation (33) and from subdivision with the physical cutoff. Here we prove the logarithmic fixed-index profile in the straight-edge half-plane model and arbitrary rectilinear polygons at straight-edge and concave-corner starts, and a separate intrinsic differential formula under the stated differentiable conformal-family assumptions. We do not assert full uniform estimates across all starting and ending configurations or that the determinant asymptotic is false. The Lean project checks the algebraic subdivision, uniqueness and Schwarzian statements, not the analytic conformal energy computation.
 
 Can one give an intrinsic proof of the slit-energy increment formula of Lemma~7?~\cite{QuestionSource}
 
@@ -72,13 +82,247 @@ In Kenyon's boundary expression for normalized energy use the conjugate $-2\log|
 
 A step of length $2\epsilon$ yields the interior coefficient. Variation38.lean checks the jet identities, sum and model log estimate. The differentiable conformal family, reflection and boundary energy formula in this separate interior calculation are analytic inputs.
 
+\section{Exact fixed-index profile for the straight-edge model}
+The source's own equation (33) in Section~5.3.1 contains the
+logarithmic starting-edge term. Its following sentence replaces a
+finite logarithmic increment by its derivative, which is not valid
+with vanishing error at fixed index. We give a direct scaling proof
+of the finite increment for that model, without needing a
+Schwarz--Christoffel variation.
+
+Let $D_q=\{\Re z>0\}\setminus[0,q]$, $q>0$, and let $h_q$ be
+the bounded harmonic function of Section~5.3.1: zero on the imaginary
+axis, $1$ on the upper side of the slit and $-1$ on its lower side.
+It vanishes at infinity. Let $E_\delta(q)$ be its Dirichlet energy
+after excluding Euclidean disks of radius $\delta$ about the slit tip
+and start. The two sectors at the latter point are separate local
+boundary corners. Uniqueness of this bounded Dirichlet solution gives
+$h_q(z)=h_1(z/q)$, and scale invariance of energy in two dimensions
+therefore gives the exact identity
+\[
+E_\delta(q)=E_{\delta/q}(1).
+\]
+
+At each of the three corners for $q=1$, the local angle is $\omega$
+and the boundary jump is $J$. Subtract the angular harmonic function
+$J\theta/\omega$ plus a constant. The remainder has zero boundary
+values along the two rays and is bounded. The conformal coordinate
+$z^{\pi/\omega}$ and odd reflection across its straight boundary
+show that its gradient is $O(r^{\pi/\omega-1})$. Both the
+cross-energy with the angular function (of gradient magnitude
+$|J|/(\omega r)$) and the remainder's squared energy are integrable
+near the corner. The angular energy from radius $\delta$ to a fixed
+small radius is $(J^2/\omega)\log(1/\delta)$ plus a constant.
+At infinity inversion carries the domain near that point to a
+straight boundary with zero values on both sides, so reflection gives
+finite energy there. Hence
+\[
+E_\delta(1)=\frac6\pi\log(1/\delta)+C+o(1).
+\]
+Indeed the slit tip contributes $2^2/(2\pi)=2/\pi$, and each
+start sector contributes $1^2/(\pi/2)=2/\pi$. In particular, for
+fixed $j\ge3$, at physical slit lengths $2(j-2)\epsilon$ and
+$2(j-1)\epsilon$, with $\delta/\epsilon\to0$,
+\[
+\lim_{\epsilon\to0}
+\bigl(E_\delta(2(j-1)\epsilon)-E_\delta(2(j-2)\epsilon)\bigr)
+ =\frac6\pi\log\frac{j-1}{j-2}.
+\]
+This is the indexing of $U_{j-1},U_j$ on page 11 of the source.
+For $j\ge3$ the discrepancy from $6/(\pi j)$ is strictly positive
+and bounded above by $12/(\pi j(j-2))$, since
+$1/(j-1)\le \log(1+1/(j-2))\le 1/(j-2)$. It is summable in
+$j$ but does not vanish at fixed index. This proof establishes
+the exact straight-edge model limit; a uniform endpoint estimate
+in arbitrary polygons needs an additional argument comparing their
+renormalized energies to this model. The original determinant
+asymptotic is not contradicted by this summable discrepancy.
+
+\section{Straight-edge fixed-index profile in a bounded polygon}
+The same limit holds for a fixed bounded rectilinear polygon $U$
+when the slit starts in the interior of a straight boundary edge,
+perpendicularly to it, and remains sufficiently short. We use the
+limiting harmonic height boundary data of the source, with its
+fixed basepoint away from the start. After subtracting the constant
+on the starting edge, the two slit sides have boundary values $1$
+and $-1$ in the convention of Section~5.3.1, and the original
+boundary values remain unchanged. We establish the local-to-global
+comparison of the previous section under those hypotheses.
+
+Write the start as $0$ and rotate coordinates so that the original
+domain agrees with the right half-plane inside a disk of radius
+$R>0$. Let $u_q$ be the actual harmonic height on
+$U\setminus[0,q]$, with the edge constant subtracted, and $H_q$
+the half-plane slit function from the preceding section. Write
+$d_q=u_q-H_q$ on the local half-disk with slit removed.
+The heights are uniformly bounded by the maximum principle.
+The function $d_q$ vanishes on the straight wall and both slit
+sides. The harmonic measure of the outer semicircle in the
+\emph{unslit} half-disk is an upper barrier for $|d_q|$ times a
+uniform constant: it has boundary value one on that semicircle
+and is nonnegative on the slit. It is zero on the straight wall
+and is analytic after odd reflection near $0$. Thus
+\[
+ |d_q(z)|\le C|z|\qquad (|z|<R/2).
+\]
+All constants here may depend on the fixed polygon and local
+radius, not on $q$ or the physical cutoff.
+
+Fix $0<\rho<R/4$ and take $q<\rho/8$. In the annular region
+$2q\le|z|\le\rho$ the bound just obtained, interior gradient
+estimates at radius comparable to $|z|$, and odd reflection
+across the straight wall when needed give
+$|\nabla d_q(z)|\le C$. The model satisfies
+$|\nabla H_q(z)|\le Cq/|z|^2$ there: invert around infinity for
+$H_1$ and reflect using its zero boundary value. Consequently
+\[
+ \int_{2q\le|z|\le\rho}
+    |\nabla H_q|\,|\nabla d_q|\,dA
+       \le Cq\log(\rho/q),\qquad
+ \int_{2q\le|z|\le\rho}|\nabla d_q|^2\,dA\le C\rho^2.
+\]
+In the inner region $|z|\le 2q$, rescale by $q$. The difference
+$\widetilde d_q(w)=d_q(qw)$ is bounded by $Cq$ throughout a
+fixed enlargement of the unit slit neighborhood, with zero values
+on the wall and slit. The same wedge-reflection estimates as above
+bound its gradient near each corner by
+$Cq r^{\pi/\omega-1}$ in scaled coordinates. Away from the
+corners, reflection along each straight boundary side and local
+gradient estimates give $Cq$. The model gradient near each
+corner is $O(r^{-1})$. Hence the cross-energy integral in the
+inner region is $O(q)$ and the squared-gradient integral for
+the difference is $O(q^2)$, uniformly after excluding any
+smaller corner neighborhoods. These estimates prove
+\[
+ \left|\int_{U_q\cap B_\rho\atop\text{outside cutoff disks}}
+       |\nabla u_q|^2-
+       \int_{D_q\cap B_\rho\atop\text{outside cutoff disks}}
+       |\nabla H_q|^2\right|
+ \le C\bigl(\rho^2+q+q\log(\rho/q)\bigr).
+\]
+Here $U_q=U\setminus[0,q]$ and the local domains and cutoff
+disks coincide exactly.
+
+It remains to compare the energies outside $B_\rho$. Let $u_0$
+be the original harmonic height with the edge constant subtracted.
+The function $u_q-u_0$ is uniformly bounded, harmonic in $U_q$,
+zero on the unchanged boundary and bounded on the slit.
+A logarithmic barrier on $U_q\setminus B_{2q}$ is
+\[
+ M\frac{\log(R_*/|z|)}{\log(R_*/(2q))},
+\]
+where $R_*>\sup_{z\in U}|z|$ and $M$ is a common bound for
+$|u_q-u_0|$. The maximum principle on this punctured polygon
+gives the barrier for the absolute difference, and it tends to
+zero uniformly on $|z|\ge\rho/2$. Away from corners,
+interior and straight-side reflection estimates then give
+uniform convergence of the gradients on $|z|\ge\rho$.
+At every unchanged corner (including any fixed boundary jump
+point), the difference has zero values on both incident sides:
+its gradient is bounded by
+$\eta_q r^{\pi/\omega-1}$ with $\eta_q\to0$ by wedge
+reflection at a fixed local radius. The original height's gradient
+is $O(r^{-1}+r^{\pi/\omega-1})$ there, by subtracting the
+angular jump profile. The cross-energy and squared-energy of their
+difference are integrable and tend to zero, uniformly over
+physical cutoff disks. This proves convergence of the energy
+difference outside the start neighborhood even when $\delta$
+tends to zero with $q$.
+
+Take any $q_1,q_2\to0$ with $q_2/q_1=\lambda>0$ fixed and
+$\delta/\min(q_1,q_2)\to0$. The difference of the two
+actual local energies differs from that of the two model energies
+by at most $C\rho^2+o(1)$ for fixed $\rho$. The model energy
+outside $B_\rho$ is $O((q/\rho)^2)$ by its gradient decay, so
+it can be restored at vanishing cost. The actual outside
+energy difference vanishes as just proved. Sending $q_1\to0$,
+then $\rho\to0$, and using the model scaling gives
+\[
+ \boxed{\lim\left(E_\delta(u_{q_2})-E_\delta(u_{q_1})\right)
+      =\frac6\pi\log\lambda.}
+\]
+This derives the exact fixed-index polygonal straight-edge
+increment for the physical slit lengths of the source. It does
+not establish the full uniform endpoint estimates for a cut
+starting or ending at a concave corner or finishing at an edge.
+
+\section{Concave-corner starting model and polygon}
+The same comparison also gives the fixed-index limit at a
+concave corner in the orientation of source Section~5.3.2.
+Let $W=\{x>0\text{ or }y>0\}$, a wedge of angle $3\pi/2$,
+and remove $[0,q]$. Before the slit, take the boundary values
+$1$ on the negative real ray and $0$ on the negative imaginary
+ray, and the angular interpolation $H_0$ in the wedge. After
+the slit, the two slit sides have values $1$ (upper) and $-1$
+(lower), by the boundary turning-height convention. Denote the
+bounded harmonic solution by $H_q$. Scaling gives
+$H_q(z)=H_1(z/q)$; $H_0$ is scale invariant.
+
+The initial corner has angular energy coefficient
+$1^2/(3\pi/2)=2/(3\pi)$. The new tip contributes
+$2^2/(2\pi)=2/\pi$, and the lower start sector of angle
+$\pi/2$ contributes $1^2/(\pi/2)=2/\pi$; the upper start
+sector of angle $\pi$ has no jump. Thus the post-slit
+coefficient is $4/\pi$. In both cases the corner remainder
+has integrable cross-energy and squared-energy by the
+wedge-reflection argument above.
+
+At infinity $H_1-H_0$ has zero values on the two rays and
+is bounded. Inversion followed by the wedge power $z^{2/3}$
+and odd reflection give
+$H_1-H_0=O(r^{-2/3})$ and
+$\nabla(H_1-H_0)=O(r^{-5/3})$. Therefore the model energy
+difference is convergent at infinity (even though the two
+individual angular energies there diverge). With a common
+inner cutoff, its limit as $\delta/q\to0$ is
+\[
+ D_\delta(q)=\frac{10}{3\pi}\log(q/\delta)+C+o(1).
+\]
+Here the model difference $D_\delta(q)$ subtracts the
+pre-slit wedge energy from the post-slit energy inside an
+increasing outer circle, then lets that radius tend to infinity.
+The displayed identity follows from scale invariance and the
+difference of local corner coefficients. It gives exactly the
+logarithm in the source's equation (34), credited there.
+
+For a bounded polygon agreeing with this wedge locally, compare the
+actual height after the slit with $H_q$. Their difference is zero
+on the local walls and slit, bounded by a constant times the
+harmonic measure of the outer arc of an unslit wedge segment.
+The wedge power shows that it is $O(r^{2/3})$ uniformly near the
+start. On $2q\le r\le\rho$ its gradient is $O(r^{-1/3})$
+by reflection/interior estimates, while
+$\nabla H_q=O(1/r)$ by scaling and the asymptotics at infinity.
+Their cross-energy in this annulus is $O(\rho^{2/3})$,
+and its own energy is $O(\rho^{4/3})$. In the inner region
+scale by $q$ and use the corner wedge estimates exactly as
+above, now with amplitude $O(q^{2/3})$: the cross-energy
+is $O(q^{2/3})$ and its own energy is $O(q^{4/3})$, uniformly
+in the cutoff. The unslit baseline comparison has the same
+local estimates. Outside $B_\rho$ the earlier logarithmic
+barrier and unchanged-corner comparison apply verbatim.
+The model difference outside radius $\rho$ tends to zero by
+the decay estimates at infinity after scaling.
+Consequently, for fixed $\lambda=q_2/q_1>0$,
+$q_1\to0$ and $\delta/\min(q_1,q_2)\to0$,
+\[
+ \boxed{\lim(E_\delta(u_{q_2})-E_\delta(u_{q_1}))
+       =\frac{10}{3\pi}\log\lambda.}
+\]
+In particular for source index $j\ge3$ the exact fixed-index
+increment is $\frac{10}{3\pi}\log((j-1)/(j-2))$, rather than
+the derivative $10/(3\pi j)$ with vanishing fixed-index error.
+This treats both starting geometries of Section~5.3; it does not
+supply the uniform intermediate-size error estimate or the
+terminal-cut estimates.
+
 \subsection{The only candidate compatible with subdivision}
 
 Suppose limiting increments $a_n$, for a step from length $n$ to $n+1$ in common units, satisfy $a_n=a_{2n}+a_{2n+1}$ for every $n\ge1$ and $na_n\to c$. Then necessarily
 \[
 a_n=c\log(1+1/n).
 \]
-In the numbering of the earlier obstruction the index is $n=j-2$. Thus the only possible consistent profile with this asymptotic is $c\log((j-1)/(j-2))$ for $j\ge3$. This identifies a candidate if the fixed-index limits exist. It does not prove their existence.
+In the numbering of the earlier obstruction the index is $n=j-2$. Thus the only possible consistent profile with this asymptotic is $c\log((j-1)/(j-2))$ for $j\ge3$. This subdivision argument alone identifies the candidate but does not prove existence. The preceding sections establish existence at a straight-edge or concave-corner start.
 
 \textbf{Proof.} The comparison sequence $b_n=\log(1+1/n)$ is positive, has the same subdivision identity and satisfies $nb_n\to1$. Thus for all sufficiently large $m$ we have $|a_m-cb_m|\le\varepsilon b_m$. The two children of a parent satisfying this estimate force it at the parent by addition. Iterating back to any fixed $n$ and taking $\varepsilon$ to zero proves the claim.
 
