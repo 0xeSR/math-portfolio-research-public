@@ -1,10 +1,10 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
+
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=27mm]{geometry}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{array,graphicx}
@@ -38,7 +38,7 @@ pdfsubject={Kenyon research questions, no. 157}}
 
 \begin{abstract}
 
-The graph diameter after gluing two independent uniform triangulations of an $n$-gon has exponent $1/d_{\sqrt2}>1/4$ in probability and in every fixed positive moment norm. We also obtain the expected diameter exponent for a time interval of the mated-CRT map at $\gamma=\sqrt2$.
+The graph diameter after gluing two independent uniform triangulations of an $n$-gon has exponent $1/d_{\sqrt2}>1/4$ in probability and in every fixed positive moment norm. We give an alternative route to the expected diameter exponent for a time interval of the mated-CRT map at $\gamma=\sqrt2$, whose equality with $1/d_{\sqrt2}$ is already established by earlier work. Our transfer concerns the distinct model of two uniform polygon triangulations.
 
 \end{abstract}
 
@@ -47,6 +47,8 @@ The graph diameter after gluing two independent uniform triangulations of an $n$
 What is the typical or expected graph diameter after gluing two independent uniform triangulations of an n-gon along their boundaries?~\cite{QuestionSource}
 
 A pair of tree walks encodes the primal chords. For the upper bound, excursions of one Brownian coordinate bypass the times identified with the exterior by the other. A block estimate then upgrades control of finitely many locations to bounds on arbitrarily high moments. Running minima give the lower bound even when paths may use the rest of the polygon.
+
+\textbf{Prior work and scope.} The induced-interval distance exponent at $\gamma=\sqrt2$ is not a new resolution of the mated-CRT distance conjecture. Gwynne and Pfeffer~\cite[Theorem 3.1 and the one-sided mated-CRT comparison]{GP}, together with the coupling of Gwynne, Holden and Sun~\cite{GHS}, already yield this exponent; their finite spanning-tree-weighted maps are not the two independent uniform polygon triangulations considered in Theorem~1. We retain a direct alternative interval estimate to make the particular conditioned Catalan-walk transfer explicit. No priority claim is made for the underlying LQG exponent, and the formal verification is of the supporting finite statements, not the full Brownian/continuum argument.
 
 \section{Statement}
 Let $D_n$ be the graph diameter of the sphere triangulation obtained by identifying the boundaries of two independent uniform triangulations of a labelled $n$-gon having no internal vertices. Parallel edges do not affect distance. We answer both the typical and the expected diameter alternatives in Kenyon's question \cite[Problem 5, p.~2131]{K}.
@@ -191,7 +193,7 @@ Bounding a sum of three nonnegative terms by three times their maximum yields
 Choose $C\ge 2\cdot3^p$ to cover all smaller exceptional sizes. By induction $H\le C\lceil m/K\rceil^L\le C(2m/K)^L$. The choice of $K$ bounds each of the two terms by $Cm^L/2$, proving the proposition.
 \end{proof}
 
-For the induced mated-CRT graph, the first cell at time mesh $1/m$ contains the origin. A cell at a fixed interior time, say $1/2$, stays outside a sufficiently small fixed disk about the origin except with arbitrarily small limiting probability, by uniqueness of the preimage of zero. The lower cell-distance estimate therefore gives the matching lower bound $m^{a_*-\zeta}$ in probability. Taking $p\to\infty$ with $L=\lfloor pa_*\rfloor+1$ in Proposition~\ref{prop:mom} and using monotonicity of moment norms shows that the induced-interval exponent $\chi$ of \cite[Theorem 1.12]{DIST} equals $1/d_{\sqrt2}$ at this parameter. This establishes the $\gamma=\sqrt2$ case of the equality in \cite[Conjecture 1.13]{DIST}.
+For the induced mated-CRT graph, the first cell at time mesh $1/m$ contains the origin. A cell at a fixed interior time, say $1/2$, stays outside a sufficiently small fixed disk about the origin except with arbitrarily small limiting probability, by uniqueness of the preimage of zero. The lower cell-distance estimate therefore gives the matching lower bound $m^{a_*-\zeta}$ in probability. Taking $p\to\infty$ with $L=\lfloor pa_*\rfloor+1$ in Proposition~\ref{prop:mom} and using monotonicity of moment norms shows that the induced-interval exponent $\chi$ of \cite[Theorem 1.12]{DIST} equals $1/d_{\sqrt2}$ at this parameter. This gives an alternative direct derivation of the $\gamma=\sqrt2$ equality in \cite[Conjecture 1.13]{DIST}, already obtained from Gwynne--Pfeffer~\cite{GP} and the strong coupling of \cite{GHS}.
 
 \subsection{Transfer to the finite polygon}
 For the two independent walks the event that both first hit $-1$ at time $N$ has probability at least $cN^{-3}$ by the ballot computation above. On this event the graph on $1,\ldots,N$ has exactly the chord rule of the two polygons restricted to those vertices. Restoring vertex zero increases the diameter by at most one, since it is adjacent to $1$. Thus $D_n\le X_N$ on the conditioning event. For $p,L$ as in Proposition~\ref{prop:mom},
@@ -210,7 +212,7 @@ Transfer by the same bounded density estimate. Every path from the center to a v
 
 \subsection*{Reproducible source identification}
 
-{\raggedright \texttt{PolygonMating.subtree} and \texttt{PolygonMating.leavingRight} check chord and exit tests. \texttt{Bypass157.bypass} and \texttt{Bypass157.collapse} prove the excursion and finite replacement lemmas. \texttt{Block157.runner}, \texttt{Block157.rare}, \texttt{Block157.all\_sizes} and \texttt{Transfer157.powers} check the moment recursion and conditioning estimates. The Brownian, geometric and probabilistic inputs are justified in the text. The enumeration checks all 23713 triangulations through twelve vertices.\par}
+{\raggedright \texttt{PolygonMating.subtree} and \texttt{PolygonMating.leavingRight} check chord and exit tests. \texttt{Bypass157.bypass} and \texttt{Bypass157.collapse} prove the excursion and finite replacement lemmas. \texttt{Block157.runner}, \texttt{Block157.rare}, \texttt{Block157.all\_sizes} and \texttt{Transfer157.powers} check the moment recursion and conditioning estimates. The Brownian, geometric and probabilistic inputs are justified in the text and cited sources, not formalized end-to-end in Lean. The enumeration checks all 23713 triangulations through twelve vertices.\par}
 
 The accompanying \texttt{Kenyon157.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
 
@@ -224,6 +226,7 @@ The accompanying \texttt{Kenyon157.zip} contains the Lean~4.37.0 project, its de
 \bibitem{DMS} B. Duplantier, J. Miller and S. Sheffield, Liouville quantum gravity as a mating of trees, \href{https://arxiv.org/abs/1409.7055}{arXiv:1409.7055}.
 \bibitem{DG} J. Ding and E. Gwynne, The fractal dimension of Liouville quantum gravity: universality, monotonicity, and bounds, \href{https://arxiv.org/abs/1807.01072}{arXiv:1807.01072}.
 \bibitem{DIST} E.~Gwynne, N.~Holden and X.~Sun, \href{https://arxiv.org/abs/1606.01214}{\emph{A distance exponent for Liouville quantum gravity}}, Theorem 1.12 and Conjecture 1.13.
+\bibitem{GP} E.~Gwynne and J.~Pfeffer, External diffusion limited aggregation on a spanning-tree-weighted random planar map, \href{https://arxiv.org/abs/1901.06860}{arXiv:1901.06860}, Theorem~3.1 and Sections~4--7.
 \bibitem{QuestionSource} Richard Kenyon, \href{https://publications.mfo.de/bitstream/handle/mfo/3305/OWR_2012_34.pdf?isAllowed=y&sequence=1\#page=55}{Discrete Differential Geometry, 2012, Open problem session, Problem 5, attributed to Rick Kenyon}.
 \end{thebibliography}
 
