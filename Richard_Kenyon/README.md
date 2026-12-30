@@ -16,7 +16,7 @@
 
 270 complete written answers or internally reviewed proof candidates, including 66 credited literature notes; 45 partial or scope-limited answers; 4 awaiting exact original-source confirmation (K001, K003, K004, K214). All 319 catalog IDs accounted for. Internal AI-assisted review is not independent specialist peer review, and the archived Lean declarations do not in general formalize the entire source question. The separately held open questions and supporting papers are not included in these manuscript totals. *Lean verified* links to checked formal statements; see the verification index for exact theorem coverage.
 
-**Publication coverage:** 319 distinct public DOI records: 201 written-result/exact-method research preprints, 66 attributed literature-derived notes and 45 partial research notes and 4 source-confirmation-pending manuscripts. 0 manuscripts remain unpublished. Publication does not imply full principal-proof Lean verification; see the formal-scope registers. [R118](R118/README.md) is covered by K010/K011 and not counted again.
+**Publication coverage:** 319 distinct public DOI records: 204 written-result/exact-method research preprints, 66 attributed literature-derived notes and 45 partial research notes and 4 source-confirmation-pending manuscripts. 0 manuscripts remain unpublished. Publication does not imply full principal-proof Lean verification; see the formal-scope registers. [R118](R118/README.md) is covered by K010/K011 and not counted again.
 
 [Scope correction for Kenyon–Winkler polymer questions K063 and K064](Question_Editions/Polymer_Questions_Correction.md). Both are partial research notes, not complete answers.
 

@@ -8,7 +8,7 @@ Open [index.html](index.html) in a browser after extracting the collection. Sear
 
 [GitHub table](CATALOG.md) · [Zenodo register](ZENODO_REGISTER.csv) · [Additional scope corrections](Source_Scope_Corrections.md)
 
-**Zenodo publication:** 258 individual records published (159 written-result/exact-method papers, 49 explicitly attributed literature notes and 43 partial research notes and 4 source-confirmation-pending manuscripts). Partial or source-confirmation-pending entries: K001, K003, K004, K020, K021, K023, K024, K038, K053, K057, K063, K064, K068, K069, K072, K081, K082, K086, K089, K090, K092, K110, K111, K113, K114, K115, K116, K120, K126, K137, K147, K148, K154, K155, K156, K159, K181, K191, K203, K214, K218, K219, K220, K221, K222, K223, K239, K251, K263, K264. [Scope correction for K063/K064](Polymer_Questions_Correction.md). See the [Zenodo register](ZENODO_REGISTER.csv).
+**Zenodo publication:** 258 individual records published (162 written-result/exact-method papers, 49 explicitly attributed literature notes and 43 partial research notes and 4 source-confirmation-pending manuscripts). Partial or source-confirmation-pending entries: K001, K003, K004, K020, K021, K023, K024, K053, K057, K063, K064, K068, K069, K081, K082, K086, K089, K090, K092, K110, K111, K113, K114, K115, K116, K120, K126, K137, K147, K148, K154, K155, K156, K159, K181, K191, K203, K214, K218, K219, K220, K221, K222, K223, K239, K251, K263. [Scope correction for K063/K064](Polymer_Questions_Correction.md). See the [Zenodo register](ZENODO_REGISTER.csv).
 
 
 
