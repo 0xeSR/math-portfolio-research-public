@@ -3,7 +3,7 @@
 | Question | Answer |
 |---|---|
 | Thoughts on globally rigid tensegrities (2009), Question 3: which two edges can be the only struts? | Exactly those with a condition on two pairs of disjoint paths |
-| Question 4: can the edges of any triangle be the only struts? | Yes, always. But edge splittings that keep the triangle do not always reach it |
+| Question 4: can the edges of any triangle be the only struts? | Yes, always. But sign-preserving edge additions/splittings with strict planar equilibrium cannot always reach it, even allowing temporary triangle removal |
 | arXiv 2409.09465, Question 4.2: a strictly convex realisation of the braced octagon that is not globally rigid? | Yes, with integer coordinates |
 | Question 4.3: is each such realisation an average? | No |
 | Question 4.7: a braced polygon that is generically rigid but flexible? | Yes, a strictly convex octagon |
@@ -12,6 +12,8 @@
 | arXiv 1809.02006, Question 5.5: do the results hold without the packing condition? | No |
 
 Manuscript: [connelly_tensegrity_questions.pdf](connelly_tensegrity_questions.pdf), [convex_octagon.pdf](convex_octagon.pdf), [disk_packing_examples.pdf](disk_packing_examples.pdf) (LaTeX in `source/`).
+
+[Q4 scope correction and stronger written proof](Q4_SOURCE_CORRECTION.md): geometric existence is affirmative; the stated sign-preserving construction is impossible for a specific graph. Arbitrary re-signing is not ruled out. The new proof is not end-to-end formalized.
 
 ## Checked in Lean
 

@@ -7,10 +7,10 @@
 \newtheorem{theorem}{Theorem}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
 \author{Sai Suhas Rangineeni}\date{30 December 2026}
-\title{\textbf{A two-site obstruction to origin labels in the open exclusion process}\\[0.3em]\large Principal finite formal edition}
-\begin{document}\maketitle
+\title{\textbf{A two-site obstruction to origin labels in the open exclusion process}\\[0.3em]\large Corrected scope and finite comparison edition}
+\begin{document}\sloppy\maketitle
 \begin{abstract}
-We prove a finite obstruction for an origin-preserving refinement of the open asymmetric exclusion process. In a two-site model at a common rate $t>3/5$, the required projected right hop together with label preservation forces more stationary incoming mass than the proposed target mass. An explicit finite-state kernel impossibility is formalized in Lean.
+We prove a finite obstruction for an origin-preserving refinement of the open asymmetric exclusion process. In a two-site model at a common rate $t>3/5$, the required projected right hop together with label preservation forces more stationary incoming mass than the proposed target mass. An explicit finite-state kernel impossibility is formalized in Lean. We also provide an exact rational example showing that the obstruction disappears when relabeling is permitted: the physical birth-certificate interpretation is essential.
 \end{abstract}
 \section{An exact finite obstruction}
 A label has two bits, color and side of entry. A state is an ordered pair of labels. For equal rates, we model the staircase-tableau border weights by multiplicities of the single optional off-diagonal box, which may be empty or one of four labels when the two diagonal labels permit it. The state $a=(\alpha,\beta)$ has multiplicity $m(a)=5$, and $b=(\beta,\alpha)$ has $m(b)=1$.
@@ -22,9 +22,40 @@ From (ii) and (iii), $P(a,b)=t/3$. By the stationary equation for $b$ and nonneg
 \[1=m(b)=\sum_x m(x)P(x,b)\ge m(a)P(a,b)=5t/3>1,\]
 a contradiction. This is valid, for example, at the interior rate $t=3/4$.
 \end{proof}
-Corteel and Williams ask in Problem 8.3 for a refined exclusion process with labels tracking the particles' side of entry, projection to the ordinary ASEP, and border-weight stationary masses. Under the literal physical origin-preserving interpretation, an interior hop retains both labels and gives the conditions above when all rates are equal. The uniform common factor in the border weights cancels from stationarity. This article asserts the exact two-site kernel incompatibility, not the existence or nonexistence of general relabeling lifts or other expanded models.
-\section{Exact formal coverage}
-The accompanying finite model defines the state space as pairs of bit labels, the legal choices of the optional box, multiplicity, stationary equations, projected hop and preservation. \texttt{OriginFlux.five}, \texttt{one}, \texttt{projection}, \texttt{bottleneck}, \texttt{impossible}, and \texttt{interior} prove the numerical obstruction with no additional physical axioms beyond the stated finite-model conditions. The same Lean 4.37 source was freshly compiled with trust zero and independently kernel-replayed on Lean 4.34.1, Mathlib commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}. All eight reports depend only on standard axioms. The physical identification of the finite labels with the source's birth-certificate convention is explained in the article; a general ASEP formalization is not claimed.
+Corteel and Williams ask in Problem 8.3 for a refined exclusion process with labels tracking the particles' side of entry, projection to the ordinary ASEP, and border-weight stationary masses. Under the literal physical origin-preserving interpretation, an interior hop retains both labels and gives the conditions above when all rates are equal. The uniform common factor in the border weights cancels from stationarity. This article resolves the origin-preserving interpretation negatively. The source lists three requirements, but preservation of an existing label at a bulk hop is implicit in the words birth certificate rather than a separate displayed equation. If relabeling is permitted despite that interpretation, the obstruction does not apply; the following result makes the distinction explicit.
+
+\section{A permissive relabeling comparison}
+Use $a,b,g,d$ for $\alpha,\beta,\gamma,\delta$; labels $a,d$ are black and $b,g$ white. For a two-letter word $x=x_1x_2$, the off-diagonal box may carry any label or be blank if $x_1\in\{a,g\}$ and $x_2\in\{b,d\}$, and is forced blank otherwise. Thus $m(x)=5$ in the first case and $1$ otherwise, by the actual staircase-tableau row and column constraints. At common rate $t>0$ all tableaux have weight $t^3$.
+
+Consider instead a lift allowed to relabel any existing particle, but where a newly arriving particle at a left boundary color change carries label $a$ or $g$ according to its new color, and at a right boundary change carries label $d$ or $b$. At $t=1$ let $F(x,y)=3m(x)P_1(x,y)$ be the integer flows given in the following table; omitted entries are zero.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+Source & Destination and integer flow \\ \hline
+$\mathtt{aa}$ & $\mathtt{ab}:1$, $\mathtt{ad}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{ab}$ & $\mathtt{ad}:5$, $\mathtt{ba}:3$, $\mathtt{gb}:5$, $\mathtt{gd}:2$ \\
+$\mathtt{ag}$ & $\mathtt{ad}:1$, $\mathtt{gb}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{ad}$ & $\mathtt{ab}:4$, $\mathtt{ad}:1$, $\mathtt{ga}:3$, $\mathtt{gd}:2$, $\mathtt{da}:2$, $\mathtt{db}:1$, $\mathtt{dd}:2$ \\
+$\mathtt{ba}$ & $\mathtt{ag}:1$, $\mathtt{ad}:1$, $\mathtt{gb}:1$ \\
+$\mathtt{bb}$ & $\mathtt{ab}:1$, $\mathtt{gg}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{bg}$ & $\mathtt{ab}:1$, $\mathtt{gg}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{bd}$ & $\mathtt{ag}:1$, $\mathtt{ad}:1$, $\mathtt{gb}:1$ \\
+$\mathtt{ga}$ & $\mathtt{ag}:1$, $\mathtt{ad}:1$, $\mathtt{gb}:1$ \\
+$\mathtt{gb}$ & $\mathtt{ab}:5$, $\mathtt{bg}:3$, $\mathtt{bd}:3$, $\mathtt{gb}:2$, $\mathtt{gd}:2$ \\
+$\mathtt{gg}$ & $\mathtt{ab}:1$, $\mathtt{gg}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{gd}$ & $\mathtt{aa}:3$, $\mathtt{ad}:2$, $\mathtt{bb}:3$, $\mathtt{gb}:2$, $\mathtt{db}:2$, $\mathtt{dg}:3$ \\
+$\mathtt{da}$ & $\mathtt{ab}:1$, $\mathtt{gd}:1$, $\mathtt{da}:1$ \\
+$\mathtt{db}$ & $\mathtt{ad}:1$, $\mathtt{gb}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{dg}$ & $\mathtt{ad}:1$, $\mathtt{gb}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{dd}$ & $\mathtt{ab}:1$, $\mathtt{gd}:1$, $\mathtt{dd}:1$ \\
+\end{tabular}
+\end{center}
+
+Each row sums to $3m(x)$, each column sums to $3m(y)$, and all entries are nonnegative. The sums from row $x$ to each allowed changed color word are $m(x)$ (one third of the row sum), and the remaining row mass belongs to its unchanged color word. Each boundary color change assigns the corresponding new boundary label. These explicit finite checks give the stationary masses and the ordinary two-site projection, including the boundary entry requirements in the permissive interpretation. For $0<t\leq 1$ use $P_t=(1-t)I+tP_1$. It retains the same stationary masses and has exactly the common-rate-$t$ projected probabilities. This is an exact finite example, not an existence theorem for arbitrary lattice length or unequal rates. Some transitions relabel existing particles, so it is not a physical origin-preserving process and does not contradict Theorem~1.
+
+\clearpage\section{Exact formal coverage}
+The accompanying finite model defines the state space as pairs of bit labels, the legal choices of the optional box, multiplicity, stationary equations, projected hop and preservation. \texttt{OriginFlux.five}, \texttt{one}, \texttt{projection}, \texttt{bottleneck}, \texttt{impossible}, and \texttt{interior} prove the numerical obstruction with no additional physical axioms beyond the stated finite-model conditions. The same Lean 4.37 source was freshly compiled with trust zero and independently kernel-replayed on Lean 4.34.1, Mathlib commit \texttt{d13f23b723b8a846827a2}\allowbreak\texttt{45b89c10fc7d3f11612}. All eight reports depend only on standard axioms. The physical identification of the finite labels with the source's birth-certificate convention is explained in the article; a general ASEP formalization is not claimed. The comparison table is independently checked by the accompanying exact integer Python script; its five separate Lean finite-certificate theorems were freshly compiled using Lean 4.37.0 with trust zero and independently replayed using its \texttt{leanchecker}. The finite predicates are discharged by kernel \texttt{decide}, and the endpoint axiom reports contain only \texttt{propext} and \texttt{Classical.choice}. The general-rate interpolation remains the written argument above.
 \section*{Reference}
 S. Corteel and L. K. Williams, \emph{Combinatorics of the asymmetric exclusion process}, arXiv:0910.1858v3, Problem 8.3 and Definition 2.1. \url{https://arxiv.org/abs/0910.1858}.
 \paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here. Historical priority and external mathematical review remain unconfirmed.

@@ -1,12 +1,12 @@
 # A two-site obstruction to origin labels in the open exclusion process
 
-**Written answer status: Complete resolution (written answer).**
+**Written answer status: Complete negative answer to the physical birth-certificate-preserving interpretation; permissive relabeling is separately scoped.**
 
 Sai Suhas Rangineeni
 
-[Read the paper](H005.pdf) · [LaTeX source](H005-TeX.zip) · [Lean project](Harvard005.zip)
+[Read the paper](H005.pdf) · [LaTeX source](H005-TeX.zip) · [Revised Lean project](Principal_Lean_Edition/H005-Lean-Source-and-Verification.zip) · [Historic Lean project](Harvard005.zip)
 
-**Published principal formal edition:** [Zenodo DOI](https://doi.org/10.5281/zenodo.25791157) · [PDF](Principal_Lean_Edition/H005.pdf) · [LaTeX](Principal_Lean_Edition/H005.tex) · [Lean sources and replay](Principal_Lean_Edition/H005-Lean-Source-and-Verification.zip). Eight standard-axiom declarations, fresh trust-zero Lean 4.34.1 and independent kernel replay PASS. Exact equal-rate two-site kernel obstruction under stated stationary, projected-hop and origin-preservation conditions; excludes broader model interpretation and ancillary refinements.
+**Revised GitHub principal formal edition (prior Zenodo DOI; update pending):** [Zenodo DOI](https://doi.org/10.5281/zenodo.25791157) · [PDF](Principal_Lean_Edition/H005.pdf) · [LaTeX](Principal_Lean_Edition/H005.tex) · [Lean sources and replay](Principal_Lean_Edition/H005-Lean-Source-and-Verification.zip). Eight standard-axiom declarations, fresh trust-zero Lean 4.34.1 and independent kernel replay PASS. Exact equal-rate two-site kernel obstruction under stated stationary, projected-hop and origin-preservation conditions; excludes broader model interpretation and ancillary refinements.
 
 ## Question
 
@@ -17,6 +17,10 @@ Sylvie Corteel and Lauren Williams, [Tableaux combinatorics for the asymmetric e
 ## Answer
 
 No. On two sites the mandatory interior exchange sends more mass into the reverse labelled pair than its entire target mass. This uses the entry-history meaning in Section 8.3, so an interior hop cannot relabel particles or replace them through the reservoirs.
+
+## Permissive relabeling comparison (new)
+
+An exact 16-state stationary kernel permitting relabeling meets the two-site common-rate projection and boundary entry conditions. Its five integer finite certificate endpoints passed fresh Lean 4.37.0 trust-zero compilation and separate kernel checker replay; interpolation to all common rates is written. This demonstrates the need for the physical origin-preservation hypothesis, not an arbitrary-size/rate existence result.
 
 ## Scope of verification
 

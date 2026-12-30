@@ -35,7 +35,7 @@ The 1 project family below is previously published and linked for topical releva
 
 | Project | Manuscript | Research alignment | Zenodo DOI |
 | :--- | :--- | :--- | :--- |
-| [PUB-01](../Independent_Research/Previously_Published/README.md#pub-01) | [Borcea’s mean-deviation bound for at most three distinct zeros](https://github.com/0xeSR/mathematical-research/blob/6b83116762881702f364ab29fb2c6a4fd3908632/borcea-mean-deviation/reports/Borcea_Mean_Deviation.pdf) | Related research · polynomial zero geometry, adjacent to random-polynomial roots | [10.5281/zenodo.25059063](https://doi.org/10.5281/zenodo.25059063) |
+| [PUB-01](../Independent_Research/Previously_Published/README.md#pub-01) | [Borcea’s mean-deviation bound for at most three distinct zeros](../Independent_Research/Previously_Published/PUB-01_Corrected/Borcea_Mean_Deviation.pdf) | Related research · polynomial zero geometry, adjacent to random-polynomial roots | [10.5281/zenodo.25059063](https://doi.org/10.5281/zenodo.25059063) |
 ## Published December 30 papers
 
 | ID | Research problem | Answer status | Lean evidence | Manuscript | Zenodo DOI |

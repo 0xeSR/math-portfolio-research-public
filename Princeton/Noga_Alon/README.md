@@ -3,7 +3,7 @@
 
 **16 indexed manuscripts · 15 public Zenodo papers.**
 
-**12 complete written answers · 3 partial answers · 1 related research entry.**
+**11 complete written answers · 3 partial answers · 2 related research entries.**
 
 Lean verification links distinguish fresh principal proof checks from supplied verification receipts. Publication does not imply peer review.
 
@@ -44,7 +44,7 @@ The written-answer categories are included above; linked proof archives document
 | **PR-ALON-09** | [Fair EF1 necklace splitting with constant additive cut overhead](EF1_Necklace_Constant_Overhead/PR-ALON-09.pdf) | Complete resolution (written answer) | [Scope / files](EF1_Necklace_Constant_Overhead/README.md) | [10.5281/zenodo.25791380](https://doi.org/10.5281/zenodo.25791380) |
 | **PR-ALON-10** | [The complexity of fair EF1 necklace bisection](EF1_Bisection_PPA_Complete/PR-ALON-10.pdf) | Complete resolution (written answer) | [Scope / files](EF1_Bisection_PPA_Complete/README.md) | [10.5281/zenodo.25791378](https://doi.org/10.5281/zenodo.25791378) |
 | **PR-ALON-11** | [A counterexample to the finite conjecture on maximum shattering](Maximum_Shattering_Refutation/PR-ALON-11.pdf) | Complete resolution (written answer) | [Scope / files](Maximum_Shattering_Refutation/README.md) | [10.5281/zenodo.25791397](https://doi.org/10.5281/zenodo.25791397) |
-| **PR-ALON-12** | [Full logarithmic expansion for expected dice rolls to k primes](Dice_And_Primes_Expectation/PR-ALON-12.pdf) | Complete resolution (written answer) | [Scope / files](Dice_And_Primes_Expectation/README.md) | [10.5281/zenodo.25791406](https://doi.org/10.5281/zenodo.25791406) |
+| **PR-ALON-12** | [Full logarithmic expansion for expected dice rolls to k primes](Dice_And_Primes_Expectation/PR-ALON-12.pdf) | Related research (heuristic fit) | [Scope / files](Dice_And_Primes_Expectation/README.md) | [10.5281/zenodo.25791406](https://doi.org/10.5281/zenodo.25791406) |
 | **PR-ALON-14** | [Full multiplicative asymptotic for fixed-order binary sumsets (upgrade)](Zamir_Binary_Sumsets_Full_Asymptotic/PR-ALON-14.pdf) | Complete resolution (written answer) | [Scope / files](Zamir_Binary_Sumsets_Full_Asymptotic/README.md) | [10.5281/zenodo.25791460](https://doi.org/10.5281/zenodo.25791460) |
 | **PR-ALON-13** | [Explicit circular-sort lower-bound permutations for every n](Circular_Sorting_Explicit_Construct/PR-ALON-13.pdf) | Related research | [Scope / files](Circular_Sorting_Explicit_Construct/README.md) | [10.5281/zenodo.25791449](https://doi.org/10.5281/zenodo.25791449) |
 | **PR-ALON-16** | [The space-restricted Erdős--Lovász covering problem in uniformity four](Space_Restricted_Cover_Uniformity_Four/PR-ALON-16.pdf) | Partial resolution (written answer) | [Scope / files](Space_Restricted_Cover_Uniformity_Four/README.md) | [10.5281/zenodo.25791535](https://doi.org/10.5281/zenodo.25791535) |

@@ -1,187 +1,62 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
 \usepackage[margin=27mm]{geometry}
-\usepackage{microtype}
-\usepackage{enumitem}
-\usepackage{booktabs}
-\usepackage{array,graphicx}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
-pdfauthor={Sai Suhas Rangineeni},
-pdftitle={A two-site obstruction to origin labels in the open exclusion process},
-pdfsubject={Problem 8.3 of Corteel and Williams}}
-\setlength{\parskip}{0.35em}
-\setlength{\parindent}{0pt}
-\setlength{\emergencystretch}{2em}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem*{remark}{Remark}
-\allowdisplaybreaks[1]
-% Author edition, Colin de Verdiere reference layout.
-\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
-\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
-\newcommand{\SL}{\mathrm{SL}}
-\title{\textbf{A two-site obstruction to origin labels in the open exclusion process}\\[0.4em]
-\large Problem 8.3 of Corteel and Williams}
-\author{Sai Suhas Rangineeni}
-\date{}
-
-\begin{document}
-\maketitle
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\author{Sai Suhas Rangineeni}\date{30 December 2026}
+\title{\textbf{A two-site obstruction to origin labels in the open exclusion process}\\[0.3em]\large Corrected scope and finite comparison edition}
+\begin{document}\sloppy\maketitle
 \begin{abstract}
-The proposed boundary-of-entry refinement of the open asymmetric exclusion process fails on two sites. When all six rates are $3/4$, the two relevant border masses have ratio five, but projection forces a transition of probability $1/4$ from the heavier state to the lighter one. A single stationarity inequality is violated. The argument also gives an obstruction at unequal rates and a quantitative lower bound on the amount of relabelling required by any relaxation.
+We prove a finite obstruction for an origin-preserving refinement of the open asymmetric exclusion process. In a two-site model at a common rate $t>3/5$, the required projected right hop together with label preservation forces more stationary incoming mass than the proposed target mass. An explicit finite-state kernel impossibility is formalized in Lean. We also provide an exact rational example showing that the obstruction disappears when relabeling is permitted: the physical birth-certificate interpretation is essential.
 \end{abstract}
-
-\section{The proposed refinement}
-
-In \cite[Sec.~8.3]{CW}, particles and holes carry the boundary
-from which they entered. The black labels $\alpha,\delta$ record
-left and right entry, respectively. The white labels $\gamma,\beta$
-record left and right entry, respectively. The question asks for
-a chain on these four-letter words projecting to the ordinary
-asymmetric exclusion process, with stationary masses proportional
-to the staircase-tableau weights of the specified borders.
-
-We use projection in the usual strong sense. From each labelled
-state the total probability into a color class equals the
-prescribed transition probability of the projected chain. See
-also \cite[Definition~2.6]{W}. An interior exchange moves both
-labels with their carriers, because neither particle enters from
-a reservoir in that move. In particular a hop
-$\bullet\circ\to\circ\bullet$ starting from $\alpha\beta$
-ends in $\beta\alpha$. This single requirement on entry
-histories is all the counterexample uses.
-
+\section{An exact finite obstruction}
+A label has two bits, color and side of entry. A state is an ordered pair of labels. For equal rates, we model the staircase-tableau border weights by multiplicities of the single optional off-diagonal box, which may be empty or one of four labels when the two diagonal labels permit it. The state $a=(\alpha,\beta)$ has multiplicity $m(a)=5$, and $b=(\beta,\alpha)$ has $m(b)=1$.
 \begin{theorem}
-The proposed chain does not exist in general. Already on two
-sites it is impossible when
-$\alpha=\beta=\gamma=\delta=q=u=t$ for any $3/5<t\le1$.
-The obstruction allows arbitrary hidden transitions within each
-color class and places no extra condition on the hidden outcomes
-of the boundary moves.
+Let $t>3/5$. There is no nonnegative matrix $P$ on the 16 two-label states such that (i) the stationary equations $\sum_x m(x)P(x,y)=m(y)$ hold, (ii) the projected black-to-white right hop out of $a$ has total probability $t/3$, and (iii) this projected hop may only be realized by the origin-preserving state $b$.
 \end{theorem}
-
-\section{The two required masses}
-
-At size two the border consists of the upper right and lower
-left boxes in this order. Only the upper left box remains.
-The usual rules of \cite[Definitions~3.1 and 3.3]{CW} allow a
-letter in that box exactly when the right neighbor is $\alpha$
-or $\gamma$ and the lower neighbor is $\beta$ or $\delta$.
-The box may always be left blank. Write $W(x)$ for the
-unnormalized border weight. Direct enumeration gives
-\[
- W(\alpha\beta)=\alpha\beta(\alpha+\beta+\gamma+\delta+q),
- \qquad W(\beta\alpha)=\alpha\beta u .
-\]
-Indeed in the first word all four letters are allowed and a
-blank contributes $q$. In the second word the blank is forced
-and contributes $u$. Thus at equal rates the weights are $5t^3$
-and $t^3$, respectively.
-
-\begin{proof}[Proof of the theorem]
-Let $P$ be a proposed transition matrix. By Definition~2.1
-of \cite{CW}, the projected hop from black--white to white--black
-has probability $u/3$. These two sites admit only this interior
-move for that projected transition. The entry-history condition
-and projection force
-\[
-                    P(\alpha\beta,\beta\alpha)=t/3 .
-\]
-The stationary equation for the target and nonnegativity give
-\[
-        t^3=W(\beta\alpha)=\sum_xW(x)P(x,\beta\alpha)
-                    \ge 5t^3(t/3).
-\]
-This requires $t\le3/5$. For example, taking all rates $3/4$
-makes the one incoming term $5/4$ of the entire target weight.
-There is no dependence on boundary values of the parameter space.
+\begin{proof}
+From (ii) and (iii), $P(a,b)=t/3$. By the stationary equation for $b$ and nonnegativity,
+\[1=m(b)=\sum_x m(x)P(x,b)\ge m(a)P(a,b)=5t/3>1,\]
+a contradiction. This is valid, for example, at the interior rate $t=3/4$.
 \end{proof}
+Corteel and Williams ask in Problem 8.3 for a refined exclusion process with labels tracking the particles' side of entry, projection to the ordinary ASEP, and border-weight stationary masses. Under the literal physical origin-preserving interpretation, an interior hop retains both labels and gives the conditions above when all rates are equal. The uniform common factor in the border weights cancels from stationarity. This article resolves the origin-preserving interpretation negatively. The source lists three requirements, but preservation of an existing label at a bulk hop is implicit in the words birth certificate rather than a separate displayed equation. If relabeling is permitted despite that interpretation, the obstruction does not apply; the following result makes the distinction explicit.
 
-\section{Unequal rates and a quantitative relaxation}
+\section{A permissive relabeling comparison}
+Use $a,b,g,d$ for $\alpha,\beta,\gamma,\delta$; labels $a,d$ are black and $b,g$ white. For a two-letter word $x=x_1x_2$, the off-diagonal box may carry any label or be blank if $x_1\in\{a,g\}$ and $x_2\in\{b,d\}$, and is forced blank otherwise. Thus $m(x)=5$ in the first case and $1$ otherwise, by the actual staircase-tableau row and column constraints. At common rate $t>0$ all tableaux have weight $t^3$.
 
-For arbitrary positive rates the same one-term argument forces
-\[
- P(\alpha\beta,\beta\alpha)\le
-                  \frac{u}{\alpha+\beta+\gamma+\delta+q}.
-\]
-For equal rates $t>3/5$, even a model allowed to reassign
-histories must therefore redirect at least the fraction
-$1-3/(5t)$ of the projected right hops out of $\alpha\beta$
-to different labelled outcomes. Such a reassignment would cease
-to track the actual entry history of both particles.
+Consider instead a lift allowed to relabel any existing particle, but where a newly arriving particle at a left boundary color change carries label $a$ or $g$ according to its new color, and at a right boundary change carries label $d$ or $b$. At $t=1$ let $F(x,y)=3m(x)P_1(x,y)$ be the integer flows given in the following table; omitted entries are zero.
 
-If a holding step of the projected process keeps the two labels
-fixed, a stronger obstruction holds. At $\beta\alpha$ the total
-outgoing probability to other colors is $(q+\alpha+\beta)/3$.
-Subtract its holding contribution from stationarity to obtain
-\[
-       \alpha\beta u(q+\alpha+\beta)
-       \ \ge\ \alpha\beta(\alpha+\beta+\gamma+\delta+q)u .
-\]
-This fails whenever $\alpha\beta u>0$ and $\gamma+\delta>0$.
-The identical inequality follows in continuous time by comparing
-the mandatory incoming flux with total outgoing flux.
+\begin{center}
+\small
+\begin{tabular}{ll}
+Source & Destination and integer flow \\ \hline
+$\mathtt{aa}$ & $\mathtt{ab}:1$, $\mathtt{ad}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{ab}$ & $\mathtt{ad}:5$, $\mathtt{ba}:3$, $\mathtt{gb}:5$, $\mathtt{gd}:2$ \\
+$\mathtt{ag}$ & $\mathtt{ad}:1$, $\mathtt{gb}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{ad}$ & $\mathtt{ab}:4$, $\mathtt{ad}:1$, $\mathtt{ga}:3$, $\mathtt{gd}:2$, $\mathtt{da}:2$, $\mathtt{db}:1$, $\mathtt{dd}:2$ \\
+$\mathtt{ba}$ & $\mathtt{ag}:1$, $\mathtt{ad}:1$, $\mathtt{gb}:1$ \\
+$\mathtt{bb}$ & $\mathtt{ab}:1$, $\mathtt{gg}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{bg}$ & $\mathtt{ab}:1$, $\mathtt{gg}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{bd}$ & $\mathtt{ag}:1$, $\mathtt{ad}:1$, $\mathtt{gb}:1$ \\
+$\mathtt{ga}$ & $\mathtt{ag}:1$, $\mathtt{ad}:1$, $\mathtt{gb}:1$ \\
+$\mathtt{gb}$ & $\mathtt{ab}:5$, $\mathtt{bg}:3$, $\mathtt{bd}:3$, $\mathtt{gb}:2$, $\mathtt{gd}:2$ \\
+$\mathtt{gg}$ & $\mathtt{ab}:1$, $\mathtt{gg}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{gd}$ & $\mathtt{aa}:3$, $\mathtt{ad}:2$, $\mathtt{bb}:3$, $\mathtt{gb}:2$, $\mathtt{db}:2$, $\mathtt{dg}:3$ \\
+$\mathtt{da}$ & $\mathtt{ab}:1$, $\mathtt{gd}:1$, $\mathtt{da}:1$ \\
+$\mathtt{db}$ & $\mathtt{ad}:1$, $\mathtt{gb}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{dg}$ & $\mathtt{ad}:1$, $\mathtt{gb}:1$, $\mathtt{gd}:1$ \\
+$\mathtt{dd}$ & $\mathtt{ab}:1$, $\mathtt{gd}:1$, $\mathtt{dd}:1$ \\
+\end{tabular}
+\end{center}
 
-The label requirement is essential. If the only requirement
-were projection, one could draw a new color word from the
-projected transition matrix and resample all labels conditionally
-from the desired stationary distribution. The projected
-stationary identity would then imply stationarity of the
-resampled law. The calculation above proves why such a lift
-cannot serve as a record of where the two particles entered.
+Each row sums to $3m(x)$, each column sums to $3m(y)$, and all entries are nonnegative. The sums from row $x$ to each allowed changed color word are $m(x)$ (one third of the row sum), and the remaining row mass belongs to its unchanged color word. Each boundary color change assigns the corresponding new boundary label. These explicit finite checks give the stationary masses and the ordinary two-site projection, including the boundary entry requirements in the permissive interpretation. For $0<t\leq 1$ use $P_t=(1-t)I+tP_1$. It retains the same stationary masses and has exactly the common-rate-$t$ projected probabilities. This is an exact finite example, not an existence theorem for arbitrary lattice length or unequal rates. Some transitions relabel existing particles, so it is not a physical origin-preserving process and does not contradict Theorem~1.
 
-\section{Distance from any stationary origin law}
-
-The incompatibility is stable under approximation of the
-desired law. Let $\nu$ be any stationary word distribution
-of a lift with the required hop, and let $\mu$ be the proposed
-border distribution at equal rates. There are sixteen borders.
-Exactly four admit all five corner choices, and the other
-twelve have one choice each. Hence their total weight is
-$32t^3$. For the test function
-\[
-             F=(t/3)\mathbf1_{\alpha\beta}-\mathbf1_{\beta\alpha}
-\]
-we have $\nu F\le0$ by the same stationary inequality and
-$\mu F=(5t/3-1)/32$. The range length of $F$ is $1+t/3$,
-so for $t>3/5$,
-\[
-        \|\nu-\mu\|_{\rm TV}\ge \frac{5t-3}{32(3+t)} .
-\]
-In particular at unit rates the total variation distance from
-every such stationary law is at least $1/64$. The argument
-allows additional hidden information, provided projection and
-the required hop hold conditional on every hidden state with
-the indicated labels.
-
-
-
-\section*{Formal verification}
-The project \texttt{Harvard005} uses two bits per particle and the actual sixteen-state space. It computes the multiplicities of the two words from the optional corner entry. The theorem \texttt{OriginFlux.impossible} rules out a nonnegative kernel under the three specified conditions. The examples at $3/4$ and at one are separate theorems. The unequal-rate balance inequality is checked by \texttt{allRates}.
-
-\begin{thebibliography}{99}
-\raggedright
-\bibitem{CW} S.~Corteel and L.~Williams,
-\href{https://arxiv.org/pdf/0910.1858v3\#page=24}{Tableaux combinatorics for the asymmetric exclusion process and Askey--Wilson polynomials},
-arXiv:0910.1858v3, Definition 2.1, Section 3 and Problem 8.3.
-\bibitem{W} L.~Williams,
-\href{https://arxiv.org/pdf/2202.00214\#page=4}{The combinatorics of hopping particles and positivity in Markov chains},
-arXiv:2202.00214, Definition 2.6.
-\end{thebibliography}
-
-\begin{minipage}{\linewidth}
-\section*{AI disclosure}
-OpenAI Codex assisted with the literature search, mathematical arguments,
-Lean formalization, verification and preparation of this manuscript.
-\end{minipage}
+\clearpage\section{Exact formal coverage}
+The accompanying finite model defines the state space as pairs of bit labels, the legal choices of the optional box, multiplicity, stationary equations, projected hop and preservation. \texttt{OriginFlux.five}, \texttt{one}, \texttt{projection}, \texttt{bottleneck}, \texttt{impossible}, and \texttt{interior} prove the numerical obstruction with no additional physical axioms beyond the stated finite-model conditions. The same Lean 4.37 source was freshly compiled with trust zero and independently kernel-replayed on Lean 4.34.1, Mathlib commit \texttt{d13f23b723b8a846827a2}\allowbreak\texttt{45b89c10fc7d3f11612}. All eight reports depend only on standard axioms. The physical identification of the finite labels with the source's birth-certificate convention is explained in the article; a general ASEP formalization is not claimed. The comparison table is independently checked by the accompanying exact integer Python script; its five separate Lean finite-certificate theorems were freshly compiled using Lean 4.37.0 with trust zero and independently replayed using its \texttt{leanchecker}. The finite predicates are discharged by kernel \texttt{decide}, and the endpoint axiom reports contain only \texttt{propext} and \texttt{Classical.choice}. The general-rate interpolation remains the written argument above.
+\section*{Reference}
+S. Corteel and L. K. Williams, \emph{Combinatorics of the asymmetric exclusion process}, arXiv:0910.1858v3, Problem 8.3 and Definition 2.1. \url{https://arxiv.org/abs/0910.1858}.
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here. Historical priority and external mathematical review remain unconfirmed.
 \end{document}

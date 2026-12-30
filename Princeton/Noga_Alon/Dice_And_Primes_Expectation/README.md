@@ -1,10 +1,10 @@
 # Full logarithmic expansion for expected dice rolls to k primes
 
-**Written answer status: Complete resolution (written answer).**
+**Written answer status: Related research: all-log asymptotics for a heuristic numerical fit.**
 
 **PR-ALON-12 · Published preprint**
 
-Expectation expansion to all logarithmic orders; classical concentration and prime estimates used.
+Expectation expansion to all logarithmic orders; classical concentration and prime estimates used. The source (arXiv:2502.08096v1, §3 final bullet) describes fitted constants as a heuristic, not a posed conjecture. The mathematical result is unchanged.
 
 ## Lean verification scope
 

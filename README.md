@@ -1,6 +1,6 @@
 # Research Portfolio | Mathematical and quantum research
 
-> **Source-to-proof audit in progress (30 December 2026).** Catalog classifications are provisional and are not independent certifications that the original research questions have been fully resolved. A checked Lean statement proves its own formal proposition under its stated hypotheses; it does not automatically prove the entire source question. Corrections will be published as revised editions, preserving the DOI history.
+> **Source-to-proof audit in progress (30 December 2026).** Catalog classifications are provisional and are not independent certifications that the original research questions have been fully resolved. A checked Lean statement proves its own formal proposition under its stated hypotheses; it does not automatically prove the entire source question. Corrections will be published as revised editions, preserving the DOI history. [Correction ledger](AUDIT_CORRECTIONS.md).
 
 **Sai Suhas Rangineeni**
 
@@ -18,11 +18,11 @@
 | **University of Pennsylvania** | 1 | 1 | [View →](Pennsylvania/README.md) |
 | **Stanford University** | 3 | 10 | [View →](Stanford/README.md) |
 
-**490 faculty manuscripts · 503 distinct indexed papers · 446 public DOI records.** [Detailed counts](PORTFOLIO_COUNTS.csv).
+**490 faculty manuscripts · 503 indexed manuscript editions · 446 public DOI records.** [Detailed counts](PORTFOLIO_COUNTS.csv).
 
 [Independent research](Independent_Research/README.md) · [Previously published mathematics (7 projects; 9 papers)](Independent_Research/Previously_Published/README.md) · [New faculty research index](ADDITIONAL_RESEARCH_INDEX.csv) · [Intake and overlap review](Intake_Dec28_Professor_Batches/README.md)
 
-New university collections contain supplied written drafts, with reported formal evidence and scope. The existing Yale portfolio retains its reviewed canonical papers. Cross-references and archived variants are not counted as new manuscripts. The seven previously published independent mathematics project families (nine primary papers) are indexed separately; faculty related-research counts include topical cross-links, but university manuscript totals count only the current local collections.
+New university collections contain supplied written drafts, with reported formal evidence and scope. The existing Yale portfolio retains its reviewed canonical papers. Cross-references and archived variants are not counted as new manuscripts. Identical mathematical bodies appearing under different source-question IDs are question associations, not independent discoveries. The seven previously published independent mathematics project families (nine primary papers) are indexed separately; faculty related-research counts include topical cross-links, but university manuscript totals count only the current local collections.
 
 ## Yale University
 
@@ -477,7 +477,7 @@ Formerly at Yale University; currently at [The University of Hong Kong (HKU)](ht
 | **FFC-S-TRANSFORM-EXTENSION** | [A common signed domain for finite multiplicative convolution](Daniel_Spielman/FFC-S-TRANSFORM-EXTENSION/README.md) | Complete resolution | [✅ Yes](Daniel_Spielman/FFC-S-TRANSFORM-EXTENSION/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/FFC-S-TRANSFORM-EXTENSION/FFC-S-TRANSFORM-EXTENSION.pdf) | [10.5281/zenodo.25792786](https://doi.org/10.5281/zenodo.25792786) |
 | **SA-Q05-GE-PRODUCT** | [A Gaussian counterexample to the joint unpivoted growth-tail conjecture](Daniel_Spielman/SA-Q05-GE-PRODUCT/README.md) | Complete resolution | [✅ Yes](Daniel_Spielman/SA-Q05-GE-PRODUCT/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/SA-Q05-GE-PRODUCT/SA-Q05-GE-PRODUCT.pdf) | [10.5281/zenodo.25792800](https://doi.org/10.5281/zenodo.25792800) |
 | **GSW-CI** | [Sharp finite-sample confidence ceiling for unrestricted potential outcomes](Daniel_Spielman/GSW-CI/README.md) | Complete resolution | [✅ Yes](Daniel_Spielman/GSW-CI/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/GSW-CI/GSW-CI.pdf) | [10.5281/zenodo.25792802](https://doi.org/10.5281/zenodo.25792802) |
-| **GE-SYMMETRIC-MASKED-56** | [Exponential partial-pivot growth under symmetric zero-preserving Gaussian perturbations](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/README.md) | Complete resolution | [✅ Yes](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/GE-SYMMETRIC-MASKED-56.pdf) | [10.5281/zenodo.25792865](https://doi.org/10.5281/zenodo.25792865) |
+| **GE-SYMMETRIC-MASKED-56** | [Exponential partial-pivot growth under symmetric zero-preserving Gaussian perturbations](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/README.md) | Complete resolution (earlier v1 partial-pivot question) | [✅ Yes](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/GE-SYMMETRIC-MASKED-56.pdf) | [10.5281/zenodo.25792865](https://doi.org/10.5281/zenodo.25792865) (prior edition) |
 | **SA-C24** | [Minimum singular-value gaps under Gaussian perturbation](Daniel_Spielman/SA-C24/README.md) | Complete resolution | [✅ Yes](Daniel_Spielman/SA-C24/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/SA-C24/SA-C24.pdf) | [10.5281/zenodo.25792858](https://doi.org/10.5281/zenodo.25792858) |
 | **ISMP2003-DEGENERATE-DELTA** | [A uniform primal accuracy threshold for degenerate linear programs](Daniel_Spielman/ISMP2003-DEGENERATE-DELTA/README.md) | Complete resolution | [✅ Yes](Daniel_Spielman/ISMP2003-DEGENERATE-DELTA/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/ISMP2003-DEGENERATE-DELTA/ISMP2003-DEGENERATE-DELTA.pdf) | [10.5281/zenodo.25792857](https://doi.org/10.5281/zenodo.25792857) |
 | **GSW002** | [Residual variance of the randomized Gram–Schmidt Walk](Daniel_Spielman/GSW002/README.md) | Partial resolution | [✅ Yes](Daniel_Spielman/GSW002/Lean_Source_and_Verification.zip) | [Paper](Daniel_Spielman/GSW002/GSW002.pdf) | [10.5281/zenodo.25792873](https://doi.org/10.5281/zenodo.25792873) |

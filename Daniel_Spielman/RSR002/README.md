@@ -6,6 +6,6 @@
 
 FFLS Computational Complexity 4 (1994), §6 second question. Arbitrary countable advice tables; uniform fibers, zero error, variable-length polynomial advice separation, query-operation and random-tape counts, 11 normalized pinned modules strict and independent kernel verified with standard axioms. Turing-machine bit-cost interpretation written, not end-to-end formalized.
 
-Complete written answer to the original source question. Publication is on hold under the requirement for full machine-cost formalization; no DOI has been assigned. It is the same source identity as the corresponding supplied intake package, not a second new result.
+Complete written answer to the original source question. Published with the stated finite Lean coverage; full machine-cost formalization remains separate. It is the same source identity as the corresponding supplied intake package, not a second new result.
 
 **Zenodo preprint:** [10.5281/zenodo.25792787](https://doi.org/10.5281/zenodo.25792787).

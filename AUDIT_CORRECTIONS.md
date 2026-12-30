@@ -1,0 +1,17 @@
+# Source-to-proof correction ledger
+
+**Audit in progress, 30 December 2026.** This ledger records confirmed revisions to the public portfolio. Original DOI families are preserved. A pending entry is not a published new version. Scope changes do not by themselves prove new mathematical claims.
+
+- [Kenyon polymer corrections K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md): revised Zenodo v2 editions live.
+- [Additional Kenyon scope corrections](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md): revised GitHub files; K021 v2 live, remaining DOI updates pending.
+
+| Entry | Correction | GitHub revision | Zenodo |
+|---|---|---|---|
+| GE-SYMMETRIC-MASKED-56 | Earlier standalone partial-pivot question answered; later complete-pivot clause remains open. Original proofs preserved. | [Revised manuscript and package](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/README.md) | Pending version |
+| CO-CON-01/02 | Stronger written Q4 sign-preserving construction obstruction; geometric existence unchanged; new Lean candidate uncompiled. | [Correction](Cornell/Robert_Connelly/Rigidity/Q4_SOURCE_CORRECTION.md) | Pending version of shared manuscript |
+| H005 | Preserved exact origin-preserving obstruction; new permissive two-site transition kernel independently checked, five new Lean endpoints freshly replayed. | [Revised manuscript and package](Harvard/Lauren_Williams/Dec30_Question_Intake/H005/README.md) | Pending version |
+| PR-ALON-12 | Reclassified as related research: source's fit was heuristic, not a formal conjecture. Mathematical result unchanged. | [Scope](Princeton/Noga_Alon/Dice_And_Primes_Expectation/README.md) | Metadata correction pending |
+| PUB-01 | Corrected later GitHub normalization and restored independent Eriksson attribution. Zenodo v1 already states both. | [Corrected manuscript and package](Independent_Research/Previously_Published/README.md#pub-01) | Already correct v1; optional supplement pending |
+| EC007 / RSR001 / RSR002 | Removed stale no-DOI/hold claims; accurate finite formal scope retained. | [Spielman index](Daniel_Spielman/README.md) | Already published |
+
+Multiple catalog IDs may refer to one mathematical body. Counts of question editions do not measure the number of independent discoveries. Broader validation is ongoing; unreviewed results are not independently certified.

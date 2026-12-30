@@ -2,7 +2,7 @@
 
 [← Research portfolio](../README.md)
 
-**8 distinct primary research manuscripts · 0 public Zenodo preprints · 8 private manuscripts.**
+**8 distinct primary research manuscripts · 0 public Zenodo preprints · 8 GitHub manuscripts without Zenodo DOIs.**
 
 These are the canonical research papers currently indexed in the faculty portfolio. The same manuscript can be relevant to more than one professor; it is not counted twice. Faculty names indicate topical relevance, not a claim that we resolved every question posed by that professor, or that the professor reviewed the work. Other quantum research families and later versions remain in the living research archive.
 
