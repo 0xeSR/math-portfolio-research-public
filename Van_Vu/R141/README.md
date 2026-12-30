@@ -1,6 +1,6 @@
 # Random-polytope volume CLT for arbitrary convex bodies
 
-**Research record R141 · Van Vu · Yale mathematics**
+**Research record R141 · Van Vu · Formerly at Yale; now HKU mathematics**
 
 **Complete resolution of the standardized-volume assertion of Vu’s Conjecture 1.1.** Complete principal fixed-sample standardized volume CDF CLT for every fixed d≥2, uniformly over ordinary compact convex unit-volume bodies, actual Lebesgue volume, iid product sampling, actual expectation/variance, and named Gaussian CDF. All geometric/probability and wet threshold hypotheses instantiated. Final strict trust-zero plus independent kernel PASS; only standard axioms. 234-module dependency-complete source closure (183 generic incl 18 exact historical strict reuses, 51 actual), 1219 standard-only endpoint reports. Dilation extension written; stronger Poisson/Wasserstein quantitative, matching variance order and precise sharp wet log rate separately written, not claimed by exact final named-real theorem. Prior planar result credited; external peer review/priority pending.
 

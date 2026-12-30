@@ -1,5 +1,7 @@
 # Van Vu · December 30 research intake
 
+Formerly at Yale University; currently at [The University of Hong Kong (HKU)](https://www.scifac.hku.hk/news/prof-van-h-vu-joins-hku). The collection remains grouped with the Yale research portfolio for continuity.
+
 **Published intake: 11 of 11 verified public DOI records.**
 
 **11 supplied, unrefereed manuscript records.** All are included as complete written answers to their individually stated questions. Published editions and exact formal scopes are listed individually. Supplied Lean evidence may cover only supporting statements or model results.

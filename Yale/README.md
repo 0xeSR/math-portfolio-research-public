@@ -12,7 +12,7 @@
 - [Aleksander Kubica](../Aleksander_Kubica/README.md) · quantum error correction and many-body physics
 - [Jamie Tucker Foltz](../Jamie_Tucker_Foltz/README.md)
 - [Shruti Puri](../Shruti_Puri/README.md) · quantum noise, protected memory and robust gates
-- [Van Vu](../Van_Vu/README.md) · 15 local manuscripts, 15 published (4 canonical + [11 new complete written answers](../Van_Vu/Dec30_Question_Intake/README.md))
+- [Van Vu](../Van_Vu/README.md) (formerly at Yale; now HKU) · 15 local manuscripts, 15 published (4 canonical + [11 new complete written answers](../Van_Vu/Dec30_Question_Intake/README.md))
 - [Nicholas Read](../Nicholas_Read/README.md) · [9 published manuscripts](../Nicholas_Read/Dec30_Question_Intake/README.md), mathematical physics
 - [Andre Wibisono](../Andre_Wibisono/README.md) · sampling, optimization and entropy
 - [Daniel Spielman](../Daniel_Spielman/README.md) · spectral matrices and spanning trees

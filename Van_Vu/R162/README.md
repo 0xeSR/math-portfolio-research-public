@@ -1,6 +1,6 @@
 # Signed log-determinant law for random regular graphs
 
-**Research record R162** · Yale research correspondence · Van Vu
+**Research record R162** · Van Vu (formerly at Yale; now HKU) · Historical Yale research collection
 
 Faculty research matches: Van Vu
 

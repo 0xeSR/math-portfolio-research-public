@@ -1,6 +1,6 @@
 # Diagonal-sign resilience of random sign matrices
 
-**Research record R164** · Yale research correspondence · Van Vu
+**Research record R164** · Van Vu (formerly at Yale; now HKU) · Historical Yale research collection
 
 Faculty research matches: Van Vu
 

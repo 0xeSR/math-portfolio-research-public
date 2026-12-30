@@ -1,6 +1,6 @@
 # Gaussian-integral spectrum probability exponent (Vu Q9.5)
 
-**Research record R163** · Yale research correspondence · Van Vu
+**Research record R163** · Van Vu (formerly at Yale; now HKU) · Historical Yale research collection
 
 Faculty research matches: Van Vu
 

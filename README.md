@@ -38,7 +38,7 @@ Mathematical and quantum research manuscripts, organized by faculty research are
 | **Aleksander Kubica** | **7** | 0 | 0 | **7**<br>quantum error correction and many-body physics | [✅ Yes](Aleksander_Kubica/README.md) | [View →](Aleksander_Kubica/README.md) |
 | **Jamie Tucker-Foltz** | **5** | **5** | 0 | 0 | [✅ Yes](Jamie_Tucker_Foltz/README.md) | [View →](Jamie_Tucker_Foltz/README.md) |
 | **Shruti Puri** | **4** | 0 | 0 | **4**<br>quantum noise, protected memory and robust gates | [✅ Yes](Shruti_Puri/README.md) | [View →](Shruti_Puri/README.md) |
-| **Van Vu** | **16** | **15** | 0 | **1**<br>polynomial zero geometry (adjacent) | [✅ Yes](Van_Vu/README.md) | [View →](Van_Vu/README.md) |
+| **Van Vu**<br>Formerly at Yale · now HKU | **16** | **15** | 0 | **1**<br>polynomial zero geometry (adjacent) | [✅ Yes](Van_Vu/README.md) | [View →](Van_Vu/README.md) |
 | **Nicholas Read** | **9** | **9** | 0 | 0 | [✅ Lean evidence](Nicholas_Read/Dec30_Question_Intake/README.md) | [View →](Nicholas_Read/README.md) |
 | **Andre Wibisono** | **4** | 0 | 0 | **4**<br>sampling, optimization and entropy | [✅ Yes](Andre_Wibisono/README.md) | [View →](Andre_Wibisono/README.md) |
 | **Daniel Spielman** | **31** | **27** | **2** | **2**<br>spectral matrices and spanning trees | [✅ Yes](Daniel_Spielman/README.md) | [View →](Daniel_Spielman/README.md) |
@@ -55,6 +55,8 @@ Mathematical and quantum research manuscripts, organized by faculty research are
 ## Research papers
 
 ### Van Vu · 15 local manuscripts, 15 published (4 canonical + 11 new complete written answers) + 1 related project
+
+Formerly at Yale University; currently at [The University of Hong Kong (HKU)](https://www.scifac.hku.hk/news/prof-van-h-vu-joins-hku). The collection remains grouped with the Yale research portfolio for continuity.
 
 [Van Vu: 11 published scoped manuscripts and exact formal scopes](Van_Vu/Dec30_Question_Intake/README.md).
 

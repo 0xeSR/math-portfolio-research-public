@@ -1,5 +1,7 @@
 # Van Vu · Research collection
 
+Formerly at Yale University; currently at [The University of Hong Kong (HKU)](https://www.scifac.hku.hk/news/prof-van-h-vu-joins-hku). The collection remains grouped with the Yale research portfolio for continuity.
+
 **Answer coverage:** 15 complete written answers · 0 partial answers · 1 related research entry.
 
 **Local publication count: 15 of 15 indexed manuscripts have verified public Zenodo DOI records.**
