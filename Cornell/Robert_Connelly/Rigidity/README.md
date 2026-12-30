@@ -13,7 +13,7 @@
 
 Manuscript: [connelly_tensegrity_questions.pdf](connelly_tensegrity_questions.pdf), [convex_octagon.pdf](convex_octagon.pdf), [disk_packing_examples.pdf](disk_packing_examples.pdf) (LaTeX in `source/`).
 
-[Q4 scope correction and stronger written proof](Q4_SOURCE_CORRECTION.md): geometric existence is affirmative; the stated sign-preserving construction is impossible for a specific graph. Arbitrary re-signing is not ruled out. The new proof is not end-to-end formalized.
+[Q4 scope correction and stronger written proof](Q4_SOURCE_CORRECTION.md): geometric existence is affirmative; the stated sign-preserving construction is impossible for a specific graph. Arbitrary re-signing is not ruled out. The new scalar rational specialization passed fresh Lean 4.37.0 trust-zero and separate checker; the real geometry and broader proof are not end-to-end formalized.
 
 ## Checked in Lean
 

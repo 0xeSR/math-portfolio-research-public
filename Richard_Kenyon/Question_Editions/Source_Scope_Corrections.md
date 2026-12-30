@@ -165,3 +165,15 @@ Unconditional finite joint loop distribution extends Kenyon’s credited one-loo
 **Rational Realization of Marked Maps and the Cost of Exact Coefficients.** [Source](https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf#page=24) · [Revised paper](kenyon-159/kenyon-159.pdf) · [Lean](kenyon-159/Kenyon159.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732788).
 
 Rational realization degree obstruction excludes polynomial-time dense exact coefficient output, but broader succinct or approximate output and general marking-recognition efficiency remain unresolved. Checked CriticalDegree.irreducible/degreeR supporting coefficient-field degree bound; general efficiency theorem not formalized.
+
+## K126
+
+**Random and deterministic limits of boxed five-vertex paths.** [Source](https://arxiv.org/pdf/2101.04195v3#page=26) · [Revised paper](kenyon-126/kenyon-126.pdf) · [Lean](kenyon-126/Kenyon126.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732592).
+
+Homogeneous-box five-vertex path ensemble with specified free/fixed endpoint prescriptions and aspect threshold; general periodic inhomogeneous weights and arbitrary microscopic boundary prescriptions remain open. Free126 and Aspect126 supporting finite interlacing and threshold identities; variational and probabilistic convergence are written proofs.
+
+## K137
+
+**Scaling Limits of Gaussian Multinomial Edge Fields.** [Source](https://arxiv.org/pdf/2506.12171v3#page=66) · [Revised paper](kenyon-137/kenyon-137.pdf) · [Lean](kenyon-137/Kenyon137.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732669).
+
+Gaussian critical-edge scaling under one-white/one-black per cell with positive or convergent weighted regular domain and gradient-density hypotheses; arbitrary periodic cells, uncontrolled cracks and irregular sequences remain open. Scale137 supporting local elimination, Fourier covariance and example tensor; discrete Gaussian inputs, compactness, homogenization and Sobolev convergence written.

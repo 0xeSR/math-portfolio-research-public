@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **234** | **24** |
+| **258** | **232** | **26** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -107,7 +107,7 @@
 | **K123** | Counting Embedded Circle Centers by Trace Signatures | Complete resolution | [✅ Yes](kenyon-123/Kenyon123.zip) | [Paper](kenyon-123/kenyon-123.pdf) | [10.5281/zenodo.25732561](https://doi.org/10.5281/zenodo.25732561) |
 | **K124** | Two-Row Reconstruction and Rigidity for Circle-Pattern Weights | Complete resolution | [✅ Yes](kenyon-124/Kenyon124.zip) | [Paper](kenyon-124/kenyon-124.pdf) | [10.5281/zenodo.25732571](https://doi.org/10.5281/zenodo.25732571) |
 | **K125** | Mixed Volumes for the Integrals of Miquel Dynamics | Complete resolution | [✅ Yes](kenyon-125/Kenyon125.zip) · [Update](kenyon-125/K125-Actual-Mixed-Volume-Miquel-Sectors-Exact-Lean.zip) | [Paper](kenyon-125/kenyon-125.pdf) | [10.5281/zenodo.25732575](https://doi.org/10.5281/zenodo.25732575) |
-| **K126** | Random and deterministic limits of boxed five-vertex paths | Complete resolution | [✅ Yes](kenyon-126/Kenyon126.zip) | [Paper](kenyon-126/kenyon-126.pdf) | [10.5281/zenodo.25732592](https://doi.org/10.5281/zenodo.25732592) |
+| **K126** | Random and deterministic limits of boxed five-vertex paths | Partial resolution (homogeneous coexistence ensemble) | [Supporting statements](kenyon-126/Kenyon126.zip) · [Scope correction](Source_Scope_Corrections.md#k126) | [Revised paper](kenyon-126/kenyon-126.pdf) | [10.5281/zenodo.25732592](https://doi.org/10.5281/zenodo.25732592) (prior edition) |
 | **K128** | A Reciprocal Duality for the Genus-Zero Five-Vertex Model | Complete resolution | [✅ Yes](kenyon-128/Kenyon128.zip) | [Paper](kenyon-128/kenyon-128.pdf) | [10.5281/zenodo.25732602](https://doi.org/10.5281/zenodo.25732602) |
 | **K129** | Forced Orientations in Convex Homology Tilings | Complete resolution | [✅ Yes](kenyon-129/Kenyon129.zip) · [Update](kenyon-129/K129-Literal-Homology-Orientation-Obstruction-Lean.zip) | [Paper](kenyon-129/kenyon-129.pdf) | [10.5281/zenodo.25732609](https://doi.org/10.5281/zenodo.25732609) |
 | **K130** | Trace Positivity for Periodic Honeycomb Connections | Complete resolution | [✅ Yes](kenyon-130/Kenyon130.zip) | [Paper](kenyon-130/kenyon-130.pdf) | [10.5281/zenodo.25732616](https://doi.org/10.5281/zenodo.25732616) |
@@ -117,7 +117,7 @@
 | **K134** | Scalar Exchange Tests for Multideterminantal Polynomials | Complete resolution | [✅ Yes](kenyon-134/Kenyon134.zip) | [Paper](kenyon-134/kenyon-134.pdf) | [10.5281/zenodo.25732648](https://doi.org/10.5281/zenodo.25732648) |
 | **K135** | Closed Critical Gauges for Laminar Bipartite Graphs | Complete resolution | [✅ Yes](kenyon-135/Kenyon135.zip) · [Update](kenyon-135/K135-Actual-Matching-Critical-Covers-Exact-Lean.zip) | [Paper](kenyon-135/kenyon-135.pdf) | [10.5281/zenodo.25732654](https://doi.org/10.5281/zenodo.25732654) |
 | **K136** | A Saturated Slice and a Nonsmooth Multinomial Limit Shape | Complete resolution | [✅ Yes](kenyon-136/Kenyon136.zip) | [Paper](kenyon-136/kenyon-136.pdf) | [10.5281/zenodo.25732661](https://doi.org/10.5281/zenodo.25732661) |
-| **K137** | Scaling Limits of Gaussian Multinomial Edge Fields | Complete resolution | [✅ Yes](kenyon-137/Kenyon137.zip) | [Paper](kenyon-137/kenyon-137.pdf) | [10.5281/zenodo.25732669](https://doi.org/10.5281/zenodo.25732669) |
+| **K137** | Scaling Limits of Gaussian Multinomial Edge Fields | Partial resolution (specified Gaussian limits) | [Supporting statements](kenyon-137/Kenyon137.zip) · [Scope correction](Source_Scope_Corrections.md#k137) | [Revised paper](kenyon-137/kenyon-137.pdf) | [10.5281/zenodo.25732669](https://doi.org/10.5281/zenodo.25732669) (prior edition) |
 | **K138** | Frozen corners at every finite multiplicity in the Aztec diamond | Complete resolution | [✅ Yes](kenyon-138/Kenyon138.zip) | [Paper](kenyon-138/kenyon-138.pdf) | [10.5281/zenodo.25732678](https://doi.org/10.5281/zenodo.25732678) |
 | **K139** | Velocities and Counts of Infinite Paths in Dimer Overlays | Complete resolution | [✅ Yes](kenyon-139/Kenyon139.zip) | [Paper](kenyon-139/kenyon-139.pdf) | [10.5281/zenodo.25732685](https://doi.org/10.5281/zenodo.25732685) |
 | **K140** | The Multinomial Square-Ice Limit | Complete resolution | [✅ Yes](kenyon-140/Kenyon140.zip) | [Paper](kenyon-140/kenyon-140.pdf) | [10.5281/zenodo.25732689](https://doi.org/10.5281/zenodo.25732689) |

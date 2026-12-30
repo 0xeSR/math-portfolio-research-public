@@ -9,3 +9,5 @@ The preceding graph is G minus vw, and its two only struts uv,uw have negative s
 Hence no sign-preserving edge-addition/splitting construction with strict planar equilibrium and the usual minimum-degree invariant yields this graph with exactly the triangle struts. The previous theorem remains unchanged: the desired final geometry independently exists. The claim is a negative answer for the operations preserving signs, not for sequences allowing arbitrary sign changes at old members.
 
 Proof file TwoAdjacentStruts.lean is a candidate exact scalar algebra formalization of the new argument, NOT compiled or kernel-replayed in this audit. The graph-last-step proof and affine-functional reduction are written separately. Existing archived verification should be retained; do not say they check this new proof.
+
+The rational scalar specialization TwoAdjacentStruts_Rat.lean was freshly compiled with Lean 4.37.0 trust zero and separately replayed by leanchecker (exit 0; propext, Classical.choice, Quot.sound). The real candidate is not compiled and the continuous geometry remains written.
