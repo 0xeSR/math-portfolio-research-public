@@ -1,8 +1,8 @@
 # Source-to-proof correction ledger
 
-**Audit in progress, 30 December 2026.** This ledger records confirmed revisions to the public portfolio. Original DOI families are preserved. A pending entry is not a published new version. Scope changes do not by themselves prove new mathematical claims.
+**Audit in progress, 30 December 2026.** This ledger records confirmed revisions to the public portfolio. [Machine-readable correction and DOI queue](AUDIT_CORRECTIONS.csv). Original DOI families are preserved. A pending entry is not a published new version. Scope changes do not by themselves prove new mathematical claims.
 
-- [Kenyon polymer corrections K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md): revised Zenodo v2 editions live.
+- [Kenyon polymer corrections K063/K064](Richard_Kenyon/Question_Editions/Polymer_Questions_Correction.md): revised Zenodo v2 editions live; K064 has a strengthened v3 GitHub manuscript pending Zenodo version synchronization.
 - [Additional Kenyon scope corrections](Richard_Kenyon/Question_Editions/Source_Scope_Corrections.md): revised GitHub files; K021 v2 live, remaining DOI updates pending.
 
 | Entry | Correction | GitHub revision | Zenodo |
