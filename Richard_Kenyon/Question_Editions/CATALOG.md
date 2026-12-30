@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **220** | **38** |
+| **258** | **219** | **39** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -127,7 +127,7 @@
 | **K144** | A sharp length threshold for semialgebraic binary pattern regions | Complete resolution | [✅ Yes](kenyon-144/Kenyon144.zip) | [Paper](kenyon-144/kenyon-144.pdf) | [10.5281/zenodo.25732709](https://doi.org/10.5281/zenodo.25732709) |
 | **K145** | The Number of Independent Subsequence Densities | Complete resolution | [✅ Yes](kenyon-145/Kenyon145.zip) | [Paper](kenyon-145/kenyon-145.pdf) | [10.5281/zenodo.25732714](https://doi.org/10.5281/zenodo.25732714) |
 | **K146** | A Discontinuity in the Limiting Intercluster Probability | Complete resolution | [✅ Yes](kenyon-146/Kenyon146.zip) | [Paper](kenyon-146/kenyon-146.pdf) | [10.5281/zenodo.25732722](https://doi.org/10.5281/zenodo.25732722) |
-| **K147** | The Brownian threshold for weighted bipolar maps | Complete resolution | [✅ Yes](kenyon-147/Kenyon147.zip) | [Paper](kenyon-147/kenyon-147.pdf) | [10.5281/zenodo.25732732](https://doi.org/10.5281/zenodo.25732732) |
+| **K147** | The Brownian threshold for weighted bipolar maps | Partial resolution | [Supporting statements](kenyon-147/Kenyon147.zip) · [Scope correction](Source_Scope_Corrections.md#k147) | [Revised paper](kenyon-147/kenyon-147.pdf) | [10.5281/zenodo.25732732](https://doi.org/10.5281/zenodo.25732732) (prior edition) |
 | **K148** | Gibbs laws, torus limits and coexistence in the periodic five-vertex model | Complete resolution | [✅ Yes](kenyon-148/Kenyon148.zip) | [Paper](kenyon-148/kenyon-148.pdf) | [10.5281/zenodo.25732736](https://doi.org/10.5281/zenodo.25732736) |
 | **K149** | The Unique Optimal Order for the Black-Red-Black-Red Card Game | Complete resolution | [✅ Yes](kenyon-149/Kenyon149.zip) | [Paper](kenyon-149/kenyon-149.pdf) | [10.5281/zenodo.25732740](https://doi.org/10.5281/zenodo.25732740) |
 | **K152** | Two periodic-boundary obstructions for honeycomb dimers | Complete resolution | [✅ Yes](kenyon-152/Kenyon152.zip) · [Update](kenyon-152/K152-Actual-Boundary-Exhaustion-Complete-Principal-Lean.zip) | [Paper](kenyon-152/kenyon-152.pdf) | [10.5281/zenodo.25732752](https://doi.org/10.5281/zenodo.25732752) |
