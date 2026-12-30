@@ -1,0 +1,26 @@
+\section*{The sharp logarithmic scale of the largest loops in the uniform torus model}
+
+Let $G_n=(\mathbb Z/n\mathbb Z)^d$ with nearest-neighbor edges, $d\ge2$, $n\ge5$. Draw the uniform unoriented CRSF; orient every cycle by an independent fair coin, and point noncycle edges toward its cycle. Let $L_n$ be the largest cycle length in lattice edges and $D_n$ the largest ambient torus diameter of a cycle in lattice units. For constants $0<c_d<C_d<\infty$,
+\[
+\mathbb P(c_d\log n\le D_n\le L_n\le C_d\log n)\longrightarrow1.
+\]
+Consequently after rescaling the torus to unit side every cycle collapses uniformly in probability: if loops with diameter below any fixed positive threshold are discarded, the limit is the empty collection. In the topology retaining every nonconstant loop, the earlier non-tightness result remains valid.
+
+For the upper bound use the exact randomized cycle-popping algorithm of Kassel--Kenyon, arXiv:1211.6974v2, Section 2, Theorem 1. Its acceptance probability for each ordinary simple directed cycle is $1/2$ (backtracks have acceptance zero), giving the uniform unoriented law after forgetting orientation. Once a cycle is accepted it is frozen; when the walk hits previously frozen vertices the walk also stops. At every active tip, select an elementary four-edge square beginning in a direction different from the predecessor direction of its current loop-erased path (if that path has no predecessor, any square suffices). Prescribe the four increments along this square. The probability of those increments occurring is $(2d)^{-4}$, using unused independent walk increments even if the walk terminates earlier. If it hits the previous forest it stops. Otherwise its first self-intersection closes a simple ordinary cycle, because the first step was not a backtrack and the following square steps never immediately reverse a step. If there is no earlier intersection, the fourth step closes the prescribed square. That first cycle is accepted with conditional probability $1/2$. Hence the conditional chance the walk ends in the next four steps is at least $p=(2d)^{-4}/2$, irrespective of its prior history. Iterating,
+\[
+\Pr(T>4m\mid\text{history before the walk})\le (1-p)^m .
+\]
+At most $n^d$ walks are started by the algorithm. A produced cycle has length at most the number of steps in the walk that created it. A union bound therefore yields
+\[
+\Pr(L_n>4m)\le n^d(1-p)^m .
+\]
+Taking $m=\lceil(d+2)\log(n)/p\rceil$ gives failure probability at most $n^{-2}$. This upper bound also holds for the law with every oriented ordinary cycle weight $1$, since its acceptance probability increases.
+
+For the lower bound take $k=\lfloor d\log n/[4\log(2d)]\rfloor$ (eventually $k\ge2$ and $k<n/4$). In one coordinate plane use the perimeter of a $k$-by-$1$ rectangle, formed from $\ell=2(k+1)$ vertices; its diameter is at least $k$ in the torus metric. Pack axis-parallel translates in all parallel slices: take distinct vertex-disjoint strips by stepping $k+1$ in the first coordinate and two in the second. For large $n$ there are at least $n^d/[8(k+1)]$ disjoint rectangles. Designate one cyclic orientation on each. In any arrow configuration of nonzero mass, overwrite the outgoing arrows of those $\ell$ vertices to prescribe this cycle. Every preexisting cycle disjoint from the rectangle persists; all meeting the rectangle disappear. The only new cycle is the prescribed one. Since old weights are $1/2\le1$, the new mass is at least half the old mass. The mapping has at most $(2d)^\ell$ preimages. It preserves the status of each other designated cycle because the rectangles are vertex disjoint. Hence even conditional on all previous failures, the mass fraction of success is at least $q=(2d)^{-\ell}/2$. Zero conditioning masses cause no problem by working with unnormalized masses. The probability of avoiding all rectangles is bounded by
+\[
+(1-q)^{\lfloor n^d/[8(k+1)]\rfloor}
+\le \exp\{-\Omega_d(n^{d/2}/\log n)\}.
+\]
+Here $(2d)^\ell\le(2d)^2 n^{d/2}$. Thus with probability tending to one the largest diameter is at least $k$, proving the stated two-sided order. The same proof works for constant oriented weight $1$.
+
+Prior art and scope: Kassel--Kenyon's exact cycle-popping theorem is the cited sampling input. H. Constantin, arXiv:2308.09425, Sections 2--4, proves more general infinite-volume local limits and exponential decay under uniform short-loop assumptions. The estimates above concern the largest loop in a finite periodic volume, including a matching lower order via rectangular packing and the macroscopic empty limit. No claim of priority beyond this comparison is made. This does not settle the fixed smooth magnetic model in dimension three.
