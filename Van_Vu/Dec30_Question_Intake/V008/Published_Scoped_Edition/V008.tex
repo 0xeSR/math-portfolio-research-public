@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={An almost sure linear approximation for random hypergraph counts},
+pdfsubject={The iterated logarithm law for loose Hamilton cycles at uniformity three}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{An almost sure linear approximation for random hypergraph counts}\\[0.4em]
+\large The iterated logarithm law for loose Hamilton cycles at uniformity three}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Ferber, Montealegre and Vu left open the law of the iterated logarithm for loose Hamilton cycles in the random $3$-uniform hypergraph. We prove the two-sided law by controlling all terms beyond the linear edge contribution in fourth moment. More generally, for fixed $k\ge3$ and fixed edge probability, the standardized number of copies of any prescribed sequence of nonempty simple $k$-uniform hypergraphs on $n$ vertices of maximum degree $o(\log n/\log\log n)$ differs almost surely from the standardized edge count by $o(1)$. The proof uses a connected-component estimate for weighted overlaps of two random copies.
+\end{abstract}
+
+\section{The missing case}
+
+Fix an integer $k\ge3$ and $0<p<1$. Include each $k$-set of
+positive integers independently with probability $p$. Denote by
+$G_n$ the restriction to $[n]$ and by $E_n$ its edge count. This
+is the common probability space used for the iterated logarithm
+problem of Ferber, Montealegre and Vu \cite{FMV}. Write
+$Z^*=(Z-\mathbb EZ)/\sqrt{\operatorname{Var}Z}$ whenever the
+variance is positive.
+
+\begin{theorem}\label{cycles}
+For even $n$, let $X_n$ count loose Hamilton cycles of the
+$3$-uniform $G_n$. Almost surely
+\[
+       \limsup_{\substack{n\to\infty\\2\mid n}}
+           \frac{X_n^*}{\sqrt{2\log\log n}}=1,
+ \qquad
+       \liminf_{\substack{n\to\infty\\2\mid n}}
+           \frac{X_n^*}{\sqrt{2\log\log n}}=-1 .
+\]
+\end{theorem}
+
+Theorem~1.8 of \cite{FMV} gives the upper oscillation law
+for loose Hamilton cycles when $k\ge4$. The case $k=3$ is
+left open on p.~4. The second-moment comparison on p.~22
+leads to a nonsummable bound in this case. We retain the
+linear comparison but estimate its error using a weighted
+overlap and a fourth moment. This yields a statement even
+when the pattern changes arbitrarily with $n$.
+
+\begin{theorem}\label{general}
+For each $n$ let $H_n$ be a deterministic, simple, nonempty
+$k$-uniform hypergraph on $[n]$, possibly with isolated vertices.
+Assume
+\[
+             \Delta(H_n)=o\left(\frac{\log n}{\log\log n}\right).
+\]
+If $X_n$ is the number of copies of $H_n$ in $G_n$, then
+$X_n^*-E_n^*\to0$ almost surely. Consequently $X_n^*$ satisfies
+the two-sided law in Theorem~\ref{cycles} along all integers,
+or along any prescribed infinite set of integers of bounded gaps.
+The assertion is for each predetermined sequence of patterns.
+\end{theorem}
+
+A loose Hamilton cycle on $n$ vertices in uniformity three
+has edges $\{v_{2i-1},v_{2i},v_{2i+1}\}$ in cyclic indexing
+of a vertex ordering. Its maximum degree is two. All copies
+are related by relabeling, so Theorem~\ref{general} on even
+integers gives Theorem~\ref{cycles}. Multiplying $X_n$ by a
+deterministic positive factor to count orderings or embeddings
+does not change $X_n^*$.
+
+\section{The expansion by edge sets}
+
+Put $B=\binom nk$, $a=|H_n|$ for the number of pattern edges
+and $D=\Delta(H_n)\ge1$. Let $C$ be the edge set of a uniformly
+relabeled copy of $H_n$ independent of $G_n$. All images occur
+equally often since their stabilizers have the same size.
+For an edge $e$ put $\xi_e={\bf1}_{e\in G_n}/p-1$. These
+variables are independent with mean zero, variance
+$\lambda=(1-p)/p$ and absolute value at most $1/p$. Then
+\begin{align}
+ \frac{X_n}{\mathbb E X_n}
+   &=\mathbb E_C\prod_{e\in C}(1+\xi_e)
+     =1+L+R,\label{expand}\\
+ L&=\frac a B\sum_e \xi_e,\qquad
+ R=\sum_{|S|\ge2} q_S\prod_{e\in S}\xi_e,\qquad
+ q_S=\Pr_C(S\subseteq C).
+\end{align}
+The edge sets $S$ range over subsets of all $B$ possible edges.
+Monomials with distinct supports are orthogonal by independence
+and centering. Therefore
+\begin{equation}\label{var}
+ v:=\mathbb E L^2=\lambda a^2/B,\qquad
+ \mathbb E R^2=\sum_{|S|\ge2}\lambda^{|S|}q_S^2,\qquad
+ L/\sqrt v=E_n^* .
+\end{equation}
+
+\section{Overlaps at a fixed exponential weight}
+
+\begin{lemma}\label{overlap}
+For each fixed $K>0$,
+\[
+             \sum_{|S|\ge2}K^{|S|}q_S^2
+                      \le \frac{a^2}{n^k}\,n^{-1+o(1)} .
+\]
+If $D$ is bounded, the right side may be taken to be
+$O(a^2/n^{k+1})$.
+\end{lemma}
+
+\begin{proof}
+For independent copies $C,C'$ the left side is
+$\mathbb E\sum_{S\subseteq C\cap C',\,|S|\ge2}K^{|S|}$.
+By permutation symmetry we can fix the first copy to $H_n$.
+For a set $S$ of $t\ge2$ edges of this first copy, let $u$
+be the number of vertices covered by $S$ and $c$ the number
+of components of its edge-intersection graph. Two pattern
+edges are neighbors in that graph if they share a vertex.
+Its maximum degree is at most $kD$.
+
+For fixed $t,c$ the number of choices of $S$ is at most
+\[
+                2^t a^c(kD)^{2(t-c)}.
+\]
+Indeed order the components by a fixed rule and record their
+positive sizes, in at most $2^t$ ways. For each component
+of size $j$, choose its root edge in at most $a$ ways.
+A depth-first traversal of a spanning tree of the component
+is a walk of length $2(j-1)$ whose visited edges determine
+the component. The displayed bound follows by counting all
+such walks, with overcounting harmless.
+
+For a fixed $S$, use the inverse of the uniform relabeling of
+the second copy. The images of the $u$ covered vertices form
+a uniform injection into $[n]$. To count successful injections,
+take a rooted spanning tree of each edge component and visit
+parents before children. Each root has at most $a\,k!$
+assignments. A child edge meets an already assigned vertex,
+so there are at most $D$ choices of its image edge and at most
+$k!$ assignments within it. Ignoring all consistency restrictions
+only increases this bound. Thus
+\[
+              q_S\le\frac{a^c D^{t-c}(k!)^t}{(n)_u}
+                         \le\frac{a^c D^{t-c}(k!)^t}
+                                  {(n/\mathrm e)^u}.
+\]
+For the last inequality, the average logarithm of the largest
+$u$ integers up to $n$ is at least the average for all $n$,
+and $\log(n!)\ge n\log n-n$.
+
+There are at most $kt^2$ choices of $(u,c)$ for a given $t$.
+Using $u\le kt$ and $a\le nD$, the total contribution at size
+$t$ is at most
+\begin{equation}\label{level}
+       \frac{a^2}{n^k}\,(C_k(1+K)D^5)^t
+                    \max_{u,c} n^{-g},\qquad
+       g=u-2c-(k-2).
+\end{equation}
+Indeed $a^{2c}\le a^2(nD)^{2c-2}$, and the polynomial in $t$
+can be absorbed into the exponential constant. The maximum is
+over realized types only. Empty levels contribute zero.
+
+For $c=1$ we have $u\ge k+1$ by simplicity and $t\ge2$.
+For $c\ge2$, components have disjoint supports and $u\ge kc$,
+so $g\ge(k-2)(c-1)$. Thus always $g\ge1$. Also $kt\le uD$
+by the degree bound, whence
+\[
+       g\ge (k-2)(u/k-1)\ge (k-2)(t/D-1).
+\]
+For $t\ge2D$ this implies $g\ge t/(2D)$. Put
+$A=C_k(1+K)D^5$, increasing the constant so that $A\ge1$.
+Summing \eqref{level} below $2D$ costs at most
+$2D A^{2D}/n$ in units of $a^2/n^k$. Above and including
+$2D$ the sum is bounded by the geometric tail
+\[
+       \frac{A^{2D}/n}{1-A n^{-1/(2D)}} .
+\]
+Our degree hypothesis gives $D\log(2A)=o(\log n)$.
+The denominator tends to one and both costs are
+$n^{-1+o(1)}$, or $O(n^{-1})$ when $D$ is bounded.
+\end{proof}
+
+\section{A binary product inequality}
+
+We include a short proof to keep the dependence on the degree
+of the polynomial explicit. For independent centered variables
+$\xi_i$ of magnitude at most $M$ and a multilinear polynomial
+$F=\sum_S f_S\prod_{i\in S}\xi_i$,
+\begin{equation}\label{tensor}
+              \|F\|_4^2\le\sum_S (4M^2)^{|S|} f_S^2 .
+\end{equation}
+For real $a,b$ and a single such variable $\xi$, expansion
+and $4|a||\xi b|^3\le2a^2(\xi b)^2+2(\xi b)^4$ give
+\[
+   \mathbb E(a+\xi b)^4
+       \le a^4+8M^2a^2b^2+3M^4b^4
+       \le (a^2+4M^2 b^2)^2.
+\]
+Write the polynomial as $A+\xi_1 B'$ and condition on the other
+coordinates. Taking square roots of the integrated bound and
+using the triangle inequality in $L^2$ gives
+\[
+        \|F\|_4^2 \le \|A\|_4^2+4M^2\|B'\|_4^2 .
+\]
+Induction from a constant proves \eqref{tensor}. In particular
+the bound applies at the full degree of the pattern.
+
+Applying Lemma~\ref{overlap} first with $K=\lambda$, then with
+$K=4/p^2$ in \eqref{tensor}, and using $v\asymp_{k,p}a^2/n^k$,
+we obtain
+\begin{equation}\label{rest}
+      \frac{\mathbb E R^2}{v}\le n^{-1+o(1)},\qquad
+      \frac{\mathbb E R^4}{v^2}\le n^{-2+o(1)}.
+\end{equation}
+For bounded degrees the exponents hold without the $o(1)$
+up to fixed multiplicative constants.
+
+\section{Almost sure comparison and the two tails}
+
+Set $s_n=\sqrt{v+\mathbb E R^2}$. Orthogonality in
+\eqref{expand} gives the exact equality
+\[
+      X_n^*=\frac{\sqrt v}{s_n} E_n^*+R/s_n,\qquad
+        0\le 1-\frac{\sqrt v}{s_n}\le n^{-1+o(1)} .
+\]
+For each fixed $\eta>0$, Markov's inequality and \eqref{rest}
+give
+\[
+          \Pr(|R|/s_n>\eta)\le\eta^{-4}n^{-2+o(1)}.
+\]
+This is summable, so the first Borel--Cantelli lemma at a
+countable sequence of thresholds decreasing to zero gives
+$R/s_n\to0$ almost surely. No independence in $n$ is used.
+The same estimate permits thresholds $n^{-\delta}$ for
+$0<\delta<1/4$.
+
+Order all potential edges by their largest vertex, breaking
+ties deterministically. The centered edge sum on $[n]$ is
+the sum of the first $B_n=\binom nk$ independent centered
+Bernoulli variables. For completeness we justify passage from
+the classical two-sided law of the iterated logarithm for
+partial sums to the times $B_n$, even along any prescribed
+sequence of $n$ with bounded gaps. If $n'$ is the next
+admissible size, then $B_{n'}-B_n=O(n^{k-1})$. Hoeffding's
+inequality and a union bound show that the probability that
+any centered increment within this block has magnitude
+exceeding $\eta\sqrt{B_n}$ is at most
+$C n^{k-1}\exp(-c\eta^2 n)$. These bounds are summable.
+Almost surely all such increments are $o(\sqrt{B_n})$.
+The normalizations have ratio tending to one throughout each
+block, and $\log\log B_n\sim\log\log n$. Thus the edge count
+has both limiting oscillations, in particular
+$E_n^*=O(\sqrt{\log\log n})$ almost surely.
+
+The deterministic scaling error multiplying $E_n^*$ therefore
+vanishes even before division by $\sqrt{2\log\log n}$. Together
+with the remainder estimate this proves Theorem~\ref{general}
+and the asserted case of loose Hamilton cycles.
+
+
+
+\section*{Formal verification}
+The project proves the fourth-moment inequality for arbitrary multilinear polynomials on binary product spaces in \texttt{BiasedCube.bernoulli}. In \texttt{CopyOverlap} it checks the double count, the gains in the exponent from the vertex and degree inequalities, and the normalization inequality. \texttt{Fluctuations.inherited} derives the two-sided law in the eventual and infinitely-often formulation given the edge law, a scale tending to one and summable error tails. It uses the first Borel--Cantelli lemma in Mathlib. The combinatorial enumeration, its asymptotic estimates and the identification of these inputs in the hypergraph model are in the paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{FMV} A.~Ferber, D.~Montealegre and V.~Vu,
+\href{https://arxiv.org/pdf/1607.08865v3\#page=4}{Law of Iterated Logarithm for random graphs},
+arXiv:1607.08865v3, Theorems~1.7--1.8 and Secs.~6--7.
+\href{https://doi.org/10.1002/rsa.20784}{Random Structures \& Algorithms}.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Two-Gap Obstruction and a Relabeled Domino Formula},
+pdfsubject={Kenyon research questions, no. 104}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A Two-Gap Obstruction and\\a Relabeled Domino Formula}\\[0.4em]
+\large Kenyon research questions, no. 104}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A single region with the original small-central labels and one Laurent monomial per tiling cannot represent every noninterlaced minor with gaps on both sides. We give an obstruction for every size $n\ge7$, and construct a single region for all sizes if monomial labels are permitted.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Extend formulas to two noncontiguous index sets~\cite{QuestionSource}.
+
+The obstruction uses a minor with total multiplicity eleven and a repeated monomial. Localizing each alternating cycle forces injectivity within one period, while prime multiplicity prevents independent variation in two periods. The positive construction explicitly describes the change of labels.
+
+\href{https://arxiv.org/pdf/1411.7425}{Kenyon and Wilson, Section 4} prove a Laurent expansion for disjoint minors and a subtraction-free rational expression for noninterlaced ones. The missing sign conclusion concerns the actual coefficients after division and collection.
+
+\section{All coefficients are positive on the support}
+
+Write $R_i,C_i$ in alternating order around a circle of $2n$ slots, numbered $2i,2i+1$ respectively. Put $R=\{R_i\}$. Encode a disjoint minor with row set $A$ and column set $B$ by
+\[
+P(A,B)=(R\setminus R_A)\cup C_B.
+\]
+\subsection{1. The small central coordinates are weakly separated}
+
+Let $c=n+(n\bmod 2)$. For the paper's central parameters $x,y$ take the cyclic interval $I=[x-y-1,x+y-1)$ of $2y$ slots. The encoded set keeps row slots outside $I$ and takes column slots inside $I+c$. Indeed its first deleted row is $\lfloor(x-y)/2\rfloor$, and its first inserted column is $\lfloor(x-y+n-((n-1)\bmod2))/2\rfloor$. The empty interval gives $R$. This argument includes all \textbf{nonsymmetric} small central minors, with the paper's parity convention on the last level.
+
+Take two intervals and rotate the origin, exchanging them if needed, to write $I=[0,a)$ and $J=[d,d+b)$ with $0\le d\le n$. Both $a,b$ are at most $\min(c,2n-c)$. Put $U=I\setminus J$ and $V=J\setminus I$. The first encoded set minus the second consists of row slots in $V$ and column slots in $U+c$. These are all in the single interval
+\[
+[\min(\max(a,d),c),\ \max(d+b,c+a)).
+\]
+The opposite difference lies outside. Indeed $U$ lies below both $a$ and the cut whenever $d\ge a$, and when $d<a$ the lower end of the cut is $a$. An unwrapped point of $V+c$ lies above the cut, while a wrapped one is less than both $d$ and $c$. Thus the differences cannot alternate. Intervals105 checks the separating interval including the wrap and nesting cases. Central105 verifies the indexing.
+
+\subsection{2. Noninterlaced minors have the correct sign}
+
+Use the chart of $\operatorname{Gr}(n,2n)$ with base minor $\Delta_R=1$ and with the columns of $R$ equal to the identity matrix. Define $M_{ij}$ by the sorted single-replacement minor $\Delta_{P(\{i\},\{j\})}$. Each is a signed entry in the other $n$ columns. These signs can be assigned independently, so this chart realizes an arbitrary matrix.
+
+For noninterlaced $A,B$ put the cyclic cut before $A$ so all the replaced slots precede all the inserted slots. This is legitimate because moving a column past the cut with multiplier $(-1)^{n-1}$ preserves every sorted maximal minor. List the rows in increasing order and the columns in decreasing order after the cut. Then
+\[
+\Delta_{P(A,B)}=\det M_A^B.
+\]
+To see this, before sorting, keep each replacement column in its paired row slot. The untouched identity columns reduce the determinant to the replaced block. The sorting sign of a single move from $u$ to $v>u$ is the product of two signs, one from each endpoint, given by the parity of the number of original slots strictly beyond that endpoint. Thus single-move signs factor into row and column signs. The product for the reverse pairing equals the simultaneous sorting sign. Each pair of moved slots is nested, so its relative order flips exactly once in the single moves and once in the simultaneous move. Untouched slots pose no further issue. Parity105 and Plucker105 check this for arbitrary sizes.
+
+\subsection{3. Complete the cluster and discard extra coordinates}
+
+Extend the finite weakly separated family, including $R$, to a maximal one. By \href{https://arxiv.org/pdf/1109.4434}{Oh--Postnikov--Speyer, Theorem 1.6}, these coordinates are an extended cluster for the Grassmannian. Any other Plücker coordinate also belongs to an extended cluster by the same argument starting from its singleton. Apply \href{https://arxiv.org/pdf/1306.2415}{Lee--Schiffler, Theorem 1.1} for skew-symmetric cluster algebras. This gives a Laurent polynomial with nonnegative integral coefficients in the completed cluster. Frozen variables are included.
+
+Set the base and all extra cluster variables to one. This substitution is legitimate on the seed torus. By the contiguous-minor corollary of \href{https://arxiv.org/pdf/1411.7425}{Kenyon--Wilson, Section 4}, each off-diagonal entry is determined by the small central minors alone. Our target uses only such entries. It is therefore unchanged under the specialization, which deletes factors in each Laurent monomial without subtracting any terms. Since seed coordinates are independent, this proves coefficient positivity in the original small central variables. The identity holds formally wherever the Laurent expression is defined. For a symmetric matrix, identify opposite variables in odd size. In even size a missing off-center partner is the sum of two products divided by the other partner, by the condensation identity of Section 4.2. One must check denominator powers before making any claim about that reduced symmetric set. The proof here concerns the full set for a general matrix asked about at the start of Section 4.2.
+
+Laurent105 checks the transfer from a full Plücker expansion and reconstruction. The two general cluster theorems and the published reconstruction result are external inputs. This is a Lean verification of the new reduction. It does not re-formalize those published theories.
+
+\section{The fixed small-central rule fails for two gaps}
+
+For the term-by-term formula of \href{https://arxiv.org/pdf/1411.7425}{Kenyon and Wilson, Section 4} and \href{https://arxiv.org/pdf/1507.02611\#page=5}{Lai, Section 1}, take the original labels $v_{x,y}=\mathrm{CM}_{x,y}$, the reciprocal of the product of the two labels on a domino's shared edge, and the covering monomial. We ask for one region all of whose tilings contribute, each giving a Laurent monomial in the small central minors. Holes, disconnected pieces, arbitrarily wide regions and repetition of the labels by their horizontal periods are allowed. The matrices are generic, as in the minor identities.
+
+\textbf{Counterexample.} Use zero-based indices and $n=7$. The rows $(0,2)$ and columns $(5,3)$ each have a gap. Write the block on rows $0,1,2$ and columns $3,4,5$ in increasing order as
+\[
+\begin{pmatrix} a& b& x\\ f&c&d\\ y&g&e\end{pmatrix}.
+\]
+Then $a,b,c,d,e$ are the central labels at $(1,1),\ldots,(5,1)$. At height two and columns $2,3,4$ put
+$u=bf-ac,\ v=xc-bd,\ w=dg-ce$.
+At $(3,3)$ put $t=x(cy-fg)-b(dy-fe)+a(dg-ce)$.
+All nine are among the independent central variables. Independence of the entire small-central set also follows from reconstruction of the $7\cdot6$ arbitrary off-diagonal entries from exactly $7\cdot6$ such variables.
+
+By $v(cy-fg)=uw+ct$, our minor satisfies
+\[
+\begin{split}
+ bdc^2v\,(xy-ae)={}&abcdvw+bcdeuv+2bduvw\\
+ &+ac^2ev^2+acv^2w+ceuv^2+uv^2w\\
+ &+b^2d^2uw+b^2cd^2t+bcdtv .
+\end{split}
+\]
+Thus there are exactly \textbf{11} tilings if such a formula exists (set every small central label equal to one). Two must yield the identical monomial $uw/c^2$. See Eleven104.lean.
+
+\textbf{Localizing an arbitrary alternating cycle.} Extend matchings by zero off the region. The symmetric difference of two tilings decomposes into disjoint simple cycles of cell centers, each of which can be switched independently. For a single such switch let $h(i,j)$ be the indicator of the integer lattice vertices inside the cycle, including any in a hole. The change of the exponent at a lattice vertex, before periodic identification, is up to a common sign
+\[
+(-1)^{i+j}\,[h(i,j-1)+h(i,j+1)-h(i-1,j)-h(i+1,j)] .
+ \tag{*}
+\]
+Indeed orient each dual edge from a black cell to a white cell. The change in occupancy is the signed difference of the indicators at the two ends of the crossed primal edge, according to its left and right sides. Sum the negatives of these changes on the four incident segments. The two center terms in each direction cancel those of the perpendicular direction. The covering factor does not change. This also proves (*) by linearity for a sum of signed cycle indicators.
+
+The labels at every positive small height have horizontal period 14, with distinct variables in the period. Thus all contributions at a given point of the quotient cylinder have the same checkerboard sign. At the top inside row $j=T$ every inside point gives a nonzero change directly above it at height $T+1$, with no possibility of cancellation there. All cycles have an inside lattice vertex and are above the base $j=0$. Consequently $T\le2$. The same conclusion holds even if one permits a taller drawing up to the original strip height 7, provided every tiling still gives a small-central monomial. Indeed generic non-small minors at heights 4 through 6 are distinct irreducible polynomials modulo translation by 14, and each contains a diagonal variable. Their total exponent in each tiling must be zero by unique factorization. At height 7 all labels are full determinants up to sign, but boundary exponents are individually nonnegative by the covering rule (at most one supporting segment). Their sum must be zero as well, so none can change. This excludes any higher top row. Irreducibility here is the ordinary irreducibility of a generic square determinant, and distinct row and column sets distinguish the polynomials.
+
+The displayed expansion uses only column 3 at height 3, so $h(i,2)=0$ unless $i\equiv3\pmod {14}$. This follows immediately from (*) at height 3 since all summands of the unsigned indicator are nonnegative. At height 2 the only variables used are at columns $2,3,4$. Outside those columns both horizontal neighbors in row 2 have zero indicator. Formula (*) now forces $h(i,1)=0$ unless $i\bmod14\in\{2,3,4\}$.
+
+\textbf{Independence across periods.} The inside unit squares of a simple cycle of cell centers are edge-connected. For instance a curve in the open interior joining their centers can be perturbed to miss the finitely many grid corners. So the inside integer points all belong to one three-column window $2+14k,\ldots,4+14k$. Each changed domino edge surrounds one of these points. Both its incident cells have lower-left columns in $1+14k,\ldots,4+14k$. Distinct such blocks of cells are disjoint.
+
+Delete every edge that occurs in no perfect matching, then remove the edges used by every matching together with their endpoints. Every remaining edge changes on a cycle of the kind just discussed. Thus perfect matchings factor as independent choices on the separate blocks. Conversely any recombination of the block matchings with the forced edges is a perfect matching. Since 11 is prime, at most one block can have multiple choices.
+
+For two choices differing only in one block all changes in (*) are in columns $1+14k,\ldots,5+14k$. No labels in that window at a given height are identified. If the two monomials were equal then (*) would be zero at every positive height. Its equations at heights 3 and 2 successively force the signed height difference at levels 2 and 1 to vanish. The original occupancy differences are then zero too, so the choices agree. This contradicts the repeated term. Lifts104.lean checks the stencil, top-row argument, localization, single-period injectivity and the finite-product contradiction.
+
+This answers the fixed-label, term-by-term question negatively in general. It leaves room for other generating functions, including both constructions below. The counterexample makes no assertion about the different problem restricted to symmetric matrices.
+
+\section{Two positive extensions}
+
+For two sets with gaps one gets a positive \textbf{filtered family} with the original coordinate weights. Expand the determinant over permutations and expand each entry by the truncated Aztec diamonds of Kenyon--Wilson. For each Laurent exponent vector, order the positive tuples of tilings lexicographically and separately count the negative tuples with that vector. Delete that many initial positive tuples. The cluster positivity argument ensures there are enough. The remaining positive tuples give the expansion, each with its original weight. This construction is finite and may be large.
+
+There is also a single region with monomial labels. Enumerate the resulting terms $w_0,\ldots,w_{k-1}$ with repetition. Take cells $(i,0),(i,3)$ for $0\le i\le2k-2$ and cells $(2j,1),(2j,2)$ for $0\le j<k$, using lower-left corners. Give vertex $(2j,2)$ the label $w_j$, with all others labeled one. Apply the reciprocal-endpoint domino weights of Section 4 and multiply by the product of the labels.
+
+In a bridge either the two inner cells are paired together or both are paired outwards. Exactly one bridge is paired outwards. Otherwise either both odd rails are uncovered or the segment between two successive selected even positions has odd length. For a given choice the two rails are forced. The middle domino in each unselected bridge cancels precisely its own label. The tiling sum is consequently $\sum_j w_j$. Strip104 checks the bijection by the cell covering equations, and Domino104 proves the weight identity.
+
+Both constructions work with arbitrary gaps. The first uses filtering of tuples. The second uses a single region and monomial labels. The seven-node example explains the need to modify the rule.
+
+\subsection{Computation}
+
+central\_terms.py computes the labels by signed determinant expansion and exact multivariate Laurent division, without explicitly enumerating entry tilings. Use zero-based indices with rows and columns in opposite circular orders.
+
+Running \texttt{python3 -B central\_terms.py 8} checks 896 ordered instances against direct integer determinants, including 146 with gaps on both sides. These checks are independent of the general proof.
+
+
+\section{An obstruction in larger sizes}
+
+The eleven-term counterexample persists for \textbf{every} generic $n$ by $n$ matrix with $n\ge7$ under the same fixed-label, term-by-term rules. Let $h=\lfloor(n-1)/2\rfloor$. Use rows $0,2$ and columns $h+2,h$, taking the surrounding three-by-three block on $0,1,2$ and $h,h+1,h+2$.
+
+Indeed the first column of the central label at $(x,y)$ is $h+\lfloor(x-y+1)/2\rfloor$ for both parities of $n$. The first row is $\lfloor(x-y)/2\rfloor$. Thus the nine labels of the earlier proof occur at exactly the same positions and are small since $3<n/2$. Their symbolic expansion has total multiplicity eleven and one repeated monomial.
+
+In the top-row argument a first changed label at height greater than three remains impossible. Small labels there are independent and unused. Higher nonsmall labels are excluded as in the earlier determinant factorization argument. The remaining alternating cycles are therefore confined to the same three-column windows, now repeated with period $2n$. This even period preserves signs and separates the five-column neighborhoods. The same block factorization, primality of eleven and injectivity within one window give the contradiction. Lean checks the translated central indices, disjointness and window separation. The argument concerns generic matrices with the prescribed labels.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Fixed104.exactExpansion}, \texttt{Fixed104.uniqueHeight} and \texttt{Fixed104.independent} check the polynomial, height uniqueness and prime factor argument. \texttt{Strip104.positive\_domino} gives the relabeled sum. The cycle geometry and the cited cluster theorems are used in the written proof.\par}
+
+The accompanying \texttt{Kenyon104.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S104} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425}{\emph{The space of circular planar electrical networks}}.
+\bibitem{L} T.~Lai, \emph{Proof of a conjecture of Kenyon and Wilson on semicontiguous minors}, \href{https://arxiv.org/abs/1507.02611}{arXiv:1507.02611}.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425v3\#page=24}{The space of circular planar electrical networks, Further generalization in the note after Conjecture 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

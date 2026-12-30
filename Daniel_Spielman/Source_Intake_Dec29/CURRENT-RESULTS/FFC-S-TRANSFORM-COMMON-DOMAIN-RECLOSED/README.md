@@ -1,0 +1,10 @@
+# FFC-S-TRANSFORM-EXTENSION | full source result
+The question following Theorem 1.13 in Marcus–Spielman–Srivastava asks whether reciprocal S-transform submultiplicativity extends beyond nonnegative-rooted polynomials. For every degree d≥2, the answer is yes for the common convolution-closed family consisting of all the old polynomials plus the mixed-sign rank-two band described on page 1. Both inputs may be signed. The bound holds for every w>0 with the actual moment's rightmost inverse above the roots; x^d uses the zero convention.
+
+**Primary theorem:** `RankTwo.common_domain_theorem`, in `source/CommonSourceFinal.lean`. Its sole argument is the natural index m=d−2. Its conclusions assert strict enlargement, closure and the reciprocal-S product inequality for all common-domain pairs. THEOREM-TYPE.txt gives Lean's printed full type. No prior positive-positive convolution theorem or proposed mathematical claim is used as an unproved premise.
+
+**Evidence:** `logs/CommonSourceFinal.log` contains all four final axiom reports. All 33 supplied source files are the byte-identical versions compiled on Lean 4.29.0-rc4 with mathlib at 294b7c26a7cac74c34b43ddace82c85ebff331b1. Each has a per-module build log; original base and closure logs are retained. No .olean file is needed in the distribution. To rebuild from source, run `./REPLAY.sh` under the pinned toolchain, or set LEAN and MATHLIB_LEAN_PATH as described in the script. The script makes fresh build/log directories and checks for errors and sorryAx.
+
+**Manuscript:** manuscript.pdf and editable manuscript.tex. Pages 1–3 give the signed family, novelty boundary, and quadratic refinement; pages 4–5 give independent proofs for ordinary closure and the positive-positive transform estimate, including projection reduction and zero cases. This is not a claim about arbitrary mixed-sign polynomials, priority over all literature, or peer review. One-sided enlargements were known previously (Cohen–Cohen–Maor, ECCC TR24-089, Lemma 4.11; Cohen–Maor, APPROX/RANDOM 2026, Lemma 17).
+
+One source question, superseding previous FFC holds and supplements.

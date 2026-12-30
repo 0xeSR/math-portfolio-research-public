@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Four evaluations for a periodic Fisher spectral curve},
+pdfsubject={Kenyon research questions, no. 309}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Four evaluations for a periodic\\Fisher spectral curve}\\[0.4em]
+\large Kenyon research questions, no. 309}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Zhongyang Li determined where the spectral curve of a periodic Fisher graph with the specified ferromagnetic weights can meet the unit torus. We give a four-evaluation decision procedure, identify the role of the real structure, and show how the test passes to finite covers.
+
+\end{abstract}
+
+\section{The spectral question}
+
+Replace each vertex of a hexagonal lattice by a small triangle
+with its three incident edges attached at separate vertices.
+A dimer on this Fisher graph can occupy a triangle side or
+a link joining two triangles. In the doubly periodic case,
+take the orientation and seams of \cite[Figure 1.1]{L}.
+Twist the signed weighted adjacency entries across the seams
+by $z,w$ and the reverse entries by the reciprocal factors.
+Write $K(z,w)$ for the resulting twisted Kasteleyn matrix on
+a period cell and $P(z,w)=\det K(z,w)$.
+
+The coefficients of this Laurent polynomial are real. Li credits
+Richard Kenyon with suggesting the spectral problem
+\cite[p.~6]{L}. For precision we use the hypotheses and
+numbering in the linked author manuscript.
+
+\begin{theorem}[Li {\cite[Theorems 1.1 and 1.2]{L}}]
+For a positively weighted cylindrical Fisher graph the one-variable
+spectral polynomial has either no unit-circle root or only one
+distinct root there, a real one. For even circumference only
+$1$ is possible in the stated convention.
+
+For the doubly periodic graph assume all weights positive, the
+triangle sides of weight one, and an even number of incident
+links with weights strictly between zero and one at each triangle.
+The unit-torus intersection is empty or consists of one real
+point of multiplicity two.
+\end{theorem}
+
+These conditions refer to the links incident to each whole
+triangle. In the doubly periodic statement the triangle sides
+have already been normalized.
+
+\section{A decision using four real matrices}
+
+\begin{proposition}
+Under the doubly periodic hypotheses a torus zero exists exactly
+when
+\[
+   P(1,1)P(1,-1)P(-1,1)P(-1,-1)=0.
+\]
+If it exists, the unique vanishing factor identifies its location.
+\end{proposition}
+\begin{proof}
+Only the uniqueness part of Li's result is needed here.
+Conjugation of both coordinates preserves the torus and the zero
+set. A unique torus zero is fixed by conjugation. Each coordinate
+then satisfies $z^2=z\bar z=1$, so it equals $1$ or $-1$.
+The reverse implication holds because each sign pair belongs
+to the torus.
+\end{proof}
+
+For a fundamental matrix of order $N$, four real determinant
+evaluations take $O(N^3)$ field operations by elimination.
+For rational weights these can be exact. Small floating point
+determinants by themselves do not decide singularity. The same
+argument for the cylinder needs only $P(1)$ and $P(-1)$.
+
+\section{Larger rectangular period cells}
+
+Keep the lifted orientation from the base cell. In an $r$ by
+$s$ cover, let $Z,W$ be the total twists across the enlarged
+cell. The determinant in this convention factors as
+\[
+      P_{r,s}(Z,W)=
+           \prod_{z^r=Z}\ \prod_{w^s=W} P(z,w).
+\]
+Indeed the two commuting one-cell shifts on twisted functions
+satisfy $T_1^r=Z$ and $T_2^s=W$. For nonzero $Z,W$ the two
+polynomials have simple roots, and the joint eigenspaces are
+copies of the original cell space. On the joint space with
+eigenvalues $z,w$ the operator is $K(z,w)$. Taking determinants
+proves the formula.
+
+In particular each root chosen over a unit twist has unit
+modulus. If the base sign test finds $(\sigma,\tau)$, the only
+possible zero on the enlarged torus is
+$(\sigma^r,\tau^s)$, and it occurs. Exactly one factor vanishes
+there. Taking local analytic roots of the two nonzero twists is
+a nonsingular change of coordinates, so multiplicity is preserved.
+An empty intersection stays empty. This conclusion uses the
+specified lifted seams, since changing the twist convention can
+change the sign labels.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{FisherSigns.realSign}, \texttt{FisherSigns.uniqueReal} and \texttt{FisherSigns.finiteTest} prove the abstract sign test for an involution on a field, given conjugation symmetry of zeros and at most one torus zero. Apply it with ordinary complex conjugation. The geometric uniqueness and multiplicity inputs are Li’s. The finite-cover factorization is given in prose.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon309.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{L} Z.~Li,
+\href{https://doi.org/10.1063/1.4904454}{Spectral curves of periodic Fisher graphs},
+J.~Math.\ Phys.\ \textbf{55} (2014), 123301.
+\href{https://www2.math.uconn.edu/~zhongyang/isingcurvefinalfinal.pdf\#page=4}{Author manuscript, Theorems~1.1 and 1.2}
+and \href{https://www2.math.uconn.edu/~zhongyang/isingcurvefinalfinal.pdf\#page=6}{acknowledgment}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

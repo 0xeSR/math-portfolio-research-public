@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Perfect matchings for two special Tutte evaluations},
+pdfsubject={Kenyon research questions, no. 27}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Perfect matchings for two\\special Tutte evaluations}\\[0.4em]
+\large Kenyon research questions, no. 27}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We describe a matching model along $(x-1)(y-1)=1$ and a medial-circuit model for the absolute value at $(-1,-1)$. We recover the sign at the latter point by binary character cancellation.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Matching interpretations at other special Tutte polynomial evaluations~\cite{QuestionSource}.
+
+The requested connection can be made directly on embedded graphs. At the second point the choice on each cycle records a straight-through circuit color. Fixing one color removes the common binary ambiguity. The resulting matchings recover actual bicycles, so the count does not require an oracle for the Tutte polynomial.
+
+\section{An edge-subset model}
+Kenyon, Propp and Wilson \cite[Section 7]{K} ask for further connections between matching enumeration and tractable Tutte evaluations. We give two constructions. The first is deliberately simple and uses only the size of an edge subset. The second uses the embedding.
+
+Write $E$ for the edge set, $m=|E|$ and $r(A)$ for the graphic rank of $A\subseteq E$. With $r=r(E)$ the rank expansion is
+\[
+       T_G(x,y)=\sum_{A\subseteq E}(x-1)^{r-r(A)}
+                                 (y-1)^{|A|-r(A)} .
+\]
+Let $t\ne0$. For each edge make a disjoint copy of the bipartite square $K_{2,2}$, with both vertex classes labeled $0,1$. Give its edge from left zero to right one weight $t$ and all others weight one. A perfect matching records $A$ by using the transposition exactly on the squares indexed by $A$. Thus the matching weight sum is
+\[
+             \sum_{A\subseteq E} t^{|A|}
+               = t^r T_G(1+t^{-1},1+t)=(1+t)^m .
+\]
+The bijection and identity require only the two bounds $r(A)\le r$ and $r(A)\le|A|$.
+
+\section{The bicycle space}
+
+For a connected plane graph with at least one edge, the absolute value of $T_G(-1,-1)$ counts perfect matchings of a bipartite graph built from its straight-through medial circuits. This is a concrete interpretation of a further \href{https://arxiv.org/pdf/math/9903025\#page=30}{special point}. We use the classical \href{https://www.math.cmu.edu/~af1p/Texfiles/tutte.pdf\#page=4}{Read--Rosenstiehl evaluation}
+\[
+T_G(-1,-1)=(-1)^{|E|}(-2)^b
+\]
+where $b$ is the dimension of the bicycle space, consisting of edge sets that are both binary cuts and binary cycles.
+
+\textbf{Construction.} At each medial crossing continue straight, ignoring the other strand. Color each resulting circuit by a bit and prescribe color zero on one distinguished circuit. Associate a separate abstract even cycle of length $4\ell$ to every nondistinguished circuit of $\ell$ passages. Each bit chooses one of its two alternating perfect matchings. The empty graph has one matching.
+
+\textbf{Why the count works.} At each crossing record the exclusive-or of the two strand colors. Around any primal vertex or dual face these differences telescope, so the resulting edge labels form an even subgraph of both the primal and the dual. Plane duality makes them a bicycle. Conversely any bicycle has the form $u_v+u_w=f_L+f_R$ in binary arithmetic on an edge with endpoints $v,w$ and incident faces $L,R$. Color a corner by $u_v+f_L$. Opposite corner colors match across each crossing. Thus the colors continue along the straight circuits and recover the prescribed bicycle. In the kernel all colors meeting at a crossing agree. Connectivity of the medial graph forces a single global bit. Fixing the distinguished color removes exactly that ambiguity. Hence the matchings are in bijection with the bicycle space.
+
+The sign is supplied by the displayed evaluation. This construction retains information about the embedding in its circuit decomposition, with no claim of novelty for the classical circuit count.
+
+
+\section{A direct evaluation of the sign}
+For completeness let $C\subseteq\mathbb F_2^E$ be the binary cut space, so $\dim C=r$ and the dimension of its radical $C\cap C^\perp$ for the dot product is $b$. The number of pairs $x,y\in C$ vanishing on $A$ is $4^{r-r(A)}$ by the rank of restriction. Expanding the product below in subsets gives
+\begin{align*}
+   (-2)^r T_G(-1,-1)
+       &=\sum_{x,y\in C}\prod_{e\in E}
+                      (1-2\,\mathbf1_{\{x_e=y_e=0\}})\\
+       &=(-1)^m\sum_{x,y\in C}
+                      (-1)^{\ell(x)+\ell(y)+x\cdot y},
+                      \qquad \ell(x)=x\cdot x .
+\end{align*}
+The second equality uses $(1+x_e)(1+y_e)$ in binary arithmetic. The function $\ell$ is linear and vanishes on the radical. On the nondegenerate quotient there is a unique vector class $w$ with $w\cdot y=\ell(y)$ for all $y$. Summing in $y$ gives zero except on the $2^b$ representatives of $w$, where the character sum in $y$ is $2^r$. This cancellation follows by translating by any vector on which the character is negative.
+
+In a nondegenerate symmetric binary space the characteristic vector $w$ satisfies $\ell(w)=\dim(C/(C\cap C^\perp))\bmod 2$. To see this, split off orthogonal norm-one lines as long as possible. Each contributes one to the norm of the characteristic vector. The remaining form is alternating and nondegenerate. It has even dimension by successively splitting off pairs of vectors with pairing one, and its characteristic vector is zero. Thus $\ell(w)=r-b\bmod2$. Division by $(-2)^r$ recovers $(-1)^m(-2)^b$ as asserted. The calculation works for a binary matroid represented by its row space. Planarity is used in the medial circuit construction.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Tutte27.matchingEquiv} and \texttt{Tutte27.special\_curve} check the square construction. \texttt{MedialBicycles.corners} and \texttt{MedialBicycles.translate\_cancel} check the local and character identities. The global planar duality argument is given here.\par}
+
+The accompanying \texttt{Kenyon027.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard W. Kenyon, James G. Propp, David B. Wilson, \href{https://arxiv.org/pdf/math/9903025}{\emph{Trees and Matchings}}.
+\bibitem{T} See the classical bicycle evaluation and references in the \href{https://www.math.cmu.edu/~af1p/Texfiles/tutte.pdf\#page=4}{survey on the Tutte polynomial}.
+\bibitem{QuestionSource} Richard W. Kenyon, James G. Propp, David B. Wilson, \href{https://arxiv.org/pdf/math/9903025v2\#page=30}{Trees and Matchings, \S{}7, last paragraph before acknowledgments}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

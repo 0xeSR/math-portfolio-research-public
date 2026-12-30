@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Relative Approximation of the Chromatic Integral},
+pdfsubject={Kenyon research questions, no. 199}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Relative Approximation\\of the Chromatic Integral}\\[0.4em]
+\large Kenyon research questions, no. 199}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The positive integral at negative integer arguments admits a randomized relative approximation in time polynomial in the graph size, the binary length of the argument and the reciprocal accuracy, using an acyclic-orientation approximation theorem.
+
+\end{abstract}
+
+\section*{Question and result}
+
+How efficiently can the positive integral for the chromatic polynomial at negative integers be approximated on general graphs?~\cite{QuestionSource}
+
+For large arguments a direct estimate by deletion and contraction suffices. Otherwise the join with a clique has polynomial size and its orientation count differs from the integral by a factorial factor. The reduction controls relative error for the integral value. It does not estimate the variance of direct sampling.
+
+\section{The integral and its chambers}
+Let $G$ be a finite loopless graph with $n$ vertices and $b$ edges. Add $k+1$ terminals $0,\dots,k$ with $k\ge1$ and join every original vertex to every terminal. Give the terminals strictly increasing real potentials $u_0,\ldots,u_k$. Write $m=b+n(k+1)$ for the new edge count. With positive conductances $c_e$, let $h$ be the harmonic extension and $Z=\sum_e c_e(\Delta_e h)^2$. Here $\Delta_e h$ denotes a potential difference in either orientation.
+
+Write $I_k(G)$ for the normalized integral in \cite[Theorem~9]{KL}. Then
+\begin{equation}\label{eq:laplace}
+ |\chi_G(-k)|=I_k(G)=
+  \int_{\mathbb R_{>0}^m} e^{-Z}\prod_e(\Delta_e h)^2\,\prod_e dc_e .
+\end{equation}
+In fact writing $c=tx$ with $\sum x_e=1$ leaves $h$ unchanged and multiplies $Z$ by $t$. Integrating $t^{m-1}e^{-tZ(x)}$ gives $(m-1)!Z(x)^{-m}$, exactly the normalized simplex version. Set the empty graph value to one.
+
+Orient from high potential to low. For each compatible orientation, the transformation $q_e=c_e(\Delta_e h)^2$ has absolute Jacobian $\prod_e(\Delta_e h)^2$ and maps its chamber bijectively to the positive orthant \cite{AK,KL}. For the bijection one can maximize
+$\sum_e q_e\log|\Delta_e h|$ on the given open chamber. The strict concavity follows from the direct terminal edges, and the function goes to minus infinity at a wall. The stationary equations are precisely harmonicity with conductances $q_e/(\Delta_e h)^2$. Thus each orientation chamber contributes exactly one to \eqref{eq:laplace}.
+
+Color a vertex $v$ by $i$ if $u_{i-1}<h_v<u_i$. Walls with a zero drop contribute zero. For a coloring $f$ let $G_i$ be the graph induced by color $i$, and let $a(H)$ count acyclic orientations of $H$, with $a(\varnothing)=1$. All interclass and terminal orientations are forced. Every acyclic orientation within each class works, since a topological ordering gives potentials in the required interval. In particular every original vertex has a higher and a lower terminal neighbor. Hence the exact mass of a coloring chamber is
+\begin{equation}\label{eq:mass}
+                        \prod_{i=1}^k a(G_i).
+\end{equation}
+
+\section{Relative approximation}
+\begin{theorem}
+Using the acyclic-orientation approximation theorem reported in \cite{AS} or independently in \cite{GM}, there is a randomized algorithm for $I_k(G)$ with relative error at most $\eta$, $0<\eta\le1$, with probability at least $3/4$, in time polynomial in the graph size, $\log(1+k)$ and $1/\eta$.
+\end{theorem}
+\begin{proof}
+Delete redundant parallel edges. A loop in the original chromatic problem gives zero. For a nonloop edge deletion and contraction yield a positive sum for $F_G(k)=(-1)^n\chi_G(-k)$. Indeed the minus sign in deletion-contraction is canceled by the loss of a vertex. Inducting on $b$ from the edgeless case gives
+\[
+       k^n\le F_G(k)\le k^n(1+1/k)^b .
+\]
+Contraction can only reduce the remaining distinct edge count. If $k\ge2b/\eta$, return $k^n$. The upper multiplier is at most $e^{\eta/2}\le 1+\eta$, and the integer has polynomial bit length.
+
+Otherwise form the join $H=G*K_{k-1}$. Assigning colors to the clique first gives a polynomial identity, and evaluating it at $-1$ gives
+\[
+       \chi_H(t)=\left(\prod_{j=0}^{k-2}(t-j)\right)\chi_G(t-k+1),
+       \qquad a(H)=(k-1)!\,I_k(G).
+\]
+Here $a(H)=|\chi_H(-1)|$ follows from the orientation calculation at $k=1$. The join has polynomial size in this branch. Apply the acyclic-orientation approximation algorithm of \cite{AS} or \cite{GM} and divide by $(k-1)!$. The division preserves relative error, and the factorial has polynomial bit length. A constant number of independent repetitions and the median suffice for any needed constant success amplification.
+\end{proof}
+
+The algorithm computes the integral's value for the full class of boundary data above. A bound on the variance of direct conductance sampling would address a different numerical question.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ChromaticJoin.largeColors}, \texttt{ChromaticJoin.joinSign} and \texttt{ChromaticJoin.divideRelative} verify the large-argument estimate, the clique factor and relative-error transfer. The orientation approximation results are recent preprint inputs. Chamber integration uses the cited Jacobian formula.\par}
+
+The accompanying \texttt{Kenyon199.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KL} R. Kenyon and W. Y. Lam, \emph{Holomorphic quadratic differentials on graphs and the chromatic polynomial}, \href{https://arxiv.org/abs/1803.00115v1}{arXiv:1803.00115v1}.
+\bibitem{AK} A. Abrams and R. Kenyon, \emph{Fixed-energy harmonic functions}, \href{https://arxiv.org/abs/1505.05785}{arXiv:1505.05785}.
+\bibitem{AS} M. Arenas and M. A. Schild, \emph{An FPRAS for Counting No-broken-circuit Bases via Weighted Flags}, \href{https://arxiv.org/abs/2612.26431v2}{arXiv:2612.26431v2}, 20 December 2026.
+\bibitem{GM} H.~Guo and G.~Mousa, \emph{An FPRAS for no-broken-circuit bases of matroids}, \href{https://arxiv.org/abs/2612.28979}{arXiv:2612.28979}.
+\bibitem{QuestionSource} Richard Kenyon, Wai Yeung Lam, \href{https://arxiv.org/pdf/1803.00115v1\#page=2}{Holomorphic quadratic differentials on graphs and the chromatic polynomial, Introduction, discussion of formula (10)}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

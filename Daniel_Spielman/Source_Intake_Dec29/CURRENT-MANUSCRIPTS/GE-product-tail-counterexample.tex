@@ -1,0 +1,63 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\cond}{\kappa_2}
+\title{A two-by-two counterexample to the Gaussian product-growth tail conjecture}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sankar, Spielman, and Teng conjectured a nearly inverse-linear joint tail for the product of the lower growth factor, the upper growth factor, and the condition number of a Gaussian-perturbed matrix without pivoting. Already for a centered real $2\times2$ standard Gaussian matrix the tail is bounded below by a constant times $x^{-1/2}$. One small first pivot simultaneously makes both triangular factors large. The counterexample uses only events where unpivoted elimination succeeds; it does not rely on large condition numbers.
+\end{abstract}
+\section{The conjecture}
+In the model of \cite{sst}, $A$ has independent real Gaussian entries of common variance $0<\sigma^2\le1$ and a deterministic mean matrix of spectral norm at most one. With the unpivoted factorization $A=LU$ ($L$ unit lower triangular), define
+\[
+ \rho_L=\|L\|_\infty,\qquad
+ \rho_U=\|U\|_\infty/\|A\|_\infty,\qquad
+ \cond=\|A\|_2\|A^{-1}\|_2.
+\]
+Here $\|\cdot\|_\infty$ is the maximum absolute row sum. Conjecture~2 of \cite{sst}, at the end of \S5, proposes that some universal $c_1,c_2$ satisfy
+\begin{equation}\label{claim}
+ \Pr(\rho_L\rho_U\cond>x)\le \frac{n^{c_1}(\log x)^{c_2}}{x\sigma}.
+\end{equation}
+We show that this bound fails even with $n$, $\sigma$, and the center all fixed.
+\begin{theorem}\label{thm}
+Let $A$ be a $2\times2$ matrix of independent standard normal variables. For every $x\ge1$, the probability that unpivoted elimination succeeds and $\rho_L\rho_U\cond>x$ is at least $K/\sqrt{x}$, where $K=\varphi(2)^4/256>0$ and $\varphi$ is the standard normal density. Consequently \eqref{claim} is false for every choice of $c_1,c_2\in\mathbb R$.
+\end{theorem}
+\section{One pivot, two growth factors}
+Write $A=\bigl(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\bigr)$. For $0<\delta\le1$ use the event
+\begin{equation}\label{box}
+ \delta/2\le a\le\delta,\qquad 1/2\le b,c\le 3/2,\qquad -1\le d\le0 .
+\end{equation}
+Every coordinate lies in $[-2,2]$, where its density is at least $\varphi(2)$. The coordinate intervals have lengths $\delta/2,1,1,1$. By independence their joint probability is at least $\delta\varphi(2)^4/2$; the weaker $\delta\varphi(2)^4/32$ suffices and is the bound used in the formal proof.
+
+On \eqref{box}, $a>0$ and $ad-bc<0$, so both pivots are nonzero. Direct multiplication gives the unpivoted factors
+\[
+ L=\begin{pmatrix}1&0\\ c/a&1\end{pmatrix},\qquad
+ U=\begin{pmatrix}a&b\\0&d-cb/a\end{pmatrix}.
+\]
+Since $b,c\ge1/2$ and $d\le0$, we have $c/a\ge1/(2\delta)$ and $|d-cb/a|\ge bc/a\ge1/(4\delta)$. Meanwhile $\|A\|_\infty\le 3$ throughout the box. Finally, $\cond\ge1$ by $\|AA^{-1}\|_2\le\|A\|_2\|A^{-1}\|_2$. Thus
+\begin{equation}\label{lb}
+ \rho_L\rho_U\cond\ge\frac{1}{2\delta}\,\frac{1}{12\delta}=\frac1{24\delta^2}.
+\end{equation}
+The two reciprocals in \eqref{lb} arise from the same pivot; separate tail bounds on $L$ and $U$ do not force the product to have the same decay rate.
+\section{The tail contradiction}
+Given $x\ge1$ take $\delta=1/(8\sqrt{x})$. The right side of \eqref{lb} is $8x/3>x$. The mass of \eqref{box} is at least $K/\sqrt{x}$ by its probability bound, proving the first claim of Theorem~\ref{thm}. If \eqref{claim} held, it would in particular imply
+\[
+ K\sqrt{x}\le 2^{c_1}(\log x)^{c_2}\qquad(x>1).
+\]
+For $x=e^t$ the left grows exponentially in $t$ while the right grows at most polynomially. This proves the contradiction. No such bound can hold even if another fixed multiplicative constant is permitted.
+
+The example does not challenge the individual-factor bounds of \cite{yc,sst} or their logarithmic-precision applications. It concerns unpivoted elimination with real Gaussian entries, not partial pivoting or complex perturbations, and establishes a lower bound, not an exact asymptotic equivalent.
+\section*{Verification and disclosure}
+The companion source checks the independent Gaussian box mass, the explicit triangular factors, actual inverse and spectral condition, tail containment, and failure of the conjecture for every pair of exponents in Lean. A targeted literature search found no prior resolution of this joint-tail conjecture; this is not a guarantee of priority. This proof, manuscript, and formalization were prepared with substantial assistance from OpenAI's AI systems. No independent peer review is implied.
+\begin{thebibliography}{9}
+\bibitem{sst} A. Sankar, D. A. Spielman and S.-H. Teng. Smoothed analysis of the condition numbers and growth factors of matrices. \emph{SIAM J. Matrix Anal. Appl.} 28 (2006), 446--476. \href{https://doi.org/10.1137/S0895479803436202}{doi:10.1137/S0895479803436202}. See also \href{https://arxiv.org/pdf/cs/0310022\#page=20}{revised preprint, \S5, Conjecture~2}.
+\bibitem{yc} M. C. Yeung and T. F. Chan. Probabilistic analysis of Gaussian elimination without pivoting. \emph{SIAM J. Matrix Anal. Appl.} 18 (1997), 499--517. \href{https://doi.org/10.1137/S0895479895291741}{doi:10.1137/S0895479895291741}.
+\end{thebibliography}
+\end{document}

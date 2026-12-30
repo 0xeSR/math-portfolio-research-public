@@ -1,0 +1,34 @@
+# Distinguished fault among arbitrarily many: full Haar unital cutoff throughout spectral collision range
+
+This removes singleton-bin scarcity for Pauli noise by conditioning all but ONE actual fault, absorbing their unitary Pauli maps into the independent gate ensemble. No quiet interval or low count prefix required. It upgrades the entire spectral Choi range of CLIFFORD_SUBPOLYNOMIAL_BOUNDARY_AND_BETA_ONE_TWO to complete diamond for actual Haar/exact designs, not only Clifford.
+
+Fixed local qubit, even n, connected constant-coverage full perfect matching independent exact two-design circuits as prior, homogeneous arbitrary unital qubit CPTP noise (via canonical Pauli rotations), p=1−λmax normalized Choi, a=ln1/p=o(n). 
+1. If ln(2+n²p)=o(a) and np→0, exact leading min/restart/τ entropy cutoff t*=ln4/S(J_N) as tpa→c≠ln4. Includes p=n^-2+o(1) from either side, EVERY p=κ ln n/n², any fixed log powers, e^{sqrt(ln n)}/n², etc.
+2. For p=n^-β, fixed 1<β<2, complete upper→0 if c>ln4 β/[2(β−1)], lower→1 if c<ln4. Not matching exact leading constant in β<2.
+For fixed d and mixtures of generalized Weyl conjugations, same with 2 ln d and constant replaced; arbitrary unital d>2 not necessarily mixture Weyl, no claim. No general nonunital extension here, because other fixed fault maps must be unitary to absorb into gates.
+
+## 1. Suffix conditional Choi exponent
+
+By spectral-collision bound CLIFFORD_SUBPOLYNOMIAL_BOUNDARY_AND_BETA_ONE_TWO, for Haar/exact designs relative-unitary covariance equals Pauli collision, and conditional typical count k satisfies
+    q E Tr J_k²−1 <= C^(2k)/q+(Cnp)^k+q[Cp(2+n²p)]^k.
+In range1 above entropy or range2 above stated coarse coefficient, all terms exp(−Ωn) for k in suitable typical interval [c_- n/a,c_+ n/a] with fixed lower entropy slack, q=4^n. Therefore normalized conditional typical suffix channel Λ_good CPTP unital (Pauli fault histories unitary and binomial weights independent input) has E||J_good−I/q||_1<=exp(−Ωn). Actual suffix Λ differs by o(1) half diamond from Λ_good, atypical total independent probability (no non-TP conditional assumption). Align Λ_good,Rτ Stinespring on Bell, positive M<=4I with Trτ M<=exp(−c0 n) on suffix-good probability1−o(1), independent prefix. Pointwise complete bound ½||(Λ_good−Rτ)Π||diamond<=||Π†M||op^1/2.
+
+## 2. Prefix length and distinguished fault conditioning
+
+Choose T=o(t) satisfying T/n→∞ and npT→∞. Such exists throughout both ranges because t/n→∞ (p≪1/[n ln n]) and npt~c n/a→∞. Explicitly take
+    T=ceil[t max( sqrt(n/t), 1/sqrt(npt) )].
+Both ratios vanish, T/n≥sqrt(t/n)→∞, npT≥sqrt(npt)→∞. Suffix ℓ=t−T keeps same c. Prefix actual independent Pauli faults count K∼Bin(nT,p), probability K=0→0. For given K=k>=1, generate its uniform subset by ordered random listing of k distinct locations; conditional on first k−1 locations and their independent Pauli marks, final distinguished location uniform among ALL remaining nT−k+1 locations; mark independent usual nonzero law. No assumption distinct time bins or sparse faults per row.
+
+Fix first k−1 faults exactly. Since all are Pauli unitary insertions, for each physical layer j their product P_bg,j is tensor product of one-site Pauli unitaries (identity where no fixed fault), regardless multiple sites. Define modified background ideal gates
+    U'_j=P_bg,j U_j.
+Because full matching, left multiplication by deterministic product of one-site Pauli factors preserves each independent local exact two-design law (Haar invariance of all moments); independence across gates/layers preserved under fixed background labels. Thus background-noise evolution now exactly a new ideal unitary circuit with same allowed laws. Distinguished fault inserted after its chosen row/site in this background circuit equals original physical path channel (Pauli order only phase, no issue). Background fixed locations may be numerous; no requirement noiseless real intervals. This absorption is not available for genuinely nonunitary Kraus faults.
+
+We may compare conditional distinguished-location average over remaining locations to fictitious full uniform average over all nT positions. At excluded positions (already background fault) define a fictitious additional same-site Pauli, still unitary product; not claimed physical, used only to compare averages. Total excluded fraction (k−1)/(nT), so conditional difference of channel averages half diamond <=that fraction (convex mixture identity), or adjoint on M op difference<=8*(k−1)/(nT). Average this cost over K gives O(p) since E K/(nT)=p. This avoids complications of irregular allowed rows/sites without any count cutoff.
+
+## 3. Smoothing across all T rows despite other faults
+
+Conditional fixed background positions/marks, the fictitious distinguished single fault uniform all sites/rows in modified ideal circuit, with independent mark. This is exactly one-fault-bin adjoint smoothing of HAAR_POLYNOMIAL_WEAK_BETA_TWO, now bin length T rather than a quiet physical bin. For fixed site/mark and backward suffixes of modified gates, fresh stretch L=C_bd n still full independent exact designs (laws may vary deterministically), same conditional CP mean <=const Trτ M I<=exp(−c0 n) I on suffix-good. Pauli-unitary samples positive<=4I, large θ∼n Chernoff across residue classes, j≥T/(2L)→∞, expected op ≤exp(−Ωn)+O(L/T)=o(1). Common outer modified ideal unitary norm-preserving. Average site and mark by convexity. All outside conditioned faults labels independent gate draws, so this bound uniform every fixed background pattern even k very large. Only suffix M independent prefix gates, given.
+
+Return to actual conditional distinguished average (excluded positions cost), then average over background labels/locations and K by convexity of op norm for adjoint of averaged physical prefix. K=0 cost≤4, probability→0. Therefore E_prefix||Π†M||op→0 on suffix-good, uniformly witness. No conditioning on circuit-dependent fault choices, no rare quiet-window requirement. Uhlmann pointwise complete bound, Jensen and suffix tail cost o(1) prove actual full half diamond to Rτ→0 in expected and probability. Unitality ensures actual restart τ and min≤this; uniform min lower below entropy via heavy support rank and comparator trim. Canonical rotations reduce any arbitrary homogeneous unital qubit N to Pauli mixture with largest Choi eigenvalue at identity (full matching rotations preserved), same threshold. Above proof works for generalized Weyl unitary faults at fixed d using phase labels and fresh moment gap, not all arbitrary unital higher d.
+
+This is a genuine many-physical-fault prefix upgrade, but relies crucially on other faults unitary so they can be absorbed into deterministic local gate modifications. Genuinely nonunital normalized jump CP maps not unitary, so no inference to arbitrary CPTP beyond earlier binary-tree R=o(logn)/small κ boundary. AI-assisted research; historical priority unconfirmed.

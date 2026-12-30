@@ -1,0 +1,586 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Singularity of matrices with independently permuted rows},
+pdfsubject={An exponential bound and the logarithmic threshold for a real multiset}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Singularity of matrices with independently permuted rows}\\[0.4em]
+\large An exponential bound and the logarithmic threshold for a real multiset}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the rows of a square matrix be independent uniform permutations of the same real list of length $n$ and nonzero sum. Put $d=n-\max_a\#\{i:v_i=a\}$. We prove a singularity bound $\exp(-cd)$ when $d\ge C\log n$, resolving the two proposed refinements of Theorem~3.9 of Do, Nguyen, Phan, Tran and Vu for the unperturbed matrix. We also identify the critical window. If $d-\log n\to s\in\R$, the singularity probability tends to $1-\exp(-e^{-s})$. The argument compares hyperplane concentrations with those of a sparse sum of coordinate differences and controls short relations on both sides of the matrix.
+\end{abstract}
+
+\section{The row model}
+
+Let $v=(v_1,\ldots,v_n)\in\R^n$ be deterministic. The random
+row $Y$ is obtained by applying a uniform permutation to $v$.
+Let $Q$ have $n$ independent rows of this law. Throughout,
+\[
+    S=\sum_i v_i\ne0,\qquad b\in\arg\max_a\#\{i:v_i=a\},
+       \qquad d=\#\{i:v_i\ne b\}.
+\]
+A position occupied by a value other than $b$ will be called
+a hit. Each row has a uniform $d$-set of hits, independently
+of the other rows. The values at hits can be arbitrary and need
+not be distinct. Let $U$ count the columns that get no hit.
+
+In \cite[Thm.~3.9]{D}, Do, Nguyen, Phan, Tran and Vu prove
+that if $d$ is at least a fixed positive fraction of $n$, the
+singularity probability is smaller than any fixed inverse power
+for sufficiently large $n$. They ask immediately thereafter
+about an exponential estimate and about gaps as small as
+$n^\epsilon$. We prove both for the unperturbed row model.
+
+\begin{theorem}\label{main}
+There are absolute constants $c,C>0$ such that, for all
+sufficiently large $n$ and $d\ge C\log n$,
+\begin{equation}\label{exp}
+                       \Pr(Q\text{ singular})\le e^{-cd}.
+\end{equation}
+Moreover, for any sequence of real lists with nonzero sums,
+\begin{equation}\label{window}
+     \Pr(Q\text{ singular})=1-\exp(-n e^{-d})+o(1).
+\end{equation}
+In particular the probability tends to zero if $d-\log n\to
++\infty$ and to one if $d-\log n\to-\infty$. Along a sequence
+with $d-\log n\to s\in\R$ the limit is $1-\exp(-e^{-s})$.
+\end{theorem}
+
+The exponential assertion concerns a linear exponent in $d$.
+We do not address smaller potential bounds for very spread
+lists or deterministic perturbations. The assumption $S\ne0$
+is essential since $Q\mathbf1=S\mathbf1$.
+
+For binary rows, Tran \cite{Tr} proved an exponential estimate
+in the balanced case. Ferber, Kwan and Sauermann
+\cite[Thm.~1.2]{FKS} proved nonsingularity with high probability
+when the smaller binary multiplicity exceeds
+$(1+\epsilon)\log n$. Our proof uses two sides of a dependence,
+as in sparse matrix arguments, and compares hyperplanes by
+replacing rows, in the tradition of \cite{TV,BVW}. We use a
+comparison row built from \emph{differences} of entries of the
+given list. Its distribution does not depend on the choice of
+a prospective hyperplane.
+
+\subsection{Outline and conventions}
+
+A column identically equal to $b$ implies singularity, since
+$Q(Se_j-b\mathbf1)=0$ and the displayed vector is nonzero for
+$n\ge2$. It suffices near the threshold to show that
+\[
+     \Pr(Q\text{ singular},\, U=0)=o(1)
+                 \qquad\text{when }d\ge\log n-C_0
+\]
+for any fixed $C_0$. We work in this range, so $d\to\infty$.
+The proof will also give exponentially small errors in $d$
+when $d\ge C\log n$. Constants denoted by $c$ or $C$ can
+change from line to line. The small numerical constants used
+to define supports are fixed before the Fourier comparison.
+
+For a nonzero vector $x$ let
+\[
+       s(x)=n-\max_a\#\{j:x_j=a\}.
+\]
+A right null vector with $s(x)=0$ is impossible. A right null
+vector with $s(x)=s>0$ represents an affine relation on $s$
+columns. On the left we will use ordinary supports of linear
+relations among rows.
+
+\section{A row is unlikely to enter high codimension}\label{largecodim}
+
+We give the elementary rank observation used twice below. For
+a subspace $V\subset\R^n$ and a fixed index $j$, at most
+$\dim V+1$ indices $i$ satisfy $e_i-e_j\in V$. Indeed the
+differences for $i\ne j$ are linearly independent. Also if
+independent fair bits are used as coefficients of some fixed
+vectors of rank $r$ modulo $V$, the probability that their sum
+enters any fixed translate of $V$ is at most $2^{-r}$.
+Expose the bits outside a chosen independent family. There is
+at most one assignment of the other $r$ bits.
+
+\begin{lemma}\label{codim}
+For fixed $\beta>0$, every affine subspace of codimension at
+least $\beta n$ has $Y$-probability at most $e^{-c_\beta d}$
+for $d$ sufficiently large.
+\end{lemma}
+\begin{proof}
+Greedily form disjoint pairs of unequal values in the list,
+treating indices as distinct. The unused entries are all equal
+when the procedure stops, so at least $d/2$ pairs are formed.
+Take $l=\lfloor\min(d/2,\beta n/10)\rfloor$ of them, reducing
+$\beta$ to at most one. Assign their unordered position pairs
+successively and uniformly without replacement. Complete the
+other positions uniformly, keeping independent fair swaps
+within the selected pairs. This gives exactly the row law.
+
+For the direction space $V$ of the given affine space, the rank
+of the selected coordinate differences modulo $V$ increases
+with conditional probability at least $\beta/2$ at each step
+for large $n$. In fact, given one of the next positions, at
+most $\dim V+l+1$ choices for its partner give a difference
+in $V$ plus the previous span. There are at least $n-2l-1$
+available positions. The rank increment bound follows from
+$l\le\beta n/10$. The nonzero value differences preserve
+these ranks. Conditional on positions and all other randomness,
+the fair swaps give probability at most $2^{-r}$ for final
+rank $r$. At each step the conditional expectation of two
+to the power minus the rank is multiplied by at most
+$1-\beta/4$. Thus the probability is at most
+$(1-\beta/4)^l$, as required.
+\end{proof}
+
+\section{Short relations on the left}\label{left}
+
+\begin{lemma}\label{shortleft}
+There is an absolute $\delta_L>0$ such that the probability
+of a row relation with nonempty support at most $\delta_L n$
+is at most $e^{-cd}$ when $d\ge\log n-C_0$ and $n$ is large.
+\end{lemma}
+
+\begin{proof}
+Fix $\alpha=e^{-10}$. For a dependent set take a minimally
+dependent subset of size $l$. All its relation coefficients
+are nonzero and sum to zero, the latter by the common nonzero
+row sum. Subtract $b$ from all entries. This leaves the relation
+intact. Hence no column in these rows has exactly one hit.
+
+First let $ld\le\alpha n$. The union of the hit sets then
+has size at most $u=\lfloor ld/2\rfloor$. For fixed $l$ rows,
+the probability is at most
+\[
+        \binom nu (u/n)^{ld}
+                \le\left(\frac{\mathrm e ld}{2n}\right)^{ld/2}.
+\]
+For the inequality use $\binom nu\le(\mathrm e n/u)^u$
+and $u\le ld/2$ (the case $u=0$ has probability zero).
+The factor for choosing the rows is at most
+$\exp(l\log(\mathrm e n))\le\exp(2ld)$ for large $n$.
+The choice of $\alpha$ makes the sum over $l$ at most $e^{-cd}$.
+
+For $ld>\alpha n$ fix the rows and pair the columns in
+advance, leaving one unpaired if necessary. A pair is active
+if at least one of the chosen rows has unequal values on it.
+For sufficiently small fixed $\gamma>0$, the probability of
+fewer than $\gamma n$ active pairs is $e^{-\Omega(n)}$.
+Indeed outside a specified collection of at most $\gamma n$
+pairs, equality on every pair imposes at least $n/3$
+independent linear conditions on each row. By
+Lemma~\ref{codim} the probability is at most
+$e^{-c_{1/3}dl}\le e^{-c_{1/3}\alpha n}$. The choices of the
+collection cost at most $\exp(O(\gamma\log(1/\gamma))n)$.
+Choose $\gamma$ after $\alpha$.
+
+Condition on the unordered pair values in all the selected
+rows and the values at any unpaired column. The remaining
+swaps are independent fair choices. The $l$-dimensional
+column sums within pairs are fixed. Their differences, one
+vector per pair, are independent across pairs.
+If these rows are minimally dependent, the column space
+has dimension $l-1$ and its normal has full support. It is
+spanned by the fixed sums, any unpaired column and at most
+$l-1$ of the difference columns. Guess those pairs and expose
+their differences. If the resulting space is not a hyperplane
+with a full-support normal, this guess cannot witness minimal
+dependence. Otherwise each other active difference lies in
+that hyperplane with conditional probability at most $1/2$,
+by exposing all but one swap with nonzero difference.
+
+For $l\le\delta_L n$ and at least $\gamma n$ active pairs the
+resulting probability per guess is at most
+$2^{-\gamma n+\delta_L n}$. The choices of rows and guessed
+pairs together, summed over the sizes, cost at most
+$\exp(O(\delta_L\log(1/\delta_L))n)$. Taking $\delta_L$
+small enough absorbs this in both exponential estimates and
+finishes the proof.
+\end{proof}
+
+\section{Short relations on the right}\label{right}
+
+\begin{lemma}\label{shortright}
+For a sufficiently small absolute $\delta_R>0$, the event
+of a nonzero right null vector $x$ with $s(x)\le\delta_R n$
+and $U=0$ has probability $o(1)$ for $d\ge\log n-C_0$.
+For $d\ge C\log n$ the same estimate holds with $e^{-cd}$
+in place of $o(1)$, even without requiring $U=0$.
+\end{lemma}
+
+\begin{proof}
+An affine relation on columns with index set $T$ can be written
+\[
+       \sum_{j\in T} u_j(Y_j-b)=a
+                  \qquad\text{for every sampled row }Y .
+\]
+A right null vector as stated yields such a relation, by
+subtracting a most frequent coordinate from $x$ and using
+the row sum. Conversely an affine relation with nonzero
+coefficients on a proper nonempty subset gives a right null
+vector by adjusting the constant vector, since $S\ne0$.
+Take a relation with $s=|T|$ minimal, so all $u_j$ are nonzero.
+
+If $sd>\alpha n$, consider any fixed functional with these
+nonzero coefficients. Pair each index in $T$ with a distinct
+index outside $T$ and let $J$ count pairs of unequal values
+for a new row. The probability of unequal values in a fixed
+pair is at least $d/n$, by the maximum multiplicity, and at
+most $2d/n$, since a hit is necessary. For two disjoint
+pairs both to be unequal, there must be at least one hit in
+each. A union over the four choices bounds the probability by
+$4d(d-1)/(n(n-1))\le 4(d/n)^2$. Writing $u=sd/n$, this gives
+\[
+       \mathbb E J\ge u,\qquad
+       \mathbb E J^2\le2u+4u^2,\qquad
+       \Pr(J>0)\ge u/(2+4u).
+\]
+Conditioning on the pair values and using a fair swap at one
+unequal pair shows that every atom of the functional has
+probability at most $1-c_\alpha$.
+
+The augmented rows $(1,(Y_j-b)_{j\in T})$ span a space of
+dimension exactly $s$. A second independent affine equation
+would permit cancellation of one coefficient, contradicting
+minimality. A nonzero constant equation alone is impossible.
+Choose $s$ determining rows. On revealing them, the equation
+is specified up to scale and the remaining rows satisfy it
+with probability at most $(1-c_\alpha)^{n-s}$. A union over
+$T$ and the determining rows costs $\binom ns^2$. The sum
+for $s\le\delta_R n$ is exponentially small in $n$ on taking
+$\delta_R<1/2$ sufficiently small.
+
+Now suppose $sd\le\alpha n$. A row misses $T$ with probability
+at least $1-\alpha$. The probability that no row misses is at
+most $\alpha^n$, and even the factor $2^n$ for all subsets is
+harmless. If some row misses then $a=0$ and no row may have
+exactly one hit on $T$. The probability $p_1$ of exactly one
+hit in a row satisfies
+\begin{equation}\label{single}
+       p_1\ge \frac{sd}n
+        \left(1-\frac{(s-1)(d-1)}{n-1}\right)
+         \ge\frac{sd}n(1-sd/n).
+\end{equation}
+Indeed condition on one specified hit and take a union bound
+over the other positions. The events of a unique specified
+hit are disjoint.
+
+When $d\ge C\log n$, summing
+$\binom ns\exp(-(1-\alpha)sd)$ gives $e^{-\Omega(d)}$
+for large enough $C$, without invoking $U=0$. In the remaining
+range $\log n-C_0\le d\le C\log n$, for $s>n/d^2$ we have
+$\binom ns\le(\mathrm e d^2)^s$. Again \eqref{single}
+makes the sum negligible. For $s\le n/d^2$ use instead
+\begin{equation}\label{dominate}
+      \binom ns(1-p_1)^n
+        \le\frac{n^s}{s!} e^{-s(d-1)}
+        \le \frac{e^{(C_0+1)s}}{s!}.
+\end{equation}
+This is summable over $s$. For every fixed $s$, the absence
+of untouched columns requires some row to make at least two
+hits on $T$ if all rows avoid single hits. For a specified
+row the probability is at most $\binom s2 d(d-1)/(n(n-1))$.
+A union over that row, leaving the other rows subject to the
+single-hit exclusion, gives after summing over $T$ the bound
+\[
+   \binom ns(1-p_1)^{n-1} n\binom s2\frac{d(d-1)}{n(n-1)}
+                          =O_{s,C_0}(d^2/n)=o(1).
+\]
+Here $p_1\le sd/n=o(1)$ for fixed $s$. Use
+\eqref{dominate} to pass from fixed $s$ to the whole sum.
+\end{proof}
+
+\section{Comparing large hyperplane atoms}\label{compare}
+
+For a fixed positive integer $K$ put $A=(3K+1)^2$ and
+$l=\lfloor n/(16A)\rfloor$. Use a new random row
+\begin{equation}\label{testrow}
+      Z=\sum_{a=1}^{l}\varepsilon_a
+          (v_{I_a}-v_{J_a})(e_{P_a}-e_{Q_a}).
+\end{equation}
+All four indices in each summand are independent uniforms
+on $[n]$, all bits $\varepsilon_a$ are independent uniforms
+on $\{0,1\}$ and all these choices are independent across
+summands. Define $p_Y(H)=\Pr(Y\in H)$ and $p_Z(H)$ similarly.
+
+\begin{lemma}\label{comparison}
+For fixed $\delta>0$ and $H=x^\perp$ with $s(x)\ge\delta n$,
+\begin{equation}\label{compareineq}
+             p_Y(H)\le K^{-1}p_Z(H)+2e^{-c_{\delta,K}d}.
+\end{equation}
+For each fixed $\beta>0$ and every subspace $W$ of codimension
+at least $\beta n$,
+\begin{equation}\label{escape}
+                      \Pr(Z\in W)\le e^{-c_{\beta,K}d}
+\end{equation}
+for large $n$.
+\end{lemma}
+
+\begin{proof}
+Define the phase loss
+\[
+       D(t)=\frac1{n^4}\sum_{i,j,p,q}
+          \sin^2\!\big(\pi t(v_i-v_j)(x_p-x_q)\big)
+           \quad\text{and}\quad \rho(t)=\sqrt{D(t)}.
+\]
+Then $\rho(0)=0$ and $\rho$ is continuous, even and subadditive,
+by the sine addition identity and the Euclidean triangle
+inequality. Use characteristic functions with convention
+$e^{2\pi itz}$. Each summand of $Z\cdot x$ has characteristic
+function $1-D(t)$ by symmetry of the difference and the fair
+bit. Hence
+\[
+   \phi_{Z\cdot x}(t)=(1-D(t))^l .
+\]
+Roos's permanent inequality \cite[Eq.~(8)]{R}, also stated
+in \cite[Thm.~4.1]{D}, bounds $|\phi_{Y\cdot x}(t)|$ by
+the average squared cosine on distinct ordered pairs of
+indices, raised to $\lfloor n/2\rfloor/2$. Including repeated
+indices only increases that average, so
+\[
+             |\phi_{Y\cdot x}(t)|\le e^{-aD(t)},\qquad a=n/8.
+\]
+
+The long-interval mean of $D$ is at least $\delta d/(2n)$.
+Indeed each nonzero frequency has mean squared sine $1/2$
+and a fraction at least $(d/n)\delta$ of the products are
+nonzero. Fix $H_0\ge0$ with $D(H_0)\ge\delta d/(4n)$.
+For $u>0$ write $B_T(u)=\{t\in[0,T]:D(t)<u\}$. If
+$0<u< u_0=\delta d/(4nA)$, the intermediate value theorem
+supplies $K$ numbers $h_j\in[0,H_0]$ with
+$\rho(h_j)=3j\sqrt u$, $j=0,\ldots,K-1$. Then
+\[
+                    K|B_T(u)|\le |B_{T+H_0}(Au)|.
+\]
+In fact the translates by the $h_j$ are disjoint, since
+$\rho(h_i-h_j)\ge|\rho(h_i)-\rho(h_j)|$ and two points of
+$B_T(u)$ differ by $\rho$-distance less than $2\sqrt u$.
+Subadditivity gives containment in the indicated larger
+sublevel set. The same $H_0$ works for all $u$.
+
+Integrating the sublevel inequality with density $ae^{-au}$
+gives
+\begin{align*}
+  \int_0^T e^{-aD(t)}\,dt
+   &\le T e^{-au_0}
+       +\frac1K\int_0^{T+H_0}e^{-(a/A)D(t)}\,dt .
+\end{align*}
+For $0\le z\le1/2$, $e^{-2z}\le1-z$, so
+$e^{-(a/A)z}\le(1-z)^l$. For $z>1/2$ bound the exponential
+by $e^{-a/(2A)}$. Divide by $T$ and let $T\to\infty$ for the
+fixed list and hyperplane. Each finite-support characteristic
+function has long-interval mean equal to its mass at zero,
+by integrating each exponential. We conclude
+\[
+       p_Y(H)\le e^{-au_0}
+                    +K^{-1}\big(p_Z(H)+e^{-a/(2A)}\big).
+\]
+This proves \eqref{compareineq}, without a rationality
+restriction or a need for uniformity of $H_0$.
+
+For \eqref{escape}, reveal the index quadruples for the first
+$\min(l,\lfloor\beta n/4\rfloor)$ summands, leaving the bits
+unseen. At each step the value difference is nonzero with
+probability at least $d/n$. Independently the coordinate
+difference increases rank modulo $W$ and the previous span
+with probability at least $\beta/2$ by the coordinate bound
+in Section~\ref{largecodim}. Thus the expected value of
+$2^{-\text{rank}}$ at the end is at most
+$(1-\beta d/(4n))^{\min(l,\lfloor\beta n/4\rfloor)}$.
+Condition also on the later summands. The independent bits
+give \eqref{escape} by the rank observation.
+\end{proof}
+
+\section{Replacing rows inside a hyperplane}
+
+We prove that a high-probability hyperplane with a spread
+normal is unlikely to be spanned by many sampled rows, even
+when we complete their span using a set of coordinate axes.
+Only linear hyperplanes through the origin are used here.
+
+\begin{lemma}\label{replacement}
+Fix $0<\delta,\eta<1$. There is $\tau>0$ depending only on
+these constants such that the following event has probability
+$e^{-\Omega(n)}$ when $d\to\infty$. For some $\eta n\le r<n$,
+some $r$ rows and some $n-1-r$ distinct coordinate axes
+span a hyperplane $H=x^\perp$ with $s(x)\ge\delta n$ and
+$p_Y(H)\ge e^{-\tau d}$.
+\end{lemma}
+
+\begin{proof}
+First fix the two index sets. Let $W_0$ be the span of the axes.
+Choose $L=\lfloor\eta n/2\rfloor$ and then a fixed $K$
+so large that $8^n(K/4)^{-L}$ is exponentially small.
+Use the comparison row \eqref{testrow} for this $K$.
+Take $\tau$ smaller than half of each exponent constant in
+Lemma~\ref{comparison}, using $\beta=\eta/2$ in
+\eqref{escape}. For a hyperplane as in the statement containing
+$W_0$, write $p=p_Y(H)$. For all sufficiently large $d$,
+$p_Z(H)\ge (K/2)p$ by \eqref{compareineq}.
+
+Draw $L$ independent comparison rows. The probability that
+they lie in $H$ and are independent modulo $W_0$ is at least
+$((K/4)p)^L$. Indeed at every step the span of the axes and
+the previously drawn rows has codimension at least $\eta n/2$.
+Subtract its probability in \eqref{escape} from $p_Z(H)$.
+This estimate only needs large $d$ after $K$ has been fixed.
+
+Let $P(H)$ be the probability that the original $r$ specified
+rows together with the axes span exactly $H$. On the joint
+event just described, one can complete the comparison rows
+and axes to a basis of $H$ by retaining $r-L$ original rows.
+For a specified choice $J$ of retained rows denote by $P_J(H)$
+the probability that this new family spans exactly $H$.
+All discarded original rows must still lie in $H$ and are
+independent of the new family. We obtain
+\[
+            P(H)((K/4)p)^L
+                 \le p^L\sum_{|J|=r-L}P_J(H).
+\]
+Cancel $p^L$ before summing over the hyperplanes. Only finitely
+many occur as spans in the original experiment. For each $J$
+the sum of $P_J(H)$ is at most one, since different exact spans
+are disjoint events. The probability for the two fixed index
+sets is at most $\binom rL(K/4)^{-L}$. The two subsets of $[n]$
+can be chosen in at most $4^n$ ways in total. Including
+$\binom rL\le2^n$ proves the lemma.
+\end{proof}
+
+\section{Conclusion and the threshold}
+
+Exclude the two short-relation events of
+Lemmas~\ref{shortleft} and~\ref{shortright}, considering
+only $U=0$ in the critical range. Exclude also the event of
+Lemma~\ref{replacement} for $\delta=\delta_R$ and
+$\eta=\delta_L/2$. Suppose the matrix is singular on the
+remaining event. A nontrivial left relation has more than
+$\delta_L n$ nonzero entries. Each corresponding row is in
+the span of all the others. Also every nonzero right normal
+has $s(x)>\delta_R n$.
+
+For any such redundant row, the span of the other rows has
+rank $r\ge\eta n$. Otherwise a dependence on at most $r+1$
+rows would violate the left bound. Extend a basis of this span
+by coordinate axes to a hyperplane, using a fixed deterministic
+rule involving just the other rows. Its normal is a right null
+vector, hence spread, and its row probability must be below
+$e^{-\tau d}$ by Lemma~\ref{replacement}.
+
+There is no conditioning on the excluded events in the next
+probability estimate. For each row index, expose the other
+rows alone. The probability that their deterministically
+chosen hyperplane exists, has row probability below the
+threshold and contains the missing row is at most $e^{-\tau d}$.
+The expected number of such successful indices is at most
+$n e^{-\tau d}$. Singularity on the remaining event requires
+at least $\delta_L n$ successes, so its probability is at most
+$\delta_L^{-1} e^{-\tau d}$. This avoids a factor of $n$ in
+the final probability, which matters at logarithmic $d$.
+
+For $d\ge C\log n$ all error terms are $e^{-\Omega(d)}$,
+proving \eqref{exp}. For $d\ge\log n-C_0$ we have proved
+\begin{equation}\label{modal}
+              \Pr(Q\text{ singular})=\Pr(U>0)+o(1).
+\end{equation}
+
+It remains to count the untouched columns. For any fixed
+nonnegative integer $j$,
+\[
+ \mathbb E\binom Uj=\binom nj
+       \left(\frac{\binom{n-j}d}{\binom nd}\right)^n
+     =\binom nj\left(\frac{(n-d)_j}{(n)_j}\right)^n
+\]
+for $n\ge j$, with falling factorials. If $d-\log n\to s$
+is finite, the logarithm of the ratio inside the power is
+$-jd/n+O_j((d+d^2)/n^2)$. The factorial moments therefore
+give $U\Rightarrow\operatorname{Poisson}(e^{-s})$. Equivalently
+apply the finite Bonferroni bounds for $\Pr(U=0)$, take
+$n\to\infty$ at fixed truncation and then let the truncation
+increase to obtain $\exp(-e^{-s})$.
+
+If $d-\log n\to+\infty$, then
+$\mathbb E U=n(1-d/n)^n\le ne^{-d}\to0$.
+If $d-\log n\to-\infty$, this expectation tends to infinity,
+since $d=O(\log n)$ in this case. The untouched indicators
+for two distinct columns have nonpositive covariance by
+the formula at $j=2$, so $\operatorname{Var}U\le\mathbb EU$.
+Chebyshev's inequality gives $\Pr(U>0)\to1$. The deterministic
+column obstruction suffices on this side of the threshold.
+Every subsequence has a further subsequence on which
+$d-\log n$ converges in the extended real line. This proves
+\eqref{window} for the original sequence and completes the proof.
+
+\section{Size of the exponential rate}
+
+For $d\le n/2$, a given column avoids every hit with probability
+$(1-d/n)^n\ge e^{-2d}$. Consequently \eqref{exp} determines
+the order of the negative logarithm of the singularity
+probability for $C\log n\le d\le n/2$, uniformly over the
+nonzero-sum real lists in that range. The constant in the
+exponent may still depend on finer structure.
+
+The critical law is independent of the spacings between the
+distinct values. For example take $n-d$ copies of $1$ together
+with $d$ distinct negative numbers, avoiding total sum zero.
+Exactly the same critical-window limit holds as for $n-d$
+zeros and $d$ ones. In both cases the column obstruction
+comes solely from the positions of the hits. Nothing requires
+that an individual hit have a magnitude bounded away from zero
+relative to the other entries.
+
+
+
+\section*{Formal verification}
+The Lean module \texttt{PhasePacking} proves subadditivity for the sine phase norm and the disjoint-translate Lebesgue volume bound. \texttt{SpanExchange} proves the linear extension step, the sum over hyperplanes from the replacement inequalities and the coordinate-difference dimension bound. \texttt{ModalColumns} proves the constant-column obstruction, the singleton contradiction and the scalar estimates for unequal pairs, avoidance and the exponential comparison. The analytic integration, probability estimates, conditioning and limiting arguments are in the paper. The independent finite test accounts for 11,844,905 ordered matrices by row symmetry and checks the factorial counts and column obstruction exactly.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} V.~H.~Do, H.~H.~Nguyen, K.~H.~Phan, T.~Tran and V.~H.~Vu,
+\href{https://arxiv.org/pdf/2512.21779v2\#page=13}{The anti-concentration phenomenon with respect to random permutations},
+arXiv:2512.21779v2 (2026), Secs.~2--4 and 12.1.
+\bibitem{R} B.~Roos,
+\href{https://arxiv.org/pdf/1906.06176\#page=4}{New inequalities for permanents and hafnians and some generalizations},
+arXiv:1906.06176, Eq.~(8).
+\bibitem{Tr} T.~Tran,
+\href{https://arxiv.org/abs/2007.06318}{The smallest singular value of random combinatorial matrices}, arXiv:2007.06318.
+\bibitem{FKS} A.~Ferber, M.~Kwan and L.~Sauermann,
+\href{https://mkwn.github.io/SSRM.pdf}{Singularity of sparse random matrices: simple proofs}, Thm.~1.2.
+\bibitem{TV} T.~Tao and V.~Vu,
+\href{https://arxiv.org/abs/math/0501313}{On the singularity probability of random Bernoulli matrices}, arXiv:math/0501313.
+\bibitem{BVW} J.~Bourgain, V.~Vu and P.~Matchett Wood,
+\href{https://arxiv.org/abs/0905.0461}{On the singularity probability of discrete random matrices}, arXiv:0905.0461.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

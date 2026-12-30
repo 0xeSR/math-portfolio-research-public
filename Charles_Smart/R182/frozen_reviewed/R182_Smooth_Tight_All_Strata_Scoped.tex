@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Smooth tight maps with all principal multiplicities}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Smooth Tight Maps with All Principal Multiplicities}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every dimension \(N\geq2\) we construct a non-affine \(C^\infty\) map of \(\mathbb R^N\) into itself, tight on the open unit cube, such that the set where the largest eigenvalue of \(Du^{\mathsf T}Du\) has multiplicity \(k\) contains an open ball for every \(1\leq k\leq N\). The construction uses a flat exponential perturbation of the identity and an unaltered coordinate direction which certifies tightness against all Lipschitz competitors. This addresses the existence-of-examples part of Sheffield and Smart's Question 5.5. The companion Lean formalization proves the full construction over a generic order-complete field with an explicit elementary scalar exponential interface, including all-order derivative recurrence across the flat boundary, Lipschitz tightness, diagonal Fr\'echet derivatives, open multiplicity strata and non-affineness. The ordinary real exponential facts and the interpretation in the named Mathlib real analytic structures are separated from the independently checked generic theorem. The earlier principal/conformal examples of Sheffield and Smart are credited; no classification or historical-priority claim is made.
+\end{abstract}
+
+\section{Setting}
+For a bounded open set \(U\subset\mathbb R^N\) and Lipschitz map \(u:\overline U\to\mathbb R^M\), put
+\[
+ L_u(x)=\inf_{r>0}\operatorname{Lip}(u;U\cap B(x,r)).
+\]
+Following Sheffield and Smart \cite[Definition 1.4]{ss}, a Lipschitz map \(v\) with the same boundary values is tighter than \(u\) if
+\[
+ \sup_{\{x\in U:L_v(x)<L_u(x)\}}L_u(x)
+ >
+ \sup_{\{x\in U:L_v(x)>L_u(x)\}}L_v(x).
+\]
+Empty nonnegative suprema are taken to be zero. A map \(u\) is tight on \(U\) if no Lipschitz competitor is tighter.
+
+For a differentiable map set
+\[
+ S_k(u)=\left\{x\in U:
+ \dim\ker\!\left(Du(x)^{\mathsf T}Du(x)-\lambda_{\max}(Du(x)^{\mathsf T}Du(x))I\right)=k\right\}.
+\]
+Question 5.5 of \cite{ss} asks both about the general behavior on these strata and the existence of nontrivial tight maps for which all the strata have interior. Section 4 of that paper already constructs planar principal/conformal pieces and interfaces. Its Theorem 1.5 treats smooth maps with a simple largest eigenvalue throughout the domain, a hypothesis not imposed here. This note supplies a particularly simple smooth higher-dimensional example and a formal proof of its properties; the classification problem and any priority claim remain outside scope.
+
+\begin{theorem}\label{thm:main}
+Let \(N\geq2\) and \(U=(0,1)^N\). Define
+\[
+ h(s)=\begin{cases}e^{-1/s},&s>0,\\0,&s\leq0,\end{cases}
+ \qquad \phi(t)=t-\frac14 h\!\left(t-\frac12\right).
+\]
+The map
+\[
+ u(x_1,\ldots,x_N)=(x_1,\phi(x_2),\ldots,\phi(x_N))
+\]
+is globally \(C^\infty\), globally one-Lipschitz, non-affine and tight on \(U\). Moreover,
+\[
+ \lambda_{\max}(Du(x)^{\mathsf T}Du(x))=1,\qquad
+ \dim\ker(Du(x)^{\mathsf T}Du(x)-I)
+ =1+\#\{i\geq2:x_i\leq\tfrac12\}.
+\]
+Every \(S_k(u)\), \(1\leq k\leq N\), contains a Euclidean ball of radius \(1/16\).
+\end{theorem}
+
+\section{The flat scalar construction}
+We record the elementary estimates in a way that makes precise the interface used in the verification. For \(j\geq0\), define the raw positive-half-line functions \(g_j(s)=e^{-1/s}s^{-j}\) for \(s>0\), and extend by zero:
+\[
+ H_j(s)=\begin{cases}g_j(s),&s>0,\\0,&s\leq0.\end{cases}
+\]
+Ordinary real exponential calculus gives the raw identities
+\begin{align}
+ g_j(s)&>0, \label{eq:positive}\\
+ g_j'(s)&=g_{j+2}(s)-j g_{j+1}(s), \label{eq:raw_derivative}\\
+ g_j(s)&\leq (j+2)!\, s^2, \label{eq:decay}\\
+ g_2(s)&\leq 2. \label{eq:bounded}
+\end{align}
+The derivative in \eqref{eq:raw_derivative} follows directly from the product and chain rules:
+\[
+ \frac{d}{ds}\big(e^{-1/s}s^{-j}\big)
+ =e^{-1/s}s^{-j-2}-j e^{-1/s}s^{-j-1}.
+\]
+For \eqref{eq:decay} and \eqref{eq:bounded}, the power series for \(e^z\), \(z>0\), gives \(e^z\geq z^{j+2}/(j+2)!\) and \(e^z\geq z^2/2\), respectively. Substituting \(z=1/s\) and rearranging gives the two stated bounds. These are global bounds for all \(s>0\), not just estimates near zero.
+
+\begin{lemma}\label{lem:flat}
+For every \(j\geq0\), the zero extension \(H_j\) is differentiable on all of \(\mathbb R\), with
+\[
+ H_j'=H_{j+2}-jH_{j+1}.
+\]
+In particular every \(H_j\) is \(C^\infty\), and all its derivatives at zero vanish.
+\end{lemma}
+\begin{proof}
+On the positive half-line this is \eqref{eq:raw_derivative}, and on the negative half-line both sides are zero. At zero, for \(s>0\), the difference quotient is between zero and \((j+2)!\,s\), by \eqref{eq:decay}; for \(s<0\) it vanishes. Thus the derivative at zero is zero, matching the proposed expression.
+
+The finite linear span of the functions \(H_j\) is closed under differentiation: replace each term \(H_j\) by \(H_{j+2}-jH_{j+1}\), distribute over sums and preserve scalar factors. Inductively the derivative of any order is a finite linear combination of differentiable functions \(H_j\). Each such derivative is continuous because it is differentiable, and it vanishes at zero. This proves smoothness to every order.
+\end{proof}
+
+Since \(h=H_0\), we have \(h'=H_2\). Consequently
+\[
+ \phi'(t)=1-\frac14 H_2(t-\tfrac12),\qquad
+ \frac12\leq\phi'(t)\leq1,\qquad
+ \phi'(t)=1\ \Longleftrightarrow\ t\leq\tfrac12.
+\]
+The mean value theorem gives \(|\phi(s)-\phi(t)|\leq |s-t|\) for all real \(s,t\). The strict derivative difference on the two sides of \(1/2\) also implies that \(\phi\) is not affine.
+
+The coordinate map \(u\) is now smooth and non-affine for \(N\geq2\). In fact it is a global smooth diffeomorphism: \(\phi'\geq1/2\), hence \(\phi\) is strictly increasing with limits \(\pm\infty\) at the ends of the real line, and its inverse is smooth. This additional observation is a written consequence of the displayed derivative estimate, not a formal inverse-function-theorem claim.
+
+\section{Tightness by saturated coordinate segments}
+The following elementary argument does not use uniqueness of the principal eigenspace, so it works across multiplicity-changing interfaces.
+
+\begin{lemma}\label{lem:tight}
+For any one-Lipschitz \(\phi:\mathbb R\to\mathbb R\), the coordinate map
+\(w(x)=(x_1,\phi(x_2),\ldots,\phi(x_N))\) is tight on the open unit cube.
+\end{lemma}
+\begin{proof}
+The sum of squared coordinate differences proves that \(w\) is one-Lipschitz in Euclidean norm. It preserves distances exactly along each coordinate segment parallel to the first axis. Therefore \(L_w(x)=1\) at every interior point.
+
+Suppose \(v\) is a tighter Lipschitz competitor with the same boundary values. By the definition, the supremum on the left is at most one. Strict inequality between the two suprema forces a point where \(L_v<1\), and it also forces \(L_v\leq1\) everywhere in the cube: otherwise the right-hand supremum would be greater than one.
+
+Fix the other \(N-1\) coordinates in \((0,1)\) and write \(\gamma(t)=(t,x_2,\ldots,x_N)\). The restriction \(t\mapsto v(\gamma(t))\) is one-Lipschitz on \([0,1]\). Indeed, for arbitrary \(\varepsilon>0\) and a compact subinterval of \((0,1)\), choose local neighborhoods on which its Lipschitz constant is at most \(1+\varepsilon\). Compactness supplies a finite subcover and a sufficiently fine partition whose successive pairs belong to one of these neighborhoods. Sum the successive distance bounds, let \(\varepsilon\downarrow0\), and use continuity at the endpoints.
+
+The images of \(\gamma(0)\) and \(\gamma(1)\) under \(v\) are fixed by the boundary data and are separated by distance one. For \(0\leq s<t\leq1\), the triangle inequality and one-Lipschitzness imply
+\[
+ 1\leq s+|v(\gamma(t))-v(\gamma(s))|+(1-t),
+\]
+hence the middle distance is at least \(t-s\). It is at most \(t-s\) by one-Lipschitzness. Thus \(v\) preserves distances along the whole first-coordinate segment. Every interior point lies on such a segment, so \(L_v\geq1\) everywhere. This contradicts the required strict decrease at some point.
+\end{proof}
+
+Lemma~\ref{lem:tight} applies to the \(\phi\) in Theorem~\ref{thm:main}. Notice that tightness rests on the boundary-saturated segment rather than on a PDE criterion restricted to simple eigenvalues.
+
+\section{Largest eigenvalue and its strata}
+The exact derivative and Gram matrix are
+\[
+ Du(x)=\operatorname{diag}(1,\phi'(x_2),\ldots,\phi'(x_N)),\qquad
+ Du(x)^{\mathsf T}Du(x)=\operatorname{diag}(1,\phi'(x_2)^2,\ldots,\phi'(x_N)^2).
+\]
+All diagonal entries of \(Du(x)\) are positive and no greater than one, so the largest eigenvalue of the Gram matrix is exactly one. Its eigenspace consists of arbitrary coordinates where the derivative entry equals one and zero coordinates elsewhere. The derivative plateau identity gives
+\[
+ \dim\ker(Du(x)^{\mathsf T}Du(x)-I)
+ =1+\#\{i\geq2:x_i\leq1/2\}.
+\]
+
+For \(1\leq k\leq N\), take the point \(z^{(k)}\) with first \(k\) coordinates equal to \(1/4\) and remaining coordinates equal to \(3/4\). If \(|y-z^{(k)}|<1/16\), then each coordinate changes by less than \(1/16\). Thus \(y\in U\), its first \(k\) coordinates are less than \(1/2\), and its remaining coordinates are greater than \(1/2\). The displayed eigenspace formula gives multiplicity exactly \(k\) throughout this ball. This concludes the proof of Theorem~\ref{thm:main}.
+
+\section{Formal verification: the precise analytic interface}
+The companion files \texttt{SmartTight.lean} and \texttt{SmartSmooth.lean} use Lean 4.33.0 and \texttt{Std}, with a generic ordered field \(K\) and the explicit order-completeness class \texttt{CompleteOrder}. The fresh source does not merely assume that a smooth plateau or a tight map exists. It constructs the actual functions and all their derivative coefficients from an elementary scalar interface.
+
+For clarity, the predicate \texttt{HasD f x d} is the squared epsilon--delta derivative condition: for each \(\varepsilon>0\), some \(\delta>0\) satisfies
+\[
+ \big(f(x+t)-f(x)-dt\big)^2\leq \varepsilon^2t^2
+ \quad(0<|t|<\delta).
+\]
+Over the real field this is equivalent to the usual scalar derivative. The generic exponential interface \texttt{ExpData} consists exactly of positivity of the scalar exponential, positivity of
+\[
+ \operatorname{raw}_j(t)=\exp(-t^{-1})(t^{-1})^j \qquad(t>0),
+\]
+its derivative formula \eqref{eq:raw_derivative} on the positive half-line, the existence for each \(j\) of \(C_j>0\) such that \(\operatorname{raw}_j(t)\leq C_jt^2\) there, and \(\operatorname{raw}_2(t)\leq2\). The preceding real proof supplies those inputs using usual exponential calculus. A named Mathlib realization of these inputs is not claimed by this replay.
+
+The Lean proof establishes the following substantive steps.
+\begin{itemize}
+\item \texttt{flat\_derivative}, \texttt{flat\_all\_orders}: zero extension of every raw monomial, its exact derivative at zero, positive and negative half-lines, and the finite-expression recurrence for all derivative orders. The derivative conditions across the flat boundary are proved, not included in \texttt{ExpData}.
+\item \texttt{phi\_all\_orders}, \texttt{phi\_contract}: actual derivative sequence for the shifted and scaled perturbation and its global one-Lipschitz bound. The proof derives continuity from the epsilon--delta derivative definition, proves the slope bound from order completeness by a supremum argument, and obtains the scalar contractivity. The mean value theorem is not an external assumption in this part.
+\item \texttt{fd\_actual\_map}: actual squared-norm Fr\'echet derivative estimate for the diagonal coordinate map, using a finite common radius and the exact sum of coordinate remainders.
+\item \texttt{jet\_fd}: all coordinate derivative-tensor coefficients, including mixed directions. For output coordinate \(i\) and a finite list \(L\) of derivative indices, the scalar coefficient is the \(|L|\)-th derivative of the coordinate function at \(x_i\) if every index is \(i\), and zero otherwise. Its actual scalar Fr\'echet derivative is the vector whose coordinate \(j\) is the coefficient for the list \(j::L\). The empty-list coefficient is literally the output coordinate of the constructed map.
+\item \texttt{gram\_actual}, \texttt{gram\_coordinates}, \texttt{all\_open\_strata}: the Gram operator identity with the dot product, nonzero eigenvector upper bound, exact eigenvalue-one coordinate eigenspace, and linear inclusion and restriction equivalences as well as explicit balls containing no other multiplicity. No spectral theorem is presumed for an arbitrary matrix.
+\item \texttt{map\_non\_affine}, \texttt{full\_smooth\_example}: non-affineness by uniqueness of the scalar derivative and the integrated principal construction. The latter invokes the independently verified \texttt{SmartTight.diag\_tight} and \texttt{tight\_not\_tighter} for the actual map with the just-proved scalar contractivity.
+\end{itemize}
+
+In the underlying tightness model, squared distances are exact coordinate sums; \texttt{LocalBound} expresses the local Lipschitz inequality on a ball, \texttt{ExactLocal} its infimal constant, and \texttt{TighterOne} the source's two-supremum comparison specialized to a reference map whose exact local constant equals one. The model proves existence and uniqueness of those constants for Lipschitz maps by order completeness. Its segment argument is an order-complete-field proof even for arbitrary Lipschitz competitors; it is not restricted to differentiable competitors.
+
+For a real finite-dimensional space, the verified squared-norm remainder condition for the actual diagonal map is equivalent to the ordinary Fr\'echet derivative definition, since both sides are nonnegative and square roots preserve order. Similarly, the scalar remainder condition for each coefficient tensor proves ordinary differentiability of that coefficient. For each fixed order there are finitely many coefficients. Their derivatives are the coefficients at the next order; combining the finitely many component estimates using a common radius gives the Fr\'echet derivative of the whole tensor. Every tensor is continuous because each coefficient is differentiable. Induction therefore identifies the verified derivative system with \(C^\infty\) regularity in real finite-dimensional calculus. The exact coordinate eigenspace inclusion and restriction, which preserve addition and scalar multiplication, identify the dimension with the number of retained coordinates. This final interpretation and the standard real exponential interface are written bridges; they are not claims of a named \texttt{ContDiff} or \texttt{Module.finrank} replay in Mathlib.
+
+Fresh strict Lean 4.33 compilation and independent kernel checking passed. The source's printed axiom reports for eleven principal declarations, including \texttt{SmartSmooth.full\_smooth\_example}, contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No admitted proof or custom axiom is used. Reproduction with Lean 4.33.0 requires compiling \texttt{SmartTight.lean} first and then \texttt{SmartSmooth.lean} with its containing directory in \texttt{LEAN\_PATH}. The original owner archive also contains a different smooth construction using the integral of \texttt{Real.smoothTransition}, with an original \texttt{TightMaps.question\_5\_5} theorem in Lean 4.37.0 and Mathlib. The fresh generic construction does not rely on that source or claim a new replay of its pinned toolchain.
+
+\paragraph{AI assistance.} I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. Historical priority and external mathematical review remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{ss}
+S.~Sheffield and C.~K. Smart,
+\emph{Vector-valued optimal Lipschitz extensions},
+Communications on Pure and Applied Mathematics \textbf{65} (2012), 128--154,
+\href{https://arxiv.org/abs/1006.1741}{arXiv:1006.1741}, especially Definition 1.4, Theorem 1.5, Section 4 and Question 5.5.
+\end{thebibliography}
+\end{document}
+

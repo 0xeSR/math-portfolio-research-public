@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\makeatletter
+\renewcommand{\verbatim@font}{\normalfont\ttfamily\footnotesize}
+\makeatother
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\hypersetup{hidelinks}
+\title{Pseudo-joins do not preserve the homotopy type of the proper
+part}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer negatively Problem 2 of Patricia Hersh and Karola Mészáros's
+2015 Oberwolfach questions. The explicit 26-vertex simple
+three-dimensional Hasse-diagram polytope from our companion answer to
+Problem 1 has a full proper-part order complex of reduced Euler
+characteristic 2, whereas its pseudo-join subposet is the Boolean
+lattice on three atoms and has proper-part reduced Euler characteristic
+-1. Thus the proper parts are not homotopy equivalent. The exact
+geometric face sinks and finite poset certificate are supplied with Lean
+verification; the topological comparison uses standard written
+arguments. This is a distinct question answered by the same geometric
+witness, not a second independent polytope.
+\end{abstract}
+
+\section{Statement}\label{statement}
+
+Negative answer to Problem 2 of Patricia Hersh with Karola Mészáros,
+2015 Oberwolfach Report 5/2015, Open Problems Section~1, PDF p.76. This asks
+whether the proper part of the poset arising from a polytope with Hasse
+diagram property is homotopy equivalent to the proper part of the
+subposet of pseudo-joins of atoms. Source
+\url{https://ems.press/content/serial-article-files/46551\#page=76} .
+
+\section{Counterexample}\label{counterexample}
+
+Use the same explicit simple 3-dimensional polytope from our companion
+negative answer to Problem 1, reproduced completely in the appendix
+below. It has 15 facets and 26 vertices, 39 edges oriented by the
+generic cost vector (-15,9,-18), and its oriented graph is a Hasse
+diagram. Vertices are numbered by lexicographic active triples. The
+unique source is vertex 0, unique sink vertex 17, and atoms 1,2,10. The
+proper part is the open interval (0,17); its order complex has reduced
+Euler characteristic 2 by the companion exact Möbius/chain certificate.
+
+For a subset of the three atoms, the smallest face containing them and
+the source is determined by their common active facets: intersect the
+supporting hyperplanes of precisely the facets that contain every
+selected vertex and the source. Compute the highest-cost vertex on that
+face. This is the pseudo-join by the original definition. The exact
+table (bit order 1,2,10) is:
+
+\begin{samepage}
+\begin{verbatim}
+subset mask    common facet indices    pseudo-join vertex
+0              0,2,5                   0
+1              0,2                     1
+2              0,5                     2
+3              0                       3
+4              2,5                     10
+5              2                       11
+6              5                       5
+7              none                    17
+\end{verbatim}
+\end{samepage}
+
+All eight vertices are distinct. Their induced partial order is exactly
+subset inclusion of the corresponding masks. Hence the subposet of
+pseudo-joins is the Boolean lattice \(B_3\), and its proper part is the
+poset of nonempty proper subsets of a three-element set. Its order
+complex is the barycentric subdivision of the boundary of a triangle,
+homeomorphic to the circle \(S^1\), with reduced Euler characteristic
+−1.
+
+The full poset proper part has reduced Euler characteristic 2, not −1.
+Homotopy equivalent finite complexes have equal reduced Euler
+characteristic. Therefore the two proper parts cannot be homotopy
+equivalent. This directly disproves the question under the stated
+Hasse-poset condition.
+
+\section{Formal verification and relation to prior
+work}\label{formal-verification-and-relation-to-prior-work}
+
+The complete companion geometry and exact reachability certificate is
+included. New Lean module PseudoJoin verifies the source/sink, atoms,
+common active faces, pseudo-join sinks, and exact subset order;
+proper\_mobius verifies the full proper Möbius value 2. The ordinary
+geometric identification of the minimum face by common active facets and
+the circle/Euler homotopy argument are standard written mathematics. All
+new exact quantities have actual Lean checks; no claim that an abstract
+homotopy theory was mechanized. An independent rational enumeration
+confirms the same eight sinks and partial order. Hersh's revised 2023
+paper, Corollary 4.10, already proves Boolean pseudo-joins under the
+Hasse-poset hypothesis, so we do not claim that fact is new or count it
+as a resolution of Problem 3. Its lattice homotopy results require extra
+hypotheses. Our witness is not a lattice. Novel contribution is the
+explicit failure of the proposed homotopy equivalence for a pure Hasse
+poset, as a further consequence of the same counterexample to Problem 1
+(not a new independent geometric construction).
+
+\section{Appendix. Complete common-witness
+certificate}\label{appendix.-complete-common-witness-certificate}
+
+\subsection{A.1 Exact polytope}\label{a.1-exact-polytope}
+
+Let P=\{x∈\(\mathbb{R}^3\): a\_f·x≤1, f=0,\ldots,14\}, with rows
+
+\begin{verbatim}
+ 0: (0, -3, 10)
+ 1: (12, 0, 0)
+ 2: (0, -6, 11)
+ 3: (-12, 0, 3)
+ 4: (-12, 0, 0)
+ 5: (11, -2, 2)
+ 6: (-1, 0, -13)
+ 7: (0, 8, 5)
+ 8: (-5, 4, -6)
+ 9: (0, -13, 0)
+10: (0, 0, -13)
+11: (-5, 10, 0)
+12: (-2, -5, 11)
+13: (-1, -13, -1)
+14: (0, 2, -12)
+\end{verbatim}
+
+Use the cost vector c=(-15,9,-18), orient each edge from smaller to
+larger c·x. The origin is strictly feasible, hence P is
+full-dimensional. Facets 1 and 4 bound x between ±1/12; facet 9 gives
+y≥−1/13; facet 11 gives y≤(1+5x)/10. Facet 10 gives z≥−1/13, and facet 0
+gives z≤(1+3y)/10. Thus P is bounded. Lean proves all coordinates in
+{[}-1,1{]}.
+
+For each triple of independent normals a,b,c', the intersection of the
+corresponding three tight equalities is
+
+\begin{verbatim}
+x = (bxc' + c'xa + axb)/(a*(bxc')).
+\end{verbatim}
+
+As usual, the extreme points of a full-dimensional H-polytope are the
+feasible intersections of independent triples of tight inequalities in
+dimension 3. Indeed, if tight normals fail to span, a sufficiently small
+perturbation in a nonzero common orthogonal direction gives a feasible
+line segment through the point. If they span, an expression as a
+nontrivial segment midpoint would force every active equation tight at
+the endpoints, which determines a unique solution. The integer
+determinant and numerator permit exact all-inequality checking without
+floating point arithmetic. For distinct vertices of a simple
+three-dimensional polytope, edges coincide with pairs sharing exactly
+two active facets: the smallest face containing the vertices is defined
+by the inequalities tight at their midpoint, and its affine dimension is
+3 minus their rank, because every other inequality is strictly slack
+near the midpoint in that affine space.
+
+The following complete vertex table results, numbered lexicographically
+by active triple. There are 26 distinct vertices from the 455 triples;
+each has precisely three active inequalities and every row defines an
+actual facet. Thus P is simple.
+
+\begin{verbatim}
+ 0: (0, 2, 5) ('23/297', '1/27', '1/9')  height -280/99
+ 1: (0, 2, 12) ('1/54', '1/27', '1/9')  height -35/18
+ 2: (0, 5, 7) ('83/1045', '1/19', '11/95')  height -2928/1045
+ 3: (0, 7, 12) ('1/190', '1/19', '11/95')  height -321/190
+ 4: (1, 5, 7) ('1/12', '19/312', '4/39')  height -265/104
+ 5: (1, 5, 9) ('1/12', '-1/13', '-11/312')  height -17/13
+ 6: (1, 7, 11) ('1/12', '17/120', '-2/75')  height 101/200
+ 7: (1, 9, 10) ('1/12', '-1/13', '-1/13')  height -29/52
+ 8: (1, 10, 14) ('1/12', '1/26', '-1/13')  height 25/52
+ 9: (1, 11, 14) ('1/12', '17/120', '-43/720')  height 11/10
+10: (2, 5, 9) ('107/1573', '-1/13', '7/143')  height -4080/1573
+11: (2, 9, 12) ('-1/26', '-1/13', '7/143')  height -285/286
+12: (3, 4, 11) ('-1/12', '7/120', '0')  height 71/40
+13: (3, 4, 13) ('-1/12', '-11/156', '0')  height 8/13
+14: (3, 7, 11) ('-11/180', '5/72', '4/45')  height -7/120
+15: (3, 7, 12) ('-37/654', '19/327', '35/327')  height -121/218
+16: (3, 12, 13) ('-124/1713', '-128/1713', '25/571')  height -214/571
+17: (4, 6, 8) ('-1/12', '25/624', '-11/156')  height 599/208
+18: (4, 6, 13) ('-1/12', '-11/169', '-11/156')  height 1307/676
+19: (4, 8, 11) ('-1/12', '7/120', '-7/120')  height 113/40
+20: (6, 8, 14) ('-5/83', '11/166', '-6/83')  height 465/166
+21: (6, 10, 13) ('0', '-12/169', '-1/13')  height 126/169
+22: (6, 10, 14) ('0', '1/26', '-1/13')  height 45/26
+23: (8, 11, 14) ('-2/35', '1/14', '-1/14')  height 39/14
+24: (9, 10, 13) ('1/13', '-1/13', '-1/13')  height -6/13
+25: (9, 12, 13) ('-8/169', '-1/13', '8/169')  height -141/169
+\end{verbatim}
+
+All cost values are distinct, stronger than the needed genericity. There
+are 39 edges. The directed adjacency lists are
+
+\begin{verbatim}
+ 0: 1,2,10
+ 1: 3,11
+ 2: 3,4
+ 3: 15
+ 4: 5,6
+ 5: 7
+ 6: 9
+ 7: 8,24
+ 8: 9,22
+ 9: 23
+10: 5,11
+11: 25
+12: 19
+13: 12,18
+14: 6,12
+15: 14,16
+16: 13
+17: 
+18: 17
+19: 17
+20: 17
+21: 18,22
+22: 20
+23: 19,20
+24: 21
+25: 16,24
+\end{verbatim}
+
+\subsection{A.2 Hasse-diagram
+property}\label{a.2-hasse-diagram-property}
+
+Compute the strict reachability relation R by processing the directed
+acyclic graph in descending objective order, taking for each vertex the
+union of its outgoing neighbors and their reachability sets. The result
+is transitive, irreflexive, and each edge is contained in R. More
+importantly, the certificate also lists a next hop for every pair in R,
+and verifies the existence of an actual directed path by induction on
+objective rank gap. Thus R equals the strict path order, not merely a
+transitive superset.
+
+For every directed edge i→j and every k, it is false that i R k and k R
+j. Hence no edge can be bypassed by a path of length at least two. An
+acyclic graph with this property is precisely the Hasse diagram of its
+reachability partial order. The entire check is finite and Lean-verified
+for all 26 vertices, then transported to real-valued nodes and paths.
+
+\subsection{A.3 An interval of reduced Euler characteristic
+2}\label{a.3-an-interval-of-reduced-euler-characteristic-2}
+
+Let u=0 and v=17. The open interval consists of all 24 other vertices.
+Denote the Möbius function of the partial order by μ(x,y), with μ(x,x)=1
+and μ(x,y)=0 for incomparable pairs, and for x\ensuremath{<} y:
+
+\begin{verbatim}
+mu(x,y) = - sum_{x<=z<y} mu(x,z).
+\end{verbatim}
+
+The exact row μ(0,j), in vertex-number order, is
+
+\begin{verbatim}
+[1, -1, -1, 1, 0, 1, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 2, -1, -1, -1, 0, 0, 0, 0, 0]
+\end{verbatim}
+
+This row is checked in Lean at every vertex against the displayed
+recursion, starting value 1 and zero entries off the reachable order.
+Since the order is finite and acyclic, the recurrence determines the row
+uniquely. In particular μ(0,17)=2.
+
+For completeness, the Möbius/Euler identity follows by expanding the
+recursion into all strict chains from u to v, weighting each chain by
+(-1) to the number of edges. Removing u and v identifies such chains
+with simplices (including the empty simplex) of the order complex of
+(u,v). The resulting alternating sum is the reduced Euler
+characteristic. Thus μ(u,v)=\ensuremath{\widetilde\chi}(Δ(u,v)). The direct counts of nonempty
+chains of lengths 1 through 8 in this interval are
+
+\begin{verbatim}
+24, 159, 439, 626, 511, 241, 62, 7
+\end{verbatim}
+
+and there are no longer chains. Hence \ensuremath{\widetilde\chi}=24−159+439−626+511−241+62−7−1=2.
+A space homotopy equivalent to a ball has reduced Euler characteristic
+0; a sphere has reduced Euler characteristic ±1 (including the empty
+complex convention). Euler characteristic is homotopy-invariant for
+finite complexes. The value 2 is incompatible with every ball and
+sphere. This is a full negative answer to the first clause of Problem 1.
+
+\section{Verification record}\label{verification-record}
+
+Archived Lean 4.19.0 receipts verify the distinct pseudo-join sink/order
+computation and the shared full-poset Möbius value. The real-polytope
+criterion and homotopy-invariance argument are written mathematics. The
+archived source and receipt hashes were rechecked and the exact
+face-sink/chain verifier was rerun; the Lean build was not freshly rerun
+in this formatting audit.
+
+\section{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  P. Hersh with K. Mészáros, Open Problems Section~1 Problem 2, Oberwolfach
+  Report 5/2015, p.~360, DOI
+  \href{https://doi.org/10.4171/OWR/2015/5}{10.4171/OWR/2015/5}.
+\item
+  P. Hersh, \emph{Posets arising as 1-skeleta of simple polytopes, the
+  nonrevisiting path conjecture, and poset topology}, Discrete \&
+  Computational Geometry 72 (2024), 1463--1492, DOI
+  \href{https://doi.org/10.1007/s00454-023-00588-9}{10.1007/s00454-023-00588-9},
+  Corollary 4.10 and Theorem 4.11.
+\item
+  Companion manuscript: \emph{A Hasse-diagram polytope with an open
+  interval not homotopy equivalent to a ball or sphere} (same witness;
+  separate source question).
+\end{itemize}
+
+\section{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

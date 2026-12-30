@@ -1,0 +1,72 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=22mm]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{thm}{Theorem}
+\title{A Gaussian-smoothed condition-number tail without logarithmic loss}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every deterministic real $N\times N$ center with spectral norm at most $\sqrt N$, its independent entrywise Gaussian perturbation of standard deviation $\sigma\in(0,1]$ has condition-number tail at most $4224N/(x\sigma)$. This establishes the uniform dependence requested in Conjecture 17 of Spielman and Teng. The argument couples the matrix norm to a normal--tangent decomposition of one row before integrating the fixed-direction inverse tail; it does not require an independent norm cutoff.
+\end{abstract}
+\section{Statement and scope}
+Let $\norm\cdot$ on matrices be the Euclidean operator norm, and put $\kappa(A)=\norm A\norm{A^{-1}}$ when $A$ is invertible and $\kappa(A)=+\infty$ otherwise.
+\begin{thm}\label{thm}
+Let $A=M+\sigma G$ with $M\in\R^{N\times N}$, $N\ge1$, $\norm M\le\sqrt N$, $0<\sigma\le1$, and the entries of $G$ independent standard normal. Then for all $x>0$,
+\[
+ \Prob\{\kappa(A)\ge x\}\le\frac{4224N}{x\sigma}.
+\]
+\end{thm}
+The normalization is spectral, rather than entrywise, exactly as in Spielman and Teng \cite{st}, Conjecture 17. Their earlier condition-number bound has a logarithmic loss in the tail parameter, and Wschebor \cite{w} establishes a dimension-logarithm variant. The centered case is already known by Azaïs and Wschebor \cite{aw}.
+\section{A conditional estimate for a fixed right-hand side}
+The Gaussian matrix $A$ is nonsingular almost surely. Indeed the rows of a centered Gaussian square matrix are independent and absolutely continuous, so successive rows avoid every proper linear span almost surely. Translation and nonzero scaling preserve the nullity of the singular set by absolute continuity.
+
+For an invertible $A$ let $r$ be its first row. The corresponding column of its adjugate depends on the other rows only and is nonzero. Normalize that column to a unit vector $u$. Then
+\[
+ \norm{A^{-1}e_1}\,|\langle r,u\rangle|=1.
+\]
+On the null exceptional event that the adjugate column vanishes one may use $u=e_1$ to keep the choice measurable. Conditional on all the other rows, set $z=\langle r,u\rangle$ and let $B$ be the matrix obtained by replacing $r$ with $r-zu$. Since the correction is rank one,
+\[
+ \norm A\le\norm B+|z|,\qquad \norm B\le2\norm A.
+\]
+The random normal coordinate $z$ is Gaussian of variance $\sigma^2$ and, conditional on the other rows, independent of the tangential row residual. Its mean is arbitrary and its density at most $1/\sigma$. Thus conditionally on $B$ and the other rows, whenever $T\ge2$,
+\[
+ \norm A\norm{A^{-1}e_1}\ge T
+ \ \Longrightarrow\ |z|\le2\norm B/T.
+\]
+Consequently
+\begin{equation}\label{fixed}
+ \Prob\{\norm A\norm{A^{-1}e_1}\ge T\}
+ \le \frac{4\E\norm B}{T\sigma}\le\frac{8\E\norm A}{T\sigma}.
+\end{equation}
+For clarity, the coarse norm expectation $\E\norm G\le32\sqrt N$ follows from a $1/2$-net of the unit sphere with at most $5^N$ points. The net controls the operator norm by four times the maximum absolute bilinear form over two copies of the net. Each form is standard normal; the Gaussian moment-generating function and Jensen's inequality give that the expected maximum is at most $\sqrt{2\log(2\cdot25^N)}$. This is less than $8\sqrt N$. Hence $\E\norm A\le33\sqrt N$ and \eqref{fixed} is at most $264\sqrt N/(T\sigma)$.
+For any fixed nonzero $v$, rotate the matrix on the left by an orthogonal transformation taking $v$ to $\norm v e_1$. Gaussian noise and the spectral center bound are preserved, and the inverse score transforms exactly. For $t>0$,
+\begin{equation}\label{allv}
+ \Prob\{\norm A\norm{A^{-1}v}\ge t\}
+ \le\frac{264\sqrt N\norm v}{t\sigma}.
+\end{equation}
+If $t/\norm v<2$ the upper bound is already at least one. For $v=0$ the inequality is trivial.
+\section{Averaging over the right-hand side}
+Take an independent standard Gaussian vector $v$. For fixed invertible $A$, select a unit $w$ with $\norm{(A^{-1})^\top w}\ge\norm{A^{-1}}/2$. The scalar $\langle w,A^{-1}v\rangle$ is normal with standard deviation $\norm{(A^{-1})^\top w}$. A standard normal exceeds $1/4$ in absolute value with probability at least $1/2$ (its density is bounded by one). It follows that
+\[
+ \Prob_v\{\norm A\norm{A^{-1}v}\ge\kappa(A)/8\}\ge1/2.
+\]
+Fubini, \eqref{allv} with $t=x/8$, and $\E\norm v\le\sqrt N$ now give
+\[
+ \Prob_A\{\kappa(A)\ge x\}
+ \le 2\E_v\Prob_A\{\norm A\norm{A^{-1}v}\ge x/8\}
+ \le\frac{4224N}{x\sigma}.
+\]
+This also counts singular matrices as infinitely conditioned because they are a null set.
+\section{Relation to established estimates}
+Sankar, Spielman and Teng \cite{sst} use fixed-right-hand-side inverse estimates and rotation/averaging. Wschebor's result \cite{w} gives a term of order $\sqrt{1+\log N}$ in the source spectral normalization. Their stronger-looking statements under different normalizations must not be interchanged. The proof above keeps the matrix norm inside the conditional argument, by making the norm cutoff independent of the one normal Gaussian coordinate after the tangential projection. The centered theorem of Azaïs and Wschebor \cite{aw} does not establish this arbitrary-center statement. Complex Gaussian conic-condition results also use a different model and field. This is a historical portfolio reconstruction; it is not an additional independent resolution or a claim of priority solely from a targeted negative literature search.
+\paragraph{Disclosure.} AI assisted the proof reconstruction, Lean verification, source checks and manuscript preparation for the named author. The manuscript has not been submitted or independently peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{st} D. A. Spielman and S.-H. Teng, Smoothed analysis of algorithms and heuristics: progress and open questions, in \emph{Foundations of Computational Mathematics, Santander 2005}, Cambridge University Press, 2006, pp. 274--342. \href{https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf\#page=54}{Author PDF, Conjecture 17, p.54}.
+\bibitem{sst} A. Sankar, D. A. Spielman and S.-H. Teng, Smoothed analysis of the condition numbers and growth factors of matrices, \emph{SIAM J. Matrix Anal. Appl.} 28 (2006), 446--476. \href{https://arxiv.org/abs/cs/0310022}{arXiv:cs/0310022}.
+\bibitem{w} M. Wschebor, Smoothed analysis of $\kappa(A)$, \emph{J. Complexity} 20 (2004), 97--107. \href{https://www.sciencedirect.com/science/article/pii/S0885064X03000852}{Primary publication}.
+\bibitem{aw} J.-M. Azaïs and M. Wschebor, Upper and lower bounds for the tails of the distribution of the condition number of a Gaussian matrix, \emph{SIAM J. Matrix Anal. Appl.} 26 (2005), 426--440. \href{https://doi.org/10.1137/S0895479803429764}{DOI}.
+\end{thebibliography}
+\end{document}

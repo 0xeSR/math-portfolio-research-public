@@ -1,0 +1,1192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Tests and sharp thresholds for KPZ universality},
+pdfsubject={Kenyon research questions, no. 218}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Tests and sharp thresholds for KPZ universality}\\[0.4em]
+\large Kenyon research questions, no. 218}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We study universality in the sense of convergence to the directed landscape. We give a profile criterion, including a single smooth deterministic input for spatially stationary kernels with suitable tail control and rescaling. For independent arrays in thin rectangles we identify the sharp uniform moment threshold. For Brownian last passage with sparse rewards we obtain the full phase boundary at the original centering. We also recover the restricted landscape from local spatial observations and give a necessary and sufficient condition for a common random clock in exclusion.
+
+\end{abstract}
+
+\section*{Question and result}
+
+How universal is the KPZ scaling limit?~\cite{QuestionSource}
+
+The collective report frames a research direction. Here the topology is local uniform convergence of passage kernels away from the time diagonal. The characterization applies under the structural hypotheses stated below. The three families exhibit distinct mechanisms for loss of this limit. They do not exhaust the possible distributions of weights in a full-aspect lattice model.
+
+\subsection*{Guide to the paper}
+Each part specifies its own notation and hypotheses. The Brownian estimates in the second part also enter the proof in the third. The fourth part establishes the reconstruction used in the fifth.
+\begin{enumerate}[label=\Roman*.,leftmargin=2.4em]
+\item \hyperref[part-probe]{Tests for convergence}\hfill p.~\pageref{part-probe}
+\item \hyperref[part-thin]{Independent arrays in thin rectangles}\hfill p.~\pageref{part-thin}
+\item \hyperref[part-rewards]{Sparse rewards at full aspect ratio}\hfill p.~\pageref{part-rewards}
+\item \hyperref[part-local]{Determining the metric in an open set}\hfill p.~\pageref{part-local}
+\item \hyperref[part-clock]{Spatial observations and a random clock}\hfill p.~\pageref{part-clock}
+\end{enumerate}
+
+\clearpage
+\part{Tests for convergence}\label{part-probe}
+\begingroup
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NW}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\section{One experiment}
+The IPAM program report \cite[Sections 2.5--2.6]{I} asks how universal KPZ behavior is. Here we mean convergence to the directed landscape for models with a random directed passage kernel. This is strong KPZ universality in a specific setting, and concerns a joint space-time scaling limit. The landscape is denoted by $\LL$ in the normalization of \cite{DOV}. Let
+\[
+        \D=\{(x,s;y,t)\in\R^4:s<t\}.
+\]
+Write $M_{s,t}(x,y)=M(x,s;y,t)$ and $\D_\Q=\D\cap\Q^4$.
+
+Consider finite real random kernels $M_n$ on $\D_\Q$. Assume the following two structural conditions.
+\begin{enumerate}
+\item Each fixed rational triple of points in strictly increasing time order satisfies
+\[
+           M_n(p;q)+M_n(q;r)\le M_n(p;r)+o_{\PP}(1).
+\]
+This means that the positive part of the discrepancy tends to zero in probability.
+\item For rational $s_1<\cdots<s_k$, the successive increments $(M_n)_{s_i,s_{i+1}}$ are asymptotically independent on finite sets. More precisely, joint expectations of products of bounded continuous functions of finitely many entries differ by $o(1)$ from the products of expectations.
+\end{enumerate}
+
+The test chooses $s<t$ rational with a fixed probability assigning positive weight to each pair, and a positive integer $R$ of distribution $\PP(R=j)=2^{-j}$. Independently choose $B$ a two-sided Brownian motion of variance parameter two, pinned at zero, plus an independent standard normal constant. All choices are independent of the kernel. The extra constant can instead be added when reading the output. Keep the input data and the one output profile
+\[
+        T_n(y)=\sup_{z\in[-R,R]\cap\Q}\{B(z)+(M_n)_{s,t}(z,y)\},
+                         \qquad y\in\Q .
+\]
+Assume finite suprema. The \emph{profile test} is convergence of the joint law of $(s,t,R,B,T_n)$ to that of the same experiment with $\LL$. Use the discrete topology on the first three entries, local uniform convergence for $B$, and the product topology for $T_n$. Equivalently require joint convergence with the input on each fixed choice of times and interval, at any finite list of output sites. In particular the test says nothing directly about two different outputs started from different initial profiles on the same noise.
+
+For the separate scalar check take $J$ independent with positive probability at each element of $\D_\Q$. Fix $\phi(u)=2\arctan(u)/\pi$. The \emph{scalar test} is
+\begin{equation}\label{probe-test}
+            \liminf_n\E\phi(M_n(J))\ge \E\phi(\LL(J)).
+\end{equation}
+Only the one-point distribution of the landscape occurs on the right, which is the parabolically shifted and scaled GUE Tracy--Widom law.
+
+\begin{theorem}\label{probe-main}
+Under the two structural assumptions the following hold.
+\begin{enumerate}
+\item The profile and scalar tests imply convergence of all finite-dimensional distributions on $\D_\Q$.
+\item If $M_n$ are continuous on $\D$ and tight for local uniform convergence, the profile test alone is necessary and sufficient for convergence in that topology.
+\item For continuous kernels satisfying the exact reverse triangle inequality and the lower-tail condition of Section~\ref{probe-tail}, the profile and scalar tests are together necessary and sufficient for local uniform convergence in distribution.
+\end{enumerate}
+\end{theorem}
+
+We use the corrected characterization of Dauvergne and Zhang \cite[Theorem 1.1, version 4]{DZ}. It requires the KPZ fixed point marginals started from \emph{finite maxima} of rational narrow wedges, not just individual narrow wedges. In particular we do not use the earlier claim mentioned in their Remark 1.2(1).
+
+\section{Shrinking continuous profiles}
+For a deterministic continuous input $g$ on $[-R,R]$ write $T_n(g)$ for the output on this interval, at fixed times, and $T(g)$ for the corresponding landscape output. For each $g$ the profile test gives
+\[
+                             T_n(g)\ \Longrightarrow\ T(g).
+\]
+Indeed condition on the input falling in a uniform ball about $g$ with positive probability and null boundary under the input distribution. Arbitrarily small such balls exist by Brownian support and the independent constant. Brownian support also follows directly by approximating polygonal paths, specifying increments in open intervals and requiring the fluctuations of the finitely many intervening bridges to be small. Conditional output laws converge by the profile test. All maps from inputs to outputs are one-Lipschitz for uniform distance on the input and the maximum norm over finitely many output sites. Thus conditional expectations of bounded Lipschitz output functions differ from the corresponding unconditional expectations for the deterministic input by at most the Lipschitz constant times the radius, using independence. Send the radii to zero.
+
+Fix one quadruple $j=(x,s;y,t)$ and a containing interval. For $k=1,2,\ldots$ use $g_{x,k}(z)=-k|z-x|$. Write $U_{n,k}=T_n(g_{x,k})(y)$. Then
+\[
+       M_n(j)\le U_{n,k},\qquad U_{n,k}\Longrightarrow U_k=T(g_{x,k})(y),
+        \qquad U_k\downarrow\LL(j)\ \text{almost surely}.
+\]
+The last step uses compactness and continuity of $\LL$. Hence $\limsup_n\E\phi(M_n(j))\le\E\phi(\LL(j))$ separately at every site. The scalar check forces convergence for each site. Otherwise take a subsequence on which some site has a strict deficit and apply reverse Fatou to the bounded terms at all other sites, using positivity of the mass at the chosen site.
+
+Consequently
+\[
+         \lim_{k\to\infty}\limsup_{n\to\infty}
+               \PP(U_{n,k}-M_n(j)>\epsilon)=0\qquad(\epsilon>0).
+\]
+Indeed the expected nonnegative difference after applying $\phi$ tends to zero in this order. On a compact range of $U_{n,k}$ a gap of size $\epsilon$ gives a fixed positive difference after $\phi$ by strict increase. The omitted probabilities are arbitrarily small by the two limiting statements for $U_{n,k}$. This also proves convergence of individual entries and hence tightness in the countable product.
+
+For finitely many rational sites $x_i$ and real heights $a_i$ take
+\[
+             g_k(z)=\max_i\big(a_i-k|z-x_i|\big).
+\]
+The output for this one input is the maximum of the individual outputs with constants $a_i$ added. This is an identity for every kernel. The comparison above applies simultaneously to finitely many starts and targets by a union bound. It follows by first passing to the limit for $g_k$ and then letting $k$ increase that
+\[
+      \big(\max_i\{a_i+(M_n)_{s,t}(x_i,y)\}\big)_{y\in\Q}
+          \Longrightarrow
+      \big(\max_i\{a_i+\LL_{s,t}(x_i,y)\}\big)_{y\in\Q}.
+\]
+Every subsequential countable-product limit satisfies the triangle and independence conditions by closedness and testing against bounded continuous functions. The preceding equality in law for rational heights supplies condition three of \cite[Theorem 1.1]{DZ}. That theorem identifies the limit as $\LL$ on the rational set, proving part one.
+
+For part two, take any continuous subsequential limit. The profile test passes to it by continuity of maximization on compact sets for the joint input and kernel. Now the continuous-input argument and the limit of $g_k$ apply directly to that limit, without needing \eqref{probe-test}. Thus its rational marginals identify it as before. Necessity follows by continuity, also for the random choice of interval by bounded convergence over the countable mixture.
+
+\paragraph{Unit duration.}
+Suppose in addition that for each fixed $s<t$ the law of the recentered kernels
+\[
+       (x,y)\longmapsto (t-s)^{-1/3}
+                 (M_n)_{s,t}\big((t-s)^{2/3}x,(t-s)^{2/3}y\big)
+\]
+is the law of $(M_{n'})_{0,1}(x,y)$ for $n'=n'(s,t,n)\to\infty$, on real coordinates. For example in a continuous homogeneous scaling family the scale parameter changes from $n$ to $(t-s)n$. Suppose the profile test holds at unit duration with output convergence locally uniform and the kernels are continuous. Under the stated rescaling identity it suffices in both parts to test at unit duration on integer intervals and in part one to keep the separate scalar condition. For each finite list of original rational sites use a sufficiently large integral interval in rescaled coordinates to contain all transformed starts. Apply the preceding steep profiles at the transformed sites, multiplying heights by $(t-s)^{-1/3}$. Evaluations at the finitely many transformed targets are allowed by the assumed convergence topology. This gives the same upper bounds $U_{n,k}$, jointly formed with entries in original coordinates by using the rescaled copy in the law identity. No restriction of the optimizing interval is needed. Repeating the proof and using landscape scaling gives the conclusion.
+
+\section{Tightness from one-sided tails}\label{probe-tail}
+Assume part one, continuity and the exact reverse triangle inequality. Suppose on each bounded coordinate box for some $\alpha>0,\ m>0$ with $\alpha m>2$ we have
+\begin{equation}\label{probe-tailcond}
+        \E\big[(M_n(x,s;y,t)_-)^m\big]\le C(t-s)^{\alpha m},
+       \qquad 0<t-s\le1,\quad |x-y|\le 4(t-s)
+\end{equation}
+uniformly in $n$. Then the convergence is locally uniform in distribution. We give the argument since the condition uses no upper tail for short passages.
+
+On a compact family of endpoint pairs separated in time by a positive distance, put $\delta=2^{-j}$ and let the lower and upper approximations to a point $p=(x,s)$ be
+\[
+     p_j^-=\delta(\lfloor x/\delta\rfloor,\lfloor s/\delta\rfloor-1),
+      \qquad
+     p_j^+=\delta(\lfloor x/\delta\rfloor,\lfloor s/\delta\rfloor+2).
+\]
+Connect $p_j^-$ forward to $p_{j+1}^-$, and $p_{j+1}^+$ forward to $p_j^+$. Time differences lie in $[\delta/2,\delta]$, and spatial differences are at most $\delta/2$. At each level there are $O(\delta^{-2})$ distinct links. For $0<\gamma<\alpha-2/m$ the probability of any link with value below $-\delta^\gamma$ at this or any finer level is $O(\delta^{(\alpha-\gamma)m-2})$ uniformly by Markov's inequality and a geometric sum. On the complementary event, chaining the triangle inequalities and passing to the limit at the true endpoints by continuity gives simultaneously
+\[
+   M_n(p_j^+;q_j^-)-C'\delta^\gamma
+             \le M_n(p;q)\le M_n(p_j^-;q_j^+)+C'\delta^\gamma .
+\]
+Use $j$ large enough to preserve time order.
+
+For pairs of arguments within $\delta$ in all coordinates, their bounding grid arguments are within $6\delta$ on a slightly larger compact set. The limsup probability that any required grid difference exceeds a fixed tolerance is bounded by the probability for the modulus of $\LL$ there at $6\delta$ to be at least that tolerance. Indeed with $j$ fixed the grid is finite. Send $j$ to infinity and use continuity of $\LL$. This gives tightness by the uniform modulus criterion. Rational-grid convergence identifies the limit.
+
+\section{Why one direction needs calibration}
+For each positive integer $n$ put
+\[
+        M_n(x,s;y,t)=\LL(x,s;y,t)-\cos^2(\pi n x).
+\]
+The kernels are continuous, have independent increments in the required sense and obey the exact reverse triangle inequality, since the concatenation incurs one extra nonnegative cost. The profile test holds, even with almost sure convergence under the displayed coupling. Indeed every starting point can be replaced by a point of the optimizing interval at distance at most $1/n$ with zero cost. Continuity gives convergence uniformly on compact target sets for each continuous input. But at $x=0$ every passage pays one. Thus the structural hypotheses and the profile experiment by themselves cannot identify pointwise convergence without further control. An independent random phase common to all intervals would generally spoil independence, so none is used in this example.
+
+\section{A single deterministic input for spatially stationary kernels}\label{probe-packed}
+
+When the spatial origin is immaterial the input can even be fixed once
+and for all. The test here observes one output at unit duration. It
+uses a profile with increasingly narrow peaks at widely separated
+locations. We spell out the tail assumption since the test takes a
+supremum over the entire line.
+
+\begin{theorem}\label{probe-onefixed}
+Let the continuous kernels be tight for local uniform convergence and
+satisfy the structural assumptions of the first section. Assume the
+unit-duration kernels $K_n(x,y)=(M_n)_{0,1}(x,y)$ are invariant in
+law under simultaneous integral spatial translations, and assume the
+duration rescaling identity above. Suppose also that for every compact
+target interval $J$ and every $A>0$,
+\begin{equation}\label{probe-far}
+ \lim_{R\to\infty}\limsup_n
+       \PP\!\left(\sup_{|x|>R,\ y\in J}K_n(x,y)>-A\right)=0.
+\end{equation}
+Assume finite outputs. There is a deterministic smooth $G\le0$ on
+$\R$, independent of the kernel laws, such that local uniform
+convergence in law to the directed landscape is equivalent to
+finite-dimensional convergence on the rational line of
+\[
+          y\longmapsto\sup_{x\in\R}\{G(x)+K_n(x,y)\}
+\]
+to the same output with the unit landscape kernel. The same assertion
+holds if stationarity is required only of every subsequential
+unit-kernel limit.
+\end{theorem}
+
+\begin{proof}
+List all nonempty finite rational wedge combinations, normalizing
+their largest height to zero and repeating each infinitely often.
+For item $j$ write the positions and heights as $(x_i,a_i)$ with
+the positions distinct. Choose a radius $R_j>j+\max_i|x_i|$ and
+an integer center $b_j>0$, so that the intervals of these radii about
+the centers are disjoint, tend to infinity, and $-x^2-1$ is below
+$\min_i a_i-j$ on the $j$th interval. Start $G$ at $-x^2-1$. At
+each $b_j+x_i$ use a smooth bump between zero and one taking value one
+at its center, with radius at most $1/j$, and shorten the radii to
+keep the supports disjoint. On that support interpolate from the
+baseline to the constant $a_i$ using the bump as weight. The family
+is locally finite, $G(b_j+x_i)=a_i$ and $G\le a_i$ on the indicated
+support.
+
+Take any unit-kernel subsequential limit $K$. The tail condition
+passes to it by the open-set bound on each fixed exterior range,
+and implies almost sure uniform decay to $-\infty$ at infinity on
+compact target intervals. For the landscape the same decay follows
+from its parabolic bound. Truncating the optimization to a compact
+interval changes the output with probability tending to zero in the
+successive limits, by \eqref{probe-far} and tightness of the candidate at
+$x=0$. The truncated maximum is continuous in the kernel. This proves
+necessity, and in the other direction proves equality in law of
+the two outputs for $K$ and the unit landscape.
+
+Those limiting outputs are continuous by the same decay and compact
+maximization. Translate them by $b_j$, using stationarity of each
+kernel to obtain equality in law with input $G(b_j+\cdot)$. Along
+the subsequence of repetitions of any fixed item this input gives
+output tending locally uniformly almost surely to
+\[
+                        \max_i\{a_i+K(x_i,y)\},
+\]
+and likewise for the landscape. Indeed outside a common large compact
+the tail and $G\le0$ suppress all competitors. On the compact the
+baseline tends uniformly to $-\infty$ away from the shrinking peak
+supports. At the centers one attains the displayed candidates and
+on a support one gains at most the local modulus of continuity of
+the kernel. Thus we recover equality for all finite rational
+combinations. Adding constants, continuity and density extend it to
+arbitrary finite real combinations at real locations.
+
+Finally, on any rational time interval use the rescaling identity.
+If the corresponding sequence of unit kernels does not already
+converge, extract a further limit by tightness. Every such unit limit
+has the equality for all real combinations just proved. This supplies
+the required rational wedge marginals on the original interval,
+since both spatial locations and heights can be rescaled. Independence
+and the reverse triangle inequality pass to every subsequential limit
+as before. The corrected characterization \cite[Theorem 1.1]{DZ}
+now proves sufficiency.
+\end{proof}
+
+
+\section{A supplement to two narrow-wedge snapshots}
+We give a second criterion at the level of a possible limiting kernel. It shows precisely one sufficient additional condition in the setting of \cite[Remark 1.2]{DZ}. The scalar condition here checks propagation on a Brownian input. It differs from the pointwise calibration in \eqref{probe-test}.
+
+\begin{theorem}\label{probe-snap}
+Let $M$ on $\D_\Q$ satisfy the reverse triangle inequality and independence of successive time increments. From every fixed $(a,r)\in\Q^2$ assume that for each pair $r<s<t$ of later rational times the two profiles
+\[
+             (M_{r,s}(a,\cdot), M_{r,t}(a,\cdot))
+\]
+have the same joint law on $\Q$ as those of $\LL$. For an independent two-sided Brownian motion $W$ of variance parameter two with $W(0)=0$, assume
+\begin{equation}\label{probe-br}
+   \E\phi\big(\sup_{x\in\Q}\{W(x)+M_{s,t}(x,y)\}\big)
+      \ge \E\phi\big(\sup_{x\in\Q}\{W(x)+\LL_{s,t}(x,y)\}\big)
+\end{equation}
+at each $s<t,y\in\Q$, with $s,t$ rational. Then $M$ extends to a directed landscape. It is enough to assume the inequality averaged over a single independent countable choice of $(s,t,y)$ with all masses positive.
+\end{theorem}
+
+\begin{proof}
+Write $D_K(f)(y)=\sup_{x\in\Q}(f(x)+K_{s,t}(x,y))$ for $K=M,\LL$. For each finite rational wedge combination $f$ and finite target list we first have the stochastic comparison
+\begin{equation}\label{probe-sto}
+                       D_M(f)\ \le_{\rm st}\ D_{\LL}(f)
+\end{equation}
+against every bounded continuous coordinatewise increasing function. To see this take an earlier time $r<s$ and condition on the earlier profile $h=M_{r,s}(0,\cdot)$. By independence the law of the $s,t$ increment is unchanged. By the triangle inequality $D_M(h)$ is at most the later profile. Given $h$ the latter has law $D_{\LL}(h)$ for an independent landscape, by the assumed two snapshots and genuine landscape composition. Thus for almost every such deterministic $h$ the comparison holds. It suffices to use a countable determining family of increasing tests.
+
+Now use the profile support argument of \cite[Lemma 6.7, Step 1]{DZ}. For precision, there are profiles $h_k$ in the full-measure set just obtained, dominating $f$, tending to it locally in hypographs, and bounded above globally by a common downward parabola plus a constant. Indeed take the positive-probability profile events of \cite[Lemma 6.7, Step 1]{DZ} with radii tending to zero. Those events concern only one earlier Airy profile and do not require composition of $M$. Compactness of maximizing locations and continuity of $\LL$ give $D_{\LL}(h_k)\to D_{\LL}(f)$ almost surely. Since $D_M(f)\le D_M(h_k)$, \eqref{probe-sto} follows. Taking increasing finite restrictions and approximating real heights extends it to deterministic functions on the countable set wherever the right-hand suprema are finite.
+
+We record two regularity consequences. First for fixed $y$,
+\[
+            \sup_{z\in\Q}\left(M_{s,t}(z,y)+\frac{z^2}{2(t-s)}\right)<\infty
+                           \quad\text{almost surely},
+\]
+by \eqref{probe-sto} and the parabolic bound. Second the column is upper semicontinuous at every rational $x$ along rational arguments. For rational $\delta>0$ the triangle inequality with start $(x,s-\delta)$ and continuity in the target variable on the previous row give
+\[
+  M_{s,t}(x,y)\le\limsup_{\Q\ni z\to x}M_{s,t}(z,y)
+       \le M_{s-\delta,t}(x,y)-M_{s-\delta,s}(x,x),
+\]
+where the upper limit includes the center value. The expectations of the outer terms approach the same value by the prescribed marginals. This proves the assertion by nonnegativity, as in \cite[Lemma 6.7]{DZ}.
+
+The comparison \eqref{probe-sto} applied conditionally on $W$ gives the reverse of \eqref{probe-br} at every $s,t,y$. The scalar check therefore forces equality, also if averaged with strictly positive masses. Since each conditional deficiency is nonnegative, for almost every deterministic Brownian input the one-dimensional output distributions coincide. Indeed stochastic domination and equality of the expectations of a bounded strictly increasing function imply equality in law. The vector comparison is genuine stochastic order. Thus the whole output vector for each finite list has the same conditional distribution. For example, apply the comparison after subtracting a smooth compactly supported test times a sufficiently small constant from $\sum_j\phi(v_j)$, a function with strictly positive partial derivatives on its support of perturbation. Use both signs of the perturbation. This step uses more than inequalities on lower orthants.
+
+Equality in law is preserved on adding constants to inputs, so we may also use Brownian inputs with an independent normal initial value. For a finite rational wedge combination $f$ choose deterministic profiles from this full-probability set approximating $f$ from above on its support, tending locally to $f$ in hypographs, and bounded above by $C+|x|$ uniformly. For example on $[-k,k]$ follow a continuous polygonal function with peaks $2/k$ above the prescribed values, widths at most $1/k$, and height $-k$ elsewhere, to within $1/k$. Use large $k$ so all peaks are interior and disjoint. This has positive probability. Outside the interval the linear upper bound has positive conditional probability by the Brownian drifted maximum estimate. Apply the column bound and upper semicontinuity. The optimizing positions cannot escape, and every bounded subsequential maximizing position must approach the finite support with upper limiting value bounded by the value there. The lower bound uses the support itself. Thus the output laws for $f$ agree with those for $\LL$. Apply \cite[Theorem 1.1]{DZ}.
+\end{proof}
+
+\paragraph{When the scalar test is automatic.}
+If each fixed column has the law of the corresponding landscape column, then \eqref{probe-br} holds. This is true under reversal symmetry and the assumed row laws. The result uses only two snapshots from a single origin at a time. It does not establish that the extra scalar condition follows from triangle and independence with narrow-wedge data alone.
+\endgroup
+
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<0.48\textheight\clearpage\fi
+\part{Independent arrays in thin rectangles}\label{part-thin}
+\begingroup
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\bL}{\mathsf L}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\prb}{\mathop{\rm Prob}}
+\section{The uniform moment threshold}
+The outlook of \cite[Sections 2.5--2.6]{I} singles out last passage with general weights and disorder as tests of KPZ universality. We give a sharp range in one geometry. The starting point is the Brownian comparison used in thin rectangles, notably by Bodineau and Martin \cite{BM}. We compare the entire kernel. A rowwise bound paid at the worst point on every row would be too costly at low moments. The argument here exploits the small set of locations accessible at low passage loss.
+
+On $\Z^2$ take independent real variables $X_v$ with
+\begin{equation}\label{thin-law}
+             \E X_v=0,\qquad \E X_v^2=1,\qquad \E |X_v|^p\le C .
+\end{equation}
+They need not be identically distributed. The array can be resampled at each $N$. Write $G$ for maximum total weight over up-right lattice paths, including both endpoints. For common other means and variances one subtracts the mean times the number of vertices and divides by the standard deviation. Let
+\[
+ m=\lfloor N^a\rfloor,\quad L=N/m,\quad b=\sqrt N\,m^{-1/6}
+                 =\sqrt L\,m^{1/3},\quad
+ \iota(x,s)=(\lfloor N(s+2xm^{-1/3})\rfloor,\lfloor ms\rfloor).
+\]
+
+\begin{theorem}\label{thin-main}
+Let $0<a<3/7$. Set $p_*=(6+4a)/(3-a)$. If $p>p_*$ in \eqref{thin-law}, then on compact subsets of $s<t$,
+\[
+ \frac{G(\iota(x,s),\iota(y,t))-
+     2\sqrt{Nm}(t-s)-2\sqrt N m^{1/6}(y-x)}{b}
+                       \ \Longrightarrow\ \DL(x,s;y,t)
+\]
+in the local uniform topology, where $\DL$ is the directed landscape with the normalization of \cite[Theorem 1.5]{DOV}. One may use interpolation in the rescaled lattice. The assertion holds conditionally under a random environment if \eqref{thin-law} and independence hold conditionally with a common bound.
+
+For any $p\le p_*$ the moment bound alone does not guarantee the assertion, even for arrays identically distributed within each size. For $p<p_*$ there is even a fixed i.i.d.\ law of finite $p$-moment and unit variance for which there is no such continuous limit. In the fixed i.i.d.\ case a necessary condition is
+\[
+                     u^{p_*}\PP(|X|>u)\longrightarrow0 .
+\]
+\end{theorem}
+
+We do not settle sufficiency of that last tail condition or the endpoint with a fixed integrable $p_*$-th power. A conclusion about the whole field is stronger than one about a single point. The counterexamples use the topology of the field.
+
+Here is the necessity argument. Keep one starting point fixed. In a compact parameter rectangle for the other endpoint separated from the starting time there are order $Nm^{2/3}$ lattice sites whose two predecessors are in a slightly larger such rectangle. Their rescaled neighbors differ by $o(1)$ in the parameters, and the deterministic center changes by $O(\sqrt L+1)=o(b)$. Continuity of a limit in the uniform topology implies that the maximum differences over these neighbors divided by $b$ tend to zero in probability. The exact recursion says the endpoint weight is $G$ minus the larger predecessor value, so the maximum absolute weight in this strip must be $o_{\PP}(b)$. Interpolation keeps these lattice values. Independence gives the necessity since $Nm^{2/3}\asymp b^{p_*}$ and successive $b$ have ratio tending to one. For a fixed counterexample take a standardized symmetric power tail with index strictly between $\max(2,p)$ and $p_*$. At the uniform endpoint put mass $b^{-p_*}$ in total at $\pm b$ equally, and put the remaining mass symmetrically on two bounded points chosen to give variance one. The probability of a spike remains bounded away from zero.
+
+\paragraph{Notation.}
+In the sufficiency proof decrease $p$ if needed to have $p_*<p<3$. The only polynomial margins needed are
+\begin{equation}\label{thin-margin}
+        m/b\le N^{-\xi},\qquad m b^{2-p}\le N^{-\xi}
+\end{equation}
+for some $\xi>0$ and all large $N$. Put $H=\log N$. The symbol $\lesssim_{\log}$ allows a fixed factor $C H^C$, which can change from line to line. All estimates are in a box of dimensions $O(N)$ by $O(m)$ and allow a fixed enlargement. Endpoints range in a fixed compact set as in the theorem, so the time width is comparable to $N$ and the number of rows to $m$. A high probability event has probability tending to one.
+
+\section{Brownian passage geometry}\label{thin-geometry}
+Use independent two-sided standard Brownian motions $B_i$ on the rows. On $q$ consecutive rows over a time interval of width $w$ a path chooses nondecreasing switching times, so each row gets a subinterval, possibly of length zero. Its weight is the sum of the Brownian increments, and the optimum is denoted by $\bL$. A lattice path uses integer switching times, including equal times if it moves vertically more than once. Its Brownian loss $D$ is the continuous optimum minus its Brownian weight. For estimates involving all smaller rectangles, endpoints are integer and the number of possible rectangles is polynomial in $N$.
+
+We use three classical Brownian facts. The optimal passage from a fixed start over $q$ rows as a function of duration $t\ge0$ has the law of the top Dyson Brownian curve $Y_q(t)$ started at zero, or the largest eigenvalue of a Hermitian Brownian matrix normalized to give unit diagonal variances at time one \cite{OY,DOV}. Its top curve on an interior interval, conditional on the other curves and its exterior, is a Brownian bridge conditioned above the next curve by nonintersection \cite{CH}. For a single row the bridge is unconditioned. The one-time Hermite tail bounds \cite[Theorem 1]{LR} give, with high probability simultaneously for the polynomial list of integer rectangles,
+\begin{equation}\label{thin-value}
+       |\bL-2\sqrt{qw}|\lesssim_{\log}\sqrt w\,q^{-1/6}.
+\end{equation}
+For small $q$ one can use ordinary Gaussian concentration, enlarging the logarithmic factor. We use these facts in either direction by reversing time and the row order.
+
+We will also use the following modulus for the centered curve $Y_q(t)-2\sqrt{qt}$ over polynomially many fixed pairs of times $u,v$ with different durations, including time zero:
+\begin{equation}\label{thin-mod}
+ |Y_q(v)-Y_q(u)-2\sqrt q(\sqrt v-\sqrt u)|
+                  \le C\sqrt{|v-u|}\, H .
+\end{equation}
+In fact one may replace $H$ by $\sqrt H$ here with large $C$. For $0<u\le v$ the two matrices after division by $\sqrt u,\sqrt v$ have the law of $A$ and $A\cos\theta+B\sin\theta$ for independent standard Gaussian Hermitian matrices and $\cos\theta=\sqrt{u/v}$. Along this arc the derivative of the largest eigenvalue is a standard normal at each fixed angle, since the derivative matrix is independent and the eigenvalue gradient is a rank-one orthogonal projection. Absolute continuity follows from the Lipschitz property. By Jensen applied to exponential moments the endpoint difference has sub-Gaussian scale $\theta$. Multiply it by $\sqrt u$, using $\sqrt u\,\theta\le C\sqrt{v-u}$. The remaining change of scale costs $(\sqrt v-\sqrt u)|Y_q(v)/\sqrt v-2\sqrt q|$. Gaussian concentration and the bounded displacement of the median from $2\sqrt q$ by \cite{LR} give the assertion. Zero is immediate. The lists below include deterministic endpoints and midpoints of intervals. All lists have polynomial cardinality. For arbitrary real times use a mesh of spacing $N^{-20}$ and allow additive error one in the modulus. Clamping a path or extending its last row bounds the interpolation cost by twice the row count times the maximum Brownian oscillation over a mesh interval, uniformly $o(1)$ with high probability. For the sharper midpoint estimate we only need the fixed lists.
+
+\begin{lemma}[Possible switch positions]\label{thin-switch}
+With high probability the following holds in all integer rectangles in the box. For one specified transition between consecutive rows and any $u\ge1$, the real times at which a path of loss at most $u$ can make this transition are covered by $O(H^C)$ intervals of length $O(H^C u^2)$.
+\end{lemma}
+\begin{proof}
+Take dyadic $u$ up to polynomial size, with the trivial cover for larger values. The constrained optimum at switch time $t\in[0,w]$ has law
+$F(t)=Y_j(t)+\widetilde Y_{q-j}(w-t)$
+for independent curves by splitting the rows. Its maximum is the unrestricted optimum. Set $d=u^2H$. If $d\ge w q^{-1/3}/100$, use $f(t)=2\sqrt{jt}+2\sqrt{(q-j)(w-t)}$, with $-f''\ge c\sqrt q\,w^{-3/2}$. For two high times a distance $h$ apart, use \eqref{thin-mod} from either to the midpoint, which cannot exceed the maximum. Thus
+\[
+         c\sqrt q\,w^{-3/2} h^2\le u+C\sqrt h\,H ,
+\]
+giving $h\lesssim_{\log} u^2$. The cases $w=0$ and $w\le d$ are immediate.
+
+Suppose $d<wq^{-1/3}/100$. In the left half resample the second curve, in the right half the first, so its duration is at least $w/4$ throughout the windows. Cover the times by middle halves of intervals of length $d$, except for strips of width $2d$ at the endpoints covered directly. Use a bounded number of grids with disjoint interiors in each grid, treating the two halves separately.
+
+For a deterministic integer threshold $M$, call an interval active if $F$ nowhere exceeds $M$ there, a time in the middle half has $F\ge M-2u$, and the resampled curve at the midpoint differs from the interpolation of its endpoints by at most $C\sqrt{dH}$. The midpoint condition holds simultaneously with high probability by the sharper \eqref{thin-mod}. The curvature contribution is at most $C\sqrt q\,w^{-3/2}d^2\le C\sqrt d$.
+
+Condition on the other curve, the lower lines in the resampled ensemble and the top line off the intervals of one grid. The bridges are conditionally independent. Add a triangular tent of midpoint height $6u$ and zero endpoint values to an active bridge. This preserves the lower constraint and makes $F$ exceed $M$. The image has conditional probability at least $c$ times that of the active event. To see the constant directly, before conditioning above the lower curve the centered midpoint has variance $d/4$. The tent only shifts that Gaussian coordinate, leaving the two residual half bridges unchanged. The density ratio is bounded below since
+$u\sqrt{dH}/d+u^2/d=O(1)$. Restriction above the lower curve preserves the comparison by the common normalizer.
+
+Thus if $p_i$ is conditional probability of no exceedance on an interval and $a_i$ its active probability, then $a_i\le C(1-p_i)$. For small fixed $\lambda>0$,
+$p_i+(e^\lambda-1)a_i\le1$. Multiplication bounds the probability of no exceedance anywhere in the grid and at least $k$ active intervals by $e^{-\lambda k}$. Sum over all grids, rectangles, transitions, dyadic scales and integer $M$ of polynomial magnitude. With high probability all maxima are of such magnitude by \eqref{thin-value}. Use $M$ the ceiling of the actual maximum and $k=C'\log N$ with sufficiently large $C'$. Every desired switch away from the end strips is now in an active interval.
+\end{proof}
+
+\begin{lemma}[Possible sites]\label{thin-area}
+On the same high probability event, for every integer rectangle with $q$ rows and width $w$ the total number of sites visited by any path of loss at most $u\ge1$ is
+\[
+                        \lesssim_{\log} w+qu^2 .
+\]
+\end{lemma}
+\begin{proof}
+If a path uses a row for a time interval of length $h$, take the longer side in number of rows from that row to the beginning or end, including the row. Reverse if needed so the prefix uses $j\ge q/2$ rows. The increase of the prefix optimum on this interval is at least $h\sqrt{j/w}-C\sqrt h H$ by \eqref{thin-mod}, and at most $u+C\sqrt h H$ by the actual row increment and the loss bound. Use the continuous-time version of the modulus above, allowing an additive constant. Therefore $h\lesssim_{\log} w/q+u^2$ by the arithmetic-geometric mean inequality. The initial time on each row is an endpoint or a switch. Enlarge the intervals of Lemma~\ref{thin-switch} by this bound, then sum over rows. For $w=0$ or $q=1$ the estimate is immediate.
+\end{proof}
+
+\begin{lemma}[Many switches in short intervals]\label{thin-traffic}
+For a lattice path between the macroscopic endpoints with loss $D$, the number of its switches in any union of $k$ intervals of length at most $2L$ is
+\[
+                        \lesssim_{\log} k+D/\sqrt L .
+\]
+\end{lemma}
+\begin{proof}
+Split its row list into two almost equal consecutive lists at the actual switch. Iterate down to row counts between $\tfrac12 H^{16}$ and $2H^{16}$, with integer rounding. At each internal node the parent optimum minus the two child optima is nonnegative. All these losses sum to at most $D$. For a split with child fractions $v$ of the row count and $z$ of the width, \eqref{thin-value} gives a loss of at least
+\[
+ 2\sqrt{qw}\big(1-\sqrt{vz}-\sqrt{(1-v)(1-z)}\big)
+                             -C\sqrt w\, H .
+\]
+Here use the simpler Gaussian concentration estimate $C\sqrt w\,H$ as in \eqref{thin-mod}. The parentheses are half a sum of squared square-root differences and are at least $(v-z)^2/8$. Stop also at the first split on each branch with $|v-z|>1/H$. Before stopping, the width per row stays comparable to $L$, because each factor is $1+O(1/H)$ over $O(H)$ levels. In particular no zero-width node is reached before such a stop. Each early stop therefore costs at least $c q\sqrt L/H^2$. All rows of early stops together number $O(D H^2/\sqrt L)$. The remaining terminal blocks have polynomial-logarithmic row count and width at least $c L H^{16}$. Each of the $k$ intervals meets only boundedly many of these disjoint ordered blocks, proving the count with boundary switches included.
+\end{proof}
+
+For small collections of large weights we require one uniform estimate across the possible external endpoints. Define a characteristic strip in the whole box by $|i-mx/N|\le R$ in unscaled time $x$ and row $i$. Every site on any macroscopic path of loss $D$ lies in this strip with
+\begin{equation}\label{thin-strip}
+                   R\lesssim_{\log}m^{2/3}(1+D/b)^{1/2}.
+\end{equation}
+Indeed splitting at the site gives row counts summing to $q+1$ and widths summing to $w$. Write $v,z$ for fractions of those totals. The deterministic loss, up to $O(\sqrt L)$ from the duplicated row, dominates
+$c\sqrt{qw}\big((\sqrt v-\sqrt z)^2+
+(\sqrt{1-v}-\sqrt{1-z})^2\big)$. The first subrectangle error in \eqref{thin-value} is at most a logarithmic factor times
+\[
+      \sqrt w\sqrt z\,((q+1)v)^{-1/6}
+          \le Cb+\sqrt w|\sqrt z-\sqrt v|.
+\]
+Absorb the second term with its logarithmic factor into half the corresponding quadratic cost plus $O(H^C\sqrt L)$. Use the same argument for the other piece. Thus $|z-v|\lesssim_{\log}\sqrt{(D+b)/\sqrt{qw}}$. Both endpoints are within $O(m^{2/3})$ of the characteristic by definition. This proves \eqref{thin-strip}.
+
+\section{Sparse rewards independent of the Brownian array}
+We now condition on a Brownian sample satisfying all the preceding estimates. The following marking rules will suffice, with any fixed logarithmic factors in the probabilities. Each rule at a given scale uses independent marks, independent also of the Brownian motions. No independence between different rules is needed. Let $l_*$ be a power of two in $[L,2L)$.
+\begin{enumerate}
+\item At size $r\ge\sqrt L/H^{10}$, mark each site with probability $\lesssim_{\log} r^{-p}$. A path collects each marked site it visits.
+\item For dyadic block lengths $l=r^2\le l_*$, partition each row into blocks of $l$ consecutive increments. Mark blocks with probability $\lesssim_{\log} r^{2-p}$. Count marks where a switching time on that row is in the closed block. At length $l_*$ also count marked blocks wholly traversed by the path.
+\end{enumerate}
+Take $O(H)$ scales in a polynomial range, with $r\ge1$ at the second type. Endpoints inside partial blocks may also be counted for that type at a deterministic cost of at most four additional marks per path.
+
+\begin{lemma}\label{thin-sparse}
+Fix $A$ arbitrarily large. With high probability, simultaneously for every lattice path between the stated macroscopic endpoints and for all these scales, the number $k$ of collected marks, excluding the deterministic endpoint allowance, satisfies
+\begin{equation}\label{thin-reward}
+                   k r < (b+D)H^{-A}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A violation requires
+\[
+                k\ge b/(rH^A),\qquad D\le kr H^A.
+\]
+We count possible ordered witnesses for fixed endpoints. The following detail ensures the counting applies to a supremum over paths, including paths depending on the marks.
+
+For switching marks label whether the switch enters or leaves the row and which block is used in a boundary tie. Keep only a most numerous class, losing a constant factor in $k$. For whole blocks and switches at the same scale first keep the more numerous type. Relabel the retained number $k$, allowing constants in the two displays. These switches are distinct transitions. Round each retained switch to the left endpoint of its chosen block, clipped to the path time interval. Use the same rounding for all switches in those time blocks to preserve order, with the prescribed tie convention. The changed intervals contain at most $O(H^C(k+D/\sqrt L))$ switches by Lemma~\ref{thin-traffic}. Each movement costs at most $O(rH)$ by the ordinary Brownian increment bound simultaneously over all integer times. Thus an ordered rounded path of loss at most $kR$ exists, with $R=r H^{C_A}$ for some fixed exponent. The number of block choices for a rounded location is bounded, also at the two endpoints. Whole blocks may instead be recorded at their fixed right endpoints with the original path unchanged. Site marks require no rounding.
+
+A list of markers now constrains a sequence of consecutive passage problems. At a site marker the row is included on both sides, with its time split at the marker. A switch marker separates the rows before and after it. For any sublist the unrestricted optimum minus the sum of optima of its pieces lies in $[0,kR]$. Delete every other marker starting with the first, then do the same recursively to the survivors. In one stage the removed markers belong to separate gaps of the surviving list. The sum of their local losses within those gaps is at most $kR$, since it is the improvement in the constrained optimum by the deletion.
+
+Reconstruct in reverse. At a stage inserting $h$ markers the relevant gaps have widths $w_i$ and row counts $q_i$, with
+$\sum_i w_i\le C N$ and $\sum_i q_i\le C(m+h)$ by the possible duplicated rows. Round each local loss up to a positive integer multiple $u_i$ of $kR/h$ with $\sum_i u_i\le2kR$. The number of these budgets is at most $4^h$. For an individual gap we have the following bounds on choices for its marker, allowing logarithmic factors:
+\begin{align*}
+  &w_i+q_i u_i^2 &&\text{for a site},\\
+  &q_i(1+u_i^2/l) &&\text{for a switch},\\
+  &w_i/l_*+q_i(1+u_i^2/l_*) &&\text{for a whole block}.
+\end{align*}
+The first follows from Lemma~\ref{thin-area}. For the second, use the interval cover for each specified transition, intersecting with the grid of rounded times. The third uses the same interval cover enlarged by the run length in Lemma~\ref{thin-area}, and the block endpoint spacing. These estimates allow continuous optimal paths between fixed markers, so they apply to the local loss budgets.
+
+For the product of the bounds at this stage put $U=kR/h\ge r$. In the site case bound each by
+$(w_i+q_i U^2)(u_i/U)^2$ and use arithmetic-geometric means separately on the two factors. This gives at most
+\[
+           \left[C H^C \left(N/h+(1+m/h)U^2\right)\right]^h.
+\]
+For whole blocks divide this by $l_*$ up to constants. For switches use the same bound omitting $N/h$ and dividing by $l$. Over all stages $\sum h=k$ and $\sum h\log(k/h)=O(k)$ by geometric decrease. Thus the $k/h$ factors cost only $C^k$. Multiplying by the probabilities for the distinct required marks, using $N\le C H^{20}m r^2$ for sites, gives at most
+\begin{equation}\label{thin-count}
+                  \left[C H^{C_A'}(1+m/k) r^{2-p}\right]^k
+\end{equation}
+in all cases. The counts are upper bounds, so we may discard any reconstructed lists that do not have distinct marks.
+
+The base in \eqref{thin-count} is at most $N^{-\xi/2}$ for large $N$ if $k\le m$, since
+\[
+  (m/k)r^{2-p}\ \lesssim_{\log}\
+        \begin{cases}
+             (m/b)r^{3-p},&r\le b,\\
+             mr^{2-p},&r>b,
+        \end{cases}
+\]
+and both are at most $m b^{2-p}$ before logarithmic factors. For $k>m$ we use the same bound when possible. In the block case $k\le C m$ since there are only $O(m)$ switches and the total width is $O(N)$. In the site case $r$ is at least a fixed positive power of $N$, so $r^{2-p}$ is itself polynomially small. Consequently the sum for $k\ge k_0$ beats the polynomial number of endpoint pairs for a sufficiently large fixed $k_0$.
+
+For $k<k_0$ necessarily $r\gtrsim b/H^A$, excluding block marks. By \eqref{thin-strip} a relevant marked site must lie in a deterministic strip containing at most
+$C H^C Nm^{2/3}(1+r/b)^{1/2}$ sites. Multiplying by the mark probability gives $O(H^{C'}m b^{2-p})=o(1)$ even after summing over scales. This proves the lemma.
+\end{proof}
+
+\section{Gaussian smoothing of block observations}
+We give the coupling in detail, including how it avoids conditioning a lattice-valued distribution on an exact sum. No density of the input law is assumed. For a dyadic block length $l$ put
+\[
+                 r=\sqrt l,\qquad T_l=r/H^{10},\qquad \tau=H^4 .
+\]
+We work for $r\ge H^K$ with a sufficiently large fixed $K$ depending on $p$ and the moment bound. In estimates $H^C$ below, the exponents can be chosen before $K$ is fixed. A truncation means conditioning separately at each site on $|X_v|\le T$, with no recentering.
+
+\begin{lemma}\label{thin-smooth}
+In a length-$l$ block let $S$ be the sum of the independent variables truncated at a common $T$ between $T_{l/2}$ and $T_l$. Let $D_0$ denote the first half sum minus the second. Observe $S$ alone, or $(S,D_0)$, adding independent centered Gaussian noises of standard deviations between $H^3$ and $H^4$ to each coordinate. Uniformly when each observed coordinate is at most $r H^2$ in absolute value, the resulting density is
+\[
+                    (1+O(H^C r^{2-p}))\,\varphi_l
+\]
+where $\varphi_l$ is the density of independent centered normals of variance $l$ in the corresponding dimension.
+\end{lemma}
+\begin{proof}
+Write $Y$ for the observation and $d=1$ or $2$. For a truncated variable $V$,
+\[
+ |\E V|\le C T^{1-p},\quad |\E V^2-1|\le C T^{2-p},
+          \quad \E|V|^3\le C T^{3-p}.
+\]
+These follow by \eqref{thin-law}, since the truncation retains probability at least $1/2$. Put $M(z)=\E\exp(z\cdot Y)$ using the bilinear product. For complex $|z|\le 10 H^2/r$, Taylor expansion of the individual factors, followed by the log series at one, gives
+\begin{equation}\label{thin-mgf}
+      \log M(z)=l z\cdot z/2 + O(H^C r^{2-p}).
+\end{equation}
+Indeed $T|z|\le 10 H^{-8}$, the variables enter with coefficients $z_1$ or $z_1\pm z_2$, and the squares sum to $l z\cdot z$. The errors are bounded by a constant times
+\[
+ l\big(T^{1-p}|z|+T^{2-p}|z|^2+T^{3-p}|z|^3+|z|^4\big)
+                   +H^8 |z|^2 .
+\]
+In particular the total relative error can be made small throughout by choosing $K$ large.
+
+For desired point $y$ tilt by $\theta=y/l$. In Fourier inversion under the tilt, for $|\omega|\le H^2/r$ use \eqref{thin-mgf} on $M(\theta+i\omega)/M(\theta)$. Multiplication by $\exp(-i\omega\cdot y)$ cancels the linear phase and gives the centered Gaussian integrand times $1+O(H^C r^{2-p})$. For $H^2/r<|\omega|\le c_0$ the absolute integrand is at most $\exp(-c l |\omega|^2)$. To verify this take two independent copies of each tilted variable. A fixed bounded range of their difference has truncated second moment bounded below uniformly, by the original variance, the uniform $p$-moment and the tilt factors bounded above and below. Apply $1-\cos x\ge c x^2$ on $[-1,1]$ to that range, choosing $c_0$ small. The resulting modulus estimates multiply using the sum of the squared frequencies. Above $c_0$ use the noise bound $\exp(-H^6|\omega|^2/2)$. Both tail integrals are negligible compared with $l^{-d/2}r^{2-p}$, since $l$ is polynomial in $N$. Undo the tilt with $M(\theta)\exp(-\theta\cdot y)$ and use \eqref{thin-mgf} again.
+\end{proof}
+
+\section{Independent exceptional marks}
+In each row use a partition into length-$l_*$ blocks, extending the box by full blocks as necessary. First construct a light array $Y_v$ of independent variables truncated at $T_{l_*}$. Later we restore the heavier values. In each block the observations to be generated are its total and all its successive dyadic half-differences down to a terminal length $l_0$, the smallest power of two at least $H^{2K}$. Only nodes of length $l>l_0$ need half-differences. Each observation has independent additive normal noise of standard deviation $\tau$. At each internal node additionally reveal the sites inside it with $|Y_v|>T_{l/2}$ and their values, where $l$ is the node length. Reveal in order from the root down. All these instructions describe the target joint law. In particular the observations at an ancestor are of the entire truncated-at-root array, without deleting any of its large entries.
+
+\begin{lemma}\label{thin-couple}
+Couple the light array to independent standard Gaussian increments on the same sites. Give every observed block an independent flag of probability at most $C H^C r^{2-p}$, independent of the whole Gaussian array. The total and the first contrast are separate observations and have separate flags. With high probability the following hold.
+\begin{enumerate}
+\item If an observation and all its ancestors have no flags, then its noisy value equals the corresponding ordinary Gaussian sum or contrast. Its newly tested sites, if any, have no values above the new cutoff.
+\item In any top block the unnoised total discrepancy is $O(\tau H)$ without a total flag, and at most $C\sqrt{l_*}H^2$ otherwise. At a first flagged node of length $l$ every unnoised contrast discrepancy in its subtree is at most $C r H^2$. All sites below an unflagged full branch are at most $T_{l_0}$ in magnitude.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Sample Gaussian coordinates in the orthogonal Haar basis consisting of totals, contrasts and the residual coordinates within terminal blocks. The unnormalized coordinates have variance equal to block length. All coordinates and flags used for successive observations are independent. For coupling use a normal variable restricted to $[-r H^2,r H^2]$, obtained from the corresponding true normal by resampling only if it falls outside. With high probability none require resampling.
+
+For the top total Lemma~\ref{thin-smooth} shows the target density dominates $1-C H^C r^{2-p}$ times the restricted normal density. Assign the latter law on absence of the flag and use the positive residual on the flag. Next consider a contrast at a node with no earlier large sites there. Condition on the history of actual observations and revealed data. We claim that, except on a set of histories of negligible probability, the conditional law on the event of revealing no new large sites dominates the same fraction of its restricted Gaussian as a \emph{subprobability}.
+
+To verify this claim condition temporarily also on the actual array outside the node. The prior on its sites is the independent truncation at $T_l$, multiplied by the likelihood of ancestor observations. Each ancestor coefficient on the node is constant, $+1$ or $-1$. The likelihood is therefore proportional to
+\[
+                \exp(-(S-z)^2/(2v)),\qquad v=\tau^2/j ,
+\]
+where $j$ is the number of ancestors including the top total, and $z$ is the average of their inferred sums after removing the outside contributions and adjusting the signs. Thus $H^6\le v\le H^8$ for large $N$. Other past observations do not involve the node.
+
+If $|z|\le rH^2$, the desired conditional density at $y$ is the ratio of the joint smoothed density at $(z,y)$ with truncation $T_{l/2}$ to the single smoothed density at $z$ with truncation $T_l$, times the prior probability of the stricter truncation. This last probability is at least $1-C l T_{l/2}^{-p}$. Lemma~\ref{thin-smooth} gives the asserted domination uniformly in the exterior.
+
+Here is the control needed to average over the exterior. Under the original target law, on the event of no previous large sites in a given node the variables there conditional just on this truncation are independent at cutoff $T_l$. Their mean sum is $O(lT_l^{1-p})$, and Bernstein's inequality gives probability smaller than any inverse power of $N$ that the sum exceeds $rH^2/2$ in modulus. The actual inferred $z$ differs from this sum by an average of signed observation noises, which also satisfies the bound with overwhelming probability. By conditional expectation and Markov's inequality, except on a set of histories of probability smaller than any inverse power of $N$, the posterior probability of an exterior giving $|z|>rH^2$ on such histories is at most $N^{-10}$. There are only polynomially many nodes. This proves the domination claim after discarding a negligible set of histories.
+
+Use a flag probability $C H^C r^{2-p}$ with constants covering all these bounds, increasing $K$ so it is less than one. On a good history of an unflagged ancestry use the restricted Gaussian with no large sites when the flag is absent and the normalized residual kernel otherwise. Elsewhere sample the target kernel directly. Future target transitions use only the actual observed data, with the flags used for choosing couplings. At every step averaging fresh auxiliary randomness returns the true target transition even conditional on earlier coupling randomness. At the end fill in the remaining light array conditionally on the observations. Hence the history estimates under the target law apply to the construction. The full set of flags is independent of the Brownian array by construction.
+
+All observation noises are $O(\tau H)$ simultaneously with high probability. For every node with all values below $T_l$, condition just on this truncation. Bernstein's bound and a union bound give $O(\sqrt l H^2)$ for every subinterval sum in the node, including the mean. The analogous bound for Gaussian sums needs no conditioning. A first flagged node meets this truncation by its unflagged ancestors, or by the root truncation. This proves both conclusions.
+\end{proof}
+
+\section{Paying the errors only at relevant blocks}
+Associate the Gaussian increment at time $x$ on row $i$ with $B_i(x)-B_i(x-1)$ and fill the Brownian bridges independently. Couple the original array by independent heavy-site indicators of probabilities $\PP(|X_v|>T_{l_*})$. Where present replace the light variable by an independent sample of the large conditional law. The change is bounded by twice the absolute new value. Group these values into dyadic ranges $[r,2r)$ starting at $T_{l_*}$. The range indicators are independent over sites and independent of the Brownian array. Their probabilities are at most $C r^{-p}$. Above a sufficiently large polynomial cutoff the probability of any occurrence vanishes. These are the site marks of Lemma~\ref{thin-sparse}.
+
+For a lattice path the horizontal steps take precisely the increments in half-open intervals on successive rows. The remaining vertices are the starting vertex on each of these rows, one at each vertical arrival and one initial. For horizontal steps compare the light increments with the Gaussian ones by Haar inversion. In a top block the coefficient of the total error is the fraction of the block used. The coefficient of a contrast error on a node is the number used in its left half minus the number used in its right half, divided by node length. Thus it has modulus at most one, and only nodes containing an interval endpoint can contribute a contrast. At any scale at most two partial nodes occur for that row. The total number of fully used top blocks over the whole path is $O(N/l_*)=O(m)$.
+
+The unflagged errors and terminal remainders together cost $O(m H^C)$. Indeed the observation noise costs at most $O(H^5)$ per contributing coordinate. At a clean terminal block a fixed power of $H$ suffices even for a crude bound by length times maximum site size. For a first flag containing an interval endpoint, all the descendant errors along that endpoint cost in total at most $C r H^C$ by Lemma~\ref{thin-couple} and the number of levels. The same bound covers terminal remainders there by the subinterval estimate in its proof. A flagged total on a fully traversed block costs $C\sqrt{l_*} H^C$. A single light site at a vertical arrival is likewise either of logarithmic size or charged to a first flag containing the switching time. These are exactly the block flags in Lemma~\ref{thin-sparse}. The external endpoints cost at most $O(\sqrt L H^C)$ in block charges, since at most two blocks of any one size meet each endpoint. Original heavy sites, including either endpoint, were counted separately.
+
+Choose $A$ in Lemma~\ref{thin-sparse} larger than all the fixed logarithmic costs plus three. Using \eqref{thin-margin} and summing over scales, with high probability every path in question satisfies
+\begin{equation}\label{thin-final}
+      \left|\text{lattice weight}-\text{Brownian weight}\right|
+                                     \le o(1)(b+D)
+\end{equation}
+with deterministic uniform $o(1)$. In particular the lattice optimum is at most $\bL+o(b)$, since the Brownian path weight is $\bL-D$. Conversely round a continuous Brownian optimizer down at every switch, preserving order. The Brownian loss is $O(m H)=o(b)$ by the unit interval oscillations. Applying \eqref{thin-final} gives the other bound.
+
+Changing the outer times by the rounding errors in $\iota$ costs $O(mH)=o(b)$ by the same clamping estimate. Divide time by $N$ and passage values by $\sqrt N$, and index the Brownian rows in decreasing order by reflection of the row labels. The endpoints and centering are now exactly those of \cite[Theorem 1.5]{DOV} at parameter $m$. This proves the theorem on every compact set away from the time diagonal. All constants use only the common moment bound and the compact set, which gives the conditional version as well.
+\endgroup
+
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<0.48\textheight\clearpage\fi
+\part{Sparse rewards at full aspect ratio}\label{part-rewards}
+\begingroup
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bL}{\mathsf L}
+
+\section{The model}
+Take independent two-sided standard Brownian motions $B_i$, $i\in\Z$. Between $(x,i)$ and $(y,j)$ with $x\le y,\ i\le j$, a path takes consecutive closed intervals $[u_k,u_{k+1}]$ on rows $i\le k\le j$, where $u_i=x$, $u_{j+1}=y$ and the times are nondecreasing. Its ordinary weight is
+\[
+                     \sum_{k=i}^j \big(B_k(u_{k+1})-B_k(u_k)\big),
+\]
+and we write $\bL$ for the optimal weight. At each integer time on each row independently put a mark of probability $p=N^{-a}$ independent of the Brownian motions. Add to a path $r=N^b$ for every marked site in its intervals. Both ends of an interval are included and a site is counted once. Different rows have different sites. Write $\bL^+$ for the new optimum. Maxima exist by upper semicontinuity on the compact time simplex.
+
+On the grid where $Ns,Nt,Ns+2xN^{2/3},Nt+2yN^{2/3}$ are integers use $\iota(x,s)=(Ns+2xN^{2/3},Ns)$ and put
+\[
+    M_N(x,s;y,t)=
+    \frac{\bL^+(\iota(x,s),\iota(y,t))-2N(t-s)-2N^{2/3}(y-x)}
+         {N^{1/3}}.
+\]
+Use interpolation between neighboring parameter-grid values when discussing local uniform limits on $s<t$. On compact subsets there all these passage problems are defined for large $N$. For $\bL$ the limit is the directed landscape by Brownian scaling, row reflection and \cite[Theorem 1.5]{DOV}.
+
+\begin{theorem}\label{rewards-phase}
+For $a,b\ge0$ let
+\[
+           a_*(b)=
+           \begin{cases}
+              2/3+3b,&0\le b\le 1/3,\\
+              (3+b)/2,&1/3\le b\le1,\\
+              2,&b\ge1 .
+           \end{cases}
+\]
+The kernels $M_N$ converge to the directed landscape if and only if $a>a_*(b)$. For $a\le a_*(b)$ even the one-point limit fails for the passage from $(0,0)$ to $(N,N-1)$ with the stated centering and scaling. The same conclusions hold if the independent site probabilities are between fixed positive multiples of $N^{-a}$, and the rewards between fixed positive multiples of $N^b$.
+\end{theorem}
+
+This addresses the disorder example in the collective outlook \cite{I}. The statement is about stability with the original centering. It makes no assertion that a model on the other side of the threshold cannot have KPZ fluctuations after a different centering. Comparisons by common uniforms and positivity allow us to work with the order of the probabilities and rewards and change constants. We give the proof with unit constants for ease of reading, indicating where the lower reward constant matters.
+
+\section{Bounds used in the proof}\label{rewards-bounds}
+Write $H=\log N$ and allow $C H^C$ factors by writing $\lesssim_{\log}$. The observation box for the compact sets has both dimensions $O(N)$. For each rectangle of $q$ rows and width $w$, a path's loss is the ordinary optimum minus its ordinary weight. We use two high probability estimates from Section~\ref{thin-geometry}, established there by Brownian bridge comparison and the shape bound.
+
+\begin{enumerate}
+\item For all integer endpoint rectangles in the box and $u\ge1$, the number of integer sites belonging to some path of loss at most $u$ is $\lesssim_{\log} w+qu^2$.
+\item For every path between the macroscopic endpoints of our compact set with loss $D$, each visited site $(x,i)$ satisfies
+\begin{equation}\label{rewards-strip}
+                   |i-x|\lesssim_{\log}
+                    N^{2/3}(1+D/N^{1/3})^{1/2}.
+\end{equation}
+\end{enumerate}
+These estimates concern the unperturbed landscape. For clarity the Brownian estimates in Section~\ref{thin-geometry} apply with a row bound $O(N)$, independently of the thin-rectangle restriction in that paper's main theorem. The union estimates only count a polynomial number of rectangles. We give further details on the inputs here.
+
+The uniform value bound on integer rectangles is
+\begin{equation}\label{rewards-basic}
+            |\bL-2\sqrt{qw}|\lesssim_{\log}\sqrt w\,q^{-1/6}
+\end{equation}
+by the Hermite eigenvalue estimates of \cite{LR}. Dividing a path at a site into two pieces of row and time proportions $v,z$ gives a shape deficit at least $c N(\sqrt v-\sqrt z)^2-O(1)$ by concavity, including the duplicated row. The first piece has error at most $C H^C N^{1/3}+C H^C\sqrt N|\sqrt v-\sqrt z|$ by \eqref{rewards-basic}. The term linear in the square-root difference can be absorbed into half its quadratic cost with logarithmic remainder. Use the same argument on $1-v,1-z$. This gives \eqref{rewards-strip}.
+
+For the first estimate Lemma~\ref{thin-switch} covers the times of any one specified switch for all such paths by $O(H^C)$ intervals of length $O(H^C u^2)$. It uses the top Dyson curve representation of \cite{OY}. The constrained optimum as a function of the switch time is a sum of two independent top curves facing opposite ways. On a short interval the bridge with an added positive triangular tent remains above the second curve and costs a bounded likelihood factor on the typical midpoint event. Hence many separated near-maxima without an exceedance are exponentially unlikely. For long intervals the deterministic curvature and centered Brownian modulus suffice as shown there. Each single-row run on a competitive path has length $\lesssim_{\log} w/q+u^2$ by comparison of the centered curve with an individual increment. Expanding the switch cover by this amount and summing over rows gives the first estimate. The time parameters for the path are continuous.
+
+\section{Sufficiency}
+First let $0\le b<1/3$. A path beating the old optimum by at least $N^{1/3}/H$ must visit $k$ distinct marks, where
+\[
+                 k\ge N^{1/3}/(rH),\qquad D\le kr .
+\]
+Condition on the Brownian motions on the high probability event of Section~\ref{rewards-bounds}. For fixed global endpoints, count lists of $k$ such marks in path order before testing which sites have marks. Keep the site positions as path constraints. Removing constraints increases the constrained optimum, and the total possible gain is at most $kr$.
+
+At each stage remove alternate sites, starting with the first, until the list is exhausted. Reconstruct the list in reverse order. At a stage of $h$ insertions the corresponding $h$ gaps have widths $w_i$ with sum $O(N)$ and row counts $q_i$ with sum $O(N+h)$ by endpoint duplications. The loss for forcing the removed site in its gap is the unrestricted gap optimum minus the sum of the two optima with the site imposed. The sum of these nonnegative losses at this stage is the improvement when deleting those sites and is at most $kr$. Round them up to positive multiples $u_i$ of $U=kr/h$. Their sum is at most $2kr$, so there are at most $4^h$ choices of budgets.
+
+By the first estimate, the number of insertion choices with these budgets is at most
+\[
+       \prod_i C H^C(w_i+q_i u_i^2)
+          \le\left[ C' H^{C'}\left(N/h+(1+N/h)U^2\right)\right]^h .
+\]
+Indeed factor out $(u_i/U)^2$ and apply arithmetic-geometric means twice. Over all stages $\sum h=k$ and $\sum h\log(k/h)=O(k)$ since the stage sizes decrease geometrically in deletion order. Using $r\ge1$, multiplying by the independent mark probabilities for the distinct sites gives probability at most
+\[
+                   \big[C H^C p(1+N/k)r^2\big]^k .
+\]
+The base is at most $C H^{C+1}N^{2/3+3b-a}$ up to a constant. When $a>2/3+3b$ this is polynomially small and $k$ grows at least as a power. Summation over $k$ and all polynomially many grid endpoint pairs proves the uniform conclusion.
+
+For $1/3\le b\le1$ even a strictly improving path must have $k\ge1$ and loss $D\le kr$. The strip \eqref{rewards-strip}, uniform over the compact set, then contains at most $CH^C N^{(3+b)/2}\sqrt k$ sites. The probability it has at least $k$ marks is at most
+\[
+                       \big[C H^C N^{(3+b)/2-a}/\sqrt k\big]^k .
+\]
+Summation suffices. For $b\ge1$ and $a>2$ the entire observation box has no marks with high probability. This completes sufficiency.
+
+\section{Necessity for large rewards}
+A useful principle is that if $Y_N\ge X_N$ on the same probability space and $X_N$ is tight, then convergence of both to the same limiting law requires $Y_N-X_N\to0$ in probability. This follows by subsequential joint convergence and strict increase of a bounded test. Thus it suffices to find a positive probability, bounded away from zero, of improvement by a fixed positive multiple of $N^{1/3}$.
+
+For $b>1/3$ use integer sites in the middle third of the rows and at time within $c\min(N,\sqrt{Nr})$ of their row index. Forcing any one site there costs at most $C c^2\min(N,r)+O(H^C N^{1/3})+O(1)$ simultaneously by \eqref{rewards-basic} and the quadratic shape loss for a split there. Explicitly the shape penalty on a subrectangle is $q+w-2\sqrt{qw}=(\sqrt q-\sqrt w)^2$, and the two row counts after a split sum to $N+1$. Choose $c$ sufficiently small to make the loss below half the reward. There is at least one such mark with probability bounded below when $a\le a_*(b)$, by independence and the count of available sites.
+
+For $b=1/3$, use a fixed positive-probability event under the ordinary scaling limit. In the directed landscape choose a maximizing position at time $1/2$ from $(0,0)$ to $(0,1)$. By continuity, there is an open space-time rectangle near this position throughout which the loss from requiring a visit is below one quarter of the scaled reward. By a countable union one deterministic compact rectangle with nonempty interior and times bounded away from zero and one has this property with positive probability. The convergence in \cite{DOV} for ordinary passage, including the two subpassages, transfers the strict bound with one half in place of one quarter to all lattice sites in this rectangle. There are order $N^{5/3}$ of them. The marks are independent, giving the claim also at equality.
+
+\section{Regular segments without a logarithmic loss}
+For $0<b<1/3$ a logarithmic loss in the lower bound could discard the entire effect at equality. We supply the segment estimate used to avoid this.
+
+\begin{lemma}\label{rewards-window}
+Take $q\asymp L$ rows. Allow the initial and final times to vary over two fixed intervals each of length at most $C L^{2/3}$, with all widths in $[c L,C L]$. The supremum of
+\[
+                     L^{-1/3}|\bL-2\sqrt{q w}|
+\]
+over these endpoints has a uniformly bounded exponential moment at some positive parameter depending only on the constants.
+\end{lemma}
+\begin{proof}
+At a fixed pair, this follows from the small-deviation bounds \cite[Theorem 1]{LR} applied to the top eigenvalue of a Gaussian Hermitian matrix \cite{OY}. More explicitly, for a normalized error $u$ between a constant and $c_1 L^{2/3}$ these bounds give $C\exp(-c u^{3/2})$ or better. For larger $u$ the Lipschitz Gaussian bound at scale $\sqrt w$ about a median gives $C\exp(-c u^2 L^{-1/3})$ after adjusting constants, with bounded median in normalized units. These bounds are uniform for the specified $q,w$.
+
+With one endpoint fixed, the centered process as duration varies has sub-Gaussian increments at scale $C\sqrt{|w-w'|}$. We recall the proof. By the Dyson representation the two matrices after division by $\sqrt w,\sqrt{w'}$, say $w\le w'$, are $A,A\cos\theta+D\sin\theta$ with $\cos\theta=\sqrt{w/w'}$ and $A,D$ independent standard Gaussian Hermitian matrices. The largest eigenvalue along the rotation is absolutely continuous with a derivative of standard normal law at every fixed angle, almost surely defined there, by simplicity and the independent derivative matrix. Apply Jensen's inequality to its integrated derivative and use $\sqrt w\,\theta\le C\sqrt{w'-w}$. For the remaining scale change use the uniform sub-Gaussian bound for the centered eigenvalue at time one from Lipschitz concentration about a bounded median displacement. The case of a moving start follows by reversing the Brownian array.
+
+After the two normalizations, take dyadic grids in a bounded two-dimensional rectangle. The probability that some neighboring increment at level $j$ exceeds $u\sqrt{j+1}\,2^{-j/2}$ is at most $C4^j e^{-c u^2(j+1)}$, by changing one endpoint at a time. For $u$ larger than a constant sum in $j$ and chain to all points by continuity. This bounds the oscillation and proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{rewards-regular}
+Let $L\to\infty$ and $N/L\to\infty$, with both growing at least as powers of $N$. Divide the $N$ rows into $K=\lfloor N/L\rfloor$ consecutive blocks with counts $q_i$ differing by at most one. With probability tending to one, at least $K/2$ blocks of an ordinary optimal path from $(0,0)$ to $(N,N-1)$ have the following property. Holding the two times at the ends of the block fixed, at least $cL^{5/3}$ distinct integer sites inside it can each be visited at a cost at most $C L^{1/3}$ in ordinary weight. The constants are independent of the power exponents and the leading coefficient in $L$.
+\end{lemma}
+\begin{proof}
+Put $m_i=\sum_{h\le i}q_h$ and $m_0=0$. For a candidate sequence of switch times $0=x_0\le x_1\le\cdots\le x_K=N$, let
+\[
+   z_i=\left\lfloor (x_i-m_i)/L^{2/3}\right\rfloor,\qquad
+   k_i=z_i-z_{i-1},\qquad w_i=x_i-x_{i-1}.
+\]
+Record only the cells specified by $z_i$. We have $|w_i-q_i-k_i L^{2/3}|\le L^{2/3}$. Call a pair of consecutive cells moderate if the midpoints have difference in $[L/3,3L]$. Then every choice of times has width in $[L/4,4L]$ for large $N$.
+
+Define $Z_i\ge0$ depending on the two cells and the Brownian motions in this row block only. For nonmoderate pairs put $Z_i=0$. For moderate pairs include first the supremum in Lemma~\ref{rewards-window} over the two endpoint cells. For each row in the middle third, form a time interval of length $L^{2/3}$ centered at the linear interpolation of the two cell midpoints at that row fraction. For the fraction use the number of preceding rows in the block divided by $q_i$. For this row take the sum of the two suprema in Lemma~\ref{rewards-window} for the two subrectangles cut there, including the cutting row in both, with the cut time varying in the indicated interval. Add to $Z_i$ the arithmetic mean of these sums over the middle rows. Each subrectangle has row count and duration comparable to $L$. Jensen and Cauchy--Schwarz give absolute constants $\lambda>0,M<\infty$ with
+\[
+                            \E e^{\lambda Z_i}\le M
+\]
+for every fixed pair of cells. No independence over middle rows is used.
+
+Write $P_i$ for the optimal ordinary value of the block at the chosen times. There exist constants $\beta>0$ and $C<\infty$ such that simultaneously
+\begin{equation}\label{rewards-charge}
+           P_i-(q_i+w_i)\le L^{1/3}(C+Z_i-\beta|k_i|).
+\end{equation}
+For moderate cells this follows by subtracting $(\sqrt{q_i}-\sqrt{w_i})^2$, which is at least $c L^{1/3}(|k_i|-1)_+^2$. For all remaining cells with feasible times this same shape loss is at least $c(q_i+w_i)$ since $q_i/L\to1$. The error of replacing $P_i$ by $2\sqrt{q_iw_i}$ is $o(q_i+w_i)$ uniformly with high probability. To verify this round the two times outward to integers. Extending an optimizer to the rounded endpoints costs at most the two single-row oscillations over unit intervals, bounded by $O(H)$ uniformly. The shape at rounded endpoints increases by at most $C\sqrt{q_i}$, and \eqref{rewards-basic} for the rounded rectangle gives an upper error $O(H^C\sqrt{w_i+2})$. Both costs are negligible since $L$ grows at least as a power. Only the upper error is needed. This proves \eqref{rewards-charge} using $L^{1/3}|k_i|\le C(q_i+w_i)$.
+
+At a fixed list of cells the $Z_i$ use disjoint rows. With high probability
+\begin{equation}\label{rewards-mgf}
+                 \sum_i Z_i\le C_1 K+\tfrac{\beta}{2}\sum_i |k_i|
+\end{equation}
+for \emph{every} list beginning at $z_0=0$. Indeed by exponential Markov and a sum over the integer increments the failure probability is bounded by
+\[
+       \left(M e^{-\lambda C_1}\sum_{j\in\Z} e^{-\lambda\beta |j|/2}\right)^K .
+\]
+Choose $C_1$ large. This bound precedes the random choice of cells by the optimizer.
+
+For optimal switching times, $\sum_i P_i=\bL$ and $\sum_i(q_i+w_i)=2N$. With high probability $\bL\ge2N-KL^{1/3}$ by the fixed-endpoint bound, since $K L^{1/3}/N^{1/3}$ grows like $K^{2/3}$. Equations \eqref{rewards-charge} and \eqref{rewards-mgf} imply both $\sum_i|k_i|\le C_2 K$ and $\sum_i Z_i\le C_2 K$. Hence in at least half the blocks $|k_i|+Z_i\le4C_2$, and these pairs are moderate for large $L$.
+
+On each of these good blocks at least half the middle rows have the two normalized subrectangle errors bounded in sum by $8C_2$. There are at least $c L^{2/3}$ integer times in the prescribed interval on each, automatically between the actual endpoints. At any such site the subrectangle widths differ from their row counts by $O(L^{2/3})$ by interpolation and the bound on $k_i$. The two deterministic losses relative to the sum of row counts and widths are therefore $O(L^{1/3})$ by the squared square-root expression. Including the possible error of the full value and the duplicated row shows that forcing the site costs at most $C L^{1/3}$. This proves the lemma.
+\end{proof}
+
+\section{Necessity for smaller rewards}
+Suppose $0<b<1/3$. Take $L=c_0 r^3$ with fixed $c_0>0$ small enough that the cost in Lemma~\ref{rewards-regular} is at most half the reward. For variable rewards choose it using their fixed lower multiple. Conditional on the Brownian array, use a measurably chosen optimizer and good blocks as in the lemma. For example one may choose the lexicographically first maximizing switch vector in the compact simplex. Each good block has a mark among its cheap sites with conditional probability at least
+\[
+                          c\min(1,p L^{5/3}).
+\]
+These events are conditionally independent across blocks, since even their boundary rows are distinct. Use at most one such site in each successful block. The changes can be made together by keeping the times between blocks fixed. Relative to the ordinary optimum the guaranteed gain per successful block is at least half the reward, by nonnegativity of all the other marks.
+
+When $a\le2/3+3b$ the mean number of successes is at least a constant times
+\[
+                       \min(N/r^3,\, N p r^2)\ge c N^{1/3}/r .
+\]
+Indeed $N^{2/3}/r^2$ grows and $N^{2/3} p r^3\ge1$ in the unit convention. This diverges for the range of $b$ considered, so with high probability the actual count is at least half its lower mean bound. The gain is at least a constant times $N^{1/3}$ even at equality. For $b=0$ just use the original optimizer. Each integer time from zero to $N$ lies in at least one row interval. Choosing one such site per time gives independent tests with mean number of successes at least $c N^{1/3}$ if $a\le2/3$. This completes the theorem.
+\endgroup
+
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<0.48\textheight\clearpage\fi
+\part{Determining the metric in an open set}\label{part-local}
+\begingroup
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\poly}{\operatorname{poly}}
+\section{Local reconstruction}\label{local-statement}
+Let $\LL$ have the law of the directed landscape of Dauvergne, Ortmann and Vir\'ag \cite{DOV}. Take a deterministic upper semicontinuous function $g:\R\to\R\cup\{-\infty\}$, not identically $-\infty$, with $g(x)\le M(1+|x|)$ for some finite $M$. Write
+\[
+        h(x,t)=\sup_{y\in\R}\{g(y)+\LL(y,0;x,t)\},\qquad t>0 .
+\]
+We also allow a random such $g$ independent of the positive-time landscape. In particular the narrow wedge at zero gives $h(x,t)=\LL(0,0;x,t)$.
+
+A path $\pi$ on $[s,t]$ is a continuous real function. Its length is the infimum over finite partitions $s=t_0<\cdots<t_m=t$ of
+\[
+            \sum_{j=1}^m \LL(\pi(t_{j-1}),t_{j-1};\pi(t_j),t_j).
+\]
+For an open set $U\subset\R\times(0,\infty)$ let $\LL_U(p;q)$ be the supremum of lengths of paths from $p$ to $q$ whose graphs stay in $U$, with value $-\infty$ for an empty family.
+
+\begin{theorem}\label{local-main}
+For every such $U$, up to completion,
+\[
+  \sigma\big(\LL_U(p;q):p,q\in U,\ p_t<q_t\big)
+      \ \subseteq\ \sigma\big(h(x,t)-h(y,r):(x,t),(y,r)\in U\big).
+\]
+For each $U,p,q$ there is a Borel reconstruction function of the increments which works for all the above laws of $g$.
+\end{theorem}
+
+The narrow wedge case is Conjecture 9 in \cite{R}. Rahman proves reconstruction on a full time strip from a narrow wedge or a Brownian initial profile by recovering a line ensemble. We use that paper's idea of resampling one time strip and charging a loss only if a defect increases nearby. We do not use its reconstruction theorems. There are two difficulties with a bounded observation region. Its time slices do not evolve autonomously, and point-to-point optimizers need not come from the observed initial profile. We address the first by an orthogonal projection inequality and the second by putting independent Brownian data at both ends of a short interval. These auxiliary data will be integrated out.
+
+\paragraph{Plan.}
+The main estimate gives a predictor for $\LL(x,s;y,s+T)$ when $T$ is short and $x,y$ lie far inside the observed window. Its mean squared error is a high power of $T$. We first estimate a different quantity
+\[
+            X=\max_{u,v\in J}\{B(u)+\LL(u,s;v,s+T)+C(v)\},
+\]
+where $B,C$ are independent two-sided Brownian motions of variance parameter two, also independent of the landscape and of $g$. The interval $J$ is strictly inside the observation window. At an intermediate time, unrestricted forward and backward profiles for these data are independent Brownian motions modulo constants. A steep companion from the stationary horizon controls the increase of the defect between the observed profile and the forward one. This gives an explicit probability bound by Brownian noncollision. We apply it under rare localization events for $B,C$ by bounding the unconditioned probability first.
+
+\section{A causal resampling inequality}
+We give the probabilistic statement separately. All spaces in the application admit regular conditional laws. Write $\xi_1,\ldots,\xi_n$ for independent random elements and $\F_0$ for initial information independent of them. Put $\F_i=\F_0\vee\sigma(\xi_1,\ldots,\xi_i)$. Suppose $\OO_i\subset\F_i$ is an increasing family of observations. For $1\le i\le n$ let $Y_i$ be observed at time $i$, and assume it is a measurable function of an $\OO_{i-1}$-measurable variable and $\xi_i$. Extra observations in $\OO_i$ can depend on the full past.
+
+\begin{lemma}\label{local-proj}
+Let $Z$ be square integrable and measurable with respect to $\OO_0\vee\sigma(\xi_1,\ldots,\xi_n)$. Given the full past, $Y_i$ and future inputs $\xi_{i+1},\ldots,\xi_n$, resample $\xi_i$ conditionally independently and keep the rest. Denote the new value by $Z^{(i)}$. Then
+\[
+             \E\var(Z\mid\OO_n)\le
+                       \sum_{i=1}^n\E\big[(Z-Z^{(i)})_+^2\big].
+\]
+\end{lemma}
+\begin{proof}
+Let $P_{\mathcal A}$ denote conditional expectation. With $F^+_i=\sigma(\xi_{i+1},\ldots,\xi_n)$ put
+\[
+   \G_i=\OO_i\vee F_i^+,\quad
+   \DD_i=\OO_{i-1}\vee\sigma(Y_i)\vee F_i^+,\quad
+   \HH_i=\F_{i-1}\vee\sigma(Y_i)\vee F_i^+.
+\]
+Then $\DD_i\subset\G_{i-1}\cap\G_i$ and
+\[
+                 P_{\G_{i-1}}P_{\HH_i}=P_{\DD_i}.
+\]
+Indeed condition first on $\OO_{i-1}$ and the future. The full past and $\xi_i$ are conditionally independent, and the former supplies no further argument to the map defining $Y_i$. They remain conditionally independent given also $Y_i$. By orthogonal projection and contraction,
+\begin{align*}
+ \|Z-P_{\G_i}Z\|_2^2-\|Z-P_{\G_{i-1}}Z\|_2^2
+ &\le \|P_{\G_{i-1}} Z-P_{\DD_i}Z\|_2^2\\
+ &\le \|Z-P_{\HH_i}Z\|_2^2 .
+\end{align*}
+The last quantity is the expected squared positive part by conditional exchangeability. Telescope, using that the initial error vanishes. This does not require conditional independence of all strips given the final observations.
+\end{proof}
+
+\section{Estimates on the landscape}\label{local-estimates}
+Use a fixed compact time interval in $(0,\infty)$ for observation. We make the estimates uniform over initial data in
+\[
+ \mathcal I_M=\left\{g:\ g\text{ upper semicontinuous},\
+ g(x)\le M(1+|x|),\ \max_{[-M,M]}g\ge-M\right\},\qquad M\ge1.
+\]
+We collect the estimates used for small mesh $\eps$ and $H=\log(1/\eps)$. Write $H^{O(1)}$ for a bound by a fixed power times a fixed constant, allowed to depend on $M$ and the compact sets. Exceptional probabilities called negligible at mesh $\eps$ are $O_m(\eps^m)$ for every $m>0$. Any polynomial number of such estimates can be used simultaneously.
+
+Write $\LL_{a,b}(x,y)=\LL(x,a;y,b)$ and
+$\ZZ_{a,b}(x,y)=\LL_{a,b}(x,y)+(x-y)^2/(b-a)$.
+We use \cite[Proposition 10.5 and Corollary 10.7]{DOV}. In particular, outside a negligible event, the following hold.
+\begin{enumerate}
+\item On compact coordinates, for duration $d=b-a\ge\eps$,
+\[
+                 |\ZZ_{a,b}(x,y)|\le d^{1/3}H^{O(1)} .
+\]
+Globally for bounded times one may multiply the bound by $(1+\log(2+|x|+|y|))^2$. We can use one common random constant in the global estimate with the logarithm of $1/d$ retained for still smaller $d$, using the stated corollary.
+\item For fixed times and spatial displacements $\delta\le1/2$ in one or both endpoints on boxes growing at most polynomially in $1/\eps$, the oscillation of $\ZZ$ is at most
+\[
+                   H^{O(1)}\sqrt{\delta(1+|\log\delta|)} .
+\]
+For a fixed compact box we can take the prefactor $C H^2$ for all these durations. Indeed in the cited modulus use temporal difference zero and take the random constant at most $H^2$, overwhelming its polynomial tail prefactor.
+\item On any fixed compact spatial interval the observed profile $h$ obeys the same spatial estimate, with possibly a larger fixed power of $H$. Its global upper bound at the observation times is $H^{O(1)}(1+|x|)$, with a lower bound $-H^{O(1)}$ on each compact. To see this use the initial-data bounds and item one at times bounded away from zero. The maximizing starting points for the compact lie within a power of $H$ by the quadratic penalty. Apply item two and include the linear-in-distance change of the parabola there.
+\end{enumerate}
+
+We use the following consequences. Brownian increments on compact intervals satisfy the preceding spatial estimate outside a negligible event. For instance use Gaussian tails on all dyadic increments of level $k$ with cutoff $C H^2\sqrt{1+k}\,2^{-k/2}$ and sum along dyadic chains. On the full line the Brownian paths pinned in a fixed compact set satisfy the coarse growth bound above in absolute value, by applying Gaussian maximal bounds on integer intervals. For a Brownian motion with drift these statements concern its centered part.
+
+For the rest of the argument the larger duration $T$ and the mesh obey
+\begin{equation}\label{local-meshes}
+         L=\log(1/T),\quad n=\lceil \exp(L^{60})\rceil,\quad
+              \eps=T/n,\qquad H=\log(1/\eps).
+\end{equation}
+In particular $T H^a\to0$ for every fixed $a$. For $\eps\le d\le T$ and final points $z$ in a compact set, every maximizer of
+\begin{equation}\label{local-arg}
+                    a(x)+\LL_{b,b+d}(x,z)
+\end{equation}
+has
+\begin{equation}\label{local-loc}
+               |x-z-d\lambda/2|\le d^{2/3}H^{C_0}
+\end{equation}
+outside negligible events if $a=h(\cdot,b)$ and $\lambda=0$, or if $a$ is a two-sided Brownian motion of drift $\lambda$ with $|d\lambda|\le1$, independently or coupled with other profiles. The constant $C_0$ can be chosen independent of the drift. Indeed subtract the value at $z+d\lambda/2$, complete the square, and use the global upper bounds on the centered terms to exclude distances above $1/2$ first. For distance $l\in[d^{2/3},1/2]$ the inequality becomes
+\[
+                    l^2/d \le H^{O(1)}(\sqrt l+d^{1/3}),
+\]
+giving the claim. The backward version for a terminal Brownian function uses the time flip of the landscape. Durations zero simply use the endpoint itself. We need these assertions on at most polynomially many slices, so no independence between the estimates is needed.
+
+We also recall two deterministic consequences of the parabolic bound. A geodesic with endpoints in a compact spatial interval over a duration at most $T$ stays within $T^{2/3}H^{O(1)}$ of the linearly interpolated segment, outside a negligible event. To check this at time fraction $\theta$ compare the value through a geodesic point $z$ with the unrestricted value. Completing the square costs the squared distance to the chord divided by $d\theta(1-\theta)$. The three stationary errors are bounded by $d^{1/3}$ times powers of $1+|\log d|,H$ and $1+\log(2+|z|)$ using the global estimate, since a smaller time times a logarithmic correction is bounded on $(0,d]$ by a constant times the bound at $d$. This first confines $z$ to a fixed compact interval and then gives the estimate.
+
+Almost surely any fixed geodesic, also one chosen from arbitrary compact endpoints in the sample over a fixed positive duration, has increments at most
+\begin{equation}\label{local-geoh}
+                    C \delta^{2/3}\log^2(2/\delta)
+\end{equation}
+at small time separations $\delta$. Indeed the same chord estimate on dyadic subintervals uses now the almost surely finite global constant of \cite[Corollary 10.7]{DOV}, with the points in a compact set. The midpoint deviation on an interval of length $d$ is bounded by $C d^{2/3}\log(2/d)$. A dyadic edge increment at the next level is at most half the preceding bound for increments plus this deviation. Iteration and summation of successive finer increments give \eqref{local-geoh}. We use existence of geodesics for all endpoints, composition, independent time increments and the planar quadrangle inequality of the directed landscape \cite{DOV}. The last inequality also follows by exchanging tails of geodesics whose endpoints occur in crossing order.
+
+\section{A Brownian record near a maximum}
+Use three independent two-sided Brownian motions $A,C,D$ of variance parameter two, the first two driftless and $D$ with positive drift $\lambda$. Consider
+\[
+       S=A+C,\qquad V=D-A,\qquad V^*(x)=\sup_{w\le x}V(w).
+\]
+Fix bounded closed intervals $K_1$ in the interior of $K_2$, the notation here local to this estimate. Assume $\lambda\ge1$ and $w=\lambda^{-2}$ is less than half the buffer. Put $\Delta=\eps^{2/3} H^b$ with $b$ fixed. Suppose $w/\Delta$ exceeds $H^{10}$.
+
+\begin{lemma}\label{local-record}
+Except for an event of probability at most $C H^8\Delta\lambda^4$ plus a negligible probability, there is no $u\in K_1$ which maximizes $S$ over $K_2$ and has $V^*(u+\Delta)>V^*(u)$.
+\end{lemma}
+\begin{proof}
+Take grid intervals $[l,l+\Delta]$ covering $K_1$. The oscillations of $S,V$ on every $[l,l+2\Delta]$ are at most $h=CH^2\sqrt\Delta$ outside a negligible event, by Gaussian maximal bounds and $\lambda\sqrt\Delta\le1$. If the event in question occurs in a given interval, some point of $[l,l+2\Delta]$ beats all $V$ values up to $l$. Thus for $z\in[l-w,l]$ we have
+\[
+                      S(z)-S(l)\le h,\qquad V(z)-V(l)\le h .
+\]
+For $z\in[l+2\Delta,l+2\Delta+w]$ also $S(z)-S(l+2\Delta)\le h$. The left and right tests use disjoint Brownian increments. The right one costs at most $C h/\sqrt w$ by reflection.
+
+Reading backward from $l$, the left tests keep the three increment processes of $D,A,-C$, started respectively at $0,h,2h$, in increasing order for time $w$. Only the first has drift $-\lambda$. The cost is at most $C(h/\sqrt w)^3$. Here are details. Scale to time one and write $e=h/\sqrt w\le1$. For zero drift the killed density at ordered endpoints $y_j$ is
+\[
+        \det\left((4\pi)^{-1/2}
+                    \exp(-(y_j-(i-1)e)^2/4)\right)_{i,j=1}^3,
+\]
+by reflection at first collision, pairing paths with opposite assignment signs. Non-strict inequalities have the same probability as noncollision since after hitting a Brownian difference immediately crosses almost surely. Factor out the Gaussian row and column factors. The remaining determinant is the Vandermonde product of the three numbers $\exp(ey_j/2)$ and is bounded by $C e^3(1+|y|)^3 e^{C|y|}$, where the $e^3$ denotes the cube of the spacing. The scaled drift is $-1$ on the first line. Its likelihood is a function of the endpoint bounded by $C\exp(C|y|)$ by Gaussian tilting. Integration against the Gaussian factors proves the cubic bound.
+
+The product bound for the interval is therefore $C H^8\Delta^2/w^2$. There are $O(1/\Delta)$ intervals. This proves the lemma.
+\end{proof}
+
+\section{Two probes and the observed evolution}
+Fix closed intervals with positive successive buffers
+\[
+            K\Subset K_1\Subset K_2\Subset J\Subset I'\Subset I
+\]
+and times $s,t=s+T$ in the observation interval. We observe the increments of $h$ on $I\times[s,t]$. Anchor $B(x)=0$ and $C(y)=0$ for fixed $x,y\in K$, the two independent Brownian functions from Section~\ref{local-statement}. For $s<r<t$ put
+\[
+ A_r(z)=\max_{a\in\R}\{B(a)+\LL_{s,r}(a,z)\},\qquad
+ C_r(z)=\max_{b\in\R}\{\LL_{r,t}(z,b)+C(b)\}.
+\]
+Use $A_s=B$ and $C_t=C$. Up to additive constants the two processes at each such $r$ are independent Brownian motions of variance parameter two by stationarity and the time flip.
+
+\begin{lemma}\label{local-increase}
+Let $\rho=r-s\ge\sqrt\eps$ with $r<t$. For fixed $b$ in $\Delta=\eps^{2/3}H^b$, except on an event of probability at most
+\[
+                       H^{O(1)} \Delta\,\rho^{-4/3}
+\]
+there are no $u\in K_1,\ |z-u|\le\Delta$ with both
+\begin{align}
+     A_r(u)+C_r(u)&=\max_{K_2}(A_r+C_r),\nonumber\\
+       h(z,r)-A_r(z)&>h(u,r)-A_r(u).                   \label{local-increaseeq}
+\end{align}
+\end{lemma}
+\begin{proof}
+First consider $z>u$. Put $\lambda=\rho^{-1/3}H^{C_0+3}$ with $C_0$ from \eqref{local-loc}, increased if necessary. Couple $B$ modulo constants to a steeper function $B^+$ using the stationary horizon \cite[Theorem 2.1 and Definition D.1]{BSS} in directions $0,\lambda/2$. This is done independently of the landscape, of the initial condition and of $C$. The first marginal is exactly a pinned Brownian motion after adjustment of the additive constant. Advance both profiles through the same landscape from $s$ to $r$, writing $A_r^+$ for the second result. By that theorem, as functions modulo constants,
+\begin{equation}\label{local-pair}
+        (A_r,A_r^+-A_r)\ \stackrel{\rm law}=\ (A,V^*)
+\end{equation}
+with $A,V^*$ of Lemma~\ref{local-record}. The pair is independent of $C_r$ modulo constants. In particular it is the lower slope profile itself which appears in the running supremum with a minus sign.
+
+Except on a negligible event,
+\[
+             h(z,r)-h(u,r)\le A_r^+(z)-A_r^+(u)
+                    \quad (u\in K_1,\ u\le z\le u+\Delta).
+\]
+Indeed the maximizing input at time $s$ for $h(z,r)$ lies within $\rho^{2/3}H^{C_0}$ of $z$ by \eqref{local-loc}. That for $A_r^+(u)$ lies within the same distance of $u+\rho\lambda/2$. The second input is farther right, since $\Delta/\rho^{2/3}\le \eps^{1/3}H^b$ and $\rho\lambda\le T^{2/3}H^{C_0+3}$. Use metric composition for $h$ and the quadrangle inequality. More explicitly, the first difference is bounded above by the row increment of $\LL_{s,r}$ at the first input. That increment increases with the input position and the row increment at the second input is bounded above by the second difference.
+
+Thus \eqref{local-increaseeq} entails an increase of $A_r^+-A_r$ from $u$ to $u+\Delta$ by monotonicity of the running maximum in \eqref{local-pair}. The scale $w=\lambda^{-2}$ obeys both conditions of Lemma~\ref{local-record}, so it gives the claim. For $z<u$ reflect space, use the same argument for the reflected initial condition, and use spatial reflection invariance of the directed landscape \cite[Lemma B.1]{BSS}. Equivalently one can use the left companion of the stationary horizon and its reflection law. No conditioning on a rare endpoint event was used in this estimate.
+\end{proof}
+
+\section{Local resampling of the two-probe value}
+Let $E$ be an event determined by $B,C$ alone, on which both functions are bounded above by one on $J$ and each is less than $-10$ on $J$ outside a fixed small neighborhood of its anchor in $K$. Take these neighborhoods inside a fixed closed interval strictly between $K$ and $K_1$. Assume
+\begin{equation}\label{local-sep}
+                     |x-y|\le T^{2/3} L^{10} .
+\end{equation}
+Use $X$ as defined in Section~\ref{local-statement}, with its endpoints ranging in $J$. Let $\mathcal O$ denote the auxiliary functions and the increments of $h$ on $I$ at grid times $r_j=s+j\eps$, $0\le j\le n$. We claim
+\begin{equation}\label{local-probe}
+                    \E\var(\1_E X\mid\mathcal O)\le \eps^{1/7}
+\end{equation}
+for small $T$, uniformly over even random $g$ in $\mathcal I_M$ independent of the inputs.
+
+Take $\xi_j$ to be the landscape in the strip $[r_{j-1},r_j]$. The initial full past includes $g$, the earlier landscape and both independent Brownian functions. In the observations use both Brownian functions from the beginning. Normalize all observed heights by subtracting $h(x,s)$. With this adjustment implicit, additionally observe at step $j$ the predicted values
+\[
+    Y_j(v)=\max_{u\in I}\{h(u,r_{j-1})+\LL_{r_{j-1},r_j}(u,v)\},\qquad v\in I'.
+\]
+
+The actual height on $I$ is included at each step as an extra observation. This is precisely the situation of Lemma~\ref{local-proj}. The variable $X$ is determined by the two auxiliary functions and the strip inputs by composition. Resample just strip $j$ as there, writing $X'$ for the resulting maximum and $\LL'$ for the modified landscape. Both landscapes have the correct marginal with the original $g,B,C$, and they agree before and after that strip. This uses conditional sampling given the actual past and $Y_j$ with independent future strips left untouched. The actual heights need not agree in the outer buffer after resampling.
+
+\paragraph{Localization.}
+On $E$, outside a negligible event, every maximizing path for $X$ or $X'$ stays in $K_1$. Indeed the anchor pair gives value at least $-o(1)$ by \eqref{local-sep} and the global parabolic estimate. If either endpoint is outside the desired neighborhoods, the value is at most $-10+1+o(1)$. The chord estimate now confines every such path. Also on $K_2$ the unrestricted formulas for $A_r,C_r$ equal those restricted to endpoints in $J$, by \eqref{local-loc}. These facts hold simultaneously for grid times and both landscapes with negligible failure probability.
+
+Let $r=r_{j-1}$, and take $u,v$ to be the positions at $r,r+\eps$ of an optimizer for $X$. Then
+\[
+ X=A_r(u)+\LL_{r,r+\eps}(u,v)+C_{r+\eps}(v).
+\]
+Moreover $u$ maximizes $A_r+C_r$ on $K_2$, by the preceding localization. We have $|u-v|\le\Delta/3$ for a sufficiently large fixed $b$ in $\Delta=\eps^{2/3}H^b$. To see this directly, compare the displayed value with the competitor using $v$ at both times. The increment of $A_r$ on $K_2$ has a Brownian modulus at our grid times. With $l=|u-v|$ this bounds $l^2/\eps$ by $H^{O(1)}(\sqrt l+\eps^{1/3})$ for $l\ge\eps^{2/3}$ as in \eqref{local-loc}. This step permits endpoints at either extreme of the grid.
+
+\paragraph{The defect.}
+Keeping $u,v$ in the resampled problem gives
+$(X-X')_+\le\eps^{1/3}H^{O(1)}$
+on the same event, by cancellation of the parabolic terms on this one strip. For a sharper comparison take a maximizing $u'$ in the resampled formula for $Y_j(v)$. This prediction is shared with the original. By \eqref{local-loc}, $|u'-v|\le\Delta/3$ after increasing $b$. For instance one may first optimize over the whole line in the new landscape, whose maximizing points lie in $I$, and choose one of those. Thus $u'\in K_2$ and
+\[
+ h(u,r)+\LL_{r,r+\eps}(u,v)\le Y_j(v)
+                     = h(u',r)+\LL'_{r,r+\eps}(u',v).
+\]
+In the resampled problem use the original left profile at $u'$ and the original right continuation at $v$. They are available by localization and equality outside the resampled time strip. It follows that
+\[
+              X-X'\le [h(u',r)-A_r(u')]-[h(u,r)-A_r(u)] .
+\]
+For $\rho=r-s\ge\sqrt\eps$, a strictly positive difference implies the event in Lemma~\ref{local-increase}. The exceptional event contributions can be discarded at any polynomial order by Cauchy--Schwarz, since $X,X'$ have bounded fourth moments. For this last fact use the anchor pair as lower bound and the two Brownian suprema on $J$ and the upper parabolic bound for the upper tail.
+
+The sum in Lemma~\ref{local-proj} for $\1_E X$ is bounded, up to negligible terms, by
+\[
+ H^{O(1)}\eps^{2/3}
+ \left(1+\eps^{-1/2}
+       +\eps^{2/3}\!\!\!\sum_{\sqrt\eps\le i\eps\le T}(i\eps)^{-4/3}\right)
+           \le H^{O(1)}\eps^{1/6}.
+\]
+Here we used the crude change estimate for the first $O(\eps^{-1/2})$ strips. In applying the Brownian bound in the rest we drop the restriction $E$ only after using its deterministic implication for the optimizer.
+
+Finally with negligible failure probability the predictions $Y_j$ all equal the actual heights on $I'$ by \eqref{local-loc} with duration $\eps$. Take the estimator given by conditional expectation for the enlarged observations, truncate at height $\eps^{-1}$ in absolute value, and substitute actual values for all the predicted ones. The squared truncation cost is $O(\eps^2)$ by the fourth moment bound and Jensen's inequality. The additional cost in mean square is at most $4\eps^{-2}$ times the negligible failure probability. This yields an estimator using $\mathcal O$ alone, proving \eqref{local-probe}.
+
+\section{Retrieving one short distance}
+Write $Z=\LL_{s,t}(x,y)$ and $\mathcal O_h$ for the observations in $\mathcal O$ omitting $B,C$. We prove
+\begin{equation}\label{local-point}
+                         \E\var(Z\mid\mathcal O_h)\le T^{60}.
+\end{equation}
+For the probe $B$ take $\eta=T^{100}$, $a=L^{24}$ and
+\[
+       b_x(w)=-2a\big(\sqrt{|w-x|+\eta}-\sqrt\eta\big).
+\]
+Require on $J$ that
+\[
+             |B(w)-b_x(w)|\le L^2\sqrt{|w-x|+\eta}
+\]
+and impose the analogous condition on $C$ about $y$. Use these two conditions as $E$. They satisfy the required bounds for small $T$. Before translation of the Brownian functions the centered tubes have probability at least $1/2$ jointly. Indeed on the two sides of each anchor use dyadic distances down to $\eta$ and a final interval of that radius. A Gaussian maximum estimate on each gives total failure at most $C(1+|\log\eta|)\exp(-c L^4)$. The squared Cameron--Martin norm of each shift on the pinned interval is at most $C a^2\log(2/\eta)\le C L^{49}$. The shift formula and symmetry of the centered event, or averaging the positive and negative shifts, give
+\[
+                           \PP(E)\ge \tfrac12\exp(-C L^{49}).
+\]
+
+On $E$ the random test satisfies $0\le X-Z\le T^{40}$ outside an event depending only on the landscape with probability $O_m(T^m)$ for each $m$. For clarity, set $d=|w-x|+|v-y|$. The gain from changing the two endpoints in the parabola is at most
+\[
+         T^{-1}\min(2|x-y|d,|x-y|^2)
+                        \le 2 L^{15}\sqrt d
+\]
+by \eqref{local-sep}. For the stationary term use the spatial estimate in Section~\ref{local-estimates} at mesh $T$ with logarithm $L$, not the finer grid. Its oscillation for $d\ge\eta$ is bounded by $C L^3\sqrt d$ and for $d<\eta$ by $C L^3\sqrt\eta$, using the global estimate for $d>1/2$. The two probes together are at most $-a\sqrt d+6a\sqrt\eta$ by the definition of $E$. This proves the claim since $L^{24}\sqrt\eta=o(T^{40})$. The upper bound by one per probe on $E$ and the parabolic tail also bound the fourth moment of $X-Z$ conditional on $E$, uniformly in $T$.
+
+Since the probes are independent of $(Z,\mathcal O_h)$,
+\[
+ \PP(E)\E\var(Z\mid\mathcal O_h)
+   =\E\var(\1_E Z\mid\mathcal O)
+   \le 2\E\var(\1_E X\mid\mathcal O)+2\E[\1_E(X-Z)^2].
+\]
+Use \eqref{local-probe} and \eqref{local-meshes}. The first term divided by $\PP(E)$ is smaller than every power of $T$. The second is at most $O(T^{80})$ after division. This proves \eqref{local-point}. All estimates have been uniform in the law of $g$ supported on $\mathcal I_M$.
+
+\paragraph{Removing knowledge of the initial law.}
+One can choose a single bounded continuous estimator on the observed space with risk at most $2T^{60}$ simultaneously for all $g\in\mathcal I_M$. We include the short minimax argument. Use on $\mathcal I_M$ the compact metrizable topology of hypographs, represented by the closed regions between zero and
+\[
+                    \exp(g(x)-M(1+|x|)-x^2)
+\]
+on the compactified real line with value zero at infinity. This class of compact sets is closed for Hausdorff limits. Indeed the vertical intervals persist, the Gaussian upper envelope is retained, and the lower witness on $[-M,M]$ persists by compactness of that interval. At positive observation times, for almost every fixed landscape the map from $g$ to the observed increments is continuous on this space. The global parabolic estimate restricts the input maximization to a common compact set. The exponential of the evolved value is the maximum of the hypograph ordinate times the continuous factor $\exp(M(1+|x|)+x^2+\LL(x,0;z,r))$ there. Equivalently multiply the factor by a continuous cutoff equal to one on the common maximizing region. This gives uniform convergence on compact observation sets and the maxima stay bounded away from zero.
+
+For bounded continuous estimators the squared risks are continuous functions on $\mathcal I_M$ by dominated convergence. Consider their upper closure, meaning the set of continuous functions lying everywhere above or equal to some such risk. This set is convex by convexity of squared loss. If it did not meet the open convex set of continuous functions strictly below the constant $2T^{60}$, separation would give a nonzero continuous linear functional with infimum on the upper set at least its supremum on the lower set. It must be positive by upward closure. Normalize and use the Riesz representation theorem to get a probability distribution on $\mathcal I_M$. Its optimal average risk would be at least $2T^{60}$, in contradiction to \eqref{local-point}, since bounded continuous functions of observations on the finite product of continuous-function spaces are dense in $L^2$ of their law.
+
+\section{Reconstruction in an open set}
+First work on a fixed finite grid of times $s_i=s+iT$ for $0\le i\le 2^k$ with $T=(t-s)2^{-k}$. On a fixed compact spatial interval take a grid of spacing at most $T^8$ with $O(T^{-8})$ points. Use the preceding estimators on all successive pairs with endpoints in $K$, satisfying \eqref{local-sep}, whenever the observations on $I\times[s_i,s_{i+1}]$ are in $U$. Work with a fixed pair of nested rational windows $K\Subset I$ and intermediate intervals chosen once and for all. There are at most $O(T^{-17})$ pairs, each with probability at most $2T^{56}$ of error exceeding $T^2$ by \eqref{local-point} and the uniform estimator. The probabilities are summable in $k$. The estimators may be chosen at level $k$ for a bound $M_k$ increasing to infinity sufficiently slowly that the risk conclusion already holds. This is possible since the thresholds are uniform for each fixed $M$. Thus for any allowed deterministic $g$ the approximations hold eventually almost surely. For random independent $g$ condition first on the initial data.
+
+Using all rational windows and all bounded spatial ranges with integer endpoints gives the same conclusion simultaneously by countability. Alternatively, on any one closed rectangle in $U$, choose one slightly larger observation rectangle in $U$. Use its inner window to cover the given spatial projection. The mesh and the time interval $[s,t]$ can be fixed throughout for the endpoints $p,q$ of interest. All predictor inputs are increments within $U$.
+
+We detail how to obtain $\LL_U$ from these estimates. For any two points $p,q$ in $U$ with times $0<s<t$, take a countable increasing exhaustion of $U$ by compact sets $K_j^*$ whose interiors cover $U$, for instance bounded boxes intersected with the regions of distance at least $1/j$ from the exterior. For each $j$ use finitely many nested observation rectangles to cover $K_j^*$ by the smaller open rectangles. For sufficiently fine partitions, any two mesh vertices in $K_j^*$ a distance tending to zero apart fit a common such rectangle by the Lebesgue number lemma. The exact points $p,q$ may be added to the grids. For fixed $j$ take a finite spatial range including the projection of $K_j^*$.
+
+Maximize the sum of the estimated kernel entries over mesh paths through $K_j^*$ with endpoints $p,q$ and steps satisfying \eqref{local-sep}. Fix any deterministic choice among the available covering rectangles for each step, disallowing the step if none is available. Call the result $D_{j,k}$, with maximum of the empty set $-\infty$. Almost surely the estimates change these finite sums by at most $2^k T^2=o(1)$ for each fixed $j$. Concatenating true geodesics for the steps gives an admissible path in $U$ eventually, by the chord bound and the positive buffer of $K_j^*$. Its length equals the sum by composition and the definition of length. Thus $\limsup_k D_{j,k}\le\LL_U(p;q)$.
+
+Conversely take any admissible path. On a sufficiently fine fixed dyadic partition replace its pieces by geodesics. They stay in $U$ by uniform continuity of the given path and the chord bound, and the new length is at least the old. This new path stays in the interior of some $K_j^*$. On finer dyadic partitions its positions, rounded spatially to the grid except at the two endpoints, meet \eqref{local-sep} by \eqref{local-geoh}. Rounding changes each true weight by $o(T)$ uniformly, by the spatial modulus with mesh $T$ and the explicit parabola. For instance the stationary change is $O(T^4 L^3)$ almost surely eventually. Thus the lower limit of $D_{j,k}$ for this $j$ is at least the given length. The estimates used here hold simultaneously for the spatial grid and all intermediate endpoints by the almost sure modulus bounds. Taking the supremum over $j$ of $\limsup_k D_{j,k}$ gives exactly $\LL_U(p;q)$, including the case of no path. This is a Borel function of the increments.
+\endgroup
+
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<0.48\textheight\clearpage\fi
+\part{Spatial observations and a random clock}\label{part-clock}
+\begingroup
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\section{Information in one spatial window}
+Let $h$ be a KPZ fixed point driven by the directed landscape $\LL$, started from an independent upper semicontinuous profile of at most linear upper growth, finite somewhere. Let $J$ be a bounded nonempty open interval and $I$ an open time interval strictly after the starting time. In this section write
+\[
+                \mathcal S=\sigma\big(h(x,t)-h(y,t):x,y\in J,\ t\in I\big).
+\]
+Inclusions of sigma fields are understood up to null sets.
+
+\begin{theorem}\label{clock-recover}
+All increments $h(x,t)-h(y,s)$ on $J\times I$ are measurable with respect to $\mathcal S$. The rule is independent of the initial profile. Consequently, by Theorem~\ref{local-main}, $\mathcal S$ determines the restricted landscape on $J\times I$. More generally, observation of spatial differences on each horizontal interval inside any open set $U$ determines $\LL_U$.
+
+If one observes increments of $h(x,t)+c(t)$ on $J\times I$, for any continuous process $c$ on $I$ possibly depending on $h$, then the increments of $c$ are recoverable as well.
+\end{theorem}
+
+The first assertion is independent of the reconstruction result in Theorem~\ref{local-main}. We prove it directly. The spatial averaging step requires only pairwise independence of directed landscape restrictions to separated rectangles in one time strip. We use the disjoint independence property in \cite[Theorem 1.9 and Section 1.7]{GGH}. The join property for adjacent rectangles is unnecessary.
+
+\begin{proof}
+Fix $s<t$ in $I$. Take $n=2^k$ and $\eps=(t-s)/n$, and write $r_i=s+i\eps$. Put $d=\sqrt\eps$. In a closed subinterval of $J$ of positive length choose $m\asymp1/d$ deterministic sites $x_j$ spaced at least $4d$ apart. The same sites are used at every time step. For each $i,j$ define the local update
+\[
+ Y_{ij}=\operatorname{clip}\!
+       \sup_{|u-x_j|\le d}
+       \{h(u,r_i)-h(x_j,r_i)+
+                   \LL_{ij}(u,r_i;x_j,r_{i+1})\}.
+\]
+Here $\LL_{ij}$ restricts paths to the spatial interval $(x_j-3d/2,x_j+3d/2)$ between the displayed times, and clipping is to $[-\eps^{3/10},\eps^{3/10}]$. A countable dense set of $u$ suffices and may be used in the definition. The restricted values use only this time strip, by the definition using partitions. For the independence statement one can extend the open rectangles a little in time, still keeping them disjoint in space.
+
+Almost surely for all sufficiently large $k$, simultaneously over the grid,
+\begin{equation}\label{clock-true}
+                 Y_{ij}=h(x_j,r_{i+1})-h(x_j,r_i).
+\end{equation}
+Here are the estimates. On compact subsets a positive time from the start, the spatial modulus of $h$ is $C\sqrt{\delta}\log^C(2/\delta)$ at small distance $\delta$, with finite random constants. This follows by restricting optimizing inputs to a compact set using linear upper growth and the global bound of \cite[Corollary 10.7]{DOV}, then applying the spatial modulus of \cite[Proposition 10.5]{DOV}. As in Section~\ref{local-estimates}, a maximizing predecessor for a step of duration $\eps$ is within $O(\eps^{2/3}\log^C(1/\eps))$ of the endpoint. This follows by comparing its parabolic penalty to that modulus and the stationary error of size $O(\eps^{1/3}\log^C(1/\eps))$.
+
+The geodesic chord bound gives deviations of the same order as the predecessor scale, even after a small change of predecessor. Thus maximizing paths for those nearby inputs stay in the spatial interval, since $\eps^{2/3}\log^C(1/\eps)=o(d)$. Approximation by the countable set now follows from continuity of the unrestricted kernel. The optimum increment is $O(\eps^{1/3}\log^C(1/\eps))$ using also the input directly below for a lower bound. This proves \eqref{clock-true} including the clipping assertion.
+
+Let $\mathcal F_i$ contain the initial data and the landscape up to $r_i$. Conditional on this past, the restricted kernels at step $i$ are pairwise independent and have their original laws. Write $a_{ij}=\E(Y_{ij}\mid\mathcal F_i)$. It is obtained by averaging the displayed functional against a fresh restricted landscape. Hence $a_{ij}$ is a function of the spatial differences at time $r_i$ alone. The variables $D_i=m^{-1}\sum_j(Y_{ij}-a_{ij})$ are martingale differences with
+\[
+          \E\left(\sum_{i=0}^{n-1}D_i\right)^2
+            \le n\eps^{3/5}/m\le C\eps^{1/10}.
+\]
+These errors tend to zero almost surely by summability over the dyadic sequence. By \eqref{clock-true} the sum of the predicted averages $m^{-1}\sum_{i,j}a_{ij}$ estimates the difference of the spatial sample averages at $t$ and $s$ with vanishing error. For any fixed $x\in J$, add to the estimator
+\[
+    \frac1m\sum_j \big(h(x,t)-h(x_j,t)-h(x,s)+h(x_j,s)\big).
+\]
+The result, measurable from spatial differences, converges almost surely to $h(x,t)-h(x,s)$. A countable dense set and continuity give all the desired increments. Subtraction from the observed increments gives $c(t)-c(s)$ on the rectangle.
+
+For an open set use a countable cover by rational rectangles with closures inside $U$. On each connected component the recovered increments on rectangles concatenate through overlaps. Apply Theorem~\ref{local-main} on that component. Every admissible path is confined to a single component by connectedness. This completes the proof.
+\end{proof}
+
+\section{An exact disorder criterion}
+In the continuous-time totally asymmetric simple exclusion process use the interface convention of \cite[Section 16]{DV}. Each local maximum drops by two, ordinarily at rate one. Take initial data $h_0(j)=-|j|$. Give every clock the same time-dependent nonnegative rate $R_n(u)$, locally integrable, independent of the underlying unit-rate dynamics. Write
+\[
+   A_n(t)=\frac1{2n}\int_0^{2nt}R_n(u)\,du,\qquad
+   Z_n(t)=n^{2/3}(A_n(t)-t).
+\]
+Assume the law of large numbers $A_n(t)\to t$ in probability locally uniformly for $t>0$. Let $H_n$ denote the rescaled ordinary profile in the convention
+\[
+       H_n(y,t)=n^{-1/3}\big(h_{2nt}(2n^{2/3}y)+nt\big)
+\]
+with the usual spatial interpolation. Let $H_n^R$ use the changing rates with the same centering. All limits below are in the local uniform sense on $\R\times(0,\infty)$, or with vanishing jump interpolation. These rates represent temporal disorder shared across sites.
+
+\begin{theorem}\label{clock-time}
+The original narrow-wedge KPZ limit holds for $H_n^R$ if and only if $Z_n\to0$ locally uniformly in probability. More generally if $Z_n\Rightarrow Z$ locally uniformly for a continuous $Z$, then
+\[
+                 H_n^R(y,t)\ \Longrightarrow\ \LL(0,0;y,t)-Z(t)
+\]
+with independent summands. On each interior space-time rectangle the spatial differences of this limiting profile determine the restricted landscape, and all profile increments determine the increments of the temporal shift.
+\end{theorem}
+\begin{proof}
+By a common time change, including on zero-rate intervals,
+\[
+                   H_n^R(y,t)=H_n(y,A_n(t))-Z_n(t)
+\]
+in a coupling. By \cite[Theorem 16.3]{DV} the ordinary rescaled narrow-wedge field converges locally uniformly in distribution to $H(y,t)=\LL(0,0;y,t)$. In particular the first term is $H_n(y,t)+o_{\PP}(1)$ locally uniformly. Independence gives the asserted joint convergence and Theorem~\ref{clock-recover} applies.
+
+For necessity suppose $H_n^R\Rightarrow H$. The two profile terms at $y=0$ give tightness of $Z_n$ by asymptotic equicontinuity and boundedness on compact time intervals. At any subsequential limit $Z$, the scalar $H(0,t)-Z(t)$ has the law of $H(0,t)$ for each $t$ and $Z$ is independent of $H$. Characteristic functions near zero give $\E e^{iu Z(t)}=1$ there, implying $Z(t)=0$ almost surely. Apply this at rational times and use continuity. All limits agree, which proves convergence in probability.
+\end{proof}
+
+\begin{corollary}
+Suppose $R_n(u)=1+n^{-\theta}\eta_{\lfloor u\rfloor}$ with $\theta\ge0$ and independent identically distributed centered bounded variables $\eta_j\ge-1$ of variance $\sigma^2>0$. The original limit holds precisely for $\theta>1/6$. At $\theta=1/6$ one subtracts an independent Brownian motion in time of variance parameter $\sigma^2/2$. Below $1/6$ the original profiles are not tight even at one fixed positive time. Upon dividing $H_n^R$ by $n^{1/6-\theta}$ they converge to the negative of that spatially constant Brownian motion.
+\end{corollary}
+\begin{proof}
+The invariance principle for partial sums, with the last fractional interval interpolated, gives $n^{\theta-1/6} Z_n\Rightarrow \sigma B/\sqrt2$ for standard Brownian motion $B$. The law of large numbers follows as well. Use the time-change identity and tightness of the ordinary profiles.
+\end{proof}
+\endgroup
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{OneProbe.sup\_swap} and \texttt{LandscapePeaks.envelope} check the finite profile reductions. \texttt{ThinCoupling.bridge\_charge}, \texttt{ThinThreshold.exponent} and \texttt{SparseRewards.positive\_gain} verify the comparison and exponent arithmetic. \texttt{CausalResampling.filter}, \texttt{HorizonProbe.alternant} and \texttt{ClockField.orthogonal\_sum} check the projection, determinant and martingale calculations. The stochastic estimates, reconstruction and convergence arguments are in the five parts of this paper.\par}
+
+The accompanying \texttt{Kenyon218.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{I} D.~Adame-Carrillo et al., \href{https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf}{\emph{Geometry, Statistical Mechanics, and Integrability}}, IPAM collective report, Spring 2024.
+\bibitem{DZ} D.~Dauvergne and L.~Zhang, \href{https://arxiv.org/pdf/2412.13032v4}{\emph{Characterization of the directed landscape from the KPZ fixed point}}, arXiv:2412.13032v4.
+\bibitem{DOV} D.~Dauvergne, J.~Ortmann and B.~Vir\'ag, \href{https://arxiv.org/abs/1812.00309}{\emph{The directed landscape}}, Acta Math. 229 (2022), 201--285.
+\bibitem{BM} T.~Bodineau and J.~Martin, \href{https://arxiv.org/abs/math/0410042}{\emph{A universality property for last-passage percolation paths close to the axis}}.
+\bibitem{OY} N.~O'Connell and M.~Yor, \href{https://maths.ucd.ie/~noconnell/pubs/oy02.pdf}{\emph{A representation for non-colliding random walks}}.
+\bibitem{CH} I.~Corwin and A.~Hammond, \href{https://arxiv.org/abs/1108.2291}{\emph{Brownian Gibbs property for Airy line ensembles}}.
+\bibitem{LR} M.~Ledoux and B.~Rider, \href{https://arxiv.org/abs/0912.5040}{\emph{Small deviations for beta ensembles}}.
+\bibitem{R} M.~Rahman, \emph{The KPZ fixed point determines the directed landscape}, \href{https://arxiv.org/pdf/2612.22005v1}{arXiv:2612.22005v1}, Conjecture 9 and Sections 4--7.
+\bibitem{BSS} O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen, \emph{The stationary horizon and semi-infinite geodesics in the directed landscape}, \href{https://arxiv.org/abs/2203.13242}{arXiv:2203.13242}, Theorem 2.1 and Appendices B and D.
+\bibitem{GGH} S.~Ganguly, V.~Ginsburg and Z.~Himwich, \href{https://arxiv.org/abs/2607.18194}{\emph{Temperature chaos in directed polymers}}, arXiv:2607.18194.
+\bibitem{DV} D.~Dauvergne and B.~Vir\'ag, \href{https://arxiv.org/abs/2104.08210}{\emph{The scaling limit of the longest increasing subsequence}}, Section 16.
+\par
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip
+  \pagebreak[4]
+\fi
+\bibitem{QuestionSource} David Adame-Carrillo, Niklas Affolter, Nezhla Aghaei, Mikhail Basok, Vladimir Boskovic, Seok Hyun Byun, Anastasia Chavez, Qian Chen, Philippe Di Francesco, Yu Feng, Terrence George, Richard Kenyon, Augustin Lafay, Ian Le, Christina Meng, Hanna Mularczyk, Hariharan Narayanan, Igor Pak, Greta Panova, Eveliina Peltola, Leonid Petrov, Sanjay Ramassamy, Colleen Robichaux, Marianna Russkikh, Jeanne Scott, Meredith Shea, Srivatsa Tata, Michele Tienni, Hieu Trung Vu, Hao Wu, Damir Yeliussizov, Lingfu Zhang, Chenchen Zhao, Zhengye Zhou, \href{https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf\#page=11}{Geometry, Statistical Mechanics, and Integrability, \S{}2.6, first outlook question}.
+\end{thebibliography}
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

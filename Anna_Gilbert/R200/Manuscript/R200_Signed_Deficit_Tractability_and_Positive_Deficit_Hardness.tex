@@ -1,0 +1,311 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\MR}{\mathrm{MR}}
+\newcommand{\IOMR}{\mathrm{IOMR}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\kall}{\kappa_{\mathrm{all}}}
+\newcommand{\kpos}{\kappa_{+}}
+\title{Signed Cycle Deficits in Metric Repair:\\
+Fixed-Parameter Tractability and the Unit-Positive-Deficit Obstruction}
+\author{Sai Suhas Rangineeni}
+\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Signed Cycle Deficits in Metric Repair}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two natural interpretations of the deficit parameter in graph metric repair have sharply different algorithmic behavior, and strict positivity of the input lengths matters.
+For positive binary rational edge lengths and unit modification costs, we give exact fixed-parameter algorithms for unrestricted and increase-only metric repair, parameterized by the number of distinct \emph{signed} excesses over all simple cycles. The proof combines a weighted forbidden-minor construction with a dynamic program whose numerical profile has at most one state value per signed excess and one additional impossible value, independently of the edge-length magnitudes and graph size. The exact algorithm implies a uniform polynomial-time approximation whose ratio depends only on this signed parameter.
+In contrast, an optimum-preserving reduction from directed acyclic multicut has exactly one positive deficit whenever any broken cycle occurs. Under the standard directed-multicut hardness assumption, this excludes polylogarithmic-factor approximations even when the number of positive deficits is one. An explicit planar series--parallel family with four signed excesses and exactly one positive deficit has optimum two, but the published maximum-deficit greedy algorithm always returns a support of order the square root of the graph size. This refutes its announced logarithmic guarantee in either convention.
+If zero input lengths are permitted and consistency means pseudometric completion, both repair variants are NP-hard and APX-hard already for weights in $\{0,1\}$ and at most three distinct signed excesses. The exact fixed-parameter algorithm and the approximation lower bounds address the distinct conventions; a uniform logarithmic approximation independent of the signed parameter is also conditionally impossible; intermediate quantitative signed dependence remains open. The principal algebraic and finite-counting steps have independent Lean replays, while graph-theoretic assembly and the cited graph-minor and complexity theorems remain written or external.
+\end{abstract}
+
+\section{Introduction and results}
+
+Let $G=(V,E)$ be a finite simple undirected graph with positive rational edge weights $w$, encoded in binary. The cost of a repair is the number of edges whose weights change. A consistent edge weighting is one for which no edge is strictly longer than an alternative walk between its endpoints; equivalently it is the restriction of a metric on the vertices. In unrestricted metric repair (\(\MR\)) changed weights can decrease or increase, and in increase-only metric repair (\(\IOMR\)) they can only increase.
+
+For a simple cycle $C$ let
+\[
+  W(C)=\sum_{e\in C}w(e),\qquad M(C)=\max_{e\in C}w(e),
+  \qquad \delta(C)=2M(C)-W(C).
+\]
+A cycle is broken precisely when $\delta(C)>0$, and then its unique largest edge is strictly heavier than the sum of the other edges. Define
+\[
+ \kall=\bigl|\{\delta(C):C\text{ a simple cycle}\}\bigr|,
+ \quad
+ \kpos=\bigl|\{\delta(C):C\text{ a simple cycle},\ \delta(C)>0\}\bigr|.
+\]
+
+Fan, Gilbert, Raichel, Sonthalia and Van Buskirk~\cite{fgrsv} study approximation in terms of the number of deficit values. Their introduction counts positive deficits, while the set in Theorem~6.7 ranges over cycles. Section~7 asks whether the dependence on deficit values can be reduced or eliminated. We distinguish the signed and positive conventions. In particular, the following two results are compatible.
+
+\begin{theorem}[Signed-deficit tractability]\label{main}
+There is a deterministic exact algorithm for each of $\MR$ and $\IOMR$ on finite simple graphs with positive binary rational weights and unit modification costs, whose running time is at most
+\[
+ F(\kall) N^c,
+\]
+where $N$ is the total binary input length, $c$ is an absolute constant, and $F$ is a computable function. The algorithm need not be given or compute $\kall$.
+\end{theorem}
+
+\begin{corollary}[Uniform approximation]\label{approx}
+There is a deterministic uniform polynomial-time algorithm for each repair variant with approximation factor bounded by a computable function of $\kall$ alone.
+\end{corollary}
+
+\begin{theorem}[Positive-deficit obstruction]\label{hard}
+There is an optimum-preserving polynomial-time reduction from minimum directed edge multicut on directed acyclic graphs to both $\MR$ and $\IOMR$ on simple graphs with positive integer weights. Every broken cycle of the target graph has deficit exactly one. Moreover a repair support maps back to a multicut without increasing cost.
+Consequently, unless $\mathrm{NP}\subseteq\mathrm{ZPP}$, neither repair variant admits a polynomial-time approximation with ratio $f(\kpos)\,\mathrm{polylog}(N)$ for any function with finite $f(1)$.
+\end{theorem}
+
+\begin{theorem}[The zero-length boundary]\label{zero}
+Under the nonnegative-length convention, in which consistency means a pseudometric completion, both $\MR$ and $\IOMR$ are NP-hard and APX-hard even for edge weights in $\{0,1\}$ and $\kall\leq3$. There is a cost-preserving reduction from unweighted three-terminal multiway cut, with cost-nonincreasing projection of arbitrary repair supports.
+\end{theorem}
+
+Theorem~\ref{main} is a fixed-parameter result, not an algorithm with a polynomial running time uniform in the parameter. Corollary~\ref{approx} gives a uniform polynomial-time algorithm at the price of an unspecified, potentially very large parameter-dependent approximation factor. In particular, it does not establish a factor independent of $\kall$ nor an improvement to a specified small function of it. Theorem~\ref{hard} applies even at one positive deficit. As explained in Section~\ref{sec:greedy-counterexample}, it also rules out signed-parameter-independent polylogarithmic approximations and certain subexponential-in-$\log\kall$ factors; intermediate quantitative signed dependence remains open.
+
+\section{A weighted forbidden minor}
+
+\begin{lemma}\label{minor}
+For every positive integer $k$, there is a fixed planar graph $H_k$ of maximum degree three such that every positive weighting of any subdivision of $H_k$ has at least $k$ distinct signed cycle excesses.
+\end{lemma}
+
+\begin{proof}
+For $1\leq i\leq k$, form a diamond on vertices $s_i,t_i,c_i,d_i$, with edges
+\[
+ s_ic_i,\ c_it_i,\ s_id_i,\ d_it_i,\ c_id_i.
+\]
+Link consecutive diamonds by $t_i s_{i+1}$, and add the return edge $t_k s_1$. The diamonds are vertex-disjoint before linking. Each has a planar drawing with $s_i,t_i$ on the outer face; the return edge runs outside the chain. All degrees are at most three.
+
+Consider a subdivision of this graph with arbitrary positive weights on its individual edges. In each diamond denote the total weights of its five subdivided edges by $a,b,c,d,e$ in the order displayed. The four available terminal paths have lengths
+\[
+ a+b,\quad c+d,\quad a+e+d,\quad c+e+b.
+\]
+The sum of the last two minus the sum of the first two is $2e>0$. Therefore at least two terminal path lengths differ.
+
+In the whole subdivision select an individual edge $h$ of largest weight $M$. If it lies in a diamond, fix a terminal path through it in that diamond. Such a path exists through each of the five subdivided edges. If $h$ lies on a link or the return path, no diamond needs to be fixed. In each of the at least $k-1$ unfixed diamonds, choose a shorter and a longer terminal path. Start with all shorter choices, and change them one by one to their longer alternatives. Along with the links, return path, and any fixed diamond, each choice produces a simple cycle. Every such cycle contains $h$, has maximum edge weight $M$, and has strictly greater total weight than the preceding cycle. Thus their signed excesses are strictly decreasing. There are at least $k$ of them.
+\end{proof}
+
+\begin{lemma}\label{tw}
+There is a computable function $b$ such that every positively weighted graph with $\kall\leq K$ has treewidth at most $b(K)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{minor}, such a graph contains no subdivision of $H_{K+1}$. For a graph of maximum degree three, a minor model gives a subdivision: select a joining edge between each adjacent pair of disjoint branch sets, and within each branch set take a minimal connecting tree for its at most three attachment vertices. The median of three distinct attachments, or the repeated attachment when some coincide, supplies a branch point with internally disjoint arms. The selected arms and joining edges are the paths of the subdivision. Thus $H_{K+1}$ is also excluded as a minor. Robertson and Seymour's excluded-planar-minor theorem~\cite{rs} bounds the treewidth of this class.
+
+For a computable bound one may use the quantitative excluded-grid theorem of Chuzhoy and Tan~\cite{ct}: $H_k$ is a minor of a grid of side $O(k+1)$. Indeed place each diamond in a disjoint five-column, three-row rectangle, with its terminals at the left and right middle-row points, its other two vertices in the top and bottom middle column, the four terminal arms around the boundary, and the middle edge on the middle column. Link consecutive rectangles along the middle row; one additional exterior row and two exterior columns route the return path. Thus a bound $b(K)=O((K+1)^9\operatorname{polylog}(K+2))$ up to universal constants follows from the cited grid theorem. The existence of a computable bound suffices below.
+\end{proof}
+
+\section{Admissible marked cycles and repair supports}
+
+For a simple cycle with a distinguished marked edge $h$ define its signed cost
+\[
+ c(C,h)=W(C)-2w(h).
+\]
+A negative signed cost is exactly a violation of the cycle inequality at $h$. Let $S\subseteq E$ be a set of edges allowed to change. A marked cycle is \emph{admissible for $S$} if all its edges lie outside $S$ in $\MR$, and all its unmarked edges lie outside $S$ in $\IOMR$. In the latter case the marked edge can lie in $S$.
+
+\begin{lemma}\label{support}
+The set $S$ contains the support of a valid repair precisely when it admits no negative-cost admissible marked cycle.
+\end{lemma}
+\begin{proof}
+A negative-cost admissible cycle would leave an unchanged alternative path strictly shorter than its marked edge, whose weight is unchanged in $\MR$ and cannot decrease in $\IOMR$. This proves necessity.
+
+For sufficiency take shortest-path distances using only edges in $E\setminus S$. Within a component these form a metric. Assign distances between different components equal to a single constant at least every finite such distance and every original weight. The resulting complete metric agrees with the weights of all kept edges, since any strictly shorter kept path would yield a negative-cost admissible marked cycle. In $\IOMR$ the distance for a modified edge cannot be smaller than its original weight either, by the same argument with the modified edge marked. Restrict the metric to $E$. All distances are positive between distinct vertices, and its changes form a subset of $S$.
+\end{proof}
+
+\section{Boundary path systems}
+
+Take a rooted nice tree decomposition of width $b$, with empty root and leaf bags, introduce- and forget-vertex nodes, introduce-edge nodes, and binary joins. Each edge is introduced once at a bag containing its endpoints. Let $E_t$ be the edges introduced in the subtree rooted at $t$, and $B_t$ the bag at $t$. Any vertex incident with edges both in and outside $E_t$ belongs to $B_t$, by connectedness of its bags.
+
+A partial cycle system at $t$ is an edge set $P\subseteq E_t$ consisting of vertex-disjoint nonempty simple paths with both endpoints in $B_t$. The empty system is allowed. Its combinatorial \emph{pattern} records the degree $0,1,2$ at every bag vertex and the pairing of the degree-one vertices given by the path components. A bag vertex of degree two may be internal to a path. There are at most
+\[
+ p(b)=3^{b+1}(b+1)!
+\]
+patterns.
+
+Consider systems from disjoint edge sets whose only possible common vertices are in the bag. The compatibility of their union depends solely on their patterns. Add the degrees and reject degrees exceeding two. Contract the interiors of paths to abstract connections between their paired endpoints, retaining degree-two bag vertices in the degree data to prevent illegal overlap. The union's open components and closed components are then determined by the two matchings. In particular, exactly one closed component and no other components means precisely one simple cycle. A closed component accompanied by other components cannot be part of one simple cycle. Restriction at a forget node discards degree-one forgotten vertices and removes degrees zero or two from the pattern; a newly introduced vertex is unused. An introduced edge is a singleton paired path. These are finite combinatorial transition rules, independent of lengths.
+
+A nonempty pattern $P$ at $t$ will be retained only if some complementary path system $Q\subseteq E\setminus E_t$ has compatible pattern such that $P$ and $Q$ together make one closed cycle. If the pattern $P$ is realized, a fixed such complementary system completes \emph{every} system realizing $P$: the only possible overlap is in $B_t$ and all degree and connectivity conditions are pattern-determined. We call these patterns completable. The empty pattern is always retained, as the neutral system.
+
+The completable patterns are computable without enumerating paths or cycles. For each $t$, restrict the decomposition to the complement edges $E\setminus E_t$, put all of $B_t$ into every bag, and use a nice decomposition whose root bag is $B_t$. The width is at most $2b+1$. A Boolean dynamic program using the same degree and matching transitions enumerates the realizable complementary patterns at its root, ignoring closed components. Every such system is a union of disjoint paths with endpoints in the retained boundary. Test compatibility with the finitely many patterns at $t$. A pattern with no complementary witness is never the restriction of a proper part of one simple cycle meeting the complement; discarding it is therefore safe. A pattern unrealizable on the processed side contributes no state values regardless of whether its formal matching admits a complementary witness.
+
+\section{Parameter-only numerical compression}
+
+Fix a nonempty completable pattern $P$ at node $t$. Let $\mathcal Q(P)$ be the nonempty finite collection of complementary systems whose patterns complete $P$ to one cycle. All systems $Q\in\mathcal Q(P)$ are nonempty, because a processed-side partial system has no closed cycle. Define
+\[
+ U_P=\max_{Q\in\mathcal Q(P)} M(Q),
+ \qquad L_P=\min_{Q\in\mathcal Q(P)} M(Q),
+\]
+and choose witnesses $Q_{\max}$ and $Q_{\min}$ attaining these extrema.
+
+Both numbers can be computed by augmenting the Boolean complementary dynamic program. For each realizable pattern retain the minimum and maximum of the largest-edge weight over its witnesses. Use zero for the largest edge of the empty system. Adding an edge takes a maximum; combining two compatible systems also takes the maximum of their two values. Every pair of witnesses of those patterns is compatible, so the minimum possible maximum is the maximum of the two minima, and the maximum possible maximum is the maximum of the two maxima. For alternative transitions take the appropriate extremum. At the root take the extrema over the compatible complementary patterns. This uses only a parameter-dependent number of patterns and exact comparisons; the algorithm need not find the complementary witnesses' total weights.
+
+\begin{lemma}[Safe truncation]\label{truncate}
+Suppose a partial system $A$ of nonempty completable pattern $P$ is part of a negative-cost marked simple cycle $A\cup Q$. If the marked edge lies in $Q$, then $W(A)<U_P$. If it lies in $A$, and its weight is $w(h)$, then $W(A)-2w(h)<-L_P$.
+\end{lemma}
+\begin{proof}
+In the first case,
+\[
+ W(A)\leq W(A\cup Q)-w(h)<w(h)\leq M(Q)\leq U_P.
+\]
+In the second case the negative signed cost gives
+\[
+ W(A)-2w(h)<-W(Q)\leq-M(Q)\leq-L_P.
+\]
+\end{proof}
+
+Hence only retain unmarked partial systems with cost $W(A)<U_P$, and one-marked partial systems with cost $W(A)-2w(h)<-L_P$. The following is the critical bound.
+
+\begin{lemma}[A fixed-size alphabet]\label{alphabet}
+At a nonempty completable pattern $P$, the possible retained unmarked cost values and the possible retained marked cost values each comprise at most $\kall$ distinct real numbers.
+\end{lemma}
+\begin{proof}
+For an unmarked retained system, $M(A)\leq W(A)<U_P$. Thus the simple cycle $A\cup Q_{\max}$ has maximum edge weight exactly $U_P$, giving
+\[
+ W(A)=2U_P-W(Q_{\max})-\delta(A\cup Q_{\max}).
+\]
+The first two terms are fixed for the pattern; the last ranges over the signed-deficit alphabet of the original graph.
+
+For a retained marked system write $c=W(A)-2w(h)<-L_P<0$. As $W(A)\geq w(h)$, we have $c\geq-w(h)$, hence $w(h)>L_P$. Moreover $W(A)-w(h)<w(h)$, so the mark is the unique largest edge of $A$. It follows that $A\cup Q_{\min}$ has maximum edge weight $w(h)$ and
+\[
+ c=-W(Q_{\min})-\delta(A\cup Q_{\min}).
+\]
+Again the complement is fixed and the last term ranges over at most $\kall$ values. Neither complement cycle is required to be broken, which is why the signed alphabet, rather than merely its positive part, is used.
+\end{proof}
+
+\section{The exact dynamic program and its invariant}
+
+At node $t$, for a choice $S_t\subseteq E_t$ of support, a numerical profile records one minimum cost for each retained pattern and each of two flags: no marked edge, or exactly one marked edge. A partial system's unmarked edges must avoid $S_t$; its marked edge must also avoid $S_t$ in $\MR$ but need not in $\IOMR$. Unmarked costs are sums of original weights and marked costs subtract twice the chosen marked-edge weight. Use $+\infty$ for an impossible coordinate. The empty pattern with no mark always has cost zero. A profile stores the minima obtained by the transitions and truncation below, not necessarily the minima over every system satisfying its current local threshold. We prove the needed invariant explicitly.
+
+The table initially contains the empty-system state. At vertex introduction or forgetting transform the patterns as described above, minimizing over old patterns that produce a given output. At an introduce-edge node choose whether to put the edge in the support (cost one or zero). An unselected edge may be absent from a system, unmarked, or marked; a selected edge may be absent in either variant and may additionally be marked in $\IOMR$. The signed contribution of an unmarked edge $e$ is $w(e)$, and of a marked edge is $-w(e)$. Combine its possible singleton or empty systems with the old child patterns. At a join, combine child pattern tables. Add the two signed costs and flags, discarding total mark count above one, and apply the degree and matching compatibility rules. The two processed edge sets are disjoint and their only common vertices lie in the bag. Every compatible pair of patterns therefore allows every pair of their witnessing systems, so the minimum sum for that pair of patterns is the sum of the attained individual minima. Minimize over all pairs producing the same new pattern and flag.
+
+At every step producing exactly one closed component and no other components, a flag-one minimum signed cost below zero rejects the entire proposed support. The witnesses then form a negative-cost admissible simple cycle lying in the processed edges. Nonnegative closed cycles need not be kept. Unions with a closed component and other components cannot be restrictions of a single simple cycle, and are discarded; the closed component alone has its own transition. Nonempty proper output patterns lacking complementary witnesses are also discarded. For the remaining nonempty proper systems, apply the safe truncations: keep a flag-zero minimum only below $U_P$, or a flag-one minimum only below $-L_P$; otherwise replace it by $+\infty$. The empty pattern is never subject to these two inequalities.
+
+\begin{lemma}[Witness soundness and global-cycle completeness]\label{invariant}
+Every finite profile coordinate is attained by an admissible partial system for the represented support, and every rejected support contains a negative-cost admissible cycle in the processed edges.
+Conversely, for any full support $S$ admitting a negative-cost admissible marked cycle $C$ of the original graph, its support choices cannot survive to the root.
+\end{lemma}
+\begin{proof}
+Witness soundness holds at the leaf and persists under each finite transition. Compatible pattern gluing realizes an actual system (or an actual closed cycle) and respects all unmarked and marked edge conditions. Minima are attained and truncation only discards values. Thus a rejection has an actual cycle witness.
+
+For the converse, follow the choices of a full support $S$, initially without merging equal profiles. Fix an admissible negative-cost marked cycle $C$. Wherever $A=C\cap E_t$ is nonempty and proper, it is a union of vertex-disjoint paths with endpoints in $B_t$. A proper edge subset of a simple cycle cannot contain a closed cycle. Its endpoints must have incident cycle edges outside $E_t$, hence belong to $B_t$. It is completable by $Q=C\setminus A$.
+
+Inductively, unless a rejection already occurred, the coordinate for $A$'s pattern and mark flag is finite and at most $A$'s signed cost. The empty restriction has cost zero. At a join or introduce-edge step the actual restrictions of $C$ give a compatible pattern combination. Replacing a restriction by its minimum-cost witnessed system preserves compatibility and the mark count. Thus the computed sum is no greater than the actual signed cost of the new restriction. Vertex operations have the same property. The actual restriction passes the relevant strict truncation by Lemma~\ref{truncate}, so a no-larger computed value passes it as well. Consequently the induction continues without losing the witness to this violation.
+
+At the first node where all edges of $C$ have been processed, the corresponding combination closes exactly one cycle with flag one and signed cost at most $c(C,h)<0$. This rejects the support, unless a child rejection had already done so. Thus no surviving root support admits the cycle.
+\end{proof}
+
+Each distinct surviving numerical profile is retained once with minimum support cardinality and a backpointer. The transitions and rejection tests are deterministic functions of the input profiles, local support choice, and fixed pattern data. Two supports producing equal surviving profiles therefore have identical future behavior for all subsequent support choices. Replacing either by the lower-cardinality support is exact. Join costs add by disjointness of processed edge sets.
+
+At the empty root every edge has been processed. Lemma~\ref{invariant} gives exactly the feasibility condition of Lemma~\ref{support}. Taking the minimum root cost and following the backpointers recovers an optimal support. The shortest-path construction in Lemma~\ref{support} recovers optimal repaired edge lengths.
+
+\section{Running time and the approximation corollary}
+
+By Lemma~\ref{alphabet}, every coordinate for a nonempty pattern has at most $\kall+1$ possible values including infinity. There are at most $2p(b)$ coordinates; the empty coordinates are fixed. Thus the number of distinct profiles per node is bounded by
+\[
+ (\kall+1)^{2p(b)} .
+\]
+A join can examine all pairs of child profiles and all finite pattern combinations. The complementary preprocessing uses width at most $2b+1$ and can be repeated once per node. The size of the nice decomposition is bounded by a function of $b$ times a fixed polynomial in the graph size. Bodlaender's fixed-width algorithm~\cite{bodlaender}, applied at successive widths until it succeeds, finds the decomposition in a function of its minimum width times a fixed polynomial in input size. By Lemma~\ref{tw}, $b$ can be bounded in terms of $\kall$ alone. If $\kall=0$ the original graph is acyclic and no repair is needed.
+
+All computed numerical values are signed sums of at most $|E|$ original rational weights, so their binary bit lengths are polynomial in the input length. The finite-state operations and exact rational comparisons therefore run in $F(\kall)N^c$ time for an absolute $c$ and a computable $F$, including reconstruction. None of the algorithms requires the actual value of $\kall$ or its list of deficits. This proves Theorem~\ref{main}.
+
+To prove Corollary~\ref{approx}, first test consistency with shortest paths, returning an optimal zero-cost repair if the input is already consistent. Otherwise $\OPT\geq1$. Run the uniform exact algorithm for $N^{c+1}$ machine steps. If it terminates, return its optimum; if not, give every edge the common maximum original edge length. This is a valid increase-only and unrestricted repair of cost at most $|E|\leq N$. A timeout implies $F(\kall)N^c>N^{c+1}$, so $F(\kall)>N$. The returned repair has cost at most $F(\kall)\OPT$. The exponent of this capped algorithm is absolute.
+
+\section{An explicit counterexample to maximum-deficit greedy repair}
+\label{sec:greedy-counterexample}
+
+The original source defines a deficit for a broken cycle in its preliminaries, and counts distinct positive deficits in its statement of contributions \cite[pp.~2--3]{fgrsv}. Theorem~6.7 then writes its parameter using a set over cycles. There is a substantive problem with the proof under either interpretation: the standard greedy hitting-set bound used on its p.~16 is logarithmic in the number of sets being covered (here, cycles), not in the number of graph vertices. That number of cycles can be exponential even when both deficit parameters are bounded. We now give an explicit family showing that the asserted approximation guarantee of Algorithm~4, and its increase-only variant in Remark~6.9, is false even if the parameter is interpreted as \(\kall\).
+
+\begin{theorem}\label{thm:greedy-bad}
+For every integer \(k\ge3\) there is a simple planar series--parallel positively integer-weighted graph on \(O(k^2)\) vertices and edges such that \(\kpos=1\), \(\kall=4\), and the optimum support has size two in both the unrestricted and increase-only models. Algorithm~4 of \cite{fgrsv}, with any tie-breaking, selects exactly \(k\) edges in its cover phase. The same holds for its increase-only version. Moreover all \(k\) selected edges must actually change if the final repair is restricted to that support. Consequently neither claimed \(O(\kappa\log n)\) approximation guarantee holds, under either of these two parameter conventions.
+\end{theorem}
+\begin{proof}
+Fix \(k\ge3\) and put \(L=2k\). Take two shared vertices \(a,t\), and \(k\) branches indexed \(j=1,\ldots,k\) between them, internally vertex-disjoint. A branch consists of an initial edge from \(a\) to its private first stage vertex, followed by \(k-1\) serial stages, followed by a final edge to \(t\). Each stage is either one two-edge path or two internally vertex-disjoint two-edge paths (a four-cycle diamond between the two stage boundary vertices). In branch \(j\), precisely \(k-j\) stages are diamonds and the others are single paths. All edges so far have unit weight. Every simple \(a\)--\(t\) path in branch \(j\) has length \(L\), and there are exactly \(P_j=2^{k-j}\) such paths, since at each successive stage boundary the path must continue forward and choose one of its alternatives. The initial and final edges are each common to every branch path.
+
+Add two distinct source vertices \(s_1,s_2\), with an edge \(e_i=s_i a\) of weight one. For each \(i\), add one private vertex \(z_i\) and edges \(s_i z_i\) of weight \(H=L+3\) and \(z_i t\) of weight one. The path \(a,s_i,z_i,t\) is called source route \(i\). All private vertices are distinct. This is a simple two-terminal series--parallel graph: each branch is a series of stages, with each diamond a parallel composition of two paths, and the branches and the two source routes are joined in parallel between $a$ and $t$. It is therefore planar, with \(\Theta(k^2)\) vertices and edges and weights at most \(2k+3\).
+
+We classify all simple cycles. A cycle not using both shared vertices \(a,t\) must be contained in a single branch or source route: the components outside the two shared vertices are disjoint, and a simple cycle cannot pass from one to another and return through a single shared vertex twice. Inside any branch its stage-boundary vertices are cut vertices, so a simple cycle inside it lies in one stage and is one four-cycle diamond. No cycle lies inside a source route. A simple cycle through both \(a,t\) decomposes into two internally disjoint \(a\)--\(t\) paths. Each path must lie in a single branch or source route. They cannot lie in the same branch, because its initial and final bottleneck edges and their private endpoints are shared by every such path. Nor can they lie in the same source route. Thus the remaining possibilities are: two distinct branches, one branch and one source route, or the two source routes. The classification is exhaustive, including cycles with one shared vertex but not the other: the only cycle in one branch is a diamond, and no stage uses \(a\) or \(t\) as a boundary since the initial and final bottlenecks lie outside the stages.
+
+The signed cycle excess \(2\max w-\sum w\) is \(-2\) for a diamond; \(2-2L\) for two branches; \(2H-(L+H+2)=1\) for a branch and a source route; and \(2H-2(H+2)=-4\) for the two source routes. All four types occur for \(k\ge3\), and the four values are distinct. Therefore \(\kall=4\) and \(\kpos=1\). The only broken cycles consist of a branch path and a source route; their unique heavy edge is that source route's \(s_i z_i\).
+
+Both edges \(e_1,e_2\) form a light cover of every broken cycle, and hence a support of size two for both repair variants by Lemma~\ref{support}. No edge alone can hit every broken cycle: an edge on a source route misses the cycles using the other source, and an edge in a branch misses every other branch's cycles. Thus the optimum is exactly two.
+
+Consider now the maximum-deficit count greedy algorithm. At the start, and inductively after an entire branch's broken cycles have been eliminated without affecting another branch or either source route, let \(J\) be the indices of the still active branches. All their original paths remain, and the broken cycles consist of these paths with either source route. Every edge on either source route is contained in exactly \(S=\sum_{j\in J}P_j\) such cycles. A branch edge in branch \(j\) hits at most \(2P_j\), with equality for either bottleneck edge. If \(j_0=\min J\), then
+\[
+ P_{j_0}>\sum_{j\in J\setminus\{j_0\}}P_j
+\]
+by the finite geometric series, so \(2P_{j_0}>S\), and \(2P_{j_0}>2P_j\) for all other active branches. Edges of inactive branches lie in no broken cycle; all cycles in an edge-deleted graph were already cycles before deletion. Thus every maximizer is an edge of branch \(j_0\) traversed by every \(a\)--\(t\) path of that branch. In the increase-only counting variant such an edge is light in every one of its counted cycles; the source heavy edges are ignored, and the same strict maximum argument applies to all remaining eligible edges. Deleting any such maximizer destroys exactly the broken cycles of this branch, leaving all others and both source routes intact. Induction proves that precisely one edge is selected in each branch, for \(k\) selected edges in total, independently of tie-breaking. Moreover every selected edge is necessary if repair is restricted to the selected set: if one were left unchanged, its branch still has an original path and the two source routes are unchanged, producing an unchanged original broken cycle. Hence the final actual support is \(k\).
+
+The ratio \(k/2=\Theta(\sqrt n)\) grows faster than \(\log n\) since \(n=\Theta(k^2)\), while the two parameters are constant. This refutes the asserted factor for the algorithm even with the signed convention.
+\end{proof}
+
+For clarity, the hard-family reduction in the next section has a different role: it rules out \emph{all} polynomial-time polylogarithmic approximations at \(\kpos=1\), conditional on \(\mathrm{NP}\not\subseteq\mathrm{ZPP}\), rather than only the particular greedy algorithm. Indeed the source explicitly defines the deficit of a broken cycle and the introduction explicitly counts positive values, so this is the natural reading of the parameter in its open question. The strongest negative answer and the independent explicit algorithm counterexample should not be conflated. Under the signed alternative, exact fixed-parameter tractability does hold by the preceding theorem, so the counterexample is to that greedy algorithm, not to tractability for bounded signed parameter.
+
+\paragraph{Uniform approximation independent of the signed parameter.}
+The same rank-weight hardness reduction also rules out a single polynomial-time \(O(\log n)\)-approximation for all positive instances independent of \(\kall\): such an algorithm would apply to its hard outputs regardless of their actual signed parameter. More quantitatively, on those outputs the weights are positive integers at most \(n_0+1\), where \(n_0\) is the number of base vertices. A simple cycle contains at most \(N\) edges for \(N\) output vertices, so every signed excess is an integer in \([-N(n_0+1),n_0+1]\). Thus \(\kall=O(N^2)\) on this hard family. For any fixed \(a<1\) with \(a\ge0\), a uniform approximation bound \(2^{O((\log(\kall+2))^a)}\operatorname{polylog}N\) would imply a \(2^{O((\log N)^a)}\operatorname{polylog}N\)-approximation on the hard family, contradicting Chuzhoy--Khanna's hardness with a fixed exponent \(1-\epsilon>a\), since the reduction is polynomial in size. In particular no polylogarithmic dependence on \(\kall\) times any polylogarithmic factor in \(N\) is possible under the stated assumption. Intermediate quantitative improvements such as a power \(\kall^\theta\), \(0<\theta<1\), times a logarithmic factor are not ruled out by this argument.
+
+The direct answer to the positive-deficit reading of the original question is consequently negative even at \(\kpos=1\), subject to the stated complexity assumption. In the signed alternative, eliminating dependence entirely is also conditionally impossible, while exact fixed-parameter solvability and a uniform factor depending only on the signed parameter are unconditional. The optimal quantitative signed-parameter approximation dependence remains open. 
+
+
+\section{Hardness at one positive deficit}
+
+We include the cost-preserving construction underlying Theorem~\ref{hard}, to distinguish it from the signed-parameter result. The replicated private-path mechanism is adapted from Fan et al.~\cite[Theorems~3.5 and~4.1]{fgrsv}; the rank-dependent weights enforce a single positive deficit.
+
+Let the directed acyclic graph have $n$ vertices indexed by a topological order $0,\ldots,n-1$, $m$ arcs and source--target demands $(s_i,t_i)$ with $s_i<t_i$. Discard unreachable and repeated demands. Parallel arcs if necessary may be subdivided individually, preserving the optimum and permitting a cut to be projected to its original arcs; the result is a simple DAG of polynomial size. Each directed arc $u\to v$ becomes an undirected base edge of weight $v-u$. For every demand add $m+1$ distinct private vertices $z_{i,j}$, each with two incident edges:
+\[
+ w(s_i z_{i,j})=n-s_i+1,\qquad
+ w(t_i z_{i,j})=n-t_i.
+\]
+The two lengths are positive integers. The graph is simple and its size and binary encoding length are polynomial in those of the DAG.
+
+Give every base vertex its index as rank and every private vertex rank $n$. Every edge weight is its absolute rank gap, with one additional unit precisely on edges $s_i z_{i,j}$. Any walk costs at least its endpoint rank gap. Thus a base or light edge has no shorter alternative walk. An alternative walk shorter than a heavy edge of weight $n-s_i+1$ must, by integrality, cost exactly $n-s_i$. Equality forces all its edges to be nonheavy and monotonically increasing in rank. The only possible such walk follows the retained forward base arcs from $s_i$ to $t_i$ and then the light edge to $z_{i,j}$. No other private vertex can appear before its end, since all private vertices have maximal rank and incident edges have positive rank gap. Consequently every broken cycle has deficit one, and all broken cycles arise from directed demand paths in this manner.
+
+If $F$ is a directed multicut, its base edges hit every broken cycle on an unmarked edge, so Lemma~\ref{support} supplies a consistent increase-only repair changing at most $|F|$ edges, and the same for unrestricted repair. Conversely suppose a repaired weighting changes a set of $q\leq m$ edges. For every demand, among its $m+1$ pairwise edge-disjoint private copies, some has both edges unchanged. If a directed demand path uses no changed base edges, appending that unchanged light edge creates an unchanged walk of length $n-s_i$, shorter than the unchanged heavy edge, which is impossible. The changed base arcs thus form a directed multicut of cost at most $q$. If $q>m$, return all $m$ base arcs instead. This handles arbitrary solution sizes, establishes exact optimum equality for both variants, and transfers any approximation factor.
+
+Chuzhoy and Khanna~\cite[Theorem~1.2 and Section~2.2]{ck} prove directed multicut hard to approximate within $2^{\Omega((\log n)^{1-\epsilon})}$ for fixed $0<\epsilon<1$, even on acyclic directed graphs, unless $\mathrm{NP}\subseteq\mathrm{ZPP}$. Their edge-version transformation preserves the relevant cost hardness. All output sizes here are polynomial, and nontrivial instances have $\kpos=1$. Therefore an approximation factor $f(\kpos)\,\mathrm{polylog}(N)$ with finite $f(1)$ would contradict that result under the specified assumption. This proves Theorem~\ref{hard}. The construction does not bound $\kall$.
+
+\section{Strict positivity is necessary for exact tractability}
+
+We now prove Theorem~\ref{zero}. This section concerns the different input convention that admits zero-weight edges and pseudometric rather than strictly separating metric completions. The support criterion of Lemma~\ref{support} remains valid: its proof is identical with shortest-path pseudometrics on the kept components. Nonnegative edge weights allow a shortest path to be chosen simple after removing cycles. The large cross-component distance still gives a pseudometric.
+
+Take an unweighted graph $H$ with $m$ edges and three distinct terminals $s_1,s_2,s_3$. Put weight zero on every base edge. For each terminal pair $s_i,s_j$ with $i<j$, add $m+1$ distinct private vertices $x_{ij,k}$, each with the two edges
+\[
+ s_i x_{ij,k}\text{ of weight }0,\qquad
+ x_{ij,k}s_j\text{ of weight }1.
+\]
+All private vertices are distinct, giving a simple graph and polynomial encoding size. The weight-one edges are precisely one per private path. A simple cycle visits a private vertex only by using both incident edges, consuming two terminal incidences. Its total incidence count at the three terminals is at most six, so it contains at most three private paths and at most three weight-one edges. A cycle using none has signed excess zero. If it uses $r\in\{1,2,3\}$ such paths, its maximum edge is one and its signed excess is $2-r$. Therefore
+\[
+ \{\delta(C): C\text{ a simple cycle}\}\subseteq\{-1,0,1\}.
+\]
+
+A broken cycle uses exactly one positive edge, hence exactly one private path; its remainder is a zero-weight base path connecting the two corresponding terminals. A three-terminal multiway cut $F$ meets every such base path, and so meets every broken cycle on a light edge. The nonnegative version of Lemma~\ref{support} gives an increase-only repair with support contained in $F$, and therefore also an unrestricted repair of no greater cost.
+
+Conversely, consider an arbitrary repair with $q\leq m$ changed edges. For each terminal pair some private path is wholly unchanged, since its $m+1$ copies have disjoint edge sets. A base path between those terminals avoiding changed base edges would have length zero, and together with the unchanged zero-weight leg it would give an alternative walk of length zero to the unchanged weight-one edge. This violates consistency. Hence the changed base edges form a multiway cut of size at most $q$. If $q>m$, return all $m$ base edges instead. This proves exact optimum equality and the projection.
+
+Dahlhaus, Johnson, Papadimitriou, Seymour and Yannakakis~\cite{multiway} prove three-terminal multiway-cut hardness, including an APX-hard construction with bounded positive integer edge costs. Replace a source edge of cost $a$ by $a$ internally vertex-disjoint two-edge paths of unit cost with distinct private vertices. Removing an original edge lifts by removing one edge in each path. In the reverse direction, select an original edge exactly when all its paths have been hit; its cost is at most the number of removed edges on those paths. Any original terminal path avoiding the projected cut would have an intact lift. Thus this replacement preserves the optimum and transfers approximation factors, and is polynomial for the bounded-cost source. The resulting unit-cost graph is simple even if the source contains parallel edges. Thus both repair variants are NP-hard and APX-hard on the claimed restricted nonnegative domain, by the optimum-preserving reduction and cost-nonincreasing projection. This excludes a polynomial-time approximation scheme unless $\mathrm{P}=\mathrm{NP}$; it does not exclude a fixed approximation factor depending only on the signed parameter. The replicated private-path mechanism is as in Fan et al.~\cite[Theorem~3.5]{fgrsv}; the new observation here is its zero-length, three-terminal specialization bounding the entire signed alphabet. In the proof of Lemma~\ref{minor}, the strict inequality $2e>0$ from a positive middle path cannot be replaced by a weak inequality, and the obstruction here confirms that the positive FPT theorem does not extend to arbitrary zero lengths unless $\mathrm{P}=\mathrm{NP}$.
+
+\section{Formal verification and remaining scope}
+
+The independent Lean 4.33 modules \path{Q5Signed.lean} and \path{Q5Truncated.lean}, with the finite-counting dependency \path{Q2Principal.lean}, have passed strict compilation and separate kernel replay. They verify the diamond unequal-path inequality, arbitrary finite strictly decreasing lists of distinct excesses, both safe truncation inequalities, the resulting $\kall$-value affine alphabets, preservation under smaller costs, the min-plus combination of witnessed minima, the max-based complement extrema, a coordinate-specific finite-profile bound, and the approximation timeout inequality. The checked principal endpoints use only the standard Lean axioms. The new independent module \path{GreedyFamily.lean} contains 55 named theorems for the explicit arbitrary-size planar graph family, its edge endpoints and weights, valid branch and demand-cycle walks, duplicate-free cycle descriptors, unit-deficit violations of arbitrary alternate weighted walks, exact cycle-edge incidence, strict greedy maxima and the number of greedy selections, and optimum cover two. The principal endpoints were independently replayed with strict warnings and the separate Lean kernel. The exhaustive simple-cycle classification above and its correspondence with the descriptor list remain written. Two exact Python scripts additionally enumerate all simple cycles for $k=2,\ldots,6$ and independently reconstruct maximum-deficit shortest-path counts and greedy selections for $k=2,\ldots,15$. Finite tests are supporting evidence, not the proof for all $k$.
+
+The prior finite DAG reduction, including an explicit metric witness and exact changed-edge counts, has a separate independent Lean development, \path{GilbertDemand.lean} and \path{R200Principal.lean} with its dependencies. This article uses the shorter cycle-support argument for sufficiency. The nonnegative construction is separately checked in \path{GilbertZeroTrailFinal.lean}, whose endpoints \path{cutRepair}, \path{project}, \path{equivalence}, \path{positive_bound}, \path{signed_excess}, \path{trail_ordinary_iff} and \path{trail_increase_iff} passed strict compilation and independent kernel replay. They verify the finite graph reduction, literal weighted-walk repair equivalences and exact graph enumerations, pseudometric witness, cost-nonincreasing projection in both modes, and the bound on all signed excesses. The source multiway-cut complexity theorem is external.
+
+The complete arbitrary-graph pattern transitions and proof assembly, the external graph-minor and fixed-width algorithms, and the external directed-multicut inapproximability theorem have not been formalized here. In particular, the exact fixed-parameter theorem is a written mathematical theorem supported by scoped formal lemmas, not a full end-to-end Lean verification.
+
+The uniform polylogarithmic approximation independent of the signed parameter is ruled out under the stated directed-multicut assumption, as are the intermediate factors specified in Section~\ref{sec:greedy-counterexample}. Other quantitative improvements remain open. No historical priority claim is made without expert review.
+
+\paragraph{AI assistance.}
+I relied heavily on AI to develop the mathematical arguments, explore alternatives, check the proofs, formalize scoped results, and prepare the manuscript. I directed the research and take responsibility for the claims stated here.
+
+\begin{thebibliography}{9}
+\bibitem{fgrsv} C. Fan, A. C. Gilbert, B. Raichel, R. Sonthalia and G. Van Buskirk, \emph{Generalized Metric Repair on Graphs}, SWAT 2020, \href{https://arxiv.org/abs/1908.08411}{arXiv:1908.08411}.
+\bibitem{rs} N. Robertson and P. D. Seymour, \emph{Graph Minors V. Excluding a planar graph}, J. Combin. Theory Ser. B 41 (1986), 92--114, \href{https://doi.org/10.1016/0095-8956(86)90030-4}{doi:10.1016/0095-8956(86)90030-4}.
+\bibitem{ct} J. Chuzhoy and Z. Tan, \emph{Towards Tight(er) Bounds for the Excluded Grid Theorem}, J. Combin. Theory Ser. B (2021), \href{https://arxiv.org/abs/1901.07944}{arXiv:1901.07944}.
+\bibitem{bodlaender} H. L. Bodlaender, \emph{A Linear-Time Algorithm for Finding Tree-Decompositions of Small Treewidth}, SIAM J. Comput. 25 (1996), 1305--1317, \href{https://doi.org/10.1137/S0097539793251219}{doi:10.1137/S0097539793251219}.
+\bibitem{multiway} E. Dahlhaus, D. S. Johnson, C. H. Papadimitriou, P. D. Seymour and M. Yannakakis, \emph{The Complexity of Multiterminal Cuts}, SIAM J. Comput. 23 (1994), 864--894, \href{https://doi.org/10.1137/S0097539792225297}{doi:10.1137/S0097539792225297}; extended abstract, STOC 1992, Theorem 3.
+\bibitem{ck} J. Chuzhoy and S. Khanna, \emph{Polynomial Flow-Cut Gaps and Hardness of Directed Cut Problems}, J. ACM, \href{https://www.cis.upenn.edu/~sanjeev/papers/journal_dir_multicut.pdf}{author manuscript}.
+\end{thebibliography}
+\end{document}

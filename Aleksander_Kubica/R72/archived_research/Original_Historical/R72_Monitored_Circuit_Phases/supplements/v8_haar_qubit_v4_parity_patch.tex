@@ -1,0 +1,174 @@
+
+\subsubsection{Sharpened parity comparison and explicit small-\(p\) constants}
+\label{sec:v8-parity-gradient}
+The clean-cell parity comparison can be strengthened by propagating log gradients from the corner support, instead of bounding the corner likelihood by its pointwise supremum in a coupling error. We retain the contour geometry, covariance tensorization, dirty-free expansion, connected-animal count and cap-free arguments above.
+
+Use the height representation \(s_j=\sigma_{j-1}\sigma_j\) on \(2k\) edge signs, with fixed endpoint heights \(\sigma_0=1,\sigma_{2k}=\eta\), and the previous corner function \(f_C\) (first and last \(r\) edge signs). For a fixed corner configuration choose opposite-parity representative signs differing only at sign \(s_k\). Flipping heights \(\sigma_j\) for \(j\geq k\) conjugates the second representative to the first and leaves the terminal corner function invariant. The corresponding conjugated reverse heat-bath dynamics differs from the original only at the two central update sites \(k-1,k\): all other update triples are either uniformly flipped or unchanged. Each twisted kernel still has conditional probabilities in \(\{1/10,1/2,9/10\}\), with a one-neighbor change of magnitude \(2/5\). The existing log-oscillation inequality with
+\[
+ \psi(s)=\ln\!\frac{5(1+e^s)}{9+e^s}
+\]
+therefore applies unchanged to any mixed sequence of these kernels and the original ones.
+
+For clarity, a sharper uniform constant is \(\psi(s)\leq(12/25)s\) for \(s\geq0\). Indeed \(\psi'\) increases to \(1/2\) at \(\ln3\) and decreases afterward. For \(s\leq\ln3\), convexity gives \(\psi(s)/s\leq\psi(\ln3)/\ln3\). For \(\ln3\leq s\leq\ln5\) the tangent-line bound is \(\psi(s)\leq s/2+\ln(5/(3\sqrt3))\); its ratio to \(s\) increases and at \(\ln5\) is at most \(12/25\) by the exact inequality \(5^{51}<3^{75}\). For \(s\geq\ln5\), \(\psi'(s)\leq10/21<12/25\), proving the claim.
+
+Regularize the nonnegative \(f_C\) to \(f_C+\zeta\), \(\zeta>0\); its initial log gradients vanish at height positions outside the two corner wings \(j\leq r\), \(j\geq2k-r\). In the square function-propagation schedule with update index \(j=k+x-y\) (or the reflected square), let \(b_{xy}=\psi(\delta_j)\) just before the update. The first-boundary updates move from center outward: at \((1,y)\) the only earlier neighboring update is \((1,y-1)\), while the initial gradient vanishes until \(y\geq k-r+1\). Hence \(b_{1y}=0\) for \(y\leq k-r\), and similarly \(b_{x1}=0\) for \(x\leq k-r\); on other boundary points use \(b\leq\ln5\). At an interior update, the preceding same-position update reset its gradient, and the only intervening neighbor updates are \((x-1,y),(x,y-1)\). Thus \(b_{xy}\leq(12/25)(b_{x-1,y}+b_{x,y-1})\). These statements are valid for the mixed twisted/original schedules as well.
+
+Let \(g_{xy}\) be the rational majorant of \(b_{xy}/\ln5\) defined by
+\[
+ g_{1y}={\bf1}_{y\geq k-r+1},\quad
+ g_{x1}={\bf1}_{x\geq k-r+1},\qquad
+ g_{xy}=\frac{12}{25}(g_{x-1,y}+g_{x,y-1})\quad(x,y\geq2).
+\]
+The two central defect positions correspond to \(x-y\in\{0,-1\}\), or \(\{0,1\}\) in the reflected schedule; the grid is symmetric. Boundary defect gradients vanish. Define
+\[
+ D_*=(\ln5)\!\!\sum_{\substack{2\leq x,y\leq k\\x-y\in\{0,-1\}}}
+                       (g_{x-1,y}+g_{x,y-1}).
+\]
+This upper bounds the sum of the incoming log gradients at all defect updates uniformly for any mixed schedule. Telescope the replacement of each defective kernel: applied to the common positive intermediate function, the two kernels are weighted means of the same two values, so their pointwise ratio is in \([e^{-\delta_j},e^{\delta_j}]\); subsequent common positive operators preserve this multiplicative inequality. Thus the two final representative expectations have ratio in \([e^{-D_*},e^{D_*}]\). Sending \(\zeta\downarrow0\) preserves the two multiplicative inequalities, including zero cases. The original parity representative expectations are each bounded by \(C_0\) from the clean likelihood bound, so their absolute difference is at most \(C_0(e^{D_*}-1)\). This bound does not require any of the mixed intermediary schedules to be stationary.
+
+The earlier representative-to-conditional-average log-oscillation comparison still costs \(2C_0(e^{\epsilon_r}-1)\). Consequently with at least \(H\) unconstrained middle signs, the clean residual covariance norm is at most
+\[
+ 7 C_0\epsilon_r+4C_0\,2^{-H}+C_0(e^{D_*}-1).
+ \tag{P}
+\]
+This replaces the earlier last term \((2r+2)2^{5r-k+2}\) by a corner-gradient estimate.
+
+Choose
+\[
+ k=248,\qquad r=93,\qquad H=50,\qquad
+ p_0=\frac{277}{10^9}.
+\]
+The exact upward rational recurrence for the clean profile at scale \(Q=10^{30}\) gives
+\[
+ \prod_{y=2}^{248}U_{248,y}/Q<5905,\qquad
+ 2\sum_{y=94}^{248}(U_{248,y}-Q)
+       =12390876606256718.
+\]
+Thus \(C_0<93\,000\,000\) and \(\epsilon_r<1.24\cdot10^{-14}\). In the \(g\)-grid use denominator \(25^{x+y}\); boundary numerators are either zero or that denominator, and each interior numerator is twelve times the sum of its two predecessor numerators. Summing the defect precursor terms at denominator \(25^{2k}\) gives \(D_*/\ln5<10^{-20}\). All bounds are exact rational comparisons; a replay is included below. Hence (P) is less than \(9\cdot10^{-6}\), and may take \(\eta_0=3/1000\) for its square-root covariance weight.
+
+There are \(M_{\rm int}=2k(k-1)=122512\) internal trials per cell, so
+\[
+ a_{\rm dirty}:=\eta_0+M_{\rm int}p_0
+   =36935824/10^9 .
+\]
+The bad-bundle threshold is \(k-H-2r+1=13\). Since \(p_0<2^{-21}\), its union-bound probability is at most \(4\cdot2^{248}p_0^{13}<2^{-23}\). Therefore the same checkerboard dirty-cell estimate gives
+\[
+ \beta^2\leq a_{\rm dirty}^2+2^{-23}<1/27^2,
+ \qquad \gamma=2^{-(H+r)/2}<1/27.
+\]
+Take the same contour weight bound \(1/27\); volume animal base remains \(11/12\), purification family base \(77/80\). All other estimates are unchanged, and the common positive exponent parameter is now \(-\ln(77/80)/(4096\cdot248)\). In particular the ordinary qubit small-\(p\) volume-law and exponential passive-memory proofs apply for \(p\leq277/10^9\). This remains a conservative sufficient bound rather than an estimate of critical measurement probability.
+
+The decisive numerical comparisons can be replayed with the following integer arithmetic (no floating point).
+\begin{verbatim}
+const k=248,r=93,H=50,Q=10n**30n;
+let a=Array(k+1).fill(5n*Q);
+for(let x=2;x<=k;x++){
+ let b=Array(k+1).fill(5n*Q);
+ for(let y=2;y<=k;y++){
+  let p=a[y]*b[y-1],num=5n*Q*(Q*Q+p);
+  let den=9n*Q*Q+p;
+  b[y]=(num+den-1n)/den;
+ } a=b;
+}
+let prod=1n,den=1n,sum=0n;
+for(let y=2;y<=k;y++){
+ prod*=a[y]; den*=Q; if(y>r)sum+=a[y]-Q;
+}
+if(!(prod<5905n*den))throw Error("profile");
+if(!(8n*5905n**2n<3n*93000000n))throw Error("C0");
+if(2n*sum!==12390876606256718n)throw Error("eps");
+if(!(2n*sum<12400000000000000n))throw Error("epsbound");
+if(!(5n**51n<3n**75n))throw Error("kappa");
+const pow=Array.from({length:2*k+1},(_,i)=>25n**BigInt(i));
+let prev=Array(k+1).fill(0n);
+for(let y=k-r+1;y<=k;y++)prev[y]=pow[1+y];
+let dnum=0n;
+for(let x=2;x<=k;x++){
+ let row=Array(k+1).fill(0n);
+ if(x>=k-r+1)row[1]=pow[x+1];
+ for(let y=2;y<=k;y++){
+  let v=prev[y]+row[y-1]; row[y]=12n*v;
+  if(x-y===0||x-y===-1)dnum+=v*pow[2*k-(x+y-1)];
+ } prev=row;
+}
+if(!(dnum*10n**20n<pow[2*k]))throw Error("D");
+if(!(277n*2n**21n<10n**9n))throw Error("p");
+const an=3000000n+122512n*277n,ad=10n**9n;
+if(!(729n*(an*an*2n**23n+ad*ad)<ad*ad*2n**23n))
+ throw Error("beta");
+\end{verbatim}
+
+
+\begin{remark}[An improved explicit lower lifetime exponent as \(p\downarrow0\)]
+The same parity-gradient estimate also permits a growing coarse block size in the low-\(p\) parameter limit, with \(L\to\infty\) separately for each \(p>0\). This improves the conservative \emph{lower} lifetime exponent without extending the sufficient positive-rate interval toward its true critical point.
+
+For large even \(k\), set \(r=\lfloor41k/100\rfloor\), \(H=\lfloor7k/50\rfloor\). The previous uniform clean profile bound for \(k\geq500\) gives \(C_0<10^8\) and \(\epsilon_r=O(0.81^r)\). In the source-grid proof above, every directed path from a nonzero boundary source to a predecessor of a central defect has one-coordinate minus other-coordinate step count at least \(k-r-3\), and total length at most \(k+r\). Bound the recurrence coefficient by \(1/2\). For a path family from a fixed source of length \(n\), its summed weight is a fair-binomial point mass, bounded by
+\[
+ \exp\!\left[-\frac{(k-r-3)^2}{2(k+r)}\right]
+ \leq e^{-0.12k}
+\]
+for all sufficiently large \(k\), by Hoeffding and \(r/k\to0.41\). Summing over at most \(2r\) boundary sources, two predecessors and \(2k\) defects gives \(D_*=O(k^2e^{-0.12k})\). Since \(0.41\ln(1/0.81)>0.08\) and \(0.14\ln2>0.08\), (P) is at most \(e^{-0.08k}\) for all sufficiently large \(k\), so take \(\eta_0=e^{-k/25}\).
+
+Now for each sufficiently small fixed \(p>0\) choose \(k=2\lfloor4\ln(1/p)\rfloor\). Then \(p\leq e^{-k/8}\). The expected internal dirty contribution \(2k(k-1)p=o(e^{-k/25})\). Also the bad-bundle threshold is at least \(0.04k\), so its probability is at most \(4\exp(k\ln2-k^2/200)\), negligible compared with \(e^{-2k/25}\). The top/bottom factor \(2^{-(H+r)/2}\) is likewise negligible. Thus the same contour estimates admit a suppression parameter \(\zeta\leq(1+o(1))e^{-k/25}\) as \(p\downarrow0\). With the existing conservative path lower bound and the same family-count base, the common exponential parameter can be taken as
+\[
+ a_{\rm exp}(p)=
+ -\frac{\ln[(99/4)(21/20)\zeta]}{4096k},
+ \qquad \liminf_{p\downarrow0}a_{\rm exp}(p)\geq\frac1{25\cdot4096}.
+\]
+The cap-free passive-memory proof above gives physical storage times at least \(\exp(a_{\rm exp}(p)L/8)\) at a fixed positive rate (depending on \(p\)). In particular the resulting guaranteed exponential \emph{lower} lifetime exponent has low-\(p\) limit inferior at least \(1/(25\cdot4096\cdot8)\). This is not an optimal constant, and does not meet the independent upper exponent or resolve the entire positive-entropy phase.
+\end{remark}
+
+
+\begin{remark}[Sharper asymptotic lower constant]
+One can also sharpen the clean-profile tail in the preceding asymptotic estimate. Write \(u_{xy}=Z_{xy}-1\). On \(x,y\geq40\) the previous diagonal bound gives \(0\leq u\leq0.012\), and the exact recurrence yields
+\[
+ u_{xy}
+ =\frac{4(u_{x-1,y}+u_{x,y-1}+u_{x-1,y}u_{x,y-1})}
+        {10+u_{x-1,y}+u_{x,y-1}+u_{x-1,y}u_{x,y-1}}
+ \leq0.4024(u_{x-1,y}+u_{x,y-1}).
+\]
+The supersolution \(0.012(\rho^{x-40}+\rho^{y-40})\) with \(\rho=17/25\) dominates the boundary \(x=40\) or \(y=40\), and is invariant because \(0.4024(1+1/\rho)<1\). Hence \(\epsilon_r=O(\rho^r)\) when \(r\) is a fixed fraction of \(k\). Set \(r=\lfloor0.38k\rfloor\), \(H=\lfloor0.22k\rfloor\). Both the clean profile and middle-sign terms in (P) have square-root decay exponent exceeding \(0.07k\). The parity-gradient path bound gains the additional factor \((24/25)^n\) on every length-\(n\) path by using \(12/25\) instead of \(1/2\). Since \(n\geq k-r-3\) and \(n\leq k+r\), its combined exponential cost per path is at least
+\[
+ \frac{(k-r-3)^2}{2(k+r)}+(k-r-3)\ln(25/24),
+\]
+whose ratio to \(k\) tends to a number \(>0.16\) at \(r/k=0.38\). Polynomial path-source factors and constant \(C_0\) are negligible, so (P) is at most \(e^{-0.14k}\) for all sufficiently large \(k\). Take \(\eta_0=e^{-7k/100}\). The same choice \(k=2\lfloor4\ln(1/p)\rfloor\) gives internal dirty contribution \(o(\eta_0)\); the bad-bundle threshold is at least \(0.02k\), yielding a superexponentially small location penalty, and \(2^{-(H+r)/2}=o(\eta_0)\). The conservative contour argument therefore improves the low-\(p\) limit inferior of the guaranteed passive lower lifetime exponent to \(7/(100\cdot4096\cdot8)\). As before no critical-point or matching-exponent claim is made.
+\end{remark}
+
+
+\begin{remark}[Separate geometry-specific exponential constants]
+The connected-animal count already uses a stronger geometric property than the crude common lower bound on animal size. For the purification strip, let \(A,B\) be the extreme aligned coarse spatial coordinates of centers in \([L/4,3L/4]\); then \(B-A\geq L/(2k)-O(1)\). A spanning contour has its starting and ending minus-endpoint vertices within \(O(1)\) of the corresponding side coordinates. Its distinct minus-endpoint set \(S_W\) is connected in the auxiliary graph whose adjacent vertices share an original face (successive crossed edges traverse such a face). Each auxiliary adjacency changes the coarse spatial coordinate by at most three. Any graph path within \(S_W\) from its left-start vertex to its right-end vertex has at most \(|S_W|-1\) edges, hence
+\[
+ |S_W|\geq (B-A-O(1))/3\geq L/(6k)-O(1).
+\]
+Every connected component of the union set in the purification family count contains an entire spanning path, so the same lower bound holds for each component. The \(O(1)\) term is absorbed into the geometric-series prefactor. Thus for purification and passive storage alone the denominator \(4096k\) in the conservative common exponential parameter can be replaced by \(6k\), giving
+\[
+ a_{\rm pur}(p)=-\frac{\ln[(99/4)(21/20)\zeta]}{6k}.
+\]
+The preceding cap-free comparison, Doob bound and operational coding proof apply with this parameter, in particular storage through \(\exp(a_{\rm pur}(p)L/8)\). The resulting low-\(p\) guaranteed passive lower exponent has limit inferior at least \(7/(100\cdot6\cdot8)\), using the preceding \(\eta_0=e^{-7k/100}\) construction.
+
+Separately, the pure-product volume-law anchored prefix stops upon entering a face at coarse distance at least \(R=\lfloor L/(32k)\rfloor\). Its connected minus-endpoint set (including the anchor vertex) contains an endpoint of the last crossed edge within \(O(1)\) of that face. Every auxiliary adjacency has bounded coarse displacement at most three. The same connected-set distance argument gives size at least \(R/3-O(1)=L/(96k)-O(1)\), so the volume-prefix exponential parameter can use denominator \(96k\), rather than the conservative common \(4096k\). Neither change alters the small-\(p\) threshold or the suppression/entropy proof; they retain more precise consequences of the already specified geometry.
+\end{remark}
+
+
+\begin{remark}[Passive rate--lifetime tradeoff without the conservative \(1/8\) time factor]
+Let \(a_{\rm pur}>0\) be the purification exponential parameter just obtained, so the family generating sum obeys \(Y\leq C(t+1)e^{-a_{\rm pur}L}\). For any fixed \(c'<a_{\rm pur}\), choose the aligned extended horizon \(t_*\leq e^{c'L}\) as large as possible, and the distillation dimension \(K=2^{\lfloor rL/\ln2\rfloor}\) with \(r>0\), \(r/2<a_{\rm pur}-c'\). The same expectation bound yields
+\[
+ \mathbb E\epsilon_{\rm dist}
+ \leq \sqrt{2K}(e^Y-1)
+ \leq C'\exp[-(a_{\rm pur}-c'-r/2)L].
+\]
+Convexity and the distillation argument give
+\[
+ \mathbb E\lambda_{\max}(\rho_R^{\rm core})
+ \leq K^{-1}+\tfrac12\mathbb E\epsilon_{\rm dist}
+ \leq C'' e^{-bL},\qquad
+ b=\min\{r,a_{\rm pur}-c'-r/2\}>0.
+\]
+The cap-free comparison costs no exponential factor and gives this bound at the earlier actual physical time \(t_*-3k\), which exceeds \(e^{cL}\) for any fixed \(c<c'\) for sufficiently large \(L\). Doob's inequality on the original chronological process then gives any smaller min-entropy exponent, simultaneously at earlier times, with exponentially small exceptional probability. The spectral achievability theorem applies to every logical rate \(R\) with \(R\ln2<b\), with a single deterministic encoder for the final time and earlier decoders obtained by simulating the remaining independent circuit if needed.
+
+Optimizing the displayed elementary minimum gives \(r=2(a_{\rm pur}-c')/3\). Since \(c'>c\) can be arbitrarily close, any positive pair \(R,c\) satisfying
+\[
+ c+\frac32 R\ln2<a_{\rm pur}
+\]
+is achievable by the existing proof (the distillation dimension remains within the physical Hilbert dimension for the explicit constants here). Thus over positive rates the guaranteed lifetime exponent approaches \(a_{\rm pur}\) itself, rather than the earlier convenient choice \(a_{\rm pur}/8\). Combined with the sharpened half-strip geometry and low-\(p\) suppression above, every fixed exponent \(c<7/(100\cdot6)\) is achievable at some uniformly positive sufficiently small rate for all sufficiently small \(p>0\), with \(L\to\infty\) at each \(p\). This is a passive exponential lower theorem in that explicit low-rate region only; the whole positive-\(h_\infty\) phase remains beyond the argument.
+\end{remark}

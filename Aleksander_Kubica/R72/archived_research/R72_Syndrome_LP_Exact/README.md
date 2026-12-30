@@ -1,0 +1,6 @@
+# R72: finite syndrome optimization verification companion
+Source snapshot: canonical stabilizer infinitesimal syndrome LP, independently audited §§1–6. Additional sections retained as exact written research, not claimed audited here. The source note is not a Lean formalization of quantum channels.
+
+Lean 4.33.0/Std only. Four modules and 34 named theorems (conservative seven principal endpoints; 27 supporting statements). The exact ordered-field finite allocation formulas include a minimum over color simplex, eliminating cover probabilities via sum of deficits, existence for doubled cover, incidence weak dual, minimum representatives including absent colors, and fixed decoder factor four from logical-support composition. Explicit assumptions: finite error/site/color lists, direct logical cover, distinct same-syndrome representatives compose into a direct logical supported on union. Quantum Pauli operator identifications, channel expansion, asymptotic estimates, strong LP duality/minimax and all-real operator theorem are written only. No new historical priority determination.
+
+Run replay.sh with the Lean 4.33.0 toolchain including leanchecker. The named manuscript is a verification companion, not unrestricted-code or full analytic formalization.

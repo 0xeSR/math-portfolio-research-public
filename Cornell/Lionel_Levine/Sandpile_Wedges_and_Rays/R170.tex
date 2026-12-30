@@ -1,0 +1,241 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sharp Stabilization Thresholds for Deterministic Divisible Sandpiles},
+  pdfauthor={Sai Suhas Rangineeni},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Sharp Stabilization Thresholds for Deterministic Divisible
+Sandpiles}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Wedges and linear rays on the integer lattice}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the exact stabilization thresholds in the two deterministic
+two-dimensional divisible-sandpile configurations posed by Levine,
+Murugan, Peres and Ugurcan (Conjecture 6.4). Necessity follows from a
+finite-horizon killed-walk occupation inequality and an exact
+telescoping identity for the weighted diagonal mass of two independent
+positive-axis walks. A translated quadratic potential transfers every
+supercritical wedge to a supercritical ray. Known sufficiency is
+reproved, including the equality cases. We additionally provide a
+source-only Lean 4.33 proof of the two potential criteria in an
+Archimedean ordered-field framework; the translation to physical
+stabilization uses the published Corollary 2.8.
+\end{abstract}
+
+\section*{Main theorem}\label{main-theorem}
+\addcontentsline{toc}{section}{Main theorem}
+
+For real \(0<a\le1\), \(m,k\in\mathbb R\), let \[
+ C_a=\{(x,y)\in\mathbb Z^2:x\ge0,\ |y|\le ax\},\quad
+ s_a=m\mathbf1_{C_a},\qquad r_k(x,y)=kx\mathbf1_{\{x>0,y=0\}}.
+\] With the divisible-sandpile convention of the original paper, \(s_a\)
+stabilizes exactly if \(2ma/(1+a^2)\le1\), and \(r_k\) stabilizes
+exactly if \(k\le1\).
+
+Write \(\Delta v(x,y)=v(x+1,y)+v(x-1,y)+v(x,y+1)+v(x,y-1)-4v(x,y)\). The
+original paper's Corollary 2.8 identifies stabilization with the
+existence of an everywhere finite function \(u\ge0\) satisfying
+\(s+\Delta u\le1\). This is the literal predicate
+\texttt{Levine.SandpileConeGeometry.stable}; its definition does not
+impose any growth assumptions on \(u\).
+
+\section{A killed-walk occupation
+inequality}\label{a-killed-walk-occupation-inequality}
+
+Use the diagonal cone \(D=\{(x,y):x>|y|\}\). Starting at \((1,0)\), take
+a simple symmetric nearest-neighbor random walk and kill it on leaving
+\(D\), at time \(\tau\). From \(\Delta u\le1-s\), stopped finite-horizon
+telescoping gives \[
+ \mathbb E\sum_{t=0}^{T-1}(s(Z_t)-1)\mathbf1_{\{t<\tau\}}\le4u(1,0).
+\] All quantities at finite horizon are finite (finite reachable sets);
+the final term and the values discarded at killing are nonnegative. This
+is proved algebraically in \texttt{potential\_sum} in SandpileOccupation
+and the original cone-geometry theorem \texttt{stable\_occ\_bound}.
+
+Under \(P=x+y,Q=x-y\), each step gives two independent fair signs, with
+both coordinates initially 1. The cone corresponds to both coordinates
+being positive. Hence the killed law factors into independent
+positive-axis killed walk laws.
+
+\section{Exact diagonal mass identity and ray
+explosion}\label{exact-diagonal-mass-identity-and-ray-explosion}
+
+For a one-dimensional walk started at 1, let \(K_t(j)\) be the
+unnormalized number of length-\(t\) paths that stay positive and finish
+at \(j>0\). Reflection gives, for \(k=(t+j-1)/2\) integral, \[
+ K_t(j)=B_t(k)-B_t(k+1),\quad B_t(k)=\binom{t}{k}.
+\] The forbidden parity has zero mass. The allowed \(k\) run from
+\(\lceil t/2\rceil\) to \(t\). In particular the unnormalized total
+survival is \(B_t(\lceil t/2\rceil)\).
+
+For \(t>0\), set \(W_t(k)=\frac{(2k-t)^2+t}{t}B_t(k)^2\). The identity
+\[
+ (2k-t+1)(B_t(k)-B_t(k+1))^2=W_t(k)-W_t(k+1)
+\] follows by substitution of \((k+1)B_t(k+1)=(t-k)B_t(k)\), then
+polynomial expansion. Therefore \[
+ \sum_{j>0}j K_t(j)^2
+ =W_t(\lceil t/2\rceil)\ge B_t(\lceil t/2\rceil)^2.
+\] (The factor is exactly 1 for even \(t\) and \((t+1)/t\) for odd
+\(t\); at \(t=0\) it is 1.) On the diagonal \(P=Q=j\), the original
+coordinate is \(x=j,y=0\). Thus conditionally on survival, the expected
+value of \(x\mathbf1_{y=0}\) is at least 1 at all times.
+
+At even time \(2n\), the one-axis survival probability is
+\(S_n=4^{-n}\binom{2n}n\). It obeys \(S_{n+1}/S_n=(2n+1)/(2n+2)\), and
+\((4n+1)S_n^2\ge1\) by induction, since \[
+ (4n+5)(2n+1)^2-(4n+1)(2n+2)^2=1.
+\] Hence even-time joint survival probabilities \(S_n^2\) have divergent
+sum. For \(k>1\) every time's expected killed reward is nonnegative and
+at even time at least \((k-1)S_n^2\). This contradicts the occupation
+inequality. It proves ray necessity without any limit theorem.
+
+\section{Transfer from a supercritical wedge to a supercritical shifted
+ray}\label{transfer-from-a-supercritical-wedge-to-a-supercritical-shifted-ray}
+
+Define \[
+ \phi_a(x,y)=\frac{(ax-|y|)_+^2}{2(1+a^2)},\qquad c_a=\frac{2a}{1+a^2}.
+\] The scalar inequality \[
+ 0\le(d+q)_+^2+(d-q)_+^2-2d_+^2\le2q^2
+\] is elementary (split at \(d=0,\pm|q|\)). It gives
+\(0\le\Delta\phi_a\le1\) off-axis, and \(\Delta\phi_a\le1\) everywhere
+(on-axis the vertical contribution is nonpositive). On the deep positive
+axis \(ax\ge1\), \(\Delta\phi_a(x,0)=1-c_a x\). The source-paper
+function is the same quadratic; here it is used in the \emph{reverse}
+direction.
+
+Choose integer \(h\) with \(ah\ge1+a\), and take \(H=2h\);
+e.g.~\(h=\lceil(1+a)/a\rceil\). Put \(\psi(x,y)=\phi_a(x-h,y)\). Outside
+\(C_a\), the point and all four neighboring points have zero \(\psi\)
+(one step cannot cross this inset margin), so \(\Delta\psi=0\) there.
+Inside \(C_a\), \(\Delta\psi\le1\). On \(x>H,y=0\), it equals
+\(1-c_a(x-h)\).
+
+For \(m\ge0\), these facts imply at every site \[
+ r_{mc_a}(x-H,y)+m\Delta\psi(x,y)\le s_a(x,y).
+\] Indeed away from the shifted ray the first term is zero; on the
+shifted ray the left side is \(m+mc_a(h-H)\le m\). If \(s_a\)
+stabilizes, add the nonnegative potential \(m\psi\) to a stabilizing
+potential for \(s_a\). The inequality shows this stabilizes the shifted
+ray, and by translation it stabilizes the actual ray. Thus \(mc_a\le1\)
+by Section 2. This gives wedge necessity for the full real slope range,
+without angular asymptotics or a continuum approximation.
+
+\section{Sufficiency}\label{sufficiency}
+
+This direction is already known (source Lemma 6.3). Here is a directly
+checked variant. Let \(\phi_1=(x-|y|)_+^2/4\), denoted \(p\). For all
+\(x>0\), \(\Delta p(x,0)=1-x\); off-axis \(\Delta p\le1\); at the
+nonpositive axis \(\Delta p\le1\). This proves ray sufficiency by using
+\(p\) itself.
+
+For \(0<a\le1\), \(m\ge0\), \(mc_a\le1\), put \[
+ v(x,y)=p(x+h,y)-m\phi_a(x+h,y).
+\] It is nonnegative because \((aX-|Y|)_+\le a(X-|Y|)_+\) and
+\(2ma^2\le1+a^2\). The outward shift \(h\) ensures every source site
+lies in the deep part of both quadratic cones. Off-axis at those sites
+both Laplacians are exactly 1, so \(s_a+\Delta v=1\). On the positive
+shifted axis with \(aX\ge1\), \(\Delta v=1-m-(1-mc_a)X\). Outside the
+source off-axis, \(\Delta\phi_a\ge0\) while \(\Delta p\le1\). For the
+shallow positive axis with \(aX<1\), the source is zero and direct
+evaluation gives \[
+ \Delta v=1-X-\frac{ma^2(1-X^2)}{1+a^2}\le1,
+\] since \(ma/(1+a^2)\le1/2\) and \(aX<1\). If \(X\le0\),
+\(\phi_a(X,y)=0\) and \(\Delta\phi_a\ge0\). All sites are covered.
+Negative \(m\) is already stable. This proves sufficiency and completes
+the theorem.
+
+\section*{Formal verification and
+scope}\label{formal-verification-and-scope}
+\addcontentsline{toc}{section}{Formal verification and scope}
+
+The original owner-supplied Lean 4.19/Mathlib 4.19 packet records the
+original terminal declaration \texttt{fully\_solved} in namespace
+Levine.SandpileWedgeResolution; that exact pinned replay was not rerun
+in the present environment. A separate source-only reconstruction in
+Lean 4.33/Std was strict-compiled and independently kernel-checked in
+nine modules. Its literal endpoint
+\texttt{SandpileResolution.principal\_exact} establishes both potential
+criteria on the actual integer lattice for an arbitrary Archimedean
+ordered field with integer cofinality. All finite path recurrence,
+reflection, summation, parity, potential transfer and divergence
+arguments are included. The fresh source is generic and does not assert
+a replay of the named Mathlib Real instance. The only imported
+mathematical background needed to translate the potential criterion to
+the original divisible sandpile is Corollary 2.8 of the 2016 paper,
+which the paper proves.
+
+Exhaustive priority confirmation remains pending.
+
+\section*{Reference}\label{reference}
+\addcontentsline{toc}{section}{Reference}
+
+Lionel Levine, Mathav Murugan, Yuval Peres, Baris Evren Ugurcan, ``The
+divisible sandpile at critical density,'' Ann. Henri Poincaré 17 (2016),
+1677--1711, \href{https://doi.org/10.1007/s00023-015-0433-x}{DOI
+10.1007/s00023-015-0433-x};
+\href{https://arxiv.org/abs/1501.07258}{arXiv:1501.07258}. The exact
+conjecture and prior sufficiency are in Section 6, p.21 in the author's
+preprint.
+
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

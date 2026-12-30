@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Nonclosed Maximal Set of Triangular Sandpile Matrices}
+\author{Sai Suhas Rangineeni}
+\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Nonclosed Maximal Set of Triangular Sandpile Matrices}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an explicit integer superharmonic representative for each odd integer $m\ge3$ on the triangular lattice, with quadratic part $(3/2+1/(2m))ij$. Its periodic height pattern forces every nonempty lowerable set to contain a full arithmetic cross. A finite-slope argument then gives maximality in the closed integer-superharmonic matrix set. The integer stencil, burning argument and common-budget obstruction have all-$m$ Lean formalizations; the real compactness, slope-polytope and torus topology steps are written proofs. We then exhibit an integer stable representative for a matrix strictly dominating their limit. Thus the set of maximal matrices is not closed. This does not resolve the distinct question of existence of a nonisolated maximal point.
+\end{abstract}
+
+\section{Statement and context}
+
+Identify the triangular lattice with $\Z^2$ in the coordinate basis of unit vectors making an angle of $120^\circ$. Write
+\[
+ V=\{\pm e_1,\pm e_2,\pm(e_1+e_2)\},\quad
+ \Delta f(x)=\sum_{v\in V}(f(x+v)-f(x)),\quad
+ Q_P(x)=\tfrac12 x^\mathsf{T}P x.
+\]
+For symmetric real $2\times2$ matrices set
+\[
+ \Gamma=\{P:\exists f:\Z^2\to\Z,\ f\ge Q_P,\ \Delta f\le5\},\qquad
+ \mathcal C=\overline\Gamma.
+\]
+The matrix order is positive semidefinite order. A maximal point is one that has no distinct dominator in $\mathcal C$. Levine, Pegden and Smart asked about the structure of this set for the triangular graph in \cite[Problem 1]{LPS1}; the square graph has a substantially richer established Apollonian description \cite{LPS2}. Aliev--Kalinin established triangular sandpile convergence under rescaling \cite{AK}, distinct from classifying the maximal matrix set. The explicit subfamily below requires no square-tile or general Apollonian induction.
+
+\begin{theorem}
+For every odd integer $m\ge3$ the matrix
+\[
+ P_m=\frac{3m+1}{2m}\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+belongs to $\Gamma$ and is maximal in $\mathcal C$. The limiting matrix $P_\infty=\tfrac32\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ is not maximal in $\mathcal C$. In particular the set of maximal points is infinite and not closed.
+\end{theorem}
+
+The family accumulates at $\frac32\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The limit is strictly dominated in $\mathcal C$. This is not an example of a nonisolated maximal point and does not disprove the proposed description using isolated peaks.
+
+\section{An integer representative and its exact height}
+
+Write $i=mq+x$, $j=mp+y$, with $p,q\in\Z$ and $0\le x,y<m$. Define
+\[
+ H(i,j)=mpq+px+qy+\min(x,y),\qquad
+ O(i,j)=ij+\left\lceil\frac{ij+H(i,j)}2\right\rceil .
+\]
+For all integers $a,b$,
+\[
+ H(i+ma,j+mb)-H(i,j)=bi+aj+mab.
+\]
+Put $c=(3m+1)/2$, an integer. The identity for $H$, oddness of $m$, and $\lceil(n+2h)/2\rceil=\lceil n/2\rceil+h$ for integers give
+\[
+ O(i+ma,j+mb)-O(i,j)=c(bi+aj+mab).
+ \tag{1}
+\]
+Thus $O-Q_{P_m}$ is periodic modulo $m\Z^2$, and bounded. The same shift identity shows that $\Delta O$ is periodic.
+
+\begin{lemma}
+With $x=i\bmod m$, $y=j\bmod m$, the exact height $h(i,j)=\Delta O(i,j)$ is
+\[
+ \begin{cases}
+ 4&x=y=0,\\
+ 5&\text{exactly one of }x,y\text{ is }0,\\
+ 3&x=y>0,\\
+ 0&x,y>0,\ x\ne y,\ \min(x,y)\text{ odd},\ \max(x,y)\text{ even},\\
+ 4&\text{otherwise}.
+ \end{cases}
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+It suffices to calculate on the closed face $0\le i,j\le m$ and on its lower and left edges; the formula is invariant under coordinate exchange. On the closed face $H(i,j)=\min(i,j)$. There
+\[
+ 2O(i,j)=3ij+\min(i,j)+\epsilon(i,j),\qquad
+ \epsilon(i,j)=(ij+\min(i,j))\bmod 2.
+\]
+For $i<j$ the seven stencil points have first coordinate at most the second, so $\min$ is affine across the stencil; $\epsilon(i,j)=i(j+1)\bmod2$ there. A parity check shows that $\Delta\epsilon=-6$ when $i$ is odd and $j$ even, and $2$ otherwise: the exceptional parity class has all six neighbors outside itself, and every other class has precisely two neighbors in it. Since $\Delta(ij)=2$, this gives the stated heights $0,4$. Exchange coordinates for $i>j$. At an interior diagonal point the Laplacian of $\min$ is $-2$ and that of $\epsilon$ is $2$ (two neighboring exceptional-class points and central parity zero), yielding height $3$.
+
+For $i=0,\ 1\le j<m$, one has $H(0,j)=H(0,j\pm1)=0$, $H(1,j)=H(1,j+1)=1$ and $H(-1,j)=H(-1,j-1)=0$. The last two identities follow from the shift for $H$; they also hold when $j-1=0$. Substituting these into the four remaining neighbor values gives
+\[
+ \Delta O(0,j)=
+ [j+\lceil(j+1)/2\rceil]+[-j+\lceil-j/2\rceil]
+ +[j+1+\lceil(j+2)/2\rceil]
+ +[1-j+\lceil(1-j)/2\rceil]=5.
+\]
+At $(0,0)$ the axial neighbors have $O=0$, while $O(1,1)=O(-1,-1)=2$, the latter using $H(-1,-1)=1$. This gives height $4$ and completes the table.
+\end{proof}
+
+In particular $\Delta O\le5$. Adding an integer constant to $O$ makes it at least $Q_{P_m}$, proving membership in $\Gamma$.
+
+\section{The global burning rule}
+
+Say that a set $S\subseteq\Z^2$ obeys the rule if, for every $z\in S$,
+\[
+ h(z)+\#\{v\in V:z+v\notin S\}\le5. \tag{3}
+\]
+In particular a set on which $O$ can be decreased by one while remaining stable satisfies (3).
+
+\begin{lemma}
+Every nonempty $S$ satisfying (3) contains, for some $a,b\in\Z$, all four rays
+\[
+ (ma\pm mn,mb),\qquad (ma,mb\pm mn),\qquad n=0,1,2,\ldots.
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Call the sites with at least one coordinate divisible by $m$ grid sites, and those with both coordinates divisible by $m$ junctions. At a height-five site every neighbor must belong to $S$. Thus a grid site other than a junction forces the whole arm between two junctions, and both endpoints.
+
+At a junction translate it to $(0,0)$. Its four axial neighbors pair into $(1,0),(0,-1)$ and $(-1,0),(0,1)$. Each pair is joined by a diagonal nearest step and consists of height-five sites; hence each pair is either fully present or fully absent. Height four allows at most one missing neighbor, so both pairs are present. All four neighboring junctions then belong to $S$. Iteration yields (4) as soon as $S$ meets the grid.
+
+It remains to exclude a nonempty set missing the grid. Translate any open face to $0<i,j<m$; its boundary is absent. First consider the part $i<j$. Eliminate the height-four sites by increasing column $i$. For odd $i$, both left neighbors $(i-1,j)$ and $(i-1,j-1)$ are height four or absent boundary (the smaller coordinate is even); both have already been eliminated. For even $i$, all sites above the diagonal in this column are height four. Eliminate them in decreasing order of $j$, using the already absent upper neighbor $(i,j+1)$ and whichever left neighbor has odd larger coordinate (one of $j,j-1$ is odd); that left neighbor is height four or on the boundary. In either case two missing neighbors contradict (3) at height four. Swapping the coordinates eliminates all height-four interior sites below the diagonal.
+
+Next eliminate $(i,i)$ in increasing $i$. If $i$ is odd, the lower two axial neighbors $(i-1,i),(i,i-1)$ are absent by the previous elimination or the boundary. If $i$ is even, the upper two axial neighbors $(i+1,i),(i,i+1)$ are absent for the same reason. The preceding diagonal site is already absent. These three missing neighbors contradict (3) at height three.
+
+The remaining possible sites have height zero. In each such site the smaller coordinate is odd and the larger even. Its six neighbors are either on the absent boundary or fail this property (for the diagonal steps the order is unchanged and both parities reverse). Hence none has an occupied neighbor, giving six missing neighbors and again contradicting (3). All faces are empty. 
+\end{proof}
+
+\section{Finite slopes and maximality in the closure}
+
+We supply the real slope argument, rather than infer maximality from existence of a periodic stable representative. Call $p\in\R^2$ feasible at $P$ if some integer $U$ satisfies $\Delta U\le5$ and $U(x)\ge Q_P(x)+p\cdot x-C$ for some finite $C$.
+
+\begin{lemma}
+Every $P\in\mathcal C$ has a feasible slope.
+\end{lemma}
+\begin{proof}
+Choose $P_k\in\Gamma$ tending to $P$ and integer stable $U_k\ge Q_{P_k}$. Pick $x_k$ where $U_k-Q_{P_k}$ is within $1/k$ of its global infimum. Translate by $x_k$, subtract the value at $x_k$ and an integer affine slope so that the residual slopes $p_k=P_kx_k-\ell_k$ belong to $[0,1)^2$. The resulting integer functions $W_k$ have $W_k(0)=0$, $\Delta W_k\le5$ and
+\[
+ W_k(x)\ge Q_{P_k}(x)+p_k\cdot x-1/k.
+\]
+This supplies a uniform lower bound at each fixed site. An upper bound propagates from the origin to every fixed graph distance: at a bounded site the sum of the six neighboring values is bounded by six times its value plus five, and each of the other five neighbors has a uniform lower bound. Thus each fixed site has only finitely many possible integer values. Pass to convergent slopes and a diagonal subsequence of locally constant functions. Their limit is integer, stable, and majorizes $Q_P+p\cdot x$.
+\end{proof}
+
+We now fix $P=P_m$ and $\Lambda=m\Z^2$. Representatives $x_i$ of the finite torus $\Z^2/\Lambda$ are fixed. For a directed step $v$ sending residue $i$ to $j$, let
+\[
+ d_{iv}(p)=Q_P(v)+(Px_i+p)\cdot v.
+\]
+Notice that $P\Lambda\subseteq\Z^2$. A feasible slope $p$ has a witness $U$ as above; set
+\[
+ r_i=\inf_{x\equiv x_i}\{U(x)-Q_P(x)-p\cdot x\}.
+\]
+These infima are finite; subtract a common constant so $r_0=0$.
+
+\begin{lemma}
+For each feasible slope there is an integer budget array $b_{iv}$ with
+\[
+ d_{iv}(p)+r_j-r_i\le b_{iv},\qquad \sum_{v\in V}b_{iv}\le5.
+ \tag{5}
+\]
+Conversely, any such budget with some $r_i$ produces a stable representative
+\[
+ W(x)=\lceil Q_P(x)+p\cdot x+r_{\bar x}\rceil.
+ \tag{6}
+\]
+All representatives using the same budgets have common upper bounds on their individual directed increments.
+\end{lemma}
+\begin{proof}
+Take $b_{iv}=\lceil d_{iv}(p)+r_j-r_i\rceil$. At points $x$ of residue $i$ whose gaps approach $r_i$, the directed integer increment of $U$ is bounded below by $d_{iv}(p)+r_j-r_i+(P(x-x_i))\cdot v-o(1)$. The last displayed correction is integral. For all sufficiently small errors the ceilings of the six fixed quantities do not change (also when they are integers). Summing the six lower bounds, the corrections cancel since $\sum_{v\in V}v=0$. Stability gives the row budget. Conversely, use $\lceil t+s\rceil-\lceil t\rceil\le\lceil s\rceil$ in (6) to bound each directed increment by $b_{iv}+(P(x-x_i))\cdot v$. Their sum is at most five, independently of $p$ and $r$.
+\end{proof}
+
+For slopes in a bounded box, only finitely many budget arrays are required. Indeed summing the first inequalities in (5) bounds the torus Laplacian of $r$ above by $5-\Delta Q_P$, a fixed constant. Its sum over residues is zero, giving a bound below too. On the finite connected quotient, the Laplacian has kernel consisting only of constants (by its maximum principle); its inverse on pinned potentials is bounded on the mean-zero range. Therefore $r_0=0$ gives a uniform bound on all $r_i$. The particular ceiling budgets above are bounded integers.
+
+For a fixed array of budgets with row sums at most five, the feasible slopes form a compact convex polygon, possibly empty or lower-dimensional. The difference constraints for $r$ are feasible precisely when every directed cycle has nonnegative sum of $b_{iv}-d_{iv}(p)$. Necessity is by telescoping; sufficiency follows by defining $r_i$ as shortest-path distances from a fixed residue, since negative cycles are absent and all vertices are reachable. It suffices to check simple cycles, a finite list. Cycles representing $\pm me_1,\pm me_2$ bound both slope coordinates. The polygon is therefore cut out by finitely many affine inequalities and is bounded.
+
+\begin{lemma}
+At any vertex $p$ of a nonempty such polygon, both $mp_1$ and $mp_2$ are integers.
+\end{lemma}
+\begin{proof}
+The coefficient vector of a cycle inequality is its net displacement, up to sign. At a vertex the displacement vectors of tight inequalities span $\R^2$, including when the polygon is lower-dimensional; otherwise a small displacement along a direction orthogonal to all the active vectors preserves all inequalities in both signs, contradicting the vertex property. Choose two tight simple cycles with independent displacement vectors.
+
+Take a feasible $r$ at $p$. Along each tight cycle, every edge inequality is an equality, because the edge slacks are nonnegative and sum to zero. Consequently $Q_P(x)+p\cdot x+r_{\bar x}$ has integral directed differences on lifts of these edges, including reversed traversals.
+
+The quotient triangular graph is embedded in the torus $\R^2/\Lambda$. The two cycles have nonzero algebraic intersection number, since their homology classes have independent displacement vectors. In particular they meet and their union is a connected graph. A small regular neighborhood retracts onto this union. The restriction of the torus intersection pairing to it is nonzero, so this orientable subsurface has positive genus, necessarily one. It contains two curves with intersection number one; their ambient homology classes form an integral basis of the torus homology (their determinant is $\pm1$). Retracting these curves gives walks in the tight-edge graph. Hence integral directed differences telescope along graph walks whose net lifted displacements include any chosen basis of $\Lambda$, in particular $me_1,me_2$ (compose and reverse walks as needed, joining basepoints in the connected graph). For a period $z$ the resulting integral change is
+\[
+ Q_P(z)+p\cdot z+(Px)\cdot z.
+\]
+The last term is integral because $P\Lambda\subseteq\Z^2$. Since $Q_P(me_1)=Q_P(me_2)=0$, the asserted congruences follow.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose a distinct $P'\in\mathcal C$ dominates $P=P_m$. The set $\Gamma$ is downward closed, and so is its closure: subtract the same positive semidefinite matrix along an approximating sequence. Thus $P+ww^\mathsf{T}\in\mathcal C$ for some $w\ne0$. By the compactness lemma there is a feasible slope $p_0$ at $P+ww^\mathsf{T}$. Completing the square shows that $p_0+tw$ is feasible at $P$ for every real $t$, since
+\[
+ Q_{P+ww^\mathsf T}(x)+p_0\cdot x
+ \ge Q_P(x)+(p_0+tw)\cdot x-t^2/2.
+\]
+
+In a bounded nontrivial subsegment of this line some one of the finitely many budget polygons contains at least two distinct points. This polygon is nontrivial, and has a vertex $p$ and another point $p+v$, $v\ne0$. Both have representatives (6) with the same budgets. The preceding lemma gives $p\in m^{-1}\Z^2$. Because $c=(3m+1)/2$ and $\gcd(c,m)=1$, the additive group $\Z^2+P\Z^2$ is exactly $m^{-1}\Z^2$. Translate both representatives by a common lattice vector, and add the same integer linear function, to make their slopes $0$ and $v$. Such operations preserve stability and preserve the common increment bounds, with a common additive correction to the six directional bounds that sums to zero.
+
+Write the translated representatives as $W_1,W_2$. Their pointwise maximum $F$ is integer and stable: each of the two functions satisfies the same upper bound for each directed increment, and this inequality is preserved by taking a maximum. The six upper bounds at each site sum to at most five. Since $O-Q_P$ is bounded periodic and the remainder in each rounded representative is bounded, there is a finite $M$ such that
+\[
+ \left|F(x)-O(x)-\max(0,v\cdot x)\right|\le M
+ \quad\text{for all }x\in\Z^2.
+\]
+The integer gap $F-O$ is bounded below, so attains a global minimum $C$. Its minimizer set $S$ is nonempty and contained in the half-plane $v\cdot x\le C+M$. At any of its points, each neighbor outside $S$ increases $F-O$ by at least one. Therefore $\Delta F\le5$ implies (3) for $S$. The preceding burning lemma forces (4); no full arithmetic cross is contained in a half-plane with nonzero normal. This contradiction gives maximality.
+\end{proof}
+
+\section{The limit is strictly dominated}
+Let $i=4q+r$ with $0\le r<4$, and define the integer sequences
+\[
+ f_i=2q^2+q(r-3)-\mathbf1_{\{r\ge2\}},\quad
+ h_i=\begin{cases}-1&r=1,\\1&r=3,\\0&r=0,2,\end{cases}
+ \qquad g_i=f_i+\frac{3i+h_i}{2}.
+\]
+The latter is integer because $h_i\equiv i\pmod2$. The second differences $t_i=f_{i+1}+f_{i-1}-2f_i$ have values $1,-1,1,0$ in the four residue classes. Define
+\[
+ U(i,2k)=3ik+f_i,\qquad U(i,2k+1)=3ik+g_i.
+\]
+Direct substitution at even and odd $j$, respectively, gives
+\[
+ \begin{aligned}
+ \Delta U(i,2k)&=2t_i+3+(h_{i+1}+h_{i-1})/2+h_i,\\
+ \Delta U(i,2k+1)&=2t_i+3+(h_{i+1}+h_{i-1})/2-3h_i .
+ \end{aligned}
+\]
+The condition that both are at most five is therefore
+\[
+ 2t_i+(h_{i+1}+h_{i-1})/2+\max(h_i,-3h_i)\le2.
+\]
+For the four residues the left side is $2,1,2,1$. Hence $U$ is globally integer stable. Also
+\[
+ f_i=i^2/8-3i/4+O(1),\qquad
+ U(i,j)=\tfrac32 ij+i^2/8-3i/4+O(1),
+\]
+with bounded periodic remainder. This corresponds to the matrix
+\[
+ P^\sharp=P_\infty+\begin{pmatrix}1/4&0\\0&0\end{pmatrix}.
+\]
+For every $\eta>0$, $U-Q_{P^\sharp-\eta I}$ is bounded below, because the positive quadratic $\eta |x|^2/2$ absorbs the linear term. Adding an integer constant proves $P^\sharp-\eta I\in\Gamma$, and hence $P^\sharp\in\mathcal C$. It dominates $P_\infty$ strictly. Since $P_m\in\mathcal C$ tend to $P_\infty\in\mathcal C$, the maximal set is not closed. This finishes the theorem.
+
+\section{Formal verification and scope}
+The fresh Lean 4.33.0 files import only \texttt{Std} and their preceding local modules. In \texttt{TriangularPeaks.lean}, \texttt{O\_shift}, \texttt{height\_exact}, and \texttt{global\_stable} establish the all-odd-$m$ integer construction and the six-neighbor stencil table, including the axes and junctions. \texttt{TriangularBurn.lean} proves \texttt{lowerable\_rule}, \texttt{cross\_arms}, and \texttt{junction\_step}. \texttt{TriangularFace.lean} proves the full face elimination and translation argument, culminating in \texttt{full\_cross}. \texttt{TriangularMax.lean} establishes integer minimum existence, the local minimum rule, the common-budget maximum argument, and the exact global obstruction \texttt{no\_budget\_pair} (also \texttt{no\_escaping\_stable}). These statements involve actual functions on the infinite integer lattice, not just a bounded sample of periods. Finally \texttt{TriangularLimit.lean} establishes the explicit dominator's exact translation identity \texttt{U\_shift} and all-lattice stability \texttt{global\_stable}. Their local strict Lean compilation and axiom reports use only standard axioms.
+
+The real matrix membership from bounded periodicity, compactness of feasible slopes, real finite-polytope geometry, torus homology, and the final translation of real slopes to the checked integer obstruction are written arguments, not Lean-formalized real geometry. The broader all-circle directional tile induction and the nonisolated maximal limit of the earlier manuscript are excluded. The present family exhibits nonclosedness of the maximal set, not a classification of all points, and does not by itself answer the distinct isolated-peak closure question in \cite{LPS1}. Historical priority of the explicit family is not asserted.
+
+\begin{thebibliography}{9}
+\bibitem{LPS1} L. Levine, W. Pegden, and C. K. Smart, \emph{Apollonian structure in the Abelian sandpile}, arXiv:1208.4839, Problem 1.
+\bibitem{LPS2} L. Levine, W. Pegden, and C. K. Smart, \emph{The Apollonian structure of integer superharmonic matrices}, arXiv:1309.3267v4.
+\bibitem{AK} A. A. Aliev and N. S. Kalinin, \emph{Convergence of a sandpile on a triangular lattice under rescaling}, Sb. Math. 214 (2023), 1651--1673.
+\end{thebibliography}
+
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}
+

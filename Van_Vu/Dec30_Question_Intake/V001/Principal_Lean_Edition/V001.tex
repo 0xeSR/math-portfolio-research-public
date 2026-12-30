@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\author{Sai Suhas Rangineeni}\date{30 December 2026}
+\title{\textbf{An obstruction to anti-concentration on a partially prescribed grid}\\[0.3em]\large Principal formal edition}
+\begin{document}\maketitle
+\begin{abstract}
+We give a counterexample to removing the coefficient-difference hypothesis from the partially prescribed-grid window bound in Do, Nguyen, Phan, Tran and Vu, Theorem 2.6. Centered unit weights and scores in $[0,1]$, with half of the grid prescribed, can yield a zero-centered window of radius $1/n$ with probability at least $1/2$. The principal obstruction is formalized on the full finite symmetric group in Lean. This edition confines its claim to the formal counterexample.
+\end{abstract}
+\section{Exact principal statement}
+Let $S_\pi=\sum_{i=1}^{n}w_i v_{\pi(i)}$ for a uniformly random permutation. Restrict weights by $\sum_i w_i=0$ and $\sum_i w_i^2=1$; prescribe $v_i=i/n$ at at least half of the positions and require $v_i\in[0,1]$ everywhere.
+\begin{theorem}
+For every real $C$ and integer $N$, there exist $n\geq N$ and vectors satisfying these constraints such that $\Pr(|S_\pi|\le 1/n)>C/n$.
+\end{theorem}
+\begin{proof}
+Choose $n=4m$ for a positive integer $m>\max(N,|C|+1)$. Fix $k\in [n]$ and choose
+\[w_i=\frac{n\mathbf{1}_{i=k}-1}{\sqrt{n(n-1)}}.\]
+The sum is zero and the squared norm is one. Let $M=\{m+1,\ldots,3m\}$, $I=[n]\setminus M$ and $c=(n+1)/(2n)$. Define $v_i=c$ on $M$ and $v_i=i/n$ on $I$. Reflection gives $v_i+v_{n+1-i}=2c$, so $\sum_i v_i=nc$. For each permutation, direct substitution gives
+\[S_\pi=\frac{n v_{\pi(k)}-\sum_i v_i}{\sqrt{n(n-1)}}.\]
+The event $\pi(k)\in M$ forces $S_\pi=0$. The permutation image of a fixed index is uniform on $[n]$, so this event has probability exactly $1/2$. Therefore the window probability is at least $1/2>C/n$.
+\end{proof}
+Theorem 2.6 in the cited paper has the coefficient-difference hypothesis; Section 12.1 asks whether it can be omitted. The bounded scores above are permitted when that condition is removed. The example does not address the fully prescribed grid or the additional hypotheses of finer window theorems.
+\section{Exact formal coverage}
+The accompanying source defines the uniform probability by summing indicators over \texttt{Equiv.Perm (Fin n)} and division by its cardinality, requires actual prescribed grid coordinates, normalization and bounded scores, and proves \texttt{PartialGrid.counterexamples}. The lower bound is \texttt{PartialGrid.probabilityLower}. The original Lean 4.37 source hash matches the supplied replay; the exact same source was freshly compiled with trust zero and independently replayed by the kernel checker on Lean 4.34.1, Mathlib commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}. All twelve reports contain only standard axioms. Strictly increasing refinements, logarithmic-support bounds and other extensions in the broader private draft are not asserted here.
+\section*{Reference}
+V. H. Do, H. H. Nguyen, K. H. Phan, T. Tran and V. H. Vu, \emph{The anti-concentration phenomenon with respect to random permutations}, arXiv:2512.21779v2, Theorem 2.6 and Section 12.1. \url{https://arxiv.org/abs/2512.21779}.
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here. Historical priority and external mathematical review remain unconfirmed.
+\end{document}

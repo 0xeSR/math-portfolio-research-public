@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\title{Exponential smoothed lower bound for classical Lemke--Howson\\
+under Gaussian payoff perturbations}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026 --- reconstructed historical proof 171}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recover the proof that classical Lemke--Howson has an exponential
+expected pivot lower bound under independent Gaussian payoff perturbations,
+including adaptive choice of the best initial label. The deterministic
+centers are strictly positive and have combined Frobenius norm at most one;
+the absolute and relative noise scales are inverse polynomial. The surviving
+45-module geometric construction is integrated with a newly checked
+literal minimum-ratio pivot, unique ordinary complementary-label transition,
+and actual classical nonterminating trace. This is a reconstruction of the
+previously reported source result, not the missing original manuscript bytes
+or a new numbered resolution.
+\end{abstract}
+
+\section{Exact source and model}
+Spielman and Teng~\cite{survey}, P15, p.\ 51, Open Question~1,
+ask if the classical Lemke--Howson algorithm for finding a
+two-player Nash equilibrium has polynomial smoothed complexity under
+Gaussian perturbations. In Definition~1.9, the target has the form
+$c n^{k_1}\sigma^{-k_2}$ for fixed constants. The different
+Definition~1.10 is not asserted here.
+
+For each integer $r\ge0$ put $d=8(r+1)$. The historical construction
+gives two real $d$-by-$d$ payoff matrices with combined deterministic
+Frobenius norm at most one. There are $2d^2$ independent Gaussian
+perturbation coordinates and
+\[
+  \sigma_{\rm abs}
+  =\frac{1}{3200(2d^2+1)^2(d+1)}.
+\]
+The relative perturbation parameter
+$\sigma_{\rm rel}=\sigma_{\rm abs}/\|\bar D\|_F$, where $\bar D$ denotes
+the pair of deterministic payoff arrays, is bounded below by
+$\sigma_{\rm abs}$ and above by
+$1/(800(2d^2+1)(d+1))$.
+Thus both choices are inverse-polynomial scales; neither requires
+exponentially small noise.
+
+\begin{theorem}[Actual classical pivot lower bound]
+Let $g$ denote the payoff perturbation vector with independent
+centered Gaussian coordinates of variance $\sigma_{\rm abs}^2$.
+On the event that each entry lies within the source's
+positive good radius, the perturbed payoff matrices are positive.
+Starting at the actual artificial zero pair, for each of the $2d$
+initial labels the classical minimum-ratio rule executes a nonterminating
+prefix of at least
+\[
+ L_r=10(2^{r+1}-1)
+\]
+steps. Every step has the full actual feasible line segment after
+dropping one active row, and the next step follows the mate of
+the entering label, avoiding the missing label.
+Let $F_r(g)$ be the infimum over initial labels of the supremum
+of the lengths of these ordinary classical prefixes, with empty supremum
+zero. Then
+\[
+ \int^- F_r(g)\,d\mu_r(g)\ \geq\ \tfrac34 L_r .
+\]
+The measure $\mu_r$ is the actual independent-coordinate isotropic
+Gaussian law, not a distribution on pivot traces.
+\end{theorem}
+
+\section{Geometric construction and Gaussian transfer}
+The finite labeled network begins with a polygonal wire gadget.
+The source operations close, plug and concatenate the wires.
+The recurrence
+\[
+ T_0=10,\qquad T_{r+1}=2T_r+10
+\]
+gives $T_r=L_r$; the modules \texttt{SpielmanLHPolygonPlug} and
+\texttt{SpielmanLHPolygonAllLabels} prove the recurrence,
+valid wire paths and the all-initial-label property. The actual activity
+and initial label bookkeeping appear in
+\begin{quote}\small\texttt{SpielmanLHPolygonLabelsFinal}\end{quote}
+
+The next stage realizes this labeled network in a family of
+perturbed product polyhedra. The archive constructs feasible vertices
+with the prescribed activity and labels, transfers the associated
+edge segments to positive payoff matrices and normalizes them.
+For a step with starting vertex $x$ and next vertex $y$, an
+active row indexed by $d_0$ is omitted; the source proves the
+actual equivalence
+\[
+ \left\{z: C z\le b,\ C_i z=b_i\ (i
+  \text{ retained active})\right\}
+   =\{x+\tau(y-x):0\le\tau\le1\}.
+\]
+The other player's vertex is unchanged. This is not merely an
+existential path with arbitrary combinatorial edges: it uses the
+actual inequalities, specified dropped and entering labels, and
+all points of the corresponding feasible geometric segment.
+The path recurrence then alternately follows the mate of the
+entering label, maintaining validity and excluding the missing label.
+The endpoint \texttt{actual\_normalized\_all\_labels} in
+\texttt{SpielmanLHPolygonNormalizedPaths.lean} states precisely
+that positive actual payoffs, actual zero start, and these
+certified prefixes are available for every initial label.
+
+The Gaussian step needs no independence assumption on pivot outcomes.
+If $K=2d^2$ and $\rho$ is the good radius, the archive chooses
+$\sigma_{\rm abs}=\rho/(2(K+1))$. Since
+$\E\|g\|^2=K\sigma_{\rm abs}^2$, Markov's inequality gives
+\[
+ \mathbb{P}(\|g\|>\rho)\le\frac{K}{4(K+1)^2}\le\frac14 .
+\]
+Thus the entrywise good-radius event contains the Euclidean ball
+of radius $\rho$ and has probability at least $3/4$.
+The deterministic all-label lower bound applies on that event;
+monotonicity of the lower integral gives
+$\int^- F_r\,d\mu_r\ge(3/4)L_r$.
+
+Squared center-norm normalization, the number of payoff coordinates,
+and the exact absolute and relative scales are proved in
+\texttt{SpielmanLHScaleAudit.lean}. Since $d=8(r+1)$ and
+$\sigma^{-1}$ is polynomial in $d$, the lower bound is exponential
+rather than polynomial in the dimensional and perturbation parameters.
+
+\section{Literal numerical pivot and classical execution}
+The actual constraints on one player's best-response polytope are
+$Cz\le b$, with zero-coordinate constraints given by $-z_i\le0$ and
+actual payoff rows bounded above by one. The complementary labels are
+identified bijectively with each player's rows. Axis labels coincide
+with that player's initial zero-coordinate labels; payoff labels coincide
+with the opponent's coordinate labels. This uses the actual square
+payoff row permutation, not an assumption about the finite network.
+
+Let $x$ be a visited vertex, $d$ its dropped tight row, $y$ the next
+vertex, and $a$ the formerly slack entering row. The source transfer
+verifies all actual inequalities at both vertices, and the exact swap
+of tight rows:
+\[
+ T(y)=(T(x)\setminus\{d\})\cup\{a\},\qquad
+ C_dx=b_d>C_dy,\quad C_ax<b_a=C_ay.
+\]
+The entire feasible intersection retaining all rows in
+$T(x)\setminus\{d\}$ is the segment $[x,y]$. In the direction $w=y-x$,
+\[
+ C_dw<0,\quad C_aw>0,\quad C_iw=0\quad(i\in T(x)\setminus\{d\}).
+\]
+For any row $j$ with $C_jw>0$, feasibility at $y=x+w$ implies
+\[
+ \frac{b_j-C_jx}{C_jw}\ge1,
+ \qquad \frac{b_a-C_ax}{C_aw}=1.
+\]
+The minimum ratio is one; if another such row tied it, it would be
+newly tight at $y$, contradicting the exact swap. This is the ordinary
+minimum-ratio rule, with direction scaled by the pivot length. Moreover,
+if a numerical ratio implementation uses another positive parameterization
+and reaches any feasible point $z$ retaining the old rows and acquiring a
+previously slack row $j$, then $z=x+t(y-x)$ with $0\le t\le1$.
+The new row is strict at $x$ and nonviolated at $y$, so it can become tight
+only at $t=1$. Hence $z=y$ and $j=a$. The endpoint is unique without a
+choice of simplex direction or tie-breaking convention.
+
+The proof defines \texttt{ClassicalPivot} on the actual pair of real arrays,
+side and dropped/entering labels using these numerical properties. It does
+not reference the finite network. The new theorem
+\texttt{normalized\_to\_classical} transfers every geometric certificate
+into this relation, and \texttt{classical\_pivot\_unique} proves that the
+next actual pair and label are unique. The theorem
+\texttt{classical\_mate\_label} shows that the combinatorial mate is precisely
+the opposite-player row of the same actual complementary label. The
+inductive \texttt{ClassicalPrefix} trace begins at the actual artificial
+zero pair, starts with the chosen coordinate label, follows the unique
+minimum-ratio pivot and drops the opposite copy of the entering label at
+the next step. Every trace step certifies that the original missing label
+has not returned. Thus the classical termination rule cannot have stopped
+before the certified length; this is not a custom pivot rule.
+
+The deterministic recurrence \texttt{actualClassicalRun} additionally
+chooses the unique numerically certified next actual state; each
+\texttt{ClassicalPrefix} transfers to its successful execution for the
+specified number of steps. It is defined independently of the finite
+network and returns no state on a return of the missing label or outside
+the certified nondegenerate domain. On the good event, all visited pivots
+are in that domain, and arbitrary conventional minimum-ratio exits agree.
+The number of these nonterminating pivots is a lower bound on the actual
+classical runtime. Its minimum over ordinary initial labels is still at
+least $L_r$ on the good Gaussian ball. The lower integral bound proved
+by monotonicity applies to every ordinary measurable runtime dominating
+the trace; no separate measurability assumption on the supremum statistic
+is required.
+
+\section{Excluding polynomial smoothed complexity}
+Writing $s=r+1$ and $d=8s$, the absolute inverse noise scale is
+$3200(128s^2+1)^2(8s+1)\le3200\cdot129^2\cdot9s^5$ for $s\ge1$.
+Since $\sigma_{\rm rel}\ge\sigma_{\rm abs}$, its inverse is no greater.
+The count lower bound is $\tfrac34\cdot10(2^s-1)$, which eventually exceeds
+any fixed $c d^{k_1}\sigma^{-k_2}$; the latter is polynomial in $s$ for
+fixed nonnegative exponents. This gives a negative answer to the exact
+Definition~1.9 source question, for classical Lemke--Howson even with
+best initial label. No conclusion about all Nash algorithms, other pivot
+rules, or Definition~1.10 is asserted.
+
+Known prior results include Savani and von Stengel's worst-case
+exponential construction~\cite{svs}, and Chen, Deng and Teng's
+conditional exclusion of smoothed polynomial-time Nash algorithms
+unless PPAD is contained in RP~\cite{cdt}. The result here is an explicit
+unconditional Gaussian-stable construction. The archival prior-art screen
+did not identify another full exact match; worldwide novelty remains
+subject to independent review.
+
+\section{Reproduction}
+Recovered package: \texttt{lh171-restored-full-replay.zip}
+from the original nested master archive. Its source SHA-256 is
+\begin{center}\small
+\texttt{6d59b8f42c218f3efec97dba19786ebec}\\
+\texttt{8c45a6702e414230fa16652c4151e8d}.
+\end{center}
+The archived verification record reports 45 successful source replays.
+The original 45 modules were freshly replayed from source in the recovery
+workspace, and the new classical linkage modules were then checked with
+only this fresh build and pinned Mathlib dependencies. Key theorem
+identifiers are listed below.
+\begin{quote}\small\ttfamily
+classical\_minimum\_ratio\par
+classical\_any\_feasible\_exit\par
+classical\_arbitrary\_ratio\_exit\par
+classical\_pivot\_unique\par
+actual\_classical\_all\_labels\par
+actual\_classical\_gaussian\_best\_label\_lower\par
+actual\_classical\_run\_gaussian\_lower\par
+sigma\_exact\_scale\par
+relativeSigma\_bounds
+\end{quote}
+The reconstruction retains the original ZIP bytes and both historical and
+current source-replay logs. See the verification file for exact module count,
+axioms, source hashes and provenance. The new TeX and PDF are not restored
+bytes of the missing latest packet; no additional historical count is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{survey} D. A. Spielman and S.-H. Teng,
+\emph{Smoothed Analysis of Algorithms and Heuristics: Progress and Open Questions},
+Foundations of Computational Mathematics, Santander 2005,
+Cambridge University Press, 2006, p.\ 51.
+\href{https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf\#page=51}{Author copy}.
+\bibitem{svs} R. Savani and B. von Stengel,
+Hard-to-Solve Bimatrix Games, Econometrica 74 (2006), 397--429.
+\bibitem{cdt} X. Chen, X. Deng and S.-H. Teng,
+Computing Nash Equilibria: Approximation and Smoothed Complexity,
+\href{https://arxiv.org/abs/cs/0602043}{arXiv:cs/0602043}.
+\end{thebibliography}
+\paragraph{Disclosure.} AI-assisted source restoration and mathematical
+exposition and verification. This reconstructed recovery is not the lost latest package.
+\end{document}
+

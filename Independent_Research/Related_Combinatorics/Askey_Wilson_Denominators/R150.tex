@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\emergencystretch=1em
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exact Minimal Denominators of Multivariate Askey--Wilson Coefficients}
+\author{Sai Suhas Rangineeni}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the denominator formula in Conjecture 4.17 of Cho et al. (arXiv:2606.14241v1) for every partition and every number of variables. At each resonance of the monic Askey--Wilson family, poles occur in disjoint degree pairs. Occupied lower partners cancel by a row operation and unoccupied partners replace the higher degrees. Distinct limiting degrees yield a nonzero Wronskian, and the independent fugacity parameter supplies a free translation that detects noncancellation in the exact bottom coefficient minor. The surviving resonances are in bijection with Young diagram boxes. We independently reconstruct the full finite Maya complement/box bijection and division-free residue-product identity in Lean 4.33.0; the actual rational falling-factorial leading matrix and literal iterated derivative leading-coefficient matrix have independently verified trivial kernels at arbitrary distinct degrees. The full determinant extraction and analytic-algebraic field/valuation bridges remain written or historical supplied verification. No positivity conjecture is claimed resolved by this result.
+\end{abstract}
+\section{Statement}
+Let $N_\lambda^Z$ be the multivariate coefficient determinant in Definition 4.2 of Cho, Kim, Kim, Lee, Liu and Song \cite{cho}. The parameters are generic characteristic-zero indeterminates; permitted factors are $L_e=\alpha\beta-q^e\gamma\delta$ for nonnegative integers $e$.
+\begin{theorem}\label{thm:main}
+For every partition $\lambda$ with at most $n$ parts, the unique minimal prescribed denominator of $N_\lambda^Z$ is
+\[
+\boxed{\prod_{(i,j)\in\lambda}(\alpha\beta-q^{\lambda_i-\lambda'_j+2n-2-i+j}\gamma\delta).}
+\]
+This is Conjecture 4.17 of \cite{cho}, with one-based row and column indices. The empty partition is immediate; the proof below assumes $n\ge1$.
+\end{theorem}
+\section{Monic factorial-basis expansion}
+Use independent Askey--Wilson parameters $A,B,C,D$, write $u=ABCD$, and set $D=u/(ABC)$ over $\mathbb Q(q,A,B,C,u)$. Let $p_r(x)$ be the monic Askey--Wilson polynomial in $x=(z+z^{-1})/2$. Define
+\[
+f_h=(Aq^h+A^{-1}q^{-h})/2,\qquad v_t(x)=\prod_{h=0}^{t-1}(x-f_h).
+\]
+By the classical terminating ${}_4\phi_3$ expansion \cite{dlmf},
+\begin{equation}\label{eq:aw}
+\begin{aligned}p_r(x)&=\sum_{t=0}^r V_{r,t}v_t(x),\\
+V_{r,t}&=(2A)^{t-r}q^{-t(r-t)}\genfrac{[}{]}{0pt}{}{r}{t}_q\frac{(ABq^t,ACq^t,ADq^t;q)_{r-t}}{(uq^{r+t-1};q)_{r-t}}.\end{aligned}
+\end{equation}
+Here $(a;q)_k=\prod_{h=0}^{k-1}(1-aq^h)$, multiple arguments mean their product, and $V_{r,r}=1$. For the monic convention, the nonmonic prefactor is $A^{-r}(AB,AC,AD;q)_r$; divide by the leading coefficient $2^r(uq^{r-1};q)_r$ and use
+\[
+(Az,A/z;q)_t=(-2A)^t q^{t(t-1)/2}v_t(x),\quad
+(q^{-r};q)_t=(-1)^tq^{-rt+t(t-1)/2}\frac{(q;q)_r}{(q;q)_{r-t}}.
+\]
+The formula is finite; no convergence argument is required.
+\section{Resonance residues and row cancellation}
+Fix $e\ge0$, $u_0=q^{-e}$ and $\ell=1-uq^e$. The indeterminate $q$ has distinct integer powers. The denominators in \eqref{eq:aw} are products of distinct factors $1-uq^{r+h-1}$ for $t\le h\le r-1$. A pole is possible precisely when there is $0\le s<r$ with $r+s=e+1$. Coefficients above $s$ are regular, and the residue of $V_{r,s}$ is nonzero since its numerator is generically nonzero at the divisor. In particular the pole is simple and the residue degree is exactly $s$.
+\begin{lemma}\label{lem:res}
+At the fixed divisor, for a resonant pair $s<r$, $r+s=e+1$,
+\[
+(\ell p_r)|_{u_0}=c_{r,s}p_s|_{u_0},\qquad c_{r,s}=(\ell V_{r,s})|_{u_0}\ne0.
+\]
+\end{lemma}
+\begin{proof}
+The smaller partner is regular since its only possible partner would be larger. For $t\le s$ divide $V_{r,t}$ by $V_{r,s}V_{s,t}$ as rational functions. Cancelling the common factorial-numerator factors gives
+\[
+q^{(s-t)(r-s)}\frac{(q;q)_{r-s}(q;q)_{s-t}}{(q;q)_{r-t}}
+\prod_{h=t}^{s-1}\frac{1-uq^{s+h-1}}{1-uq^{r+h-1}}.
+\]
+All remaining factors are units at $u_0$. The last product evaluates to
+\[
+\prod_{h=t}^{s-1}\frac{1-q^{h-r}}{1-q^{h-s}}
+=q^{-(r-s)(s-t)}\frac{(q;q)_{r-t}}{(q;q)_{r-s}(q;q)_{s-t}}
+\]
+by $1-q^{-k}=-q^{-k}(1-q^k)$. The ratio is therefore $1$. Multiplication of \eqref{eq:aw} by $\ell$ and evaluation at $u_0$ gives the assertion coefficient by coefficient; the coefficient at $s$ is nonzero as above.
+\end{proof}
+Let $\mathcal R=\{\lambda_i+n-i:1\le i\le n\}$ be the occupied degree set. At fixed $e$ the unordered pairs summing to $e+1$ are disjoint. Put
+\[
+k_e=\#\{(r,s):r\in\mathcal R,\ s\notin\mathcal R,\ 0\le s<r,\ r+s=e+1\}.
+\]
+For each resonant occupied high $r$, if its lower partner $s$ is occupied, replace $p_r$ by $p_r-V_{r,s}p_s$. By Lemma~\ref{lem:res} this cancels the pole and leaves a monic regular polynomial of degree $r$. This row subtraction preserves the determinant under any common linear functionals. If the lower partner is unoccupied, replace $p_r$ by $\ell p_r$, multiplying the determinant by $\ell$ and yielding a nonzero regular limit of degree $s$. Other rows are regular and unchanged. Disjoint pairs ensure that rows employed for cancellation are themselves unchanged. Thus the total determinant is multiplied by exactly $\ell^{k_e}$. The limiting polynomials $g_i$ have pairwise distinct degrees: only high degrees paired with unoccupied lower degrees change, and the replacements are distinct and outside the old set.
+\section{Noncancellation in the specific coefficient minor}
+\begin{lemma}\label{lem:wronskian}
+A finite family of nonzero characteristic-zero polynomials with distinct degrees has nonzero Wronskian. At a transcendental translation $\tau$, the determinant of the coefficients of $1,x,\ldots,x^{n-1}$ in $g_i(x+\tau)$ is nonzero.
+\end{lemma}
+\begin{proof}
+Write $d_i=\deg g_i$ and $c_i\ne0$ for their leading coefficients. In the Wronskian multiply derivative column $j$ by $X^j$ ($j=0,\ldots,n-1$). Each row has degree bounded by $d_i$, with top coefficient $c_i d_i^{\underline{j}}$. Therefore the coefficient at $X^{\sum_i d_i}$ of the determinant is
+\[
+\Bigl(\prod_i c_i\Bigr)\det[d_i^{\underline{j}}]_{i,j}
+=\Bigl(\prod_i c_i\Bigr)\prod_{i<h}(d_h-d_i)\ne0.
+\]
+The falling factorials form a monic basis by degree, so the determinant is the Vandermonde. The argument includes derivatives that vanish when $j>d_i$. Column scaling multiplied the original Wronskian only by a monomial, so the original determinant is nonzero. After translation its coefficient columns are $g_i^{(j)}(\tau)/j!$, and a nonzero polynomial does not vanish at a transcendental element.
+\end{proof}
+We must exhibit that translation without changing the effective resonance. Add an independent indeterminate $t$, set $\xi=t^2$, and in the original variables of \cite[Definition 3.3]{cho} set
+\begin{align*}
+a&=At,\quad b=B/t,\quad c=Ct,\quad d=D/t,\\
+\alpha&=\frac{1-q}{(1+a)(1+c)},\quad\gamma=-ac\alpha,\qquad\beta=\frac{1-q}{(1+b)(1+d)},\quad\delta=-bd\beta.
+\end{align*}
+These solve the defining sum/product equations for $a,c$ and $b,d$: for example $a+c=(1-q-\alpha+\gamma)/\alpha$ and $ac=-\gamma/\alpha$. Consequently $\gamma\delta/(\alpha\beta)=abcd=u$, and
+\begin{equation}\label{eq:divisor}L_e=\alpha\beta-q^e\gamma\delta=\alpha\beta\ell.\end{equation}
+The parameterization is dominant both generically and on each generic divisor: conversely $t$ is a square root of $\xi$, the unordered pairs $(a,c)$ and $(b,d)$ are determined algebraically by their sums and products, and the divisor relation forces $abcd=q^{-e}$. Thus the rate field and its divisor residue field embed into the appropriate extended parameter and resonance residue fields. The generic denominator factors in the parameterization are units, and \eqref{eq:divisor} has exactly one simple zero; orders at the base divisor are preserved.
+
+The monic rescaled coefficient polynomial in \cite[Definition 3.4 and Theorem 4.15]{cho} satisfies
+\[
+P_r^Z(x)=c_0^r p_r(x/c_0-\rho;A,B,C,D\mid q),\quad
+c_0=\frac{2t}{1-q},\quad\rho=\frac{t+t^{-1}}2.
+\]
+The effective parameters are independent of $t$; $c_0$ and its inverse are units at the generic resonance. Apply the row regularization before restoring the nonzero row and column scaling factors. The regularized determinant limit is proportional by units to
+\[
+\det[g_i^{(j)}(-\rho)/j!]_{i=1,\ldots,n;\,j=0,\ldots,n-1}.
+\]
+This is nonzero by Lemma~\ref{lem:wronskian}, since $\rho$ is transcendental over $\mathbb Q(q,A,B,C)$: otherwise the quadratic $t^2-2\rho t+1=0$ would make $t$ algebraic. Reversing the coefficient columns changes only sign. These are precisely the coefficient indices $\nu_{r_i,n-j}^Z$ in Definition 4.2. Hence $\ell^{k_e}N_\lambda^Z$ is regular with nonzero residue, showing the exact pole order $k_e$ at every prescribed divisor, not merely an upper bound.
+\section{Maya indexing and exact denominator}
+Set $s_j=n+j-1-\lambda'_j$ for $j\ge1$. These are all unoccupied degrees in increasing order. Indeed the sequence strictly increases; if $(i,j)$ is a box then $r_i>s_j$ because $i\le\lambda'_j$ and $j\le\lambda_i$, whereas if it is not a box the inequalities reverse strictly. No $s_j$ equals any occupied $r_i$. Among degrees $0,\ldots,\lambda_1+n-1$, exactly $\lambda_1$ are holes and the $s_1,\ldots,s_{\lambda_1}$ are precisely those holes (distinct, within the interval). Beyond that range, $\lambda'_j=0$ and the sequence continues consecutively. Therefore pairs with $r_i>s_j$ correspond bijectively to boxes and
+\[
+e=r_i+s_j-1=\lambda_i-\lambda'_j+2n-2-i+j.
+\]
+Every such exponent is nonnegative. The allowed denominator factors are exhaustive by \cite[Section 4.1 following (4.1), Lemmas 2.14--2.15]{cho}: the mixed moment entries have allowed products and polynomial numerators, and the coefficient determinant is identified with a mixed moment determinant up to sign. Thus no other denominator factor must be cleared. The $L_e$ are distinct nonassociated primitive irreducibles (linear in $\alpha$ with coprime coefficients $\beta$ and $-q^e\gamma\delta$). Their exact divisorial pole orders determine the unique minimal product; primitiveness and Gauss's lemma also retain integral coefficients after cancellation. This proves Theorem~\ref{thm:main}.
+\section{Exact verification scope}
+The original upload supplies five Lean 4.19.0/Mathlib modules, pinned Mathlib revision
+\par\noindent\path{c44e0c8ee63ca166450922a373c7409c5d26b00b}.\par
+Historical verification logs accompany them. They report general Wronskian, determinant, combinatorial, residue-product and parameter identities. Their source and logs are preserved exactly; the present environment has no compatible Mathlib cache and has not replayed these original kernels. The supplied independent rational script was freshly rerun at intake and reports 209 partition/resonance cases (residue ratios, cancellation, degrees, Wronskians and Young-box multiplicities); finite testing is not the theorem.
+
+\begin{sloppypar}
+The independent Lean 4.33.0 Std reconstruction has 22 named declarations across three modules, all strict warnings-as-errors and independent kernel replay. In particular \path{AWMaya.holes_exact} proves the complete complement for every finite nonempty partition, \path{AWMaya.box_collision_bijection} and \path{AWMaya.box_collision_unique} prove the exact per-resonance correspondence, and \path{AWMaya.replaceByHole_injective} proves distinct degree replacement. \path{AWResonance.qNegShift_ratio_cross} verifies the arbitrary-length division-free residue product identity over any commutative ring with explicit power inverse witnesses; the exact rate sum/product and pole-factor identities are also kernel verified. The additional independent Wronskian degree-rank reconstruction has 22 named declarations across three proof modules, 16 conservatively counted (7 principal finite and 9 supporting; 6 generic excluded). All three modules and the axioms audit passed strict and independent kernel replay. Actual coefficient-list synthetic division proves the root bound for arbitrary rational polynomials, and explicit monic falling-factorial polynomial evaluation proves a trivial kernel for the literal integer-degree leading matrix at every set of distinct degrees (including derivative orders above a degree). A further derivative bridge checks nine new declarations (eight conservatively counted: six principal finite and two supporting), with the prior modules independently replayed but not recounted. For arbitrary actual rational coefficient-list polynomials with distinct degrees and nonzero leading coefficients, it verifies iterated derivative coefficients and above-degree vanishing, and proves the actual leading derivative matrix has a trivial kernel. The abstract determinant nonzero equivalence, arbitrary characteristic-zero field extension, polynomial determinant leading-coefficient extraction, Taylor, classical special-function identity, field embedding, valuation descent, and full coefficient determinant bridges are not yet formalized in this reconstruction. These remain written or prior/historical formal scope as above. No custom axiom or admitted proof is used.
+\end{sloppypar}
+\section{Literature and scope}
+The target is the exact denominator Conjecture 4.17 in \cite{cho}; the supplied literature audit found no prior general proof after targeted search and records the limited known computational cases. The classical Askey--Wilson expansion \cite{dlmf} and AW/ASEP parameterization are established prior results. Nearby one-column positivity \cite{onecol} and further Koornwinder formulas \cite{other} are distinct. We claim neither original Rains positivity nor generalized Conjecture 4.7 in this manuscript, nor confirmed historical priority beyond the supplied audit. External mathematical review is pending.
+\begin{thebibliography}{9}
+\bibitem{cho} Cho, Kim, Kim, Lee, Liu, and Song, An explicit formula for Koornwinder moments and Rains' positivity conjecture, arXiv:2606.14241v1, 2026.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Section 18.28(ii), Askey--Wilson polynomials, formulas 18.28.1 and 18.28.1\_5, \url{https://dlmf.nist.gov/18.28}.
+\bibitem{onecol} Askey--Wilson polynomials with ASEP parameters, arXiv:2609.24091v1.
+\bibitem{other} Formulas for Koornwinder polynomials, arXiv:2608.02810v1.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

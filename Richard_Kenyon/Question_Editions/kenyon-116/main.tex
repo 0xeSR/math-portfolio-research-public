@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Three-Block Entropy Witness Against Every Bipodal Competitor},
+pdfsubject={Kenyon research questions, no. 116}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A Three-Block Entropy Witness\\Against Every Bipodal Competitor}\\[0.4em]
+\large Kenyon research questions, no. 116}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We exhibit an interior three-block graphon whose entropy strictly exceeds that of every bipodal graphon at its edge and triangle densities. A neighborhood argument excludes the predicted symmetric bipodal phase immediately below the independent-edge curve at low edge density.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Verify the proposed edge--triangle phase diagram and symmetry classes~\cite{QuestionSource}.
+
+The source gives a schematic diagram. The obstruction applies on an open region with arbitrarily small positive triangle deficit, so it does not require numerical coordinates read off a drawing. It disproves that part of the proposed diagram. It does not classify the actual optimizer or exclude every one of the proposed families elsewhere.
+
+\href{https://arxiv.org/pdf/1701.04444}{Kenyon, Radin, Ren and Sadun, Figure 1 and Section 1} depict the low-edge-density region just below the Erd\H{o}s--Rényi curve as $A(2,0)$, the symmetric two-block phase. The diagram as a whole cannot hold. \href{https://arxiv.org/pdf/2211.10498\#page=2}{Neeman, Radin and Sadun, Theorem 3} exclude the symmetric two-block candidate for small deficits when $0<e<(3-\sqrt3)/6$. The \href{https://www.cambridge.org/core/books/abs/emergence-and-phase-transitions-in-uniform-random-graphs/undersaturated-graphs-in-the-edgetriangle-model/25F415F174A64345CBCD7913155A3E1D}{later account of undersaturated graphs} also discusses the exclusion of bipodality. Here we give a direct size-uniform inequality, an exact instance and a Lean certificate against \textbf{every} two-block choice, including unbalanced block sizes.
+
+\section{A rational witness}
+
+Put $e=1/10,\ r=1/100000,\ s=40r^2$. Take three blocks of masses $1/20,1/20,9/10$ with edge probabilities
+\[
+\begin{pmatrix}
+ e+9s-10r & e+9s+10r & e-s\\
+ e+9s+10r & e+9s-10r & e-s\\
+ e-s & e-s & e+s/9
+ \end{pmatrix}.
+\]
+The densities are $e$ and $e^3-r^3+s^3$. Every entry is interior. In Counter116.lean the theorem \textbf{Triangle116.worse} proves a strict entropy advantage over all real $0<p<1$ and $0\le x,y,z\le1$ for a two-block graphon of masses $p,1-p$ and probabilities $x,y,z$ with those same two densities. A zero-mass block would give the constant graphon with the wrong triangle density.
+
+For the calculation write $h(p)=-p\log p-(1-p)\log(1-p)$, with endpoint terms zero, and
+\[
+D_e(p)=h(e)+h'(e)(p-e)-h(p).
+\]
+At mean $e$ the integral of this loss is $h(e)$ minus the binary entropy integral, so the smaller loss wins in either normalization of the graphon entropy. Put
+\[\mathfit{A=\frac1{2e(1-e)},\quad B=\frac{1-2e}{6e^2(1-e)^2},\quad
+ C=\frac{1-3e+3e^2}{12e^3(1-e)^3}.}\]
+
+For every admissible $p=e+z$,
+$D_e(e+z)\ge Az^2-Bz^3$ and $D_e(e+z)\ge2z^2$. The second derivative of the difference in the first bound is exactly
+\[
+z^2\left(\frac1{e^2p}+\frac1{(1-e)^2(1-p)}\right).
+\]
+The value and derivative vanish at the point of tangency. Continuity gives the two endpoints. The second bound uses $1/(p(1-p))\ge4$. At $e=1/10,\ |z|\le1/5000$, the same derivative identity gives the upper bound $Az^2-Bz^3+85z^4$ by bounding the parenthesis by $1003+2<12\cdot85$. Entropy116.lean and Bounds116.lean verify the real-log derivatives, convex comparison, and bounds. Substitution of the four distinct perturbations of the witness into the upper bound gives, by rational arithmetic,
+\[
+\text{loss of witness}\ <\ A(r^2-s^3/r).
+ \qquad\mathrm{(1)}
+\]
+\section{A bound for arbitrary two-block graphons}
+
+Let $v$ be the centered variance-one indicator of the first block. Every such graphon of mean $e$ has the expansion
+\[
+W=e+a(v(x)+v(y))-t v(x)v(y).
+\]
+The triangle density is $e^3+3(e-t)a^2-t^3$, by tracing the cube on the orthonormal basis $1,v$. Also $e-t$ is the weighted average of the two diagonal probabilities and is nonnegative. With positive triangle deficit $D=e^3-t(K_3,W)$ we have $t>0,\ t^3\ge D$. Write $m=\int v^3$. Then
+\[
+\int(W-e)^2=t^2+2a^2,\qquad
+ \int(W-e)^3=2a^3m-6ta^2+6t^2am-t^3m^2 .
+\]
+If $4t\le e$, the deficit equation implies $a^2\le t^2$. Completing the square in $m$ bounds the cubic integral by $10ta^2$, independently of block sizes. For $e<1/2$ we also have $10Bt\le2A$. Thus
+\[
+\int D_e(W)\ \ge\
+ \begin{cases}
+ A t^2 & 4t\le e,\\
+ 2(e/4)^2 & 4t>e .
+ \end{cases}
+ \qquad\mathrm{(2)}
+\]
+Pods116.lean verifies the moment estimates in normalized variables. Two116.lean and Floor116.lean derive (2) directly in the actual block parameters and probabilities, clearing the small-block denominators. For $D=r^3-s^3$, $t^2\ge r^2-s^3/r$ by splitting at $t=r$, and the large-$t$ bound also exceeds (1). This is the exact comparison certified by the final Lean theorem.
+
+\section{A region of strict entropy separation}
+
+For a general $0<e<(3-\sqrt3)/6$, choose the two small blocks of equal mass $\eta/2$, the rest of mass $1-\eta$. Use orthonormal mean-zero functions $v,w$, where $v$ is $\pm1/\sqrt{\eta}$ on the two small blocks and zero elsewhere, and $w$ is $\sqrt{(1-\eta)/\eta}$ there and $-\sqrt{\eta/(1-\eta)}$ elsewhere. Take
+\[
+W=e-r\,v\otimes v+K r^2\,w\otimes w .
+\]
+At fixed $\eta,K$ and small positive $r$ this is admissible. Its deficit is $D=r^3-K^3r^6$, and its loss is
+\[
+Ar^2+r^4\left[AK^2-3BK\frac{1-\eta}{\eta}+\frac{C}{\eta^2}\right]+O(r^5).
+\]
+This follows by expanding the three moments, using $\int v^3=0,\int v^2w=\sqrt{(1-\eta)/\eta},\int v^4=1/\eta$. Here $9B^2>4AC$, equivalent to $1-6e+6e^2>0$. Choose $\eta$ small enough that $9B^2(1-\eta)^2>4AC$, then $K=3B(1-\eta)/(2A\eta)$. The bracket is strictly negative. Since $AD^{2/3}=Ar^2+O(r^5)$, (2) excludes every two-block optimizer for all sufficiently small positive deficits. The choices can be made locally uniform in $e$.
+
+Even an equal-block model with constant within-block and constant between-block probabilities, $A(k,0)$ for any $k\ge2$, fails in this region. Its nonconstant eigenvalues are $-t$ repeated $k-1$ times when the deficit is positive. Its centered cubic integral is nonpositive and its centered second moment is $(k-1)t^2=(k-1)^{1/3}D^{2/3}$. The same global cubic lower bound applies.
+
+This disproves the forecast for the low-density region. It leaves open the identity of the true optimizer there, whether the proposed abstract families exhaust other possibilities, and the classification of all transition curves. The small-deficit expansion in this last section is in prose. The explicit counterexample and its comparison with every two-block competitor have the Lean proof described above.
+
+
+\section{Distance to the two-block class}
+
+At the three-block witness with $e=1/10$, $r=10^{-5}$, $s=40r^2$, every graphon with the same densities and ordered-pair entropy within $4\cdot10^{-19}$ of optimal has cut distance at least $10^{-24}$ from every two-block graphon.
+
+\textbf{Proof.} Suppose a two-block graphon lies closer. Work on a common representation and average the candidate graphon over that partition, obtaining $V$. This preserves edge density and increases entropy weakly. Conditional averaging contracts the cut norm by integrating the averaged test indicators over their levels. Thus the distance in cut norm to $V$ is at most $2\cdot10^{-24}$. Telescoping three edges bounds the triangle density change by $6\cdot10^{-24}$, using the same level-set estimate.
+
+The earlier two-block bound now gives entropy loss for $V$ at least
+\[
+\frac{50}{9}\left(r^2-\frac{s^3+6\cdot10^{-24}}{r}\right).
+\]
+Indeed the deficit is still positive. If the nonconstant eigenvalue magnitude parameter $t$ of the two-block calculation is below $r$, use $t^2\ge t^3/r$ and the deficit bound. Otherwise use $t^2\ge r^2$ or the larger constant floor. Lean checks this perturbed bound and that it exceeds the fourth-order witness upper bound plus the stated tolerance. The cut-norm reduction and Jensen argument are in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Triangle116.worse} checks the explicit entropy comparison against all real two-block probabilities and proportions, using the logarithmic derivatives and moment bounds in the project. \texttt{NearPods.separate} checks a separation inequality. The open-region asymptotics and cut-distance reduction are in the text.\par}
+
+The accompanying \texttt{Kenyon116.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S116} Richard Kenyon, Charles Radin, Kui Ren, Lorenzo Sadun, \href{https://arxiv.org/pdf/1701.04444}{\emph{The phases of large networks with edge and triangle constraints}}.
+\bibitem{QuestionSource} Richard Kenyon, Charles Radin, Kui Ren, Lorenzo Sadun, \href{https://arxiv.org/pdf/1701.04444v2\#page=2}{The phases of large networks with edge and triangle constraints, Figure 1 and discussion, pp. 2--4 and 20--21}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

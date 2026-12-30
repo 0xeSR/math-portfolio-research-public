@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\makeatletter
+\renewcommand{\verbatim@font}{\normalfont\ttfamily\footnotesize}
+\makeatother
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\hypersetup{hidelinks}
+\title{A Hasse-diagram orientation of a simple polytope that revisits a
+facet}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer negatively Problem 4 posed by Patricia Hersh and Karola
+Mészáros in the 2015 Oberwolfach workshop open problems on discrete
+geometry. We construct an explicit three-dimensional simple polytope
+with 11 facets and 18 vertices, and a generic linear functional whose
+oriented edge graph is a Hasse diagram, yet has a directed path which
+leaves and revisits a facet. The exact rational vertex enumeration,
+real-coordinate geometry bridge, all directed-edge checks and revisiting
+witness are machine-checked in Lean. The example does not assert a
+counterexample to the stronger later lattice hypothesis.
+\end{abstract}
+
+\section{1. Exact question}\label{exact-question}
+
+The 2015 source, OWR 2015/05, \emph{Open Problems}, Section~1, Problem 4 asks
+whether for simple P with (P,c) having the Hasse diagram property, every
+directed path that leaves a face cannot revisit it. Source p.76 of the
+PDF:
+\url{https://publications.mfo.de/bitstream/handle/mfo/3452/OWR_2015_05.pdf?isAllowed=y&sequence=1\#page=76}
+. Hersh's revised 2023 paper (arXiv:1802.04342) Remark 6.7 reiterates
+the weaker poset question; its Conjecture 1 requires a \textbf{lattice},
+a distinct stronger hypothesis. Our example answers the older weaker
+question negatively.
+
+\section{2. The polytope}\label{the-polytope}
+
+In \(\mathbb{R}^3\) put P=\{x : a\_f·x≤1 for f=0,\ldots,10\}, with the
+following integer row vectors:
+
+\begin{verbatim}
+ 0: (0, 0, -26)
+ 1: (25, -8, 0)
+ 2: (0, -29, 0)
+ 3: (-25, 10, 13)
+ 4: (0, 6, 0)
+ 5: (-25, 0, 5)
+ 6: (0, 1, -26)
+ 7: (0, 5, 20)
+ 8: (0, -28, -1)
+ 9: (0, 0, 24)
+10: (23, 0, 14) 
+\end{verbatim}
+
+The generic cost vector is c=(-3,2,2), directed edges from lower to
+higher c·x.
+
+The origin satisfies all inequalities strictly, hence P is
+full-dimensional. Inequalities 0,9 give -1/26≤z≤1/24; 2,4 give
+-1/29≤y≤1/6. Inequalities 5,10 give (5z−1)/25≤x≤(1−14z)/23, so P is
+bounded. In particular each coordinate lies in {[}-1,1{]}, an explicit
+real-valued Lean theorem.
+
+\subsection{Standard geometric bridge}\label{standard-geometric-bridge}
+
+We use the elementary active-constraint characterization of a vertex: a
+point of a full-dimensional polyhedron in \(\mathbb{R}^3\) is an extreme
+point iff its tight normals span \(\mathbb{R}^3\). If they fail to span,
+a nonzero common orthogonal direction allows a sufficiently small
+displacement in either sign while respecting every inequality, since the
+finitely many inactive inequalities have positive slack. If they span,
+any convex decomposition of the point forces every tight inequality to
+remain tight at both endpoints, whence uniqueness by three independent
+linear equations. This proves the characterization; it is not an
+assumption about our particular list of vertices.
+
+For each triple i\ensuremath{<} j\ensuremath{<} k of independent normals, form
+\[D=a_i\cdot(a_j\times a_k),\qquad N=a_j\times a_k+a_k\times a_i+a_i\times a_j.\]
+The unique solution is $N/D$, by Cramer's identity. Test all 165 triples: if D≠0 and all
+inequalities hold, retain the candidate. Lean verifies the integer
+cross-product tests, the complete exact enumeration, and the
+real-coordinate correspondence for basic vertices. Every retained
+candidate has exactly the three listed active constraints, so all
+vertices are simple. At each basic vertex the three independent
+constraints define three local facets, and each of the eleven
+constraints is incident to some vertex; consequently all eleven are
+actual facets.
+
+For two distinct vertices in this simple polytope, they are joined by an
+edge iff they have two common active facets. To see this, the smallest
+face containing the two is cut out by precisely the inequalities tight
+at their midpoint. All other inequalities have positive slack there. The
+dimension equals 3 minus the rank of these shared normals (a small
+relative ball exists in the corresponding affine plane at the midpoint).
+At simple vertices the active normals are independent, so two common
+actives is equivalent to dimension one. This is the standard edge
+criterion used by the formal model.
+
+\section{3. Complete vertex table}\label{complete-vertex-table}
+
+Vertex numbers are the lexicographically increasing active triples. The
+table is exact, and the cost values are distinct (more than the
+generic-edge requirement):
+
+\begin{verbatim}
+ 0 (0, 1, 6) ('1/25', '0', '-1/26')   height -64/325
+ 1 (0, 1, 8) ('66/2275', '-25/728', '-1/26')   height -2117/9100
+ 2 (0, 5, 6) ('-31/650', '0', '-1/26')   height 43/650
+ 3 (0, 5, 8) ('-31/650', '-25/728', '-1/26')   height -23/9100
+ 4 (1, 2, 8) ('21/725', '-1/29', '-1/29')   height -163/725
+ 5 (1, 2, 10) ('21/725', '-1/29', '121/5075')   height -549/5075
+ 6 (1, 6, 10) ('167/2567', '201/2567', '-91/2567')   height -281/2567
+ 7 (2, 5, 8) ('-34/725', '-1/29', '-1/29')   height 2/725
+ 8 (2, 5, 9) ('-19/600', '-1/29', '1/24')   height 1903/17400
+ 9 (2, 9, 10) ('5/276', '-1/29', '1/24')   height -80/2001
+10 (3, 4, 6) ('1/100', '1/6', '-5/156')   height 311/1300
+11 (3, 4, 7) ('31/1000', '1/6', '1/120')   height 257/1000
+12 (3, 5, 6) ('-159/3350', '2/67', '-5/134')   height 427/3350
+13 (3, 5, 9) ('-19/600', '-1/30', '1/24')   height 67/600
+14 (3, 7, 9) ('-1/200', '1/30', '1/24')   height 33/200
+15 (4, 6, 10) ('113/1794', '1/6', '-5/156')   height 24/299
+16 (4, 7, 10) ('53/1380', '1/6', '1/120')   height 27/115
+17 (7, 9, 10) ('5/276', '1/30', '1/24')   height 11/115
+\end{verbatim}
+
+There are 27 edges, all vertices of degree three, and every facet is
+incident to at least four listed vertices. The exact table is reproduced
+independently from the halfspaces, not obtained merely from floating
+point hull output.
+
+\section{4. Hasse property and
+counterexample}\label{hasse-property-and-counterexample}
+
+For each edge orient according to the cost. The following procedure
+checks no directed edge admits a different directed path from its tail
+to its head: process vertices in descending height, maintaining
+reachability sets. For each directed edge i→j in increasing order of the
+head height, reject if j is already reachable via a previous successor;
+then add j and all vertices reachable from j. This works since any
+alternate first step must be to a strictly lower-height head than j. The
+resulting reachability relation in the certificate is transitive,
+contains all edges, is irreflexive, and for every directed edge i→j it
+has no k with i reaching k and k reaching j. Lean proves this latter
+property for all ordered triples of vertex indices and then for all
+directed paths of arbitrary finite length by induction on transitive
+closure. This is exactly the Hasse diagram condition because the strict
+cost orientation is acyclic.
+
+Yet the directed path
+
+\begin{verbatim}
+0 -> 6 -> 5 -> 9 -> 8 -> 13 -> 12 -> 10
+\end{verbatim}
+
+starts in facet 6, traverses vertex 6 still inside that facet, leaves at
+vertex 5, then returns at vertex 12 and ends at vertex 10. More
+explicitly, the facet equation is y−26z=1; vertices 0,6,12,10 lie in it
+and 5,9,8,13 do not. Every step shares two active facets and strictly
+increases c·x. The Lean endpoint real\_revisit exhibits actual real
+vertices with directed paths joining endpoints on a facet through a
+vertex off that facet; real\_hasse proves no directed edge has an
+intervening reachable vertex in the real-coordinate graph. Thus the
+required universal implication is false.
+
+\subsection{Scope and additional
+checks}\label{scope-and-additional-checks}
+
+The poset is not a lattice. For example, vertices 0 and 3 have two
+incomparable minimal common upper bounds 2 and 8 (verified independently
+from the reachability sets). Hence this does not contradict any result
+or conjecture requiring a lattice, including Conjecture 1 of Hersh's
+revised paper, which is already proved in dimension 3 for lattice
+orientations. A longer path 1→0→6→5→9→8→13→12→10→11 has nine edges,
+exceeding m−d=8. This is a violation of a bound on \emph{all} directed
+paths, not a claim that no short monotone path exists.
+
+\section{5. Formal and independent
+checks}\label{formal-and-independent-checks}
+
+\begin{itemize}
+\tightlist
+\item
+  Certificate.lean: exact integer determinant enumeration of all
+  triples, simple active constraints, cost orientations, closed
+  reachability certificate, Hasse theorem for arbitrary TransGen paths,
+  and revisiting path.
+\item
+  Geometry.lean: real Cramer identity, unique active point, valid\_iff,
+  tight\_iff, enumerated\_vertex, bounded.
+\item
+  RealGraph.lean: node\_is\_vertex, real\_simple, zero\_strict, actual
+  real height and shared-constraint count, edge\_bridge, real\_hasse,
+  real\_revisit. All three modules build at trust zero and use only
+  standard axioms. The elementary standard extreme-point and
+  one-dimensional-face characterizations in Section~2 are supplied as
+  mathematical arguments (not a separate Mathlib theorem about convex
+  polyhedra). The real-coordinate Lean graph uses these
+  active-constraint descriptions. The independent exact Python test
+  solves each triple using rational Gaussian elimination rather than the
+  integer cross-product method.
+\end{itemize}
+
+\section{Verification record}\label{verification-record}
+
+Archived Lean 4.19.0 receipts verify the real-coordinate basic-vertex
+and shared-active-facet edge model, including the exact Hasse and
+facet-revisit endpoints. The standard identification of basic vertices
+and one-dimensional faces with the conventional convex-polytope graph is
+proved in the manuscript, not itself mechanized. The archived source and
+receipt hashes were rechecked and the exact rational verifier was rerun;
+the Lean build was not freshly rerun in this formatting audit.
+
+\section{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  Patricia Hersh and Karola Mészáros, open problems Section~1 Problem 4,
+  collected by Arnau Padrol, Oberwolfach Report 5/2015, p.~360 (PDF
+  p76), link above.
+\item
+  Patricia Hersh, \emph{Posets arising as 1-skeleta of simple polytopes,
+  the nonrevisiting path conjecture, and poset topology},
+  arXiv:1802.04342, revised 2023, especially Section~6.7 and Conjecture 1.
+  \url{https://pages.uoregon.edu/plhersh/polytope-posets-2023.pdf} .
+\item
+  Related Gaetz--Hersh work on Bruhat interval polytope lattices
+  establishes results under stronger hypotheses and does not give this
+  example.
+\item
+  Cornell professor Karola Mészáros affiliation:
+  \url{https://math.cornell.edu/karola-meszaros} .
+\end{itemize}
+
+\section{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

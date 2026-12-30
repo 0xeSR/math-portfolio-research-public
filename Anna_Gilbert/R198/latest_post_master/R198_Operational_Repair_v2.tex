@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A polynomial interval bound for the two-terminal metric-repair dynamic program}
+\author{Sai Suhas Rangineeni}
+\date{}
+\hypersetup{pdftitle={A polynomial interval bound for the two-terminal metric-repair dynamic program},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A two-terminal series-parallel expression admits an interval dynamic program for minimum-cardinality metric repair with either unrestricted changes or only increases. The relevant state is the actual terminal distance at a given budget. We prove that the total number of connected feasible interval components across all budget layers is subadditive under series and parallel composition. Hence a subexpression of \(s\) edges with \(M\) budget layers has at most \(sM\) interval records, independently of the magnitudes of its input weights. The literal recursive interval evaluator, integral-witness recovery, principal interval charging, canonical-table connection, and actual total row-length bound are checked in fresh Std-only Lean developments. For supplied ordered width-two bags an actual generated arithmetic program now has a verified binary-execution bound and optimal-repair endpoint. The general structural graph compiler and native label encodings remain outside this formal endpoint. This addresses the binary-weight bottleneck in Etgar--Gilbert--Tucker-Foltz's treewidth-two question.
+\end{abstract}
+
+\section{Exact two-terminal state}
+Inputs are positive integral edge weights and unit cost per changed edge. A metric repair replaces edge weights by positive lengths equal to the corresponding shortest-path distances. For increase-only repair each new length must also be at least its input length. We first allow pseudometrics (distinct vertices may have zero distance).
+
+Let a two-terminal plan be a binary expression with weighted leaves, and internal nodes either series or parallel composition. In a series node the children meet only in their common junction; in a parallel node they meet only in their two terminals. Vertices and edges other than these declared intersections are distinct. The terminal distance is an actual distance in a compatible pseudometric, not merely an upper bound on an internal path length.
+
+Fix an integer budget cutoff \(M\ge1\), taking \(M=m+1\) for a plan with \(m\) original edges. Write \(f_X(t)\) for the minimum number of changes of leaf lengths in a pseudometric on a plan \(X\) having terminal distance \(t\ge0\), capped at \(M\), and \(M\) if infeasible. A leaf of weight \(w>0\) has cost zero at \(t=w\), cost one elsewhere, except that \(t<w\) is infeasible in increase-only mode. A designated free leaf (an uncharged artificial completion edge) permits every nonnegative distance at zero cost; a code weight of zero denotes this case, not an original input edge of zero weight.
+
+For children with costs \(f,g\), the exact cost functions at nonnegative \(t\) are
+\[
+\begin{aligned}
+ h_{\rm par}(t)&=\min(M,f(t)+g(t)),\\
+ h_{\rm ser}(t)&=\min\left(M,\min_{\substack{x,y\ge0\\|x-y|\le t\le x+y}}
+                  (f(x)+g(y))\right).
+\end{aligned}
+\tag{1}
+\]
+The inner minimum is over integer costs; it is attained whenever its value is less than \(M\). For the formal interval model we set every cost to \(M\) on negative distances.
+
+These equations follow from isometric gluing of pseudometrics. In detail, suppose two pseudometrics agree on their common nonempty vertex set. Form a weighted complete graph for each pseudometric and take shortest-path distances in their union. Whenever a path between two vertices of one piece has an excursion into the other piece, the excursion's endpoints are in the common set, and it can be replaced without increasing length by their distance in the first piece. Thus the resulting shortest-path pseudometric restricts exactly to both children. For parallel composition the shared distance must agree. For series composition the two outer terminals and junction form a three-point pseudometric exactly when the inequalities in (1) hold. Glue the triangle to each child in turn. Conversely any feasible pseudometric restricts to those children and their triangle.
+
+\section{Literal interval evaluator and recovery}
+For \(c=0,\ldots,M-1\), let \(F_c=\{t\ge0:f(t)\le c\}\). At a leaf this is a singleton or a ray, depending on the budget and mode. For an internal node, split the budget as \(i+j=c\). A parallel combination of child interval components \(I=[a,b]\), \(J=[u,v]\) gives their intersection; a series combination gives
+\[
+ I\star J=[\max(0,a-v,u-b),\,b+v].
+ \tag{2}
+\]
+Unbounded upper endpoints are allowed as symbols; no infinite distance is chosen. For finite endpoints (2) follows from the necessary triangle inequalities and, for each \(t\) in the displayed interval, the explicit witnesses
+\[
+ x=\max(a,t-v,u-t),\qquad
+ y=\max(u,x-t,t-x).
+\]
+Indeed \(x\le b\), \(x\le t+v\), \(t\le x+v\), and \(u\le x+t\), so \(y\le v\) and the triangle inequalities hold. For an unbounded \(v\) omit \(t-v\), and for an unbounded \(b\) omit \(u-b\) in the lower endpoint; the same finite witnesses satisfy the remaining bounds. In either mode, integer terminal distances with integral finite interval endpoints admit integral witness pairs.
+
+Take the union of all nonempty combinations and merge intersecting intervals, retaining isolated points as singleton intervals. This is the literal bottom-up recursive evaluator: a band stores two natural endpoints and a ray flag; invalid bounded intersections are removed. In a row at budget \(c\), for each \(i\le c\) combine every pair from the left row \(i\) and right row \(c-i\). Extra unused budget is harmless because feasibility is monotone in the budget. The exact membership theorem holds for every real distance and indeed over every linearly ordered field. Integer recovery follows by induction using the witnesses just displayed.
+
+\begin{lemma}[Canonical-table connection]\label{canonical}
+The literal evaluator's lists after merging consist of pairwise disjoint nonempty closed bands. Their left endpoints, labelled by budget, form the exact canonical component-start table of the sublevel sets.
+\end{lemma}
+\begin{proof}
+Insertion of a valid band \(I\) into a pairwise-disjoint list \(J,L\) either merges it with \(J\) (if they intersect), replacing their union by one band, or retains \(J\) and inserts \(I\) recursively in \(L\). In the first case the rest of the list remains pairwise disjoint; in the second case \(J\) is disjoint from \(I\) and every band of \(L\), so it is disjoint from their union and from all bands emitted by the recursion. Induction on the input list proves that the recursive merge preserves union and pairwise disjointness, irrespective of list order. Applying this when building the row from right to left proves the first assertion.
+
+Each band in the resulting finite pairwise-disjoint family has a left endpoint. It is the least point of its connected feasible interval component: any other earlier feasible point is in a different band; since the family is finite, there is a gap between these disjoint closed bands and the band at that endpoint, unless no earlier band exists. Over a linearly ordered field one can choose a midpoint in the gap; hence the whole closed segment from that earlier point to the left endpoint cannot be feasible. Conversely every feasible point lies in one of the bands and its entire segment to the band's left endpoint is feasible. This is exactly the canonical start and coverage condition below. Distinct bands in a row have distinct left endpoints, and rows of different budgets have different labels.
+\end{proof}
+
+\section{The principal interval-count theorem}
+The following more general statement uses only the order structure, the capped cost and the metric triangle rule, independent of spacing or of the magnitude of integer endpoints.
+
+Write \(u\sim_{f,c}v\) if all points of the closed segment joining \(u,v\) have \(f\)-cost at most \(c\). This relation is symmetric and transitive on its feasible points, since any point between \(u,w\) lies between either \(u,v\) or \(v,w\). A finite canonical start table for \(f\) at cutoff \(M\) is a duplicate-free list of pairs \((c,a)\), \(c<M,a\ge0,f(a)\le c\), such that:
+\begin{enumerate}
+\item if \(u\ge0\) and \(a\sim_{f,c}u\), then \(a\le u\);
+\item every \(t\ge0\) with \(f(t)\le c<M\) has a row \((c,a)\) with \(a\sim_{f,c}t\).
+\end{enumerate}
+These conditions identify the unique left endpoint of each feasible order-interval component (a connected interval component in the real model). Write \(B(f)\) for the number of such rows.
+
+\begin{theorem}[Canonical interval count]\label{charge}
+Let \(f,g,h\) be natural-valued cost functions on an arbitrary linearly ordered field, with finite canonical tables at cutoff \(M\). If \(h\) is a parallel or series composition satisfying (1), then
+\[
+ B(h)\le B(f)+B(g).
+ \tag{3}
+\]
+For the series case it suffices that \(h(t)\le f(x)+g(y)\) for every nonnegative metric triangle and that, whenever \(t\ge0,h(t)<M\), some such triangle realizes cost at most \(h(t)\).
+\end{theorem}
+
+\begin{proof}[Parallel case]
+For a parent start \((c,t)\), let \(\ell\) be the least budget at which the first child's cost permits continuation strictly to the left from \(t\), or \(M\) if there is no such budget below \(M\). In particular continuation at budget \(b<M\) exists if and only if \(\ell\le b\). Put \(b=c-g(t)\), which is nonnegative and \(f(t)\le b\) by (1).
+
+If \(\ell>b\), the first child at budget \(b\) has \(t\) as a start. Charge the parent to that child row \((b,t)\). Otherwise \(\ell\le b\), and the second child is feasible at \(t\) at budget \(c-\ell\). It cannot permit continuation strictly to the left at that budget: if both children continue left to respective points \(u,v<t\), their common subsegment from \(\max(u,v)\) to \(t\) is feasible for the parent at budget \(c\), contrary to its being a start. Thus charge the parent to second-child row \((c-\ell,t)\). In either case the child table contains the charged row by its coverage and minimality properties. A first-child charge \((b,t)\) determines the parent \((b+g(t),t)\); a second-child charge \((b',t)\) determines \((\ell+b',t)\), with \(\ell\) uniquely determined by \(f,M,t\). The charge is injective into the disjoint union of the child tables, proving (3).
+\end{proof}
+
+\begin{proof}[Series case]
+Use the region of a parent start \((c,t)\),
+\(C=\{z\ge0:t\sim_{h,c}z\}\).
+Among triples \(x,y,z\) forming a nonnegative metric triangle and with \(z\in C\), choose one minimizing the natural cost \(f(x)+g(y)\). A feasible witness exists at \(t\), so the chosen cost is at most \(c\). Suppose \(x\ge y\); the other case is symmetric with the child roles reversed. Put \(a=c-g(y)\), and charge the parent row to the first-child start \((a,b)\) of the component \(I=\{u\ge0:b\sim_{f,a}u\}\) containing \(x\).
+
+We prove two facts. First \(x\in C\), because every point of the segment from \(z\) to \(x\) is an attainable third side of the fixed triangle sides \(x,y\), and hence feasible at budget \(c\). For every \(u\in I\) with \(u\ge x\), the segment from \(x\) to \(u\) is feasible for \(h\) at budget \(c\): at each point \(v\) on it, the triangle with sides \(v,y,v\) is valid, as \(v\ge x\ge y\), and \(f(v)+g(y)\le a+g(y)=c\). Thus \(u\in C\). Second, \(f(x)\le f(u)\) for every \(u\in I\). To prove this, use \(v=\max(u,y)\). The pair \(u,y\) realizes the third side \(v\). Also \(v\in C\): when \(u\ge y\), the same segment argument applies between \(x\) and \(u\); when \(u<y\), use the segment between \(x\) and \(y\), which lies between \(x\) and \(u\). Each intermediate point is at least \(y\) and satisfies the required child budget. Minimality of the chosen original witness now gives
+\(f(x)+g(y)\le f(u)+g(y)\).
+
+Suppose two output rows with witnesses \((x,y,z)\), \((x',y',z')\) charge the same child row with the same first-child budget \(a\) and component \(I\). By the second fact both first-child costs are equal. By the first fact \(\max(x,x')\) lies in both output regions. If \(c\le c'\), transitivity of the segment relation and nesting of budgets imply \(C\subset C'\). The first output witness is therefore admissible for the second row's minimization, which gives \(g(y')\le g(y)\). Because \(a=c-g(y)=c'-g(y')\), this implies \(c'\le c\). Thus \(c=c'\). Overlapping components at the same budget have the same canonical start, so the two output rows coincide. The argument for charges to the second child is identical. This is the asserted injection.
+\end{proof}
+
+\begin{corollary}[Polynomial table size]\label{count}
+For every series-parallel expression with \(s\) leaves, whose leaf tables have at most one component at each budget, the total number of canonical interval records at a node is at most \(sM\).
+\end{corollary}
+\begin{proof}
+A leaf contributes at most \(M\) records. Apply (3) and induction up the binary expression. Lemma \ref{canonical} identifies the actual merged interval records with the canonical start table, so the bound also applies to the literal table semantics in Section 2. The precise row-length sum inequality, not only the abstract count, is checked by the fresh integrated Lean endpoint given below.
+\end{proof}
+
+\section{Written algorithmic consequence}
+For a supplied binary expression with \(m\) edges choose \(M=m+1\). Materialize each child table once before evaluating its parent. At a merge whose child subtrees have \(s,t\) leaves, the total number of candidate interval pairs across all budgets is at most \(stM^2\), since each ordered child-budget pair determines one output budget. To generate these lists, an array of \(M\) rows per child gives constant-time row addressing, or a list representation can be scanned at a polynomial extra cost. Sorting and merging the resulting interval endpoints takes \(O(stM^2\log(m+1))\) arithmetic comparisons, besides polynomial loop and addressing overhead. The identity
+\(\sum st=\binom m2\)
+over the binary expression follows by charging each pair of leaves to its unique lowest common ancestor. Thus the sorted-merge implementation takes \(O(m^4\log(m+1))\) arithmetic operations, with polynomial preprocessing and reconstruction, and stores \(O(m^3)\) interval records over all nodes. The literal recursive merge used in the verified table source can instead be implemented by scanning and inserting in quadratic work per candidate row list, also polynomial once the child tables are shared. The bare recursive source expression does not by itself certify sharing, machine instruction counts, or the sharper sorting runtime.
+
+Every finite endpoint has magnitude bounded by the sum of input weights in its subtree, by (2) and the intersection formula. Reconstruction chooses a finite left endpoint from the first nonempty root budget, scans child pairs realizing that point and uses the finite integral witnesses of Section 2. At each descent a chosen terminal distance increases by at most a sum of input endpoints and the previous distance, so the bit length is polynomial in the original binary input length. Induction recovers an integral feasible leaf assignment, optimal among real pseudometric assignments.
+
+To connect this plan model to ordinary graphs, use the isometric gluing argument of Section 1 and separate the biconnected components. Different blocks meet in at most one articulation vertex and their pseudometrics glue along the block-cut forest; bridges can be left unchanged. Distinct connected components impose no mutual edge constraints; they can be joined for the purpose of a global pseudometric by arbitrary positive-length links between selected representatives, without changing any internal distance. A width-two graph admits a tree decomposition with bags of size at most three. In a reduced such decomposition, any leaf-bag-private vertex has at most two neighbors. In a nontrivial 2-connected block its degree is exactly two. Suppress that vertex, recording series composition, and merge any parallel edge pair, recording parallel composition. Suppression preserves treewidth at most two because the simplified graph is a minor, and preserves 2-connectivity until a single edge remains: any connecting path after removing a remaining vertex can be shortened past the suppressed degree-two vertex or need not visit its dead end. Thus repeated suppression and merging can be carried out by scans on the simple skeleton. Reversing the operations gives a binary two-terminal expression for the original block with exactly its original weighted edges. This is polynomial preprocessing on the promised graph; a width-two bag witness additionally certifies the promise.
+
+On the entire graph the recovered pseudometric can be replaced by its pointwise maximum with the discrete metric of off-diagonal distance one. The maximum of two pseudometrics satisfies the triangle inequality, and original edge weights are positive integers, so all unchanged lengths are preserved. Increase-only constraints are preserved as well. The resulting positive integral edge lengths form a metric repair at no additional cost. Conversely a positive real repair was already admissible for the pseudometric optimization. The blockwise reduction therefore yields a polynomial algorithm for minimum-cardinality repair on finite simple undirected graphs of treewidth at most two with positive binary integral lengths, in both modes. The structural graph compiler is a written mathematical argument. The companion post-master development described below verifies an actual arithmetic execution trace for supplied ordered width-two bags, but native graph-label encodings and machine execution time are not asserted.
+
+\section{Prior work and formal verification}
+Etgar, Gilbert and Tucker-Foltz \cite[Theorem 1.3]{EGT} give a pseudopolynomial increase-only metric repair algorithm for series-parallel graphs, of complexity \(O(W^4|E|)\) for edge weights at most \(W\). Their Section 8 explicitly asks whether a polynomial binary-weight algorithm exists for treewidth two, including the outerplanar case. Their earlier graph-metric repair framework and broken-cycle characterization are credited \cite{FGR}. The principal change here is the canonical interval representation of actual terminal distances and the bound (3) across all budget layers; not every feasible support must realize a whole interval. This avoids a number of states proportional to weight magnitudes. No first-solution priority, arbitrary binary modification cost model, width-three classification, or machine-level formal complexity result is asserted.
+
+The independently replayed Lean 4.33.0 module \path{GilbertQ3.lean} contains the literal natural-endpoint/ray interval evaluator \path{table}. Its endpoints \path{GilbertQ3.table_correct} and \path{GilbertQ3.integer_recovery} prove respectively equivalence of membership in the actual computed row and the recursive feasibility predicate, over an arbitrary linearly ordered field, and equivalence to the integral witness predicate at integral terminal distances. The literal plan, bounded and unbounded interval formulas, finite merge coverage and both inequality modes are included. Its 27 fresh named declarations passed strict compilation and an independent kernel check. The exact source closure is \path{GilbertQ7Graph.lean}, \path{GilbertQ7Fit.lean}, and \path{GilbertQ3.lean}; the two Q7 dependencies are prior archived and excluded from the fresh count.
+
+The new Std-only module \path{GilbertIntervalCharge.lean} independently proves the exact finite canonical-start table count over a generic linearly ordered field. Its \path{Table} predicate uses a duplicate-free list, canonical minimal starts and coverage as in Section 3. The endpoints \path{parallel_count} and \path{series_count} prove (3) with the displayed cost rules; the latter constructs a least integer-cost witness and proves injection of the larger-child charge, including both orientations. The endpoint \path{table_bound} proves the bound \(sM\) by induction on a binary expression satisfying these table semantics. Strict Lean 4.33 compilation and independent kernel checking passed; the three endpoint axiom reports list only propositional extensionality, classical choice, and quotient soundness. 
+
+A further fresh Std-only module \path{GilbertIntervalConnection.lean} connects the literal evaluator to these exact canonical table semantics. The endpoints \path{row_pairwise} and \path{band_start} prove that its merged bands are pairwise disjoint and their starts satisfy the minimal-start condition. \path{canonical_actual} proves both validity and coverage for the duplicate-free list of all actual budget-labelled band starts, using the actual recursive feasibility semantics and the least natural cost. \path{cost_par}, \path{cost_ser_rule} and \path{cost_ser_realize} derive the required parallel and series rules for those costs. The endpoint \path{actual_table_count} proves the count for the actual starts through the inductive \path{actual_built}; finally \path{literal_record_bound} proves the literal numerical statement
+\[
+ \sum_{c=0}^{C}\left|\operatorname{read}(\operatorname{table}(X,C),c)\right|
+ \le \operatorname{leaves}(X)(C+1)
+\]
+for every plan, mode and budget \(C\), over the generic ordered-field interface. Thus the checked polynomial-size bound applies to the actual computed lists, not merely a hypothetical choice of canonical components. Fresh strict warnings-as-errors replay and independent kernel checking against the archived dependencies passed, and all eight principal theorem axiom reports have only the standard three Lean axioms. 
+
+A post-master extension \path{R198_Operational_Binary_PostMaster_Dec28} independently passed strict warnings-as-errors Lean 4.33.0 compilation and separate kernel checking of all 41 archived dependency modules and 12 fresh modules; 174 fresh named theorem axiom reports contain only the standard foundational axioms. Its principal endpoint \path{R198GraphProgram.graph_binary_optimal} verifies a literal generated arithmetic program executed by \path{bitExec}. For supplied ordered width-two bags (each length at most three), actual adjacency predicate, positive symmetric integral weights at most $2^B$, and the stipulated mode/input-output flag, this endpoint returns a correct optimal repair with explicit bound
+\[
+\begin{aligned}
+&\operatorname{graphUpper}(|L|,6|L|,6|L|)\\
+&\qquad{}\times\bigl(1+5(16\operatorname{graphWidth}(B,L)+6)\bigr).
+\end{aligned}
+\]
+The execution trace covers actual cache construction, numeric table reads, candidate splitting and selection, backtracking, output length, and max/clamp operations. No external arithmetic trace, invocation count, or width-bound hypothesis remains at that endpoint. Structural graph compilation, vertex-label equality and adjacency/weight access are still modeled unit costs. The theorem does not certify native machine time or bit-level graph-label encoding and is not a fresh named Mathlib graph replay.
+
+The separate original owner-supplied Lean 4.24.0 package records \path{RepairOutput.correct} and \path{Metered.complete} for the arbitrary width-two graph compiler and a specified abstract charge model. The sources and historical receipts are preserved; the complete pinned toolchain and broader manuscript remain separately on hold.
+
+\paragraph{AI assistance.} I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. Historical priority and external mathematical review remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{EGT} A.~Etgar, A.~C.~Gilbert and J.~Tucker-Foltz, \emph{Structural Tractability Frontiers for Metric Repair}, arXiv:2607.29649 (2026), Section 8.
+\bibitem{FGR} C.~Fan, A.~C.~Gilbert, B.~Raichel, R.~Sonthalia and G.~Van Buskirk, \emph{Generalized metric repair on graphs}, SWAT 2020, LIPIcs 162, 25:1--25:22.
+\end{thebibliography}
+\end{document}
+

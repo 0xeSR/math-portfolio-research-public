@@ -1,0 +1,8 @@
+# R118 v8 manuscript finalization receipt
+
+- Final deliverables R118_Real_Dimer_Marginals_Nonreal_Weights_v8.tex/.pdf, 12 pages, Sai Suhas Rangineeni, generic AI disclosure. Mathematical proof from v7 retained; abstract and scope add actual complex pair field construction.
+- Prior v7 source/PDF copied into v7_prior_reviewed and byte-compared with v7 originals; v6 and v5 remain unchanged.
+- Fresh source Master_Deadline_Dec28/formalization_waves/R118_Kenyon_Lean, root ALL 16 MODULES PASS. 154 theorem/lemma declarations: 121 from 13 prior fresh modules plus 33 from KenyonComplexPair, KenyonComplexPairField and KenyonConcreteComplex. Old dependencies excluded.
+- Exact final scope: literal complex coordinate pair field over a complete ordered K, actual field and coordinate arithmetic constructed, no assumed separate Coords or SplitAll. Principal KenyonConcreteComplex.concrete_split_all, concrete_symmetric_root_spectrum, concrete_symmetric_gauge_classification, concrete_physical_chamber; actual finite symmetric gauge target and exact unit-circle/root/real-table counts, relative-open positive physical edge chamber with complex gauge exhaustion and unique positive class. SupExists ordered-field completeness remains in the generic signature. Named Mathlib real-number instance, topological interpretation and named Mathlib complex identification remain standard written dependencies. No arbitrary-graph or priority claim.
+- Final two pdflatex passes successful without warnings or box errors; all twelve final pages individually visually inspected. No clipping, overlap, or stray artifacts. SHA256SUMS_V8.txt records final and preserved v7 hashes.
+- Staged only; no external delivery or publication.

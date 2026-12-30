@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Forced Orientations in Convex Homology Tilings},
+pdfsubject={Kenyon research questions, no. 129}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Forced Orientations in Convex Homology Tilings}\\[0.4em]
+\large Kenyon research questions, no. 129}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Two trapezoids with a single internal edge disprove the existence claim for arbitrary prescribed tile orientations. In the extended family with $n$ tiles all positive-area tiles have a common orientation, and their widths are forced by the target areas.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Uniqueness and existence of homology tilings for each choice of tile orientations~\cite{QuestionSource}.
+
+The hypothesis in Conjecture 1 excludes parallel internal edges. It permits parallel outer sides. Those sides force a common signed height even when the interior intercepts vary over all real numbers. A mixed assignment is impossible, including with the original areas prescribed.
+
+\section{A forbidden pair of orientations}
+
+\href{https://arxiv.org/pdf/2106.03655}{Kenyon's Conjecture 1, Section 4.3} requires pairwise nonparallel \textbf{internal} edges. The restriction leaves the boundary sides free.
+
+Take the convex trapezoid with corners $(0,0),(4,0),(6,1),(0,1)$. Cut from $(2,0)$ to $(3,1)$. Both tiles have area $5/2$. There is one internal segment, transverse to every boundary edge. In the bipartite incidence graph the two white vertices share exactly the bottom, cut and top black vertices, in that order. The remaining two black vertices are leaves at opposite sides. Each consecutive pair of the three shared vertices gives one bounded quadrilateral face. The two endpoints of the cut are ordinary T junctions.
+
+Allow every real intercept $t$ of the cut $x=t+y$, as required for homology tilings. Choose an outer sign $h=1$ for $R$ or $h=-1$ for $-R$, up to translation. The left and right outside lines are now $x=0$ and $x=4h+2y$, between $y=0$ and $y=h$. The two tiles have signed lower widths $t,4h-t$ and \textbf{the same signed height $h$}.
+
+For either tile, its entire space of closed edge paths up to translation has coordinates $(h,b)$. The increments are
+\[
+(b,0),\quad ((m+1)h,h),\quad (-b-h,0),\quad (-mh,-h),
+\]
+where $m=0$ for the left and $1$ for the right. Closure forces these increments since the two nonhorizontal sides have opposite vertical changes. The area integral is $h(2b+h)/2$. Each of the two components of positive area is an intersection of two open half-planes. It contains either $(1,2)$ or $(-1,-2)$ according to the sign of $h$. A connected positive-area family cannot pass through zero height.
+
+Consequently the two orientations cannot be opposite, even if the areas are free. This also refutes existence with the prescribed areas $(5/2,5/2)$ in the introduction's formulation. It leaves open a strengthened question excluding parallel boundary edges.
+
+Trapezoid129.lean checks the cover and intersection, the incidences, the area calculation, and impossibility for arbitrary real intercepts by the intermediate value theorem on connected sets. The face walks above identify the incidence data with the paper's planar graph.
+
+
+\section{An unbounded family}
+
+For $n\ge2$ take the trapezoid between $y=0$ and $y=1$, with outer lines $x=0$ and $x=2n+ny$. Insert cuts $x=2j+jy$ for $1\le j<n$. These internal edges are pairwise nonparallel and transverse to the entire boundary. Every tile has area $5/2$. This extends the two-tile counterexample.
+
+In a homology realization with outer sign $h\in\{1,-1\}$, all tiles still have the common signed height $h$. The successive signed lower widths $b_j$ sum to $2nh$. Each consecutive pair of side slopes differs by one, so the signed areas are
+\[
+A_j=h(2b_j+h)/2,\qquad b_j=h(A_j-1/2).
+\]
+The positive-area component of each tile is determined by the sign of its height. Therefore every mixed orientation prescription is impossible. Moreover for arbitrary positive target areas summing to $5n/2$, a common orientation prescribes all widths uniquely. Their sum has the required value, so cumulative widths place all cut lines. This is a homology realization, where signed widths may be negative.
+
+Lean checks inversion of the area equations and the sum constraint. The two horizontal outer sides are parallel, as allowed by the internal-edge formulation.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Trapezoid129.tiling}, \texttt{Trapezoid129.incidence} and \texttt{Trapezoid129.counterexample} check the cover, incidence and obstruction. \texttt{DualFamilies.trapezoids} and \texttt{DualFamilies.sumWidths} verify the larger-family equations. The incidence graph and the orientation convention are identified in the text.\par}
+
+The accompanying \texttt{Kenyon129.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S129} Richard Kenyon, \href{https://arxiv.org/pdf/2106.03655}{\emph{Families of convex tilings}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2106.03655v1\#page=17}{Families of convex tilings, Conjecture 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

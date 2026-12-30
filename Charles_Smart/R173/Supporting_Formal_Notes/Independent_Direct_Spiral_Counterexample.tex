@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\D}{\Delta_\infty}\newcommand{\eps}{\varepsilon}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{3em}
+\title{A $C^2$ planar counterexample to the Armstrong--Smart comparison conjecture for the normalized infinity Laplacian}
+\author{Sai Suhas Rangineeni}\date{December 28, 2026}
+\hypersetup{pdftitle={A C2 planar counterexample to the Armstrong--Smart comparison conjecture},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}\maketitle
+\begin{abstract}
+We give a computer-assisted counterexample to Conjecture 7.2 of Armstrong and Smart (2012) on comparison for the inhomogeneous normalized infinity Laplacian. On the unit disk there are $C^2$ functions $u,v$ and a continuous source $f$ with $-\Delta_\infty u\le f\le-\Delta_\infty v$ in viscosity sense and $u<v$ on the boundary, but $u(0)>v(0)$. The subsolution $u$ has no local maximum at all: in particular it satisfies the maximum principle on every relatively compact subdomain. Thus the example also refutes the stronger interpretation excluding compact sets of local maxima, not merely isolated point maxima. The construction uses a positive logarithmically rotating profile with a flat critical point and a positive strict supersolution of its linearized angular operator. The latter is supplied by an explicit rational piecewise-polynomial certificate with exact integer interval verification on the entire angular circle, not sampling alone. A uniform perturbation argument gives the nonlinear counterexample. The source is sign-changing; this does not settle the separate one-sign uniqueness open problem.
+\end{abstract}
+
+\section{Statement and context}
+For a twice differentiable function with nonzero gradient, write
+\[
+ \D w=\frac{Dw^T D^2w\,Dw}{|Dw|^2}.
+\]
+At zero gradient use the standard upper and lower viscosity extensions: for a test function from above, replace this expression by the largest Hessian eigenvalue; for a test function from below, use the smallest. This is the normalized convention in Armstrong--Smart \cite{AS}. Their Conjecture 7.2 asks whether a subsolution $u$ and supersolution $v$ of the same continuous source satisfy boundary comparison if $u$ has no strict local maximum or $v$ no strict local minimum. Motivated by their finite difference definition, one may ask the stronger version in which an entire compact top-level set is excluded, rather than just an individual strict point maximum. The following example satisfies even the stronger hypothesis.
+
+\begin{theorem}\label{thm:main}
+Let $B=\{x\in\R^2:|x|<1\}$. There exist $u,v\in C^2(\overline B)$ and $f\in C(\overline B)$ such that
+\[
+ -\D u=f\le-\D v\quad\hbox{in }B\quad\hbox{in viscosity sense},
+ \qquad u<v\quad\hbox{on }\partial B,
+ \qquad u(0)>v(0).
+\]
+For every $x\in B$ and every neighborhood of $x$, there is a point of that neighborhood where $u$ is strictly larger than $u(x)$. In particular $u$ has no local maximum, and obeys the weak maximum principle on every relatively compact open subset of $B$.
+\end{theorem}
+
+Signed-source nonuniqueness itself is classical; see Peres--Schramm--Sheffield--Wilson \cite[Section 5.4]{PSSW} and Lu--Wang \cite{LW}. The additional issue here is the local-extremum hypothesis in the comparison conjecture. Lifting a signed-source example along compact fibers can remove isolated point extrema while preserving compact extremal sets. The present construction instead has no local maximum point whatsoever, and uses neither a lift nor an existing nonuniqueness example. Its strict inequality between sub- and supersolutions is enough for Conjecture 7.2; we do not claim two solutions with the same boundary data or a result for a one-sign source. Priority and external expert review are not asserted.
+
+\section{The rotating profile and its linearization}
+Use polar coordinates $(r,\theta)$ off the origin and put
+\[
+ s=\theta-c\log r\pmod{2\pi},\qquad
+ k=\frac{2435}{1000},\quad c=\frac{4315}{1000},\quad m=\frac{2437}{1000}.
+\]
+For a positive $2\pi$-periodic profile $a$ define $u=r^k a(s)$. We will construct a positive periodic $C^2$ function $q$ so that the variation $\phi=r^m q(s)$ has a strictly negative linearized normalized Laplacian off the origin. The strict inequality is uniform in the angular variable after removal of the radial scaling factor.
+
+For reference, if $w=r^d b(s)$, then its polar gradient and Hessian, in the orthonormal radial/tangential frame, are respectively $r^{d-1}(P,Q)$ and $r^{d-2}\begin{pmatrix}R&H\\H&T\end{pmatrix}$, where
+\begin{equation}\label{eq:jets}
+\begin{split}
+ P&=db-cb',\qquad Q=b',\\
+ R&=d(d-1)b-c(2d-1)b'+c^2b'',\\
+ H&=(d-1)b'-cb'',\qquad T=P+b''.
+\end{split}
+\end{equation}
+These follow by differentiating $s$ and using the polar frame derivatives. In particular $Du\ne0$ off the origin for positive $a$: $Q=0$ and $P=0$ would imply $a=0$.
+
+Write $a=e^h$, $q>0$, $p=q'/q$, and
+\[
+ S=1+c^2,\qquad X=\frac{S h'}{k}-c.
+\]
+We use the following formula for the angular linearization, where all primes denote derivatives with respect to $s$.
+
+\begin{lemma}\label{lem:riccati}
+Let $L_u\phi$ be the derivative at $\eps=0$ of $\D(u+\eps\phi)$. Then
+\begin{equation}\label{eq:riccati}
+\begin{split}
+ \frac{L_u\phi}{r^{m-2}q}={}&\frac{S X^2}{1+X^2}p'
+ +\frac{2S^2 Xh''}{k(1+X^2)^2}\left(p-\frac{m}{k}h'\right)+cp-m\\
+ &+\frac{(S Xp+m(1-cX))^2}{S(1+X^2)}.
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $e=Du/|Du|$. Differentiating the unit gradient gives
+\[
+ L_u\phi=e^T D^2\phi\,e+2(D_e e)\cdot D\phi
+          =D_e(D_e\phi)+(D_e e)\cdot D\phi.
+\]
+Use the rotated orthonormal frame $(e_r+ce_\theta,-ce_r+e_\theta)/\sqrt S$. In this frame the gradient of $u$, after division by a positive scalar, is $(1,X)$. Hence, writing $e_r^*,e_\theta^*$ for the radial and angular components of the unit vector $e$, put
+\[
+ e_r^*=\frac{1-cX}{\sqrt{S(1+X^2)}},\quad
+ e_\theta^*=\frac{c+X}{\sqrt{S(1+X^2)}},\quad
+ J=e_\theta^*-ce_r^*,\quad J_\perp=e_r^*+ce_\theta^*.
+\]
+Thus $J=\sqrt S X/\sqrt{1+X^2}$ and $J_\perp=\sqrt S/\sqrt{1+X^2}$. Set $V=m e_r^*+pJ$. The directional derivative is $D_e\phi=r^{m-1}qV$. The angular derivative of the components of $e$ with respect to $s$ is their rotation by $\pi/2$ times $X'/(1+X^2)$. The additional derivative of the physical polar frame along $e$ is $e_\theta^*/r$. Consequently the coefficient of that rotation in $D_e e$ is $(e_\theta^*+J X'/(1+X^2))/r$. Expanding $D_e(D_e\phi)$ and adding the remaining term yields
+\[
+ \frac{L_u\phi}{r^{m-2}q}=J^2p'+V^2-m+cp
+       +\frac{2J X'}{1+X^2}(-m e_\theta^*+pJ_\perp).
+\]
+Here the two simplifications are $(e_r^*)^2+(e_\theta^*)^2=1$ and $-e_r^*J+e_\theta^*J_\perp=c$. Finally $X'=S h''/k$ and $c+X=S h'/k$. Substitution gives \eqref{eq:riccati}.
+\end{proof}
+
+\section{Exact angular certificate}
+We specify a periodic derivative for $h$ using rational parameters and one elementary trigonometric polynomial. Put
+\[
+ N=138,\quad b=\frac{639}{1000},\quad C=\frac{4^N}{\binom{2N}{N}},\qquad
+ h'(s)=b\bigl(1-C\cos^{2N}(s/2)\bigr).
+\]
+The elementary integral identity
+\[
+ \frac{1}{2\pi}\int_0^{2\pi}\cos^{2N}(s/2)\,ds=\frac{\binom{2N}{N}}{4^N}
+\]
+follows by expanding $(e^{is/2}+e^{-is/2})^{2N}$ and retaining its constant term. Therefore $h(s)=\int_0^s h'(t)\,dt$ is periodic and smooth, and $a=e^h$ is positive. The other derivative in \eqref{eq:riccati} is exactly
+\[
+ h''(s)=bCN\cos^{2N-1}(s/2)\sin(s/2).
+\]
+
+The $p$ profile is specified by the companion data file \texttt{certificate.json}. This is a finite rational object of 25,466 ordered knots; it is not an unspecified output of a floating-point solver. We give its exact interpretation and a verification algorithm here so that the finite calculation is reproducible without access to the exploratory computation.
+
+\subsection*{Definition of the profile}
+Let $t=s/(2\pi)\in[0,1]$. Each record $(T_i,Y_i,Z_i)$ of the file consists of integers. The knot is $t_i=T_i/10^{14}$, the value is $y_i=Y_i/10^{10}$, and the derivative with respect to $t$ is $z_i=Z_i/10^{10}$. Let $P_0(t)$ be the cubic Hermite interpolant of these values and derivatives on every consecutive knot pair. The first and last value and derivative coincide, and the knots run strictly from zero to one. Its exact mean $\mu$ is calculated as
+\begin{equation}\label{eq:mean}
+ \mu=\sum_i\left[\frac{(t_{i+1}-t_i)(y_i+y_{i+1})}{2}
+ +\frac{(t_{i+1}-t_i)^2(z_i-z_{i+1})}{12}\right].
+\end{equation}
+Define $p(s)=P_0(s/(2\pi))-\mu$ and $q(s)=\exp(\int_0^s p(t)\,dt)$. Then $p$ is periodic $C^1$ with exactly zero integral, and $q$ is periodic positive $C^2$. In particular the periodicity is exact, not an approximation to the monodromy of an ODE.
+
+\begin{proposition}[finite arithmetic certificate]\label{prop:certificate}
+For the stated parameters and profiles, the right hand side of \eqref{eq:riccati} is strictly less than $-1/2$ for every $s\in\R$.
+\end{proposition}
+\begin{proof}[Certificate verification]
+All numerical decisions in \texttt{verify\_exact.py} are integer decisions. Here are the operations and the covering argument.
+
+Represent an interval by integers $[l,u]$ for the real interval $[l/10^{50},u/10^{50}]$. Addition and subtraction are exact on this lattice. Multiplication takes the minimum and maximum of the four endpoint products, dividing by the scale with directed floor and ceiling; division by a positive interval takes the four endpoint quotients with the same directed rounding. Squaring includes zero when the interval contains zero. Induction on the expression guarantees containment. The enclosure of $\pi$ is obtained from Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$, using 65 terms of each alternating rational series and the adjacent partial sum. For a real $t$-interval, use the midpoint Taylor series for $\cos(\pi t),\sin(\pi t)$ through degrees $64,65$ respectively, with the first omitted term bounded by $4^{66}/66!$ or $4^{67}/67!$. Both are less than $10^{-50}$. Add the maximum deviation $\pi$ times the radius of the interval, since sine and cosine have Lipschitz constant one. This gives valid trigonometric intervals using no presumed floating-point library accuracy.
+
+For a segment $[t_i,t_{i+1}]$ of length $d$, the cubic Bernstein controls of $P_0-\mu$ are
+\[
+ y_i-\mu,\quad y_i-\mu+dz_i/3,\quad
+ y_{i+1}-\mu-dz_{i+1}/3,\quad y_{i+1}-\mu.
+\]
+Those for the phase derivative $p'$ are the three successive control differences times $3/(2\pi d)$. Each curve lies in the interval hull of its controls. At any dyadic subdivision the de Casteljau midpoint algorithm gives the controls on the two halves; interval enclosures for the controls preserve that property. The verifier also recomputes \eqref{eq:mean} exactly and checks all matching endpoint data.
+
+To test \eqref{eq:riccati}, put $W=1+X^2$ and multiply by its positive denominator $D_*=kSW^2$. In terms of interval quantities the resulting numerator is
+\begin{equation}\label{eq:numerator}
+\begin{split}
+ \mathcal N={}&kS^2X^2W p'+2S^3Xh''(p-mh'/k)\\
+ &+D_*(cp-m)+kW(SXp+m(1-cX))^2.
+\end{split}
+\end{equation}
+A subinterval is accepted only if the interval upper bound for $\mathcal N+D_*/2$ is strictly negative and the denominator lower bound is strictly positive. Otherwise it is subdivided. The finite verification covers every segment, including matching points by closed interval enclosures. Since the angular profiles and their required derivatives are continuous, this proves the claimed strict bound on the entire circle. The computation uses trigonometry only through the rigorously enclosed elementary functions above; it does not solve a differential equation by assuming its numerical solution exact.
+
+The exact verifier accepted all 25,465 initial intervals after a total of 448,655 dyadic subcells, at subdivision depth at most eight. Eight disjoint shard receipts give the full index coverage and exact negative upper bounds. An independent verifier \texttt{verify\_independent\_binary64.py} uses outward-rounded binary64 intervals with a separately enclosed $\pi$ and trigonometric Taylor bounds, and the expanded Hessian linearization from \eqref{eq:jets}, rather than the compact identity \eqref{eq:riccati}. It covers all 556,941 accepted subcells, with largest upper bound for its tested negative residual equal to approximately $-2.25\cdot10^{-6}$. These two calculations are independent interval enclosures of the same explicit angular profile; the exact integer calculation is sufficient for Proposition~\ref{prop:certificate}.
+\end{proof}
+
+\section{From the angular certificate to the nonlinear comparison failure}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $u=r^k a(s)$, $\phi=r^m q(s)$ for $r>0$, and $u(0)=\phi(0)=0$. Since $k,m>2$ and the angular profiles and their first two derivatives are continuous and periodic, \eqref{eq:jets} gives gradient bounds $O(r^{k-1}),O(r^{m-1})$ and Hessian bounds $O(r^{k-2}),O(r^{m-2})$. Difference quotients at zero, followed by these bounds off zero, show that both functions extend as $C^2$ functions with zero gradient and Hessian at zero. No regularity of an angular coordinate at the origin is assumed.
+
+For $r>0$, write the gradient and Hessian of $u$ as $r^{k-1}G(s)$ and $r^{k-2}A(s)$, and those of $\phi$ as $r^{m-1}H(s)$ and $r^{m-2}B(s)$. The four continuous functions are periodic and $G$ is nowhere zero. For real $z$ near zero put
+\[
+ F(s,z)=\frac{(G+zH)^T(A+zB)(G+zH)}{|G+zH|^2}.
+\]
+Compactness gives a common neighborhood of zero in which the denominator is bounded away from zero. The $z$ derivative is continuous there. By Lemma~\ref{lem:riccati} and Proposition~\ref{prop:certificate},
+\[
+ \partial_z F(s,0)<-q(s)/2\le-q_{\min}/2<0,
+ \qquad q_{\min}=\min_s q(s)>0.
+\]
+Uniform continuity gives a number $\delta>0$ such that $\partial_zF(s,z)<-q_{\min}/4$ whenever $0\le z\le\delta$, for every phase. This is an ordinary compactness argument on a rational expression with a uniformly nonzero denominator. Thus no first-order approximation is used as a substitute for the actual nonlinear inequality. For instance one can bound the continuous second $z$ derivative on the common denominator neighborhood and choose $\delta$ smaller than $q_{\min}/4$ divided by one plus that bound.
+
+We make the perturbation fully explicit with a very conservative rational choice. The integer checker also verifies from the Bernstein controls that $|p|<10^5$, $|p'|<10^{10}$, and $C<32$, so $|h'|<32$ and $|h''|<4096$. From the integral definitions and $2\pi<7$, $e<4$, it follows that
+\[
+ 2^{-448}<a<2^{448},\qquad 2^{-1400000}<q<2^{1400000}.
+\]
+By \eqref{eq:jets}, we may take the bounds
+\[
+ |G|>2^{-450},\quad |H|<2^{1400020},\quad
+ \|A\|<2^{468},\quad \|B\|<2^{1400042}.
+\]
+For $|z|\le 2^{-6000000}$, the unit vector $E=(G+zH)/|G+zH|$ has $|E'|\le 2|H|/g$ and $|E''|\le16|H|^2/g^2$, where $g=2^{-450}$. These follow by differentiating the normalization map and using $|G+zH|\ge g/2$. Therefore $|\partial_z^2F|\le 40|H|^2(\|A\|+\|B\|)/g^2+8|H|\|B\|/g<2^{4201500}$. The choice $\delta=2^{-6000000}$ consequently satisfies the required uniform derivative bound. We use the explicit vertical shift $\delta 2^{-1400001}$ below.
+
+As $m>k$ and $r\le1$, we have $0<\delta r^{m-k}\le\delta$ for $r>0$. For
+\[
+ v=u-\delta 2^{-1400001}+\delta\phi,
+\]
+the exact polar formula gives
+\[
+ \D v=r^{k-2} F(s,\delta r^{m-k})<r^{k-2}F(s,0)=\D u\qquad(0<r\le1).
+\]
+Define $f=-\D u$ off zero and $f(0)=0$. The Hessian bound proves continuity there. For completeness the source changes sign: with $p_0=h'$, the base formula is
+\[
+ \frac{\D u}{r^{k-2}a}=k(k-1)+S p_0^2-c(2k-1)p_0+\frac{SX^2}{1+X^2}h''.
+\]
+The exact interval checker evaluates this expression at $s=0$ and $s=2\pi(97/100)$, obtaining respectively a value greater than $3368$ and a value less than $-730$. Thus $f$ has both signs. Both gradients and Hessians vanish at the origin, so the upper and lower viscosity tests at zero give the required inequalities: any upper touching Hessian is positive semidefinite and any lower touching Hessian negative semidefinite. Away from zero the classical inequality implies the viscosity inequality by Hessian monotonicity in the common nonzero gradient direction; the common denominator neighborhood ensures $Dv$ too is nonzero. This proves the PDE assertions.
+
+On the boundary $u-v=\delta 2^{-1400001}-\delta q(s)<-\delta 2^{-1400001}<0$, whereas $u(0)-v(0)=\delta 2^{-1400001}>0$. Finally if $x\ne0$ increase $r$ by an arbitrarily small factor $\lambda>1$ and increase $\theta$ by $c\log\lambda$, remaining inside the disk. The phase $s$ is unchanged and $u$ increases by the factor $\lambda^k>1$ because $a>0$. At the origin $u$ is zero and strictly positive at every nonzero point. This proves that no point of the open disk is a local maximum. On the closure of a relatively compact open subset, an interior maximizer would be a local maximum, so the weak maximum principle follows as well.
+\end{proof}
+
+\section{Reproducibility and scope}
+The source of the finite certificate is the included JSON file, not the numerical discovery procedure. It contains only integer knots, values, derivatives, parameters and an exact mean. The exact verifier uses Python's standard library integer and fraction arithmetic; independent binary64 verification operates on the original derivative formula. The exploratory numerical ODE integration was used to find the data, not to justify the inequality. A replay with any subset of segment indices is allowed, but the union of the stated ranges must cover all 25,465 intervals. The SHA-256 of \texttt{certificate.json} is
+\begin{center}\ttfamily\small af32eea010f4b4465df5a57952732e26754b7fc32d93221f8ea92bbbd4b9dab3\end{center}
+Supporting verifier hashes and complete receipts are provided in the accompanying manifest. The analytic argument and exact interval certificate together prove the stated planar comparison obstruction. Seven supporting Lean 4.33.0 modules have passed strict compilation and independent kernel checking. They prove the exact polar-jet component algebra, the finite perturbation quotient, and the expanded-to-compact interval identity, including the literal verifier numerator/denominator and negative-half margin over rational coordinates. The independent theorem \path{R173SpiralUniversalField.universal_verifier_identity} proves the relevant quotient identity over an arbitrary field under explicit nonzero denominator hypotheses. The scaling and finite-step modules also check the strict nonlinear algebraic implication under a stated remainder budget. These modules do not formalize the trigonometric interval cells, analytic differentiation, smooth extension or the real-analytic remainder bound. Thus full end-to-end Lean verification of the PDE theorem is not claimed. Specialist review and priority assessment remain outstanding.
+
+\paragraph{AI assistance.} I used AI tools to develop the argument, search for the certificate, check the calculations, and prepare the manuscript. I directed the research and take responsibility for the claims stated here.
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{AS} S. N. Armstrong and C. K. Smart, \emph{A finite difference approach to the infinity Laplace equation and tug-of-war games}, Trans. Amer. Math. Soc. 364 (2012), 595--636. Conjecture 7.2, \href{https://arxiv.org/abs/0906.2871}{arXiv:0906.2871}.
+\bibitem{PSSW} Y. Peres, O. Schramm, S. Sheffield and D. B. Wilson, \emph{Tug-of-war and the infinity Laplacian}, J. Amer. Math. Soc. 22 (2009), 167--210. \href{https://arxiv.org/abs/math/0605002}{arXiv:math/0605002}.
+\bibitem{LW} G. Lu and P. Wang, \emph{Infinity Laplace equation with non-trivial right-hand side}, Electron. J. Differential Equations 2010, no. 77. \href{https://www.maths.tcd.ie/EMIS/journals/EJDE/Volumes/2010/77/abstr.html}{Journal article}.
+\end{thebibliography}
+\end{document}

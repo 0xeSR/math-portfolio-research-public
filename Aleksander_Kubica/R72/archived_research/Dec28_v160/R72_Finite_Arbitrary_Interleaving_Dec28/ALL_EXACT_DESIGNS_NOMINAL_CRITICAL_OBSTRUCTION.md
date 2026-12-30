@@ -1,0 +1,23 @@
+# All exact 2-designs: universal positive delay of nominal entropy center
+
+Strengthening and simplification of R72_NONCLIFFORD_HAAR_NOMINAL_CRITICAL_ENTROPY_OBSTRUCTION_DEC28.md. Same fixed even d balanced Hermitian involution noise X, full deterministic pair matchings, p=n^-beta beta>0, exact nominal critical lower, but now arbitrary independent pair exact 2-design gate distributions (even varying by site/time). No Haar orbit symmetry needed. Odd-row gates need only exact 1-design, even-row gates exact 2-design. No full sharp correction or achievability.
+
+1. Group pairs of rows exactly as prior note: odd ideal row U_odd, then even pair blocks each with both sites' pre/post noise and the even ideal gate. Rotate the selected site's two single-jump Kraus operators K± with scalar weights lambda±=p(1-p)(1±g), g=tr(A U_even† A U_even); nojump/double weights lambda0=(1-p)^2, lambda2=p². Other site's pre/post unitary Bernoulli branches have their ordinary weights. Odd ideal row has scalar weight one. For g=±1 (possible atoms for Clifford) corresponding zero norm Kraus is identically zero, omit it.
+
+2. For fixed real Fourier u, define weighted CP-family linear map of each branch ensemble T_u(X)=sum_i lambda_i^(-i u) K_i X K_i† (complex coefficients, not asserted CP). For selected-site rotated block, tr[T_u(I)]=sum_i lambda_i^(1-i u), by normalized trace definition exactly for every even gate. Each ordinary Bernoulli noise weighted map obeys T_u(I)=c_u I and T_u†(I)=c_u I in the bilinear trace dual sense, c_u=(1-p)^(1-i u)+p^(1-i u), since each Kraus is scalar unitary. Thus composing other-site noise before/after the rotated block multiplies its normalized trace on I by c_u², despite not preserving scalar selected-block output. Tensor disjoint even pair blocks factorize global normalized trace on I:
+   tr_global[T_even,u(I)] = prod_pairs {c_u² sum_i lambda_i(U_even)^(1-i u)}.
+This holds gate-by-gate and uses no randomness.
+
+3. Macrostep consists of odd ideal unitary followed by T_even,u. For each even gate realization, its weighted effect X=T_even,u^*(I) (bilinear trace dual, avoid complex conjugation ambiguity) satisfies tr X=tr T_even,u(I). Average over fresh odd-row gates: their independent exact 1-designs on disjoint covering pairs give
+   E_odd U_odd† X U_odd = tr_global(X) I
+for every matrix X, including non-Hermitian. This is global full depolarization because tensor product local completely depolarizing maps is global completely depolarizing; no geometric connectivity needed within row. Averaging independent even pair gates then gives scalar product of expected local characteristic factors above. The final unpaired row if present has ordinary Bernoulli noise, whose weighted effect scalar exactly, followed backward by ideal gate conjugation preserving scalar.
+
+4. Recursing backward through independent macrosteps proves exactly the annealed characteristic function factorization of actual Choi Kraus-history self-information I=-ln product assigned scalar lambdas. Thus its annealed law equals sum of independent scalar random variables: each rotated pair independently draw its even gate, then one mark with probabilities lambda_i; each residual ordinary fault independent Bernoulli. This factorization makes no claim actual physical branch probabilities are scalar product conditioned on circuit. It is exact for all fixed n and all real u. Finite characteristic functions well-defined omitting zero terms.
+
+5. Mean deficit of one rotated block is p(1-p) E F(g), F(g)=(1+g)ln(1+g)+(1-g)ln(1-g)>=g², as prior note. Exact 2-design implies E g²=1/(d^4-1) exactly via two-copy twirl, even if gate law not Haar and differs per block. Hence total mean
+   E I <= M h(p) - (M/4+O(n)) p(1-p)/(d^4-1)
+        = M h(p) - [1/(4(d^4-1))+o(1)]mu.
+Variance O(mu a²) uniform all designs by bounded x ln²x for x∈[0,2]. Under polynomial critical depth mu~2nln d/a, mu/w->infty, so when M h(p)<=lnq+c mu+o(mu) for any fixed c<1/[4(d^4-1)], actual annealed branch info <=lnq-c' mu with probability tending one, c'>0. The assigned scalar weights sum1 for each gate realization, so at most q exp(-c' mu) such histories. Choi span has that rank and conditional mass tends one in probability by Markov. Unital output marginal tau permits exact same arbitrary-comparator gentle trim as Section5 of prior note, yielding all three half diamond distances->1 in probability.
+
+For qubits universal delay bound mu/60. The exact Clifford profile has a larger/full explicit duplicate correction; this lower is robust for every exact 2-design and demonstrates that local supplied Choi entropy cannot give universal critical center even for non-Clifford or non-Haar exact designs. No historical priority asserted.
+

@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The sharp maximum atom of a permutation dot product},
+pdfsubject={A dense product estimate and a lattice local limit}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{The sharp maximum atom of a permutation dot product}\\[0.4em]
+\large A dense product estimate and a lattice local limit}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For two lists of $n$ distinct real numbers, we prove that the largest atom of their randomly permuted dot product is at most $(12/\sqrt{2\pi}+o(1))n^{-5/2}$, uniformly in the lists. Consecutive integers attain this asymptotic bound. The proof combines a dense version of a gap-and-diameter construction with a reduction to dense integer arrays and a local limit theorem. It removes the logarithm in the estimate of Do, Nguyen, Phan, Tran and Vu and yields the constant in Conjecture~3.1 of Hunter, Pohoata and Zhu. We also obtain a necessary arithmetic structure for near equality.
+\end{abstract}
+
+\section{Statement}
+
+For real lists $A=(a_i)_{i=1}^n$, $B=(b_j)_{j=1}^n$, write
+\[
+ Z_{A,B}=\sum_i a_i b_{\pi(i)},\qquad
+ \rho(A,B)=\max_{x\in\R}\Pr(Z_{A,B}=x),
+\]
+where $\pi$ is uniform on the permutations of $[n]$.
+Throughout, entries within each list are distinct. Values from
+different lists may coincide. Translating or rescaling the lists
+independently, with nonzero scale factors, preserves $\rho$.
+
+\begin{theorem}\label{sharp}
+Uniformly over the two lists,
+\[
+        \rho(A,B)\le
+          \left(\frac{12}{\sqrt{2\pi}}+o(1)\right)n^{-5/2}.
+\]
+When $A=B=(1,\ldots,n)$, equality holds asymptotically.
+\end{theorem}
+
+This settles the logarithm-removal question in \cite[Sec.~12.1]{D}
+for the estimate labelled Corollary~3.3 on p.~11 and gives the
+constant proposed in \cite[Conjecture~3.1]{H}. In contrast,
+\cite{P} and \cite{C} estimate the number of different values.
+A lower bound on that number need not control the largest atom.
+
+We give the short argument for the order of magnitude first.
+Throughout, $kS$ denotes the $k$-fold sumset. The key observation
+is that a dense part of a product table suffices if we may take
+a bounded sum of differences. A one-dimensional progression
+then forces both input lists, after small deletions and separate
+affine changes, into integer intervals of linear size.
+Section~\ref{independent} gives another derivation of this
+reduction without using an inverse theorem.
+
+\section{Packing a dense product table}
+
+The minimum gap and diameter construction below is adapted from
+Pohoata \cite[Lemma~5.1]{P}. We choose distances on a trimmed
+table and then take two different common neighborhoods. This
+allows missing products even at the smallest gap and the ends
+of the diameter.
+
+\begin{lemma}\label{pack}
+Let $X,Y\subset\R$ be finite sets of size at least two. Suppose
+a set $Q$ contains $xy$ for all but at most $k$ columns of each
+row and all but at most $k$ rows of each column. Then
+\[
+       |3Q-3Q|\ge (|X|-2k)_+(|Y|-2k)_+ .
+\]
+\end{lemma}
+\begin{proof}
+Choose $u,v\in X$ at the smallest nonzero distance and $r,s\in Y$
+at the largest distance. Set $d=u-v$ and $M=r-s$.
+Let $Y'$ consist of columns good for both $u,v$, and $X'$ of
+rows good for both $r,s$. Each loses at most $2k$ elements.
+Then $dY'\subset Q-Q$ and $MX'\subset Q-Q$. On $X'\times Y'$,
+\[
+                       (x,y)\longmapsto 2Mx+dy
+\]
+is injective. If $x\ne x'$, then $2|M||x-x'|\ge2|M||d|$,
+while $|d||y-y'|\le |d||M|$. Equality of images thus forces
+$x=x'$ and then $y=y'$. Every image belongs to $3Q-3Q$.
+\end{proof}
+
+Fix $0<\eta<1/20$. If $Q$ contains
+$(a_i-a_j)(b_k-b_l)$ for at least $(1-\eta^2)n^4$ quadruples,
+average over $j,l$ and fix a pair of anchors leaving at most
+$\eta^2 n^2$ missing products. Translate both lists by these
+anchors. Delete rows and columns having more than $\eta n$
+missing entries in the original translated table.
+At most $\eta n$ rows and $\eta n$ columns are deleted.
+Write $X,Y$ for the surviving sets. Each row and each column
+still misses at most $\eta n$ products. By Lemma~\ref{pack},
+\begin{equation}\label{dense}
+                    |3Q-3Q|\ge(1-3\eta)^2 n^2
+\end{equation}
+for all sufficiently large $n$.
+
+\begin{proposition}\label{order}
+One has $\rho(A,B)=O(n^{-5/2})$. Furthermore, for every fixed
+$\alpha>0$ and $\varepsilon>0$, if $\rho(A,B)\ge\alpha n^{-5/2}$
+then, after separate affine changes, each list has at least
+$(1-\varepsilon)n$ entries among the integers in $[-Kn,Kn]$,
+where $K$ depends only on $\alpha,\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+It suffices to consider $\rho=\rho(A,B)\ge n^{-3}$.
+By the inverse theorem \cite[Theorem~2.1]{D}, with exceptional
+fraction $\eta^2$, one can take $Q$ above to be a proper symmetric
+generalized arithmetic progression of bounded rank $r=O_\eta(1)$,
+with
+\[
+              |Q|\ll_\eta \rho^{-1}n^{-r/2}.
+\]
+The constants are uniform for fixed $\eta$. Here the progression
+is the image of an integer box with side intervals $[-L_i,L_i]$,
+and properness gives $|Q|=\prod_i(2L_i+1)$.
+Enlarging every interval by a factor of six gives
+$|3Q-3Q|\le6^r|Q|$. Thus $r\ge1$ by \eqref{dense} for large $n$,
+and $\rho\ll_\eta n^{-2-r/2}$. This proves the first assertion.
+Under the lower bound with fixed $\alpha$, necessarily $r=1$
+for large $n$.
+
+In this case $Q$ lies in a progression of step $g>0$ with
+indices of absolute value at most $K_0n^2$. The same argument
+works if this last inclusion is all we know. Choose $y_*$ of
+maximum absolute value in $Y$ and put $D=|y_*|>0$.
+At least $(1-2\eta)n$ rows in $X$ are good for this column.
+These rows lie in $[-K_0n^2g/D,K_0n^2g/D]$. Two of them have a
+nonzero gap $d$ of size at most $C_\eta K_0ng/D$, by averaging
+consecutive gaps. On their common good columns, $dy/g$ is integral,
+and $|dy/g|\le C_\eta K_0n$. There are at least $(1-3\eta)n$
+such columns. Reverse the roles of rows and columns for the
+other list. Choosing $3\eta<\varepsilon$ proves the claim.
+\end{proof}
+
+\section{A local limit for dense integer lists}\label{local}
+
+Use $m$ for the new length. Suppose $X=(x_i)$ and $Y=(y_j)$
+are distinct integer lists, each of diameter at most $K m$
+for a fixed $K\ge1$. We impose the following condition along a
+sequence of lengths tending to infinity. For every fixed prime
+$p$, the limsup of the largest fraction of either list in a
+single residue class modulo $p$ is less than one. The bound
+away from one may depend on $p$.
+
+Let $Z=Z_{X,Y}$, $\mu=\mathbb EZ$, $\sigma^2=\operatorname{Var}Z$.
+Writing $Q_X=\sum_i(x_i-\bar x)^2$ and similarly for $Y$ gives
+\begin{equation}\label{variance}
+ \sigma^2=\frac{Q_XQ_Y}{m-1},\qquad
+ Q_X=\frac{1}{2m}\sum_{i,j}(x_i-x_j)^2\ge\frac{m(m^2-1)}{12}.
+\end{equation}
+The first identity follows by centering and using the off-diagonal
+covariance $-Q_Y/(m(m-1))$ for two sampled values. The inequality
+follows on sorting $X$ and using $|x_i-x_j|\ge|i-j|$.
+In particular $\sigma\asymp_K m^{5/2}$.
+
+\begin{lemma}\label{locallemma}
+Under the residue condition above,
+\[
+ \sup_{s\in\Z}\left|
+    \sigma\Pr(Z=s)-
+       \frac{1}{\sqrt{2\pi}}\exp\left(-\frac{(s-\mu)^2}{2\sigma^2}\right)
+                  \right|\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\|t\|$ be distance to the nearest integer. Write
+$\phi(t)=\mathbb E\exp(2\pi i t Z)$ and
+\[
+ D_m(t)=\frac{1}{m^4}
+     \sum_{i,j,k,l}\|t(x_i-x_j)(y_k-y_l)\|^2 .
+\]
+The characteristic-function bound \cite[Corollary~4.2]{D}
+from Roos's permanent inequality \cite[Eq.~(8)]{R} is
+\begin{equation}\label{roos}
+                          |\phi(t)|\le\exp(-mD_m(t)/2).
+\end{equation}
+Indeed the average of the squared cosines over distinct ordered
+pairs is at most $1-4D_m(t)$ by $|\sin\pi u|\ge2\|u\|$.
+The exponent in the permanent inequality is
+$\lfloor m/2\rfloor/2\ge m/8$.
+
+\emph{The frequencies away from zero.}
+For every fixed $c>0$ we claim
+\begin{equation}\label{away}
+ \liminf_{m\to\infty}
+       \inf_{c/m^2\le |t|\le1/2}D_m(t)>0.
+\end{equation}
+We record an elementary observation. Suppose $Y$ is as above,
+$\beta_m\to0$, and
+$m^{-2}\sum_{k,l}\|\beta_m(y_k-y_l)\|^2\to0$.
+Then $m|\beta_m|\to0$. Indeed, we may select one $l$ and
+$\delta_m\to0$ such that all but $o(m)$ indices $k$ have
+$\|\beta_m(y_k-y_l)\|\le\delta_m$. If
+$m|\beta_m|\ge c_0>0$ on a subsequence, the number of distinct
+integer differences in that range is at most
+\[
+      (2Km|\beta_m|+3)(2\delta_m/|\beta_m|+1)=o(m),
+\]
+by counting the integers near each possible multiple.
+This is a contradiction.
+
+If \eqref{away} fails, take such $t=t_m$ with $D_m(t)\to0$.
+By averaging, choose an anchor $j$ and a set $I$ of
+$m-o(m)$ rows such that the mean over $k,l$ for $(i,j)$ tends
+to zero uniformly for $i\in I$. To see uniformity, take an
+anchor at or below the average and remove terms above the square
+root of that average, retaining all terms if it vanishes.
+The triangle inequality on the circle and $(a+b)^2\le2a^2+2b^2$
+now give the same $o(1)$ bound for any pair of rows in $I$.
+Two such rows have a positive gap $d=O_K(1)$ by the diameter
+bound. Pass to a subsequence fixing $d$. Thus
+\[
+                   m^{-2}\sum_{k,l}\|t d(y_k-y_l)\|^2=o(1).
+\]
+Repeating the anchor and close-pair argument on $Y$ gives a fixed
+positive integer $e=O_K(1)$ with $\|t d e\|=o(1)$.
+Along a further subsequence $t=a/q+u$ with $u\to0$ and a fixed
+reduced rational $a/q$. Multiplying the preceding phases by
+$q$ preserves their vanishing mean square. The observation with
+$\beta_m=qdu$ gives $m|u|\to0$.
+
+Now take the two most separated rows in $I$, with gap
+$D\asymp_K m$ by distinctness. Their phases likewise have
+mean square $o(1)$. Since $qDu\to0$, the observation applies
+again, giving $m^2|u|\to0$. Hence replacing $t$ by $a/q$
+changes every phase by $o(1)$ uniformly. For all but $o(m^4)$
+quadruples, $q$ must divide $(x_i-x_j)(y_k-y_l)$.
+If a prime $p$ divides $q$, the residue condition ensures that
+a positive fraction of pairs in each list have difference
+nonzero modulo $p$. Their product also has positive density,
+a contradiction. Therefore $q=1$, and $|t|\le1/2$ implies
+$a=0$. This violates $|t|\ge c/m^2$, proving \eqref{away}.
+
+\emph{The central frequencies.}
+For $|t|\le1/(2K^2m^2)$ no phase wraps, so
+$D_m(t)=4t^2Q_XQ_Y/m^2$. Thus \eqref{roos} gives
+$|\phi(t)|\le e^{-\sigma^2t^2}$ on this interval.
+The centered standardized variable converges in law to a
+standard normal by \cite[Eq.~(1.6)]{CF}. In fact the entries
+$(x_i-\bar x)(y_j-\bar y)/\sigma$ have zero row and column sums,
+the permutation sum has variance one, and the largest absolute
+entry is $O_K(m^{-1/2})$.
+
+In the inversion integral change variables to $z=\sigma t$.
+The centered characteristic functions converge pointwise to
+$e^{-2\pi^2z^2}$ and are bounded by $e^{-z^2}$ on a central
+interval expanding to the whole line. The rest of the integral
+has absolute value $O(\sigma e^{-c' m})$ for some $c'>0$ by
+\eqref{away} and \eqref{roos}. This gives convergence in
+$L^1$ after setting the integrands to zero off $[-\sigma/2,\sigma/2]$.
+Multiplication by $e^{-2\pi i z(s-\mu)/\sigma}$ costs nothing
+in absolute value. Fourier inversion of the Gaussian proves the
+claim uniformly in $s$.
+\end{proof}
+
+\section{Conditioning, aperiodicity and the sharp constant}
+
+If specified entries must be removed from the two lists, expose
+all matches involving those entries. Given the exposed matching,
+the remaining bijection is uniform, and the contribution of all
+exposed pairs is fixed. For an atom of maximal probability there
+is a realization of this exposure whose conditional probability
+is at least the original one. The remaining maximum atom can
+therefore be taken at least as large, deleting at most the total
+number of specified entries. This step does not incur a factor
+for the probability of the chosen matching.
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Write $C_*=12/\sqrt{2\pi}$. If the upper bound fails, take a
+sequence of lengths tending to infinity with
+$\rho\ge\alpha n^{-5/2}$ for a fixed $\alpha>C_*$.
+Choose $\varepsilon>0$ with
+$\alpha(1-2\varepsilon)^{5/2}>C_*$.
+Apply Proposition~\ref{order} and the conditioning step.
+We get integer lists of length $m\ge(1-2\varepsilon)n$ and
+diameter $O_\varepsilon(m)$ on each side, with maximum atom at
+least $\rho$.
+
+To arrange the residue condition, if it fails choose a fixed
+prime $p$ and pass to a subsequence on which $m-o(m)$ elements
+of one list occupy one residue class modulo $p$. Expose matches
+of the exceptions as above, retaining a maximum atom at least
+as large. Translate and divide that list by $p$. Integrality
+and distinctness remain. This procedure must terminate after a
+bounded number of steps. Indeed, the product of the two diameters
+divided by the square of the length starts bounded, stays at
+least $(1-1/m)^2$, and at each step its limsup is reduced by
+a factor at least two. Passing to subsequences only decreases
+the limsup. Each step loses $o(m)$ positions.
+
+Write $m'$ for the final length. By Lemma~\ref{locallemma}
+and \eqref{variance} the resulting maximum atom is at most
+$(C_*+o(1))(m')^{-5/2}$. But $m'\ge(1-2\varepsilon-o(1))n$,
+contradicting the choice of $\varepsilon$. For both lists
+$[n]$ the residue condition holds and the variance bound is
+an equality. Take $s$ to be the integer closest to the mean
+in Lemma~\ref{locallemma}. This proves sharpness.
+\end{proof}
+
+\begin{corollary}\label{stability}
+If $\rho(A,B)=(C_*+o(1))n^{-5/2}$, each original list differs
+from an arithmetic progression of length $n$ in $o(n)$ positions,
+after reordering. The two steps may differ.
+\end{corollary}
+
+\begin{proof}
+Fix a small $\varepsilon>0$ and make the preceding reductions.
+The final length $m$ satisfies $m\ge(1-2\varepsilon-o(1))n$.
+Along the resulting subsequence, comparison with the local
+upper bound shows
+\[
+ \frac{Q_XQ_Y}{[m(m^2-1)/12]^2}
+       \le (n/m)^5(1+o(1)).
+\]
+Each factor relative to its minimum is at least one. Thus
+$Q_X-m(m^2-1)/12=O(\varepsilon m^3)+o(m^3)$, and likewise
+for $Y$. Sort $X$ and write $x_i=i+d_i$. Then $d_i$ is
+nondecreasing. Expanding the squared gaps in \eqref{variance}
+and dropping the nonnegative cross terms gives
+$\sum_i(d_i-\bar d)^2=O(\varepsilon m^3)+o(m^3)$.
+All but $O(\varepsilon^{1/3}m)+o(m)$ entries lie within
+$\varepsilon^{1/3}m$ of $i+\bar d$. They lie in an integer
+interval of length at most $m+2\varepsilon^{1/3}m+2$.
+Trimming or extending to $n$ consecutive integers costs
+$O(\varepsilon^{1/3}n)+o(n)$ entries. Undo the affine changes
+on the two lists. If the conclusion failed with a fixed positive
+fraction of exceptions along some sequence, taking $\varepsilon$
+sufficiently small and applying this reasoning on a subsequence
+would contradict it.
+\end{proof}
+
+\section{A direct route to the progression reduction}\label{independent}
+
+For completeness we show that only the Fourier level-set part
+of the permutation inverse argument is needed here. This gives
+a second proof of Proposition~\ref{order} using \cite[Eq.~(8)]{R}
+and no general inverse theorem.
+
+Let $\rho\ge n^{-3}$. The additive group $\Gamma$ generated
+by the finitely many $a_i b_j$ is free abelian of finite rank.
+Integrate on its character torus with normalized Haar measure.
+For a character written additively as $\theta:\Gamma\to\R/\Z$
+put
+\[
+ E(\theta)=n^{-4}\sum_{i,j,k,l}
+      \|\theta((a_i-a_j)(b_k-b_l))\|^2.
+\]
+By character orthogonality and the same permanent bound as in
+\eqref{roos}, applied to entries $e^{2\pi i\theta(a_i b_j)}$,
+\[
+                 \rho\le\int e^{-nE(\theta)/2}\,d\theta .
+\]
+For some integer $s\ge1$, the band
+$U=\{s-1\le nE(\theta)/2<s\}$ has measure
+$\mu\gg\rho e^{s/2}$. Indeed, otherwise the upper bounds on
+the bands, multiplied by $e^{1-s}$ and summed, give less than
+$\rho$ for a small enough implicit constant.
+In particular $s=O(\log n)$.
+
+Let $Q$ consist of the rectangle products $z$ for which
+$\mu^{-1}\int_U\|\theta(z)\|^2\,d\theta\le2s/(\eta^2n)$.
+The set is symmetric, contains zero, and discards at most
+$\eta^2n^4$ quadruples by averaging. For
+$k=\lfloor c\eta\sqrt{n/s}\rfloor$, with $c>0$ small and
+absolute, every $z\in kQ$ satisfies the same mean-square
+bound with the right side multiplied by $k^2$, by the triangle
+inequality in $L^2$. Hence
+$\Re\int_U e^{2\pi i\theta(z)}\,d\theta\ge\mu/2$, using
+$\cos(2\pi u)\ge1-2\pi^2\|u\|^2$.
+Bessel's inequality for $\mathbf1_U$ gives
+\begin{equation}\label{band}
+                 |kQ|\le4/\mu\ll \rho^{-1}e^{-s/2}.
+\end{equation}
+
+Put $B_0=6Q$ and $l=\lfloor k/6\rfloor$. Then $|B_0|\gg n^2$
+by \eqref{dense}, since $Q=-Q$. Let $D$ be the diameter of $B_0$,
+translate $B_0$ so its endpoints are $0,D$, and denote the
+translate by $B_1$. The $l$ translates
+$jD+(B_1\setminus\{D\})$, $0\le j<l$, are disjoint in $lB_1$.
+Since $|lB_1|=|lB_0|\le |kQ|$, it follows that
+$l n^2\ll\rho^{-1}e^{-s/2}$. This yields the log-free bound
+because $\sqrt{s}e^{-s/2}$ is bounded.
+
+Now assume $\rho\ge\alpha n^{-5/2}$. Then
+$|lB_1|=O_{\alpha,\eta}(l n^2)$ by \eqref{band}.
+Reduce $B_1$ modulo $D\Z$ and denote its image by $B_2$.
+It is symmetric and contains zero. For $j=\lfloor l/2\rfloor$,
+each element of $jB_2$ has a lift in $jB_1$ and hence at least
+$l-j+1$ different lifts in $lB_1$, obtained by adding copies of
+the two endpoints. Thus $|jB_2|\ll_{\alpha,\eta} n^2$, whereas
+$|B_2|=|B_1|-1\gg n^2$.
+
+In the group generated by $B_2$ consider word distance for $B_2$.
+Along a shortest path of length $3M$, the balls of radius one
+at vertices numbered $0,3,\ldots,3M$ are disjoint. For fixed
+$M$ these balls are all in $jB_2$ for sufficiently large $n$.
+Taking $M$ larger than the bounded ratio $|jB_2|/|B_2|$
+excludes any such path from the identity. Thus the generated
+group is all contained in $jB_2$ and has finite order
+$h=O_{\alpha,\eta}(n^2)$. All elements of $B_1$ are multiples
+of $D/h$. Since $0\in B_0$, undoing the translation preserves
+this lattice. As $Q\subseteq B_0$, the close-row argument of
+Proposition~\ref{order} applies. This completes the direct
+reduction.
+
+
+
+\section*{Formal verification}
+The \texttt{RectanglePacking} module proves the dense product injection, its cardinality estimate \texttt{packing}, growth in a proper symmetric progression, and the deduction \texttt{pointBound} from a progression-size estimate. It also verifies the arithmetic of the lattice rescaling, translated copies, squared-gap comparison and consecutive-integer variance. The external inverse theorem, averaging, Fourier analysis, limiting constant and stability argument are in the text. The formal target for the logarithm removal therefore has the explicitly stated inverse-theorem input.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} V.~H.~Do, H.~H.~Nguyen, K.~H.~Phan, T.~Tran and V.~H.~Vu,
+\href{https://arxiv.org/pdf/2512.21779v2\#page=52}{The anti-concentration phenomenon with respect to random permutations},
+arXiv:2512.21779v2 (2026), Theorem~2.1, Corollaries 3.3 and 4.2,
+Sections 5 and 12.1.
+\bibitem{H} Z.~Hunter, C.~Pohoata and D.~G.~Zhu,
+\href{https://arxiv.org/pdf/2601.06019\#page=8}{A Hal\'asz-type theorem for permutation anticoncentration},
+arXiv:2601.06019 (2026), Conjecture~3.1.
+\bibitem{P} C.~Pohoata,
+\href{https://arxiv.org/pdf/2601.12445\#page=9}{Distinct permutation dot products},
+arXiv:2601.12445 (2026), Lemma~5.1.
+\bibitem{C} R.~Carpenter, C.~Defant and N.~Kravitz,
+\href{https://arxiv.org/abs/2601.15276}{On the number of permutation-twisted dot products},
+arXiv:2601.15276 (2026).
+\bibitem{R} B.~Roos,
+\href{https://arxiv.org/pdf/1906.06176\#page=4}{New inequalities for permanents and hafnians and some generalizations},
+arXiv:1906.06176, Eq.~(8).
+\bibitem{CF} L.~H.~Y.~Chen and X.~Fang,
+\href{https://arxiv.org/pdf/1111.3159\#page=3}{On the error bound in a combinatorial central limit theorem},
+arXiv:1111.3159, Theorem~1.1 and Eq.~(1.6).
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

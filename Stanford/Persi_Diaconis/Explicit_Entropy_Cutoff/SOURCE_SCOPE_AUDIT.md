@@ -1,0 +1,18 @@
+# ST-DIA-06 — independent source-level audit, December 29, 2026
+
+Direct source: P. Diaconis, Some things we've learned about Markov chain Monte Carlo, Bernoulli (2013), Section 5, Question 1 on PDF page 9 (arXiv:1309.7754). The exact requested example is N=2n. Distinct from ST-DIA-05 (third generator for shift-or-swap) and the earlier 2003 shuffling/feedback variants.
+
+## Mathematics
+Complete written answer to this binary case, not the general explicit Abelian generator problem. The random linear collision bound yields a common hash for all good spheres; exponential potential squaring on a subspace quotient gives final maximum deficit bounded by log(Q)/2^s+(e-1)delta-log(1-rho). Avoiding columns and pairwise differences preserves distinct nonzero columns. The outer rounding follows from 2d=M+2S and R<M<=4jS, so K>=8j gives 2KS-R>=KS and K<=8j(K-k+1). Retaining two field rows prevents cross-superblock collisions. Given entire ordered allocation, within-block choices are independent; bounded differences on actual fixed-step occupancy yields the good sphere probability; conditional mixture flags, union and Markov bounds produce TV<=8j L e_b=o(1). Successful field symbols make output uniform via invertible Vandermonde submatrices and truncation. The entropy ball gives subcritical TV->1. Larger-than-half support proves even reachability and odd return, hence ergodicity. No independent-count approximation. Entropy threshold T_n approximately 0.24853n. Bit complexity polynomial in output dimension, but field search alone O(poly(d)n^32768), not practical; runtime and executable extraction are written, not machine-model formalized.
+
+## Prior and scope
+Wilson (1997) random generators attain the almost-all threshold. Hermon–Olesker-Taylor JEMS (2026) Open Problem 1, PDF page 63, asks for explicit entropic generators more generally, including the cyclic-prime example. That wider problem is not claimed solved. Pathegama–Barg code smoothing is closely related but uses different noise models; supplied bounded prior audit preserved. No absolute priority or peer review claimed.
+
+## Formal evidence
+69 unique PASS lines (57 principal modules plus 12 imports), 132 reported axiom checks, supplied independent historical trust-zero Lean 4.19.0 with Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. All 69 source hashes in that log match actual supplied bytes and manifest validates. Axioms only propext, Classical.choice, Quot.sound (some two-axiom subsets). No custom axiom/sorry/admit/native_decide tokens in Lean modules. Principal endpoint ExplicitCutoff.selected_cutoff in Reachability.lean concerns actual selectedGenerators n, eventual injection/nonzero columns, both floor TV limits, eventual even-word reachability for every state, and odd closed word. selectedGenerators_good certifies selected matrix/polynomial and explicit coordinate/leftover assembly. upper_limit/lower_limit prove ratio sequence statements. Runtime/extraction remain written. Historical replay only: no fresh Lean execution by this auditor, as coordinated with other compiler jobs. Current strict publication gate depends on verification workflow, no publication performed.
+
+Original archive SHA256: 657f8eba085898869a0584d59b6710d49071c012c37d47f441d6f6bef0c6d5a6
+Principal exact source SHA256: 27f07a847a3160b439f3a422e0470b7286c1d3a47fcd7614620c56318a7d5010
+Independent historical replay log SHA256: a630fc97f43b3e9b3062f895917f93f859c3bc1303ef2ff4563eea4cd7af4025
+
+Canonical A4 edition preserves the mathematical prose/proof and original source archive; adds author and requested disclosure plus explicit exponent from the original complexity estimate. Six A4 pages visually reviewed, no overfull warnings.

@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Phase-Averaging Explanation of the Four-Weight Symmetry},
+pdfsubject={Kenyon research questions, no. 253}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A Phase-Averaging Explanation\\of the Four-Weight Symmetry}\\[0.4em]
+\large Kenyon research questions, no. 253}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The torus-limit free energy for the square-grid dimer model is invariant under every permutation of its four directional weights. The one-edge probabilities transform equivariantly, and the entropy inherits the symmetry.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Explain the emergent permutation symmetry in the four weights of the torus-limit formulas~\cite{QuestionSource}.
+
+A change of phase variables and one Jensen average reduce the symbol to the maximum of two moduli. The extra transposition becomes pointwise visible in the first modulus, and together with the original exchanges generates the full permutation group.
+
+\section{The pressure symmetry}
+
+The \href{https://arxiv.org/pdf/math/0008220v3\#page=42}{four-weight symmetry} of the bulk free energy follows before evaluating the integral. In the notation of the source the symbol is $a/z+bz+i(c/w+dw)$ at independent unit phases $z,w$. Multiply by $z$ and put $u=iz/w$, $v=izw$. The new pair is again Haar uniform by surjectivity of the torus homomorphism followed by translation. The symbol becomes
+\[
+(a+cu)+(d-bu)v.
+\]
+Jensen averaging in $v$ leaves the mean over $u$ of
+\[
+\log\max(|a+cu|,|d-bu|).
+\]
+For each unit $u$, exchanging $a,c$ leaves the first modulus unchanged. Combined with the ordinary exchanges $a,b$ and $c,d$, this generates every permutation of the four weights.
+
+Logarithmic differentiation yields the corresponding permutation of the one-edge probabilities wherever differentiable, with continuous extension at the boundaries specified by the source. Subtracting the expected log weights gives the entropy symmetry. The continuous phase average is essential to this proof. No assertion about arbitrary multi-edge observables at fixed locations is needed.
+
+Lean checks the change of variables identity and modulus comparison.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{DimerPrinciples.scalarSymbol} and \texttt{DimerPrinciples.swap} check the change of variables and modulus equality. The pressure integral, Haar averaging and differentiation use the source and the written proof.\par}
+
+The accompanying \texttt{Kenyon253.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Henry Cohn, Richard Kenyon, James Propp, \href{https://arxiv.org/pdf/math/0008220v3\#page=42}{A variational principle for domino tilings, After the ideal hyperbolic pyramid interpretation}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

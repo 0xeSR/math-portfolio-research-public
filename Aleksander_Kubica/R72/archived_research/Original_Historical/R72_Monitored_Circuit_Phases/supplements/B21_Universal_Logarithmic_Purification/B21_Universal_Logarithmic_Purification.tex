@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Universal logarithmic purification and area laws in strongly monitored one-dimensional interacting systems},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\title{Universal logarithmic purification and area laws in strongly monitored one-dimensional interacting systems\\[0.35em]\large Planar two- and four-copy swap resummations}
+\author{Sai Suhas Rangineeni}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a uniform logarithmic purification time for arbitrary inputs of open one-dimensional interacting quantum chains in explicit strong-measurement regimes, including continuous diffusive monitoring with deterministic or Brownian Hamiltonian interactions and projective Poisson monitoring. A planar component-swap identity permits exact outside resummation of two-copy amplitudes under their common measurement record. The resulting actual Born-weighted square-root impurity decays at a system-size-independent exponential rate with only linear prefactor in the number of sites. Consequently every arbitrary physical encoding of a logical qubit fails at logarithmic time. At stronger sufficient rates a four-copy variant bounds trace-norm correlations between any interval and distant region. A direct Schmidt-tail argument gives a uniform interacting trajectory area law, not merely a Gaussian or rank-area result. No Gaussianity or parity symmetry is required. We do not establish the weak-monitoring regime or a single input-independent entanglement-breaking approximation at logarithmic time.
+\end{abstract}
+
+\section{Models and theorem}
+The physical system $Q$ is an open chain of $L$ qubits, with site occupation projectors of $n_i=(I-Z_i)/2$ and an arbitrary untouched reference $R$. The interactions need not be quadratic or parity-preserving. We consider the following efficient monitored processes without feedback:
+\begin{enumerate}
+\item Deterministic nearest-neighbor Hamiltonian with $\|h_e\|\le J$ and independent Poisson projective occupation measurements at rate $\gamma$. On-site Hamiltonians arbitrary finite.
+\item Deterministic nearest-neighbor Hamiltonian with $\|h_e\|\le J$ and continuous diffusive monitoring $Q_i=\sqrt{\gamma}\,n_i$.
+\item Independent nearest-neighbor Hamiltonian Brownian increments $-iH_{e,a}dV_{e,a}$, anti-Hermitian generators $C_{e,a}=-iH_{e,a}$ in Stratonovich form, $j=\max_e\sum_a\|H_{e,a}\|^2$, and the same continuous monitoring.
+\end{enumerate}
+For models 2 and 3, deterministic on-site terms may be included and commute with the measured occupation. Full outcomes, times, and Brownian controls are retained, under the actual Born law.
+
+\begin{theorem}\label{thm:main}
+For any initial state, the normalized conditional physical state obeys
+\[
+\E_{\rm Born}\sqrt{1-\Tr\rho_{Q,t}^2}\le 2\sqrt2\,L e^{-ct}
+\]
+for $\gamma>0$ in the following regimes:
+\[
+\begin{array}{c|c|c}
+\text{model}&\text{threshold}&c\\\hline
+1&\gamma\ge128J&\gamma/32\\
+2&\gamma\ge8192J&(\gamma/16)\ln(11/10)\\
+3&\gamma\ge2^{26}j&(\gamma/16)\ln(11/10).
+\end{array}
+\]
+The decay is uniform in $L,t$, initial state, and dimension of any reference. In particular, for any arbitrary CPTP encoder and full-record decoder without an external quantum bypass, the fidelity for transmission of one half of a maximally entangled logical pair of dimension $K$ is bounded by
+\[
+F_{\rm ent}\le \min\{1,1/K+\min(1,2\sqrt2 L e^{-ct})\}.
+\]
+Thus no fixed logical qubit remains reliably recoverable at $t\ge(1+\beta)\ln L/c$, for any fixed $\beta>0$. At $t\ge(2+\beta)\ln L/c$, the mean physical posterior entropy tends to zero.
+\end{theorem}
+We use the amplitude norm and auxiliary cluster estimates from the companion manuscript \cite{companion}, restating the essential ingredients. Its previous Gaussian entropy argument is not used.
+
+\section{Two-copy reduction and planar swap identity}
+Purify any initial state into $\psi$ on $Q,R$. Let $\psi_y=(M_y\otimes I_R)\psi$ be the unnormalized efficient recorded branch vector, $\nu$ the reference measure, and $p_y=\|\psi_y\|^2$. Thus $\int M_y^\dagger M_y\,d\nu=I$. For jump monitoring $\nu$ includes clock probability and outcome counting; for diffusion it is the Gaussian reference record measure, with the physical measure weighted by $p_y$. Let $S_i$ swap the copies at site $i$, and $S_I=\prod_{i\in I}S_i$. The exact swap identity gives
+\[
+\|(I-S_Q)(\psi_y\otimes\psi_y)\|
+=\sqrt2\,p_y\sqrt{1-\Tr\rho_{Q,y}^2}.
+\]
+No inverse likelihood remains. We will bound the integral of the left side by $4Le^{-ct}$.
+
+Expand the two amplitudes using the \emph{same} record and union graph of their active terms. Details of the expansion are in the next section. Its geometry is a planar rectangle: bottom and top boundaries are initial and final site rows. In the Poisson discretization, vertices are vertical segments cut by projectors, and edges are active nearest-neighbor slots at sublayer gate times. Equivalently use the uncontracted embedded wire graph. In the diffusive coarse-bin geometry each active bond-bin joins the four boundary vertices of its site-time rectangle (via one interior auxiliary vertex), and each selected clean transmitting link joins the two ends of its site-bin. Thus the graph embeds planarly, allowing components to share neither vertices nor edges. 
+
+\begin{lemma}[Boundary interval geometry]\label{lem:planar}
+The intervals between extreme top vertices of distinct components meeting \emph{both} top and bottom are disjoint. Every other component meeting such an interval's interior has all its top vertices there and misses bottom. The remaining top-only components have their top sets entirely within individual gaps between those intervals.
+\end{lemma}
+\begin{proof}
+Take a connected component joining two top vertices $a,b$. A simple path in that component can be perturbed into a proper embedded crosscut whose endpoints are $a,b$ and whose interior avoids the rectangle boundary; the perturbation avoids all other finite disjoint compact components by their positive mutual distance. The crosscut separates the rectangle into a cap incident to the intermediate top arc and its complement containing bottom. No other component meeting that intermediate arc can reach bottom or the remaining top arc. Likewise a proper crosscut from top to bottom forbids any distinct component from straddling its top endpoint. These statements give the assertions, including the case of a one-vertex top interval. Degenerate single-site cases are immediate.
+\end{proof}
+
+For a fixed full union graph pattern $G$, let $v_G(y)$ be its two-copy amplitude sum over all choices active on copy 1 only, copy 2 only, or both, as well as all hidden local splitting indices. A nonbottom component $C$ satisfies
+\begin{equation}\label{eq:invariant}
+S_{\mathrm{top}(C)}v_G=v_G.
+\end{equation}
+Indeed simultaneously swapping copies on every wire of $C$ permutes the signed expansion choices without changing their union, since both amplitudes use identical records and dynamics. Incoming and outgoing cut/reset tensors are separately invariant, and any mixed local splitting index is exchanged with its complementary choice, also included in the sum. A nonbottom component cannot affect the initial $\psi\otimes\psi$, regardless of reference entanglement. The exact outgoing action is its simultaneous top swap. The local splitting below makes this argument explicit.
+
+List the bottom-and-top components in spatial order $C_1,\ldots,C_m$, with top intervals $I_l=[a_l,b_l]$. By Lemma~\ref{lem:planar} and \eqref{eq:invariant}, $S_Qv_G=(\prod_l S_{I_l})v_G$. Telescoping this commuting product gives the key identity
+\begin{equation}\label{eq:key}
+ (I-S_Q)v_G
+ =\sum_{l=1}^m S_{[1,a_l-1]}(I-S_{[a_l,b_l]})v_G.
+\end{equation}
+In fact every gap before $a_l$ consists of whole nonbottom top sets, whose swaps fix $v_G$, and the earlier bottom intervals lie entirely before it. Crucially the prefactor in each summand is determined solely by the indicated component's extreme top vertices. It is independent of every other component. Summing \eqref{eq:key} over $G$ and then fixing this exact component therefore permits complete outside resummation without restricting other components.
+
+\section{Diffusive expansion and norm bound}
+Under independent reference Brownian paths, the finite-volume amplitude is the linear SDE
+\[
+ dF=\left(-iH_{\rm det}+\tfrac12\sum C_{e,a}^2-\tfrac12\sum Q_i^2\right)Fdt
+  +\sum C_{e,a}F\,dV_{e,a}+\sum Q_iF\,dB_i.
+\]
+The Brownian Hamiltonian terms are absent in model 2. The trace likelihood is mean-one and positive; its bounded stochastic-logarithm coefficient changes only the monitor-path drift under Girsanov, as detailed in \cite{companion}. Thus the physical record law is exactly the unnormalized amplitude-squared weighting.
+
+Take $\tau=16/\gamma$, $T=\lfloor t/\tau\rfloor$ bins of duration $u=t/T\in[\tau,2\tau]$ for $t\ge\tau$. For bonds in a distinguished set $S$ and fixed disjoint background $B$, the bin amplitude M\"obius coefficient
+\[
+ G_{S|B}=\sum_{A\subseteq S}(-1)^{|S|-|A|}F_{A\cup B}
+\]
+uses identical noise paths. The companion amplitude estimate is
+\[
+ \E_{\rm ref}\|G_{S|B}\phi\|^2\le x^{2|S|}\|\phi\|^2,\quad
+ x=Ju\ \text{(deterministic)},\qquad
+ x=\sqrt{(3j/2)u e^{ju/2}}\ \text{(Brownian)}.
+\]
+For completeness the homogeneous amplitudes are mean-square isometric by It\^o cancellation. Writing $g_S=\E\|G_{S|B}\phi\|^2$, the deterministic forcing gives $g'_S\le 2J\sqrt{g_S}\sum_{e\in S}\sqrt{g_{S\setminus e}}$. The same-noise Brownian forcing gives extra drift $\Re\langle X,-C^2Y\rangle+\|CY\|^2$ for $X=G_{S|B}\phi,Y=G_{S\setminus e|B}\phi$, hence $g'_S\le j|S|g_S/2+(3j/2)\sum g_{S\setminus e}$. Integration and induction prove the bounds (regularize $\sqrt{g_S}$ at zero). They hold with arbitrary side registers.
+
+Expand both copies by this identity and call a site-bin dirty when any incident bond selected on either copy. Every clean bin factors independently as a local monitor-only amplitude $VK_y$, with $K_y=e^{Qy-Q^2u}$, $y\sim N(0,u)$ and diagonal on-site unitary $V$. Its two-copy amplitude product splits as
+\[
+ (VK_y)^{\otimes2}
+ =\sum_b k_b^2(VP_b)\otimes(VP_b)
+ +k_0k_1\sum_b(VP_b)\otimes(VP_{1-b}),
+\]
+where the first term disconnects the wire (rank-one effect and reset), and the second is a clean transmitting vertical link. Hidden $b$ is summed, not observed. Every diagonal reset/effect is separately swap-even, and the mixed term's two choices exchange under swap. Moreover $\epsilon=\E k_0 k_1=e^{-\gamma u/2}$, and $L(y)=k_0k_1/\epsilon$ has mean one. The mixed term factors as $\epsilon$ times $\sqrt{L(y)}VP_b$ and $\sqrt{L(y)}VP_{1-b}$, each an integrated squared-norm isometry after summing $b$. The diagonal term is likewise norm-isometric on each copy since $\E k_b^2=1$. These are the local ingredients for \eqref{eq:invariant}.
+
+Fix a root component $C$ with its active horizontal hyperedges $\mathcal H$ and clean transmitting links $\mathcal E$. Denote $v_C=\sum_{G:\,C\text{ exact component}}v_G$. First specify copy activations of the horizontal hyperedges in $C$. All other touching slots absent; all non-touching slots unrestricted. Touching clean status and splitting choices are fixed by $C$. For each outside amplitude assignment, sum unrestricted outside diagonal+transmitting choices to restore the exact local monitor-only factors. Then sum unrestricted outside M\"obius choices independently on each copy, using $\sum_{A\subseteq B}G_{S\cup A|\emptyset}=G_{S|B}$. The outside background is thereby restored, and forced clean factors tensor off because they have no incident active or outside bonds. For each copy, iterate the single-amplitude conditional $L^2$ estimates over independent reference bins and isometric clean factors (including hidden sums). Cauchy--Schwarz on the product of the two amplitude norms, under the common reference measure and hidden-label summation, then gives
+\[
+ \int\|v_C(y)\|d\nu\le W^{|\mathcal H|}\epsilon^{|\mathcal E|},
+ \qquad W=2x+x^2.
+\]
+Here the three choices per active horizontal slot have summed weight $2x+x^2$. We do \emph{not} assume the tensor-square amplitude itself is an integrated isometry.
+
+These weights are those in the companion auxiliary cluster argument: independent horizontal success $W/(1+W)$ and clean vertical success $\epsilon/(1+\epsilon)$, with dirty vertical edges redundant. The exact component weight is at most its probability times $(1+W)^{4|C|}(1+\epsilon)^{2|C|}$. At the stated thresholds $W,\epsilon<1/100$. Exploration from one vertex tests at most four new hyperedges (up to three children each), and two new vertical links (one child each); for $\eta=\ln(6/5)$ the exponential queue supermartingale yields $\E e^{\eta|C|}\le2$, since $(6/5)(107/100)^4(101/100)^2/2<1$. Compensation exponent $\Lambda=6\ln(101/100)$ satisfies $\eta-\Lambda\ge\ln(11/10)$. A bottom-reaching root component has at least $T+1$ vertices, so its weighted sum is at most $2(10/11)^{T+1}\le2e^{-ct}$. Grouping \eqref{eq:key} by exact $C$ and counting each bottom-and-top component once at its leftmost top vertex, the swap prefactors have norm at most two, giving
+\[
+ \int\|(I-S_Q)(\psi_y\otimes\psi_y)\|d\nu
+ \le 2\sum_{a=1}^L 2e^{-ct}=4Le^{-ct}.
+\]
+For $t<\tau$ the theorem's upper bound on the impurity is trivial.
+
+\section{Projective Poisson case}
+Use the companion fine discretization with independent mask probability $1-e^{-\gamma\delta}$ at bin end, conditioning on the mask. Expand each bond amplitude $U=I+D$ with $\|D\|\le J\delta$, on each copy. The union component is active if either copy selects $D$. Projective amplitudes on both copies have the same outcome, and their $P_y\otimes P_y$ reset and effect tensors are separately swap-even. Thus \eqref{eq:invariant} and \eqref{eq:key} hold. For a specified root component all outside slots sum back to original unitary amplitudes independently on both copies. Conditional on fixed mask, the summed squared norms of each copy contract by the product of its active $\|D\|^2$ factors, since projective instruments with all outcomes summed are mean-square isometries. Cauchy--Schwarz on shared outcomes gives the prescribed-component integrated vector norm bound $W^{|E|}$ with $W=(1+J\delta)^2-1$.
+
+The activation probability $W/(1+W)\le2J\delta$ and compensation $(1+W)^{\#\mathrm{incident}}\le e^{2J\delta\,\#\mathrm{incident}}$ are precisely those in the companion Poisson estimate. Its geometric-segment queue bound yields weighted bottom-reaching sum at most $2e^{-\gamma t/32}$ per top root, hence the same $4Le^{-ct}$ two-copy estimate. In brief, segment lengths are dominated by $1+G_-+G_+$ with geometric failures of success $p$, each segment has at most $2n$ tested slots, and the supermartingale with $\eta=\ln(6/5)$, $\theta=\gamma/16$ gives $\E e^{\eta |C|+\theta\ell_C}\le2$. A bottom-reaching component has total occupied time $\ell_C\ge t$, and subtracting compensation leaves $\theta-4J\ge\gamma/32$.
+
+The exact continuous Poisson law follows by rounding clock marks to bin ends and the finite-volume Trotter/diamond convergence of flagged instruments. To transfer the non-linear functional, let $\sigma_y,\sigma'_y$ denote rounded and true unnormalized joint pure branches, traces $p_y,q_y$. Then
+\[
+\left|\sqrt{2(p_y^2-\Tr\sigma_{Q,y}^2)}
+-\sqrt{2(q_y^2-\Tr(\sigma'_{Q,y})^2)}\right|
+\le2\sqrt{(p_y+q_y)\|\sigma_y-\sigma'_y\|_1}.
+\]
+Use $|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$ and contraction of partial trace to see the inequality. Integration and Cauchy--Schwarz make the error tend to zero with the flagged trace-norm convergence. This establishes the continuous-time conclusion of Theorem~\ref{thm:main}.
+
+\section{Operational and entropy consequences}
+For every record the joint branch state is pure. Its trace distance to a product of its top Schmidt vectors across $Q:R$ is $\sqrt{1-\lambda_{\max}(\rho_Q)}\le\sqrt{1-\Tr\rho_Q^2}$ (since $\lambda_{\max}\ge\Tr\rho_Q^2$). Retaining the same record probability and approximating each branch by this product thus gives a separable $Q+\mathrm{record}:R$ cq approximation with trace distance at most $2\sqrt2Le^{-ct}$. For an arbitrary CPTP encoder, purify its environment into the untouched side together with the logical reference. Any decoder acting on $Q$ and record preserves separability of the comparison state with the logical reference. Trace distance contracts, and a separable state's overlap with a maximally entangled logical pair is at most $1/K$, giving the fidelity bound. This argument is uniform over input and decoder although the separable comparison depends on input. It does not assert a single EB channel close in diamond norm at logarithmic time. Finally for $\varepsilon_y=1-\lambda_{\max}(\rho_{Q,y})$, $S(\rho_Q)\le h_2(\varepsilon_y)+\varepsilon_y L\ln 2$. Jensen and the bound above imply the claimed entropy decay.
+
+
+\section{Four-copy trace decoupling and interacting area law}
+We next prove a spatial result for arbitrary interactions, at a stronger sufficient monitoring rate. No Gaussian entropy identity is needed.
+
+\begin{theorem}[Interacting area law and trace decorrelation]\label{thm:area}
+For the three models of Section 1, respectively assume $\gamma\ge2^{26}J$, $\gamma\ge2^{26}J$, and $\gamma\ge2^{50}j$, with $\gamma>0$. Write $a=10/11$, $c_*=(\gamma/32)\ln(11/10)$. For any contiguous interval $X$ and any nonempty disjoint set $Y$, not necessarily an interval, with $r=\operatorname{dist}(X,Y)$,
+\[
+ \E_{\rm Born}\|\rho_{XY,t}-\rho_{X,t}\otimes\rho_{Y,t}\|_1
+ \le 80a^r+4|X|e^{-c_*t}.
+\]
+The transient is absent for arbitrary product initial densities. For arbitrary pure physical initial states the entropy of every interval $A$ obeys
+\[
+ \E_{\rm Born} S(\rho_{A,t})\le C+C'L^2e^{-c_*t}
+\]
+with universal constants; for pure product starts the transient is absent. In particular there is an actual Born-weighted interacting area law uniformly in size in the stationary-first limit.
+\end{theorem}
+
+\subsection{Trace correlation and an exact four-amplitude identity}
+For a pure branch $\psi_y$ including a reference purification, write $\sigma_y=|\psi_y\rangle\langle\psi_y|$, $p_y=\Tr\sigma_y$, and $X_y=|\psi_y\otimes\psi_y\rangle\langle\psi_y\otimes\psi_y|$. Let $\Phi$ retain only the physical $X,Y$ of copy 1 by partial trace, and write $\operatorname{Ad}S$ for conjugation by a swap. Then
+\[
+ Z_y=\Phi[(I-\operatorname{Ad}S_X)X_y]
+     =p_y\sigma_{XY,y}-\sigma_{X,y}\otimes\sigma_{Y,y}.
+\]
+Thus with $d_y=\|\rho_{XY,y}-\rho_{X,y}\otimes\rho_{Y,y}\|_1\le2$,
+\begin{equation}\label{eq:fourborn}
+ \E_{\rm Born} d=\int p_y d_y\,d\nu
+ \le\sqrt2\int\sqrt{\|Z_y\|_1}\,d\nu .
+\end{equation}
+The square-root bound removes the inverse branch probability and allows four amplitudes to be controlled by single-copy squared-norm estimates.
+
+Expand all four amplitudes (two ket and two bra factors) in each bin using the same noise paths, by the preceding M\"obius expansion. A bond-bin is active if selected on any of the four. A site-bin is dirty if incident to an active bond. The union graph has the same four-vertex horizontal hyperedges. For clean site-bins split the local four-amplitude factor into the all-equal occupation label term (rank-one cut with common hidden label) and the other fourteen possible binary label assignments (vertical link). The term all-equal is separately copy-swap invariant at input and output; the mixed assignments permute under swap and are all summed. Let $X_G$ be the four-amplitude operator sum with fixed union graph $G$, including all copy activation assignments and hidden labels. Thus $X_y=\sum_G X_G(y)$. As in \eqref{eq:invariant}, every nonbottom component $D$ satisfies $\operatorname{Ad}S_{\mathrm{top}(D)}X_G=X_G$: swap both ket copies and both bra copies throughout that component, permuting assignments and signed terms with the same records. For a product initial density this also holds after tracing references for bottom-attached components: directly expand the initial two-copy product density, which is sitewise swap-invariant, or swap each site-local purification reference together with its bottom system site and trace both reference copies at output.
+
+Call a component \emph{bad} if it meets $X$ and either $Y$ or bottom; for product initial omit the bottom condition. Every other component meeting $X$ has total top swap invariant (under the partial trace if needed), and no $Y$ site. Its entire $X$-part swap therefore cancels after $\Phi$: replace it by the full component swap times the swap on its top sites outside $X$, which are all discarded in both copies. This cancellation works in the presence of other commuting swap conjugations.
+
+For each bad component $C$, let $a_C,b_C$ be its extreme top positions \emph{within $X$}. Since $X$ is contiguous and $Y$ outside $X$, the proper crosscut argument shows that every other component meeting a strictly intermediate $X$ position has its top vertices trapped there, and misses both $Y$ and bottom. Also a good component's $X$ positions cannot straddle a bad extreme (their top-to-top crosscut would trap the bad component away from $Y$ and bottom; for product starts only $Y$ matters). Hence bad intervals $I_C=[a_C,b_C]$ disjoint and each good component's whole $X$-part lies in one such interval or one gap. Telescoping after canceling complete good swaps under $\Phi$ gives
+\begin{equation}\label{eq:fourtel}
+ \Phi[(I-\operatorname{Ad}S_X)X_G]
+ =\sum_{\text{bad }C}
+ \Phi\!\left[\operatorname{Ad}S_{X\cap[1,a_C-1]}
+ (I-\operatorname{Ad}S_{I_C})X_G\right].
+\end{equation}
+Indeed intervals preceding $C$ multiply to the prefix on $X$ before $a_C$ up to entire good-component $X$ swaps; all such swaps can be dropped inside $\Phi$. No partial good-component cancellation is assumed. The prefactor depends only on exact $C$. Thus group $X_C=\sum_{G:C\text{ exact component}}X_G$ without any outside restriction, obtaining by contractivity and square-root triangle
+\[
+ \sqrt{\|Z_y\|_1}\le\sqrt2\sum_{\text{bad exact }C}\sqrt{\|X_C(y)\|_1}.
+\]
+
+\subsection{Four-amplitude norm and weighted exploration}
+Set $\tau_*=32/\gamma$, $T=\lfloor t/\tau_*\rfloor$, $u=t/T\in[\tau_*,2\tau_*]$ for $t\ge\tau_*$. Each bin's single-amplitude $L^2$ bound remains $x^{|S|}$ for the coefficient $G_{S|B}$, with the same $x$ as before. For a clean site's four factors, write $k_b$ for diagonal monitor Kraus eigenvalue. All-equal labels use factors $k_b VP_b$ on each amplitude; after common hidden-label summation, each copy separately is an integrated mean-square isometry. For a mixed pattern $\mathbf b=(b_1,b_2,b_3,b_4)$ with $m$ ones, $1\le m\le3$,
+\[
+ \epsilon_{\mathbf b}=\E\prod_{q=1}^4 k_{b_q}^{1/2}
+ =e^{-\gamma u m(4-m)/8}\le e^{-3\gamma u/8},
+ \quad L_{\mathbf b}(y)=\prod_q k_{b_q}^{1/2}/\epsilon_{\mathbf b},
+ \quad \E L_{\mathbf b}=1 .
+\]
+Replace its original four factors by $\sqrt{L_{\mathbf b}}VP_{b_q}$ (adjoint on bra) with scalar $\epsilon_{\mathbf b}^2$ outside. Each individual factor is an integrated squared-norm contraction.
+
+For a prescribed exact bad component specify each nonempty active subset of its four copies on a horizontal slot, and the mixed clean pattern on each forced vertical link. First sum all outside unrestricted clean split choices restoring exact monitor-only factors; then unrestricted outside M\"obius assignments independently on all four amplitudes, yielding the fixed-background coefficients just as before. Forced clean sites factor. For fixed active and mixed assignments, the trace norm of the grouped operator is at most the common hidden-label sum of the product of its four vector norms times $\prod\epsilon_{\mathbf b}^2$. After square root bound this by the sum of products of square-root vector norms, and apply H\"older with exponent four under the common reference measure and all-equal hidden-label sum:
+\[
+ \int\sum_{\rm hidden}\prod_{q=1}^4\|\phi_q\|^{1/2}\,d\nu
+ \le \prod_{q=1}^4
+       \left(\int\sum_{\rm hidden}\|\phi_q\|^2\,d\nu\right)^{1/4}.
+\]
+The single-amplitude squared-norm budgets follow by conditioning on previous bins and hidden labels, then the single-amplitude M\"obius bound and clean-site isometries/contractions. This incurs no factor for the number of all-equal hidden labels. Summing over fifteen nonempty copy subsets per active horizontal and fourteen mixed patterns per vertical via square-root subadditivity yields
+\begin{equation}\label{eq:fourweight}
+ \int\sqrt{\|X_C(y)\|_1}\,d\nu
+ \le W_4^{|\mathcal H|}\epsilon_4^{|\mathcal E|},
+ \quad W_4=(1+\sqrt x)^4-1,\quad \epsilon_4=14e^{-3\gamma u/8}.
+\end{equation}
+
+At the stated stronger thresholds, deterministic $x\le2^{-20}$ and Brownian $x^2<2^{-43}$; thus $W_4<1/100$, and $\epsilon_4\le14e^{-12}<1/100$. The auxiliary exploration bound of Section 3 applies unchanged: a root component hitting $Y$ from $i\in X$ needs $\operatorname{dist}(i,Y)+1$ vertices; reaching bottom needs $T+1$. Combining \eqref{eq:fourborn}, \eqref{eq:fourtel}, \eqref{eq:fourweight} and counting components once at their least top $X$ vertex gives
+\[
+ \E_{\rm Born}d\le
+ 4\sum_{i\in X} a^{\operatorname{dist}(i,Y)+1}+4|X|e^{-c_*t}.
+\]
+For product starts bottom is omitted. Since $X$ is contiguous and $Y$ outside, each positive distance occurs at most twice, so the spatial sum is at most $80a^r$. At $t<\tau_*$ use a single-bin graph of whole site wires without clean splits for product starts; ordinary nearest-neighbor active horizontal slots give the easier same bound. Arbitrary initial transient dominates 2 at short times.
+
+For Poisson projective monitoring use the same coarse bins directly in \emph{continuous} time. Conditional on the independent clock schedule inside a bin, each amplitude is deterministic unitary evolution between occupation projectors. The deterministic M\"obius estimate holds with sum over outcomes: between marks the same homogeneous norm cancellation and forcing derivative for $g_S$ apply; each scheduled mark is a common projective instrument preserving the summed squared norm, also for prior outcomes. Thus $g_S(u)\le (Ju)^{2|S|}\|\phi\|^2$ uniformly in schedule. A clean site's amplitude with at least one mark has rank at most one (a product of arbitrarily time-dependent on-site unitaries and rank-one projectors); its identical four factors split separately swap-symmetric tensors on the two ends, and summed outcomes are isometric in each copy. Without a mark its unitary amplitude transmits, so include the vertical link with cost 1. The same conditional-schedule four-amplitude symmetry, resummation and H\"older give horizontal $W_4$; clean vertical statuses required by the root have independent mask probabilities $\epsilon=e^{-\gamma u}$ for transmitting and $1-\epsilon$ otherwise. Average over schedules using the uniform coefficient bound. The auxiliary probability ratio now only compensates horizontal inactive slots; it is bounded by the same previous compensation. All outside schedules unrestricted, and dirty vertical coin successes redundant. Hence the identical trace decorrelation bound. No infinitesimal expansion triangle or discretization of the Poisson record is needed in this argument.
+
+\subsection{Direct Schmidt-tail area law}
+For a pure conditional state, trim at most $\ell$ sites from each endpoint of target interval $A$ to obtain interior $X$, buffer $C=A\setminus X$, and $Y=A^c$. If $Y$ empty the entropy vanishes; if $X$ empty, $\rho_Y$ rank at most $2^{2\ell}$. Otherwise $\operatorname{dist}(X,Y)\ge\ell+1$ and $\operatorname{rank}\rho_{XY}\le 2^{2\ell}$ by purity and buffer size. Its support projection $P$ therefore satisfies
+\[
+ \Tr[P(\rho_X\otimes\rho_Y)]\ge1-d_y .
+\]
+The top $M=2^{2\ell}$ eigenmass of this product is no larger than the top $M$ eigenmass of $\rho_Y$: for each eigenvalue $p_i$ of $\rho_X$, at most $M$ eigenvalues of $\rho_Y$ are selected in any $M$ product terms, and $\sum_i p_i=1$. Writing the sorted eigenvalues of $\rho_Y$ as $\lambda_k$, the proved trace correlation bound implies
+\[
+ \E\sum_{k>2^{2\ell}}\lambda_k\le
+ 80a^{\ell+1}+4Le^{-c_*t},\qquad \ell\ge1.
+\]
+This holds trivially for empty interior and is zero beyond $\ell\ge\lceil L/2\rceil$. For $\ell=0$ use tail at most 1. Integrating the tail of the logarithm of index in the distribution $\lambda_k$ gives
+\[
+ \E\sum_k\lambda_k\ln k\le2\ln2
+ \sum_{\ell=0}^{\lceil L/2\rceil}\E\sum_{k>2^{2\ell}}\lambda_k
+ \le C_1+C_2 L^2e^{-c_*t}.
+\]
+The entropy comparator $q_k=k^{-2}/\zeta(2)$ gives by nonnegative scalar relative entropy $S(\rho_Y)\le\ln\zeta(2)+2\sum_k\lambda_k\ln k$. Purity gives $S(\rho_A)=S(\rho_Y)$, proving Theorem~\ref{thm:area}. This uses the strong trace-marginal bound, not a claim that decay of individual two-point functions implies an interacting area law. For product pure starts the temporal error is absent. The Schmidt-tail estimate is a structural approximation bound; no efficient classical sampler or all-rate result is claimed.
+
+\section{Prior and scope}
+The dynamical purification phase and error-protected subspace picture in monitored random circuits were established by Gullans and Huse \cite{gullans}; high-projective-density rank and percolation bounds are established tools. Altland et al.~\cite{altland} obtain strong-monitoring logarithmic purification in chaotic many-body models using microscopic approximations. Bompais et al.~\cite{bompais} prove exponential purification under finite-dimensional discrete perfect-monitoring hypotheses, and explicitly identify continuous-time extension and size/frequency scaling as future directions (Section 6). Our result addresses both aspects for the stated strongly monitored open chains, by a root-local planar swap identity with exact Born record resummation, not a generic dark-subspace theorem. It also includes interacting versions of the continuous models in \cite{companion}, including the single-flavor stochastic model of Fava et al. after the same convention mapping. The strong rate thresholds are sufficient, not optimal. Planarity of open one-dimensional nearest-neighbor dynamics is essential to the present proof; no periodic, higher-dimensional, weak-rate, or general all-rate theorem is claimed. The separate four-copy theorem establishes an interacting area law at its stated stronger rates; it does not follow solely from purification. The classical area-law connection of Brand\~ao and Horodecki \cite{bh} from exponential operator correlation decay is distinct: our trace-marginal bound and direct product-spectrum tail implication do not invoke their result.
+
+\paragraph{AI disclosure.} AI assistance was used in developing, checking and preparing this manuscript. Written proof has undergone internal independent review; external peer review and formal verification remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{companion} S. S. Rangineeni, \emph{A rigorous strong-monitoring area law and purification bound for one-dimensional free fermions}, accompanying manuscript (2026).
+\bibitem{gullans} M. J. Gullans and D. A. Huse, \emph{Dynamical purification phase transition induced by quantum measurements}, Phys. Rev. X 10, 041020 (2020), \href{https://arxiv.org/abs/1905.05195}{arXiv:1905.05195}.
+\bibitem{altland} A. Altland et al., \emph{Dynamics of measured many-body quantum chaotic systems}, Phys. Rev. Research 4, L022066 (2022), \href{https://arxiv.org/abs/2112.08373}{arXiv:2112.08373}.
+\bibitem{bh} F. G. S. L. Brand\~ao and M. Horodecki, \emph{Exponential decay of correlations implies area law}, Commun. Math. Phys. 333, 761--798 (2015), \href{https://arxiv.org/abs/1206.2947}{arXiv:1206.2947}.
+\bibitem{bompais} M. Bompais, N. H. Amini, J. P. Garrahan and M. Gu\c{t}\u{a}, \emph{The rate of purification of quantum trajectories}, J. Phys. A 59, 395301 (2026), \href{https://arxiv.org/abs/2601.14023}{arXiv:2601.14023}.
+\end{thebibliography}
+\end{document}

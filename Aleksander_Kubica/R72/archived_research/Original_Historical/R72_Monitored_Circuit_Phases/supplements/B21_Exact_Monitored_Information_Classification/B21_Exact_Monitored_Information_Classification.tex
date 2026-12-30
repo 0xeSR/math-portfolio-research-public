@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\slc}{\mathfrak{sl}(d,\mathbb C)}
+\title{Exact Monitored Quantum Information Retention:\\
+Lie Control, Protected Dimension, and a Computational Boundary}
+\author{Sai Suhas Rangineeni}
+\date{December 24, 2026\\Research manuscript --- internal audit, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an efficient, fully recorded diffusion on a finite Hilbert space, the exact permanently recoverable dimension is governed by an observable effect space and its scalar compressions. We give a finite recurrent-representation restricted-weight formula and optimal code for arbitrary constant efficient diffusive dynamics, including reducible and transient systems. In the irreducible case the rule is a single minimum over polytope vertices. We also classify the complete effect space in particular when the complex span of the trace-free amplitude Lie algebra is $\mathfrak{sl}(d,\mathbb C)$. The only possible protected ranks in this full-control case are $1$, $2$, and $d$; the protected two-dimensional case is the quaternionic real form and the entire-space case is compact. Physical trace preservation imposes additional metric rigidity. We give an exact contrasting theorem for a single measured qubit coupled off diagonally to another system: the maximal protected dimension equals the largest singular-value multiplicity of the coupling. This implies NP-completeness for a restricted bounded-strength two-body star family, \#P-hardness of exact rank for four-body interactions, and QMA-hardness (using recent quantum 3-SAT completeness) of constant-accuracy normalized long-time capacity for five-body interactions. No Pauli, Gaussian, full-Lie-control or irreducibility hypothesis is required by the recurrent-representation formula. The results concern full-record recovery rather than the unconditional Lindblad channel. We also state the corresponding ordinary independent-use quantum and private capacity limits, with precise order of limits. Classical Lie classification and prior quantum filtering, purification, and complexity results are credited; external priority review is pending.
+\end{abstract}
+
+\section{Setting and operational meaning}
+Let $d<\infty$ and let $H=H^\dagger$ and $L_a$ be constant matrices. The efficient diffusive instrument has reference amplitude
+\begin{equation}
+ dF_t=\left(-iH-\tfrac12\sum_a L_a^\dagger L_a\right)F_t\,dt
+       +\sum_a L_aF_t\,dW_a,\qquad F_0=I.
+ \label{eq:sde}
+\end{equation}
+The $W_a$ are independent real reference Wiener processes. A record has actual probability density $\tr(F_t\rho F_t^\dagger)$ relative to this reference law. The receiver has both the quantum output and the full classical record. There is no inaccessible Kraus index. Write $\mathcal S$ for the real linear span of the essential effects $F_t^\dagger F_t$ at positive time. The finite-dimensional observable-space characterization \cite{vanHandel} gives the same space for every $t>0$: it is the smallest real Hermitian subspace containing $I$ invariant under the effect drift $\mathcal D$ and $\mathcal J_{L_a}$, where
+\[
+ \mathcal D(B)=i[H,B]+\sum_a\left(L_a^\dagger B L_a
+       -\tfrac12\{L_a^\dagger L_a,B\}\right),
+ \qquad \mathcal J_X(B)=X^\dagger B+BX.
+\]
+We call a projector $P$ dark if $PBP=c_B P$ for all $B\in\mathcal S$. This is the full-record exact correctability condition: for almost every record, $F_tP$ is a scalar multiple of an isometry on $\operatorname{ran}P$, so its polar isometry can be reversed using that record. Conversely exact correctability for the record-flagged channel imposes this scalar compression. Denote $r_*=\max\{\rank P:P\text{ dark}\}$. The distinction from unconditional decoherence-free dynamics is essential. A larger $r_*$ need not correspond to longer memory when the record is discarded.
+
+We use the fixed-finite-system maximal-dark-rank purification theorem in the companion source, based on the dark-subspace theory of \cite{MK,BPS}: the expected spectral mass beyond the top $r_*$ of the normalized output tends to zero uniformly in the input. This yields the infinite-time operational threshold for a single system. The present algebraic classifications are exact at every positive finite time; the long-time capacity conclusions in Section~\ref{sec:capacity} use the stated uniform spectral-tail theorem explicitly.
+
+\section{The amplitude Lie algebra}
+The effective Stratonovich drift is determined by the \emph{actual sum}
+\[
+ W=iH+\tfrac12\sum_a(L_a^\dagger L_a+L_a^2),
+\]
+not by treating every term in the sum as an independently available generator. Direct expansion gives
+\begin{equation}
+ \mathcal D-\tfrac12\sum_a\mathcal J_{L_a}^2=-\mathcal J_W,\qquad
+ [\mathcal J_X,\mathcal J_Z]=-\mathcal J_{[X,Z]}.
+ \label{eq:lie}
+\end{equation}
+A scalar matrix induces a scalar map and has no effect on the cyclic space from $I$. Thus let $\mathfrak g$ be the real Lie algebra generated by the trace-free parts of $L_a,W$ in $\slc$. Equations~\eqref{eq:lie} imply
+\[
+ \mathcal S=\operatorname{span}_{\mathbb R}
+ \{\mathcal J_{X_1}\cdots\mathcal J_{X_k}(I):X_i\in\mathfrak g,\ k\geq 0\}.
+\]
+No Pauli expansion or coefficientwise isolation is used in this characterization.
+
+\section{Full complex control: a classification}
+\begin{theorem}[Full complex Lie control]
+\label{thm:sl}
+Assume $d\ge2$ and $\mathfrak g+i\mathfrak g=\slc$. Then $r_*$ belongs to $\{1,2,d\}$. More precisely:
+\begin{enumerate}
+\item if $\mathfrak g$ is the compact real form in the physical unitary metric, $r_*=d$;
+\item if it is the quaternionic real form in that metric, $r_*=2$ (including the coincident compact case $d=2$);
+\item otherwise $r_*=1$.
+\end{enumerate}
+Under physical trace preservation, real and quaternionic full-control forms are automatically unitarily conjugate to their canonical forms. A noncompact pseudo-unitary form has an exact codimension-one effect space, which nevertheless admits no protected qubit.
+\end{theorem}
+
+\begin{proof}
+The intersection $\mathfrak g\cap i\mathfrak g$ is a complex ideal in $\slc$. Simplicity implies it is either all of $\slc$ or zero. In the former case $\mathfrak g=\slc$ as a real algebra and $\mathcal J_X(I)=2X$ for every traceless Hermitian $X$, so $\mathcal S=\Herm_d$ and $r_*=1$. In the latter case $\mathfrak g$ is a real form. By the classical real-form classification \cite{Lie}, it is complex-similar to one of $\mathfrak{sl}(d,\mathbb R)$, $\mathfrak{su}(p,q)$ ($p+q=d$), or $\mathfrak{su}^*(2n)$ ($d=2n$), with the usual dimension-two coincidences.
+
+Write $\mathfrak g=T\mathfrak g_0T^{-1}$ for the standard real form and $G=T^\dagger T>0$. Congruence $C=T^\dagger B T$ sends $\mathcal J_X$ to $\mathcal J_{X_0}$ for $X=TX_0T^{-1}$. Consequently $\mathcal S=T^{-\dagger}\mathcal V T^{-1}$, where $\mathcal V$ is the cyclic Hermitian space generated from $G$ by $\mathfrak g_0$.
+
+We use the following rank obstruction repeatedly: if a Hermitian space contains rank-one positive operators with positive definite sum, every scalar-compression projector has rank at most one. Indeed, any rank-two-or-more compression of each rank-one operator must be zero, contradicting the strict positivity of the sum. This observation is invariant under invertible congruence.
+
+\paragraph{Pseudo-unitary and compact forms.}
+Let $J=\operatorname{diag}(I_p,-I_q)$, so $X_0^\dagger J+JX_0=0$. Then
+\[
+ J\mathcal J_{X_0}(C)=[JC,X_0].
+\]
+The real Hermitian module splits into $\mathbb RJ$ and $\{C:\tr(JC)=0\}$, whose complexifications are the trivial and adjoint irreducible representations. If $p,q>0$, positivity of $G$ precludes $G$ proportional to indefinite $J$, so the cyclic space contains the entire hyperplane. Every vector $e_a\pm e_b$ with $a$ in the positive block and $b$ in the negative block is $J$-isotropic. The corresponding rank-one projectors lie in that hyperplane, and their sum is positive definite. Hence $r_*=1$. The hyperplane is the entire cyclic space precisely when $\tr(JG)=0$; otherwise the scalar module is also generated.
+For compact $\mathfrak{su}(d)$ take $J=I$. If $G$ is scalar, the cyclic space is scalar and $r_*=d$; otherwise both modules occur and $r_*=1$.
+
+\paragraph{Real form.}
+For real $X_0$, the action is $X_0^T C+CX_0$. Real symmetric and purely imaginary real skew matrices are invariant; their complexifications are respectively $\operatorname{Sym}^2$ and $\bigwedge^2$ of the defining covariant module. These are irreducible and inequivalent (the latter is trivial for $d=2$). The real part of $G$ is positive definite on real vectors, so the cyclic module contains all real symmetric matrices. Rank-one coordinate projectors give $r_*=1$. If the skew part is nonzero the cyclic module is the full Hermitian space; otherwise it is exactly the real symmetric space.
+
+\paragraph{Quaternionic form.}
+Let $K$ be a real orthogonal antisymmetric matrix, $K^2=-I$, and $\Theta=K\,\mathrm{conj}$ the defining antiunitary. Here $X_0=K\overline X_0K^{-1}$. The Hermitian space decomposes into $\Theta$-even and $\Theta$-odd matrices. Under multiplication by $K^{-1}$ and complexification these are respectively alternating and symmetric matrices: $X_0^\dagger=K X_0^T K^{-1}$ induces the action $X_0^T(K^{-1}C)+(K^{-1}C)X_0$, and $C^T=\pm K^{-1}C K$ gives $(K^{-1}C)^T=\mp K^{-1}C$. The two irreducible modules are inequivalent. The even part of $G$ is positive, so if the odd part is nonzero the cyclic module is full, giving $r_*=1$.
+
+If $G$ is even, its positive square root commutes with $\Theta$. In the polar decomposition $T=U\sqrt G$, congruence by $G^{-1/2}$ preserves the even module. Thus the physical space is the unitary conjugate of $\Theta$-even Hermitian matrices. Every Kramers plane $\operatorname{span}\{x,\Theta x\}$ is dark: its compression of an even Hermitian matrix is a two-by-two Hermitian commuting with an antiunitary squaring to $-I$, hence scalar. Select an orthonormal Kramers basis by induction on the invariant orthogonal complement. The plane projectors resolve identity, and each lies in the even effect space. The compression rank argument now bounds every dark rank by two. Equality follows.
+
+All uses of irreducibility above are standard finite-dimensional representation theory: the complex adjoint module is irreducible by simplicity; symmetric and exterior squares are irreducible by the coordinate weight and elementary-matrix actions. Complete reducibility ensures that a cyclic vector with nonzero components in inequivalent irreducibles generates both.
+\end{proof}
+
+\subsection{Metric rigidity from trace preservation}
+\begin{lemma}
+Under the full complex control hypothesis, the unital Heisenberg semigroup $\Phi_t^*(B)=\mathbb E(F_t^\dagger BF_t)$ has only scalar common fixed Hermitian operators.
+\end{lemma}
+\begin{proof}
+If $B$ is a fixed nonscalar operator, let $P$ be its maximal eigenspace projector and $C=\lambda_{\max}(B)I-B$. For $x\in\operatorname{ran}P$, positivity and fixedness give
+\[
+ \mathbb E\|C^{1/2}F_tx\|^2=\langle x,Cx\rangle=0.
+\]
+A finite basis, rational times, and continuity give $(I-P)F_tP=0$ for every time on one full-measure event. Taking the projected It\^o equation forces both the martingale and drift coefficients to vanish, hence every $L_a$ and the It\^o drift preserve $P$ at time zero. The same holds for $W$, which is minus the It\^o drift plus $\tfrac12\sum_a L_a^2$. The full complex Lie algebra would preserve a nontrivial proper subspace, impossible.
+\end{proof}
+Factor scalar and trace-free parts by the Stratonovich product rule:
+\[
+ F_t=z_t T V_tT^{-1},\qquad
+ z_t=\exp(-bt+\sum_a a_aW_a(t)),
+\]
+where $a_a,b$ are scalar trace parts and $V_t$ is generated by $\mathfrak g_0$. Trace preservation becomes
+\begin{equation}
+ \mathbb E |z_t|^2 V_t^\dagger G V_t=G.       \label{eq:tpmetric}
+\end{equation}
+In either real or quaternionic form, $V_t$ commutes with its defining antiunitary $\Theta_0$. Applying $\Theta_0$ to~\eqref{eq:tpmetric} shows $T^{-\dagger}\Theta_0G\Theta_0^{-1}T^{-1}$ is fixed. The lemma makes it scalar; equal traces before congruence yield $\Theta_0G\Theta_0^{-1}=G$. Polar decomposition therefore gives unitary conjugacy. For compact form, $V_t$ is unitary; tracing~\eqref{eq:tpmetric} gives $\mathbb E|z_t|^2=1$, and $T^{-\dagger}IT^{-1}$ is fixed, hence $G$ scalar. For noncompact $\mathfrak{su}(p,q)$, $V_t^\dagger J V_t=J$. The indefinite physical matrix $T^{-\dagger}JT^{-1}$ is an eigenoperator of $\Phi_t^*$ with eigenvalue $\alpha_t=\mathbb E|z_t|^2=e^{ct}\le1$ by unital norm contraction. The fixed-point lemma excludes $c=0$. Tracing $J$ times~\eqref{eq:tpmetric} gives $\tr(JG)=\alpha_t\tr(JG)$, so $\tr(JG)=0$ and the hyperplane case is exact. These identities need no assumed primitive mixing rate.
+
+
+\section{The Cartan weight rule under irreducible action}
+\label{sec:cartan}
+The full complex Lie-control condition is not necessary for an exact numerical dark-rank formula. Let $\mathcal G=\langle \exp X:X\in\mathfrak g\rangle$ be the connected analytic matrix group. By~\eqref{eq:lie}, $\mathcal S=\operatorname{span}_{\mathbb R}\{A^\dagger A:A\in\mathcal G\}$: the exponential actions $B\mapsto e^{X^\dagger}Be^X$ preserve $\mathcal S$, and conversely their orbit span is invariant under the infinitesimal actions by differentiation. The non-scalar factor of the Stratonovich amplitude lies in the closure of $\mathcal G$ in $\mathrm{GL}(d,\mathbb C)$ almost surely. One justification is the closed subgroup theorem and tangency of every Stratonovich vector field; invertibility of the linear fundamental matrix prevents escape through singular matrices at finite time.
+
+\begin{theorem}[Irreducible Cartan weight rule]
+\label{thm:cartan}
+Suppose the trace-free amplitude Lie algebra acts irreducibly on the complex Hilbert space. Choose a Cartan decomposition $\mathfrak g=\mathfrak k\oplus\mathfrak p$, a maximal abelian $\mathfrak a\subset\mathfrak p$, and a compatible positive Hermitian inner product making $\mathfrak k$ skew-Hermitian and $\mathfrak p$ Hermitian. Let $\lambda$ range over the distinct simultaneous real weights of $\mathfrak a$ in the defining representation, with joint multiplicities $m_\lambda$. Then
+\[
+ r_*=\min_{\lambda\in\operatorname{vert}\operatorname{conv}\{\lambda\}}m_\lambda.
+\]
+A minimizing weight eigenspace mapped back to the physical Hilbert space gives an optimal dark code.
+\end{theorem}
+
+\begin{proof}
+First, the maximal dark rank is the minimum rank of an operator-norm-normalized group limit under irreducibility. This is the continuous Lie-group adaptation of the discrete instrument result of Benoist--Pellegrini--Szczepanek \cite[Lemma 5.6]{BPS}; the normalized-rank identity itself is not a novelty claim. Let $C=\lim A_j/\|A_j\|$ be any nonzero such limit and $P$ an optimal dark projector. Irreducibility gives $B\in\mathcal G$ with $CBP\ne0$ (the span of the group orbit of the image of $P$ is full). The group-effect condition gives
+\[
+ P B^\dagger C^\dagger C B P=cP,\qquad c>0,
+\]
+by taking the normalized limit of the group products $A_jB$. Thus $\rank C\ge r_*$. Conversely, use actual records at increasing times on the maximally mixed input and the uniform top-$r_*$ spectral-tail convergence. Choose records with tail tending to zero. The amplitude stripped of its scalar is in the group closure, and normalizing by operator norm gives a sequence on the compact unit sphere. A convergent subsequence has rank at most $r_*$ by singular-value continuity: the sum of squared normalized singular values below the top $r_*$ is bounded by $d$ times the posterior spectral tail. Hence the minimum limit rank is exactly $r_*$. Moreover any minimum-rank such $C$ has a dark range: for $D\in\mathcal G$, apply the same scalar-compression limit to $D A_jB$; the scaled isometry $CB|_{\operatorname{ran}P}$ maps onto $\operatorname{ran}C$, and conjugates the compression of $D^\dagger D$ there to a scalar.
+
+Second, the complex span of an irreducible trace-free linear Lie algebra is semisimple. Its solvable radical acts by scalars by the standard radical lemma, and the trace-free representation is faithful, so that radical vanishes. The complex span of the real radical would be a solvable ideal in the complex span; hence the real radical also vanishes. Choose a Cartan decomposition of the real semisimple algebra. Averaging the representation over the simply connected compact group of its abstract compact real form $\mathfrak k\oplus i\mathfrak p$ gives the compatible Hermitian metric. This can be a nonunitary similarity in physical coordinates, which preserves the ranks of normalized group limits. The matrix group has finite centre by irreducibility, Schur's lemma and determinant one. The classical global Cartan decomposition \cite{Knapp} gives $\mathcal G=K\exp(\mathfrak a)K$ in the compatible coordinates with $K$ unitary.
+
+The simultaneous eigenvalues of $H\in\mathfrak a$ are $\lambda(H)$, so the normalized singular values of $K_1e^H K_2$ are
+\[
+ e^{\lambda(H)-\max_\mu\mu(H)}
+\]
+with multiplicities $m_\lambda$. At least one vertex attains each maximum; passing to a subsequence with a fixed attaining vertex in any convergent sequence shows the limit rank is at least the smallest vertex multiplicity. Conversely a vertex $\lambda$ can be uniquely exposed by a linear functional $H\in\mathfrak a$; along the ray $e^{tH}/\|e^{tH}\|$ the limit is the projector onto its joint weight space. This attains its multiplicity, including the degenerate one-weight case. Similarity back to physical coordinates preserves rank and the preceding range argument proves dark optimality.
+\end{proof}
+This theorem includes arbitrary proper irreducible Lie types and does not assume dagger stability or a Pauli backbone. Its numerical rule uses classical Cartan and weight theory, with the earlier proximal-rank identity explicitly credited. It is a fixed-finite-system result; the computational task of obtaining the weights from succinct many-body inputs is not assumed efficient.
+
+
+\section{Arbitrary reducible and transient amplitudes}
+\label{sec:recurrent}
+We now remove irreducibility from Theorem~\ref{thm:cartan}. Let $R$ be the span of the supports of all stationary density operators of the unconditional semigroup. The restriction of the amplitude Lie algebra to $R$ will be denoted $\mathfrak g_R$. Its defining representation decomposes into inequivalent complex irreducible types $V_i$ with multiplicities $b_i$, $i=1,\ldots,m$. The recurrent representation is completely reducible and $\mathfrak g_R=\mathfrak z\oplus\mathfrak s$ is reductive, as proved below. Choose a Cartan decomposition of the semisimple part $\mathfrak s$, maximal abelian $\mathfrak a$ in its noncompact part, and compatible metric. For a center direction $Z\in\mathfrak z$, let $\chi_i(Z)\in\mathbb C$ be its scalar character on type $i$. Write $\lambda$ for the restricted weights of $\mathfrak a$ on $V_i$ with multiplicities $m_{i,\lambda}$. Form combined real weights
+\[
+  \omega_{i,\lambda}(Z,H)=\operatorname{Re}\chi_i(Z)+\lambda(H).
+\]
+Let $W_i$ denote their finite support, and $m_i(\omega)$ the weight multiplicity in type $i$ (zero for an absent weight).
+
+\begin{theorem}[Arbitrary finite recurrent-representation formula]
+\label{thm:general}
+For every finite-dimensional time-independent efficient diffusive instrument of~\eqref{eq:sde},
+\[
+ \boxed{\displaystyle
+ r_*=\max_{\varnothing\ne T\subseteq\{1,\ldots,m\}}
+        \ \min_{\omega\in\operatorname{vert}\operatorname{conv}(\bigcup_{i\in T}W_i)}
+                 \sum_{i\in T}b_i m_i(\omega).}
+\]
+The finite subset optimization is solvable by greedy threshold deletion in a polynomial number of vertex tests on the explicit weight data. A minimizing joint weight space in an inclusion-minimal maximizing type subset gives an optimal dark code after mapping to the physical coordinates. There is no polynomial-in-succinct-system-size claim.
+\end{theorem}
+\begin{proof}
+\noindent\textbf{Recurrent reduction.} 
+A stationary density exists by compactness of Ces\`aro averages. A finite convex combination of stationary densities gives one, $\sigma$, faithful on $R$. Its zero expected leakage implies all amplitudes preserve $R$ almost surely at each time, and hence all generators preserve $R$ by rational-time continuity and the projected SDE at time zero. As $\Phi_t^*(P_R)\ge P_R$ (positivity, contraction and identity compression on $R$), the mass outside $R$ of any evolving density is nonincreasing. Ces\`aro limits are stationary and supported on $R$, so that mass tends to zero.
+
+From an optimal code $P$ start with $P/r_*$. Each actual posterior is maximally mixed on a transported rank-$r_*$ plane. That plane is dark: the identity for compression of $A^\dagger D^\dagger D A$ by $P$ for all group products passes to group closure, and $A|_P$ is a scaled isometry. Since the mean mass outside $R$ tends to zero, select arbitrarily late records with that mass tending to zero. Compactness of the rank-$r_*$ projector set and closedness of the dark-compression equations give a dark plane inside $R$ of the same rank. Conversely, a dark code for the restricted instrument is globally dark, by invariance of $R$ and equality of compressed effect spaces. Thus $r_*$ is attained in $R$.
+
+On $R$, any common complex invariant subspace $U$ of the amplitude generators has an invariant orthogonal complement. For its projector $Q$, positivity and unitality give $\Phi_t^*(Q)\ge Q$ as above, and faithfulness of $\sigma$ and stationarity imply equality. Hence for $x\perp U$ within $R$ one has $\mathbb E\|QF_tx\|^2=0$, proving invariance of the complement for every generator by the projected SDE. This proves complete reducibility in the physical space. For clarity, invariance only requires the amplitude matrices $L_a,W$, not $H$ separately: the It\^o drift is $-W+\frac12\sum L_a^2$. Restricted dynamics is efficient and trace-preserving; its effective Hermitian Hamiltonian is obtained from its own restricted drift and Kraus coefficients.
+
+\noindent\textbf{Invariant-space minimum-rank principle.} 
+For any nonzero invariant $U\subset R$, let $m(U)$ be the minimum rank of a norm-one group limit restricted to $U$. The uniform posterior tail theorem on that restricted efficient instrument gives $m(U)\le r_U\le r_*$ exactly as in the proof of Theorem~\ref{thm:cartan}. Conversely take an optimal dark $P\subset R$ and its cyclic space $U_P=\operatorname{span}_{A\in\mathcal G_R}A\operatorname{ran}P$. By definition of cyclic space, for any nonzero group limit $C$ on $U_P$ some $B$ has $CBP\ne0$. The same limit-compression rank argument gives $m(U_P)\ge r_*$. Thus
+\begin{equation}
+ r_*=\max_{U\subset R,\ U\ne0\ \mathrm{invariant}} m(U).
+ \label{eq:cyclicmax}
+\end{equation}
+The argument uses cyclicity in lieu of irreducibility, and retains the prior normalized-rank attribution \cite{BPS}.
+
+\noindent\textbf{Reductive and central weights.} 
+The complex span of $\mathfrak g_R$ acts completely reducibly and its solvable radical acts by scalars on each irreducible; by faithfulness it is central. The real radical has a solvable complex span and is also central. Levi decomposition therefore gives $\mathfrak z\oplus\mathfrak s$. The complex module splits as $\bigoplus_i V_i\otimes\mathbb C^{b_i}$. Any invariant $U$ has the form $\bigoplus_i V_i\otimes M_i$ by Schur's lemma and complete reducibility. Use the compact unitary trick for $\mathfrak s$ on every type, and choose identical compatible metrics across copies. The semisimple analytic subgroup has finite centre: each central element acts as a scalar on each semisimple irreducible block, and its block determinant is one. Its Cartan decomposition gives group elements of the form $e^Z K_1e^H K_2$. Central imaginary scalar characters contribute unitary phases, while the singular values are $e^{\omega(Z,H)}$, with multiplicities summed over the selected copies. As in Theorem~\ref{thm:cartan}, the minimum normalized-limit rank on $U$ equals the minimum count at a vertex of its combined weight polytope. The exposing-ray construction allows a subsequence for the finitely many central phases, which converge in a compact torus.
+
+If $U$ includes at least one copy of a type, increasing it to all $b_i$ copies changes no weight support, and can only increase vertex counts. Substituting these full-copy spaces into~\eqref{eq:cyclicmax} proves Theorem~\ref{thm:general}.
+
+\noindent\textbf{Finite threshold test and code.} 
+For candidate integer $k$ start with all types. If a vertex in the current union has total count below $k$, delete every type containing that vertex. A vertex is uniquely exposed; any subset retaining the point retains it as an exposed vertex with no larger count. Thus no feasible subset is lost. After at most $m$ deletion steps, either no type remains (infeasible) or the remaining set meets the threshold. Binary search gives $r_*$. Applying the same feasibility test to single-type deletions yields an inclusion-minimal feasible set $T_0$ at threshold $r_*$. The full-copy space $U_0$ then has $m(U_0)=r_*$. Its restricted dark rank is also $r_*$ by the first inequality in~\eqref{eq:cyclicmax}.
+
+Take an optimal dark $P$ in $U_0$. Its cyclic space must use every type in $T_0$; otherwise that smaller type set, with all its copies, is feasible, contradicting minimality. Choose a minimum-count vertex and an exposed-ray limit $C$ of rank $r_*$. Its range is exactly the joint weight space in the compatible metric. On every contributing type, $C$ is nonzero on the weight space across all copies, and hence is nonzero on the cyclic space of $P$, which contains a nonzero multiplicity subspace of each such type. Some $B$ therefore has $CBP\ne0$. As before $CB|_P$ is a scaled isometry onto $\operatorname{ran}C$ and compression of $D^\dagger D$ onto that range is scalar for every group element $D$. The range is an optimal code. Mapping the weight space back by the similarity and orthonormalizing gives the physical code; no unknown $P$ is needed in this construction.
+\end{proof}
+
+The recurrent support itself can be found in explicit matrix dimension: the Ces\`aro limit of $\Phi_t(I/d)$ is the generator's zero-eigenvalue spectral projection applied to $I/d$, and dominates every stationary density divided by $d$. Thus its support is $R$. Boundedness of the semigroup excludes nontrivial Jordan blocks at peripheral eigenvalues, which justifies the stated projection. The remaining Lie decomposition and weight extraction, especially for succinct many-body inputs, have not been asserted efficient. Classical recurrent decomposition, Levi and Cartan theory and the discrete proximal-rank prior remain distinguished from this finite constructive synthesis.
+
+
+\section{An equivalent observational-sector rule}
+\label{sec:observation}
+The recurrent weight formula has a simpler operational interpretation, using the established observational-sector theory of Benoist--Greggio--Pellegrini \cite{BGP}. Decompose $R$ orthogonally into irreducible amplitude invariant blocks $V_j$, including all copies. Let $r_j$ be the individual dark rank and let $\sigma_j$ denote the unique faithful stationary density on that block. Existence and faithfulness follow from irreducibility and support invariance. Two different stationary densities would give a singular stationary density at a boundary of their affine line in the positive cone, contradicting irreducibility.
+
+Let $\mu_j$ be the stationary law of the \emph{entire} classical record under $\sigma_j$. Partition the blocks into classes $C$ with identical $\mu_j$. Then
+\begin{equation}
+ \boxed{r_*=\max_C\sum_{j\in C} r_j.}
+ \label{eq:classsum}
+\end{equation}
+In the diffusive model these classes are exactly the classes of identical combined restricted-weight polytopes. Equality of full laws is testable on a basis of the finite effect span, since it says precisely $\tr[(\sigma_i-\sigma_j)B]=0$ for every $B\in\mathcal S$.
+
+Here is the proof of the sum rule. Sample full path segments at a common duration avoiding nonzero peripheral generator resonances. The stationary shift law on each block is ergodic: for two cylinder events separated by $n$ steps their probability uses the corresponding CP event maps separated by $\Phi_\delta^n$; Ces\`aro averages of this channel converge to $X\mapsto\tr(X)\sigma_j$ because the stationary space is one-dimensional. The cylinder correlations therefore factor in the Ces\`aro limit. This extends to all events by density and implies ergodicity. Distinct ergodic stationary laws are mutually singular, as follows by applying the ergodic theorem to a cylinder indicator with distinct means. For a stationary mixture $\sum p_j\sigma_j$ with positive weights, let $\ell_{j,n}=\tr(F_{j,n}\sigma_jF_{j,n}^\dagger)$ be the block prefix likelihood. The classical posterior probabilities $p_j\ell_{j,n}/\sum p_i\ell_{i,n}$ are bounded martingales; on a class-$C$ record, outside-class probabilities vanish and within-class weights renormalize to the fixed prior weights. Faithfulness compares each $\ell_{j,n}$ to $\|F_{j,n}\|^2$ with fixed positive constants.
+
+On class-$C$ records, choose a common subsequence along which the expected top-$r_j$ spectral tails for all members are summable, then use Markov's inequality and Borel--Cantelli to obtain simultaneous actual tail convergence. A norm-one group limit along a further subsequence is zero outside $C$ and nonzero on each member, with rank exactly $r_j$ there by the irreducible normalized-rank theorem and the tail convergence. Thus its total rank is $\sum_{j\in C}r_j$. If a dark $P$ touches any block in $C$, its projected group orbit spans that block, so multiplication by some group element makes the limit nonzero on $P$. Scalar compression then bounds $\rank P\le\sum_{j\in C}r_j$.
+
+For the reverse inequality, start from a stationary mixture of class $C$ alone. Within-class posterior weights remain constant. The norm-one group-limit compact set for block $j$ has minimum rank $r_j$; hence its $r_j$-th singular value is bounded away from zero. Faithfulness gives the same positive bound (up to constants) on that block's $r_j$-th conditional eigenvalue. The mixture therefore retains at least $\sum_{j\in C}r_j$ conditional eigenvalues bounded away from zero, so the universal top-dark-rank tail theorem implies the lower bound in~\eqref{eq:classsum}. The limiting range in a maximizing class is an optimal code by the same scalar-compression and cyclic-orbit argument.
+
+For the equivalence to weights, equality of stationary laws gives equality of stationary Gram expectation on every group element. Faithfulness therefore makes its block norms uniformly comparable. In a common compatible Cartan metric the norms are exponentials of the support functions of the combined restricted-weight polytopes. Along each Cartan/central ray a bounded ratio forces equality of the support functions, hence identical polytopes. Conversely identical polytopes give uniformly comparable block norms and hence uniformly bounded finite-prefix likelihood ratios in both directions. The two full-record laws are mutually absolutely continuous by passage from cylinder inequalities to the generated sigma-field; stationary ergodicity then makes them equal. This is a physical trace-preserving conclusion, not one about arbitrary abstract reductive representations. It gives a direct class-sum evaluation of Theorem~\ref{thm:general}, with the earlier selection theory fully credited. The companion proof further extracts a globally exposed vertex unique to each distinct class, simultaneously attaining its members' minimum weight multiplicities.
+
+
+\paragraph{Repeated, singular, and periodic efficient instruments.}
+The observational-sector sum formula also holds for an arbitrary homogeneous efficient repeated instrument, including singular Kraus operators. The proof in the companion uses the semigroup of supported Kraus products instead of the amplitude Lie group: the effect space is the span of product Gram operators, dark compression is preserved by each nonzero branch, and the recurrent reduction and stationary ergodic selection proof carry over. On each irreducible block an equivalent finite algebraic rule is the minimum rank among nonzero positive semidefinite operators in its observable effect space. Indeed, irreducibility and effect invariance under $B^\dagger(\cdot)B$ for product words $B$ force every such positive operator to have rank at least the optimal dark rank by scalar compression; actual normalized Gram limits give equality by the top-rank tail theorem. An arbitrary minimizing positive operator's range is not necessarily an optimal code; the constructive range statement uses actual product limits. For invertible repeated Kraus matrices the separate algebraic-group companion evaluates these ranks explicitly by Cartan weights of the identity component of the real Zariski closure, with finite disconnected cosets treated separately. A periodic efficient schedule is covered by grouping one period into an instrument; suffix trace preservation ensures that dark compression at period ends implies intermediate-prefix dark compression. This also covers fixed-duration path blocks of homogeneous efficient Markov monitoring, such as efficiently observed jumps. General nonperiodic time dependence and inaccessible Kraus multiplicity remain outside these results.
+
+\section{A one-probe exact spectral theorem}
+\begin{theorem}[Singular-value multiplicity]
+\label{thm:sv}
+Let $L=\sqrt\gamma Z\otimes I$ with $\gamma>0$ on $\mathbb C^2\otimes\mathbb C^m$ and let
+\[
+ H=\begin{pmatrix}0&A\\ A^\dagger&0\end{pmatrix}.
+\]
+For an arbitrary finite complex matrix $A$, the maximal dark rank is exactly the greatest multiplicity of a distinct singular value of $A$, including zero.
+\end{theorem}
+\begin{proof}
+The singular-value decomposition $A=U\Sigma V^\dagger$ and a block-diagonal unitary commuting with $Z$ reduce $H$ to $X\otimes\Sigma$. Denote the spectral projectors of $\Sigma$ by $P_s$ for $s\ge0$. By $\mathcal J_Z^2=2I+2\Ad_Z$ (here $I$ is the identity superoperator), $\mathcal S$ is invariant under $\mathcal C=i[H,\cdot]$ as well as $\mathcal J_Z$. The exact commutators
+\[
+ \mathcal C(Z\otimes\Sigma^{2k})=2Y\otimes\Sigma^{2k+1},
+ \qquad
+ \mathcal C(Y\otimes\Sigma^{2k+1})=-2Z\otimes\Sigma^{2k+2}
+\]
+generate all displayed powers from $\mathcal J_Z(I)=2Z\otimes I$. Applying $\mathcal J_Z$ to the even powers gives $I\otimes\Sigma^{2k}$. The $s^2$ are distinct, so Lagrange interpolation produces $I\otimes P_s$ and $Z\otimes P_s$, with $Y\otimes P_s$ for $s>0$. Their span is invariant under both generating maps; thus these are exactly the effect space, omitting the $Y$ word at $s=0$.
+
+Every projector $|z\rangle\langle z|\otimes P_s$, $z=0,1$, is dark, lies in the effect space and has rank $\rank P_s$. These projectors resolve the identity, so any dark projector has rank at most their largest rank. This proves the claim without restricting the encoder to a product code.
+\end{proof}
+
+\section{Exact complexity consequences}
+\begin{corollary}
+For binary rational input, deciding whether $r_*\ge2$ is NP-complete in a restricted family with a single real informative Pauli probe and a time-independent two-body star Hamiltonian whose sum of absolute Pauli strengths is at most one.
+\end{corollary}
+\begin{proof}
+Reduce from Equal Subset Sum \cite{ESS}: given positive integers $a_1,\dots,a_n$, determine whether two distinct subsets have the same sum. Set
+\[
+ A=\frac{I+\sum_{j=1}^{n}a_j(I-Z_j)/2}{1+\sum_j a_j},\qquad H=X_0\otimes A.
+\]
+All eigenvalues are positive. The bitstring $x$ has eigenvalue $(1+\sum_j a_jx_j)/(1+\sum_j a_j)$. By Theorem~\ref{thm:sv}, $r_*\ge2$ is equivalent to a subset sum collision. The coefficients have polynomial binary length and the Hamiltonian has only $X_0$ and $X_0 Z_j$ terms; their absolute strengths sum to one. Membership in NP for this restricted input family follows from the two colliding bitstrings as certificate. No NP membership claim is made for a general succinct Hamiltonian.
+\end{proof}
+
+\begin{corollary}
+Computing the exact maximal dark rank is \#P-hard in a restricted four-body family with the same one-probe setup and bounded total Pauli strength.
+\end{corollary}
+\begin{proof}
+Given a Boolean CNF formula, introduce an ancilla for each AND gate in a chain evaluating each clause's all-false indicator. On binary inputs the penalty $P(a,b,z)=ab-2az-2bz+3z$ is nonnegative and zero precisely for $z=ab$. Summing these penalties and each final clause violation yields a nonnegative integer quadratic polynomial $E$ with unique zero-penalty ancilla completion for each satisfying assignment. Include a free dummy bit, so the number of zeros is $2\#\mathrm{SAT}$. Let $m$ be the total number of bits, $I(x)=\sum_{j=0}^{m-1}2^j x_j$, and let $B$ be an integer polynomial upper bound on $E$. With $M=B2^m+1$, define the positive degree-at-most-three polynomial
+\[
+ f(x)=1+E(x)\bigl(M+I(x)\bigr).
+\]
+Every nonzero-penalty value is distinct: distinct positive integer $E$ give disjoint intervals of width less than $M$, and distinct indices at fixed $E$ give distinct values. The value one therefore has multiplicity $2\#\mathrm{SAT}$, while all others have multiplicity one. Substitute $x_j=(I-Z_j)/2$ and normalize the resulting diagonal $A$ by a positive polynomial-bit scalar dominating the sum of the absolute Pauli coefficients. Theorem~\ref{thm:sv} gives $r_*=\max(1,2\#\mathrm{SAT})$. This is a metric counting reduction with four-body $H=X_0\otimes A$. It does not require an approximate equality oracle.
+\end{proof}
+
+
+\begin{corollary}[Hardness of a normalized long-time capacity]
+For a single real measured qubit and five-body bounded-total-strength star-like Hamiltonians with polynomially encoded algebraic coefficients, constant additive approximation of the normalized limiting recorded quantum and private capacity is QMA-hard (using the recent quantum 3-SAT completeness theorem) and independently QMA$_1$-hard by the older result.
+\end{corollary}
+\begin{proof}
+Start from the promised quantum 3-SAT local projector sum $K\ge0$ on $n$ qubits with a zero-energy vector in the yes case and no zero-energy vector in the no case \cite{GossetNagaj,GrewalRudolph}. Introduce $q=2n$ flag qubits, with $B$ diagonal having distinct positive binary-index energies $1,\ldots,2^q$. Set $A=I+K\otimes B$. If $K$ has a kernel, the distinct flag states yield a degeneracy of at least $2^q$ at eigenvalue one of $A$. If $K>0$, each fixed eigenvalue of $A$ has at most one flag index per distinct eigenvalue of $K$, and the sum of multiplicities is therefore at most $2^n$. By Theorem~\ref{thm:sv} these are lower and upper bounds respectively on $r_*$. The limiting recorded capacity is $\log_2r_*$ (Section~\ref{sec:capacity}). Dividing by the physical size $n+q+1=3n+1$ gives yes at least $2n/(3n+1)$ and no at most $n/(3n+1)$, a gap at least $1/4$. Thus accuracy $1/10$ distinguishes the promised instances. Each projector in $K$ acts on at most three qubits and the flag operator is a sum of one-body terms. Multiplication by $X_0$ yields terms of body order at most five. The standard exact algebraic projector coefficients lie in $\mathbb Q(i,\sqrt2)$; bounding their finitely many Pauli coefficients by an integer and scaling using $1+64\,(\#\text{projectors})\,2^q$ bounds the sum of strengths by one without changing any degeneracy. The encoding has polynomial length. This is an approximation result for the long-time capacity \emph{limit}, not finite-time approximation or robust spectral separation of the flag products.
+\end{proof}
+The QMA$_1$ hardness is based on Gosset--Nagaj's quantum 3-SAT result; the QMA statement invokes the subsequent Grewal--Rudolph perfect-completeness theorem. Neither result is asserted as a discovery here.
+
+The exact-rank reductions concern exact degeneracy; the constructions allow arbitrarily small gaps and an unbounded-degree star geometry, and concern a nonprimitive unconditional channel with conserved sector labels. It is neither a lower bound for a fixed-error finite-time decision problem nor a solution of P versus NP. Borras \cite{Borras} proved QMA-related hardness of unconditional local-Lindbladian decoherence-free and purity-decay problems; our operational object is different and that prior work must not be conflated with a priority claim.
+
+\paragraph{Same Pauli support, different rank.}
+For a single ancillary qubit choose $V=(I+iX+iY+iZ)/2$, $U=e^{i\pi/4}V$, and compare $A=U$ with $A'=U+\tfrac12 I$. Both Hamiltonians have the same eight nonzero Pauli axes $X_0P,Y_0P$ ($P=I,X,Y,Z$); $U$ is unitary and hence has dark rank two. But $(A')^\dagger A'=\tfrac54I+\tfrac12(U+U^\dagger)$ has distinct eigenvalues, giving rank one. Thus naive coefficientwise extraction from an unseparated Hamiltonian support is false, even for two qubits.
+
+\section{Capacity interpretation}
+\label{sec:capacity}
+For an efficient instrument with density $M_y$ and finite quantum dimensions, the exact independent-use quantum and private capacities of the record-flagged channel are
+\[
+ Q=P=\max_\rho\int p_\rho(y)\,S(\sigma_\rho(y))\,d\nu(y),
+ \quad p_\rho(y)=\tr(M_y\rho M_y^\dagger),\quad
+ \sigma_\rho(y)=M_y\rho M_y^\dagger/p_\rho(y),
+\]
+with base-two entropy. Finite records give the ordinary degradable-channel formula \cite{Devetak,DevetakShor}. For arbitrary measurable records, the finite conditional-state net construction in the accompanying proof gives a finite receiver coarsening achieving coherent information within any desired tolerance; the fine record is a refinement of that receiver instrument and can be recovered by a POVM on its complement for the privacy argument. Conversely entropy subadditivity and concavity under coarser conditioning bound the conditional output entropy of any $n$-use, possibly entangled, input by $n$ times the displayed maximum. The quantum coherent-information and private conditional-mutual-information converses then apply; no differential Shannon entropy is subtracted.
+
+At fixed system dimension, let $\epsilon_t$ be the uniform maximum mean spectral mass beyond the top $r_*$ conditional eigenvalues, with $\epsilon_t\to0$ from the maximal-dark-rank theorem. If $r_*=d$ the capacity equals $\log_2 d$ exactly. Otherwise the entropy bound
+\[
+ S(\sigma)\le h_2(e)+(1-e)\log_2r_*+e\log_2(d-r_*)
+\]
+for tail mass $e$ yields $\lim_{t\to\infty}Q_t=\lim_{t\to\infty}P_t=\log_2r_*$. The exact code provides the lower bound. The companion proof additionally establishes exponential convergence of the finite-system spectral tail via the exterior-power moment method of \cite{BPS}, and a limiting strong converse: for fixed rate above $\log_2r_*$ and sufficiently large fixed $t$, independent-use entanglement fidelity vanishes exponentially in the number of uses. This is not a finite-$t$ strong converse at the exact capacity, nor a bound uniform in $d$.
+
+\section{Relation to the affine-Pauli classification and limitations}
+The companion affine-Pauli theorem classifies any efficient simple Pauli measurement family at $H=0$, even when its label span is degenerate or incomplete. In that model the exact effects are the Pauli words of an affine transvection orbit; quotient and central radical fiber data determine their optimal stabilizer dimension in polynomial time in explicit sparse input. Theorem~\ref{thm:sv} and its complexity consequences establish why that algorithm cannot simply be applied to arbitrary nonspanning Hamiltonians by treating their Pauli coefficients separately. Theorem~\ref{thm:general} instead describes all finite constant efficient diffusive amplitudes from recurrent representation data, without requiring any Pauli description; the stronger full complex control hypothesis of Theorem~\ref{thm:sl} additionally fixes the effect-space types. Exact full-model classification should not be conflated with unrestricted polynomial-time computation, primitive many-body behavior, a uniform large-system lifetime, or a universal Haar transition. General nonperiodic time dependence, inefficient and infinite-dimensional dynamics are outside the hypotheses.
+
+\section*{Verification and AI disclosure}
+The analytical arguments above were checked by separate internal written-proof reviews. The finite Majorana affine orbit, cut, matching, compression and rank components have a separate scoped Lean certificate (74 declarations), as do central-fiber and lifted-stabilizer statements for degenerate Pauli orbits (25 declarations); the full stochastic, Lie-theoretic, capacity and complexity results here have not been independently formalized in Lean. The manuscript was developed through AI-assisted mathematical research directed by Sai Suhas Rangineeni; AI contributed to discovery, derivation, checking and manuscript preparation. The internal reviews are not external mathematical peer review. No claim is made of an independently established personal hand verification or historical priority.
+
+\begin{thebibliography}{99}
+\bibitem{vanHandel} R. van Handel, \emph{The stability of quantum Markov filters}, arXiv:0709.2216.
+\bibitem{MK} H. Maassen and B. K\"ummerer, \emph{Purification of quantum trajectories}, 2006.
+\bibitem{BPS} T. Benoist, C. Pellegrini and A. Szczepanek, \emph{Dark Subspaces and Invariant Measures of Quantum Trajectories}, arXiv:2409.18655v2, in particular the normalized-semigroup minimum-rank result, Lemma 5.6.
+\bibitem{Lie} W. Fulton and J. Harris, \emph{Representation Theory: A First Course}, Springer; MIT 18.755, \emph{Lie Groups and Lie Algebras I \& II}, 2024 lecture notes, real forms.
+\bibitem{BGP} T. Benoist, L. Greggio and C. Pellegrini, \emph{Exponentially fast selection of sectors for quantum trajectories beyond non-demolition measurements}, arXiv:2407.18864.
+\bibitem{Knapp} A. W. Knapp, \emph{Lie Groups Beyond an Introduction}, Cartan decomposition; S. Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces}.
+\bibitem{GossetNagaj} D. Gosset and D. Nagaj, \emph{Quantum 3-SAT is QMA1-complete}, arXiv:1302.0290.
+\bibitem{GrewalRudolph} S. Grewal and D. Rudolph, \emph{QMA has perfect completeness}, arXiv:2609.13032.
+\bibitem{ESS} G. J. Woeginger and Z. Yu, \emph{On the equal-subset-sum problem}, Information Processing Letters 42 (1992), 299--302. \href{https://doi.org/10.1016/0020-0190(92)90226-L}{DOI}.
+\bibitem{Borras} E. Borras, \emph{On the Complexity of Finding Decoherence Free Subspaces}, arXiv:2609.26769.
+\bibitem{Devetak} I. Devetak, \emph{The private classical capacity and quantum capacity of a quantum channel}, arXiv:quant-ph/0304127.
+\bibitem{DevetakShor} I. Devetak and P. W. Shor, \emph{The capacity of a quantum channel for simultaneous transmission of classical and quantum information}, arXiv:quant-ph/0311131.
+\end{thebibliography}
+\end{document}

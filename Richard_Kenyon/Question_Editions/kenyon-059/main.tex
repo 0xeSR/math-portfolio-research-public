@@ -1,0 +1,756 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Weak mixing and topological mixing for primitive substitutions},
+pdfsubject={Kenyon research questions, no. 59}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Weak mixing and topological\\mixing for primitive substitutions}\\[0.4em]
+\large Kenyon research questions, no. 59}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Suppose that no eigenvalue of the incidence matrix has modulus one. We prove the equivalence of weak mixing and topological mixing for the symbolic shift and for each fixed choice of positive real tile lengths. The argument treats Pisot and non-Pisot Perron roots separately.
+
+\end{abstract}
+
+\section*{Question and result}
+
+For a primitive substitution with no unit-modulus eigenvalues, are weak mixing and topological mixing equivalent for both the symbolic shift and the translation flow?~\cite{QuestionSource}
+
+The hypotheses concern matrix eigenvalues, while weak mixing concerns the spectrum of a translation action. First we establish the return criterion and spectral estimates, including the reduction from measurable to continuous eigenfunctions. Part II treats non-Pisot growth. Part III uses a two-frequency argument to remove the algebraicity assumption on the lengths in Part I. The Subspace Theorem is applied to algebraic data extracted from integer rounding, even when the given lengths are transcendental.
+
+\section*{Part I. Pisot growth and algebraic lengths}
+\setcounter{section}{0}\renewcommand{\thesection}{I.\arabic{section}}
+\renewcommand{\theHsection}{I.\arabic{section}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Latt}{\Lambda}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Ker}{\operatorname{ker}}
+\section{Result}
+Kenyon, Sadun and Solomyak \cite[Section 5, Question 2]{KSS} ask about equivalence of weak and topological mixing for substitutions on more than two letters, in the absence of eigenvalues of modulus one. The matrix convention here is that the population of the substituted letter $a$ is column $a$ of $M$.
+
+\begin{theorem}\label{main}
+Suppose the substitution is primitive, the Perron root $\lambda>1$ is a Pisot number (possibly an integer), and $M$ has no eigenvalues of modulus one. For the shift on its two-sided subshift the following are equivalent.
+\begin{enumerate}
+\item There is no nonconstant continuous eigenfunction.
+\item The action is topologically mixing.
+\end{enumerate}
+The equivalence also holds for the tiling flow with any positive lengths whose ratios are algebraic.
+\end{theorem}
+
+The spectra referred to in the proof below are those of the translation actions, distinct from the matrix spectrum. An incidence matrix with a Pisot Perron root is allowed to have expanding eigenvalues outside that root's conjugacy class. In particular this includes arbitrary primitive integer matrices with integral Perron root subject to the exclusion in the theorem. We do not assume irreducibility of the characteristic polynomial.
+
+We prove the nontrivial direction. A periodic subshift other than a singleton and any periodic flow have nontrivial eigenfrequencies. We may work with aperiodic substitutions. We use standard recognizability, minimality, unique ergodicity, and the usual translation actions as in \cite[Sections 1 and 2]{KSS} and \cite{CS}. Denote the time group by $G=\Z$ or $\R$, the action by $T_t$, its invariant probability by $\mu$, and put $e(t)=\exp(2\pi i t)$. Write $L$ for the row of ones in the shift case and the length row otherwise. For the flow theorem in Part I, rescale time so the entries of $L$ are algebraic. This last condition is only used in the arithmetic application in Sections 7 and 8. Use
+\[
+             H_i=LM^i,\qquad R_i=\lambda^i .
+\]
+The lengths of level-$i$ supertiles, meaning entire substituted words, are between fixed positive multiples of $R_i$.
+
+\paragraph{Proof outline.}
+A missed open rectangle forces many offsets at each large scale. Their Fourier average has a high set sparse between scales $\lambda^k$ and $S_k$ with $\log S_k/\log R_k\to\alpha\in(0,1)$. The high set must have positive mass for a continuous spectral measure. Cancellation in long words shows that a bounded number of rounding errors suffices on the last proportional block of levels for most of this mass. The key step is to pass to the preceding block with a bound still independent of $k$. We localize separately at each possible start of a good run. A telescoping square bound pays for all starts together. After finitely many passes a bounded number of rounding errors suffices from $\varepsilon k$ to $k$, with $\varepsilon$ as small as desired. The Subspace Theorem then forces an actual eigenfrequency near the frequency under consideration.
+
+\section{The return lattice and the scales}
+A collar is a letter together with its two immediate neighbors. Take as return vectors the populations between two occurrences of the same collar, including the first letter and excluding the second. Choose a finite list $\mathcal V$ of such vectors generating their integer group $\Lambda$. Passing to the first child of both occurrences shows $M\Lambda\subset\Lambda$. Fix a basis of $\Lambda$, denote the matrix on it by $J$, and put $l=L|_\Lambda$ in these coordinates. Thus the restriction of $H_i$ is $l J^i$.
+
+\begin{lemma}\label{eigen}
+If for some $m\ge0$ and $\eta\in\R$ there is an integral row $p$ on $\Lambda$ with $\eta l J^m-p$ in the stable row space of $J$, then $\eta$ is a continuous eigenfrequency. This includes the trivial frequencies, which are integers for the shift and zero for the flow.
+\end{lemma}
+\begin{proof}
+Distances of $\eta H_i v$ from the integers decay exponentially for every fixed $v\in\Lambda$, uniformly on finite lists. Mark the level-$i$ starts of a fixed collar. Gaps between markers are bounded by $C R_i$ by recurrence in the parent word. For a point of the system take the phase $e(\eta x)$ of the distance $x$ after the preceding marker, using distance zero at a marker. Choose a fixed $p_0$ so the $p_0$-image of the central letter has a fixed interior occurrence of the marked collar. Each marker at level $i+p_0$ supplies a marker at level $i$ at deterministic displacement $d_i$. The difference of the two distances to preceding markers, up to this deterministic displacement, is a sum of a bounded number of consecutive lower-level marker gaps. Those gaps are $H_i$ applied to a fixed finite list of returns. Hence on levels separated by $p_0$ the phase functions, multiplied successively by constant phases compensating for $d_i$, are uniformly Cauchy. They have modulus one. In the flow any jumps at markers tend uniformly to zero. Recognizability makes the phase at each fixed level continuous off these seams and continuous up to each side. Thus the uniform limit is continuous. For every fixed translation the error in the eigenfunction equation tends to zero since only boundedly many markers are crossed. This proves the claim.
+\end{proof}
+
+\paragraph{Measurable eigenfrequencies.}
+We record why no regularity assumption on the lengths is necessary for the spectral reduction. Suppose $\xi$ is a measurable eigenfrequency. Normalize an associated eigenfunction $g$ to have modulus one, using ergodicity. Fix a return $v$ between the central letters of identical collars. A fixed word realizing the entire return occurs with positive frequency in the parent sequence. At level $i$ a proportion bounded below, independently of $i$, of the origins are in the middle thirds of the first substituted letters of these occurrences. This follows from linear recurrence and comparability of the level-$i$ lengths. In the shift use integer origins there. On this event, translation by $H_i v$ gives agreement on a neighborhood of radius at least $cR_i$ about the origin, with the same internal offset.
+
+Approximate $g$ in $L^2$ by a continuous function $g_0$. On this event the two values of $g_0$ differ uniformly by $o(1)$ for fixed $g_0$. The integral over the event of the squared difference for $g$ is its probability times $|1-e(\xi H_i v)|^2$. By translation invariance it is at most $6\|g-g_0\|_2^2+o(1)$. Approximate arbitrarily closely to deduce $\|\xi H_i v\|_{\R/\Z}\to0$. Thus $\xi lJ^i$ approaches integral rows, by the finite generating property. For nearest integral rows $p_i$, the integral differences $p_{i+1}-p_iJ$ tend to zero and hence vanish eventually. From any sufficiently late $m$ the row $\xi lJ^m-p_m$ tends to zero under iteration, so is stable. Lemma~\ref{eigen} now supplies a continuous eigenfunction. Conversely continuous eigenfunctions are measurable and full support excludes an almost surely constant nonconstant continuous function. This gives the needed spectral criterion for shifts and for arbitrary fixed positive roof lengths.
+
+Let $\ell$ be a positive left Perron row, scaled to have entries in the algebraic integers of $\Q(\lambda)$. By the Pisot property, for distinct auxiliary lengths of admitted words there is a uniform separation
+\begin{equation}\label{aux}
+                  \ell w\ne\ell w'\quad\Longrightarrow\quad
+                     |\ell w-\ell w'|\ge\delta_0>0.
+\end{equation}
+Indeed the nonidentity embeddings give contracting eigenrows. A factor is a union of boundedly many maximal whole supertiles per level by examining the parents across its two ends. Thus every conjugate evaluation of a factor under a nonidentity embedding is uniformly bounded by a geometric sum. Apply the field norm to the nonzero difference.
+
+Every row annihilating $\Lambda$ is stable. To see this assign to each collar the population modulo $\Lambda$ up to one occurrence in a fixed two-sided recurrent sequence, using signed sums for negative positions. The choice of occurrence is immaterial. Endpoint differences give all admitted populations modulo $\Lambda$, so such a row has bounded evaluation on all admitted words. In particular its orbit under $M$ is bounded, proving stability since no neutral direction occurs.
+
+Write
+\[
+                    H_i=c R_i\ell +D_i,\qquad c>0 ,
+\]
+by Perron projection. Under weak mixing there must be an active expanding component in $D_0$. Otherwise in the shift with irrational $\lambda$ the row $\lambda H_i-H_{i+1}$ decays exponentially. Equivalently $\lambda L-LM$ is stable, contradicting Lemma~\ref{eigen}. With integer $\lambda$ the same difference is eventually zero by integrality, giving a common divisor at a later level and the eigenfrequency $1/\lambda$. For a flow, take any positive integral row in the rational span of the conjugates of $\ell$, and rescale $L$ to match its Perron projection. Such a row exists since this span is defined over $\Q$ and contains the positive real row $\ell$ after extension of scalars. The other terms are stable, again giving an eigenfrequency. The rational span statement follows by expanding $\ell$ in a rational field basis and using the nonsingular matrix of embeddings.
+
+Let $\theta>1$ be the largest modulus active in the non-Perron expanding part, and $b$ its largest active Jordan degree. Then with
+\[
+     S_i=(i+1)^b\theta^i,\qquad p(i)=\lceil\log_\lambda S_i\rceil,\qquad
+     \alpha=\log_\lambda\theta\in(0,1)
+\]
+one has $p(i)/i\to\alpha$ and, eventually, $0\le p(i+1)-p(i)\le1$. Let $\Lambda_0=\{v\in\Lambda:\ell v=0\}$ and fix an integral basis $v_1,\ldots,v_f$ of this invariant lattice. We have
+\begin{equation}\label{growth}
+               \max_a |H_i v_a|\asymp S_i,\qquad \|D_i\|\asymp S_i .
+\end{equation}
+The second comparison is the Jordan form estimate in separate eigencoordinates. For the first, imposing $\ell v=0$ on the lattice amounts to imposing its rational coefficient rows simultaneously. Thus a row annihilating $\Lambda_0$ is a combination of the conjugate rows of $\ell$ plus a row annihilating $\Lambda$. Only the Perron row can expand among these. Restriction to $\Lambda_0$ is therefore injective on the expanding discrepancy space, with bounded inverse on its image. The stable component is negligible.
+
+\section{An offset average from any failure of mixing}
+Suppose fixed nonempty open sets miss each other at arbitrarily large positive times. Shrink them to local patch neighborhoods, and take nonnegative bounded local test functions $A,B$ supported there, with positive integrals, continuous for the shift or tiling topology. For a large fixed $k$ take a missed time $t$ sufficiently large depending on $k$.
+
+In a parent sequence with auxiliary lengths $\ell$ slide an interval of length $t/(cR_k)$. Along each tile distribute the weight $D_k$ at constant density. The increment across the interval varies continuously, has mean zero, and has arbitrarily large oscillation as $t\to\infty$ at this fixed $k$. Here are details. For a nonzero row $u$ in the expanding discrepancy space and interval length $T$ put $h=\lfloor\log_\lambda T\rfloor$. Any interval of length at most $T$ has absolute weight $\le C\|uM^h\|$ by the two-end decomposition and summability of inverse powers on the expanding space. For some fixed $r$, a level-$(h+r)$ supertile has weight of magnitude greater than twice this bound by the same inverse-power estimate. Split it into boundedly many length-$T$ intervals and a remainder. Some full interval must have weight of magnitude at least $c'\|uM^h\|\to\infty$. The stable part has bounded increments, and the mean is zero because discrepancy rows annihilate the letter frequencies. This proves the oscillation statement.
+
+Sample increments along a one-sided interval of length comparable to $R_k$ starting at zero, with spacing a sufficiently large constant times $S_k$. Round endpoints down to parent boundaries. For the intervening population $w$ this changes the signed increment by $O(S_k)$. The lengths $\ell w$ are within a bounded distance of the auxiliary target and take boundedly many values by (\ref{aux}). Restrict to a most frequent joint choice of $\ell w$ and the two endpoint contexts, each with a fixed number of neighboring letters. The contexts suffice after substitution to read a patch of any fixed multiple of $R_k$ chosen in advance. Thus we obtain
+\begin{equation}\label{offsets}
+    b_i=H_k w_i-t,\quad |b_i|\le C R_k,\quad
+    |b_i-b_j|\ge S_k\ (i\ne j),\qquad m_k=\#\{b_i\}\ge c'R_k/S_k.
+\end{equation}
+The length bound here depends only on the rounding and the chosen increment interval, so one can fix the context radius before taking the most frequent choice.
+
+Let $F=B-\int B\,d\mu$ and let $\sigma_F$ be its spectral measure. For
+\[
+             Q_k(\xi)=m_k^{-1}\sum_i e(-b_i\xi)
+\]
+we have
+\begin{equation}\label{positive}
+              \int |Q_k|^2\,d\sigma_F\ge c_1>0
+\end{equation}
+uniformly in $k$. Indeed along a length-$R_k$ interval at the first context the proportion where $A>0$ is bounded below by unique ergodicity. At those starts all the second-context $B$ values shifted by $-b_i$ vanish, by the missed time. Thus the average of the corresponding translates of $F$ is a fixed nonzero constant there. This second patch of length $O(R_k)$ recurs at gaps $O(R_k)$ by linear recurrence, so disjoint copies give a uniform lower bound on the mean square. Apply the spectral theorem. In the flow all these comparisons take place on intervals of real times.
+
+Fix a compact frequency region excluding trivial frequencies and a cutoff $\eta>0$ so that
+\begin{equation}\label{high}
+        E_k=\{\xi\text{ in the region}:|Q_k(\xi)|>\eta\},
+                     \qquad \sigma_F(E_k)\ge c_2>0 .
+\end{equation}
+This is possible by (\ref{positive}) and atomlessness. For shifts use a compact lift inside $(0,1)$. In every interval of length $1/R_{p(k)}$ the high set is covered by boundedly many cells of length $1/R_k$. In fact integrate $|Q_k|^2$ and $|Q_k'|^2$ on an enlargement of length $O(1/S_k)$ against a smooth majorant. The integrals are $O(1/(m_k S_k))$ and $O(R_k^2/(m_k S_k))$ by expanding and summing the rapidly decreasing Gram rows using separation in (\ref{offsets}). On a cell of length $1/R_k$, its squared supremum is bounded by a constant times $R_k$ times the squared integral norm plus $1/R_k$ times the squared derivative norm there, by the fundamental theorem of calculus and Cauchy--Schwarz. The sum of the squared suprema on the indicated cells is $O(R_k/(m_k S_k))=O(1)$.
+
+\section{Cancellation at variable terminal levels}
+Call $i$ bad at frequency $\xi$ when $\|\xi H_i v\|_{\R/\Z}>\delta$ for some $v\in\mathcal V$, with a small fixed $\delta>0$ chosen below. Let $B_{j,k}$ count these levels in $[j,k)$. The following estimate uses cancellation between copies of a return as in \cite{BS,Spectral}. It permits a different terminal level for every witnessing point.
+
+\begin{lemma}\label{cancel}
+Let $J$ be a sufficiently large base level. Let $f$ be a bounded local function whose determining radius is less than the shortest level-$J$ length. In a fixed compact frequency range take points $\xi_\nu$ with at most $D$ per interval of length $1/R_J$, and terminal levels $K_\nu>J$ such that $B_{J,K_\nu}(\xi_\nu)\ge b_0$. For any fixed $C_0$,
+\[
+ \sum_\nu\sigma_f([\xi_\nu-C_0/R_{K_\nu},\xi_\nu+C_0/R_{K_\nu}])
+           \le C D\rho^{2b_0}\|f\|_2^2,\qquad \lambda^{-1}<\rho<1 .
+\]
+The constants are independent of $J,f,b_0$ and the terminal levels. In discrete time use periodic spectral lifts.
+\end{lemma}
+\begin{proof}
+For $i\ge J$ let $A_i(\xi)$ be the maximum absolute twisted integral of $f$ on an entire collared level-$i$ supertile, divided by $R_i\ell_a$ for type $a$, with twist $e(-\xi t)$. Integrals for a shift are sums. The normalization is additive under subdivision, and the determining radius allows exact decomposition of each integral into twisted integrals on its children with their collars. Thus $A_i$ is nonincreasing. For some fixed $h$ every $h$-image contains both collared occurrences witnessing each of the chosen returns, including their neighbors. At a bad level $i$, the corresponding two identical terms in any level-$(i+h)$ integral combine with factor of modulus at most $2-\epsilon$ instead of two. Their normalized comparison weights have a fixed positive lower bound. This gives $A_{i+h}\le(1-\epsilon')A_i$. Greedily choosing disjoint blocks and allowing a final partial block yields
+\[
+                        A_l\le C \rho^{B_{J,l}} A_J\quad(l\ge J)
+\]
+for some $\rho<1$, enlarged so $\lambda\rho>1$.
+
+At a single point $\xi$ and terminal level $K$ integrate the squared modulus of the twisted orbit integral of length $cR_K$, divided by $R_K^2$, against $\mu$. Take $c>0$ small depending on $C_0$ and below the minimum normalized supertile length. For the shift round down. The spectral kernel is bounded below by a fixed positive number on the interval of the lemma, as all phases there relative to $\xi$ lie in an arc of length less than a quarter turn. Thus this integral dominates a constant times the indicated mass.
+
+Decompose the orbit segment into maximal whole supertiles of levels $J$ through $K$ and two partial level-$J$ end pieces. There are boundedly many whole pieces per level. For $K-J$ large enough the segment exceeds the longest level-$J$ length. For shorter segments lying inside a single tile use a difference of two prefixes with the same endpoint estimate. The whole pieces contribute at most
+\[
+                C \rho^{B_{J,K}} A_J
+                  \sum_{l=J}^K(\lambda\rho)^{l-K}
+\]
+to the normalized absolute integral. Here $B_{J,K}-B_{J,l}\le K-l$. For the ends let $C_J(\xi)^2$ be the sum of the expected squares of the twisted integrals on the prefix and suffix of the containing level-$J$ tile at a random origin, each normalized by $R_J$. The endpoints have this same marginal law by stationarity, irrespective of $K$. A subinterval of a single tile is the difference of two prefixes with phases adjusted. By the triangle inequality in $L^2$, the ends cost $O(\lambda^{J-K} C_J)$. This proves a bound on the mass by
+\[
+                    C \rho^{2b_0}\big(A_J(\xi)^2+C_J(\xi)^2\big).
+\]
+
+To sum, partition the compact region by a grid of step $1/R_J$. The sum of squared suprema of a piece transform on these cells is bounded by $C R_J^{-1}$ times the integral of $|f|^2$ on the whole collared tile containing it. This follows by Plancherel for the transform normalized by $R_J$ and its frequency derivative, with the cell estimate at the end of the preceding section. For a shift use periodic Plancherel on a bounded number of periods. The phase can always be based at the beginning of the containing tile. Each legal collar has positive parent frequency, and the level-$J$ tile lengths are comparable to $R_J$. Thus each whole-tile bound is $O(\|f\|_2^2)$ by decomposing the invariant average into these tiles. The finite maximum for $A_J$ and the average over endpoints for $C_J$ preserve this bound. Summing with the multiplicity $D$ proves the lemma.
+\end{proof}
+
+Apply the lemma with $J=p(k)$, $K=k$ and one bad-count witness in each high cell meeting the indicated bad-count condition. A constant enlargement of the cell radius covers the whole cell. Consequently under $\sigma_F$ restricted to $E_k$ the counts $B_{p(k),k}$ are tight, meaning that the mass above a fixed cutoff goes to zero uniformly for large $k$ as the cutoff increases.
+
+\section{Keeping the count bounded at earlier scales}
+\begin{lemma}\label{cascade}
+For each fixed positive integer $s$ the counts $B_{p^s(k),k}$ are tight on $E_k$. Here $p^s$ denotes iteration.
+\end{lemma}
+\begin{proof}
+We prove a one-step transfer. Set $j=p(k)$ and restrict to $B_{j,k}\le B$ with $B$ fixed. We will show that $B_{p(j),p(k)}$ has a tight bound on this set for the fixed spectral measure $\sigma_F$. This implication does not require the high-set hypothesis, so will iterate.
+
+For $j\le i<k$ round each entry of the tuple $(\xi H_i v_a)_a$ on $\Lambda_0$ to a nearest integer. Call the remainder $r_i$, using row convention. Declare a level marked when some entry of $r_i$ has magnitude greater than $\delta'>0$. Choose $\delta'$ so that $(1+\|J_0\|)\delta'<1$ for the matrix $J_0$ of $M$ on the chosen basis of $\Lambda_0$, in the corresponding maximum norm. Then choose $\delta$ sufficiently small that unmarkedness follows from absence of a bad level on $\mathcal V$, by writing the basis vectors as fixed integral combinations. Take $\delta$ also small enough for the full-lattice rounding argument in the next section. At most $B$ levels are marked.
+
+On consecutive unmarked levels the rounded integers evolve exactly by $J_0$, since the difference from exact evolution is integral with norm less than one. The same holds for the remainders. On an unmarked run $[u,v]$,
+\[
+                \|r_i\|\le C(\kappa^{i-u}+\kappa^{v-i}),\qquad
+                         u\le i\le v,\quad 0<\kappa<1.
+\]
+Project to the stable space from the first endpoint and evolve the expanding component backwards from the last. The hyperbolicity is inherited from $M$. In particular
+\begin{equation}\label{phase}
+     \sum_{j\le i<k}\sum_{a=1}^f |1-e(\xi H_i v_a)|^2\le C(B+1)
+\end{equation}
+on the restricted set.
+
+\paragraph{Localizing the start.}
+Order the pairs $(i,a)$ lexicographically in this block. Denote $T_\nu=H_i v_a$ for index $\nu$, $z_\nu=e(\xi T_\nu)$ and $d_\nu=|1-z_\nu|^2$. Use the multipliers
+\[
+                 M_\nu(\xi)=(1-z_\nu)\prod_{\omega<\nu}
+                                             \frac{2+z_\omega}{3}.
+\]
+Since $|(2+z)/3|^2=1-2|1-z|^2/9$ on the unit circle, telescoping gives
+\begin{equation}\label{filter}
+                 \sum_\nu |M_\nu|^2\le 9/2 .
+\end{equation}
+Also $1-2d/9\ge e^{-2d}$ for $0\le d\le4$, by $e^{2d}\ge1+2d$. Hence by (\ref{phase}), $|M_\nu|^2\ge c_B>0$ whenever $\nu$ witnesses a marked level on our restricted set.
+
+Let $F_\nu$ be the corresponding finite linear combination of translates of $F$. Its spectral measure is $|M_\nu|^2\sigma_F$, and
+$\sum_\nu\|F_\nu\|_2^2\le(9/2)\|F\|_2^2$ by (\ref{filter}). All shifts in $F_\nu$ have absolute value bounded by $\sum_{\omega\le\nu}|T_\omega|\le C S_i$ by (\ref{growth}). This controls its determining radius independently of the number of earlier factors.
+
+\paragraph{Covering an unmarked run.}
+For each unmarked run $[u,v]\subset[j,k)$ use the preceding marked level $u-1$ and any of its witnesses $\nu$. If $u=j$ use one extra index with $F_\nu=F$ and multiplier one. Take base $J=p(u)+C_1$ for a fixed $C_1$ large enough for the determining radius of $F_\nu$ to meet Lemma~\ref{cancel}. We estimate the mass where
+\[
+                      p(v)>J,\qquad B_{J,p(v)}\ge b_0 .
+\]
+The following cover is for one fixed start and witness. In each interval of length $1/R_J$ there are boundedly many initial rounded tuples at $u$, by (\ref{growth}). Fix one. Among the runs in this class satisfying the displayed conditions choose a frequency whose run ends earliest, say at $v_*$. All frequencies in the class with such runs have the same rounded data through $v_*$ by exact evolution. Thus they lie within $C/S_{v_*}\le C'/R_{p(v_*)}$ of the selected frequency, by the lower bound in (\ref{growth}) applied to the final tuple. Use this single ball with $K=p(v_*)$ in Lemma~\ref{cancel}. The chosen centers have bounded multiplicity at the base grid, and their terminal levels are allowed to vary. This gives $F_\nu$-spectral mass at most $C\rho^{2b_0}\|F_\nu\|_2^2$.
+
+By the lower bound on the multiplier this costs at most $C_B\rho^{2b_0}\|F_\nu\|_2^2$ in the original measure. Summation over all starts and witnesses now costs at most $C'_B\rho^{2b_0}\|F\|_2^2$, with no factor depending on $k$. This is the reason for using the filters before invoking the covering estimate.
+
+There are at most $B+1$ runs. As $p$ has jumps of zero or one, their mapped intervals $[p(u)+C_1,p(v))$ miss at most $(C_1+3)(B+1)$ levels of $[p(j),p(k))$, interpreting reversed intervals as empty. Thus outside the estimated mass the earlier count is at most $(B+1)(b_0+C_1+3)$. This proves the transfer. At each of finitely many rounds first choose the bound on the previous count and then take $b_0$ large. The initial tightness follows from Section 4.
+\end{proof}
+
+\section{An arithmetic lemma on sparse errors}
+We use the number field form of the Schmidt--Schlickewei Subspace Theorem \cite[Theorem 2.5]{Bilu}. Here $|\cdot|_v$ denotes the normalized absolute value with the product formula. Fix a number field $K$ and a finite set $S$ of places containing the archimedean places. If $L_{1,v},\ldots,L_{d,v}$ are independent linear forms at each $v\in S$, the nonzero $S$-integral solutions of
+\[
+                  \prod_{v\in S}\prod_{j=1}^d |L_{j,v}(x)|_v
+                           \le H(x)^{-\delta}
+\]
+lie in finitely many proper subspaces for every $\delta>0$. Here $H$ is the projective multiplicative height. We give the extraction details because the number of sparse terms below need not be bounded independently of the fraction of levels discarded at the start.
+
+Pass throughout to subsequences of integers $k\to\infty$. For a nonzero sequence $z_k$ of $S$-integers of logarithmic height $O(k)$ define its profile to be the vector $(\lim k^{-1}\log |z_k|_v)_{v\in S}$ after taking limits. Call such a sequence light if $\sum_{v\in S}\log|z_k|_v=o(k)$. For instance $P(i_k)\beta^{-i_k}$ is light if $P$ is a fixed polynomial, $i_k=O(k)$ are nonnegative integers, values are nonzero and $\beta$ is an $S$-unit, after enlarging $S$ for fixed denominators. Its profile is $-\lim(i_k/k)(\log|\beta|_v)_{v\in S}$ because the polynomial evaluations and their inverses have logarithmic height $O(\log(k+2))$.
+
+\begin{lemma}\label{arithmetic}
+Take finitely many light terms and at most one additional $S$-integer term $A_k$ of logarithmic height at most $\eta k+o(k)$, using absolute height for a scalar. Allow fixed coefficients in $K$. Suppose their linear combination has absolute value at a specified place $v_0\in S$ at most $\exp(-c k)$, where $c>3\eta>0$. Pass to a subsequence on which the profiles exist. The combination can, on a further subsequence, be expressed as a sum of the following kinds of linear combinations of the original coordinates.
+\begin{enumerate}
+\item Exact relations among light terms having a common profile.
+\item Exact relations all of whose terms have every profile coordinate in $[-\eta,\eta]$.
+\item Individual light terms with profile at $v_0$ at most $-c$.
+\end{enumerate}
+The expression is an identity in the coefficient vectors. In particular one may cut off whole profile classes in the first type, retain the second type in full and discard the third type to obtain an exact zero.
+\end{lemma}
+\begin{proof}
+Discard identically zero terms after passage to a subsequence. Arrange that all fixed linear relations over $K$ either hold eventually or fail eventually, by diagonal extraction over a countable set. Choose a basis of the light sequences modulo eventual equality in this vector space. A basis here is taken from the original coordinates. Any nonzero fixed linear combination of basis elements has profile at each place equal to the maximum profile there of its participating coordinates. Otherwise, on a subsequence there is an exponential gain over that maximum. In the Subspace Theorem use coordinate forms except at that place, where we replace a maximizing coordinate by the given combination. The product is $\exp(-c'k+o(k))$ for some $c'>0$ by lightness. The projective height is at most exponential in $k$, so the theorem gives a fixed linear dependence on a subsequence, contrary to the choice of basis and diagonal extraction. This also proves existence of the asserted limits for those combinations. A one-coordinate assertion is immediate.
+
+Express a nonbasis light term in that basis. Its profile dominates the profile of each participating basis term at all places. The coordinates of each profile sum to zero by lightness. Hence all profiles in this relation agree. Eliminate these relations to get the first type. If the additional term is in the span of the light terms, eliminate it in the same way. Its maximum profile is at most $\eta$ at every place, and the sum of the positive parts of its profile is at most $\eta$ by the absolute height bound. The same upper bound for the sum of positive parts holds for each participating light basis term. Their zero sums imply the lower bound $-\eta$ as well. This gives the second type.
+
+Otherwise, if the additional term still occurs, the remaining coordinates are independent. At $v_0$ replace just this coordinate by the small combination in the Subspace Theorem. The other light coordinates have product $\exp(o(k))$ over $S$, and the contribution of the additional coordinate away from $v_0$ is at most $\exp(\eta k+o(k))$ by its scalar height. We again obtain a contradiction to independence. The case of this term alone follows from the product formula. For a remaining pure light sum the maximum-profile property gives exactly the third type. This proves the lemma.
+\end{proof}
+
+\section{From bounded errors to an eigenfrequency}
+Here we only need an integral matrix $J$ with no unit-modulus eigenvalues and an algebraic row $l$ with some expanding projection. For our application the Perron projection is nonzero by positivity on returns. Write $P_\beta$ for its matrix spectral projectors over a splitting field, acting on rows on the right. Work over a number field containing the entries of $l$, all roots and projectors. The inverse $J^{-1}$ on an expanding block below always means its inverse on that block.
+
+\begin{lemma}\label{freq}
+There are a sufficiently small $\varepsilon>0$ and a fixed integer $D\ge1$ with the following property. Suppose $\xi_k$ stay bounded and on $[\lfloor\varepsilon k\rfloor,k)$ there are boundedly many levels with
+$\|\xi_k l J^i\|_{\R^r/\Z^r}>\delta_1$, for a sufficiently small fixed $\delta_1$ and the coordinate maximum norm. Along a subsequence there are real $s_k$ with $|s_k-\xi_k|\to0$ and integers $m_k\ge0$ such that $D s_k l J^{m_k}$ differs from an integral row by a stable row. Here $r$ is the lattice rank. Neither $\varepsilon$ nor $D$ depends on the bound on the number of exceptional levels.
+\end{lemma}
+\begin{proof}
+Put $n=\lfloor\varepsilon k\rfloor$ and round $\xi_k lJ^i$ to integral rows $p_i$ for $n\le i\le k$. The errors $e_i=p_{i+1}-p_i J$ are from a fixed finite set. For $(1+\|J\|)\delta_1<1$ there are boundedly many nonzero errors, since they can occur only next to exceptional levels or at the last step. Pass to a subsequence fixing their number, their values and the limits of their indices divided by $k$.
+
+For each expanding root $\beta$ form
+\begin{equation}\label{impulse}
+  Y_\beta(q)=p_q P_\beta J^{-q}
+     =p_n P_\beta J^{-n}
+      +\sum_{n\le i<q} e_i P_\beta J^{-(i+1)} ,\qquad n\le q\le k .
+\end{equation}
+At $q=k$ this is $\xi_k l P_\beta+O(k^C|\beta|^{-k})$ in the chosen complex embedding. Compare all scalar coordinates within and between these rows by taking the minors with the corresponding coordinates of $lP_\beta$, that is, expressions $Y_\beta(k)_u(lP_\gamma)_v-Y_\gamma(k)_v(lP_\beta)_u$. Also use $Y_\beta(k)_u$ itself when $(lP_\beta)_u=0$. These finitely many expressions are bounded by $\exp(-c k)$ at the chosen normalized archimedean place for some $c>0$ depending on $J$ and the field.
+
+In each comparison group the entire initial contribution from $p_n$ into one scalar $A_k$. Its logarithmic height is at most $C_0\varepsilon k+o(k)$, with $C_0$ independent of the number of errors. Indeed the integers in $p_n$ have size $O((1+\|J\|)^n)$ up to a fixed constant, and the entries of the inverse block powers lie in a fixed number field with heights exponential at most in $n$. The other terms are light. In Jordan form each error gives fixed polynomial coefficients in $i+1$ times $\beta^{-(i+1)}$. Choose $S$ once to include the infinite places, the denominators and the places over all norms of nonzero roots. Zero summands may be omitted. Lemma~\ref{arithmetic} applies for sufficiently small $\varepsilon$.
+
+We spell out how to cut these expressions at earlier times. Write $b_\beta=\log|\beta|>0$ at the chosen embedding and let $\nu>0$ convert this logarithm to the normalized one there. Each light term from index $i$ has coordinate $-\nu b_\beta\lim((i+1)/k)$ at this place. Take $0<u_0<u_1<1$ fixed so small that
+$\nu b_\beta u_1<c$ for all expanding roots. Choose $\varepsilon<u_0$ small enough that $C_0\varepsilon<\eta<\min(c/3,\min_\beta\nu b_\beta u_0)$. These choices precede fixing any bound on the number of errors. In the cuts below we may decrease $u_0$ in advance, to ensure $u_0\max b_\beta<u_1\min b_\beta$. All cut parameters are chosen strictly between the bounds, avoiding the finitely many limiting error times or their rescalings. At a cut $\lfloor t k\rfloor$ for a block, keep the initial term and the errors before that cut in (\ref{impulse}). In each comparison relations of the second type are completely kept and terms of the third type discarded.
+
+Call two expanding roots equivalent when positive powers agree up to a root of unity. If two light terms from distinct roots have the same profile and positive limiting index fractions, then the roots are equivalent. Indeed their logarithmic vectors over $S$ are positive scalar multiples. The image of the $S$-unit group under the logarithm map is discrete with kernel the roots of unity, by the $S$-unit theorem (or bounded height finiteness in a fixed number field). Two nonzero collinear vectors of that group have rational ratio. For one root, equal profiles require equal limiting times.
+
+Call a block active if $l P_\beta\ne0$. If at least two inequivalent classes are active, use one common cut $q=\lfloor t k\rfloor$ for all blocks, $u_0<t<u_1$. Apply the comparison argument within each block, to zero coordinates and between every pair of inequivalent active blocks. In these comparisons the first type of relation is either kept whole or discarded whole by the preceding profile observation. All the cut comparisons therefore vanish exactly along the subsequence. For a pair of equivalent active blocks compare each with a third block in a different class. We have proved
+\begin{equation}\label{align}
+                         Y_\beta(q)=s_k\,lP_\beta
+\end{equation}
+on every expanding block with a common scalar $s_k$. At $q$ the rounding bound in (\ref{impulse}) gives $s_k-\xi_k=o(1)$ using any fixed nonzero coordinate. The scalar is real by complex conjugation. Thus $p_q-s_k l J^q$ is stable.
+
+If all active blocks are in one equivalence class, use a cut fraction $t_\beta=u/b_\beta$ on each active block, with $u$ in the open interval $(u_0\max b_\beta,u_1\min b_\beta)$. These cuts retain terms according to the common threshold $-\nu u$ at the chosen place. Thus the first type is kept or discarded as a whole even between equivalent roots. All the comparisons vanish again. Two active conjugate roots have equal modulus. Indeed conjugate algebraic numbers have equal absolute logarithmic height, positive for these expanding roots, so the exponents of two powers agreeing up to a root of unity must be equal. We can therefore use a common integer cut $q_F$ within the roots of each rational irreducible factor $F$ of the characteristic polynomial. Use that same cut also on its inactive expanding roots. There the zero-coordinate tests work at any cut in the indicated range. For factors with no active root choose any admissible common cut in that range.
+
+We again obtain (\ref{align}), with $q_F$ in place of $q$ and with a common real scalar converging in difference to $\xi_k$. To return to integer coordinates, put $P_F=\sum_{F(\beta)=0}P_\beta$, summing over distinct roots and including the stable conjugates. These are rational projectors by primary decomposition. Choose $D$ clearing their denominators and put $m_k=\max_F q_F$. Then
+\[
+                      D\sum_F p_{q_F}P_F J^{m_k-q_F}
+\]
+is integral and has the same expanding projections as $D s_k l J^{m_k}$. The same denominator $D$ can be used in the first case too. This proves the lemma.
+\end{proof}
+
+\section{Conclusion and scope}
+Choose $\delta$ in Section 4 small enough that on a good level the basis coordinates of $\xi l J^i$ are within $\delta_1$ of integers, by the fixed finite expressions in $\mathcal V$. Fix $\varepsilon,D$ from Lemma~\ref{freq} and take $s$ with $\alpha^s<\varepsilon$. By Lemma~\ref{cascade} and (\ref{high}) there is mass bounded below at every sufficiently large $k$ with the hypothesis of Lemma~\ref{freq}, since $p^s(k)/k\to\alpha^s$. Remove a small fixed neighborhood of $\{\xi:D\xi\text{ is trivial}\}$ in the compact frequency region, keeping positive mass by atomlessness. Select one remaining frequency at each level. Lemmas~\ref{freq} and \ref{eigen} give genuine continuous eigenfrequencies $D s_k$ bounded away from the trivial ones, contrary to weak mixing. This proves Theorem~\ref{main}.
+
+The arithmetic lemma applies to an arbitrary hyperbolic integral matrix, including a singular matrix with a zero eigenvalue. The Pisot hypothesis enters the separated offset estimate and the passage to $\Lambda_0$. The complementary cases are addressed in Parts II and III. The implication from topological mixing to absence of a nontrivial eigenfrequency follows directly by considering the image rotation of a continuous eigenfunction.
+
+\section*{Verification for Part~I}
+\texttt{SparseFilters.lean} checks the exact complex filter identity, telescoping, lower product bound and summed cost. \texttt{RecordGaps.lean} checks the earliest-ending cover, its spacing inequality, the variable-end mass sum and the two-sided geometric bound. \texttt{SparseProfiles.lean} checks truncation and elimination of linear relations, scalar impulse expansion, ratio comparison through a third direction and product estimates. The supporting files \texttt{PisotSpacing.lean}, \texttt{Cancel59.lean} and \texttt{Digits59.lean} treat earlier steps. The spectral theory, substitution arguments, application of the Subspace Theorem and assembly are mathematical proofs in the text.
+
+\clearpage
+\section*{Part II. Non-Pisot growth}
+\setcounter{section}{0}\renewcommand{\thesection}{II.\arabic{section}}
+\renewcommand{\theHsection}{II.\arabic{section}}
+\section{The assertion}
+Use the convention that the substitution matrix $M$ acts on population columns. Write $\lambda>1$ for its Perron root. Recall that a Pisot number has every nonidentity algebraic conjugate strictly inside the unit circle. The integrality of $M$ implies that $\lambda$ is an algebraic integer.
+\begin{theorem}\label{nonmain}
+Let the substitution be primitive, with no eigenvalues of $M$ on the unit circle, and suppose $\lambda$ is not Pisot. For the shift and for the tiling flow with any positive length row $L$, weak mixing is equivalent to topological mixing.
+\end{theorem}
+The length row for the shift is the row of ones. With the Pisot theorem of Part I, this proves the symbolic assertion of \cite[Section 5, Question 2]{KSS} and its flow assertion for algebraic length ratios. Part III treats the remaining Pisot flows.
+
+We may work with an aperiodic system, since a finite cycle or a periodic flow has an eigenfrequency unless the system is a singleton. As in \cite{KSS}, topological and measure weak mixing agree in this setting. Topological mixing always implies the absence of nonconstant continuous eigenfunctions. Suppose henceforth that weak mixing holds.
+
+\section{The two inputs from Part I}
+Write $R_i=\lambda^i$, $H_i=LM^i$. Let $\ell$ be the positive left Perron row with algebraic entries. In the notation of Part I, $\mathcal V$ is a finite generating list for the integer group $\Lambda$ of populations of returns between identical collared letters, and $J$ is the integral matrix of $M$ on a basis of $\Lambda$. A collar records the immediately preceding and following letters. The group is invariant by comparing the starts of substituted copies of a return. The restriction $\ell_0=\ell|_\Lambda$ is nonzero by positivity. In particular $J$ has $\lambda$ as an eigenvalue, hence it has every conjugate of $\lambda$. All eigenvalues of $J$ have modulus different from one.
+
+For a frequency $\xi$ let $B_{a,b}(\xi)$ count the indices $a\le i<b$ such that
+\begin{equation}\label{bad}
+          \max_{v\in\mathcal V}\|\xi H_i v\|_{\R/\Z}>\delta .
+\end{equation}
+We choose $\delta>0$ sufficiently small below. Use a bounded, centered local test $f$ of nonzero variance and its normalized spectral measure $\sigma=\sigma_f/\|f\|_2^2$. This probability is atomless by weak mixing. For discrete time we take the frequency lift to $[0,1)$. We work on fixed compact frequency regions with uniform constants.
+
+We will use two lemmas from Part I. Their proofs there are independent of the Pisot assumption.
+\begin{enumerate}
+\item For fixed $D,C$, take a list of centers $\xi_\nu$, at most $D$ in each interval of length $1/R_a$. If $a$ is sufficiently large, $b>a$ and $B_{a,b}(\xi_\nu)\ge m$ for all $\nu$, then
+\begin{equation}\label{mass}
+       \sum_\nu \sigma([\xi_\nu-C/R_b,\xi_\nu+C/R_b])
+                                      \le C'\rho^{2m},\quad 0<\rho<1.
+\end{equation}
+This is the cancellation lemma there, used only at a common terminal level. Its proof pairs equal collared words at levels satisfying (\ref{bad}) and sums the coarse Fourier energy by Plancherel. It applies to arbitrary positive lengths.
+\item For a hyperbolic integral matrix $J$ and an algebraic row $l$ with nonzero expanding projection, the bounded-error lemma in Section 7 of Part I gives some $\epsilon\in(0,1)$, tolerance $\delta_1>0$ and fixed integer $D_0\ge1$. If bounded scalars $\xi_k$ satisfy
+\[
+  \#\{i\in[\lfloor\epsilon k\rfloor,k):
+     \|\xi_k lJ^i\|_{\R^r/\Z^r}>\delta_1\}=O(1)
+\]
+along a sequence $k\to\infty$, there are on a subsequence scalars $s_k=\xi_k+o(1)$ and integers $m_k\ge0$ with $D_0s_k lJ^{m_k}$ equal to an integral row plus a stable row. Here $r$ is the rank of $\Lambda$. The proof uses the Subspace Theorem on sparse errors in nearest-integer recurrences.
+\end{enumerate}
+
+Apply the second input only to $l=\ell_0$. There is an expanding conjugate $\lambda'\ne\lambda$ by the assumptions. No nonzero multiple of $\ell_0$ is an integer row plus a stable row. Indeed if such an integer row existed, its projection to the generalized $\lambda'$ block would vanish. Galois conjugation of the matrix projector forces its projection to the Perron block to vanish also. This contradicts the nonzero Perron component.
+
+Choose $\delta$ so that distance at most $3\delta$ on the generating returns implies distance at most $\delta_1$ on the lattice basis. Write $\widehat B_{a,b}(x)$ for the count in (\ref{bad}) with $H_i$ replaced by $\lambda^i\ell$ and tolerance $3\delta$. For every compact interval $I$ of positive numbers,
+\begin{equation}\label{log}
+                   \inf_{x\in I}\frac{\widehat B_{0,n}(x)}{\log n}
+                             \longrightarrow\infty .
+\end{equation}
+Indeed the count on $[\lfloor\epsilon k\rfloor,k)$ tends uniformly to infinity, or the bounded-error lemma gives a contradiction. Iterate $k\mapsto\lfloor\epsilon k\rfloor$ until $k<\sqrt n$, starting at $n$. There are at least a positive constant times $\log n$ disjoint blocks and the uniform lower bound tends to infinity on all of them.
+
+\section{Uniform spread at arbitrarily late levels}
+\begin{lemma}\label{thin}
+Fix $A>0$. For all sufficiently large integers $L_0$, put $d=\lfloor\sqrt{L_0}\rfloor$. If $k-a=L_0$ and $a\ge d$, any two frequencies $\xi,\eta$ with
+\[
+    B_{a,k}(\xi),B_{a,k}(\eta)\le A\log L_0+1,\qquad
+                       |\xi-\eta|\le R_a^{-1}
+\]
+satisfy $|\xi-\eta|<R_{k-d}^{-1}$.
+\end{lemma}
+\begin{proof}
+Otherwise put $s=\lfloor-\log_\lambda|\xi-\eta|\rfloor$, so $a\le s\le k-d$ and $R_s|\xi-\eta|\in[1/\lambda,1]$. Write $H_i=c R_i\ell+O(\theta^i)$ for some $c>0$ and $1<\theta<\lambda$ by Perron separation, increasing $\theta$ to absorb any polynomial factors. Choose $\gamma\in(0,1)$ so $\theta^{1+\gamma}<\lambda$. For $0\le j<\gamma d$ we have
+\[
+ |\xi-\eta|H_{s+j}=x\lambda^j\ell+o(1),\qquad
+ x=cR_s|\xi-\eta|\in[c/\lambda,c],
+\]
+uniformly by $s\ge d$. At any index good for both frequencies the difference comes within $2\delta$ on the returns. The approximation therefore gives $\widehat B_{0,\lfloor\gamma d\rfloor}(x)\le 2A\log L_0+2$. This contradicts (\ref{log}). The argument transfers a conclusion about algebraic Perron lengths to the given real lengths through frequency differences.
+\end{proof}
+
+\begin{lemma}\label{escape}
+For each fixed $M$, as $l\to\infty$,
+\[
+                \sup_{k\ge l}\sigma\{\xi:B_{k-l,k}(\xi)\le M\}
+                                      \longrightarrow 0 .
+\]
+\end{lemma}
+\begin{proof}
+Restrict first to a fixed compact interval. Choose $A$ so large that $\rho^{(A/2)\log u}\le u^{-5}$ for $u>1$. Consider $l\le\lfloor k/4\rfloor$ large and the initial test
+\begin{equation}\label{initial}
+                        B_{k-l,k}\le (A/4)\log l .
+\end{equation}
+Put $a(k)=\lceil\sqrt k\rceil$.
+For a frequency passing this test, increase the suffix length from $l$ to $k-a(k)$. Suppose $u$ is the first length with $B_{k-u,k}>A\log u$. At this length the count is at most $A\log u+1$. In its final $d=\lfloor\sqrt u\rfloor$ levels the count is at most $(A/2)\log u$ by first occurrence, or by (\ref{initial}) if $d\le l$. Thus $B_{k-u,k-d}>(A/2)\log u$. One representative per nonempty $1/R_{k-u}$ cell covers these frequencies by balls of radius $1/R_{k-d}$ by Lemma~\ref{thin}. Here $k-u\ge a(k)\ge d$. By (\ref{mass}) the exceptional mass for this $u$ is at most $C u^{-5}$. Summing, the mass failing to give
+\begin{equation}\label{whole}
+           B_{a(k),k}\le A\log(k-a(k))
+\end{equation}
+is $O(l^{-4})$ among those passing (\ref{initial}).
+
+We will need (\ref{whole}) also at preceding scales. Set $k'=\lfloor k/2\rfloor$ and $l'=\lfloor k'/4\rfloor$. Among the frequencies satisfying (\ref{whole}), those failing (\ref{initial}) at $(k',l')$ have mass $O((l')^{-5})$. Indeed their count from $a(k)$ through $k'-1$ exceeds $(A/4)\log l'$. In each cell of length $1/R_{a(k)}$, Lemma~\ref{thin} at length $k-a(k)$ covers all such points by one ball of radius at most $1/R_{k'}$. Now use (\ref{mass}). We can apply the preceding first-failure argument again.
+
+Stop halving at the first scale in $[K,2K)$ for a large fixed $K$. The total discarded mass is $O(l^{-4})+O(K^{-4})$ since the successive lengths decrease geometrically. Every remaining point satisfies (\ref{whole}) at all scales in this finite list. At a scale $s$ in the list, Lemma~\ref{thin} prohibits the separation exponent $-\log_\lambda|\xi-\eta|$ for two such points from lying in
+\[
+                 [a(s),s-\lfloor\sqrt{s-a(s)}\rfloor].
+\]
+These intervals overlap from scale to scale for large $K$. Consequently any two remaining points in a cell of length $1/R_{a(2K)}$ lie within $1/R_{k-\lfloor\sqrt{k-a(k)}\rfloor}$ of one another. There are a fixed finite number of the coarse cells on the compact interval. Atomlessness makes the retained mass tend to zero as $k\to\infty$ at fixed $K$. Let $K$ grow. For a fixed $M$ and arbitrary $l\le k$ one can start with $\min(l,\lfloor k/4\rfloor)$ in (\ref{initial}), which tends to infinity. Finally exhaust the line by compact intervals.
+\end{proof}
+
+In applying this to a suffix longer than $\lfloor k/4\rfloor$, one may always restrict to its last $\lfloor k/4\rfloor$ levels, since the counts are nonnegative.
+
+For each integer $n\ge0$ let $\mathcal P_n$ be the partition of the frequency line into half-open dyadic intervals of length $2^{-n}$. In the shift case use a fixed lift. We will use the following consequence for a random variable $X$ with law $\sigma$:
+\begin{equation}\label{diffuse}
+ \text{For each }\eta>0\text{ there is }v>0\text{ such that }\quad
+ \Pr\{\,2^{2n}\operatorname{Var}(X\mid\mathcal P_n)<v\,\}<\eta
+                     \quad(n\text{ large}).
+\end{equation}
+Indeed choose $a$ with $R_a\asymp 2^n$. From each dyadic cell of small scaled variance, the interval of radius $\sqrt{2v}\,2^{-n}$ around the conditional mean captures at least half the cell mass. For $b=a+L_0$ take $v$ sufficiently small that this radius is at most $R_b^{-1}$. On a compact interval, the union of these short intervals has mass at most
+\[
+                     C\rho^{2M}+\sigma\{B_{a,b}\le M\}
+\]
+by choosing one witness with count above $M$ per interval when one exists and doubling the radius in (\ref{mass}). Intervals from distinct parent cells give bounded multiplicity for the witnesses at scale $R_a^{-1}$. Choose the compact interval large, $M$ large and then $L_0$ large using Lemma~\ref{escape}. This proves (\ref{diffuse}). All the conditional moments exist cellwise since the cells are bounded.
+
+\section{Sums of independent frequencies}
+The next estimate converts (\ref{diffuse}) to a bound suitable for an event with probability exponentially small in the number of copies. For $h$ independent copies $X_i$ put $Y=h^{-1/2}\sum_i X_i$.
+
+\begin{lemma}\label{tensor}
+Suppose a probability on $\R$ satisfies (\ref{diffuse}). For $0<d<1$, $0<c<1$ and every sufficiently large fixed $h$, any sets $D_n$ covered by $O_h(2^{(1-d)n})$ intervals of length $2^{-n}$ satisfy
+\[
+                      \limsup_{n\to\infty}\Pr(Y\in D_n)\le c^h.
+\]
+\end{lemma}
+\begin{proof}
+Fix $\zeta>0$ small with $5\zeta<d/2$. Choose $\eta$ so small that $2(2\eta/\zeta)^{1/2}<c$. Take $v$ from (\ref{diffuse}). Use blocks of $l$ dyadic levels, where $l$ is a large fixed number to be specified. Put $\mathcal F_j$ equal to the joint cell information of all $h$ variables at level $jl$, and let $Y_j$ be the conditional mean of $Y$ in those cells. These are finite means on each product cell, with no global moment required.
+
+Set $m=\lfloor n/l\rfloor$. Call a component poor at $j$ if its scaled conditional variance is below $v$. In $0\le j<m$ the expected fraction of poor blocks for each component is at most $2\eta$ for large $m$. Thus the chance that it has more than a fraction $\zeta$ poor is at most $2\eta/\zeta$. By independence the chance at least half the components do this is at most $2^h(2\eta/\zeta)^{h/2}<c^h$. Off this event a group of at least half the components has at most $\zeta m h$ poor component-block pairs. Thus for at least $(1-4\zeta)m$ blocks there are at least $h/4$ nonpoor components among all components. Call such a block good. This last condition is $\mathcal F_j$-measurable.
+
+On a good block, condition on $\mathcal F_j$. The increment $2^{jl}(Y_{j+1}-Y_j)$ is a sum of independent centered variables of absolute value at most $1/\sqrt h$. For a nonpoor component the conditional variance of its unnormalized position predicted at the next level is at least $v-2^{-2l}\ge v/2$ in the current cell units, by total variance. Thus the conditional sum variance is at least $v/8$. For every fixed $C_1\ge1$, uniformly in the target and for all sufficiently large $h$ depending on $l$,
+\begin{equation}\label{smallball}
+   \Pr\{|Y_{j+1}-t|\le C_1 2^{-(j+1)l}\mid\mathcal F_j\}
+                               \le C_v C_1 2^{-l}
+\end{equation}
+on good blocks. To see this, for a summand $U$ take an independent copy $U'$. At $|\omega|\le\sqrt h/2$,
+\[
+   |\mathbb E e^{i\omega U}|^2
+    =\mathbb E\cos(\omega(U-U'))
+            \le 1-\tfrac12\omega^2\operatorname{Var}(U)
+\]
+by $1-\cos x\ge x^2/4$ on $[-1,1]$. Hence the characteristic function of the sum is at most $\exp(-v\omega^2/32)$ in modulus in this range. Majorize the indicator of an interval of radius $r=C_1 2^{-l}$ by a constant times a translate of $(\sin(x/(2r))/(x/(2r)))^2$. Its Fourier transform has support $[-1/r,1/r]$ and supremum $O(r)$. Fourier inversion gives (\ref{smallball}) once $1/r\le\sqrt h/2$.
+
+We also need that, with probability tending to one at fixed $h$,
+\begin{equation}\label{err}
+                m^{-1}\sum_{j=1}^m 2^{2jl}|Y-Y_j|^2\le 2 .
+\end{equation}
+The individual terms $U_j$ lie in $[0,h]$ and have conditional means at most one given $\mathcal F_j$ by independence. Put $Z_j=U_j-\mathbb E(U_j\mid\mathcal F_j)$. For $i<j$ replace $Y$ in $U_i$ by $Y_j$. This gives an $\mathcal F_j$-measurable approximation with uniform error at most $2h\,2^{-(j-i)l}$, by the deterministic cell width. Testing against $Z_j$ yields $|\mathbb E Z_i Z_j|\le2h^2\,2^{-(j-i)l}$. The mean of the $Z_j$ tends to zero in $L^2$, proving (\ref{err}).
+
+Choose $C_1$ so large that $2/(C_1-1)^2<\zeta$. If $Y$ is in one of the target intervals centered at $t$, (\ref{err}) implies the prediction condition in (\ref{smallball}) on all but $\zeta m$ blocks. Outside the two exceptional events there must be at least $(1-5\zeta)m$ blocks with this condition and the good-block condition. For a specified choice of these indices apply (\ref{smallball}) successively by conditional expectation. The test at $j$ is determined by $\mathcal F_{j+1}$, so this is legitimate. A union bound for the indices and the targets costs at most
+\[
+              O_h(2^{(1-d)n})\,2^m
+                            (C_v C_1 2^{-l})^{(1-5\zeta)m}.
+\]
+This tends to zero after fixing $l$ sufficiently large, then $h$ sufficiently large. The only remaining contribution to the limsup is at most $c^h$.
+\end{proof}
+
+\section{Many forbidden offsets by simultaneous approximation}
+We give the offset argument for a general hyperbolic primitive substitution, whether the root is Pisot or not. Write $s\ge2$ for the alphabet size and assume there are arbitrarily large times missing one fixed nonempty open pair. Fix a large $k$ and abbreviate $H=H_k$, $R=R_k$. Let $Q=\lfloor R^{1/s}\rfloor$. By simultaneous Dirichlet approximation to the $s-1$ ratios $H_i/H_1$ of entries of this row, there are an integer row $P$ with $P_1=q$ and
+\[
+          1\le q\le Q^{s-1},\qquad
+          \|H-aP\|_\infty\le C R/(qQ),\qquad a=H_1/q.
+\]
+Here only in this display and its explanation subscripts on $H$ denote entries. This follows by partitioning the unit cube into $Q^{s-1}$ boxes and using consecutive multiples from zero through $Q^{s-1}$. For large $k$, all $P_i\asymp q$. Recenter the approximation by replacing $a$ with $a'=H v/(P v)$ for a positive right Perron vector $v$. The same estimate holds with a different constant, and $D=H-a'P$ annihilates $v$. Its expanding projection is nonzero. Otherwise $(1/a')H-P$ would be stable and the criterion in Section 2 of Part I on the return lattice would give an eigenfrequency $1/a'$, impossible since $a'\asymp R/q\to\infty$.
+
+Use $a'P$ as auxiliary lengths and $D$ as weights, spread uniformly on each parent tile. For each fixed $k$ and every sufficiently large missed time $t$, the increments over sliding intervals of physical auxiliary length $t$ have mean zero and oscillation greater than $2R$. This is the moving-window argument of Section 3 in Part I: decompose any subinterval into boundedly many pieces per substitution level, bound the error by summability of inverse powers on the expanding space and split a supertile a fixed number of levels larger than $t$ into intervals and a remainder. The length comparability constants here may depend on $k$ since $t$ is chosen last.
+
+Sample the increments on a one-sided interval from zero of length $R$, with spacing $C_2 R/(qQ)$ for a sufficiently large constant $C_2$. Round both ends to preceding tile boundaries. The error in the increment is at most $C_3 R/(qQ)$, and $P w$ for the intervening integer population $w$ lies within $O(q)$ of $t/a'$. Hence there are only $O(q)$ possible values of $P w$. Group also by the two endpoint contexts of bounded parent radius. In a largest class the offsets
+\[
+               b_i=H w_i-t=a'P w_i+D w_i-t
+\]
+satisfy
+\begin{equation}\label{sep}
+        |b_i|\le C R,\qquad |b_i-b_j|\ge1\ (i\ne j),\qquad
+                          m_k=\#\{b_i\}\ge c_3 R^{1/s}.
+\end{equation}
+Indeed $qQ\le R$, and the sampled list has at least a constant times $qQ$ members. The constant in the context radius can be chosen before taking the class, using the uniform bound on the offsets.
+
+\section{Contradiction}
+Take bounded continuous nonnegative local tests $A,B$ supported in the two open sets with positive integrals and $B$ nonconstant. Along a length-$R$ region of the first representative, starts with $A>0$ have measure at least $cR$ by unique ergodicity. At all such starts all the $B$-values in the second representative at offsets $-b_i$ vanish by the missed time and the common endpoint contexts. The patch of length $O(R)$ in which this is determined occurs at gaps $O(R)$ by linear recurrence. Disjoint copies thus give a common event of $\mu$-probability at least $c_4>0$ where all $B\circ T_{-b_i}$ vanish. One may use the ergodic average for the continuous test given by the squared average below or the upper bound for the closed common zero event. The constants do not depend on $k$.
+
+Set $f=B-\int B\,d\mu$, let $\sigma$ be its normalized spectral measure, and put $Q_k(t)=m_k^{-1}\sum_i\exp(-2\pi i b_i t)$. On the independent product of $h$ systems use the same offset in all coordinates. On the product of the common events the average of the $h$-fold products of centered tests equals $(-\int B\,d\mu)^h$. Thus for some $c_5\in(0,1)$ independent of $h,k$,
+\begin{equation}\label{lower}
+                    \int |Q_k(t)|^2\,d\sigma^{*h}(t)\ge c_5^h .
+\end{equation}
+This is the spectral identity obtained by expanding the square and using independence. For the shift the convolution may be taken on the line using the lift, since the offsets are integers.
+
+On any fixed compact interval, cells $I$ of length $1/R$ satisfy
+\[
+                   \sum_I \sup_I |Q_k|^2\le C R/m_k.
+\]
+Indeed a smooth majorant on an enlargement gives integrals of $|Q_k|^2$ and $|Q_k'|^2$ bounded by $C/m_k$ and $CR^2/m_k$, respectively, by the summable Gram rows using unit separation. The cell supremum bound follows by the fundamental theorem of calculus and Cauchy--Schwarz. By (\ref{sep}) the high set $|Q_k|^2>c_5^h/4$ is covered there by $O_h(R^{1-1/s})$ such cells.
+
+Choose $h$ from Lemma~\ref{tensor} with $d=1/s$ and $c=c_5/4$, then a compact interval losing at most $c_5^h/4$ of the convolution. The cover just obtained is of the required size at dyadic level $\lfloor\log_2 R\rfloor$ also after dividing by $\sqrt h$. Lemma~\ref{tensor} bounds the limiting upper mass of the high part in the compact interval by $(c_5/4)^h$. Together with the low part and the discarded tail this contradicts (\ref{lower}). This completes the proof.
+
+\section*{Verification and limits}
+\texttt{WindowOverflow.lean} checks the first-failure inequalities, scale overlap, amplification and a summable tail bound. \texttt{Forecast.lean} checks the mass bound from variance, error propagation for the squared forecast, counting and exponent comparisons. \texttt{ClockApprox.lean} checks the recentering and sampling arithmetic. The arithmetic and spectral lemmas use Part I. The probabilistic estimates and dynamical construction here are proofs in prose. No conclusion about transcendental length ratios for Pisot expansion follows from this argument.
+
+\clearpage
+\section*{Part III. Arbitrary real lengths with Pisot growth}
+\setcounter{section}{0}\renewcommand{\thesection}{III.\arabic{section}}
+\renewcommand{\theHsection}{III.\arabic{section}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+
+\section{Statement}
+We continue the study of Question 2 in Section 5 of Kenyon, Sadun and Solomyak \cite{KSS}. We use the two results of Parts I and II. The first supplies a sparse rounding estimate and a mixing theorem for algebraic length ratios when the Perron root is Pisot. The second treats every non-Pisot Perron root under the same exclusion of unit-modulus eigenvalues. Here we work with real lengths in the Pisot case. As there, integers greater than one count as Pisot numbers.
+
+Let $M$ be the substitution incidence matrix acting on population columns. Take the lattice $\Lambda$ generated by populations of words from one occurrence of a collared letter up to but excluding another occurrence of that same collared letter. A collar includes both neighboring symbols. Write $J$ for the induced integral matrix on a basis of $\Lambda$, $l$ for the restriction of the physical length row, and $P_\beta$ for the generalized eigenspace projectors of $J$ acting on rows. Call an expanding root active if $lP_\beta\ne0$. Two expanding roots are equivalent if some positive powers agree up to a root of unity.
+
+\begin{theorem}\label{real}
+Suppose the substitution is primitive, its Perron root $\lambda$ is Pisot, and $M$ has no eigenvalue of modulus one. For each fixed choice of positive real letter lengths, weak mixing of the flow implies topological mixing of that same flow.
+\end{theorem}
+
+A periodic flow has nontrivial eigenfrequencies, so assume aperiodicity.
+
+\section{Small relations with a fixed number of early coefficients}
+We give a height argument for sparse expressions. All limits in this section may be taken along a fixed nonprincipal ultrafilter on the indices $k\to\infty$. An equality of sequences then means equality on a set in that ultrafilter. One can equivalently take successive subsequences for the finite lists used in each step. Fix a number field $K$ with product formula absolute values and a finite set $S$ containing the archimedean places. Write $h$ for absolute logarithmic height. We call the vector
+\[
+                  v(f)=\left(\lim_k k^{-1}\log |f_k|_w\right)_{w\in S}
+\]
+the profile of a nonzero sequence of field elements of height $O(k)$. The field $\kk$ of sequences with $h=o(k)$ has zero profiles for nonzero elements, by the product formula. For technical convenience, all vector spaces of sequences are taken in the field of sequences modulo the chosen ultrafilter.
+
+\begin{lemma}\label{basis}
+Let a vector space over $\kk$ have a basis of $S$-integer sequences of height $O(k)$. For each $w\in S$ choose any basis $B_w$ of the space. Then
+\[
+                         \sum_{w\in S}\sum_{f\in B_w} v(f)_w\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+For fixed change-of-basis coefficients in $K$ this is the Subspace Theorem \cite[Theorem 2.5]{Bilu}. A strictly negative sum gives exponentially small product and the projective height is at most exponential. One of the finitely many proper subspaces would give a dependence on a set in the ultrafilter. Dimension one follows also from the product formula.
+
+For varying coefficients use the following standard multiplication argument. In $\kk$ take the $K$-span $A_d$ of the monomials of total degree at most $d$ in all the finitely many change-of-basis entries, including the constant one. Its dimension $m_d$ grows at most polynomially, so the ratio $m_{d+1}/m_d$ comes arbitrarily close to one. Multiply the original basis by a basis of $A_{d+1}$. These products are independent over $K$. Multiply $B_w$ by a basis of $A_d$ to get, at each place, independent $K$-linear combinations of the new coordinates. Complete these to a basis by selecting original product coordinates. For fixed $d$ the common denominators of the finitely many small-height sequences can be cleared by one positive rational integer sequence of height $o(k)$. Indeed integral denominators have logarithms bounded by a field constant times the height. This does not change any profiles. Now apply the fixed case. The chosen products contribute $m_d$ times the sum in the lemma. The remaining contribution in absolute value is bounded by $C(m_{d+1}-m_d)$ with $C$ independent of $d$, since each added coordinate has one of the original profiles. This proves the lemma.
+\end{proof}
+
+Let $G$ be a finitely generated group of profiles of $S$-unit sequences of height $O(k)$, under addition. It is free abelian. Choose representative $S$-unit sequences for a basis and take their monomials, denoted $X^g$ for $g\in G$. Any two such unit sequences with the same profile have quotient in $\kk$, by the product formula. The Laurent ring $\kk[G]$ injects into the sequence field. To see this, in a minimal linear dependence of distinct monomials any one can replace any other in a basis of their span. Applying Lemma~\ref{basis} to a basis of monomials at all places, replacing a single term at a single place, shows the replacement cannot lower that coordinate of the profile. The reverse exchange proves equality, impossible for different monomials. Here we used $\sum_w g_w=0$ for every monomial.
+
+\begin{lemma}\label{circuit}
+Let $A_1,\ldots,A_m$ be nonzero $S$-integer sequences with $h(A_j)\le\epsilon k+o(k)$. If they are minimally dependent over the fraction field of $\kk[G]$, take a Laurent relation $\sum_j P_j A_j=0$ with the $P_j$ relatively prime as a family. Then the union of their supports has diameter at most $(m+|S|)\epsilon$ in the maximum norm on profiles.
+\end{lemma}
+\begin{proof}
+Use coordinates $G\simeq\Z^d$ and let $T=[-n,n]^d\cap\Z^d$. Consider the list $X^g A_j$, $g\in T$. The kernel of its evaluation over $\kk$ has as basis all translates $X^t(P_1,\ldots,P_m)$ whose support lies in the box. Indeed every relation is a rational multiple by minimality, and the multiplier is Laurent polynomial by unique factorization and no common factor. The largest and smallest exponents in each coordinate add under multiplication, so every monomial of that multiplier is an allowed translate. Let $T'$ be the set of such $t$. It has cardinality asymptotic to $|T|$.
+
+At place $w$ select a term $(j_w,g_w^*)$ of the relation maximizing the $w$ coordinate of the exponent, breaking ties by an additive lexicographic order and then by index. The translates have distinct leading positions under that order. Deleting these positions from the box list leaves a basis of its span, by triangular elimination. The sum of the box profiles over all places, before deletion, is at most $m\epsilon |T|$. The deleted contributions sum to at least
+\[
+                  |T'|\left(\sum_{w\in S}\max_{j,g\in\operatorname{supp}P_j}
+                              g_w-|S|\epsilon\right),
+\]
+since each translating exponent has sum zero and each $v(A_j)_w\ge-\epsilon$. Apply Lemma~\ref{basis} to the complements, which are bases of the same space and consist of $S$-integer sequences. Divide by $|T|$ and let $n\to\infty$. The sum of the maxima is bounded by $(m+|S|)\epsilon$. Since each individual exponent has coordinate sum zero, this bounds every coordinate difference between two exponents.
+\end{proof}
+
+\begin{lemma}\label{pieces}
+Let $m$ be fixed and take $A_1,\ldots,A_m$ as in Lemma~\ref{circuit}, without a dependence assumption. Write
+\[
+                         F=\sum_j A_j Q_j(X),\qquad Q_j\in\kk[G].
+\]
+If $F$ is zero or $v(F)_{w_0}\le-c$ for a specified place $w_0$, there is a constant $C$ depending only on $m,|S|$ with the following property. A portion of this expression supported on profiles with $g_{w_0}>-c+C\epsilon$ and separated by more than $C\epsilon$ from all remaining term profiles must vanish exactly.
+\end{lemma}
+\begin{proof}
+Choose a maximal sublist of $A_j$ independent over the fraction field. Express each other coordinate using its minimal relation with this basis by Lemma~\ref{circuit}. Dividing each relation by one monomial, all numerator and denominator profiles have maximum norm at most $(m+|S|)\epsilon$. Multiply by the product $D$ of the denominators. We obtain
+\[
+                     D F=\sum_{j\text{ in basis}} A_j H_j(X),
+\]
+with every original term moving its profile by at most $C_0\epsilon$ for $C_0=m(m+|S|)$. Also $v(D)_{w_0}\le C_0\epsilon$ by the triangle inequality.
+
+If the right side is nonzero, take a maximal $w_0$ exponent $g^*$ among all its monomials with nonzero coefficients, breaking ties as before, and let its index be $j^*$. In the independent box list $X^g A_j$ on the basis indices, at place $w_0$ replace the positions $(j^*,t+g^*)$ by $X^t D F$ for every translate fitting the entire support. The replacements still give a basis by the same triangular argument. At other places retain the whole box basis. Lemma~\ref{basis} implies, after division and passage to the limit,
+\[
+                       g^*_{w_0}\le -c+(C_0+m+1)\epsilon .
+\]
+Indeed each replacement changes the sum by $v(DF)_{w_0}-g^*_{w_0}-v(A_{j^*})_{w_0}$ and the initial total is at most $m\epsilon|T|$. Thus for $C=3C_0+2m+3$ all the displaced monomials in the specified portion have zero coefficients, and none can have cancelled against a monomial from outside it. The conclusion holds also when the whole right side is zero by independence. Dividing back by $D$ proves the claim. Crucially the constant does not grow with the number of monomials or the rank of $G$.
+\end{proof}
+
+\section{Selecting two frequencies}
+Assume weak mixing and failure of topological mixing. The separated offset argument and the tightness lemma in Sections 3--5 of Part I have not used algebraicity of $L$. More explicitly there is a fixed atomless spectral probability $\sigma$, a compact set of frequencies excluding zero, and sets $E_k$ there of $\sigma$-mass bounded below uniformly, such that for each fixed $\delta>0$ the number of failures of nearest-integer evolution of
+\[
+                            \xi lJ^i,\qquad \delta k\le i\le k
+\]
+is tight on $E_k$. Indeed the count on each fixed number of iterated proportional windows is tight, their left endpoints divide by $k$ to a limit tending to zero with the number of windows, and when two neighboring levels are good the rounded tuple evolves by $J$ exactly. The relevant estimates use only the Pisot auxiliary lengths, hyperbolicity and weak mixing.
+
+Choose a countable sequence of fractions decreasing to zero. At each fraction choose a fixed bound with discarded masses summable and total smaller than half the uniform lower bound. For sufficiently small $k$ at any one fraction enlarge its bound to include all these early indices. The resulting sets $E'_k$ have mass bounded below, and on them the number of rounding errors in each fixed proportional suffix is bounded independently of $k$.
+
+Work in algebraic Jordan coordinates with blocks in upper triangular order for row vectors. Fix one number field $K$, closed under conjugation, containing the roots, the matrices for this change and their inverses. Let $S$ include the infinite places, denominators of these fixed data and primes above the norms of nonzero roots. Denote the chosen archimedean place by $w_0$ and put $\log|z|_{w_0}=\nu\log|z|$ in this embedding. The coordinates of $l$ in this basis are denoted by $l_j$. If all ratios of expanding coordinates to the Perron coordinate are algebraic, the arithmetic argument in Sections 6--8 of Part I applies. Indeed the arithmetic lemma only uses these projected coordinates, and one can divide by a fixed real nonzero reference coordinate on the Perron line. To see precisely where this is used, in \eqref{impulse} the initial integer row and all error rows are integral even for real lengths. Only the coefficients in comparisons of expanding coordinates require algebraicity. After the indicated rescaling these coefficients lie in a number field. The stable projections never enter the comparisons, and the nonzero frequency obtained for the rescaled lengths pulls back by the same rescaling. Zero expanding projections are included. This gives an eigenfrequency bounded away from zero. We may thus take $t=l_j/l_u$ transcendental, where the denominator is the nonzero Perron coordinate.
+
+Fix small constants $0<d_0<d_1$ with $4d_1<\min_\beta\log|\beta|$ over expanding roots. We will seek approximations with ordinary error at most $e^{-d_0 k}$. There is some $\epsilon_0>0$ and an infinite sequence of $k$ for which
+\begin{equation}\label{barrier}
+                a\in K,\quad h(a)\le\epsilon_0 k
+                       \quad\Longrightarrow\quad |a-t|>e^{-d_0 k}.
+\end{equation}
+Otherwise choose such approximants at every large $k$. Two successive distinct ones have distance at least $\exp(-((2k+1)\epsilon_0+\log 2)/\nu)$ by the height of their difference. Choose $\epsilon_0$ so small that this exceeds $2e^{-d_0 k}$ eventually. The approximants would be eventually constant, impossible.
+
+Along these $k$, the limsup of $E'_k\times E'_k$ has positive product measure. Fix $(\xi_1,\xi_2)$ in this limsup with $1,\xi_1,\xi_2$ linearly independent over the countable field generated by the algebraic numbers and all entries of $l$ in the chosen coordinates. This is possible by atomlessness and Fubini. Restrict to the infinite subsequence with both frequencies in $E'_k$ and use the ultrafilter there.
+
+Write $p_i^a$ for the rounded integer row of frequency $\xi_a$ at level $i$ and $e_i^a=p_{i+1}^a-p_i^a J$. These errors belong to a fixed finite set. At each cutoff $n=\lfloor\delta k\rfloor$, $\delta>0$, only boundedly many errors occur between $n$ and $k$. We can label them in order, fixing their number and values in the sequence field. For a root $\beta$, the normalized coordinates of $p_k^a$ on its block are those of
+\begin{equation}\label{imp}
+        p_k^a P_\beta J^{-k}
+        =p_n^a P_\beta J^{-n}
+           +\sum_{n\le i<k} e_i^a P_\beta J^{-(i+1)}
+        =\xi_a lP_\beta+O(k^C|\beta|^{-k}).
+\end{equation}
+Inverses act on the indicated blocks only. Label an impulse at $i$ for this block by its rate $s=\lim((i+1)/k)\log|\beta|$. For either frequency the set of positive rates is locally finite away from zero, independently of taking any smaller cutoff. Its profile is
+\[
+          -s\,u_\beta,\qquad
+          u_\beta=(\log|\beta|_w/\log|\beta|)_{w\in S}.
+\]
+Indeed the polynomial factors from Jordan blocks have height $o(k)$. The initial term in (\ref{imp}) has height $O(\delta k)+o(k)$, uniform in $\delta$. All sequences are $S$-integral before ratios are taken.
+
+For two coordinates with roots $\beta,\gamma$, take the two-by-two determinant of their values in (\ref{imp}) for the two frequencies. At $w_0$ it is at most $e^{-2\nu d_1 k}$ for all large $k$. Expand the two sums. The coefficients to use in Lemma~\ref{pieces} are one, the four initial values and the determinant of those initial values. Their heights are at most $C_1\delta k+o(k)$ with $C_1$ fixed. Every product of powers in the remaining terms is an $S$-unit, and the finitely many different profiles in this expansion generate an admissible $G$ for each fixed cutoff. Polynomial factors belong to $\kk$. We will apply the lemma to separated groups of terms of total rate at most $d_1$, choosing $\delta$ only after the separation is fixed. For a zero coordinate of $l$ one can apply the same statement to just that coordinate of (\ref{imp}).
+
+\section{Distinct directions of the logarithm vectors}
+Suppose first that there are at least two inequivalent active roots. For each active root $\beta$ choose an inequivalent active root $\gamma$ and a nonzero coordinate there. The vectors $u_\beta,u_\gamma$ are linearly independent. Indeed they both have $w_0$ entry $\nu$, and equality would force equivalent roots by discreteness of the logarithm lattice of $S$-units, as in Section 7 of Part I.
+
+Fix any positive $\beta$ rate $s<d_1$. In the determinant select exactly the terms with first rate $s$ and second rate less than $\tau$, where $0<\tau<d_1-s$ is not a $\gamma$ rate. This includes the initial second coordinate. The profiles of these terms are separated from the other terms by a fixed positive distance independent of sufficiently small $\delta$. In fact in the coordinates on the span of $u_\beta,u_\gamma$ the first rate is isolated and the second cutoff lies in a gap. Lemma~\ref{pieces} gives, with quantities now considered as sequences,
+\begin{equation}\label{isolated}
+                         P_s^1 Y_{<\tau}^2=P_s^2 Y_{<\tau}^1 ,
+\end{equation}
+where $P_s^a$ is the sum of the impulses at that first rate in the selected coordinate and $Y_{<\tau}^a$ is the other coordinate through rates less than $\tau$. The latter tends to $\xi_a l_{\gamma,j}$, nonzero, since the finitely many omitted terms have strictly positive rates. For coordinates with zero limiting entry the same separation on one axis gives $P_s^a=0$ directly.
+
+We explain the elementary cancellation at $s$ in a Jordan block. Group the indices at this rate into classes of bounded index difference, using both frequencies. Bounded integer differences are fixed in the sequence field. Choose the least index of each class as a common origin for that class. Thus each class contributes a fixed algebraic row multiplied on the right by the corresponding inverse block power, since all internal differences are fixed. In its first coordinate the contribution is a fixed algebraic number times $\beta^{-i}$ with $i$ the class origin. If some such coefficient is nonzero, divide (\ref{isolated}) by the earliest such power and take limits. Later classes vanish since their index gaps diverge. The result would be a nontrivial algebraic linear relation between $\xi_1,\xi_2$, after cancelling the common nonzero coordinate. This is impossible. Hence those first coordinates vanish class by class for both frequencies. For the next coordinate the polynomial terms in the inverse power involve only preceding coordinates of that fixed row, which have just vanished. Repeat in order. Zero entries of the length row use the single-axis identity. This proves exact vanishing of every such class in every block for rates below $d_1$.
+
+For fixed sufficiently small $\delta$, both coordinates defining $t$ in (\ref{imp}) are therefore given by their initial values up to $O(k^C e^{-s'k})$ for any $d_0<s'<d_1$, in ordinary absolute value. Their ratio for the first frequency gives an element of $K$ of height $O(\delta k)+o(k)$ within $e^{-d_0 k}$ of $t$. Choose $\delta$ small enough to contradict (\ref{barrier}). This proves the theorem in the case of inequivalent active roots.
+
+\section{A change in the Perron coordinate cannot occur alone}\label{drift}
+We need one more spectral consequence to handle a common multiplicative class with Jordan blocks. The normalized changes in (\ref{imp}) will be considered both at a rate and at a physical level fraction. An impulse at level $i$ has fraction $\lim(i+1)/k$. A group at one fraction can have a different rate for each root.
+
+\begin{lemma}\label{nodrift}
+For $\sigma$-almost every fixed $\xi$ the following assertion holds along every subsequence on which the number of errors on each fixed proportional suffix stays bounded. At any fixed fraction $0<r<1$, the normalized change at that fraction cannot be nonzero in the Perron coordinate and exactly zero in every other expanding block. Here the normalized change in a block is the sum of the error terms in (\ref{imp}) for that fraction, with equality interpreted along the chosen subsequence or in its sequence field.
+\end{lemma}
+\begin{proof}
+Use the matrix $M$ and return group of Part I. Write $H_i=LM^i=c\lambda^i\ell+D_i$ with $c>0$ and $\|D_i\|\le C\theta^i$ for some $\theta<\lambda$. Put $R_i=\lambda^i$. Work on the compact frequency region of Section 3.
+
+We first give a summable spectral estimate. Write $u,m,v$ for levels growing linearly with $k$, with $m-u,v-m$ each at least a fixed positive multiple of $k$. Suppose that for some real drift $d$ and some integral row $P$ on $\Lambda$,
+\begin{equation}\label{dr}
+ \|(\xi-d)H_u|_\Lambda-P\| R_{v-u}\le e^{-\gamma k},
+ \qquad |d| R_m\le e^{-\gamma k},
+ \qquad |d| R_v\ge e^{\gamma k}
+\end{equation}
+for a fixed $\gamma>0$. For a local test $f$ defining $\sigma$, a ball of radius $C_0/R_v$ centered at such a frequency has spectral mass at most
+\begin{equation}\label{drmass}
+                    C e^{-\gamma' k}
+                       \big(A_u(\xi)^2+C_u(\xi)^2\big)
+\end{equation}
+for some $\gamma'>0$. We recall the quantities from the cancellation lemma in Part I. Up to fixed factors $A_u$ is the maximum of the modulus of the twisted integral over a collared level-$u$ tile divided by $R_u$, and $C_u^2$ is the expected sum of squared normalized partial integrals at the two sides of a random origin in its containing tile. The base-cell Plancherel estimate there gives bounded sums of their squared suprema on a grid of step $1/R_u$. For $C_u^2$ one can sum inside the expectation. Normalize $f$ once to unit norm.
+
+To prove (\ref{drmass}), consider the twisted integral on an orbit segment of length $c_0 R_v$, with $c_0$ the small constant from the spectral kernel estimate for radius $C_0/R_v$. Discard its two partial level-$u$ ends, which after division by $R_v$ cost at most $C R_u C_u/R_v$ in mean square norm. For each entire level-$u$ tile factor its twisted integral into its collared contribution based at zero and its phase at its start $t$. The latter, $\exp(-2\pi i\xi t)$, may be replaced by
+\[
+                      \omega_{\rm collar}\exp(-2\pi i d t)
+\]
+with uniform error $O(e^{-\gamma k})$. Indeed two starts of the same collar differ by $H_u w$ with $w\in\Lambda$ of norm $O(R_{v-u})$ also in lattice coordinates. Choose one representative per collar in this segment. The first inequality in (\ref{dr}) proves the replacement. Its normalized cost is $O(e^{-\gamma k} A_u)$.
+
+Group the retained tiles into whole level-$m$ tiles, losing $O(R_m A_u/R_v)$ at the ends. On each such group the drift phase changes by $O(|d| R_m)$. After freezing this phase, the sum of the remaining contributions divided by the physical group length equals a common number of modulus $O(A_u)$ up to $O(e^{-\gamma'' k}A_u)$, uniformly in the group type. To justify this, the letter and collar counts in an $(m-u)$-image divided by $\lambda^{m-u}$ are the Perron length of the parent times their common limiting frequencies, with exponentially small error. For collars one may take the substitution recording the two neighbors. It is primitive since every legal triple occurs internally in every sufficiently high image. The underlying Perron length gives its positive left eigenrow. At most the two end collars need correction. The physical group length divided by $R_m$ is $c\ell_{\rm parent}+O((\theta/\lambda)^m)$. This proves the claimed comparison with an exponential error, using only a bounded number of collar types.
+
+Restore the drift phase by integration over each group at cost $O(|d| R_m A_u)$ after normalization. The integral of this phase over the whole segment is bounded by $1/(\pi |d|)$. The last inequality of (\ref{dr}) therefore gives exponential cancellation. Squaring and using the spectral kernel lower bound proves (\ref{drmass}).
+
+For any fixed bound on the number of rounding errors in $[u,v)$, at most polynomially many balls per base cell suffice to cover the frequencies satisfying (\ref{dr}) and this bound. In each cell of length $1/R_u$ the initial integer row has boundedly many choices. A bounded number of exceptional transition positions and values gives at most polynomially many final integer rows. Frequencies agreeing on a final row are within $C_0/R_v$ since $H_v$ evaluated on a fixed nonzero return has size comparable to $R_v$. Select a witness for each nonempty row choice. By (\ref{drmass}) and the base-cell estimate the total mass is summable in $k$. This applies simultaneously outside one null set to all rational choices of level fractions for $u,m,v$ (taking floors), all rational $\gamma>0$ and all integer bounds on the number of errors.
+
+Suppose now that the changes in the statement occur. Fix rational fractions on either side of $r$ in $(0,1)$ so that there is no other limiting error fraction in the resulting closed interval. This is possible by local finiteness. Write $u_0,v_0$ for the corresponding levels. Choose rational fractions for $u< m <rk<v$, strictly inside that interval, with $u,v$ sufficiently close in fraction to $r$. There are no errors between $u_0$ and $u$ or between $v$ and $v_0$ for large indices on the subsequence. Write $b_i=\xi H_i|_\Lambda-p_i$ for the rounding remainder.
+
+The stable projection of $b_u$ is exponentially small by forward evolution from $u_0$. On each expanding block other than the Perron one the exact zero change gives $b_u P_\beta=b_{v_0}P_\beta J^{-(v_0-u)}$, also exponentially small. The exponents of decay are bounded below by a positive constant as the fraction of $u$ approaches $r$. Write $b_u P_\lambda=d c R_u\ell|_\Lambda$. Then
+\[
+                         |d|=\exp(-r k\log\lambda+o(k)).
+\]
+In fact the normalized change on that simple block is a bounded sum of fixed multiples of $\lambda^{-i}$ at fraction $r$. Merge terms at bounded index differences. The first nonvanishing class dominates all later classes, and the final rounding remainder divided by $R_{v_0}$ is smaller still. This proves the displayed size. After subtracting $d H_u$ the additional discrepancy has size $O(|d|\theta^u)$, again exponentially small with exponent bounded away from zero. Take $v-u$ small enough in fraction that multiplication by $R_{v-u}$ preserves exponential smallness. Then (\ref{dr}) holds for some rational $\gamma>0$ with $P=p_u$. This contradicts the summable estimate. The same proof works for ultrafilter equalities, since the countably specified null set excludes infinitely many actual occurrences of each test.
+\end{proof}
+
+\section{A single multiplicative class, including Jordan blocks}
+Use both fixed frequencies outside the null set of Lemma~\ref{nodrift}, which is possible in Section 3. We can take the transcendental ratio $t$ to have denominator the Perron coordinate $x$ and numerator $y$ some other expanding coordinate. Indeed if every such ratio were algebraic, all expanding ratios would be algebraic. Denote by $X,Y$ these coordinates of (\ref{imp}), now considered as two-component columns, one component at each chosen frequency. We will also use $Y$ for other expanding coordinates when specifically indicated. For columns set $U\wedge V=U_1V_2-U_2V_1$.
+
+For $s>0$ denote by $X_s,Y_s$ the sums of the impulses of that rate, zero if absent. Use $X_{<\tau},Y_{<\tau}$ for the initial terms and all impulses of rate strictly less than $\tau$, where $\tau$ avoids individual rates. These are exact sequences by (\ref{imp}), independent of sufficiently small starting cutoff. For instance $X_{<\tau}$ tends to $x(\xi_1,\xi_2)^{\mathsf T}$. Every nonzero $X_s$ has algebraic limiting projective direction. Indeed group its two lists at bounded index differences as in the preceding lemma. After dividing by the first nonzero power, the two limiting entries are algebraic and not both zero. Consequently
+\begin{equation}\label{trans}
+                  X_s\ne0\quad\Longrightarrow\quad
+                  X_s\wedge X_{<\tau}\ne0
+\end{equation}
+in the sequence field, by our choice of frequencies. All statements below use rates strictly below $d_1$.
+
+\subsection{Exact identities from the profile estimate}
+The determinant of the two columns in (\ref{imp}) is exponentially small. The $w_0$ coordinate of a product profile is $-\nu$ times its total rate. For every fixed $s\in(0,d_1)$ and all sufficiently small $\tau>0$ with the cutoffs away from the relevant rate sets, Lemma~\ref{pieces} gives
+\begin{equation}\label{at}
+ X_{<\tau}\wedge Y_s+X_s\wedge Y_{<\tau}
+                  +\sum_{\substack{a,b>0\\a+b=s}} X_a\wedge Y_b=0 .
+\end{equation}
+Here and below only nonzero terms are summed. To see this, keep product rates in $(s-\tau,s+\tau)$. Every such sum has a summand at least $s/3$. This larger summand has finitely many choices. If it differs from $s$ then a second summand bounded away from zero is required, so for sufficiently small $\tau$ only sums exactly $s$ occur in this case. Otherwise the remaining summand is less than $\tau$. Include zero as the initial rate. Endpoints can be chosen outside the compact set of all sums, since the positive rates accumulate only at zero. This gives fixed separation from the remaining profiles before sending the initial cutoff $\delta$ sufficiently low. In particular the double sum in (\ref{at}) is finite.
+
+For each fixed $s$ and all sufficiently small $b>0$ we also have
+\begin{equation}\label{ortho}
+                     X_s\wedge Y_b+X_b\wedge Y_s=0 .
+\end{equation}
+Indeed among sums sufficiently close to $s$ from above the only possibilities have one summand $s$, as just proved. The individual total $s+b$ is isolated for $b>0$ sufficiently small, hence its terms sum to zero by the same separated-profile test. All these applications use at most the six early coefficients in Section 3, regardless of the chosen separation.
+
+\subsection{Perron changes must occur arbitrarily near zero}
+Suppose $X_s=0$ for $0<s<d_2$ with $d_2\le d_1$. Then the changes in every expanding coordinate vanish over these rates. For an inactive block this follows from the single-coordinate test in Section 4. For an active block take $Y$ to be its first coordinate in upper Jordan order. Equation~(\ref{at}) shows $X_{<\tau}\wedge Y_s=0$ in this rate interval. The first coordinate of a Jordan block has only pure exponential terms with fixed algebraic coefficients. The same algebraic-direction argument as in (\ref{trans}) gives $Y_s=0$, with the coefficient zero in each separate class of bounded index differences. Continue through the block in order as in Section 4, using the zero coefficients already obtained to remove the polynomial factors.
+
+If there are no nonzero $X_s$ in $(0,d_1)$ this conclusion gives the small-height approximation of Section 4, contradicting (\ref{barrier}). Otherwise suppose their rates have a smallest member $s_0$ there, as would happen if they stayed away from zero. The nonzero Perron change, for at least one of the two frequencies, occurs at fraction $r=s_0/\log\lambda$. Every other expanding root has smaller modulus, so the rate on that block at the same fraction is strictly below $s_0$. We have just proved zero changes there. This contradicts Lemma~\ref{nodrift}. Thus nonzero $X_s$ occur arbitrarily close to rate zero.
+
+\subsection{A finite-dimensional tail argument}
+Return to $Y$ defining $t=y/x$. Put $Z_s=(X_s,Y_s)$ in the four-dimensional vector space over the sequence field and
+\[
+          B((U,V),(U',V'))=U\wedge V'+U'\wedge V .
+\]
+Let $W$ be the stabilized span of $Z_s$ for $0<s<\delta_0$ as $\delta_0\downarrow0$. The spaces are nested and the dimension is finite. For each fixed $s\in(0,d_1)$ equation~(\ref{ortho}) implies $B(Z_s,W)=0$. In particular $B$ vanishes on $W\times W$, so $X_s\wedge Y_s=0$ for every sufficiently small $s$.
+
+Fix a sufficiently small $\tau>0$ outside all sums of two rates including zero. Keeping product rates below $\tau$ in the determinant by Lemma~\ref{pieces} gives
+\[
+                         X_{<\tau}\wedge Y_{<\tau}=0 .
+\]
+In detail, the terms to add back to the retained sum have positive rates $a,b<\tau$ but $a+b\ge\tau$. There are finitely many such pairs since $\tau$ is separated from the individual rates. Their sum is zero by pairing $(a,b)$ with $(b,a)$ and using $B|_{W\times W}=0$, including the diagonal. This argument uses an initial cutoff small enough to include all the added pairs in both directions. Write $Y_{<\tau}=t_\tau X_{<\tau}$, possible because $X_{<\tau}$ is nonzero.
+
+Choose a fixed small $s_*$ with $X_{s_*}\ne0$ and $Z_{s_*}\in W$, small enough that every smaller positive rate also belongs to this stabilized span in the same sense. Apply (\ref{at}) with $s_*$ and sufficiently small $\tau$. The double sum vanishes by the same pairing. Thus
+\[
+        X_{<\tau}\wedge(Y_{s_*}-t_\tau X_{s_*})=0 .
+\]
+Since $X_{s_*}\wedge Y_{s_*}=0$, equation~(\ref{trans}) gives $Y_{s_*}=t_\tau X_{s_*}$. Hence $t_\tau$ is one and the same sequence $t_*$ for all sufficiently small admissible $\tau$. Its logarithmic height is $o(k)$: it is the ratio of corresponding entries of $Y_{s_*},X_{s_*}$ with nonzero denominator. The roots are equivalent, so after one common power is divided out, all contributing powers have height $o(k)$. To check this explicitly write the roots as roots of unity times positive integral powers of one real algebraic base. The integer exponents at the same rate differ by $o(k)$ in this base. Polynomial factors have height $O(\log k)$.
+
+The same argument at any sufficiently small $s$ gives $Y_s=t_* X_s$, also when $X_s=0$. Indeed the residual column is parallel to $X_{<\tau}$ by (\ref{at}), and parallel to $X_{s_*}$ by $B(Z_s,Z_{s_*})=0$. These two directions are independent. If any exception remained below $d_1$, it would have a first rate by local finiteness. At that rate the double sum in (\ref{at}) again vanishes, now by proportionality at every earlier rate and antisymmetry. The very same two independent directions force a zero residual. This excludes every exception.
+
+Take any fixed admissible cutoff below $s_*$ small enough that the two early columns are proportional with this ratio. There are finitely many further rates below $d_1$, all giving the same proportionality. The remaining terms are $O(e^{-s'k})$ for every $s'<d_1$ by (\ref{imp}) and the bounded number of terms beyond the fixed cutoff. Since $t_*$ has logarithmic height $o(k)$ and the limiting Perron coordinate is nonzero, (\ref{imp}) gives $|t-t_*|\le e^{-d_0 k}$ on a set in the ultrafilter. This contradicts (\ref{barrier}). The argument includes arbitrary active Jordan blocks, as the only algebraic direction used in the last step was the simple Perron one.
+
+\section{Conclusion}
+The distinct-class argument and the single-class argument exhaust the positive roofs. Together with Parts I and II we obtain the following conclusion for \cite[Section 5, Question 2]{KSS}.
+\begin{theorem}
+For a primitive substitution on any finite alphabet with no incidence eigenvalue of modulus one, topological mixing is equivalent to weak mixing for the symbolic shift and for the suspension with every fixed positive row of letter lengths.
+\end{theorem}
+This is a statement about topological mixing. It does not assert measure-theoretic mixing. The hypothesis rules out neutral expansion, and the result concerns one-dimensional substitutions.
+
+\section*{Verification for Part~III}
+\texttt{ProfileRelations.lean} checks the complement and width estimates, the gain from replacing a positive density of box coordinates, separated support cancellation and the cross comparison. \texttt{NeutralWindow.lean} checks two-axis separation and the approximation-barrier inequalities. \texttt{PurePerron.lean} checks phase replacement, grouping, drift subtraction, rate comparison and averaging estimates. \texttt{ProfileTail.lean} checks finite-dimensional stabilization, extension of the pair identity to the stabilized space, symmetric cancellation and the two-direction argument. The Laurent-module argument, application of the Subspace Theorem, spectral exclusion and passage to limits use the mathematical proofs in the text.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{SparseFilters.filter\_identity} and \texttt{WindowOverflow.first\_charge} check the localization and scale arithmetic. \texttt{ProfileRelations.split}, \texttt{PurePerron.phase\_replacement} and \texttt{ProfileTail.paired\_cancel} check parts of the two-frequency argument. The spectral estimates, application of the Subspace Theorem and global dynamical proof are written in the three parts.\par}
+
+The accompanying \texttt{Kenyon059.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KSS} R. Kenyon, L. Sadun and B. Solomyak, \href{https://arxiv.org/abs/math/0406503}{Topological mixing for substitutions on two letters}.
+\bibitem{CS} A. Clark and L. Sadun, \href{https://arxiv.org/abs/math/0201152}{When size matters: subshifts and their related tiling spaces}.
+\bibitem{BS} A. I. Bufetov and B. Solomyak, \href{https://arxiv.org/abs/1305.7373}{On the modulus of continuity for spectral measures in substitution dynamics}.
+\bibitem{Spectral} A. I. Bufetov, J. Marshall-Maldonado and B. Solomyak, \href{https://arxiv.org/abs/2403.12657}{Local spectral estimates and quantitative weak mixing for substitution $\Z$-actions}.
+\bibitem{Bilu} Y. Bilu, \href{https://arxiv.org/abs/0907.2098}{The many faces of the Subspace Theorem}, Theorem 2.5.
+\bibitem{QuestionSource} Richard Kenyon, Lorenzo Sadun, Boris Solomyak, \href{https://arxiv.org/pdf/math/0406503v2\#page=19}{Topological mixing for substitutions on two letters, \S{}5, item 2 and its embedded conjecture}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

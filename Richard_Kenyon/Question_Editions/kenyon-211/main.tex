@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Support Proof of the Pfaffian Characterization},
+pdfsubject={Kenyon research questions, no. 211}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A Support Proof of the Pfaffian Characterization}\\[0.4em]
+\large Kenyon research questions, no. 211}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The three-color support obstruction for pure multideterminantal laws gives a proof of the characterization of determinantal permutation measures by weighted bipartite Pfaffian graphs.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can the restriction on the support of pure k-determinantal measures yield another proof of Theorem 6?~\cite{QuestionSource}
+
+Condition on an exterior matching and the permitted paths of an odd subdivision. Tracking the signs of the paths gives an induced determinantal permutation law on the contracted graph. A forbidden subdivision would therefore contradict the six-permutation product identity.
+
+\section{A support proof for determinantal permutations}
+Kenyon \cite[Section~6.1]{K} asks whether the support restriction on triples of distinct colors leads to a proof of the Pfaffian characterization in his Theorem~6. We give such a proof using Little's forbidden subdivision theorem, stated as (1.2) in \cite{RST}.
+
+By the rank-one representation in \cite[Section~5]{K}, up to inverting the convention for permutations the masses have the form
+\[
+       p(\sigma)=c\,\operatorname{sgn}(\sigma)\prod_i V_{i,\sigma(i)},
+       \qquad c=(\det V)^{-1}.
+\]
+Take the bipartite graph of nonzero entries. All its perfect matchings and only those matchings have positive mass. At size three, multiplying the masses of the three even permutations and then those of the three odd permutations uses each matrix entry exactly once in each product, with opposite signs. Thus six positive masses are impossible. This is the support obstruction of \cite{K}.
+
+\begin{lemma}
+Suppose a subgraph is obtained by replacing each edge of a bipartite graph $H$ by a path of odd length, internally disjoint from all other paths. Suppose the complement of its vertex set can be perfectly matched. Fix one such outside matching and allow only edges of the subdivision on the remaining vertices. If $H$ has a perfect matching, the law conditioned on these choices induces a determinantal permutation law on $H$.
+\end{lemma}
+\begin{proof}
+Along a path of $2h+1$ edges a matching of its internal vertices, allowed to use either endpoint, can use the odd-position edges and take both endpoints or use the even-position edges and take neither. These are the only possibilities, by alternation from the first edge onwards. Thus there is exactly one lift of each matching of $H$. The event has positive mass. Assign to the corresponding edge of $H$ the signed entry
+\[
+              (-1)^h\frac{\prod_{i\ {\rm odd}} V_{e_i}}
+                                 {\prod_{i\ {\rm even}} V_{e_i}} .
+\]
+Here $V_e$ is read in the original bipartition, irrespective of traversal direction. Factoring out the product over the even positions of every path accounts for the absolute weights. To check the extra sign, compare two matchings on an alternating cycle of length $2r$. Their permutation sign ratio is $(-1)^{r-1}$, and in the lift the half-length becomes $r+\sum_{e\ {\rm on\ cycle}}h_e$. This gives exactly the signs above. Differences of matchings are disjoint unions of such cycles. Thus the signed products agree with the original masses up to a common nonzero factor, which normalizes by the determinant. The contracted matrix is invertible because the signed terms all agree in sign.
+\end{proof}
+
+If the support graph were non-Pfaffian, Little's theorem would supply the indicated subdivision of $K_{3,3}$. The lemma would give a fully supported three-letter law, contradicting the support identity. Conversely a Pfaffian signing of positive edge weights makes all determinant terms of perfect matchings agree in sign. For the associated matrix $V$ with at least one perfect matching, use the columns of $V^{-1}$ and rows of $V$ in the rank-one construction of \cite{K}. This gives the desired probability law. The argument recovers both the support and the positive edge weights $|V_{ij}|$.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{EdgeSupport.impossible}, \texttt{EdgeSupport.pathSign} and \texttt{EdgeSupport.oddSegment} check the obstruction and path parity. The conditioned contraction and the application of Little's theorem are in the text.\par}
+
+The accompanying \texttt{Kenyon211.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, \emph{Multideterminantal measures}, \href{https://arxiv.org/abs/2501.18349v2}{arXiv:2501.18349v2}.
+\bibitem{RST} N. Robertson, P. D. Seymour and R. Thomas, \href{https://web.math.princeton.edu/~pds/papers/even/paper.pdf}{\emph{Permanents, Pfaffian orientations, and even directed circuits}}, statement (1.2).
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2501.18349v2\#page=19}{Multideterminantal measures, End of \S{}6.1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

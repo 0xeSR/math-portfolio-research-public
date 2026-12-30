@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Inverse Dirac kernels and local dimer events},
+pdfsubject={Kenyon research questions, no. 307}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Inverse Dirac kernels and local dimer events}\\[0.4em]
+\large Kenyon research questions, no. 307}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For critical dimers, de Tilière established Kenyon's proposed interpretation of the inverse Dirac kernel through limiting cylinder probabilities. We state the precise probabilistic meaning of that assertion and derive an exact two-edge independence criterion and conditional probability formula, both unchanged by vertex gauges.
+
+\end{abstract}
+
+\section{A probabilistic interpretation of the inverse}
+
+Kenyon constructed a local inverse of the critical discrete Dirac
+operator \cite{K}. The question of identifying it with the limiting
+inverse Kasteleyn kernel is attributed explicitly to him in
+\cite[p.~4]{D}. One can formulate the answer directly on the
+events that determine a matching law.
+
+Consider a planar rhombus tiling with finitely many angles and add
+the diagonals in every rhombus. Let $R$ be the resulting graph.
+The dimer graph $R^*$ is bipartite. Use critical weights
+$2\sin\theta_e$ for the rhombus half-angles of this isoradial
+dimer graph, in the normalization of \cite[Section 3]{D}.
+Write $K(w,b)$ for the complex Dirac entry of a white-to-black
+edge, with this modulus and the direction of the edge. Let
+$L(b,w)$ be the inverse with decay at infinity from
+\cite[Theorem 3.1]{D}.
+
+\begin{theorem}[De Tilière {\cite[Theorems 1.1 and 3.2, Proposition 4.9]{D}}]
+The critical Gibbs law constructed there satisfies, for distinct
+specified edges $e_j=w_jb_j$,
+\[
+ \Pr(e_1,\ldots,e_k\text{ all occupied})=
+     \prod_{j=1}^k K(w_j,b_j)\,
+               \det [ L(b_i,w_j) ]_{i,j=1}^k .                 \tag{1}
+\]
+In the periodic case it is the Gibbs state of minimal free energy
+per period cell among the translation-invariant ergodic Gibbs
+states. The cylinder expression is obtained in the limit of
+the corresponding toroidal Boltzmann measures.
+\end{theorem}
+
+The periodic proof also applies to doubly periodic isoradial
+graphs with bipartite dual as explained immediately after
+Theorem~1.1 of \cite{D}. For the rhombus construction periodicity
+is unnecessary for (1). The argument extends a finite patch to
+a periodic one, then uses locality to remove dependence on the
+extension. For a fixed finite edge set, inclusion--exclusion
+applied to (1) permits any specification of present and absent
+edges. This is the limiting-kernel interpretation at the level
+of the full law. There is no need to invert a singular finite
+torus matrix at an exceptional twist.
+
+\section{A conditional test on two edges}
+
+Write $k=K(w_1,b_1)$, $l=K(w_2,b_2)$ and let
+\[
+  \begin{pmatrix}x&y\\z&t\end{pmatrix}
+  =\begin{pmatrix}
+    L(b_1,w_1)&L(b_1,w_2)\\
+    L(b_2,w_1)&L(b_2,w_2)
+   \end{pmatrix}.
+\]
+Let $I_i$ indicate occupation of $e_i$. Suppose $k,l\ne0$.
+
+\begin{proposition}
+The two indicators are independent exactly when $y=0$ or $z=0$.
+If $kx>0$ as a real probability, then
+\[
+          \Pr(I_2=1\mid I_1=1)=l(t-zy/x).
+\]
+\end{proposition}
+\begin{proof}
+The one-edge probabilities are $kx$ and $lt$, and the two-edge
+probability is $kl(xt-yz)$. Thus $\Cov(I_1,I_2)=-klyz$.
+For two Bernoulli variables this covariance vanishes exactly
+at independence: the three other cell probabilities follow by
+subtraction from the marginals and from one. The field has no
+zero divisors, giving the criterion. Dividing the joint
+probability by $kx$ gives the conditional expression.
+\end{proof}
+
+For a gauge change $K\mapsto AKB$ by invertible diagonal
+matrices, use the paired kernel $L\mapsto B^{-1}LA^{-1}$.
+Each white factor in the product in (1) cancels a determinant
+column factor, and each black factor cancels a row factor.
+In particular, the criterion is independent of all four vertex
+normalizations. This calculation concerns a paired change of
+kernel and weights, so no separate decay assertion is needed
+for an unbounded gauge.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{LocalDirac.connected}, \texttt{LocalDirac.conditional} and \texttt{LocalDirac.independentExactly} check the two-edge covariance, conditional quotient and exact vanishing criterion over a field. \texttt{LocalDirac.gauge} checks invariance of the joint probability under four independent vertex factors. The identification of the Gibbs kernel is de Tilière’s theorem.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon307.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, \href{https://arxiv.org/pdf/math-ph/0202018v1}{The Laplacian and $\bar\partial$ operators on critical planar graphs}.
+\bibitem{D} B.~de Tilière, \href{https://arxiv.org/pdf/math/0403324v3\#page=4}{Quadri-tilings of the plane}, especially
+\href{https://arxiv.org/pdf/math/0403324v3\#page=20}{Proposition~4.9}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

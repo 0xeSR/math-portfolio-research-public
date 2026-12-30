@@ -1,0 +1,137 @@
+\subsection{Temporal record curvature and finite-memory classical approximation}
+\label{sec:temporal-record-curvature}
+
+For the even-ring ordinary Haar model let
+\(H_t=\mathbb E S(\rho_{L,t})\), \(H_0=L\log_2d\), and
+\(\Delta_t=H_{t-1}-H_t\), where \(t\) counts full layers.
+One-site translation exchanges the two starting matching parities,
+so \(H_t\) is independent of the starting parity.
+All labels here include every actual gate control, mask, and outcome.
+
+\begin{proposition}[Record curvature]\label{prop:record-curvature}
+For three consecutive actual temporal record blocks \(W,Y,Z\) of
+lengths \(a,T,b\), respectively,
+\[
+ I(W:Z|Y)\leq H_T-H_{T+a}-H_{T+b}+H_{T+a+b}.                 \tag{1}
+\]
+In particular the expected purification curve is discretely convex,
+\[
+ 0\leq\Delta_{t+1}\leq\Delta_t,\qquad
+ \Delta_t-\Delta_{t+1}\geq
+ I(Y_1:Y_{t+1}|Y_2,\ldots,Y_t),
+\]
+and
+\[
+ \sum_{t=1}^{M}t\,I(Y_1:Y_{t+1}|Y_2,\ldots,Y_t)
+       \leq H_0-H_M-M\Delta_{M+1}\leq H_0-H_M.                \tag{2}
+\]
+\end{proposition}
+\begin{proof}
+Condition on the middle record \(y\), with Kraus matrix \(B_y\).
+The normalized Choi vector \(\operatorname{vec}(B_y)\) is pure
+on \(R,S\). The preceding record \(w\) with Kraus \(A_w\)
+is represented by the instrument \(A_w^{\mathsf T}\) on \(R\),
+which is trace preserving in the average by unitality of the
+preceding block. The subsequent record \(z\), Kraus \(C_z\),
+acts on \(S\). These commute and produce precisely
+\(\operatorname{vec}(C_zB_yA_w)\), with the actual conditional
+Born weights after normalization; prior and future block
+marginalization uses unitality and trace preservation respectively.
+Let \(s=S(R)=S(S)\), and \(s_W,s_Z,s_{WZ}\) be the
+mean pure-branch entanglement after the corresponding one or
+both boundary instruments. Then
+\[
+ s-s_W=I(W:S),\qquad s_Z-s_{WZ}=I(W:S'|Z).
+\]
+Hence the entropy quadrangle equals
+\[
+ s-s_W-s_Z+s_{WZ}
+ = I(W:Z)+\bigl[I(W:S)-I(W:S'Z)\bigr]\geq I(W:Z),
+\]
+by data processing under the full output-and-record instrument.
+Averaging the middle label yields (1), with parity handled by
+translation. Taking \(a=b=1\) gives discrete convexity and
+the conditional information bound. Weighted telescoping
+\(\sum_{t=1}^{M} t(\Delta_t-\Delta_{t+1})
+ =H_0-H_M-M\Delta_{M+1}\) proves (2).
+\end{proof}
+
+The same quadrangle applies to finite-period unital efficient
+instruments at full-period granularity. It gives, in the
+thermodynamic-first and then \(a,b\to\infty\) limit,
+an upper bound \(h_T-h_\infty\) on the density of classical
+conditional dependence across a middle window \(T\).
+This is a density bound and not a uniform conditional mixing rate.
+
+\begin{corollary}[All-phase classical approximation in relative entropy density]
+\label{cor:record-memory-kl}
+For any horizon \(N\) and integer \(m\geq0\), define a classical
+\(m\)-memory model \(Q^{(m)}_{L,N}\) for the actual record law
+\(P_{L,N}\): sample the first \(m\) layers exactly, and each
+subsequent layer from the actual mixed-input \((m+1)\)-layer
+window law conditional on the previous \(m\) records, with the
+correct matching parity. Use the exact law if \(N\leq m\).
+Then
+\[
+ D_2(P_{L,N}\|Q^{(m)}_{L,N})
+ \leq (N-m)\Delta_{m+1}-(H_m-H_N)
+ \leq \frac{LN\log_2d}{m+1}\quad(N>m).                       \tag{3}
+\]
+The process \(Q^{(m)}\) has exactly the actual marginals on
+every contiguous window of at most \(m+1\) layers. It can be
+sampled in \(O(NL^2\operatorname{poly}(m+1)d^{O(m+1)})\)
+ideal arithmetic, with exact Haar draws and ideal sampling of
+finite distributions. No total-variation or bit-complexity
+assertion is made.
+\end{corollary}
+\begin{proof}
+Unitality makes each contiguous actual window marginal that of
+a fresh mixed-input experiment with its matching parity.
+The stated kernel is therefore well defined and induction shows
+exact sliding-window marginals under the constructed model.
+The standard Markov-approximation chain rule, including general
+standard alphabets, gives
+\[
+ D_2(P\|Q^{(m)})=\sum_{u=m+1}^N
+ I(Y_u:Y_1,\ldots,Y_{u-m-1}|Y_{u-m},\ldots,Y_{u-1}).
+\]
+This identity is classical (cf.\ R.~M.~Gray,
+\emph{Entropy and Information Theory}, theorem on Markov
+approximations, Eq.~(7.17) in the 1990 edition).
+Use (1) with \(b=1,a=u-m-1,T=m\) to bound the summand by
+\(\Delta_{m+1}-\Delta_u\). Summation gives the first inequality
+in (3). Since \(\Delta_t\) is nonnegative and nonincreasing
+and \(\sum_{j\leq m+1}\Delta_j\leq H_0\),
+\(\Delta_{m+1}\leq H_0/(m+1)\).
+
+For the sampler, draw each fresh layer's Haar controls and
+Bernoulli masks independently with their exact laws. For each
+monitored site in spatial order, the probability of a candidate
+outcome is the ratio of mixed-input window tensor contractions,
+with the preceding \(m\) full records and current prefix fixed
+and remaining outcomes summed. Each is a double-layer network
+of depth \(m+1\) and width \(L\). A spatial sweep carries
+\(O(m+1)\) wire indices of local dimension \(d\), including the
+periodic seam, hence needs
+\(O(L\operatorname{poly}(m+1)d^{O(m+1)})\) arithmetic.
+Recomputing for at most \(dL\) outcome candidates per layer
+gives the conservative bound stated. Positive prefixes have
+positive denominator almost surely.
+\end{proof}
+
+For fixed \(m\), the sharper bound in (3) has relative entropy
+density at most \(h_m-h_{m+1}\) in the spatial thermodynamic
+limit, uniformly over horizons; this tends to zero in every
+phase as \(m\to\infty\).
+Taking \(m=O(\log L)\) gives polynomial ideal arithmetic for
+polynomial horizons and vanishing relative entropy
+\emph{per spacetime site}. The uniform \(O(\log d/m)\) density
+bound itself is a standard type of hidden-memory excess-entropy
+estimate (Holevo information across a cut is at most \(L\log_2d\));
+the more specific result here is its actual
+purification-curvature refinement. Small density does not imply
+small total relative entropy, let alone total variation. This
+is strictly weaker in approximation metric than the preceding
+zero-density whole-record TV sampler, and does not imply an
+efficient positive-phase quantum simulation or passive lifetime.
+

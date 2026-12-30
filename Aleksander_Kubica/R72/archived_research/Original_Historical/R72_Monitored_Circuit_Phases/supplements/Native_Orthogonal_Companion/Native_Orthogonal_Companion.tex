@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\rank}{\operatorname{rank}}
+\title{Orthogonal versus Unitary Monitored Quantum Dynamics:\\ Exact Entropy-Order Freezing at $3/4$ and $1$}
+\author{Sai Suhas Rangineeni}
+\date{December 24, 2026\\ Research manuscript --- companion to the native Haar high-monitoring proof}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify a finite-dimensional symmetry-class distinction in actual Born-averaged purification. For real symmetric mixed input and real efficient Kraus instruments after independent Haar orthogonal scramblers, the exact temporal root of the mean R\'enyi entropy freezes at entropy order $3/4$, in contrast to order one in complex Haar dynamics. The result extends to the native one-dimensional alternating monitored real-orthogonal circuit at sufficiently high fixed measurement probability. Its exact temporal roots are given by an analytic positive renewal; the freezing point has a continuous first derivative but a discontinuous second derivative. A joint-size argument transfers the exact logarithmic-time passive-memory threshold and logical-count exponent to real dynamics, even for complex logical encoders and decoders. This is a finite-local-dimension, high-monitoring theorem, not a full phase diagram or a positive-phase memory result. We give the symmetry-specific derivation and use the geometric and coding lemmas of the accompanying complex-native manuscript, whose assumptions are checked here.
+\end{abstract}
+
+\section{Global efficient instruments: the exact real coefficient}
+Let $O$ be independent fresh Haar on $O(D)$ at each time, followed by a fixed efficient instrument $\{K_y\}$ with real matrices $K_y:\mathbb C^D\to\mathbb C^D$, $\sum_y K_y^T K_y=I$. The initial density is real symmetric and mixed (rank at least two); all actual controls and Born outcomes are recorded. For real Haar orthonormal columns $u,w$ in $\mathbb R^D$ and $E=K_y^T K_y\ne0$, define
+\[
+ X_E=u^TEu,\qquad W_E=w^TEw-\frac{(u^TEw)^2}{u^TEu}.
+\]
+The denominator is positive almost surely. For $b>0$ put $\Gamma_b=\sum_{E\ne0}\E X_E^{1-b}W_E^b$. Rank-one effects contribute zero. Set $\Gamma_0=\sum_{\rank E\ge2}\Tr E/D$.
+\begin{theorem}[Finite-dimensional global orthogonal law]
+For fixed $D$ before $t\to\infty$, the temporal root of the actual mean entropy $\E S_a(\rho_t)$ equals $\Gamma_{\min(a,3/4)}$ for $a>0$ and $\Gamma_0$ for $a=0$. It is continuous on $[0,\infty]$, analytic on $(0,3/4)$, and constant on $[3/4,\infty]$. If some nonscalar effect of rank at least two occurs, the root strictly decreases below $3/4$, has derivative zero there, and positive left second derivative but zero right second derivative. Independent iid known instruments may be randomized by averaging their coefficients. Pure initial states have zero entropy at all times, not this general mixed-state exponent.
+\end{theorem}
+This theorem does not allow complex initial density or complex Kraus while merely replacing unitary scrambling by orthogonal scrambling. In the spatial operational theorem below, the benchmark input is the real maximally mixed state; a separate twirl argument will allow complex encoders.
+
+\section{Real spherical potential and critical tilt}
+For positive two-eigenvalue $A$ with eigenvalues $u\ge v>0$ and real $-1<z<1$, put
+\[
+ g_z(A)=(uv)^{(1+z)/2}\int_0^{2\pi}
+ (u\cos^2\theta+v\sin^2\theta)^{-z}\frac{d\theta}{2\pi}.
+\]
+Extend by zero at rank at most one. It is homogeneous, coordinatewise increasing, concave, and at most $\Tr A/2$. For $z\le0$ the integrand is a weighted geometric mean of three positive linear functions; for $z\ge0$ rewrite as $(\sqrt{uv})^{1-z}(uv/(u\cos^2\theta+v\sin^2\theta))^z$, the weighted geometric mean of geometric/harmonic means. This proves scalar concavity, with symmetric spectral lift. If $S$ is a real $2\times2$ matrix with $|\det S|=1$, set $\phi_z(S)=\E_\theta\|S e_\theta\|^{-2z}$. For independent Haar $R\in O(2)$,
+\[
+ \E_R\phi_z(SRT)=\phi_z(S)\phi_z(T),
+\]
+by first normalizing $T e_\theta$ and integrating the uniform rotated unit vector. Changing variables from $e_\theta$ to $Se_\theta/\|Se_\theta\|$ has angular Jacobian $\|Se_\theta\|^{-2}$ and gives $\phi_z(S)=\phi_{1-z}(S^{-1})=\phi_{1-z}(S)$, since inverse exchanges its singular values. Thus $g_z=g_{1-z}$ near the critical parameter $z=1/2$.
+
+With $r=v/u$, $b=(1+z)/2$, write $g_z=u^{1-b}v^b I_z(r)$ where $I_z(r)=\E(\cos^2\theta+r\sin^2\theta)^{-z}$. For $z<1/2$ this factor converges to a finite positive limit and is uniformly bounded above and below. At $z=1/2$,
+\[
+ I_{1/2}(r)=\frac2\pi\int_0^1\frac{dy}{\sqrt{y^2+r(1-y^2)}\sqrt{1-y^2}}
+ =\frac1\pi\ln(1/r)+O(1).
+\]
+The last equality follows by comparison on $[0,1/2]$ with $(y^2+r)^{-1/2}$ (difference bounded by $Cy$) and a bounded remaining integral. This critical logarithm cannot be omitted. In particular, if $x=\tfrac12\ln(u/v)$ and $0<\delta<1/2$, then
+\begin{equation}\label{eq:tilt}
+ \frac{g_{1/2-\delta}(A)}{g_{1/2}(A)}\ge c_\delta\frac{e^{\delta x}}{1+x},\qquad
+ \frac{v}{g_{1/2}(A)}\ge c\frac{e^{-x/2}}{1+x}.
+\end{equation}
+All constants are independent of the trace of $A$.
+
+For any real Kraus $K$, restrict $KO$ to a fixed orthonormal two-column input support, obtaining $F$. The $2\times2$ matrix $B=F^TF$ is conjugation-invariant; the determinant factors and circle product identity yield $\E g_z(FAF^T)=\E g_z(B)\cdot g_z(A)$. Singular cases follow by continuity. Evaluate the coefficient using $A=\diag(1,\varepsilon)$: the new eigenvalues approach $X_E$ and $\varepsilon W_E$ to first order. The pure-input limit of the ratio is $X_E^{1-b}W_E^b$ for $z\le1/2$, including the critical logarithmic asymptotic. It is dominated by one since $B\le I$ and the potential increases in both eigenvalues. Summing actual outcomes therefore gives $\Gamma_b$. With a fixed projected reference pair, the unnormalized branch and actual Born weight cancel by homogeneity; no forced-outcome dynamics is used.
+
+For normalized full reference states in a fixed real basis, the sum of these principal pair potentials is comparable to $S_b$ for $b<3/4$ (and bounds $S_{3/4}$ from above by a constant multiple). To see this, use the same principal-minor identity as in the accompanying unitary manuscript: for $\epsilon=1-\lambda_{\max}$, there is a diagonal index $i$ with $A_{ii}\ge1/D$, and $\sum_{j\ne i}\det A_{ij}=(A-A^2)_{ii}\ge\epsilon/(2D)$ for small $\epsilon$. The pair larger eigenvalues are bounded away from zero for that index. The displayed asymptotics then bound the sum below by $C\epsilon^b$, and $S_b\le C'\epsilon^b$. Conversely for $b<3/4$ any one pair's weighted entropy after local reference projection is at most $S_b$ by concavity across the opposite-side marginal, then sum over finitely many pairs. Away from purity compactness applies. A fixed reference eigenbasis at the initial state and exact per-pair multiplier thus prove the low-order root.
+
+At critical order and above, monotonicity of entropy gives root upper $\Gamma_{3/4}$. For the reverse inequality follow one nonzero projected reference pair starting at the mixed initial state, and tilt the actual trajectory law by $g_{1/2}(A_t)/(\Gamma_{3/4}^t g_{1/2}(A_0))$. This is a probability measure by exact scalar propagation. The expectation of the first ratio in (\ref{eq:tilt}) equals a constant times $(\Gamma_{3/4-\delta/2}/\Gamma_{3/4})^t$. The scalar is analytic in $z$ near $1/2$ and symmetric, because $|g_z(B)|\le g_{\Re z}(B)\le\Tr B/2$ on the open complex strip and complete effect sums are integrable. Thus the log ratio is $O(\delta^2)$. For any $\epsilon>0$ choose small fixed $\delta$; Markov and (\ref{eq:tilt}) show $x_t\le\epsilon t$ with probability tending to one under the tilt. The full-state min entropy is at least the second eigenvalue of its reference pair (principal interlacing and $-\ln(1-v)\ge v$). The second ratio in (\ref{eq:tilt}) then gives entropy root lower $\Gamma_{3/4}e^{-\epsilon/2}$; let $\epsilon\downarrow0$. All higher orders freeze. Extreme coefficients zero or one follow respectively from rank-one-only effects or scalar-only effects; in the latter case spectra are unchanged. Hartley survival has exact scalar $\Gamma_0$ by right orthogonal covariance: for an incoming state of rank at least two, a fresh orientation retains rank at least two exactly when the effect has rank at least two, almost surely, and integrating its probability gives $\Tr E/D$. Repeated purity is absorbing. This also gives continuity as $b\downarrow0$ by dominated convergence. Strict curvature when a nonscalar rank-at-least-two effect occurs follows from the nonzero radial integral second derivative of $\phi_z$ at $1/2$, while the first derivative vanishes by symmetry.
+
+For projective effects of rank $r\ge2$, the real beta law gives $X_E\sim\mathrm{Beta}(r/2,(D-r)/2)$ and $W_E\sim\mathrm{Beta}((r-1)/2,(D-r)/2)$ independently, with rank-$D$ case interpreted as identically one. Hence the coefficient of that effect is the product of their moments at exponents $1-b,b$. This completes the global theorem.
+
+\section{Native high-monitoring spectrum}
+Consider the ordinary one-dimensional staggered circuit with real $O(d^2)$ gates, otherwise the model of the companion unitary manuscript. Start from the real product-EPR purification of $\pi_{d^L}$. In the same notation $q=1-p$ there is, for every fixed $d\ge2$, a sufficiently small $q_0(d)>0$ for which all thermodynamic-first roots $r_{d,a}^O(q)$ exist. For $0\le a\le3/4$ they are the positive analytic renewal roots; for $a\ge3/4$ they equal $r_{d,3/4}^O(q)$. For every fixed order
+\[
+ r_{d,a}^O(q)=2\lambda_{d,a}^Oq+O_{d,a}(q^3),
+\]
+where $\lambda_{d,0}^O=1$, $\lambda_{d,a}^O=\lambda_{d,3/4}^O$ for $a\ge3/4$, and for $0<a\le3/4$,
+\[
+\lambda_{d,a}^O=d\frac{\Gamma(d/2+1-a)\Gamma(d^2/2)}{\Gamma(d/2)\Gamma(d^2/2+1-a)}
+\frac{\Gamma((d-1)/2+a)\Gamma((d^2-1)/2)}{\Gamma((d-1)/2)\Gamma((d^2-1)/2+a)}.
+\]
+The displayed complex and real frozen thresholds are exact for mean entropy roots, not singularities of the finite-time Born measure.
+
+For completeness we verify all changes to the common geometric proof. Measured-wire gauge uses real permutations sending $|0\rangle$ to the reset ket, which preserve fresh real Haar. The conditional component ensemble then factors with actual Born weights exactly as before. All open edges, barrier cuts (three consecutive width-one interfaces), connected interior slabs, closed incidence counting, BFS count $C16^{n+k}$, and irreducible excess $k\ge\lfloor n/3\rfloor$ are purely geometric and unchanged. At each one-input/output slab, its complete real Kraus measure is right-$O(d)$ invariant by absorbing an entering real rotation at the fresh first gate. Thus each fixed projected rank-two potential contracts in expectation by a scalar $c_z(C)=\int g_z(F_y^TF_y)d\mu(y)\in[0,1]$, where here $F_y$ is the restriction to a fixed pair. The constant clean scalar is the beta moment above. For Hartley order avoid any assertion of orthogonal Zariski density: define $c_H(C)=d^{-1}\int_{\rank F_y\ge2}\Tr F_y^TF_y\,d\mu(y)$ using the unrestricted $d\times d$ map. For any incoming rank at least two, right covariance implies almost-sure retention of rank at least two when the map has rank at least two (generic projected Gaussian frame); integrated actual probability of this rank event is independent of the incoming density, since the restricted effect integral commutes with $O(d)$. Thus survival multiplies over slabs. The limit $c_z\to c_H$ at $z\downarrow-1$ follows by dominated convergence on rank-two projections and the same covariance. Clean and one-excess side-source/sink slabs have almost-sure full-rank clean truncations and hence Hartley scalar one.
+
+Consequently the normalized geometric renewal $\mathcal A_z(w,q)=\sum_C c_z(C)q^{k(C)}(1-q)^{f(C)}w^{n(C)}$ is holomorphic on the needed bounded $w$ disk for $q$ small, with the same majorant as in the companion. At $q=0$ the only term is $2\lambda_{d,a}^O w$. For fixed $d$ all those clean multipliers have positive minimum through the critical order, so one may choose a disk of radius larger than every limiting positive root and then shrink $q_0(d)$. Rouch\'e and simple-pole subtraction give the same exact renewal asymptotic for $U_{T,z}$ and endpoint convolution upper. For $a<3/4$ the fixed-basis potential comparability yields two-sided bounds from this renewal. Hartley survival upper and isolated clean endpoint lower give the same with $c_H$. At $a=3/4$ and above the upper follows from monotonicity and the critical potential bound. The lower requires the tilt, not a constant comparison to the critical potential.
+
+Restrict to the exactly disjoint rooted component family with fixed clean two-layer prefix, one-layer suffix, and arbitrary intermediate irreducible sequence. It has a single terminal output. The unnormalized-in-event mean of a fixed projected pair is exactly
+\[
+ M_{T,z}=\E[1_{\mathrm{selected}}g_z(A_T)]
+ =q^3(1-q)^5\lambda_z^2 U_{T-3,z}/d.
+\]
+This includes original mask probabilities and actual Born records. Its root is $q/w_z(q)$ by the renewal pole. Thus tilt this \emph{joint} mask/record submeasure by $g_{1/2}(A_T)/M_{T,1/2}$. The first ratio in (\ref{eq:tilt}) has expectation exactly $M_{T,1/2-\delta}/M_{T,1/2}$. By holomorphic symmetry the log root ratio is $O(\delta^2)$ and hence the same Markov argument proves $x_T\le\epsilon T$ with high tilted probability. The min entropy lower and second ratio in (\ref{eq:tilt}) give the actual entropy root lower $r_{d,3/4}^O e^{-\epsilon/2}$; let $\epsilon\to0$. No mask probability is raised to a power or replaced by conditional sampling. This establishes native freezing.
+
+Order analyticity follows from the same normal holomorphic series, symmetry about $z=1/2$, and positivity of the clean derivative curvature. Thus the left second derivative at order $a=3/4$ is positive (the factor from $z=2a-1$ is four), and right derivative of order two zero. Finally the earlier exact 32 one-excess shapes and the real pure source/complete sink instrument reproduce scalar $\lambda^4$ by real Haar invariance. Thus the normalized renewal expansion $2\lambda w+q[-4\lambda w+32\lambda^4w^4]+O(q^2)$ has zero first correction at the limiting root, proving the asserted absence of a quadratic term. No real-class cubic sign is claimed.
+
+\section{Operational memory and the field distinction}
+The companion manuscript proves uniform joint time/size truncation and concentration from the independent component law and bounded root reward, using the stopped BFS tail and dependence-graph coloring. Those geometric hypotheses hold identically here, so at $T=\lfloor c\ln L\rfloor$ we have $\E_\pi S_a=L^{1+c\ln r_{d,a}^O+o(1)}$ with relative concentration when its exponent is positive and vanishing mean when negative. Let $r=r_{d,3/4}^O=r_{d,1}^O=r_{d,\infty}^O$ and $c_*^O=-1/\ln r$. The same random-frame coding lemma is a statement for arbitrary positive trajectory effects, so a \emph{complex} Haar initial frame and actual Born comparison yield a fixed deterministic isometry with vanishing diamond error and $\ln K=L^{1+c\ln r-o(1)}$ below threshold. It is not a claim that the encoder itself is restricted to real gates.
+
+For the arbitrary complex CPTP converse, the concave physical-output entropy perspective is invariant under on-site real signed permutations absorbed into the first orthogonal Haar matching. Twirling by independent signs kills every off-diagonal entry, including imaginary entries; permutations average the diagonal. The twirl sends any complex density to $\pi_D$. Thus the mean entropy under any encoded input is at most the benchmark $\E_\pi S_1$. The coherent-information and normalized projection argument in the companion gives the matching logical-size upper below threshold and fidelity at most $K^{-1}+\sqrt{\E_\pi S_1}$ above, uniformly in $K$. This uses the true encoded Born probabilities. No full measurement-rate phase boundary, positive-phase lifetime or critical window in $c$ is claimed.
+
+\section{Prior work and verification scope}
+The spherical-function products, beta laws, entropy estimates and channel coding lemmas are established tools. The symmetry-specific candidate is the exact finite-dimensional Born entropy-root spectrum, its second-order freezing point and native high-monitoring operational consequence. Relevant primary comparisons include Gerbino--Kim--Giachetti--De Luca--Turkeshi (arXiv:2603.10751) on monitored purification symmetry classes and scaling limits; Bulchandani--Sondhi--Chalker (arXiv:2312.09216) on random-matrix purification; De Luca--Liu--Nahum--Zhou (arXiv:2312.17744) on scaling; and the dynamical purification work of Gullans--Huse (arXiv:1905.05195). We do not supersede their scaling or criticality results. External priority remains open. The accompanying full written real global and spatial proofs were internally independently audited. No end-to-end Lean or human peer review claim is made.
+\section*{AI disclosure}
+AI assistance was used in developing, drafting and independently checking these arguments. The full source and audit records accompany the manuscript. The precise human contribution statement should be confirmed before external submission; no publication or faculty endorsement is asserted.
+\end{document}

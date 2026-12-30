@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Surface determinants for tiled domains with holes and handles},
+pdfsubject={Kenyon research questions, no. 37}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Surface determinants for tiled\\domains with holes and handles}\\[0.4em]
+\large Kenyon research questions, no. 37}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The Neumann determinant expansion on tiled surfaces covers both holes and positive genus. For branched covers we compute the change in the logarithmic coefficient of the spanning-tree count, including an increment of one quarter for a simple branch over a flat point.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Izyurov and Khristoforov, and Finski~\cite{I,F}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Does the discrete Laplacian determinant expansion extend to multiply connected domains and to surfaces of positive genus?~\cite{QuestionSource}
+
+In the determinant formulation use the ordinary adjacency Laplacian on cell centers of a square refinement. The nonzero spectral product differs from the spanning-tree count by the vertex count. Finski explicitly treats the question about holes in \cite[Remark 1.13]{F}. The general surface expansion \cite[Theorem 1.1]{I} allows cone angles and is independent of the topology. These are statements for the specified discretizations with their specified boundary conditions.
+
+\section{Extension to holes and handles}
+
+The extension for tiled surfaces is in the literature. See \href{https://arxiv.org/pdf/2001.05162}{Finski, Theorem 1.2 and Remark 1.13} and \href{https://arxiv.org/pdf/2007.08941}{Izyurov and Khristoforov, Theorem 1.1}. The second theorem gives a finite term too. In rank one on a connected surface with trivial bundle and Neumann boundary, write $n$ for the refinement and $A$ for the area in unit squares. Use the graph of adjacent cells. Missing neighbors have reflected values equal to the central value, which yields precisely its graph Laplacian.
+
+In the expansion of $\log\det'\Delta_n$, the coefficient of $\log(1/n)$ is $-2-\sum C$. For an angle $\alpha\pi$, a boundary corner contributes $C=\alpha/12-1/(12\alpha)$ and a cone contributes $C=\alpha/12-1/(3\alpha)$. The order-one term includes the continuum zeta determinant and the local lattice constants. Kirchhoff divides the product of nonzero eigenvalues by $An^2$, so the coefficient of $\log n$ in the log tree count is $\sum C$ and the corresponding finite term loses $\log A$. For rectilinear polygons with no cone points, let $p,q$ count convex and reflex corners. From $p-q=4\chi$ this gives $-\chi/2-q/18$. Surface37.lean checks both conversions. The underlying spectral asymptotics are external.
+
+\subsection{Branched covers}
+
+Use the square-tiled surfaces and Neumann convention of \href{https://arxiv.org/pdf/2007.08941\#page=2}{Izyurov--Khristoforov, Theorem 1.1}. For the logarithm of the tree count, let $c(S)$ be the coefficient of $\log n$ at refinement $n$. Let $\widetilde S\to S$ be a connected degree-$D$ tiled cover branched only at interior vertices, locally isometric off them. For a branch value $p$ with angle $\pi\alpha_p$, count all lifts $q$ of $p$ with local degrees $d_q$. Then
+\[
+c(\widetilde S)-D c(S)=
+\sum_p\sum_{q\mapsto p}\frac{d_q-1/d_q}{3\alpha_p}.
+\]
+In particular every genuine branch increases this coefficient relative to $D$ times the base. A simple branch over a flat vertex contributes exactly $1/4$. The two extensive terms scale by $D$, so
+\[
+\frac{\tau_n(\widetilde S)}{\tau_n(S)^D}
+\sim K\, n^{\,c(\widetilde S)-Dc(S)}
+\]
+for some $0<K<\infty$. For simple branching over flat points the degree-normalized tree counts thus recover the number of branch values if each value has exactly one ramified preimage.
+
+\textbf{Proof.} Passing from the nonzero eigenvalue product to tree counts cancels the universal logarithmic term on each connected surface. Boundary vertices lift without ramification. For a cone of angle $\pi\alpha$, the contribution is $C(\alpha)=\alpha/12-1/(3\alpha)$. The lifted angle at $q$ is $d_q\pi\alpha$ and the local degrees sum to $D$. Subtract $d_q C(\alpha)$ from $C(d_q\alpha)$ and sum. The finite parts in the source expansion give $K$ by exponentiation.
+
+Lean checks the branch identity and its strict sign. The spectral expansion, covering interpretation and passage to a ratio use the argument above.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Surface37.tree} and \texttt{Surface37.rectangular} check the zero-mode and corner conversions. \texttt{TreeScales.ramify} and \texttt{TreeScales.gain} establish the branch increment and its sign. The spectral input is external.\par}
+
+The accompanying \texttt{Kenyon037.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/math-ph/0011042}{\emph{The asymptotic determinant of the discrete Laplacian}}.
+\bibitem{I} K. Izyurov and M. Khristoforov, \emph{Asymptotics of the determinant of discrete Laplacians on triangulated and quadrangulated surfaces}, \href{https://arxiv.org/abs/2007.08941}{arXiv:2007.08941}.
+\bibitem{F} S. Finski, \emph{Spanning trees, cycle-rooted spanning forests on discretizations of flat surfaces and analytic torsion}, \href{https://arxiv.org/abs/2001.05162}{arXiv:2001.05162}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math-ph/0011042v1\#page=34}{The asymptotic determinant of the discrete Laplacian, \S{}8, item 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

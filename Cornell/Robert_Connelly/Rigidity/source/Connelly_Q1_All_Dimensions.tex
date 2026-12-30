@@ -1,0 +1,112 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Separating Nonaffine Configurations by Equilibrium Stresses in Every Fixed Dimension}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Connelly asked whether a bar framework in a fixed Euclidean dimension can have no positive semidefinite equilibrium stress of maximal rank, while every nonaffine comparison configuration in that dimension has strictly positive energy for some equilibrium stress. We construct such a framework for each dimension $d\ge2$, using the complete $(d+1)$-partite graph with $d+1$ vertices in each part. An explicit positive definite element of the annihilator of the stress space excludes a single maximal-rank positive semidefinite stress. Every nonzero positive semidefinite element of the same annihilator has rank at least $d^2-1$, yielding the stronger separation property for comparison dimensions below $d^2-1$. The rank bound follows from a negative-definite complement and a radical-dimension argument, without a polynomial-minor certificate. Allowing comparisons in arbitrary dimension instead gives a negative answer by positive-semidefinite separation.
+\end{abstract}
+
+\section{Question and statement}
+In Question 1 of his 2009 manuscript \cite{Connelly}, Connelly asks for a framework $G(p)$ in $\R^d$ having no positive semidefinite equilibrium stress matrix of rank $n-d-1$, but such that every configuration $q\in(\R^d)^n$ that is not an affine image of $p$ has strictly positive energy $\tr(q^T\Omega q)$ for some equilibrium stress matrix $\Omega$. The one-dimensional case has a prior example in Connelly and Whiteley \cite[Fig.~18b]{CW}. Our preceding planar construction used a cubic-minor calculation; its extension to $d\ge3$ was left unresolved. The result below handles all $d\ge2$ by a uniform construction. We distinguish the fixed-dimensional question from the version allowing comparisons in all dimensions.
+
+\begin{theorem}\label{main}
+Let $d\ge2$, $m=d+1$, $n=m^2$, and $\varepsilon=1/m$. Set $e_0=0\in\R^d$ and let $e_1,\ldots,e_d$ be the standard basis. Take the complete $m$-partite graph with each part of size $m$ and place its vertices at
+\[
+p_{ab}=e_a+\varepsilon e_b, \qquad 0\le a,b\le d,
+\]
+where $a$ is the part index. Then:
+\begin{enumerate}
+\item No nonzero equilibrium stress matrix of $G(p)$ is positive semidefinite (in particular, none has maximal rank $n-d-1$).
+\item For every integer $r<d^2-1$ and every configuration $q\in(\R^r)^n$ that is not an affine image of $p$, some equilibrium stress matrix $\Omega$ has $\tr(q^T\Omega q)>0$.
+\end{enumerate}
+In particular, the fixed-dimensional question has an affirmative answer for every $d\ge2$.
+\end{theorem}
+
+Each part affinely spans $\R^d$ because its points are a translate of a scaled simplex. The points are distinct: an equality with different first indices would equate a nonzero vector having a coordinate of magnitude one with a vector having every coordinate of magnitude at most $\varepsilon<1$.
+
+\section{Affine dependencies and the annihilator}
+Write $A$ for the $m\times n$ matrix with columns $(1,p_{ab})$ and $A_a$ for the square block of columns associated to part $a$. Every $A_a$ is nonsingular. Let $Z=\ker A$, so $k:=\dim Z=n-m$, and choose an $n\times k$ orthonormal matrix $N$ spanning $Z$. Write $g_i^T$ for row $i$ of $N$.
+
+Equilibrium stresses are symmetric matrices annihilating $A^T$ with zero off-diagonal entries at nonedges. Thus they have the form $\Omega=NMN^T$, where $M$ belongs to the linear subspace
+\[
+\mathcal L=\{M\in\operatorname{Sym}_k:g_i^TMg_j=0
+\text{ whenever }i\ne j\text{ are in the same part}\}.
+\]
+Surjectivity of $N^T$ and its full rank show that $\Omega$ is positive semidefinite of rank $k$ exactly when $M$ is positive definite. The stress space has dimension at least
+\[
+\frac{k(k+1)}2-m\binom m2=\frac{d^3(d+1)}2\ge12.
+\]
+Under the trace inner product on symmetric matrices, the orthogonal complement of $\mathcal L$ is
+\begin{equation}\label{W}
+\mathcal W=\{N^TCN:C\text{ is symmetric and block diagonal by parts, with zero diagonal}\}.
+\end{equation}
+Indeed, the linear equations in $\mathcal L$ have representing matrices $(g_ig_j^T+g_jg_i^T)/2$, whose span is exactly the right-hand side.
+
+Let $C_0$ have off-diagonal entry $-1$ in each part, and zero elsewhere. For $z\in Z$ define row and column sums
+\[
+s_a=\sum_b z_{ab},\qquad t_b=\sum_a z_{ab}.
+\]
+The affine dependency equations give $s_j+\varepsilon t_j=0$ for $1\le j\le d$ and $\sum_a s_a=\sum_b t_b=0$. They therefore give $s_0+\varepsilon t_0=0$ also. By Cauchy--Schwarz applied to each column,
+\begin{align*}
+z^TC_0z&=\sum_{a,b}z_{ab}^2-\sum_a s_a^2
+=\|z\|^2-\varepsilon^2\sum_b t_b^2\\
+&\ge(1-\varepsilon^2m)\|z\|^2=(1-1/m)\|z\|^2.
+\end{align*}
+Thus $X_0=N^TC_0N$ is positive definite and lies in $\mathcal W$. If $M\in\mathcal L$ were positive semidefinite and nonzero, $\tr(MX_0)>0$ (diagonalize $M$: all eigenvalues are nonnegative, at least one is positive, and every diagonal quadratic value of $X_0$ in the resulting orthonormal basis is positive), contradicting orthogonality. This proves the first assertion of Theorem~\ref{main}.
+
+\section{A rank obstruction for positive semidefinite annihilators}
+\begin{lemma}\label{rank}
+Every nonzero positive semidefinite matrix in $\mathcal W$ has rank at least $d^2-1$.
+\end{lemma}
+\begin{proof}
+Write $X=N^TCN\ne0$ as in \eqref{W}, and let $B(u,v)=u^TCv$. The form $B$ is nonnegative on $Z$.
+
+\smallskip\noindent\textbf{All blocks are nonzero.}
+Suppose the block $C_a=0$. Choose arbitrary coordinates in all other parts, and solve for those in part $a$ using the invertible $A_a$, thereby obtaining a vector in $Z$. Its quadratic value is independent of the coordinates in part $a$. Varying only one other part then shows each other block is positive semidefinite. A positive semidefinite symmetric matrix with zero diagonal is zero, since the quadratic values on two standard basis vectors added and subtracted are $\pm2C_{ij}$. This would give $C=0$, a contradiction.
+
+\smallskip\noindent\textbf{A negative-definite complement.}
+Every nonzero zero-diagonal block has an off-diagonal entry $c\ne0$. The vector supported on those two entries with coordinates $1$ and $-\operatorname{sign}(c)$ has quadratic value $-2|c|<0$. One vector per block gives $m$ linearly independent and mutually $B$-orthogonal vectors, so their span $D$ is negative definite. Since $Z$ is nonnegative, $D\cap Z=0$, and the dimensions give $\R^n=Z\oplus D$.
+
+\smallskip\noindent\textbf{Nonsingularity.}
+If $Cv=0$, decompose $v=z+w$ with $z\in Z,w\in D$. From symmetry, $B(v,z)=B(v,w)=0$, hence $B(z,z)=B(w,w)$. The two sign conditions force $w=0$. Thus $\ker C\subseteq Z$. A vector in the kernel of any block $C_a$, extended by zeros to the other parts, then lies in $Z$; its coordinates in that block must vanish since $A_a$ is invertible. All blocks are nonsingular, so $C$ is nonsingular.
+
+\smallskip\noindent\textbf{Restricted radical.}
+Let $R=\{z\in Z:B(z,z')=0\text{ for all }z'\in Z\}$. The linear map
+\[
+R\longrightarrow D^*,\qquad z\longmapsto \bigl(w\longmapsto B(z,w)\bigr)
+\]
+is injective: a vector in its kernel pairs trivially with $D$ and $Z$, hence all $\R^n$, and nonsingularity gives $z=0$. Consequently $\dim R\le m$, and in the basis $N$ the restricted form is represented by $X$, so
+\[
+\operatorname{rank}X=\dim Z-\dim R\ge n-2m=d^2-1.\qedhere
+\]
+\end{proof}
+
+\section{Stress-energy separation and the role of dimension}
+For a comparison configuration $q$ of dimension $r$, put $X=(N^Tq)(N^Tq)^T$. It is positive semidefinite of rank at most $r$, and $\tr(q^T\Omega q)=\tr(MX)$. If no equilibrium stress has positive energy on $q$, linearity and sign reversal imply $\tr(MX)=0$ for every $M\in\mathcal L$. Hence $X\in\mathcal W$. When $r<d^2-1$, Lemma~\ref{rank} forces $X=0$. Thus $N^Tq=0$ and every column of $q$ is in $Z^\perp=\operatorname{range} A^T$, exactly the condition that $q$ is an affine image of $p$. This proves the second assertion of Theorem~\ref{main} by contraposition.
+
+For comparison, if the target dimension of $q$ is unrestricted, the two properties sought by Connelly cannot hold simultaneously. For any spanning framework with $\mathcal L$ containing no positive definite matrix, the finite-dimensional separating-hyperplane theorem applied to $\mathcal L$ and the open positive definite cone gives a nonzero positive semidefinite $X\perp\mathcal L$. Factor $X=YY^T$ and solve $N^Tq=Y$; then $q$ is nonaffine and every stress has zero energy on it. This distinguishes the two formulations of the question.
+
+\paragraph{Dimension one.}
+For completeness, the analogous assertion, already known in dimension one, also follows from this method. Take two parts, each with three points, at $p_{ab}=a+b/10$ for $a=0,1$ and $b=0,1,2$. With $A$ the affine-coordinate matrix as before, each part spans the line and $\dim Z=4$. The dependency equations give $s_1=-\frac1{10}\sum_b b t_b$ and $s_0=-s_1$. Hence $\sum_a s_a^2\le\frac{20}{100}\|z\|^2$ by Cauchy--Schwarz on the six entries. The positive annihilator argument is unchanged. In any nonzero positive semidefinite compression of a zero-diagonal block matrix $C$, both blocks are active: the affine constraint on an inactive block can still be solved since its affine-coordinate matrix is surjective. Two negative vectors again give a negative-definite complement $D$ and $\ker C\subset Z$. A singular nonzero symmetric zero-diagonal $3\times3$ block has determinant $2c_{12}c_{13}c_{23}=0$, and thus has a nonzero kernel vector with at least one coordinate zero (after relabeling, use $(c_{23},-c_{13},0)$ when $c_{12}=0$). But no nonzero affine dependency on three distinct collinear positions can have a zero coordinate. Both blocks are therefore nonsingular. The same radical bound gives rank at least $6-2\cdot2=2$, excluding nonzero one-dimensional comparison Gram matrices. This establishes the known case without a numerical rank calculation.
+
+\section*{Verification and prior work}
+The proof uses a finite-dimensional stress annihilator and a signed complementary subspace. It does not rely on a numerical test, a computer-algebra rank calculation, or a generic-position approximation. The previous planar manuscript used a cubic-minor certificate. Connelly and Whiteley established the hierarchy of rigidity concepts and provide the prior one-dimensional example \cite{CW}, while Gortler, Healy and Thurston characterize generic global rigidity \cite{GHT}. The result here concerns separation of nonaffine configurations by a linear stress space and does not assert a new characterization of generic global rigidity. The core theorem for every $d\ge2$ is verified in Lean 4.29.0-rc4 with pinned Mathlib in the six accompanying source modules. The principal declaration \texttt{ConnellyQ1.literal\_all\_dimensions} proves the stronger absence of any nonzero positive semidefinite equilibrium stress and strictly positive stress energy for each nonaffine same-dimensional comparison, using barycentric affine coordinates. The rank obstruction and general comparison-dimension bound are also formalized. All six modules passed a fresh source-only replay with trust zero and independent kernel checking, using only the standard logical axioms. The known $d=1$ case and the unrestricted comparison-dimension separation argument are provided as written proofs, not as claims of Lean verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{Connelly} R. Connelly, \emph{Questions, conjectures and remarks on globally rigid tensegrities}, 2009, \href{https://pi.math.cornell.edu/~connelly/09-Thoughts.pdf}{original manuscript}.
+\bibitem{CW} R. Connelly and W. Whiteley, \emph{Second-order rigidity and prestress stability for tensegrity frameworks}, SIAM J. Discrete Math. 9 (1996), 453--491.
+\bibitem{GHT} S. J. Gortler, A. D. Healy and D. P. Thurston, \emph{Characterizing generic global rigidity}, Amer. J. Math. 132 (2010), 897--939.
+\end{thebibliography}
+
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

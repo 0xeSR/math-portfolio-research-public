@@ -1,0 +1,1 @@
+Root and independent330 FULL PASS §§1–7: efficient-record Q=P conditional entropy, finite coarsening, quantum and privacy converse, limiting strong converse; §8 CP Radon–Nikodym privacy refinement root read. Standard degradability/coding credited. No differential entropy, finite-t exact capacity strong converse, or dimension-uniform claim. Written proof, external review pending.

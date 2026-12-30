@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A cycle formula for the staircase tableau weight},
+pdfsubject={Problem 5.4 of Corteel, Stanley, Stanton and Williams}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A cycle formula for the staircase tableau weight}\\[0.4em]
+\large Problem 5.4 of Corteel, Stanley, Stanton and Williams}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a statistic of the doubly signed permutation in the zigzag bijection of Corteel, Stanley, Stanton and Williams. Two stopped orbit extrema recover the end positions of the occupied rows and columns. The exponent of $q$ is then a sum over at most $2n$ gaps and $n$ row contributions. It can be computed in $O(n\log n)$ time and linear space.
+\end{abstract}
+
+\section{The formula on cycles}
+
+We use the specific map $\Phi$ of \cite[Sec.~4.2]{CSSW}.
+The choice of map matters. For instance, the insertion approach
+of \cite{ABD} also relates tableaux to doubly signed permutations.
+Write the input as $(\pi,f,g)$ where $\pi\in S_n$ and $f_i,g_i$
+are the two signs at position $i$, encoded by one for positive
+and zero for negative.
+
+Starting at $i$, follow $\pi$ forward until the next value
+$\le i$. Let $R_i$ be the maximum seen, including the start and
+excluding the stop. Similarly let $C_i$ be the minimum before
+the next value $\ge i$. These rules include a fixed point, for
+which $R_i=C_i=i$. Define
+\[
+ t_i=\begin{cases}f_i&R_i=i,\\g_i&R_i>i,\end{cases}
+ \quad b_i=\mathbf1\{C_{R_i}<i\ \text{or}\ t_i\ne g_{R_i}\},
+ \quad d_i=b_i t_i.
+\]
+For each $j$ make the ordered set
+\[
+         P_j=\{j,C_j\}\cup\{s:R_s=j\}.
+\]
+If $s\in P_j$, let $p_j(s)$ be its predecessor, using zero if
+there is none. Define
+\[
+ u_{sj}=\begin{cases}
+    f_j & s=j,\\
+    g_s & s<j,\ R_s=j,\\
+    g_j & s<j,\ R_s>j .
+ \end{cases}
+\]
+The last case indeed has $R_s>j$ by the endpoint description
+proved below. Let $N_j(a,b)$ count the indices $a<i<b$ for
+which $b_i=1$ and $R_i<j$.
+
+\begin{theorem}\label{formula}
+The answer to \cite[Problem~5.4]{CSSW} is the following statistic:
+\begin{align*}
+ S(\pi,f,g)&=\sum_{i=1}^n d_i(n-R_i)\\
+  &\quad+\sum_{j=1}^n\sum_{s\in P_j}
+   (1-u_{sj})\left(s-p_j(s)-1-N_j(p_j(s),s)\right).
+\end{align*}
+For every tableau $T$ with $\Phi(T)=(\pi,f,g)$, this is the
+exponent of $q$ in its weight.
+\end{theorem}
+
+\section{Why the orbit extrema are endpoints}
+
+Index a box by $(i,j)$ with $1\le i\le j\le n$, numbering rows
+top to bottom and columns right to left so that their indices
+agree at the diagonal. A marked box carries a letter.
+Letters $\alpha,\gamma$ forbid marks above them, while
+$\beta,\delta$ forbid marks to their left. Thus every mark
+is topmost in its column or leftmost in its row, possibly both.
+Each off-diagonal mark has as children its nearest marks to the
+right and below. The diagonal marks are leaves.
+
+\begin{lemma}
+The last column index marked in row $i$ is $R_i$.
+The first row index marked in column $i$ is $C_i$.
+\end{lemma}
+\begin{proof}
+In a tree on leaf set $U$ the root occupies
+$(a,b)=(\min U,\max U)$. Indeed the horizontal descendant chain
+ends at the diagonal of its own row and the vertical one at the
+diagonal of its own column. All descendants lie southeast of
+the root. Different components have separate row and column
+indices, as every chain along a marked row or column leads to
+its diagonal leaf.
+
+For a singleton the assertion is immediate. On joining a row
+subtree containing $a$ and a column subtree containing $b$,
+the zigzag rule interchanges the two old successors of $a$ and
+$b$ and leaves all others fixed. To see this, the run west
+from $a$ now reaches the new root and turns south into the root
+of the column subtree. Its subsequent eastward turn and remaining
+path are exactly the old continuation from $b$. The reverse
+description holds for $b$, and a singleton child simply ends
+the path there. Only these two starting leaves can reach the
+new vertex in their initial straight run. Interchanging the two
+successors joins the two cycles into one.
+
+For $i\ne a$, the upper search cannot use the changed successor
+at $a$, since $a<i$. If it reaches $b$, the maximum is already
+$b$, so the changed successor there makes no difference either.
+The new upper value at $a$ is $b$, since its cycle traverses
+the whole component. The lower searches are unchanged except
+at $b$, where the value becomes $a$. These are exactly the
+updates to the two endpoints when the new root is inserted.
+Induction proves the lemma.
+\end{proof}
+
+\section{Decoding the two signs}
+
+Call $\alpha,\delta$ positive and $\beta,\gamma$ negative in
+the first convention. The top convention instead gives positive
+sign to $\alpha,\beta$. In \cite{CSSW}, $f_i$ is the first sign
+of the diagonal mark. When the diagonal letter belongs to
+$\{\alpha,\gamma\}$, the sign $g_i$ reads the first sign of the
+leftmost mark in its row. When it belongs to $\{\beta,\delta\}$,
+$g_i$ reads the top sign of the topmost mark in its column.
+In particular a singleton uses its own letter in the applicable
+rule.
+
+Write $z$ for the mark at $(i,R_i)$. Its first sign is $t_i$:
+if $R_i>i$, the diagonal has a mark to its left and must be
+$\alpha$ or $\gamma$. If $C_{R_i}<i$, there is a mark above
+$z$, so $z$ is $\beta$ or $\delta$. Otherwise $z$ is a root.
+For a nondiagonal root the diagonal in its column has a mark
+above, and $g_{R_i}$ gives the top sign of $z$. For a singleton
+the same conclusion holds because the two conventions agree
+on $\alpha,\gamma$. The first and top signs differ exactly
+on $\beta,\delta$. Therefore $b_i$ indicates that $z$ is
+$\beta$ or $\delta$, and $d_i$ indicates $\delta$.
+
+The lemma and the endpoint property imply that column $j$
+has marked rows exactly $P_j$. Their first signs are $u_{sj}$.
+For the last case of the definition, the mark has a mark to
+its left, so is $\alpha$ or $\gamma$, with identical first and
+top signs. It is topmost and the diagonal below it reads its
+top sign. This justifies all three cases.
+
+\section{Counting the blanks}
+
+If the nearest mark to the right of a blank is $\beta$ or
+$\delta$, it is leftmost in its row. These blanks in row $i$
+are exactly the positions $j>R_i$ with $b_i=1$. Each contributes
+one power of $q$ for $\delta$ and zero for $\beta$. This gives
+the first sum of Theorem~\ref{formula}.
+
+All other blanks see $\alpha$ or $\gamma$ to the right. By
+\cite[Definition~1.2]{CSSW} they contribute a power of $q$
+precisely when the nearest mark below is negative in the first
+convention. In the gap $p_j(s)<i<s$ the mark below is always
+$(s,j)$. The previously handled rows are precisely the
+$N_j(p_j(s),s)$ exceptions. This proves the second sum.
+
+For example take $\pi=(1\,2)(3\,4)$ with all first signs
+positive and all second signs negative. Then
+$R=(2,2,4,4)$ and $C=(1,1,3,3)$. Row two contributes two
+powers from its terminal $\delta$. The negative mark at
+$(3,4)$ contributes one further power from row one, for a
+total of three.
+
+To evaluate the statistic, double each cycle word and scan from
+right to left with a monotone stack to find the next smaller
+and the next larger positions, stopping at one circuit. Each
+position is pushed and removed at most once per scan.
+A segment tree gives both range extrema in logarithmic time
+per position. The $P_j$ have total size at most $2n$, since
+the forest has $n$ leaves and at most $n-1$ internal vertices.
+Bucket rows with $b_i=1$ by $R_i$ and activate them just before
+column $R_i+1$ in a tree of interval counts. Each activation
+and gap query costs $O(\log n)$. The algorithm uses $O(n)$
+space and $O(n\log n)$ operations.
+
+
+
+\section*{Formal verification}
+\texttt{CycleStatistic.upperInvariant} and \texttt{lowerInvariant} check the stopped-orbit tests under the two changes of successor. The local decoding and the sum over a finite set of blanks are proved in \texttt{CycleStatistic.exponent} and its lemmas. The identification with the forest and the evaluation algorithm are given above. The included Python check independently enumerates all $129{,}444$ legal tableaux of sizes one through five and compares the zigzag images with the formula.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CSSW} S.~Corteel, R.~Stanley, D.~Stanton and L.~Williams,
+\href{https://arxiv.org/pdf/1007.5174v2\#page=26}{Formulae for Askey--Wilson moments and enumeration of staircase tableaux},
+arXiv:1007.5174v2, Definitions~1.1--1.2, Sec.~4.2 and Sec.~5.
+\bibitem{ABD} J.-C.~Aval, A.~Boussicault and S.~Dasse-Hartaut,
+\href{https://www.labri.fr/perso/boussica/archives/publications/tree_structure_in_staircase_tableaux.pdf}{The tree structure in staircase tableaux}, Secs.~2.1 and 2.3.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

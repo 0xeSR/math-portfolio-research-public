@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Computing feasible regions of binary subsequence densities},
+pdfsubject={Kenyon research questions, no. 279}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Computing feasible regions\\of binary subsequence densities}\\[0.4em]
+\large Kenyon research questions, no. 279}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For any finite list of binary patterns of maximum length $r$, we compute the exact finite region and approximate the limiting region in Hausdorff distance with error at most $(r^2+\binom r2)/n$. We give an intersection formula with finite rational sets at every scale. A separate multiplicative bound for the maximum of one pattern has relative loss at most $\binom r2/n$.
+
+\end{abstract}
+
+\section{Description of the region}
+
+Kenyon's first general question \cite[pp.~1--3]{K} concerns an
+arbitrary finite family $W$ of binary patterns. We assume the
+patterns are nonempty, with lengths at most $r\ge1$. An empty
+pattern simply adds a constant coordinate equal to one. For a
+word $x$ of length $n\ge r$ let
+\[
+ p_w(x)=\frac{N_w(x)}{\binom n{|w|}},\qquad
+ D_n=\{(p_w(x))_{w\in W}:x\in\{0,1\}^n\},
+\]
+where $N_w$ counts increasing index sets spelling $w$.
+Let $E$ be the set of limits of these vectors on sequences of
+lengths tending to infinity. Write $B=[-1,1]^W$.
+
+\begin{theorem}\label{mesh}
+Set $b_r=r^2+\binom r2$. Then
+\[
+ d_{\mathrm H,\infty}(D_n,E)\le b_r/n,\qquad
+ E=\bigcap_{n\ge r}\bigl(D_n+(b_r/n)B\bigr).
+\]
+In particular the distance to $E$ can be computed to any
+prescribed absolute accuracy with a certified error. The same
+set of limits is obtained if a word is required at every
+sufficiently large length.
+\end{theorem}
+
+\begin{theorem}\label{max}
+For a single pattern $w$ of length $m$, put $M_n=\max_{|x|=n}p_w(x)$
+and $M=\max_{z\in E}z_w$. Then
+\[
+ \frac{n(n-1)\cdots(n-m+1)}{n^m}\,M_n
+ \le M\le M_{n+1}\le M_n.
+\]
+The finite recurrence below computes $M_n$ and a maximizing
+word. The relative width measured against $M_n$ is at most
+$\binom m2/n$.
+\end{theorem}
+
+\section{Exact finite algorithm}
+Use the set $U$ of prefixes of patterns in $W$, including the
+empty word. A state contains one integer $s_u=N_u$ per prefix,
+initially zero except $s_{\varnothing}=1$. Appending $b$ takes
+$s$ to $T_b s$ according to
+\[
+ (T_b s)_{\varnothing}=1,\qquad
+ (T_b s)_{ua}=s_{ua}+\mathbf 1_{\{a=b\}}s_u .
+\]
+Indeed each new index set either avoids or uses the appended
+letter. Every right-hand side uses the old state. At depth $j+1$
+take the union of the two images of the depth-$j$ set. By
+induction this gives precisely the reachable states. Project
+and divide at depth $n$ to get $D_n$. To optimize one
+coordinate one can instead use
+\[
+ V_0(s)=s_w,\qquad V_{j+1}(s)=\max_{b\in\{0,1\}} V_j(T_b s).
+\]
+Record an attaining branch at each step. Starting with $n$
+steps to go gives the optimal numerator and reconstructs a
+word.
+
+There are at most
+$\prod_{u\in U\setminus\{\varnothing\}}(1+\binom n{|u|})$
+states in one layer. Each entry needs $O_W(\log(n+1))$ bits.
+Thus both computations take polynomial time in $n$ for fixed
+$W$, including the cost of sorting identical states together.
+The exponent depends on the patterns. For example, at length
+12 the pattern $0101$ has maximum numerator 85, attained by
+one word. The companion program \texttt{wordtable.py}
+also compares its tables to subset enumeration for all 1,022
+nonempty words of lengths through nine.
+
+\section{Proofs of the bounds}
+Use the word limits from \cite{HKP} and \cite{K}. A profile
+is a nondecreasing 1-Lipschitz function $F$ on $[0,1]$
+with $F(0)=0$. Write $f=F'$ almost everywhere. To draw a
+pattern of length $m$, sort $m$ independent uniform times,
+marking a time $t$ with a one with probability $f(t)$,
+independently given the times. Write $P_w(F)$ for the
+probability of $w$. This is the ordered integral with
+density factor $m!$. We give the estimates needed here
+directly.
+
+\begin{lemma}\label{interval}
+Let $\Delta=\sup_{s\le t}|(F-G)(t)-(F-G)(s)|$. Then
+$|P_w(F)-P_w(G)|\le m^2\Delta$.
+\end{lemma}
+\begin{proof}
+Order all times first. Replace the $m$ factors, one rank
+at a time, in the ordered integral. For a single rank with
+the other $m-1$ times fixed, its available times form a
+single interval. The integral of the changed factor differs
+by at most $\Delta$ for either requested bit. The other
+factors lie in $[0,1]$. Their domain has volume $1/(m-1)!$,
+so the contribution after multiplication by $m!$ is bounded
+by $m\Delta$. Sum over ranks.
+\end{proof}
+
+Write $F_x$ for the profile with derivative the successive
+bits on cells of length $1/n$. Conditional on distinct cells,
+the sorted indices form a uniform subset. Thus
+\[
+ |P_w(F_x)-p_w(x)|\le 1-\frac{(n)_m}{n^m}
+ \le \binom m2/n,
+\]
+where $(n)_m$ is the falling factorial and the last step is
+the union bound. Conversely, given $F$, use the successive
+differences of $\lfloor nF(i/n)\rfloor$ as bits of a word $y$.
+At the grid points $F-F_y$ lies in $[0,1/n]$. It is monotone
+within each cell since $F_y'$ there is either zero or one.
+Hence Lemma~\ref{interval} applies with $\Delta\le1/n$
+simultaneously for all patterns.
+
+The set of profiles is compact in the uniform norm by
+Arzel\`a--Ascoli. Its image under $(P_w)$ is compact by
+Lemma~\ref{interval}. The collision bound puts every
+subsequential limit in this image. Rounding realizes every
+image point along all lengths. This proves the distance bound
+in Theorem~\ref{mesh}. If a point belongs to all the displayed
+neighborhoods, the successive witnesses converge to it.
+This proves the reverse inclusion in the intersection formula.
+
+For Theorem~\ref{max}, deleting a uniform position from a word of
+length $n+1$ leaves the expected density unchanged. Also,
+sampling $n$ ordered points and bits from a profile and then
+taking a uniform $m$-subset has the same law as sampling $m$
+points directly. Consequently $P_w(F)\le M_n$. For a word
+attaining $M_n$, the contribution of distinct cells to
+$P_w(F_x)$ is already $(n)_m M_n/n^m$. This proves both
+inequalities. The same sampling argument also gives the exact
+supporting half-spaces of $\operatorname{conv}(E)$ by taking
+limits of the corresponding finite linear optimizations.
+
+\section{An independent discrete certificate}
+A second proof avoids continuous sampling and gives a
+convenient direct formalization. Put $K_r=2r^2+6r!\,r$.
+For every $d\ge r$ and $n,m\ge d$, the formal theorem
+constructs, for each $x$ of length $n$, one $y$ of length $m$
+such that
+\[
+ \max_{w\in W}|p_w(x)-p_w(y)|\le K_r/d .
+\]
+Here are details of the certificate. Expand each bit of $x$
+to $m$ equal bits, making a common clock of size $nm$. At
+each multiple $jn$ divide the number of ones so far by $n$
+and round down. The successive differences define $y$.
+At time $i$ count only completed original cells on each
+side. For either letter the normalized cumulative counts
+differ by at most $\delta=1/n+2/m$. Indeed an unfinished
+cell contributes at most $1/n$ on the first side and $1/m$
+on the second, and the second side has at most $1/m$ rounding
+error at a completed cell. The zero counts use subtraction
+from the completed length.
+
+For a pattern of length $k$ divide its current counts by
+$n^k$ and $m^k$, respectively. They are nondecreasing and
+bounded by one. Suppose a prefix has normalized counts $p,q$
+differing by at most $B_0$ up to every time. For its final
+letter let the cumulative normalized counts be $u,v$ and
+the counts of the full pattern be $f,g$. Write $\Delta$
+for a forward difference. The recurrence gives
+$\Delta f=p\Delta u$, $\Delta g=q\Delta v$. The increment of
+$f-g-q(u-v)$ is
+\[
+ (p-q)\Delta u-(u_{\rm next}-v_{\rm next})\Delta q.
+\]
+Its absolute value sums to at most $B_0 u+\delta q$.
+Adding back the endpoint term gives $B_0+2\delta$. Induction
+starting with the empty word gives $2k\delta$. Multiplying
+by $k!$ converts to the distinct-cell contribution. Its
+difference from the true density at length $N$ is at most
+$k^2/N$, by the falling factorial recursion. These estimates
+give $K_r/d$.
+
+As a result, membership in $E$ is equivalent to being within
+$(K_r+1)/m$ of $D_m$ for every $m\ge r$. In the forward
+direction take a length $n\ge m$ within $1/m$ of the
+candidate and transfer it to $m$. Conversely take witnesses
+at arbitrarily large lengths. This entire equivalence is
+checked for functions on all patterns restricted to any set
+of length at most $r$. The implementation stores pattern
+letters in reverse order, so its list head is the last letter
+of the recurrence.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{WordTable.realizes}, \texttt{WordTable.finiteState} and \texttt{WordTable.sharp} prove the count transition, restriction to a closed table and attainment of the optimum. \texttt{WordRound.balance} and \texttt{WordRound.compare} check simultaneous rounding on a common grid. \texttt{WordGap.transport} and \texttt{WordNet.compareLengths} prove the length transfer with the constant in Section 4. \texttt{WordNet.effective} proves the full membership equivalence there. The sharper constants, integral representation and multiplicative comparison are proved in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon279.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, \href{https://arxiv.org/pdf/2601.04078v1\#page=2}{Patterns in sequences}, arXiv:2601.04078v1, pp.~1--3 and Section~5.
+\bibitem{HKP} H.~H\`an, M.~Kiwi and M.~Pavez-Sign\'e,
+\href{https://arxiv.org/pdf/2003.03664}{Quasi-random words and limits of word sequences}, arXiv:2003.03664.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

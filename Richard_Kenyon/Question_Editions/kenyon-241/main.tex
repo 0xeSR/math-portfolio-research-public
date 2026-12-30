@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Spanning Unicycles on the Triangular and Honeycomb Lattices},
+pdfsubject={Kenyon research questions, no. 241}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Spanning Unicycles on the\\Triangular and Honeycomb Lattices}\\[0.4em]
+\large Kenyon research questions, no. 241}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The area computations extend by the dual Green matrix. Distinguishing primal and dual conventions gives limiting mean cycle lengths of six on the triangular lattice and twelve on the honeycomb lattice.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kassel, Kenyon and Wu~\cite{S242}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Extend the uniform cycle-rooted spanning tree computations to other lattices~\cite{QuestionSource}.
+
+The face enclosed by a primal cycle corresponds to a dual vertex separated from the outer face. This gives a finite matrix formula on each lattice and explains the interchange of the two nonsquare cases.
+
+\section{Area computations for each underlying lattice}
+For a connected plane graph take the dual Laplacian with the outer face grounded, and denote its inverse by $G^*$. Let $\tau$ and $U$ count primal spanning trees and spanning unicycles. If $A$ counts faces inside the unique cycle, the formulas of \cite[Theorem~7 in the second version]{S242} are
+\[
+ \mathbb E A=\frac{\tau}{U}\operatorname{tr}G^*,
+ \qquad \mathbb E A^2=\frac{\tau}{U}\mathbf1^{\mathsf T}G^*\mathbf1 .
+\]
+Indeed the complementary two-component dual forest places an enclosed face in the component away from the root. The one- and two-point forest minors give $G^*_{ff}$ and $G^*_{fg}$ after division by $\tau$. Summing the indicators and their products yields the two equations. These computations work before taking limits on triangular or honeycomb patches. They use face count for area. Multiplying each face by a common Euclidean area multiplies the two moments by that area and its square, respectively.
+
+\section{Three regular lattices}
+
+\href{https://arxiv.org/pdf/1203.4858v2\#page=7}{Kassel, Kenyon and Wu, Table 1 and \S{}5} extend their square-grid computations to triangular and hexagonal lattices. To keep the primal and dual conventions explicit, take the unicycle on the lattice of vertex degree $d$ with faces of length $f$.
+
+\href{https://arxiv.org/pdf/1402.4169\#page=10}{Kassel and Wilson} express the mean length of nontrivial loops by $(1-2(\rho-\tau))/\tau$, with $\rho$ the looping rate and $\tau$ the rate excluding length-two loops. For these unweighted regular lattices symmetry gives $\rho-\tau=1/d$ and $\tau=1/f^2$. Hence the limiting mean cycle length is
+\[
+(1-2/d)f^2=2f,
+\]
+since $df=2(d+f)$. Thus the unicycle means are 6 on the triangular lattice, 8 on the square and 12 on the honeycomb. A two-forest calculation on the dual interchanges the roles of the two nonsquare lattices.
+
+By accepting a tree with a uniformly sampled missing edge with probability $f$ divided by the new cycle length, the sampler using girth $f$ has limiting mean two proposals on all three standard free exhaustions with the cited mean limits. Lean checks the degree identities and simplification.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{DualDegree.triangular}, \texttt{DualDegree.honeycomb} and \texttt{UnicycleBatch.cycleConstant} verify the degree and length calculations. The forest probabilities and lattice limits are literature inputs.\par}
+
+The accompanying \texttt{Kenyon241.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S242} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v1\#page=31}{\emph{On the uniform cycle-rooted spanning tree in the square grid}}.
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v1\#page=31}{On the uniform cycle-rooted spanning tree in $\mathbb{Z}$$^{2}$, Version 1, \S{}8, item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

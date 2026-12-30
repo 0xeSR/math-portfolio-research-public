@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Connected chord diagrams for circular planar networks},
+pdfsubject={Kenyon research questions, no. 319}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Connected chord diagrams\\for circular planar networks}\\[0.4em]
+\large Kenyon research questions, no. 319}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In the connected disk convention, the topological classes of circular planar networks on $n$ cyclically labeled nodes correspond to pairings of the $2n$ medial stubs with connected chord intersection graph. A closed-interval test recognizes these pairings. Removing the unique antipodal pairing counts the non-well-connected classes. We derive the enumeration from the classical connected chord recurrence.
+
+\end{abstract}
+
+\section{Conventions and classification}
+
+Kenyon asks about the structure of topological classes outside the
+well-connected class \cite[Section 4.4.4]{K}. We use the definition
+on p.~12 of that survey. The graph is finite and connected, with
+$n\ge1$ distinct nodes labeled in counterclockwise order on the
+boundary of a disk. Other vertices and the open edges are in
+the interior. The topological equivalence relation allows
+the electrical transformations on embedded graphs, ignoring
+conductance values. We keep all boundary labels fixed.
+
+Two stubs flank each node in the medial diagram. Index the $2n$
+stubs in cyclic order, starting immediately before node one.
+A pairing $\pi$ of these positions is a fixed-point-free
+involution. Draw one chord per pair. Define $X(\pi)$ to have
+one vertex per chord, with an edge for alternating endpoints.
+Use general position on the circle so there are no triple
+crossings. A cyclic block is a nonempty proper interval of
+consecutive positions, allowing wraparound. Call it closed
+if $\pi$ pairs every member to a member.
+
+\begin{theorem}\label{classification}
+Topological equivalence classes in this convention correspond
+bijectively to the pairings satisfying either of the following
+equivalent conditions.
+\begin{enumerate}[leftmargin=1.6em]
+\item No cyclic block is closed.
+\item The graph $X(\pi)$ is connected.
+\end{enumerate}
+In this list the well-connected class is precisely the pairing
+$i\mapsto i+n$ modulo $2n$. The number of edges of a minimal
+representative is the number of edges of $X(\pi)$.
+\end{theorem}
+
+The restriction on connectedness matters. For instance a pair
+of adjacent stubs paired to each other isolates a chord when
+$n>1$. More generally the obstruction may contain many chords.
+
+\section{The boundary test}
+
+A minimal medial diagram consists of simple boundary-to-boundary
+strands with no closed component and with at most one crossing
+per pair \cite[Section 4.4.2]{K}. A pair crosses exactly when
+its endpoints alternate, by separation in the disk.
+
+\begin{lemma}\label{boundary}
+In such a diagram two distinct open intervals of the boundary
+between successive stubs belong to the same complementary region
+if and only if the block of stubs between them is closed.
+\end{lemma}
+\begin{proof}
+Choose a point in each interval. A strand separates the two
+points exactly when one of its endpoints lies on the chosen
+boundary arc between the points and the other lies off it.
+Consequently closure means that no strand separates them.
+
+For sufficiency one must also know that equal side choices
+specify a single region. Add the strands one at a time. Initially
+there is one disk. Inductively each region is a disk, with a
+distinct vector of sides of the previous strands. Along the
+new strand each previous side changes at most once. The portion
+with any fixed vector of sides is therefore an interval or is
+empty. In a region it meets, the new strand cuts along a single
+proper arc, in the absence of tangencies and triple points.
+The two new disks have different sides of that strand. This
+proves the assertion by induction, also for the regions incident
+to the boundary.
+\end{proof}
+
+\begin{lemma}\label{chords}
+The diagram has a closed cyclic block exactly when $X(\pi)$
+is disconnected.
+\end{lemma}
+\begin{proof}
+A closed block and its complement contain entire chords. No
+chord from one family crosses a chord of the other, so every
+crossing path stays in its starting family.
+
+Conversely choose a component $A$ of a disconnected $X(\pi)$.
+For any chord outside $A$, the two boundary arcs between its
+endpoints each contain only whole chords of $A$, for there
+is no crossing with $A$. If both arcs contained such chords,
+they would split $A$ into two nonempty families without a
+crossing between them. Hence the two endpoints of each outside
+chord lie in a single gap between consecutive endpoints of $A$.
+All stubs in any nonempty such gap form a closed cyclic block.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{classification}]
+Electrical reduction gives a minimal representative. Kenyon's
+Theorem~4.8 in \cite{K} identifies two minimal representatives
+exactly when they have the same stub pairing.
+
+Color regions of the medial diagram black for primal vertices
+and white for primal faces. The $2n$ boundary intervals alternate
+between nodes and exterior gaps. The black intervals represent
+distinct nodes. The white intervals are also distinct. Otherwise
+a simple arc in a common exterior region joining points in two
+gaps, with interior in the disk, would separate two nonempty
+sets of boundary nodes without meeting the connected primal
+graph. This is impossible. Lemma~\ref{boundary} now excludes
+every closed block.
+
+For the converse draw straight chords for a pairing with
+connected $X(\pi)$. The regions admit a checkerboard coloring:
+crossing one chord reverses the parity of the number of chosen
+positive sides. Select the color at node one to be black.
+Lemma~\ref{boundary} shows that all boundary intervals are in
+different regions. Place a vertex in each black region, using
+the boundary node for a black boundary region. At each crossing
+join the opposite black regions by an edge through the crossing.
+The drawing is planar since within each region the arcs to
+incident corners can be drawn as a star. The medial strands
+recover the given diagram.
+
+For $n>1$ each chord meets another chord. Every region then
+has an incident crossing: any strand segment bounding it
+has at least one crossing endpoint. Two successive crossings
+on a chord share the black region on one side of the segment
+between them. Thus their primal edges are incident at a common
+vertex. Connectivity of $X(\pi)$ connects all crossing edges by
+chains of such incidences, and every black vertex is incident
+to one of them. This gives a connected network. Its medial
+diagram is minimal, with one primal edge per crossing. For
+$n=1$ use the single node with no edges. Finally, Corollary~4.9
+of \cite{K} singles out the antipodal pairing. Every pair of its
+chords crosses for $n>1$, so it is among the allowed pairings.
+\end{proof}
+
+\section{Counting the classes}
+
+Let $c_n$ count the connected chord diagrams on these fixed
+positions. The root is the first stub. There is no division
+by rotations or reflections. We recall the connected chord
+recurrence \cite{N} and derive it to specify the normalization.
+
+\begin{proposition}
+The number of non-well-connected classes is $c_n-1$, where
+\[
+    c_1=1,\qquad
+    c_n=(n-1)\sum_{i=1}^{n-1}c_i c_{n-i}\qquad(n\ge2).
+\]
+\end{proposition}
+\begin{proof}
+Work with ordinary formal power series
+\[
+    D(z)=\sum_{n\ge0}(2n-1)!!\,z^n,\qquad
+    C(z)=\sum_{n\ge1}c_n z^n,
+    \qquad (-1)!!=1 .
+\]
+A nonempty pairing has a distinguished crossing component
+containing stub one. For a component of $k$ chords, its $2k$
+gaps can be decorated independently by arbitrary pairings by
+the argument of Lemma~\ref{chords}. The final gap runs up to
+the first stub. The root and cyclic order make the decomposition
+unique. Hence
+\[
+          D=1+C(zD^2),\qquad D=1+zD+2z^2D'.
+\]
+The second identity follows by pairing the first stub with any
+of the other $2n-1$ stubs, then pairing the remaining positions.
+
+Put $t=zD^2$. Then $D'=C'(t)(D^2+2zDD')$ and
+$C(t)=z(D+2zD')$. Thus
+\[
+  2tC(t)C'(t)=2z^2DD',\qquad
+  C(t)+C(t)^2=DC(t)=t+2z^2DD'.
+\]
+Since $t=z+O(z^2)$ admits a formal compositional inverse,
+\[
+                C(t)=t+2tC(t)C'(t)-C(t)^2.
+\]
+Now $2CC'=(C^2)'$, so the coefficient of $t^n$ gives the
+recurrence. Theorem~\ref{classification} removes exactly one
+class at each size.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Nodes $n$&1&2&3&4&5&6\\
+\midrule
+All connected classes&1&1&4&27&248&2830\\
+Non-well-connected classes&0&0&3&26&247&2829\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The crossing count also records the grading in the degeneration
+order discussed in \cite[Section 4.5.2]{K}. The enumeration
+restricts that description to the original connected graphs
+with distinct nodes. Allowing disconnected graphs or identifying
+terminals changes the family under consideration.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ChordClasses.unsplit} and \texttt{ChordClasses.splitWitness} verify the closure condition for an involution and the witness to its failure. \texttt{ChordClasses.components} checks propagation along paths under a stated local implication. \texttt{ChordClasses.recurrence} and \texttt{ChordClasses.ode} check the scalar algebra of the differential elimination. The planar arguments, network construction, formal series decomposition and coefficient extraction are given in prose.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon319.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon,
+\href{https://arxiv.org/pdf/1203.1256v1\#page=12}{The Laplacian on planar graphs and graphs on surfaces},
+\href{https://arxiv.org/pdf/1203.1256v1\#page=26}{Theorem~4.8 and Corollary~4.9},
+and \href{https://arxiv.org/pdf/1203.1256v1\#page=30}{Section 4.5.2}.
+\bibitem{N} L.~Nabergall,
+\href{https://www.math.uwaterloo.ca/~kayeats/students/enumerative_perspectives_on_chord_diagrams_thesis.pdf\#page=117}{Enumerative perspectives on chord diagrams},
+Ph.D.\ thesis, University of Waterloo, 2022, discussion of
+the recurrence for connected chord diagrams.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

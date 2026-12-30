@@ -1,0 +1,5 @@
+# Scoped formal algebra verification
+
+Five modules passed strict Lean 4.33.0 compilation and independent `leanchecker` kernel replay. `SpiralJet` checks the universal rational polar jet component algebra, exact finite perturbation quotient and gradient nonvanishing. `SpiralCompact` and `SpiralCertificate` check the expanded-to-reduced and compact scalar identities. `SpiralIntervalIdentity.verifier_identity` and `verifier_negative_margin` match the literal integer verifier numerator and denominator and translate its margin. The independent `SpiralUniversalField.universal_verifier_identity` proves the quotient identity over an arbitrary field with explicit nonzero denominator hypotheses. Only the standard axioms listed in the strict logs are used.
+
+Run `bash replay.sh` with Lean 4.33.0 and its leanchecker on PATH. This is a narrowly specified formal algebra package, not a formal proof of the 448,655 real trigonometric interval cells, the analytic polar-jet differentiation, the compactness perturbation, or the PDE counterexample theorem. Those are proved by ordinary written mathematics and the exact integer certificate.

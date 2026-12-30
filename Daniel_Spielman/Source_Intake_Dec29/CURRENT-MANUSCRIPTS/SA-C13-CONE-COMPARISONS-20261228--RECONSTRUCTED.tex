@@ -1,0 +1,102 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}\newcommand{\Prob}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\title{Gaussian cone-intersection conjecture: literal obstructions and normalized repairs}
+\author{Sai Suhas Rangineeni}\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The first inequality in Spielman and Teng's Conjecture 13 fails for pointed, full-dimensional closed convex cones of positive solid angle, even when both intersection witnesses must be nonzero. The second printed inequality likewise fails for an admissible zero-angle target face when the boundary is the ambient topological boundary defined in their source. We also establish explicit positive-angle unit-input and normalized image-direction estimates, uniform in the ambient solid angle, and distinguish the exact event quantifiers.
+\end{abstract}
+\section{Source and conventions}
+Conjecture 13 of \cite{st}, §P4, seeks a bound of the form
+$c\,m^{k_1}n^{k_2}(\epsilon/\sigma)^{k_3}$, with positive $k_3$, for each of two events involving the image of a cone under a Gaussian perturbation $A$ of a normalized center $\bar A$. The first event is simultaneous intersection with the target cone $C$ and with the boundary neighborhood $\partial(C,\epsilon)$. The second requires nonempty intersection with $C$, all of which lies in $\partial(C,\epsilon\Theta)$, where $\Theta$ denotes the target cone's angle. On the preceding page the authors define this boundary neighborhood using Euclidean distance at most $\epsilon$ to a boundary point; it includes the exact boundary at width zero. We use this ambient boundary convention and the usual ambient solid angle measured by a standard isotropic Gaussian.
+\section{Full-dimensional nonzero counterexample}
+\begin{thm}\label{thm}
+For every integer $d\ge2$ and $\sigma>0$, take $K=C=\R_+^d$, and let $A$ have independent $N(0,\sigma^2)$ entries. With positive probability independent of $\epsilon\ge0$ and of $\sigma$, $AK$ meets both the interior and the boundary of $C$ at nonzero points. Thus the first displayed C13 inequality is false even with the two witnesses constrained to be nonzero.
+\end{thm}
+\begin{proof}
+Consider the entrywise box in which all entries of $A$ lie in $[\sigma,2\sigma]$ except the entry in row one, column two, which lies in $[-2\sigma,-\sigma]$. Its probability $p_d$ is positive by independence and positivity of the normal density, and is independent of $\sigma$ by scaling. Let $a,b$ be the first and second columns of any matrix in this box. Then $a\in\operatorname{int} C$, while $b_1<0$ and $b_i>0$ for $i\ge2$. Choose
+\[
+ x=e_1,\qquad t=\frac{a_1}{-b_1}>0,\qquad y=e_1+t e_2 .
+\]
+Both $x$ and $y$ belong to $K$. The image $Ax=a$ is strictly positive, hence nonzero and in $\operatorname{int} C$. The image $Ay=a+tb$ has first coordinate zero and all other coordinates strictly positive. As $d\ge2$, $Ay$ is a nonzero boundary point. Therefore $Ay\in\partial(C,\epsilon)$ for every $\epsilon\ge0$. The center is zero, satisfying the Frobenius normalization.
+Fix any proposed constants and choose a square dimension exceeding both size thresholds and a positive noise scale beneath the noise threshold. For that choice the right hand side tends to zero as $\epsilon\downarrow0$, while the event probability is at least $p_d>0$. This is a contradiction.
+\end{proof}
+The cones used in this proof are closed, convex and pointed, with nonempty interior and positive ambient solid angle. The obstruction therefore cannot be removed just by excluding the zero vector.
+\section{Second displayed inequality}
+\begin{thm}
+Retain $K=\R_+^d$ and the Gaussian matrix above, but set $C=\{z\in\R_+^d:z_1=0\}$. Under the printed arbitrary-cone quantifier the second inequality is false, even with a nonzero intersection requirement.
+\end{thm}
+\begin{proof}
+The cone $C$ is closed and lies in a proper hyperplane. Its ambient solid angle is zero, and its ambient frontier is $C$ itself. In the box of Theorem~\ref{thm}, the same vector $Ay$ is nonzero and belongs to $C$. Moreover $AK\cap C\subseteq C=\partial C=\partial(C,0)$. Thus $p_d$ again lower-bounds the probability for every positive $\epsilon$, despite $\Theta=0$. The asserted positive-power upper bound tends to zero.
+\end{proof}
+A separate elementary obstruction arises under the literal nonempty-intersection clause even for positive-angle orthants: on the box with every entry of $A$ negative, $AK\cap C=\{0\}$. The zero point is on the boundary, so the literal event holds for every boundary width. Excluding the apex removes this particular obstruction, but not Theorem~\ref{thm}. The zero-angle face proof is a different obstruction and does not refute a version requiring both a nonzero intersection and positive solid angle in the second assertion.
+
+\section{Positive-angle unit-input and angular estimates}
+Use $m$ for the input dimension and $n$ for the output dimension below (the source reverses these labels). Let $K\subseteq\R^m$ be closed, and $C\subseteq\R^n$ a closed convex cone with positive ambient Gaussian angle $\Theta$. Write $A=a+G$ with independent centered Gaussian entries $G_{ij}\sim N(0,\sigma^2)$. Let $\widehat w=w/\|w\|$ when $w\ne0$. Define two different events:
+\begin{align*}
+ U_\epsilon&=\{\exists x\in K:\|x\|=1,Ax\in C;\ 
+      \forall x\in K,\|x\|=1,Ax\in C\Rightarrow d(Ax,\partial C)\le\epsilon\Theta\},\\
+ V_\epsilon&=\{\exists x\in K:\|x\|=1,Ax\in C\setminus\{0\};\ 
+      \forall x\in K,\|x\|=1,Ax\in C\setminus\{0\}\Rightarrow d(\widehat{Ax},\partial C)\le\epsilon\Theta\}.
+\end{align*}
+When the frontier is empty, either boundary-closeness requirement is understood not to hold for a hit. For closed cones $K$, every nonzero image direction is obtained with unit input. These definitions are different from the printed unnormalized apex-inclusive event.
+
+\begin{thm}\label{unit}
+For $m,n\ge1$, $\epsilon>0$ and $\sigma>0$, with arbitrary center $a$,
+\[
+ \Prob(U_\epsilon)\le\frac{128m(m+1)(n+1)\epsilon}{\sqrt{2\pi}\sigma}.
+\]
+\end{thm}
+\begin{proof}
+First, if $H$ is a standard Gaussian vector in $\R^n$ and $y$ a unit vector, then for $0\le r\le1/2$,
+\[
+ \Prob(0\le\langle H,y\rangle\le r\|H\|)\le4r(n+1).
+\]
+Indeed decompose independently $H=B+ty$ into its Gaussian residual and standard scalar Gaussian coordinate. The displayed event implies $0\le t\le2r\|B\|$. Conditional on $B$, use the scalar density bound $1$. The residual norm has expectation at most $2\mathbb E\|H\|\le2(n+1)$, by the triangle inequality and $\mathbb E\|H\|^2=n$.
+
+Write $C^*$ for the inner dual cone. Define $w=\mathbb E[\mathbf 1_C(H)\widehat H]$ with zero convention at the origin. Then $\|w\|\le\Theta$. For unit $y\in C^*$, $\langle H,y\rangle\ge0$ on $C$. The preceding bound with $r=\Theta/[8(n+1)]$ shows that at least $\Theta/2$ of Gaussian mass lies in $C$ outside the corresponding band. Thus $\langle w,y\rangle\ge \Theta^2/[16(n+1)]$. If $C^*$ contains a nonzero vector, $w\ne0$ and normalization gives a unit $u$ with
+\[
+ \langle u,y\rangle\ge \delta\|y\|\quad(y\in C^*),\qquad
+ \delta=\frac{\Theta}{16(n+1)}.
+\]
+If the dual is zero choose any unit $u$.
+
+A unit-input image is \emph{deep} at margin $R$ if there exists $x\in K$, $\|x\|=1$ with $\langle Ax,y\rangle\ge R\|y\|$ for all $y\in C^*$. A feasible hit is depth zero. To bound the event of a hit but no deep image at $R>0$, label a hit witness by a signed coordinate $i,b$ for which $b x_i\ge 1/(m+1)$ ($b\in\{\pm1\}$). On a matrix line in unit Frobenius direction $bu e_i^{\mathsf T}$, increasing the scalar parameter by $t$ increases this witness's image by $tbx_i u$. For a shallow hit with this label, increasing by more than $R(m+1)/\delta$ makes its very same witness deep. Write $E_R$ for the shallow event. Thus the set of shallow hits with the same label has line-section diameter at most $R(m+1)/\delta$. The hit and deep sets are closed by compact projection of the unit-input witness. Applying the conditional one-dimensional Gaussian line-density bound to each of the $2m$ labels (the conservative factor two in the line bound is retained) gives
+\[
+ \Prob(E_R)\le
+ \frac{4m(m+1)R}{\delta\sqrt{2\pi}\sigma}.
+\]
+A deep image's open $R$-ball belongs to $C$ by the dual-cone characterization and Cauchy--Schwarz. No frontier point is at distance less than $R$. Taking $R=2\epsilon\Theta$ excludes $U_\epsilon$ from depth-$R$ hits and proves the theorem.
+\end{proof}
+
+\begin{thm}\label{angular}
+If additionally $\|a\|_F\le1$ and $0<\sigma\le1$, then
+\[
+ \Prob(V_\epsilon)\le
+ \bigl[256m(m+1)(n+1)+mn\bigr]\sqrt{\epsilon/\sigma}.
+\]
+\end{thm}
+\begin{proof}
+First restrict to $\|A\|_F\le M$, $M\ge1$, and take $R=2M\epsilon\Theta$ in the preceding shallow-image estimate. If a deep image $w$ exists, its open $R$-ball is contained in $C$. In the case $w\ne0$, a frontier point $z$ close to $\widehat w$ as required by $V_\epsilon$ would produce the frontier point $\|w\|z$ at distance at most $\|w\|\epsilon\Theta\le M\epsilon\Theta<R$, contradiction; frontier membership is preserved by positive dilation. If $w=0$, the presence of a nonzero angular hit establishes a nonempty frontier, whose positive contractions give the same contradiction to a positive-radius open ball around zero contained in $C$. Therefore the capped angular event is bounded by
+\[
+ \frac{128m(m+1)(n+1) M\epsilon}{\sqrt{2\pi}\sigma}.
+\]
+Set $q=\sqrt{\epsilon/\sigma}$. If $q\ge1$, the result follows from probability at most one. Otherwise set $M=2/q$. The displayed bound is at most $256m(m+1)(n+1)q$. On the complement of the norm cap, $\|G\|_F>M/2$ by the center normalization. The exact Frobenius second moment $mn\sigma^2$ and Markov's inequality bound this probability by $mn\sigma^2q^2\le mnq$. This completes the theorem.
+\end{proof}
+The displayed estimates may be read as outer-measure inequalities, as in the verified source. They also apply to the Borel events themselves: on the compact unit-input section of a closed set, nonzero witnesses can be restricted to $\|Ax\|\ge1/j$, and strict failures of frontier distance to closed thresholds $\epsilon\Theta+1/k$. Compact witness projections are closed and the countable unions describe the corresponding hit and violation sets.
+
+\section{Exact comparison and limitations}
+For a homogeneous cone $K$, a nonzero-feasible-ray version of the \emph{whole unnormalized} intersection condition implies $V_\delta$ for any $\delta>0$, no matter the original finite width $\epsilon\Theta$. Indeed a nonzero hit can be normalized at the input; any nonzero feasible unit-input image $w$ can be rescaled to $r\widehat w$ for arbitrary $r>0$. The whole-cone condition provides a frontier point within $\epsilon\Theta$ of this rescaled image. Divide by $r$ and use invariance of the frontier under positive dilation. Taking $r$ large gives normalized distance at most $\delta\Theta$. Equivalently the whole-intersection condition forces each feasible ray to be exactly on the frontier. Under the positive-angle, nonzero-witness, closed-cone, center and noise assumptions of Theorem~\ref{angular}, the probability of this whole-ray event is zero by letting $\delta\downarrow0$; this is a deterministic scaling comparison followed by the quantitative estimate, not a new separate source claim. The apex-only literal event is not subject to this implication. It is particularly important not to call the original second conjecture true merely because the normalized repair is true.
+
+\section{Interpretation and proof verification}
+The two printed statements should not be confused with a true near-ill-posedness or tangency event, nor with a claim about unit-normalized input rays and angular separation of image directions. The conic condition-number literature, including those settings, is not contradicted by the displayed examples.
+The combined exact archive closures use the actual Euclidean operator, true ambient frontier, product Gaussian measure, positive Gaussian box probability, conic duality, signed-line Gaussian slices and normalized image directions. The release records their pinned source replay and any newly checked comparison endpoints. Their stronger first inequality incorporates nonzero witnesses and arbitrary large dimension. The zero-angle face's ambient Gaussian angle is verified exactly. The elementary apex-only observation for the second inequality is provided for interpretation; the face argument already refutes that printed inequality under its arbitrary-cone quantifier. These are literal obstructions and repaired estimates in one historical conjecture record, not separate new counts. Prior work by Amelunxen and B\"urgisser (arXiv:1112.2603, 1105.4049) concerns Grassmann and Renegar conditioning, and B\"urgisser--Cucker--Lotz (arXiv:0803.0925) spherical-cap perturbations. Those results are not the arbitrary-input noncentral Gaussian angular event above. The source-specific positive-angle estimate is recovered from the historical proof; no claim of a newly discovered conjecture or exhaustive priority search.
+\paragraph{Disclosure.} AI assisted mathematical exploration, Lean proof reconstruction, source verification and writing for the named author. This manuscript is for private research review and has not been submitted or peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{st} D. A. Spielman and S.-H. Teng, Smoothed analysis of algorithms and heuristics: progress and open questions, in \emph{Foundations of Computational Mathematics, Santander 2005}, Cambridge University Press, 2006, pp. 274--342. \href{https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf\#page=49}{Author PDF, Conjecture 13, pp. 48--49}.
+\end{thebibliography}
+\end{document}

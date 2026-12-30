@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Polygonal skein reduction for higher rank multiwebs},
+pdfsubject={Kenyon research questions, no. 283}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Polygonal skein reduction\\for higher rank multiwebs}\\[0.4em]
+\large Kenyon research questions, no. 283}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a simple even face with fixed exterior strands we compute the exact rank of the family of $\SL_n$ filling tensors. Every maximal selection of distinct fillings gives a basis, and a binomial rescaling gives explicit Lagrange reduction rules on the original graph. For a square with one exterior strand at each vertex the coefficients are positive integers. We also describe an order-dependent canonical reduction on any fixed finite support.
+
+\end{abstract}
+
+\section{The local problem}
+
+Douglas, Kenyon and Shi ask how to use higher-rank skein
+relations to reduce webs \cite[Sections~5 and 5.2]{D}.
+Expanding sources against sinks already gives possibly
+intersecting loop diagrams \cite[Proposition~3.5]{S}. We
+will keep each resulting multiweb on the original graph.
+
+Use the classical normalized trace of \cite[Section~3]{D}
+on a bipartite graph, with a flat $\SL_n$ connection. At a
+vertex use the alternating tensor on $n$ ordered slots. On
+an edge of multiplicity $m$ the two alternating ends and
+the division by $m!$ give one sum over increasing $m$-subsets
+when the edge transport is trivial. This follows either by
+permuting the $m$ slots at both ends or from the minor
+expansion \cite[Proposition~3.2]{D}. We work over a field
+of characteristic zero.
+
+Consider a simple $2s$-sided face bounding a disk, allowing
+a bigon. Trivialize its rim transports by a change of frames.
+Leave the other slots at the rim vertices open and fix their
+numbers $d_v$. Color the rim edges alternately $A,B$.
+For the local tensors order the slots in blocks
+$A,B,\text{exterior}$, with any fixed order on the exterior
+slots. For a different convention multiply each tensor by
+the sign of its change of slot order. In particular changing a
+cyclic starting point by $k$ slots has sign $(-1)^{k(n-k)}$.
+
+Assume one filling exists. The difference between any two
+multiplicity assignments must alternate in sign along the
+rim, since its sum vanishes at each vertex. Hence the full
+range can be written
+\[
+ m_e(x)=
+ \begin{cases}
+ \mu_e+x,& e\in A,\\
+ \mu_e-x,& e\in B,
+ \end{cases}
+ \qquad 0\le x\le w,\quad x\in\Z,
+\]
+where $\min_A\mu_e=0$ and $\min_B\mu_e=w$.
+Zero-multiplicity edges are permitted. Call the open
+tensors $T_x$. Put
+\[
+ D=\sum_{v\ \mathrm{black}}d_v=\sum_{v\ \mathrm{white}}d_v,
+ \qquad f=\max(0,n-D),\qquad r=w-f .
+\]
+The sums agree by counting the rim strands at their two ends.
+
+\begin{theorem}\label{rank}
+One has $f\le w$ and the tensor rank, meaning the dimension
+of $\operatorname{span}\{T_0,\ldots,T_w\}$, is $r+1$.
+For any $r+1$ distinct filling indices forming a set $S$,
+\[
+ T_x=\sum_{i\in S}
+ \frac{\binom w x}{\binom w i}
+ \prod_{\substack{j\in S\\j\ne i}}\frac{x-j}{i-j}\,T_i .
+\]
+Thus any such selection is a basis. The formula survives
+all contractions with the exterior, which may introduce
+additional relations.
+\end{theorem}
+
+\section{The rows of the tensor table}
+Fix one basis assignment to all exterior slots. If viable,
+the colors at each vertex are distinct. For any one color,
+remove from the cycle every vertex where it is already used
+outside. That color must match all remaining vertices along
+the rim. If a vertex was removed, the residual paths have at
+most one perfect matching. If none was removed the two
+alternating choices remain. Call such a color free. In a
+viable assignment, the number of distinct exterior colors is
+at most $D$, since each such color must be used externally
+at equally many black and white vertices. Thus the number
+$t$ of free colors is at least $f$.
+
+\begin{lemma}\label{rows}
+Each nonzero row, read across $x=0,\ldots,w$, has generating
+polynomial
+\[
+ \pm z^b(1+z)^t,\qquad t\ge f,\quad 0\le b\le b+t\le w.
+\]
+\end{lemma}
+\begin{proof}
+Start all free colors on $B$ and denote the index by $b$.
+Switching one color from $B$ to $A$ increases the index by
+one. The sign of the contraction does not change. Indeed
+at each vertex the moved color crosses exactly the smaller
+colors in the old $B$ block and the larger colors in the
+old $A$ block, since both blocks are sorted. Each crossed
+color on each rim edge is counted twice, once at each end.
+Thus the total number of transpositions is even. There are
+$\binom t{x-b}$ choices at index $x$, with the convention
+that the binomial is zero outside its range.
+\end{proof}
+
+There is at least one nonzero row. Indeed any one filling
+gives a bipartite rim multigraph of maximum degree at most
+$n$. Properly edge-color it with $n$ colors and place the
+missing colors at each vertex into its exterior slots.
+For completeness, the coloring follows by adding edges
+between deficient opposite vertices until the graph is
+regular, then removing perfect matchings successively by
+Hall's theorem. Lemma~\ref{rows} now gives $f\le w$.
+
+\begin{lemma}\label{sharp}
+For each $0\le b\le w-f$ there is a row equal, up to sign,
+to $z^b(1+z)^f$.
+\end{lemma}
+\begin{proof}
+Start at index $b$ and remove $f$ copies of the full
+$B$-matching. This is possible because the smallest
+$B$-multiplicity is $w-b$. Put $k=n-f$. The remaining
+multigraph has maximum degree at most $k$ and
+$sk-D\le(s-1)k$ edges.
+
+If $k>0$, choose a proper $k$-edge-coloring minimizing the
+sum of squares of color class sizes. If two sizes differed
+by at least two, some alternating path in their union would
+contain one more edge of the larger class. Interchanging
+colors on that path would decrease the sum. Thus sizes differ
+by at most one, and every size is at most $s-1$. Every color
+is missing at some vertex. Fill all missing slots there
+and at the other vertices with the respective missing colors
+of these $k$ classes. Restore the $f$ removed matchings
+in new, distinct colors. Exactly those $f$ colors are free,
+and all of them start on $B$, as required. If $k=0$,
+there are no residual edges or exterior slots and the
+restored colors give the conclusion directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rank}]
+The row space is precisely $(1+z)^f$ times the polynomials
+of degree at most $r$, by the two lemmas. This gives the
+dimension. To see that every selection works, divide column
+$x$ by $\binom w x$. In a row of Lemma~\ref{rows} its
+entry up to sign is
+\[
+ \frac{\binom t{x-b}}{\binom w x}
+ =\frac{t!}{w!}(x)_{\underline b}
+            (w-x)_{\underline{w-b-t}},
+\]
+where the falling factorial is a polynomial. This identity
+also holds outside the binomial support because one falling
+factorial vanishes. Its degree is at most $w-t\le r$.
+Ordinary interpolation gives the asserted tensor formula.
+\end{proof}
+
+\section{Reduction on the original graph}
+
+For a square with one exterior slot at each vertex,
+$w=n-1$, $D=2$, and $r=1$ for $n\ge2$. The theorem becomes
+\[
+ T_x=\binom{n-2}{x}T_0+\binom{n-2}{x-1}T_{n-1}.
+\]
+This recovers the two terms at rank three. At rank five
+for $x=2$ the weights are $3,3$. With $k$ exterior slots
+at each vertex, the square rank is $\min(k,n-k)+1$.
+A closed alternating cycle with no exterior slots has rank
+one and multiplier $\binom n x$.
+
+For the positive planar trace convention the two square
+coefficients above remain positive. To check the sign
+change to that convention, fix a nonzero endpoint term
+and choose any global edge coloring for that endpoint,
+which exists by regular bipartiteness. Its exterior
+assignment contributes also at the interior index $x$
+whenever the corresponding coefficient is positive, by
+the row formula with its common sign. Products of signs in
+the adapted convention therefore agree for that pair of
+colorings. In the positive convention both products are
+positive \cite[Corollary~3.5]{D}. The slot-order correction
+is independent of the coloring, proving the claim.
+
+For a finite graph, order all multiplicity vectors first by
+$\sum_e m_e(n-m_e)$, then lexicographically in a fixed edge
+order. At each eligible face select the $r+1$ cheapest
+fillings, holding the outside fixed. Whenever the current
+one is outside the selection, replace it by the displayed
+linear combination. Insert the slot-order signs if needed.
+The labels on each branch strictly decrease in a finite
+order. The entire branching computation therefore terminates.
+For the one-slot square the two endpoint choices are the
+cheapest. For an arbitrary face the coefficients can have
+either sign. The rank statement explains exactly when
+fixed-exterior local linear reduction is available.
+
+\section{Canonical outputs for a fixed support}
+
+We give two finite completions of the local method. They
+address dependence on choices when the desired output is an
+actual combination of embedded multiwebs on a fixed graph.
+
+First, traces can be compared without any numerical sampling.
+Use a finite presentation for the fundamental group of the
+surface and one generic determinant-one matrix per generator.
+Inverses are adjugates. Compute each trace in the polynomial
+ring modulo determinant-one equations and entries of the
+relator equations. For surfaces with boundary the group
+is free, so one only needs the determinant equations.
+For a general finite presentation use the universal
+representation ring itself. If instead one is comparing only
+values at complex points, one can pass to the radical ideal.
+These two conventions need not agree for an arbitrary group.
+For the universal convention Sikora's isomorphism
+\cite[Definition~3.2 and Theorem~3.7]{S} identifies the
+relations with skein relations. Indeed the split strands
+give the source and sink graphs of that algebra, divided by
+the factorials in the trace convention. Rational coefficients
+suffice for the universal calculation.
+
+Use normal remainders for a fixed Gr\"obner basis as
+coefficient vectors. Keeping the first linearly independent
+columns in order gives a unique linear expansion. Any local
+step may precede the final elimination, with identical
+result. A selected column cannot admit a descent as above,
+since it would be spanned by cheaper ones.
+
+Second, on a planar support with positive cilia there is a
+canonical \emph{nonnegative integral} output if one allows
+rules involving sums. Let $T_i$ now denote the full trace
+columns and $t_i=T_i(\mathrm{Id})$. These are positive
+integers by the coloring theorem. Take
+$M=\max_i t_i$ for reducing one input multiweb. Enumerate
+nonnegative integer vectors $u$ with $\sum_i t_i u_i\le M$.
+This set is finite. Group them by $\sum_i u_iT_i$, using the
+same exact comparison. Choose in each group the minimum of
+\[
+ \left(\sum_i t_i^2 u_i,\ u_1,\ldots,u_l\right)
+\]
+in lexicographic order, for the fixed list of $l$ multiwebs.
+Replace any nonminimal subsum by its chosen representative.
+Every move decreases the displayed order on the entire
+combination and preserves total identity weight. Any
+nonminimal total can itself be used as the subsum, so all
+terminal outputs agree. Moreover each remaining summand
+is indecomposable as a sum of two or more positive trace
+columns. Such a split would strictly decrease the sum of
+squares. Increasing $M$ handles any finite initial sum.
+This construction can be expensive. Its canonicity is
+relative to the fixed support and order, without claiming
+a universal positive isotopy basis.
+
+\section{Independent enumeration}
+The accompanying \texttt{polygonweb.py} chooses an actual
+matching on the cycle for every pigment and calculates
+the alternating signs directly. For cycle lengths $2,4,6,8,10$
+it tests ranks from one through $7,6,4,3,2$ respectively.
+Across 373,016 assignments it verifies 259,484 nonzero rows
+and the full set of required shifts in 10,454 distinct
+boundary size profiles.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{WebIntervals.factorial} and \texttt{WebIntervals.scale} prove the polynomial form of a binomial row. \texttt{WebIntervals.reduce}, \texttt{WebRank.replace} and \texttt{WebRank.unisolvent} prove interpolation and independence for these tensors given the row description and witnesses. \texttt{WebRank.replaceSquare} gives the positive square formula. \texttt{WebRank.switch} and \texttt{WebRank.balance} check steps of the equitable coloring argument. The tensor description, witness construction and global algorithms are proved in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon283.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} D.~C.~Douglas, R.~Kenyon and H.~Shi,
+\href{https://arxiv.org/pdf/2205.05139v1\#page=19}{Dimers, webs, and local systems}, arXiv:2205.05139v1, Sections~3 and 5.
+\bibitem{S} A.~S.~Sikora,
+\href{https://arxiv.org/pdf/math/9806016v2\#page=10}{$\SL_n$-character varieties as spaces of graphs}, Definition~3.2 and Theorem~3.7.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

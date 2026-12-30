@@ -1,0 +1,300 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\title{Sharp Tail Exponents for an Additive Random Poisson Model}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the dependence of a power-law homogenization error on a prescribed stretched-exponential probability tail. For smooth finite-range independent sign forcing of the Laplacian, the optimal supremal error exponent for a tail $\exp(-\eps^{-p})$, $0<p<d$, is $(d-p)\min\{1/2,2/d\}$. The endpoint is attained in this model for $d\ne4$; at $d=4$ a square-root logarithmic loss is necessary and sufficient in order. In one dimension the exponent $(1-p)/2$ also holds for general uniformly elliptic scalar operators with finite range of dependence. The proof combines an explicit binomial moderate-deviation certificate with a localized sign-alignment event and Green-function concentration. Finite Pascal-coefficient identities, weighted sign-sum concentration and finite entropy-change bounds have Lean formalizations; the probabilistic and PDE transfers are written proofs. This does not resolve higher-dimensional effective-ellipticity dependence for nonlinear operators.
+\end{abstract}
+
+\section{Scope}
+
+Armstrong and Smart \cite[Theorem 1.2]{AS} establish a quantitative homogenization estimate with probability tail $C\exp(-\eps^{-p})$ for $0<p<d$ and a positive algebraic error exponent. Their Question 7.1 asks whether the exponent can depend on the effective instead of the microscopic ellipticity ratio. The present paper does not answer that question in general. We examine a necessary dependence on $p$ even when both ellipticity ratios equal one, and obtain the sharp exponent for a particular additive forcing model. General linear coefficient-field estimates are treated by Armstrong and Lin \cite{AL}; our model and precise tail prescription are much more restricted.
+
+Fix $d\ge1$, $U=B_1(0)\subset\R^d$ (an interval for $d=1$), and a nonzero, nonnegative smooth function $\psi$ compactly supported in $B_{1/4}(0)$. Let $\xi_z$, $z\in\Z^d$, be independent uniform signs, and define
+\[
+ F(M,y)=-\operatorname{tr}M-\sum_{z\in\Z^d}\xi_z\psi(y-z).
+\]
+The supports are disjoint, so the forcing is bounded and smooth with uniformly bounded derivatives. The law is stationary under integer translations. Regions at distance at least one depend on disjoint sets of signs and are independent, so the field has range of dependence at most one. The microscopic ellipticity ratio equals one.
+
+Let $u_\eps$ solve
+\[
+ -\Delta u_\eps=\sum_z\xi_z\psi(x/\eps-z)\quad\text{in }U,
+ \qquad u_\eps=0\quad\text{on }\partial U.
+ \tag{1}
+\]
+The corresponding homogenized solution is zero, as is also proved below. Call an exponent $\alpha>0$ admissible at $p$ if for some finite $C$ and all sufficiently small $\eps$,
+\[
+ \Prob(\norm{u_\eps}> C\eps^\alpha)\le C\exp(-\eps^{-p}).
+ \tag{2}
+\]
+
+\begin{theorem}\label{thm:sharp}
+For the model (1) and $0<p<d$, the supremum of admissible exponents is
+\[
+ \alpha_*(d,p)=(d-p)\min\left\{\frac12,\frac2d\right\}.
+ \tag{3}
+\]
+For $d\ne4$, $\alpha_*(d,p)$ is admissible. For $d=4$,
+\[
+ \Prob\left(\norm{u_\eps}>
+ C\eps^{(4-p)/2}\sqrt{1+|\log\eps|}\right)
+ \le C\exp(-\eps^{-p});
+ \tag{4}
+\]
+the logarithmic factor is necessary in order: replacing the error scale in (4) by any $o(\eps^{(4-p)/2}\sqrt{1+|\log\eps|})$ cannot satisfy a bound of this tail form. In particular no admissible exponent can be independent of $p$ uniformly for all $0<p<d$, even in this model of ellipticity ratio one.
+\end{theorem}
+
+\section{Two lower obstructions}
+
+\begin{lemma}\label{lem:binomial}
+Let $X_1,\ldots,X_{2n}$ be independent uniform signs and let $0\le q\le n/2$ be an integer, with $n\ge1$. Then
+\[
+ \Prob\left(\sum_{i=1}^{2n}X_i=2q\right)
+ \ge \frac1{2n+1}\exp\left(-\frac{2q(q+1)}n\right).
+ \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Write $B_j=\binom{2n}{n+j}$. The recurrence
+\[
+ (n+j+1)B_{j+1}=(n-j)B_j
+\]
+gives the ratios. The central coefficient is maximal in the row, so
+$4^n=\sum_{k=0}^{2n}\binom{2n}k\le(2n+1)B_0$. For $0\le j<q$,
+\[
+ \begin{aligned}
+ \log(B_j/B_{j+1})
+ &=\log\left(\frac{n+j+1}{n-j}\right)\\
+ &\le\frac{2j+1}{n-j}\le\frac{4(j+1)}n,
+ \end{aligned}
+\]
+using $\log(1+x)\le x$ and $j+1\le n/2$. Sum from $j=0$ to $q-1$ and use $\sum_{j=0}^{q-1}4(j+1)=2q(q+1)$. Division by $4^n$ proves (5).
+\end{proof}
+
+Choose once and for all a smooth nonnegative test function $\varphi$ supported in $B_1$ and equal to one on $B_{1/2}$. Testing (1) and integrating by parts gives
+\[
+ \|\Delta\varphi\|_{L^1}\norm{u_\eps}
+ \ge\left|\sum_z\xi_z w_z\right|,
+ \quad
+ w_z=\int_U\varphi(x)\psi(x/\eps-z)\,dx.
+ \tag{6}
+\]
+All the weights are nonnegative, finitely many are nonzero, and $w_z=\eps^d\int\psi$ for bumps lying inside $B_{1/2}$.
+
+\begin{lemma}\label{lem:global}
+For every $0<\beta<d/2$, there are positive constants $c,C$ such that
+\[
+ \Prob(\norm{u_\eps}\ge c\eps^\beta)
+       \ge \tfrac12\exp(-C\eps^{-(d-2\beta)})
+\]
+for all sufficiently small $\eps$.
+\end{lemma}
+\begin{proof}
+Choose an even number $2n\asymp\eps^{-d}$ of the bumps wholly contained in $B_{1/2}$; lattice-point counting on a fixed interior cube gives such a choice. Put $q=\lceil n\eps^\beta\rceil$, so for small $\eps$, $q\le n/2$ and $q\asymp n\eps^\beta$. The event that the selected $2n$ signs sum to $2q$ has probability at least (5). Independently, the weighted sum of all the other signs is nonnegative with probability at least $1/2$, by its symmetry. On the intersection of these events (6) gives $\norm{u_\eps}\ge c\eps^d n\eps^\beta\ge c'\eps^\beta$. Finally $q(q+1)/n=O(\eps^{-(d-2\beta)})$, and $\log(2n+1)=O(|\log\eps|)$ is absorbed into the same power, since $d-2\beta>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+For every $0<\beta<2$, there are positive constants $c,C$ such that
+\[
+ \Prob(\norm{u_\eps}\ge c\eps^\beta)
+       \ge \exp(-C\eps^{-d+d\beta/2})
+\]
+for all sufficiently small $\eps$.
+\end{lemma}
+\begin{proof}
+Put $R=\eps^{\beta/2}$ and $\varphi_R(x)=\varphi(x/R)$. For small $\eps$, $R<1$ and $R/\eps$ tends to infinity. The number of bumps meeting the support of $\varphi_R$ is at most $C(R/\eps)^d$, by covering their centers with disjoint microscopic cubes. On the event that all such signs are positive, which has probability at least $\exp(-C(R/\eps)^d)$, the right side of (6) with $\varphi$ replaced by $\varphi_R$ is at least $cR^d$: at least $c(R/\eps)^d$ entire bumps lie inside $B_{R/2}$ where $\varphi_R=1$, and each contributes $\eps^d\int\psi$. On the left side $\|\Delta\varphi_R\|_1=R^{d-2}\|\Delta\varphi\|_1$. Therefore $\norm{u_\eps}\ge c'R^2$, giving the claimed probability and threshold.
+\end{proof}
+
+If $\alpha>(d-p)/2$, choose $\beta$ strictly between $(d-p)/2$ and $\min(\alpha,d/2)$. Lemma \ref{lem:global} contradicts (2), since $d-2\beta<p$ and $c\eps^\beta>C\eps^\alpha$ eventually. Similarly, if $\alpha>2(1-p/d)$, choose $\beta$ strictly between $2(1-p/d)$ and $\min(\alpha,2)$ and use Lemma \ref{lem:local}. Thus
+\[
+ \alpha\le \min\{(d-p)/2,\ 2(1-p/d)\}=\alpha_*(d,p).
+ \tag{7}
+\]
+The second obstruction comes from spatially concentrated rare events, and is the stronger one in dimensions greater than four.
+
+\section{Matching upper estimates}
+
+Let $G(x,y)$ be the nonnegative Dirichlet Green function for $-\Delta$ on the ball. The Green representation gives
+\[
+ u_\eps(x)=\sum_z\xi_z a_z(x),\qquad
+ a_z(x)=\int_U G(x,y)\psi(y/\eps-z)\,dy.
+ \tag{8}
+\]
+For $d\ge3$, $G(x,y)\le C|x-y|^{2-d}$; for $d=2$, $G(x,y)\le C(1+|\log|x-y||)$; for $d=1$ it is bounded. Also $\int_U|\nabla_x G(x,y)|\,dy\le C(d)$, uniformly in $x$. For completeness, the ball formula in dimensions $d\ge3$ is a constant times
+$|x-y|^{2-d}-|y|^{2-d}|x-y^*|^{2-d}$, where $y^*=y/|y|^2$ for $y\ne0$. The inequality
+\[
+ |y|^2|x-y^*|^2-|x-y|^2=(1-|x|^2)(1-|y|^2)\ge0
+\]
+bounds the gradient of each term by $C|x-y|^{1-d}$. The logarithmic formula in $d=2$ gives the same gradient bound; its numerator in the logarithmic ratio satisfies $|y||x-y^*|\le2$. The elementary one-dimensional Green function has bounded derivative. The stated gradient integral is finite by polar integration. These estimates, together with the uniform bound on the right side of (1), imply a deterministic Lipschitz constant for $u_\eps$ independent of $\eps$ and of the signs.
+
+The standard finite sign concentration inequality is
+\[
+ \Prob\left(\left|\sum_z\xi_z a_z\right|>t\right)
+ \le 2\exp\left(-\frac{t^2}{2\sum_z a_z^2}\right)
+ \tag{9}
+\]
+when the sum of squares is positive; if it is zero the sum vanishes. Indeed $\E e^{\lambda\sum\xi_z a_z}=\prod_z\cosh(\lambda a_z)\le\exp(\lambda^2\sum a_z^2/2)$, using $\cosh s\le e^{s^2/2}$. The latter follows by comparison of the power series terms $(2n)!\ge 2^n n!$. Apply exponential Markov with $\lambda=t/\sum a_z^2$ and use symmetry. See also \cite{Hoeffding}.
+
+For every bump, Cauchy--Schwarz and disjointness give
+\[
+ a_z(x)^2\le C\eps^d
+    \int_{U\cap\operatorname{supp}(\psi(\cdot/\eps-z))}
+                    G(x,y)^2\,dy.
+ \tag{10}
+\]
+When $d<4$, the above kernel estimates imply $\sup_x\int_U G(x,y)^2dy<\infty$. Consequently $\sum_z a_z(x)^2\le C\eps^d$, and (9) at threshold $A\eps^{(d-p)/2}$ gives a bound $2e^{-cA^2\eps^{-p}}$ uniformly in $x$.
+
+For $d\ge4$, split (8) into bumps whose centers $\eps z$ are within $2R$ of $x$ and the others, with $R\ge\eps$. By disjointness, bounded forcing and the Green estimate, the absolute near contribution is deterministically bounded by
+\[
+ C\int_{|x-y|\le3R}|x-y|^{2-d}\,dy\le CR^2 .
+\]
+All far bumps lie at distance at least $R$ from $x$. By (10) their sum of squared weights is at most
+\[
+ C\eps^d\int_R^2 r^{3-d}dr
+ \le
+ \begin{cases}
+ C\eps^4(1+|\log R|)&d=4,\\
+ C\eps^d R^{4-d}&d>4 .
+ \end{cases}
+ \tag{11}
+\]
+For $d>4$ take $R=\eps^{1-p/d}$ and threshold $A R^2$ for the far part. The exponent in (9) is at least
+\[
+ cA^2\,\frac{R^4}{\eps^dR^{4-d}}
+ =cA^2(R/\eps)^d=cA^2\eps^{-p}.
+\]
+The near part is of the claimed order. For $d=4$ take $R=\eps$ and threshold
+$A\eps^{(4-p)/2}\sqrt{1+|\log\eps|}$; (11) and (9) again give $2e^{-cA^2\eps^{-p}}$, and the near term $O(\eps^2)$ is smaller.
+
+To pass from one point to the supremum, take a net of the ball of mesh at most the claimed error scale, with cardinality bounded by a fixed polynomial in $\eps^{-1}$. The deterministic Lipschitz bound controls the error between each point and its nearest net point. Use a union bound and choose $A$ large enough that $cA^2>2$. The polynomial is absorbed into the exponential for small $\eps$, proving (2) at the endpoint for $d\ne4$, and (4) for $d=4$. In the latter case every smaller exponent is admissible. Together with (7) this establishes the supremal power and all upper estimates in Theorem \ref{thm:sharp}. We next prove the matching logarithmic lower bound.
+
+The estimates show convergence to zero in probability. For arbitrary deterministic boundary and source data, linear superposition expresses the difference from the solution with operator $-\operatorname{tr}M$ as exactly (1). Thus the effective operator for this additive model is $-\operatorname{tr}M$; equivalently this follows from the uniqueness of the homogenized limit in \cite{AS}.
+
+\section{Necessity of the logarithmic scale in dimension four}
+
+Let $d=4$ and fix $0<p<4$. Put $R=\eps^{1-p/4}$, and choose $r_0\in(0,1/4)$ fixed. Consider the set $J$ of bumps whose centers obey $R\le|\eps z|\le r_0$. At the center $x=0$, the Dirichlet Green function equals a positive constant times $|y|^{-2}-1$. Hence for $z\in J$, since $R/\eps\to\infty$,
+\[
+ c\eps^4|\eps z|^{-2}\le a_z(0)\le C\eps^4|\eps z|^{-2}.
+\]
+For each disjoint dyadic annulus $r\le|\eps z|<2r$ inside $[R,r_0]$, the number of its lattice centers is at least $c(r/\eps)^4$ (inscribe a cube of side comparable to $r$ in the annulus; for small $\eps$ this is large compared with the lattice spacing). Thus each such annulus contributes at least $c\eps^4$ to the sum of squared weights. There are order $\log(1/R)$ such annuli. Conversely (10)--(11) give the corresponding upper bound. In particular
+\[
+ V:=\sum_{z\in J}a_z(0)^2\ge c\eps^4\log(1/R).
+ \tag{13}
+\]
+The sum of squared weights over all bumps is at most $C\eps^4(1+|\log\eps|)$: for the far bumps use (11) with $R=\eps$; each of the bounded number of near bumps has weight at most $C\eps^2$ by integrating the Green bound.
+
+Let $L=1+|\log\eps|$ and take $T=b\eps^{(4-p)/2}\sqrt L$, with a fixed positive $b$ to be chosen small. We compare the original fair-sign law $\Prob$ on the finitely many relevant signs with the product law $\mathbb Q$ that keeps signs outside $J$ fair and gives each $\xi_z$, $z\in J$, mean
+\[
+ \theta_z=\frac{2T\,a_z(0)}{V}.
+\]
+All these biases are nonnegative and at most $C T/(R^2\log(1/R))=O(b/\sqrt L)$, hence less than $1/2$ for small $\eps$. The expectation under $\mathbb Q$ of $u_\eps(0)$ is exactly $2T$. Its variance is at most the original sum of squares, $C\eps^4L$. Since $\eps^4L/T^2=b^{-2}\eps^p$ tends to zero, Chebyshev gives $\mathbb Q(A)\ge1/2$ for the event $A=\{u_\eps(0)\ge T\}$ for small $\eps$.
+
+Relative entropy is additive for these finite product laws (expand the logarithm of the product density ratio and take expectation). The contribution of a biased sign of mean $\theta$ relative to a fair sign is
+\[
+ \tfrac12(1+\theta)\log(1+\theta)+
+ \tfrac12(1-\theta)\log(1-\theta)\le\theta^2,
+\]
+by $\log x\le x-1$ for positive $x$. Therefore
+\[
+ D(\mathbb Q\Vert\Prob)
+ \le\sum_{z\in J}\theta_z^2=\frac{4T^2}{V}
+ \le C_p b^2\eps^{-p}.
+ \tag{14}
+\]
+For clarity, for any event with $q=\mathbb Q(A)$ and $s=\Prob(A)$, the entropy is bounded below by
+$q\log(q/s)+(1-q)\log((1-q)/(1-s))$. This follows by splitting the entropy into the binary term and the two nonnegative conditional entropies. Nonnegativity follows from the same logarithmic inequality applied to each probability ratio. Since $q\log q+(1-q)\log(1-q)\ge-\log2$ and $-(1-q)\log(1-s)\ge0$, one has
+$D+\log2\ge q\log(1/s)$. Thus if $q\ge1/2$,
+\[
+ \Prob(A)\ge\exp(-2D-2\log2).
+\]
+Endpoint cases of the binary formula follow by continuity; the product laws here have identical finite support.
+
+Choose $b>0$ small enough that $2C_pb^2<1/4$. For small $\eps$, (14) implies
+\[
+ \Prob(\norm{u_\eps}\ge b\eps^{(4-p)/2}\sqrt L)
+ \ge \exp(-\tfrac12\eps^{-p}).
+\]
+Any threshold $C\,o(\eps^{(4-p)/2}\sqrt L)$ is eventually strictly smaller than the displayed threshold, and $C e^{-\eps^{-p}}$ is eventually strictly smaller than this probability. Thus no bound of the form (4) with a smaller-order scale is possible. In particular the pure power endpoint $\alpha=(4-p)/2$ is not admissible. This proves the remaining assertion of Theorem \ref{thm:sharp}.
+
+\section{One-dimensional general scalar operators}
+
+\begin{theorem}\label{thm:one}
+Let $I$ be a bounded interval. Let $F(m,y,\omega)$ be continuous, stationary under integer translations, with range of dependence at most one, bounded at $m=0$, and uniformly decreasing in the scalar variable $m$ with ellipticity constants $1,\Lambda$:
+\[
+ h\le F(m,y,\omega)-F(m+h,y,\omega)\le\Lambda h
+ \qquad(h\ge0).
+\]
+Let $f$ be Lipschitz on $\bar I$ and prescribe fixed endpoint values. Write $u_\eps$ for the solution of $F(u_\eps'',x/\eps,\omega)=f(x)$ with these data and $u$ for its homogenized solution. For every $0<p<1$ there is a constant $C$ such that
+\[
+ \Prob(\norm{u_\eps-u}>C\eps^{(1-p)/2})
+ \le C\exp(-\eps^{-p}).
+ \tag{12}
+\]
+In view of Theorem \ref{thm:sharp} for $d=1$, the exponent cannot be improved uniformly over this class.
+\end{theorem}
+\begin{proof}
+Let $a(y,t,\omega)$ be the unique real solution of $F(a,y,\omega)=t$. The lower ellipticity bound makes $a$ Lipschitz in $t$ with constant one, and it is uniformly bounded when $t$ is bounded. Its mean over a cell is
+\[
+ \bar a(t)=\int_0^1\E a(y,t,\cdot)\,dy.
+\]
+We use the deterministic function $u$ with $u''=\bar a(f)$ and the given endpoints; the estimates below prove it is the homogenized limit. The inverse of $\bar a$ is well defined, since the two ellipticity inequalities imply that $a$ and its cell mean are strictly decreasing with slope bounds in magnitude between $1/\Lambda$ and one.
+
+Divide $I$ into full intervals $[\eps j,\eps(j+1)]$ and at most two partial end intervals. In each full interval replace $f(x)$ by $t_j=f(\eps j)$. The primitive error summed over the interval is $O(\eps)$, using the Lipschitz bounds on $f,a,\bar a$. Set
+\[
+ Y_j=\int_{\eps j}^{\eps(j+1)}
+       \bigl(a(x/\eps,t_j,\omega)-\bar a(t_j)\bigr)\,dx.
+\]
+By integer stationarity $\E Y_j=0$; also $|Y_j|\le C\eps$. In each of the three classes of indices modulo three, the variables are mutually independent by finite range of dependence (an interval is at microscopic distance at least two from all other intervals of its class). For each partial sum and each class, the sum of squared bounds is at most $C\eps$. The elementary bounded-variable exponential inequality, or Hoeffding's inequality \cite{Hoeffding}, bounds the two-sided tail at threshold $A\eps^{(1-p)/2}$ by $2e^{-cA^2\eps^{-p}}$. To see the elementary version, a mean-zero random variable with $|Y|\le b$ satisfies $\E e^{\lambda Y}\le\cosh(\lambda b)$ by convexity on $[-b,b]$; multiply over independent variables and argue as for (9).
+
+There are only $O(\eps^{-1})$ possible endpoints of partial sums and three classes. A union bound and larger $A$ therefore show that all partial sums are $O(\eps^{(1-p)/2})$ outside an event of probability at most $C e^{-\eps^{-p}}$. Between endpoints and on the partial end intervals, the primitive changes by at most $C\eps$. Thus the primitive
+\[
+ W(x)=\int_{\inf I}^x
+        \bigl(a(t/\eps,f(t),\omega)-\bar a(f(t))\bigr)\,dt
+\]
+has uniform bound $C\eps^{(1-p)/2}$ on that event. Writing $v=u_\eps-u$, we have $v'=W-c$ where $c=|I|^{-1}\int_I W$, because $v$ has zero endpoint values. Consequently $\norm v\le2|I|\norm W$. This proves (12) and the claimed homogenized limit. The argument uses only elementary one-dimensional integration after inversion of the operator.
+\end{proof}
+
+\section{Formal verification and limitations}
+The fresh Lean 4.33.0 package reuses the preceding finite Pascal-coefficient modules \texttt{WalkAtoms.lean} and \texttt{WalkInverse.lean} (included as dependencies). \texttt{HomogenizationBinomial.lean} proves positivity of Pascal coefficients, the actual central coefficient bound $2^n\le(n+1)\binom{n}{\lfloor n/2\rfloor}$, and the exact offset ratio \texttt{offset\_ratio}. \texttt{HomogenizationLog.lean} lifts these integer identities to an explicit generic ordered-field \texttt{LogData} interface, requiring the standard log multiplication, monotonicity and log-ratio inequality. The endpoint \texttt{finite\_moderate\_lower} proves
+\[
+ 0\le n(\log P+\log(2n+1))+2q(q+1)
+\]
+for the actual normalized Pascal coefficient $P=\binom{2n}{n+q}/2^{2n}$, with $n>0$ and $2q\le n$.
+
+\texttt{HomogenizationSigns.lean} defines the actual finite list of all $2^m$ weighted sign sums, proves its cardinality, the exponential sum factor bound, and the actual tail count inequality. With an explicit generic \texttt{ExpData} interface (positive exponential, additivity-to-multiplication, monotonicity, and the standard cosh bound), \texttt{finite\_hoeffding} proves the optimized one-sided finite tail inequality for the normalized count, with $\lambda\sum a_j^2=T$. Local strict Lean compilation and axiom reports use standard axioms only.
+
+\texttt{HomogenizationEntropy.lean} formalizes actual finite-list relative entropy, Gibbs nonnegativity, finite product-chain entropy, the normalized Bernoulli tilt with \texttt{tilt\_entropy} bounding $D$ by $\sum\theta_z^2$, and \texttt{finite\_event\_transfer} bounding $-\log\Prob(A)$ by $2(D+\log 2)$ when $\mathbb Q(A)\ge1/2$. Its explicit ordered-field logarithm tangent interface uses the standard named real identities as written inputs.
+
+The named real logarithm and exponential, actual probability-space realization, independence of spatial sign variables or general one-dimensional block integrals, Green representation and gradient estimates, lattice-point counting, smooth PDE integration by parts, the Green-to-finite-tilt instantiation and Chebyshev step at the critical dimension, and the real asymptotic scaling and union bounds are written proofs rather than kernel-checked analytic or measure-theoretic results. The formalization does not include the original higher-dimensional nonlinear effective-ellipticity induction. Standard concentration mechanisms and Green estimates are credited as such; no historical priority for those tools or a solution of Question 7.1 is claimed.
+
+
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{AS} S. N. Armstrong and C. K. Smart, \emph{Quantitative stochastic homogenization of elliptic equations in nondivergence form}, Arch. Ration. Mech. Anal. 214 (2014), 867--911, arXiv:1306.5340.
+\bibitem{AL} S. Armstrong and J. Lin, \emph{Optimal quantitative estimates in stochastic homogenization for elliptic equations in nondivergence form}, arXiv:1602.03813.
+\bibitem{Hoeffding} W. Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. 58 (1963), 13--30.
+\end{thebibliography}
+
+\end{document}
+

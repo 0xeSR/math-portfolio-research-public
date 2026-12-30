@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Uniqueness and a sharp entropy gap for lozenge tilings},
+pdfsubject={Kenyon research questions, no. 41}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Uniqueness and a sharp\\entropy gap for lozenge tilings}\\[0.4em]
+\large Kenyon research questions, no. 41}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The translation-invariant lozenge measure of maximal entropy is unique. The entropy deficit at slope $p$ is at least $3H/2$ times the squared distance from the symmetric slope, where $H$ is the maximal entropy. The coefficient is sharp.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kenyon, Okounkov and Sheffield~\cite{L,KOS}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Uniqueness of the maximum-entropy measure for lozenge tilings~\cite{QuestionSource}.
+
+The slope formula \cite{L} puts the maximum at the symmetric slope. Uniform resampling shows that every maximizing ergodic component is Gibbs. At this interior slope the uniqueness theorem in \cite[Theorem 2.1]{KOS} identifies each component with the same law, hence with the torus limit $\nu$ of \cite{LW}. The inequality below additionally controls the spread of component slopes of near maximizers.
+
+\section{The lozenge case and a sharp quadratic estimate}
+
+Let $p$ be the vector of the three lozenge densities, $u=(1/3,1/3,1/3)$ and $\mathcal H(p)$ the maximal entropy per fundamental cell at slope $p$. Write $H=\mathcal H(u)$. Then
+\[
+H-\mathcal H(p)\ \ge\ \frac{3H}{2}\|p-u\|_2^2.
+\]
+The coefficient is best possible. Each frozen vertex has zero entropy and squared distance $2/3$. In particular, for an invariant measure of entropy at least $H-\eta$, the distribution of its ergodic-component slopes $P$ satisfies $\mathbb E\|P-u\|^2\le 2\eta/(3H)$ by the entropy decomposition. This quantifies the slope part of \href{https://arxiv.org/pdf/math-ph/0311005\#page=6}{the uniqueness argument}.
+
+\textbf{Proof.} By \href{https://arxiv.org/pdf/0910.3129\#page=36}{Kenyon, Lectures on Dimers, Theorem 8}, $\mathcal H(p)=\sum_i h(p_i)$, with $h(t)=\Lambda(\pi t)/\pi$, $\Lambda(x)=-\int_0^x\log(2\sin v)\,dv$. The summand is continuous on the closed interval, is antisymmetric under $t\mapsto1-t$, and vanishes at zero. Put $g(t)=h(t)+(3H/2)(t-1/3)^2$. On the boundary $\sum_i g(p_i)\le H$ by antisymmetry and $\|p-u\|^2\le2/3$. At an interior maximum, $g'$ takes the same value at the three coordinates. Since $g''(t)=-\pi\cot(\pi t)+3H$ is strictly increasing, Rolle's theorem forces two coordinates to coincide.
+
+Write $F(x)=H-2g(x)-g(1-2x)$ for $0\le x\le1/2$. Then $F(0)=F(1/3)=F'(1/3)=0$, and
+\[
+F'(x)=-2\log(2\cos(\pi x))-18H(x-1/3).
+\]
+This derivative is strictly convex since $F''(x)=2\pi\tan(\pi x)-18H$ is strictly increasing. If $0<x<1/3$ and $F(x)\le0$, the mean value theorem supplies points $a<x<b<1/3$ with $F'(a)\le0\le F'(b)$, contradicting strict convexity between $a$ and $1/3$. If $1/3<x<1/2$ and $F(x)\le0$, Rolle gives a zero of $F'$ before $1/3$ and the mean value theorem a nonpositive derivative after it, again a contradiction. The endpoint $1/2$ is a boundary slope.
+
+Lean proves the inequality for all slopes and the optimality of its coefficient from the one-variable data in \textbf{EntropyStability.Data}. One may extend $h$ continuously by zero off $[0,1]$. The entropy interpretation and ergodic decomposition are external.
+
+
+In particular the slope attaining maximal entropy is the center. An invariant maximizing measure is Gibbs by resampling boxes. Indeed a failure of uniformity gives a strict conditional entropy deficit already given some fixed finite collar, by approximation from increasing collars. Resample on a periodic collection of disjoint boxes separated by these collars, preserving the exterior and using independent uniform fillings. The chain rule bounds the old conditional entropy by the sum of the collar-conditioned entropies, while the new one equals the sum of the expected log filling counts. Boundary boxes have negligible density. Randomize the offset to obtain an invariant law with strictly higher entropy, a contradiction. Thus the interior-slope Gibbs uniqueness in \cite{KOS} identifies each maximizing ergodic component, giving uniqueness among invariant measures as asked in \cite{LW}.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{EntropyStability.bound} and \texttt{EntropyStability.optimal} prove the bound and sharpness under the displayed one-variable hypotheses. \texttt{LozengeSimplex.maximum} checks the simplex reduction. The interpretation in terms of entropy and the Gibbs theorem are external.\par}
+
+The accompanying \texttt{Kenyon041.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{LW} Richard Kenyon, \href{https://arxiv.org/pdf/math/0105054}{\emph{Local statistics of lattice dimers}}.
+\bibitem{L} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129}{\emph{Lectures on Dimers}}.
+\bibitem{KOS} R. Kenyon, A. Okounkov and S. Sheffield, \emph{Dimers and amoebae}, \href{https://arxiv.org/abs/math-ph/0311005}{arXiv:math-ph/0311005}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math/0105054v1\#page=6}{Local statistics of lattice dimers, Conjecture on uniqueness of the measure $\nu$}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

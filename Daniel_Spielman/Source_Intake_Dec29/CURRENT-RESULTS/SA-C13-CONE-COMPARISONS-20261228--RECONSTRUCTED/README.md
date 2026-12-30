@@ -1,0 +1,13 @@
+# SA-C13-CONE-COMPARISONS — reconstructed and replayed consolidation
+
+One historical source row; no new separate count. Reconstructs the missing late combined package using byte-exact original literal 21-module and positive-angle 12-module archives (two shared source files byte-identical) plus one newly verified comparison module. The historical proof files and SHA receipts are intact and checked. The late combined package itself is not claimed byte-identical.
+
+Primary: Spielman–Teng Conjecture 13, pp48–49, https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf#page=49. Distinguish:
+* First printed clause is false in arbitrarily large square dimensions with strictly positive Gaussian noise, solid positive-angle orthants and actual nonzero interior and boundary witnesses.
+* Second printed clause is false with an actual zero ambient-angle proper face and nonzero hit. Literal positive-angle apex-inclusive observation also holds for the all-negative matrix box; that observation is mathematical here.
+* Repaired positive-angle unit-input and nonzero normalized output-direction statements have quantitative verified Gaussian bounds of different shapes; the latter is [256m(m+1)(n+1)+mn] sqrt(ε/σ) for centered perturbation of Frobenius-normalized a, 0<σ≤1.
+* NEW RECONSTRUCTED COMPARISON: C13Repair.unnormalized_subset_angular and C13Repair.unnormalized_nonzero_measure_zero compare the whole unscaled condition with any arbitrarily narrow normalized layer under homogeneous input, nonzero witness and positive-angle closed target, making clear why the latter proof is not a proof of the apex-inclusive printed second. The source-specific scope is unchanged, no novelty or additional tally is claimed from this comparison.
+
+Combined exact 31 archived files + comparison = 32 modules. Historical full closure logs and hashes under provenance; current isolated positive and literal closure replays plus the direct comparison replay in fresh-logs. Overlap sources and checked proof modules reused only within this fresh rebuild. Pinned Lean v4.29.0-rc4, commit 95583d74bd14ff8cc2b789347d15dfdad1259f97; Mathlib 294b7c26a7cac74c34b43ddace82c85ebff331b1. No .olean distributed, replay script rebuilds the complete dependency order.
+
+Manuscript A4 Latin Modern four pages, author Sai Suhas Rangineeni, AI disclosure, final PDF rendered and visually inspected cleanly, no external submission. Primary and prior literature scope preserved. The canonical endpoints are SmoothedGaussian.ConeBoundary.no_uniform_nonzero_tail, orthant_gaussian_angle_pos, face_gaussian_angle_zero, no_second_at_actual_angle, C13Repair.unit_frontier_gaussian, angular_frontier_gaussian, and the two new source comparison theorems above.

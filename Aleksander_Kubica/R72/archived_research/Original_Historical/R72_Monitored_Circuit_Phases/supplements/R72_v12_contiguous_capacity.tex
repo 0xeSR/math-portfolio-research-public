@@ -1,0 +1,79 @@
+\subsection{Exact capacity for low-boundary terminal erasures}
+\label{sec:v12-low-boundary-erasure}
+The cost of a known erased interval can be strictly smaller than its physical Hilbert-space dimension: macroscopic low-boundary regions have posterior spectral support at the stationary entropy density. The preceding adaptive stopping and terminal erasure framework can exploit this support. The resulting rate law has a matching converse.
+
+\begin{theorem}[Low-boundary erasure capacity]
+\label{thm:v12-low-boundary-capacity}
+Consider the ordinary monitored Haar ring and a diverging upper horizon $T_*(L)=o(L)$. Let $k_L\geq1$ with $k_L=o(L)$ and fix $\delta\geq0$. Require one passive encoder, together with terminal decoding using the actual stopped record and erased set, to have vanishing diamond error uniformly over all causal classical stopping rules $0\leq\tau\leq T_*$ and all stopped-record-adaptive erasures of at most $\delta L$ sites forming a union of at most $k_L$ cyclic intervals. Then the supremum rate, in bits per physical site, is exactly
+\[
+                 C_{\rm low\text{-}boundary}(\delta)
+                  =(1-2\delta)_+ h_\infty .
+\]
+The stop is causal, not retrospective, and the erasure occurs only at the stopped terminal time. The zero-rate conclusion is included when $h_\infty=0$ or $\delta\geq1/2$.
+\end{theorem}
+
+\begin{proof}
+We first establish the local spectral support estimate for the actual physical output. Let $\Sigma_{t,y}$ be its mixed-input normalized posterior. Fix $\epsilon>0$, and choose a sufficiently large fixed even $m$ with $h_m\leq h_\infty+\epsilon/8$. At any $t\geq m$, forgetting the entire earlier record leaves exactly $\pi$ at time $t-m$, by unitality of the averaged prefix. More precisely, conditional expectation of the fine $\Sigma_{t,y}$ given the last $m$ full-record labels equals the output posterior of the genuine $m$-layer instrument from $\pi$: in the unnormalized Kraus sum the earlier prefix maps $\pi$ to itself, with the last labels fixed. Thus this identity includes the actual Born densities without any independence assumption on fine trajectories.
+
+Within these last $m$ layers, forget seam-crossing Haar controls and their immediate monitor outcomes as in the coarse-product argument. Pair replacement gives independent product output blocks, and the fine output posterior is a conditional refinement of this coarse product. The average output entropy penalty per forgotten gate group is at most $6\log_2d$, just as for the input reference: with retained earlier data $P$, forgotten control/outcomes $W$, and retained future labels $F$, the penalty is $I(Q_{\rm final}:W\mid PF)\leq I(Q_{\rm final}F:W\mid P)\leq I(Q_{\rm after}:W\mid P)$; the local unitary Holevo contribution is at most $2\log_2(d^2)$ and the two site outcomes cost at most $2\log_2d$. Consequently the mean coarse output entropy of an even block of width $\ell$ differs per site from $h_m$ by at most $6m\log_2d/\ell$, by comparing a large ring tiled with those blocks. Choose a fixed even $\ell$ sufficiently large that this cost is below $\epsilon/8$.
+
+For $0<\delta<1/2$, partition the ring into even grid blocks of width $b_L\asymp\sqrt{L/k_L}$ (one remainder allowed). Then $b_L\to\infty$, $b_L=o(L)$ and $k_Lb_L=o(L)$. Any allowed erased set is contained in a union of grid blocks of size at most $\delta L+2k_Lb_L+O(b_L)$. Pad to a common number $\lceil\delta L/b_L\rceil+2k_L+O(1)$ of grid blocks. This gives a fixed family $\mathcal C_L$ of candidate covers, all of size $\delta L+o(L)$, with $|\mathcal C_L|\leq2^{O(L/b_L)}=\exp(o(L))$. Split every grid block into the above microblocks of width $\ell$, with total remainder width $O(L\ell/b_L)=o(L)$. The coarse output marginal of every cover $C\in\mathcal C_L$ is a product of independent microblock states. The expected spectral surprisal of this product is at most $(h_\infty+\epsilon/4)|C|$ eventually, adjusting the fixed slack constants if needed.
+
+Sampling one eigenvalue by spectral mass per coarse microblock, its negative base-two logarithm has a uniform exponential tail after division by $\ell$, by the dimension bound $d^\ell$. The independent-block Chernoff argument therefore bounds coarse mass below $2^{-(h_\infty+\epsilon/2)|C|}$ by $\exp(-c_\epsilon L)$ uniformly over these macroscopic covers. Concavity of $\operatorname{Tr}\min(\rho,aI)$ transfers the bound to actual fine mass below $a=2^{-(h_\infty+\epsilon)|C|}$, with additional error $2^{-\epsilon|C|/2}$. Thus, uniformly over $t\geq m$ and $C\in\mathcal C_L$,
+\[
+ \mathbb E_q\operatorname{Tr}\big[\Sigma_{t,y,C}
+       1_{\Sigma_{t,y,C}<2^{-(h_\infty+\epsilon)|C|}}\big]
+ \leq C_\epsilon e^{-c_\epsilon L}.
+ \tag{L1}
+\]
+The same argument gives expected entropy at most $(h_\infty+o(1))|C|$ for any deterministic macroscopic contiguous interval, by arbitrary fixed entropy slack. At any fixed early $t<m$, use the actual $t$-layer coarse product directly to obtain (L1) with $h_t$ in place of $h_\infty$ and possibly $t$-dependent constants.
+
+For the early finite times we will also use the actual global high-eigenmass cutoff at density $h_t$. Here is a direct proof. For $0<p<1$, persistent separators give exact conditional product posterior over their random spatial segments. Sample an eigenvalue per segment by spectral mass, independently conditional on the complete record, and assign its surprisal divided by segment length to each site in that segment. The sum is the global spectral surprisal. Truncate each site's share at a fixed cap $M$, and set it to zero unless persistent cuts on both sides occur within a fixed radius $R$. The probability of missing a cut is at most $2\exp(-cR p^{2t})$, and the conditional expected share is bounded by $\log_2d$. The cap loss is uniformly small because for segment length $n$ the spectral-mass surprisal satisfies $\Pr(W/n>u)\leq2^{-n(u-\log_2d)}$ for $u\geq\log_2d$. Choose fixed $R,M$ to make both losses below $\epsilon/4$. The truncated variables are bounded local functions of the finite causal neighborhoods and independent spectral seeds attached to left segment boundaries. Disjoint backward causal neighborhoods have independent record marginals (sum nonancestor operations by trace preservation). Color the ring into finitely many such classes and apply Hoeffding; using $h_{L,t}\to h_t$ shows global mass above $2^{-(h_t-\epsilon)L}$ is at most $C_t e^{-c_t L}$. At $t=0$ or $p=0$ the spectrum from $\pi$ is elementary. If $p=1$ then $h_\infty=0$ and only the converse is needed.
+
+\emph{Achievability.}
+Assume $h_\infty>0$, fix $0<\delta<1/2$ and $r<(1-2\delta)h_\infty$. Choose $r<r_0<(1-2\delta)h_\infty$ and $\epsilon>0$ sufficiently small that
+\[
+ r_0+2\delta(h_\infty+\epsilon)<h_\infty-\epsilon.
+\]
+The same strict inequality with $h_t$ in place of $h_\infty$ holds for every $h_t\geq h_\infty$. Cover size $|C|=\delta L+o(L)$ preserves the strict slack. Let $K=\lfloor2^{rL}\rfloor$, $K_0=\lfloor2^{r_0L}\rfloor$.
+
+For each of the finitely many early prefixes $t<m$, use the spectral projector $P_{t,y}=1_{\Sigma_{t,y}\leq2^{-(h_t-\epsilon)L}}$ and good branch $M_{t,y}^g=P_{t,y}M_{t,y}$. Its common input bad operator upon summing the finite times has trace divided by $D=d^L$ tending to zero by the preceding finite-time cutoff. For all late prefixes $m\leq t\leq T_*$, use the positive matrix martingale truncation of Section~\ref{sec:v11-stopping-robustness}, from the terminal cutoff $\lambda=2^{-(h_\infty-\epsilon)L}$. This gives good branch $M_{t,y}^g$ of normalized covariance operator norm at most $\lambda$ and prefix difference Gram at most $Dq_tB_t$. Over any stopping rule, restricted to its late-stop event, the integrated bad Gram is bounded by $D\mathbb E B_\tau=D\mathbb E B_{T_*}$ because $B_t$ is positive. Thus there is one common input bad operator $B_{\rm pre}$ for all stopping rules, of trace divided by $D$ tending to zero and norm at most $m+1$.
+
+For each prefix and cover $C$, let $Q_{t,y,C}$ be the physical projection onto the actual original reduced posterior $\Sigma_{t,y,C}$ eigenvalues at least $2^{-(u_t+\epsilon)|C|}$, tensored with identity off $C$, where $u_t=h_t$ for $t<m$ and $u_t=h_\infty$ otherwise. On $C$ its rank is at most $2^{(u_t+\epsilon)|C|}$. The doubly good branch is $Q_{t,y,C}M_{t,y}^g$. Its normalized output covariance has operator norm at most $2^{-(u_t-\epsilon)L}$, trace at most one, and erased support rank at most $2^{(u_t+\epsilon)|C|}$. In the Gaussian intermediate code of dimension $K_0$, the same Wick estimate as in the terminal erasure proof, now using the erased support dimension rather than the full site Hilbert space, bounds the expected decoupling trace error by
+\[
+      \sqrt{K_0}\,2^{(u_t+\epsilon)|C|}\,2^{-(u_t-\epsilon)L/2}.
+\]
+It is exponentially small uniformly over all prefixes and covers by the strict rate slack. The number $(T_*+1)|\mathcal C_L|=\exp(o(L))$ permits summing these expected errors directly. The same good-Gram and second independent Haar compression net bounds of the terminal erasure proof yield a single Gaussian encoder matrix $G$ and compression isometry $U$ for which the integral, over the hypothetical full mixed-input record, of the maximum compressed decoder-error operator norm over $(t,C)$ tends to zero. Indeed the Gram covariance bounds are uniform with $K_0 2^{-(h_\infty-\epsilon)L}\to0$, and the additional $\exp(o(L))$ candidates are negligible in the Gaussian and sphere concentration tails. The local decoder depends only on its prefix and the cover.
+
+The extra local projection need not commute with the martingale contraction. Use the original (not already good) branch to define the common operator
+\[
+ B_{\rm loc}=\sum_{t=0}^{T_*}\sum_{C\in\mathcal C_L}
+          \int M_{t,y}^\dagger(I-Q_{t,y,C})M_{t,y}\,d\nu_t .
+\]
+Every term is bounded by $I$, and its trace divided by $D$ is exponentially small uniformly in late $t$ by (L1), and in each early $t$ by the finite-time analogue. Hence $\|B_{\rm loc}\|\leq\exp(o(L))$ and $\operatorname{Tr}B_{\rm loc}/D=o(1)$ by the candidate count. In any actual stopping policy and cover selection,
+\[
+ M_{t,y}-Q_{t,y,C}M_{t,y}^g
+    =(I-Q_{t,y,C})M_{t,y}
+       +Q_{t,y,C}(M_{t,y}-M_{t,y}^g).
+\]
+The integrated squared difference Gram is therefore bounded by $2B_{\rm loc}+2B_{\rm pre}$, common to all policies. The ideal total good mass is also $1-o(1)$ uniformly: the original-to-good trace deficit is controlled by the early bad mass and late martingale mass; the extra projection loss is at most twice the original local-projection loss plus twice the prefix squared difference, using the corresponding vector inequality and integrating. This argument does not assume that the noncommuting good covariance is below the original covariance in matrix order.
+
+With $Z=GU$ the marginal final Gaussian matrix, compress the common combined bad operator $B=2B_{\rm loc}+2B_{\rm pre}$. It has norm at most $N_L=\exp(o(L))$ and $\operatorname{Tr}B/D=o(1)$. Apply the Gaussian quadratic-form/net estimate to $B/N_L\leq I$ with deviation $(K/D)^{1/4}$ and multiply back; the bound is
+\[
+ \|Z^\dagger BZ\|\leq2\operatorname{Tr}B/D+2N_L(K/D)^{1/4}=o(1).
+\]
+The polar correction $V=Z(Z^\dagger Z)^{-1/2}$ has $\|V-Z\|=o(1)$. As in the earlier terminal theorem, choose one deterministic pair satisfying the integrated maximum decoder-error, bad-operator and polar bounds simultaneously. The mixed-input stopped record law is the pushforward of the full-horizon law for every causal policy; thus the maximum bound dominates every realized $(t,C)$ choice. The common bad comparison and normalized ideal environment yield vanishing diamond error by the same branch-vector Cauchy--Schwarz argument, uniformly with arbitrary reference. The decoder voluntarily discards the selected covering grid union, then uses its decoder. Consequently all allowed erasure sets, including record-adaptive ones smaller than their covers, are correctable. This proves achievability of every strict rate. At $\delta=0$ the earlier stopping theorem without erasure suffices.
+
+\emph{Converse.}
+It suffices to choose deterministic stop $T_*$ and two deterministic adjacent disjoint contiguous erased intervals $A,B$ of size $\lfloor\delta L\rfloor$ each when $0<\delta<1/2$, with remaining contiguous $C$. For $\delta\geq1/2$ choose the two half-rings so $C$ is empty; for $\delta=0$ use empty $A,B$. Allow even an arbitrary CPTP encoder of a $K$-dimensional system, purified by environment $E$, with input maximally entangled with reference $R$. The conditional full-record state on $RABCE$ is pure. Reliability after erasure $A$ and coherent-information data processing give
+\[
+ \mathbb E_{\rm enc}[S(BC)-S(AE)]\geq\log_2K-o(L),
+\]
+and reliability after erasure $B$ gives the analogous $S(AC)-S(BE)$ bound. Indeed conditional entropy continuity at the decoded maximally entangled target yields an error $o(\log K)+o(1)$, and the pre-decoding coherent information is bounded above by $L\log_2d$, first implying $\log K=O(L)$. Both expectations use the same encoded pre-erasure record law. Sum and use subadditivity together with weak monotonicity $S(E|A)+S(E|B)\geq0$ to obtain
+\[
+                     \log_2K\leq\mathbb E_{\rm enc}S(C)+o(L).
+\]
+For arbitrary fixed encoded input density $\rho$, the expected conditional output marginal entropy is invariant under precomposition by any product of pair unitaries on the first matching: right multiplication of those independent Haar gates is a measure-preserving change of their recorded controls, with the physical outputs unchanged in law. Averaging these pair twirls maps $\rho$ to $\pi$. The expected branch entropy is concave in input, by concavity of each entropy perspective, so $\mathbb E_{\rm enc}S(C)\leq\mathbb E_\pi S(C)$. The fixed-last-window marginal bound above gives $\mathbb E_\pi S(C)\leq(h_\infty+o(1))|C|$ for macroscopic contiguous $C$ (also holds for the full ring); when $C$ is empty its entropy is zero. This proves the matching upper rate $(1-2\delta)_+h_\infty$, including zero for $h_\infty=0$.
+\end{proof}
+
+The spatial restriction $k_L=o(L)$ is essential to this proof: it permits a subexponential number of enlarged grid covers and an exponentially small union of local-support errors. No matching rate for arbitrary scattered-site erasure is asserted. This result characterizes the passive capacity at already established sublinear horizons; it does not prove an exponential passive lifetime throughout the positive-entropy phase.

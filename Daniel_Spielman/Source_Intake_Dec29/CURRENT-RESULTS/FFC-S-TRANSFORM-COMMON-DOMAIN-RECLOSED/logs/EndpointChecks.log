@@ -1,0 +1,26 @@
+theorem RankTwo.common_estimate_pos_only : ∀ {k : ℕ} {w : ℝ},
+  0 < w →
+    (∀ (a b : RankTwo.A), RankTwo.Pos k a → RankTwo.Pos k b → RankTwo.PairEstimate k w a b) →
+      ∀ {a b : RankTwo.A}, RankTwo.Common k a → RankTwo.Common k b → RankTwo.PairEstimate k w a b :=
+fun {k} {w} hw positivePositive {a b} ha hb =>
+  Or.casesOn ha
+    (fun ha =>
+      Or.casesOn hb (fun hb => positivePositive a b ha hb) fun h =>
+        Exists.casesOn h fun q h =>
+          And.casesOn h fun hq right =>
+            Eq.symm right ▸ RankTwo.pairEstimate_comm (RankTwo.mixed_positive_actual hw hq ha))
+    fun h =>
+    Exists.casesOn h fun p h =>
+      And.casesOn h fun hp right =>
+        Eq.symm right ▸
+          Or.casesOn hb (fun hb => RankTwo.mixed_positive_actual hw hp hb) fun h =>
+            Exists.casesOn h fun q h => And.casesOn h fun hq right => Eq.symm right ▸ RankTwo.signedPair hw hp hq
+RankTwo.pos_has_inverse {k : ℕ} {a : RankTwo.A} (ha : RankTwo.Pos k a) {w : ℝ} (hw : 0 < w) :
+  ∃ z, RankTwo.SourceN k a w z
+'RankTwo.mixed_positive_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.common_estimate_pos_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCProj.simplex_min_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCProj.kernel_pair_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCProj.projection_bound_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCPolar.polarized_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCPolar.polarized_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

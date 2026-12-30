@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Ordered Visits of the Infinite Loop-Erased Walk},
+pdfsubject={Kenyon research questions, no. 267}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Ordered Visits of the Infinite Loop-Erased Walk}\\[0.4em]
+\large Kenyon research questions, no. 267}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a prescribed finite list of square-grid sites, two finite determinant sums enclose the ordered-visit probability. The error has a computable bound tending to zero, so the construction determines the probability to arbitrary precision.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Compute the probability that a loop-erased walk from the origin visits a prescribed list of lattice sites in order~\cite{QuestionSource}.
+
+Orient the minimal tree joining the origin and all the marks toward its unique exit. The prefix from the origin to that exit decides every prescribed order since the ray cannot return. Wilson's algorithm bounds omitted hulls by ordinary random-walk exit probabilities.
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\section{Minimal trees with a designated exit}
+We consider the two questions in the introduction of \cite{K} about the tree connecting specified points and the probability of prescribed visits in a given order. Work first in the infinite uniform spanning tree $T$ of the square lattice. We use its connectedness and one-endedness, and Wilson's construction \cite{USF}. The unique ray from a site has the law of infinite loop-erased random walk from that site.
+
+Fix a nonempty list $S$ of distinct sites. Its hull consists of the unique paths between its members. For a box $V$ containing $S$, let $\mathcal H_V$ consist of the embedded trees in $V$ containing the marks with no unmarked leaf. The singleton is allowed for one mark. These are precisely the minimal connected trees containing $S$. They can be enumerated without multiplicity. Start with the first mark, and attach each subsequent mark by every simple path to the existing tree, stopping at its first hit. A mark already present adds no edge. In a given final tree every such path is forced by uniqueness of paths.
+
+If $H\in\mathcal H_V$, then the hull equals $H$ exactly when $T$ contains all its edges. In one direction this is immediate. In the other, paths in $H$ are the unique tree paths, and every edge in $H$ is used. Orient $T$ toward infinity. Within $H$ precisely one site $r$ has no outgoing edge internal to $H$, by counting edges and using outdegree one. Every internal edge is directed toward $r$. A ray leaving $H$ cannot reenter, since it would have a second path between two vertices of $H$. Write $H_r$ for the directed edges toward $r$.
+
+\section{Weights}
+For directed bonds $e=(x,y)$, $f=(a,b)$ put
+\[
+ J(e,f)=A(y-a)-A(x-a),\qquad
+ K(e,f)=J(e,f)-J(e,(b,a)),
+\]
+where $A$ is the positive potential kernel for the combinatorial Laplacian, with $A(0)=0$, $A(1,0)=1/4$. Define
+\[
+             p(H,r)=\det J_{H_r}.
+\]
+The determinant for a singleton is one.
+
+\begin{lemma}
+The joint probability of $H$ and exit $r$ is $p(H,r)$. Moreover
+\[
+             \sum_{r\in H}p(H,r)=\det K_{E(H)},
+\]
+using any one orientation of the undirected edges on the right.
+\end{lemma}
+\begin{proof}
+In a finite wired disk orient toward the wired vertex. The directed matrix-tree theorem uses the reduced outgoing Laplacian $L$. Multiplying the weight of each listed arc $e$ by $1+t_e$ adds the rank-one term $t_e{\bf e}_x({\bf e}_x-{\bf e}_y)^\top$. The initial conductances are one. Divide the perturbed determinant by $\det L$ and use $\det(I+UV)=\det(I+VU)$. The coefficient of the product of the $t_e$ is the determinant with entries $G(x,a)-G(y,a)$, where $G=L^{-1}$. By the tree expansion this coefficient is the joint arc inclusion probability.
+
+With $\tau$ the first exit time from the disk, the Green function equals $\mathbb E_x A(X_\tau-a)-A(x-a)$ for ordinary simple random walk. The formula follows by the discrete Poisson equation with zero boundary values. The exit terms cancel in the difference in the limit, since $A(z)=(2\pi)^{-1}\log |z|+c+o(1)$ uniformly at infinity \cite[Lemma~7.1]{KW}, and exit points are at distance $R+O(1)$ from a fixed $a$.
+
+For completeness the orientations converge locally as well. In a coupling realizing local convergence of the undirected trees, removing an edge in the limiting tree leaves a finite side with its boundary visible in a finite window. For sufficiently large disks this finite side persists and is separated from the wired vertex, determining the direction. Absence of an edge is itself local. This proves the first assertion. Summing over the mutually exclusive exits gives the ordinary transfer-current identity on the right \cite{BP}.
+\end{proof}
+
+\section{Two computations with certified error}
+Let $F(H,r)$ be a zero-one test on the marked finite directed tree. Set
+\[
+       S_V(F)=\sum_{H\in\mathcal H_V}\ \sum_{r\in H} F(H,r)p(H,r).
+\]
+For an abstract topology, suppress unmarked degree-two vertices and compare the resulting labeled tree with the desired one. The lattice formula can retain the cyclic order at any vertex. To test ordered visits use the origin as first mark, followed by the prescribed list. Test whether the path in $H$ from the origin to $r$ contains the entire list in the given order. By the no-reentry property this decides the ordered-visit event. Repeated strict visits to a site are impossible. If time zero is part of the convention, a prescribed initial origin is treated as the start itself.
+
+\begin{theorem}
+For either event of probability $p$, one has
+\[
+           S_V(F)\le p\le 1-S_V(1-F).
+\]
+The interval length is exactly the probability that the hull leaves $V$. For first mark $o$ it is at most
+\[
+           \sum_{x\in S\setminus\{o\}}\PP_x(\tau_{V^c}<\tau_o),
+\]
+where the probabilities on the right are for ordinary random walk.
+\end{theorem}
+\begin{proof}
+The joint events in the sum are disjoint and exhaust the event of containment. Root Wilson's construction instead at $o$. The path of any single $x$ to $o$ is distributed as the chronological loop erasure of a simple random walk stopped at $o$, by starting with $x$. Its probability of leaving $V$ is at most the walk exit probability. The hull is the union of those paths, so the union bound suffices even though the different starts use different constructions.
+\end{proof}
+
+The bound is computable by a finite rational Dirichlet system and tends to zero by recurrence. Each endpoint of the interval is a polynomial in $1/\pi$ with rational coefficients. Indeed, $A(j,j)=\pi^{-1}\sum_{i=1}^j 1/(2i-1)$ and off-diagonal values follow by reflection and the harmonic equation. For example integrate $(1-\cos(j(s+t)))/(4-2\cos s-2\cos t)$ with normalized Haar measure on the two-torus. Put $s=u+v,t=u-v$, which preserves normalized Haar measure as a surjective homomorphism. Integrating over $v$ gives $(1-\cos(2ju))/(4|\sin u|)$. The difference from the preceding diagonal integral is $1/(\pi(2j-1))$. The axis value $A(1,0)$ follows from the unit source. Reflection and the harmonic recurrence away from zero determine the next diagonal neighbor and then each further column. Thus every entry is in $\mathbb Q+\mathbb Q/\pi$, in agreement with \cite{KW}.
+
+This is an algorithm for arbitrary precision with a stopping rule. It need not be efficient. For the visits $(1,0),(1,1)$, using just the four vertices of the unit square gives the enclosure
+\[
+       \frac{1}{4\pi}\ \le\ p\ \le\
+         1-\frac{3}{4\pi}-\frac{3}{\pi^2}+\frac{8}{\pi^3}.
+\]
+The lower term is the two-step prefix with those vertices in that order. Finite rooted networks use the identical enumeration, replacing $J$ by the finite Green differences and stopping the walk at the root. If the root lies inside a candidate hull, only its own exit can occur.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{OrderedVisit.prefix\_decides} and \texttt{OrderedVisit.no\_return} check the order test. \texttt{OrderedVisit.cancellation} and \texttt{OrderedVisit.enclosure} check Green cancellation and enclosure estimates. The infinite-tree identification and limiting kernel are justified in the text.\par}
+
+The accompanying \texttt{Kenyon267.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, \href{https://arxiv.org/pdf/1001.4028v3\#page=4}{\emph{Spanning forests and the vector bundle Laplacian}}, introduction, p.~4.
+\bibitem{USF} I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \href{https://rdlyons.pages.iu.edu/pdf/usf.pdf}{\emph{Uniform spanning forests}}, Ann. Probab. 29 (2001), 1--65.
+\bibitem{BP} R.~Burton and R.~Pemantle, \emph{Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances}, Ann. Probab. 21 (1993), 1329--1371.
+\bibitem{KW} R.~Kenyon and D.~B.~Wilson, \href{https://arxiv.org/pdf/1107.3377v2\#page=25}{\emph{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on planar graphs}}, Section~7.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028v3\#page=4}{Spanning forests and the vector bundle Laplacian, Introduction, ordered visits before Section 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

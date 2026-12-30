@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Polynomial ideal-real actual-Born simulation of strongly monitored interacting chains},pdfauthor={Sai Suhas Rangineeni}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\title{Polynomial ideal-real actual-Born simulation of strongly monitored interacting chains\\[0.35em]\large Direct split-time Schmidt tails and controlled continuous-time sampling}
+\author{Sai Suhas Rangineeni}
+\date{December 25, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a polynomial ideal-real arithmetic simulation of actual Born outcomes and final states of an open one-dimensional interacting quantum chain in explicit strong-monitoring regimes. The essential point is that the direct finite-step dynamics, not merely its continuum limit, inherits polynomial mean Schmidt tails by a discrete Boolean M\"obius amplitude estimate and the four-copy trace-decoupling argument. Oversized-rank matrix product truncations then control accumulated errors under adaptively sampled outcomes. A separate common-reference stochastic-amplitude estimate compares the entire finite-step recorded instrument with the continuous dynamics at only polynomial step resolution, avoiding exponential-in-time Gronwall factors. The algorithm uses explicit local Gaussian mixture draws for diffusive monitoring and ordinary Poisson clocks for projective monitoring. It approximates finite records and the final state over polynomial horizons, with ideal real arithmetic and scalar random/exp/log primitives; no bit-complexity or explicit infinite-path representation is claimed.
+\end{abstract}
+
+\section{Scope and result}
+The model is an open $N$-qubit chain with pure product initial state given by local normalized vectors. Arbitrary bounded nearest-neighbor deterministic terms $\|h_e\|\le J$ or independent Brownian Hamiltonian directions with $j=\max_e\sum_a\|H_{e,a}\|^2$, and occupation measurements, efficient full records. The measurement is projective Poisson at rate $\gamma$ (deterministic Hamiltonian), or continuous diffusion $Q_i=\sqrt\gamma\,n_i$ with deterministic or Brownian interactions. On-site terms diagonal for diffusive, arbitrary for projective, of polynomially bounded norm. Fixed physical rates and bounded or polynomially many local direction terms; the total coefficient norm estimates below polynomial in $N$. No parity or Gaussianity restriction.
+
+\begin{theorem}\label{thm:alg}
+At sufficient rates $\gamma\ge2^{28}J$ for either deterministic model, or $\gamma\ge2^{52}j$ for Brownian diffusive monitoring, $\gamma>0$, for any prescribed polynomial horizon $T(N)$ and inverse-polynomial accuracy $e(N)>0$, a polynomial ideal-real arithmetic algorithm produces a sampled record and a normalized final MPS state (or abort) with joint cq trace-norm error $O(e)$ relative to the actual Born recorded state, and record TV $O(e)$.
+For diffusive paths it produces finite grid increments, with optional finitely many Brownian bridge queries representing a mathematical full-path approximation law; no explicit infinite record output is claimed. Poisson timestamps are retained. Runtime expected polynomial for uncapped Poisson count, or worst-case polynomial with rare-count abort. The operation model includes exact real field operations, square roots, scalar exponential/logarithm, and Gaussian/uniform real draws; no bit complexity claimed.
+\end{theorem}
+
+We use the audited interacting four-copy Schmidt-tail theorem \cite{interacting}, and prior oversized-rank MPS argument \cite{earlier}. Two issues require care: actual rather than uniform records, and the fact that discretization error must not be paid afresh at every truncation.
+
+\section{Direct discrete amplitude estimates}
+Use fine step $h=T/n$ to be chosen, $h\le16/\gamma$. Each step consists of on-site local unitaries, odd/even edge gates (one per bond), then local measurement instruments. Combine independent Brownian directions on a bond into one two-site gate. Deterministic unitary gates may be exact Cayley transforms $U=(I-Ch/2)^{-1}(I+Ch/2)$ with $C=-ih_e$, so $\|U-I\|\le Jh$. Brownian direction factor uses Cayley with $C\,\Delta V$, real $\Delta V\sim N(0,h)$, or exact unitary exponential. Diffusive local record amplitude $K_y=e^{Q y-Q^2h}$ with reference $y\sim N(0,h)$; projective clocks rounded to bin end; duplicate marks give repeated labels. On-site deterministic Cayley also allowed. All homogeneous physical operations preserve integrated squared norm on shared reference records.
+
+Fix a coarse bin of $m$ fine sweeps, $u=mh$, and a background set $B$ of bonds. For any selected set $S$ the M\"obius coefficient $G_S=\sum_{A\subseteq S}(-1)^{|S|-|A|}F_{A\cup B}$ uses common records and controls for all choices. At a gate on $e\in S$, exact algebra gives
+\[
+ G_S^+=U_e G_S^-+(U_e-I)G_{S\setminus e}^-.
+\]
+Other homogeneous operations preserve integrated norm. For deterministic gates let $f_S=(\E\|G_S\psi\|^2)^{1/2}$. Minkowski gives $f_S^+\le f_S+Jh f_{S\setminus e}$. The resulting nonnegative linear comparison on the Boolean subset-index array acts on membership bit $e$ by the matrix $\left(\begin{smallmatrix}1&0\\Jh&1\end{smallmatrix}\right)$ and identity on other bits. These maps commute across bonds. Starting $f_\emptyset=\|\psi\|$, all others zero, after $m$ sweeps
+\[
+ f_S\le (Ju)^{|S|}\|\psi\|.
+\]
+This holds conditional on any fixed rounded Poisson schedule, or integrating diffusive labels. Side registers allowed.
+
+For Brownian direction Cayley, 
+\[
+U-I=C\,\Delta V(I-C\,\Delta V/2)^{-1},
+\quad
+U-I-C\,\Delta V=\tfrac12 C^2\Delta V^2(I-C\,\Delta V/2)^{-1},
+\]
+whose inverse norm at most 1. Hence $\|I-\E U\|\le \frac12 h\|C\|^2$; same for exponential by its Gaussian mean. Independent directions imply $\E U_e$ ordered product of contractions, $\|I-\E U_e\|\le jh/2$. With $D=U_e-I$ this gives $\|\E D^\dagger D\|\le jh$ and $\|\E U_e^\dagger D\|\le jh/2$. For $g_S=\E\|G_S\psi\|^2$ the update above and fresh independent increments give
+\[
+ g_S^+\le (1+jh/2)g_S+(3jh/2)g_{S\setminus e}
+ \le (1+q)g_S+qg_{S\setminus e},\quad q=3jh/2.
+\]
+The comparison matrices on membership bits $\left(\begin{smallmatrix}1&0\\q&1+q\end{smallmatrix}\right)$ again commute, giving
+$g_S\le(e^{3ju/2}-1)^{|S|}\|\psi\|^2$. These are dimension-free direct split-process estimates uniform over the number of fine steps; no continuum error.
+
+\section{Exact split Schmidt tails and partial steps}
+For each completed fine time use coarse bins of lengths between $\tau=32/\gamma$ and $3\tau$: take $m_0=\lceil\tau/h\rceil$ and divide the available steps among $\lfloor n'/m_0\rfloor$ equal-up-to-one integer bins. Each contains between $m_0$ and $2m_0$ steps. If fewer than $m_0$, use a single bin without clean cuts, product initial. The clean diffusive local factor accumulates exactly to $K_{\sum y}$, commuting with on-site drift, and if clean Poisson site-bin contains a projective mark its amplitude is rank one; all such maps satisfy the same copy split. Thus the independently audited four-copy component resummation and partial-trace swap proof of \cite{interacting} applies \emph{exactly} to this finite split process, with amplitude coefficient bound $x=Ju$ or $x=\sqrt{e^{3ju/2}-1}$. Its union bond weight $W_4=(1+\sqrt x)^4-1<1/100$ in the stated stronger regimes ($u\le 96/\gamma$), and clean transmitting diffusive weight $\epsilon_4\le14e^{-3\gamma u/8}<1/100$. In projective case clean transmitting occurs only when no mark (probability $e^{-\gamma u}$). The reference weights are integrated by four separate single-copy squared norm estimates under common-record H\"older, not replicated isometry.
+
+For clarity the spatial conclusion of this component proof is
+$\E\|\rho_{XY}-\rho_X\otimes\rho_Y\|_1\le80(10/11)^{\operatorname{dist}(X,Y)}$
+for interval $X$, remote set $Y$ and product start. Trimming $\ell$ sites at both ends of a target interval yields a buffer of at most $2\ell$ sites. Purity bounds the rank of its reduced complement (interior+outside) by $2^{2\ell}$; product trace correlation places at least $1-d_y$ mass of the product in that rank, and top $M$ product eigenmass is at most top $M$ marginal eigenmass. Consequently the mean squared Schmidt residual of every cut beyond rank $k$ is bounded
+\[
+ \E_{\rm Born}\sum_{r>k}\lambda_r\le C k^{-\mu},\qquad \mu=\frac{\ln(11/10)}{2\ln2}>0 .
+\]
+Here $\lambda_r$ sorted reduced eigenvalues. This is a direct split-process bound at every fine step.
+
+For intermediate physical substeps begin with best rank-$k$ approximation to the exact unnormalized branch at the preceding completed step, apply identical subsequent branch factors, and compare. Integrated squared error preserved by completeness of physical maps. At most one two-site gate crosses any given cut during one fine step, operator Schmidt rank at most four (all Brownian directions on one bond combined). On-site/instrument factors do not increase rank. So at every intermediate step, integrated best rank-$K$ norm error bounded by $\Delta=C' k^{-\mu/2}$, $K=4k$. No requirement to have one simultaneous comparison state for all cuts. This estimate avoids multiplying continuum discretization error by the number of truncations.
+
+\section{Stable oversized-rank actual-record MPS algorithm}
+Maintain normalized simulated branch on success. At each local physical operation sample its outcome from the simulated Born probabilities, then truncate every cut (identity if already small) using an approximate rank-$m$ orthogonal projection on the left Schmidt space. Accept with probability equal to retained squared norm and renormalize, otherwise abort. For deterministic truncation schedule with $R$ slots, $R=\operatorname{poly}(N,n)$, the unconditional accepted record density is exactly $\|\phi_y\|^2$ of the formal unnormalized simulated branch: positive homogeneity and success norm normalization telescope, including modified physical outcome probabilities. Formal aborted branches zero. Physical steps preserve integrated squared-vector comparison with exact branches under the common reference measure.
+
+We recall the stable rank lemma of \cite{earlier}. For a cut matrix $A$, target $B$, target rank parameter $K\le m$, write $\kappa=4\sqrt{K/(m-K+1)}$. Exact best rank-$m$ projection satisfies
+\[
+ \|A_m-B\|_F\le(1+\kappa)\|A-B\|_F+(2+\kappa)\operatorname{dist}_K(B).
+\]
+For rank-$K$ $B$, let $E=A-A_m$, $e_0=\|A-B\|_F$. Orthogonality gives $\|A_m-B\|_F^2=e_0^2-\|E\|_F^2+2\Re\langle E,B\rangle$. The residual operator norm is at most $e_0/\sqrt{m-K+1}$ by Eckart--Young; projected $B$ on its left residual space has rank at most $K$ and Frobenius norm at most $2e_0$. Thus the cross term at most $\kappa e_0^2$. General $B$ by adding its rank-$K$ residual. 
+
+For finite arithmetic on the normalized MPS center use largest-off-diagonal Hermitian Jacobi rotations on $AA^\dagger$, stopping at off-diagonal Frobenius norm $\xi$, then take its largest $m$ diagonal columns as an exact orthogonal projector. At dimension $D_0$ each largest-pair rotation removes at least $2/[D_0(D_0-1)]$ of off-diagonal square, so polynomial operation count in $D_0$ and $\log(1/\xi)$, using field operations and square roots, no singular-value gap. Weyl and trace bounds give residual Frobenius at most $e_0+\sqrt{2m\xi}$ and operator norm at most $e_0/\sqrt{m-K+1}+\sqrt{2\xi}$. The same cross-term proof gives the rank lemma with added $4\sqrt{2Km\xi}\|A\|_F$ on unnormalized branch. Lift the center projection through its isometric MPS surroundings; comparison target need not be in that support. Orthonormal centers obtained by finite QR operations.
+
+Integrated branch $L^2$ error $E_s$ at cut slots consequently satisfies
+\[
+ E_{s+1}\le(1+\kappa)E_s+(2+\kappa)\Delta+4\sqrt{2Km\xi},
+\]
+since accepted simulated mass at most one. Choose $k\ge(C R/e)^{2/\mu}$, $K=4k$, $m\ge K+256 K R^2$, and $\xi\le(e/[C'R\sqrt{Km}])^2$ with adequate constants. Then $E_R\le e$ and every dimension polynomial. If ranks exceed full available dimensions, exact feasible ranks suffice (small size relative to these polynomial bounds). Physical distribution error $\int |p-\|\phi_y\|^2|\le2E_R$ by vector norm Cauchy--Schwarz; abort mass at most $2E_R$; including abort symbol TV at most $2E_R$ and cq trace norm at most $4E_R$ by rank-one difference bound. No conditioning on success or oracle sampling from exact trajectory.
+
+Physical local sampling is explicit. Brownian increments independent Gaussian controls. Projective outcomes use current local occupation probabilities. In the diffusive step the actual conditional density relative to $N(0,h)$ is $\sum_b w_b e^{2q_b y-2q_b^2h}$, with current marginal occupation weights $w_b$ and $q_b$ the eigenvalues of $Q$. Equivalently sample an auxiliary $b$ with $w_b$, then $y\sim N(2q_bh,h)$, discard $b$, and apply exact $K_y$. Thus no multivariate postselection or exponential sampling subroutine. All MPS local operations/contractions polynomial in chosen ranks, and all required local unitary maps can use Cayley inverses on fixed-size matrices. Scalar exponentials/logarithms and exact real draws are declared ideal primitives.
+
+\section{Polynomial resolution of continuous reference dynamics}
+Discretization is paid only at final output, not on every MPS truncation. For exact deterministic/Brownian diffusive reference linear amplitude step,
+\[
+ dF=A F\,dt+\sum_a L_a F\,dB_a,\qquad
+ A=-iH_{\rm det}+\tfrac12\sum C^2-\tfrac12\sum Q^2.
+\]
+The $L_a$ are the local noise operators (anti-Hermitian $C$ or Hermitian $Q$ with their respective drift). All aggregate coefficient norm bounds polynomial in $N$. Exact mean-square isometry gives $\E F_h^\dagger F_h=I$, $\E F_h=e^{Ah}$. For sufficiently small inverse-polynomial $h$, $\sup_{\|\psi\|=1}\E\|(F_s-I)\psi\|^2\le C\|A\|s$ for $s\le h$, by $2-2\Re\langle\psi,e^{As}\psi\rangle$. Subtracting Euler constant integrands from the SDE and applying It\^o isometry and drift Cauchy gives
+\[
+ F_h=I+Ah+\sum L_a\Delta B_a+R_F,\quad
+ \|\E R_F\|\le \operatorname{poly}(N)h^2,\quad
+ \sup_{\|\psi\|=1}\E\|R_F\psi\|^2\le\operatorname{poly}(N)h^2.
+\]
+The split product $S_h$ has identical Euler expansion with a remainder $R_S$ obeying the same bounds and exact $\E S_h^\dagger S_h=I$. Each local Cayley expansion through cubic has remainder bounded by a constant times fourth power of increment (inverse norm at most one); odd Gaussian terms average zero, centered quadratic variance $O(h^2)$. Monitor exponential Gaussian moments give identical half-square mean drift. Deterministic factors match drift. For a product of polynomially many independent local factors, compare its cumulative prefix $P_l$ to identity by telescoping in $L^2$, obtaining polynomial times $h^{1/2}$. The cross increment $(F_l-I)(P_{l-1}-I)$ has $L^2$ at most polynomial times $h$ by independent fresh factor norm, and summing polynomially many such terms gives the required Euler remainder. Expected product of means has remainder $O(\operatorname{poly}(N)h^2)$ by ordinary product expansion for sufficiently small $h$. No dimension factor.
+
+Write $R=F_h-S_h$. Then $\|\E R\|\le P h^2$, $\sup_\psi\E\|R\psi\|^2\le P h^2$ and $\|\E F_h^\dagger R\|\le P h^{3/2}$ by combining the mean and the cross term with $F_h-I$. Here $P$ denotes a polynomial norm constant. For cumulative exact-versus-split vector difference $D_l$ and split cumulative $\Psi_l$,
+$D_{l+1}=F_hD_l+R\Psi_l$ under the same independent next Brownian increments. Conditional expansion, $\E\|\Psi_l\|^2=1$, gives
+\[
+ \E\|D_{l+1}\|^2\le \E\|D_l\|^2+P h^2+2P h^{3/2}(\E\|D_l\|^2)^{1/2}.
+\]
+Apply Young with coefficient $h/(T+1)$ on the squared error, not a size-dependent fixed rate. Over $n=T/h$ steps multiplicative factor at most $e$, so final integrated vector error $\le P'(N)(T+1)\sqrt h$. Thus polynomially small step suffices, without $e^{NT}$ Gronwall. Under common reference law density difference and cq trace norm are at most twice this vector bound. 
+
+The split reference density depends only on the grid increments; conditional on those, the reference Brownian bridges independent with prescribed endpoints remain its exact conditional path law. Sample only any prescribed finite bridge queries by Gaussian conditional formulas if needed. The true full-path and split bridge-extended mathematical laws have TV bounded by the common-reference density error; the same holds on all finite queried marginals. No finite explicit output of the infinite path is asserted.
+
+For projective Poisson keep original timestamps, move every mark to its bin end preserving order, commute distinct-site measurements there and repeat labels on repeated same-site marks. Moving one mark through duration at most $h$ has flagged vector-norm error at most $2h\|H\|$: use $P_bU-UP_b=P_b(U-I)-(U-I)P_b$ and completeness of projectors for the outcome-norm sum. Each mark moves only through unitary intervals within its bin, total at most $h$ per mark; all other operations isometric, telescope. Bin unitary versus deterministic local Cayley Trotter incurs $O(\operatorname{poly}(N)h^2)$. Conditional schedule integrated vector error at most polynomial times $h(N_{\rm marks}+T)$, then $\E N_{\rm marks}^2=(\gamma NT)^2+\gamma NT$ polynomial. Clocks sampled by exponential interarrival times, expected polynomial count or cap polynomially to make rare abort $O(e)$. This yields the same polynomial exact-versus-split recorded law control; no double counting of duplicate physical outcome labels.
+
+Finally choose polynomial $n$ so continuous split error at most $O(e)$, then choose polynomial MPS ranks/tolerance for that $n$ as above. The direct discrete tail theorem ensures this independence of error budgets. Adding any requested finite bridge or original Poisson schedule labels as common output postprocessing preserves error. This proves Theorem~\ref{thm:alg}.
+
+\section{Scope}
+Area-law or MPS representability alone does not establish efficient actual-record sampling. The present proof explicitly controls the sequence of changing Born probabilities and unnormalized approximate branches, and uses discrete split tail bounds at every truncation. It upgrades the earlier zero-density subexponential ideal-real algorithm \cite{earlier} in a strong interacting continuous-time regime. Exact state complexity transitions for monitored random circuits, e.g. Suzuki et al.~\cite{suzuki}, and numerical MPS approaches are related but are not the same sampler statement. We do not claim a first monitored-circuit simulation theorem, efficient simulation of the low-monitoring phase, arbitrary initial entangled state simulation, finite-precision robustness, polynomial bit complexity, or an infinite explicit continuous path output. External priority and independent expert review remain pending.
+
+\paragraph{AI disclosure.} AI assistance was used to develop, check and prepare this manuscript. Internal independent proof review completed; external peer review and formal verification pending.
+
+\begin{thebibliography}{9}
+\bibitem{interacting} S. S. Rangineeni, \emph{Universal logarithmic purification and area laws in strongly monitored one-dimensional interacting systems}, companion manuscript (2026).
+\bibitem{earlier} S. S. Rangineeni, \emph{Zero-density actual-Born trajectory sampling and rank-stable MPS approximation}, monitored-circuit research supplement (2026).
+\bibitem{suzuki} R. Suzuki et al., \emph{Quantum complexity phase transitions in monitored random circuits}, \href{https://arxiv.org/abs/2305.15475}{arXiv:2305.15475}, Quantum 9, 1627 (2025).
+\end{thebibliography}
+\end{document}

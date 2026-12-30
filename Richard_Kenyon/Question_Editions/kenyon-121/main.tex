@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Reactive Balance as Harmonicity of Squared Voltage},
+pdfsubject={Kenyon research questions, no. 121}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Reactive Balance as\\Harmonicity of Squared Voltage}\\[0.4em]
+\large Kenyon research questions, no. 121}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In a lossless phasor network satisfying Kirchhoff's law the additional vertex equation is equivalent to harmonicity of squared voltage magnitudes with the same signed weights. Physically it balances incident mean electric and magnetic energies at every internal vertex. We also prove a boundary-circle criterion.
+
+\end{abstract}
+
+\section*{Question and result}
+
+When does the circuit satisfy the extra internal-vertex equation, and what does it mean physically?~\cite{QuestionSource}
+
+Translation of every voltage by one complex constant preserves the identity because the cross term vanishes by Kirchhoff's law. For boundary values on a circle the squared-radius deviations are then in the homogeneous Dirichlet kernel. Invertibility is needed only for the implication from balance to that circle throughout the network.
+
+\section{Local identity}
+
+Use \href{https://arxiv.org/pdf/1803.00115}{Kenyon--Lam, \S{}4}. In phasor notation write admittances $i b_e$ for real signed susceptances. Kirchhoff gives $\sum b_{vw}(u_w-u_v)=0$ at each interior vertex. Up to a common sign convention, $q_{vw}=b_{vw}|u_w-u_v|^2$. Hence
+\[
+\sum_w q_{vw}=\sum_w b_{vw}(|u_w|^2-|u_v|^2).
+\]
+Thus condition (1) holds exactly when the squared voltage magnitudes are harmonic for the \textbf{same signed weights}. In particular any constant-modulus solution qualifies. More generally any solution whose voltages lie on a common circle qualifies by translating the center to zero. A nonconstant drop requires cancellation between the two signs of susceptance locally. The physical interpretation is equality at each internal node of the sum of time-averaged stored magnetic energies in its incident inductors and the analogous electric energies in its incident capacitors. For peak phasors these contributions are $L|I|^2/4$ and $C|V|^2/4$. Multiplication by $4\omega$ gives $|V|^2/(\omega L)$ and $\omega C|V|^2$, precisely the two magnitudes in the balance. This is a local condition stronger than global energy balance.
+
+
+\section{Global circle condition}
+
+Consider a finite network of complex phasors satisfying the signed Kirchhoff law at the internal vertices. Assume the real signed Dirichlet problem with zero boundary data has trivial kernel, as happens when the grounded internal matrix is nonsingular. Suppose all boundary voltages lie on one circle with center $c$ and squared radius $R$. Then all internal vertices satisfy the extra balance equation exactly when \textbf{every voltage lies on that circle}.
+
+\textbf{Proof.} Set $u_i=|z_i-c|^2-R$. Expanding the square gives
+\[
+\sum_j b_{ij}(u_j-u_i)=\sum_j b_{ij}|z_j-z_i|^2 .
+\]
+The mixed term vanishes by Kirchhoff. Thus the extra equations make $u$ harmonic at all interior vertices. It vanishes on the boundary, so the assumed kernel condition forces it to vanish everywhere. Conversely zero $u$ gives the balances without any uniqueness assumption. With a nontrivial kernel the squared-radius deviations must belong to it.
+
+The argument uses real signed susceptances, including both signs. It does not invoke a maximum principle for signed weights. Lean checks the full finite equivalence with arbitrary boundary set, phasors and susceptances under the stated Kirchhoff and uniqueness hypotheses.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Circuit121.balance\_iff} and \texttt{Circuit121.energy} check the local equivalences. \texttt{BoundaryCircle.circle} checks the global equivalence with an arbitrary boundary set and the stated uniqueness hypothesis. The identification of the coefficients with mean stored energies uses the peak phasor convention.\par}
+
+The accompanying \texttt{Kenyon121.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S121} Richard Kenyon, Wai Yeung Lam, \href{https://arxiv.org/pdf/1803.00115}{\emph{Holomorphic quadratic differentials on graphs and the chromatic polynomial}}.
+\bibitem{QuestionSource} Richard Kenyon, Wai Yeung Lam, \href{https://arxiv.org/pdf/1803.00115v1\#page=6}{Holomorphic quadratic differentials on graphs and the chromatic polynomial, End of p. 6 and continuation on p. 7}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

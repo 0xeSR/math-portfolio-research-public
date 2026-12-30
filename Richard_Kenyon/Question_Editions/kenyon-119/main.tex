@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={An Aperiodic Square and Triangle Substitution at Every Odd Scale},
+pdfsubject={Kenyon research questions, no. 119}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{An Aperiodic Square and Triangle\\Substitution at Every Odd Scale}\\[0.4em]
+\large Kenyon research questions, no. 119}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A quadrilateral subdivision with diagonal stars gives a family of geometric substitutions at every odd scale $q\ge5$. The underlying tiling is aperiodic without labels, contains the required rotated pairs densely under subdivision and has an explicit uniform tile-frequency law.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Discover new substitutions by that method~\cite{QuestionSource}.
+
+Keeping the state of the central cell gives a nested marked plane tiling. Comparing two neighboring positions on each diagonal forces every translation period to be divisible by the scale. Reading the central cells repeatedly excludes every nonzero period. The construction addresses discovery and does not rely on a claim of priority.
+
+\section{Discovering a family from a subdivision rule}
+
+\href{https://arxiv.org/pdf/1703.04371}{Kenyon--Stephenson, Sections 3--4 and Question 2} allow designated corners and require a recurring pair of tiles related by a nontrivial rotation. Here is a construction from combinatorial subdivisions for \textbf{each odd $q=2d+1\ge5$}. There is no claim of historical priority.
+
+Start with a quadrilateral, with a second state obtained by joining its four corners to a new central vertex. For its subdivision, arrange $q$ rows of $q$ cells indexed by $-d\le u,v\le d$. Insert the four triangles at cells with $u=v$ or $u=-v$, except at the middle cell. Give the middle cell the state of its parent. The central star is needed for both diagonals of a divided parent to continue along edges. In an undivided parent we choose a central square. Along a diagonal crossing a cell, take two sides of the star through its central vertex. The sectors cut out by the two parent diagonals give the rule for a triangle. The four sectors are related by quarter turns.
+
+To recover Euclidean prototiles, take each grid cell to be a unit square centered at its index. Joining the four corners to the center produces four congruent right isosceles triangles. The parent diagonal runs through precisely the designated child stars. Inside a child of displacement $(x,y)$ from its grid center, the two north-sector tests are $u+x\le v+y$ and $-u-x\le v+y$. On its interior these are decided by integer comparisons except at equalities $u=\pm v$, where the corresponding local diagonal decides. Taking closures gives the edge-to-edge rule. At the middle of a divided parent one keeps a single triangular sector per parent triangle. The two prototile types both occur after subdivision of either type. There are only finitely many ways that neighbors meet as the tiles come from a square grid with two states per cell.
+
+To make the base edges explicit, mark the bottom side of a square and the hypotenuse of a triangle, in positive boundary order. Inside a square take the square children with the base parallel and equally directed to the parent base. For a triangle whose hypotenuse is the top edge of the reference square use horizontally based square children as in that grid. Rotate this entire prescription with the marked triangle. Outer side subdivisions agree, independently of the marking, because along a diagonal the successive half-cell segments have identical endpoints on both sides. A central square retains its marking. Inflating that square about its center and repeatedly subdividing therefore gives nested marked patches, on successively larger squares, defining a consistent labeling of the plane.
+
+For the whole plane, split the cell centered at $(x,y)\in\mathbb Z^2$ exactly if some $n\ge0$ satisfies
+\[\mathfit{q^n\mid x,y,\qquad q^{n+1}\nmid x,\qquad
+q^{n+1}\mid (x-y)\ \text{or}\ q^{n+1}\mid(x+y).}\]
+
+Use the disjunction only in the last condition. The origin stays whole. Dividing centered residues by $q$ on middle cells shows that subdivision gives the original plane tiling scaled by $1/q$. In particular aggregation exists at every order. The whole origin cell grows into a nested sequence covering the plane.
+
+A translational period must send the origin square to another whole square, hence be an integer vector $(a,b)$. Translating the two divided cells $(1,1),(2,2)$ forces $q\mid a-b$, since otherwise $q$ divides both $a+b+2$ and $a+b+4$. Similarly $(1,-1),(2,-2)$ force $q\mid a+b$. Oddness gives $q\mid a,b$. Reading the middle cells divides the period by $q$, so descent makes it zero. This argument sees the actual geometry with no labels.
+
+Each divided cell contains adjacent triangles related by a quarter turn. Their unique right-angle vertices and the directions to the midpoints of their hypotenuses rule out both translations and half-turns. A divided cell at offset $(1,1)$ occurs in every inflated grid cell. At refinement level $n$ a full such cell can be found within distance $2q/q^n$ of any point. This proves the standing condition for every open disk.
+
+Digits119.lean proves the residue recursion and descent. Subdivision119.lean proves the centered rule, rotational compatibility, geometric sector tests and absence of real translations preserving whole-square centers. Dense119.lean proves the density bound for the recurring pair.
+
+
+\section{Uniform frequencies}
+
+For the two-state square and triangle construction at odd scale $q\ge5$, the asymptotic fraction of divided grid cells is $2/(q+1)$. The fraction of tiles that are triangles, counting individual tiles, is $8/(q+7)$. These limits hold uniformly in the translation of a growing axis-aligned square.
+
+A level-$j$ array of side $q^j$ descending from one cell contains $S_j$ divided cells. There are $2(q-1)$ noncentral diagonal positions per substitution. Equivalently, in the last substitution each of the $q^{2j}$ cells contributes that many new divisions plus its old state at the middle. Thus
+\[
+S_{j+1}=2(q-1)q^{2j}+S_j,\qquad
+ S_j=S_0+2(q^{2j}-1)/(q+1).
+\]
+Partition a window of side $L$ into complete level-$j$ arrays and boundary fragments. The complete-array error per cell is at most $q^{-2j}$, and the fragments occupy proportion $O(q^j/L)$. Taking $q^j$ comparable to $L^{1/3}$ gives a uniform $O_q(L^{-2/3})$ discrepancy in the fraction. A divided cell contains four triangles while a whole cell contains one square. Substitution of the cell fraction gives the second result. Lean checks the recurrence solution and tile conversion.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Digits119.aperiodic} and \texttt{Digits119.diagonal\_cut} check the divisibility argument and geometric sector test. \texttt{Digits119.dense} and \texttt{SubdivisionData.frequency} verify recurrence bounds and frequency conversion. The plane realization and window estimate are in the text.\par}
+
+The accompanying \texttt{Kenyon119.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S119} Richard Kenyon, Kenneth Stephenson, \href{https://arxiv.org/pdf/1703.04371}{\emph{Shape Convergence for Aggregate Tiles in Conformal Tilings}}.
+\bibitem{QuestionSource} Richard Kenyon, Kenneth Stephenson, \href{https://arxiv.org/pdf/1703.04371v1\#page=12}{Shape Convergence for Aggregate Tiles in Conformal Tilings, \S{}7, Question 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

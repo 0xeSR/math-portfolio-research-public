@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Geometry-independent purification and conditional spacetime locality of strongly monitored quantum dynamics},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ad}{\operatorname{Ad}}
+\title{Geometry-independent purification and conditional spacetime locality of strongly monitored quantum dynamics\\[0.35em]\large Component families, operational entanglement breaking, and model-independent local records}
+\author{Sai Suhas Rangineeni}
+\date{December 25, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the planarity restriction from a strong-monitoring purification and trace-decorrelation method by exact inclusion--exclusion over disjoint perturbation components. For arbitrary bounded-degree interacting quantum graphs, logarithmic-time purification holds uniformly over input states in explicit continuous projective, diffusive, and Brownian Hamiltonian monitoring regimes. A general one-shot minimax theorem identifies a dimension-independent equivalence between uniform posterior purification and diamond approximation by entanglement-breaking instruments preserving the full measurement record law. We then prove conditional spacetime locality: the actual full-history posterior on a region can be approximated in mean trace norm by a single estimator using only recent records in a spatial neighborhood, with logarithmic time and radius independent of total system size. The estimator can be chosen from the known internal model and bounded boundary ports, uniformly over unknown exterior systems and initial states. The proof uses coherent unretained-record Hilbert spaces and exact outside resummation, rather than treating unobserved outcomes as harmless. Strong sufficient rates are explicit; no all-rate transition or efficient construction of the minimax estimator is asserted.
+\end{abstract}
+
+\section{Models and principal results}
+Let $G=(V,E)$ be a finite simple graph with $N=|V|$ qubits and maximum degree $z\ge1$. An untouched reference may have arbitrary finite dimension. The following time-local models use independent efficient monitoring, with full actual Born outcomes and Hamiltonian noise controls, and no feedback:
+\begin{enumerate}
+\item Deterministic edge Hamiltonian terms $\|h_e\|\le J$, independent Poisson projective occupation measurements at rate $\gamma$.
+\item The same Hamiltonian with continuous diffusive monitoring $Q_i=\sqrt\gamma\, n_i$, $n_i=(I-Z_i)/2$.
+\item Independent Brownian edge Hamiltonian directions $H_{e,a}$ with $j=\max_e\sum_a\|H_{e,a}\|^2$, and the same diffusive monitoring.
+\end{enumerate}
+On-site deterministic terms arbitrary finite in model 1 and commuting with occupation in models 2,3. No Gaussianity, parity, or geometry restrictions. The earlier companions \cite{gaussian,planar} prove local stochastic amplitude estimates, exact component resummation under actual recorded laws, and one-dimensional area and purification theorems. We restate the ingredients required for the geometry-free extension.
+
+\begin{theorem}[Uniform purification]\label{thm:pure}
+For arbitrary initial states in the respective regimes
+\[
+\begin{array}{c|c|c}
+\text{model}&\text{sufficient threshold}&c\\\hline
+1&\gamma\ge64zJ&\gamma/32\\
+2&\gamma\ge8192zJ&(\gamma/16)\ln(11/10)\\
+3&\gamma\ge2^{26}z^2j&(\gamma/16)\ln(11/10)
+\end{array}
+\]
+with $\gamma>0$, the actual normalized physical posterior obeys
+\[
+\E_{\rm Born}\sqrt{1-\Tr\rho_{Q,t}^2}\le\min(1,5Ne^{-ct}).
+\]
+Thus arbitrary encoders/record decoders cannot reliably preserve even a fixed logical qubit at time $(1+\beta)\ln N/c$ for any fixed $\beta>0$. The entropy tends to zero at $(2+\beta)\ln N/c$. In Section~\ref{sec:minimax} we upgrade this to a single record-preserving entanglement-breaking approximation in diamond norm.
+\end{theorem}
+
+\begin{theorem}[Arbitrary-set trace decorrelation]\label{thm:decay}
+At stronger respective thresholds $\gamma\ge2^{26}z^2J$, $\gamma\ge2^{26}z^2J$, and $\gamma\ge2^{50}z^4j$, put $a=10/11$, $c_*=(\gamma/32)\ln(11/10)$. For disjoint subsets $X,Y$ of arbitrary shapes and arbitrary initial state,
+\[
+\E_{\rm Born}\|\rho_{XY,t}-\rho_{X,t}\otimes\rho_{Y,t}\|_1
+\le\min\left(2,8\sum_{i\in X}
+ [a^{d_G(i,Y)+1}+e^{-c_*t}]\right),
+\]
+with the time term absent for product initial states. Infinite graph distance has exponential zero. For pure physical initial states on regular fixed-dimensional nearest-neighbor rectangular boxes, the mean entropy of a rectangular subregion with full face area parameter $S$ is $O(S\log(2+S))+O(N^2e^{-c_*t})$, with transient absent for pure products. This is an exact one-dimensional area law, but an area-log bound in higher dimensions.
+\end{theorem}
+
+\begin{theorem}[Conditional spacetime locality]\label{thm:local}
+At the stronger rates of Theorem~\ref{thm:decay}, fix $X\subseteq U\subseteq V$. Keep only recent-window measurement records at vertices in $U$ and Brownian control records of bonds internal to $U$. For any duration $t$, there exists a single density-valued estimator $P_y$ on $X$ depending only on these kept records $y$, whose expected trace-norm error relative to the actual full-window posterior on $X$ is uniformly at most
+\[
+ \delta_{X,U}(t)=\min\left(2,8\sum_{i\in X}
+ [a^{d_G(i,V\setminus U)}+e^{-c_*t}]\right).
+\]
+The same estimator works from the last $t$ of any longer history. In fact it can be chosen from the known local model in $U$, the possible boundary port locations and their norm bounds, independently of the unknown exterior model or input state, as specified in Section~\ref{sec:exterior}. This is a mean Born-record error guarantee, not an every-history claim or a computationally efficient estimator.
+\end{theorem}
+
+\section{Component-family identity without planarity}
+For an arbitrary physical-reference purification $\psi$ and reference record measure $\nu$, write $\psi_y=(M_y\otimes I)\psi$, $p_y=\|\psi_y\|^2$. In diffusive dynamics $M_y$ is the linear stochastic amplitude and $\nu$ the independent Gaussian reference, with actual density $p_y$ by Girsanov. In Poisson dynamics $\nu$ includes independent clocks and outcome counting. In all cases $\int M_y^\dagger M_y\,d\nu=I$. Let $S_i$ swap two copies at physical site $i$ and $S_A=\prod_{i\in A}S_i$. The two-copy identity
+\begin{equation}\label{eq:two}
+ \|(I-S_Q)\psi_y^{\otimes2}\|=\sqrt2\,p_y\sqrt{1-\Tr\rho_{Q,y}^2}
+\end{equation}
+retains the actual Born density without inverse likelihood. For the four-copy operator $X_y=|\psi_y^{\otimes2}\rangle\langle\psi_y^{\otimes2}|$, let $\Phi$ trace to $X,Y$ on copy 1 (all other physical/reference sites traced). Then
+\[
+ Z_y=\Phi[(I-\Ad S_X)X_y]=p_y^2(\rho_{XY,y}-\rho_{X,y}\otimes\rho_{Y,y}),\qquad
+ \E_{\rm Born} d_y\le\sqrt2\int\sqrt{\|Z_y\|_1}\,d\nu,
+\]
+where $d_y$ is the trace norm of the normalized correlation difference, at most 2. 
+
+We recall the expansion geometry and norm budgets from \cite{gaussian,planar}. In diffusive coarse time bins of width $u$, expand each amplitude by the Boolean M\"obius sum over active bond sets. If $S$ is prescribed active and $B$ disjoint background, 
+\[
+ G_{S|B}=\sum_{A\subseteq S}(-1)^{|S|-|A|}F_{A\cup B},
+ \quad
+ \left(\E\|G_{S|B}\phi\|^2\right)^{1/2}
+ \le x^{|S|}\|\phi\|,
+\]
+uniformly with side registers, where $x=Ju$ for deterministic and $x=\sqrt{(3j/2)u\,e^{ju/2}}$ for Brownian. These follow by integrating deterministic forcing or the same-noise It\^o forced-amplitude recurrence; all homogeneous terms cancel in the mean-square norm drift, independent of background. In each full graph pattern a bond-bin is active if any amplitude copy selects it. Its hyperedge joins both sites at both time ends. A clean site-bin has no incident active slot; its measurement-only diagonal Kraus factors split into a rank-one all-equal label term and a transmitting mixed term. The former cuts the wire, and mixed gives vertical link. With two copies the cost per union horizontal is $W=2x+x^2$, per transmitting vertical $\epsilon=e^{-\gamma u/2}$. With four amplitudes and square-root trace norm the costs are $W_4=(1+\sqrt x)^4-1$ and $\epsilon_4\le14e^{-3\gamma u/8}$. Indeed all-equal hidden labels have integrated single-copy squared-norm budget one; a mixed pattern with $m$ ones has $\E\prod_{q=1}^4 k_{b_q}^{1/2}=e^{-\gamma u m(4-m)/8}$; separate single-copy L$^2$ and H\"older over shared records preserve this weight. The two-copy bound uses Cauchy--Schwarz. For projective monitoring two-copy fine bins use amplitude $U=I+D$ with $\|D\|\le J\delta$ and union slot $W=(1+J\delta)^2-1$. The four-copy projective coarse bins use $x=Ju$ uniformly conditional on actual clock schedule (homogeneous measurement jumps preserve summed squared norms and deterministic forcing recurrence holds between marks), with clean transmitting link only when the site has no mark, probability $e^{-\gamma u}$. These facts are independent of spatial geometry.
+
+For the summed two-copy vector $v_G$ of a \emph{fixed full union graph pattern} $G$, any component $C$ avoiding the initial boundary has simultaneous full-top swap invariance $S_{\mathrm{top}(C)}v_G=v_G$. Swapping its internal copies permutes left/right activation and hidden-label choices, since both use the same record; clean cut tensors independently swap invariant at both ends, and there is no initial-state change on a nonbottom component. For the analogous four-amplitude operator sum $X_G$, full-top swap conjugation fixes $X_G$ for every nonbottom component (and after partial trace for all components on product input). A product mixed input may directly be expanded as sitewise swap-invariant density, or its local purifiers swapped and traced.
+
+We need no planar ordering. Let $\mathcal B(G)$ be all bottom-and-top components in the two-copy case. By invariance of the others, 
+\begin{equation}\label{eq:familytwo}
+ (I-S_Q)v_G
+ =\sum_{\emptyset\ne\mathcal F\subseteq\mathcal B(G)}
+ (-1)^{|\mathcal F|+1}\prod_{C\in\mathcal F}(I-S_{\mathrm{top}(C)})v_G.
+\end{equation}
+In four-copy case a component is bad if it meets $X$ at top and either $Y$ or bottom (omit bottom for product input). Every other component meeting $X$ has a full top swap leaving $X_G$ invariant, and no $Y$ sites. Its entire $X$-part swap thus cancels under $\Phi$, being replaceable by a swap on its other top sites (all traced in both copies). All swaps commute. With $\mathcal B(G)$ the bad components,
+\begin{equation}\label{eq:familyfour}
+ \Phi[(I-\Ad S_X)X_G]
+ =\sum_{\emptyset\ne\mathcal F\subseteq\mathcal B(G)}
+ (-1)^{|\mathcal F|+1}
+ \Phi\left[\prod_{C\in\mathcal F}(I-\Ad S_{\mathrm{top}(C)\cap X})X_G\right].
+\end{equation}
+These are exact finite inclusion--exclusion identities; crucially each prefactor depends ONLY on the selected family of exact components.
+
+Regroup the total expansion by these families $\mathcal F$, with all unselected outside graph choices unrestricted. Fix every active horizontal slot and copy assignment in the selected union, all other incident slots absent, and the touching clean split prescribed. Sum outside clean splits to their unsplit amplitudes for each outside choice, then independently sum outside Boolean choices on each amplitude, $\sum_{A\subseteq B}G_{S\cup A|\emptyset}=G_{S|B}$. This restores the homogeneous outside background exactly. Fixed absent slots touching two chosen components are fixed once. Forced clean factors tensor off because none of their incident bonds remain. Single-copy conditional L$^2$ estimates, iterated over independent bins and summed hidden labels, yield integrated vector norm of grouped two-copy family bounded by product weights of its members. In four-copy case square-root trace norm obeys the analogous product budget by
+$\int\sum_{\rm hidden}\prod_{q=1}^4\|\phi_q\|^{1/2}\le \prod_q(\int\sum_{\rm hidden}\|\phi_q\|^2)^{1/4}$; this uses individual L$^2$ norms, not any four-copy isometry assumption. The prefactors in \eqref{eq:familytwo}, \eqref{eq:familyfour} cost at most $2^{|\mathcal F|}$ and, after square root, $2^{|\mathcal F|/2}$, respectively.
+
+\section{Exploration of disjoint component families}
+\subsection{Coarse bins}
+Independent auxiliary horizontal success probability is $W/(1+W)$ (or using $W_4$), vertical $\epsilon/(1+\epsilon)$ (respectively $\epsilon_4$); dirty vertical successes redundant. For projective coarse bins vertical status is the actual independent no-mark event of probability $e^{-\gamma u}$; uniform conditional-schedule budgets allow averaging it. Probability of an exact selected family fixes all incident horizontal and clean vertical statuses, with shared inactive slots counted once. Ratio of product component weights to this probability compensated by
+\[
+ \exp\left(\Lambda\sum_{C\in\mathcal F}|V_C|\right),\qquad
+ \Lambda\le 2z\ln(1+W)+2\ln(1+\epsilon)
+\]
+(or respective four-amplitude weights); counting an inactive slot twice only increases compensation. Poisson vertical status needs no extra compensation. Every coarse vertex has at most $2z$ horizontal slots and two vertical slots.
+
+Start exploring one root, revealing tested coins only when a vertex is discovered, including all inactive boundary slots. All revealed successful edges join its component; any revealed slot leading outside known components must be inactive. To explore a further root in a distinct component, reject coincidence with known vertices. Otherwise all previously tested boundary coins are inactive and the untested coins remain independent conditional on the entire preceding adaptive exposure. Dirty redundant vertical coins can be tested too. Hence each new exploration is dominated by the original incidence bound with some slots deleted. With $W\le1/(100z)$, $\epsilon\le1/100$, the exponential queue $e^{\eta N_s}2^{Q_s}$ for $\eta=\ln(6/5)$ is a supermartingale since
+\[
+ (6/5)(1+7W)^{2z}(1+\epsilon)^2/2
+ \le (6/5)e^{0.14}(1.01)^2/2<1.
+\]
+The number of children per active horizontal at most three and per vertical one. Thus conditional $\E e^{\eta |V_C|}\le2$ for each fresh root. Since $\Lambda\le.04$, $\eta-\Lambda\ge\ln(11/10)$. For $T$ equal coarse bins, the weighted bottom-tail conditional bound is $2a^{T+1}$, and the target $Y$ tail is $2a^{d_G(i,Y)+1}$. These are uniform after earlier exact components revealed.
+
+For two-copy take $\tau=16/\gamma$, $T=\lfloor t/\tau\rfloor$, $u=t/T\in[\tau,2\tau]$, and the stated degree thresholds ensure $W\le1/(100z)$ and $\epsilon\le.01$. For four-copy $\tau_*=32/\gamma$, analogous binning, deterministic $\sqrt{x}\le1/(1024z)$ and Brownian $\sqrt{x}<1/(1024z)$ at its stated rates, so $W_4\le1/(100z)$; mixed $\epsilon_4\le14e^{-12}<.01$, or Poisson $e^{-32}$. These bounds also hold for a single short bin with no vertical cut and product starts; for arbitrary initial the short-time transient cap dominates.
+
+\subsection{Fine Poisson two-copy}
+Use any edge-color Trotter order once per bond per fine bin $\delta\le1/\gamma$. For a segment of $n$ occupied bins at most $zn$ incident slots, auxiliary active probability $W/(1+W)\le b\delta$, $b=2J$, ratio compensation $\exp(zb\sum_C\ell_C)$. Conditional on previous component exposures, all revealed monitor failures lie only in known segments, positive boundaries separate any unknown fresh segment. Opposite-segment masks are never queried by an inactive edge. Thus a new segment's length remains dominated by $1+G_-+G_+$ geometric failures with success $1-e^{-\gamma\delta}$, with searches truncated by exposed positive boundaries or temporal ends. At most $zn$ new independent edge tests; queue conditional child moment $\E2^X\le e^{zb\delta n}$. With $\theta=\gamma/16$ and $\eta=\ln(6/5)$ the companion geometric-mgf argument gives conditional $\E e^{\eta|V_C|+\theta\ell_C}\le2$ uniformly in previous exposures, since $\theta+zb\le\gamma/8$. A bottom path implies $\ell_C\ge t$, and $\theta-zb\ge\gamma/32$ under $\gamma\ge64zJ$. Hence per-root weighted bottom-tail at most $2e^{-ct}$. The exact Poisson limit at fixed volume follows by flagged Trotter and rounding convergence, and square-root impurity functional continuity, as in \cite{planar}; no uniform-in-volume approximation is needed to pass the already uniform constant.
+
+\subsection{Family sum and caps}
+Assign each bottom-and-top component its first top vertex in a fixed ordering; for bad four-copy use first top vertex in $X$. For each set of distinct roots explore components successively, rejecting any root already discovered. Drop the first-root restriction for an upper bound. The weighted joint budget is bounded by the product of the conditional single-root tail bounds just proved: previous weights measurable and each next conditional mean at most its uniform root bound; apply the tower rule. This does not treat exact components as independent. Sum over subsets of roots and include family prefactors. From \eqref{eq:two}, \eqref{eq:familytwo} we obtain
+\[
+ \E\sqrt{1-\Tr\rho_Q^2}\le
+ 2^{-1/2}[(1+4e^{-ct})^N-1]
+ \le 2^{-1/2}(e^{4Ne^{-ct}}-1).
+\]
+Cap at 1; for $x\le1/4$ use $e^{4x}-1\le4(e-1)x$, and for larger $x$ the cap, giving $\min(1,5Ne^{-ct})$. The fidelity/entropy conclusions follow as in \cite{planar}. For four-copy let $t_i=a^{d_G(i,Y)+1}+e^{-c_*t}$, omit temporal for products. Then \eqref{eq:familyfour} gives
+\[
+ \E d\le\sqrt2\left[\prod_{i\in X}(1+2\sqrt2\,t_i)-1\right]
+ \le\sqrt2(e^{2\sqrt2\sum_i t_i}-1).
+\]
+Using cap 2, separate $\sum_i t_i\le1/(2\sqrt2)$ and larger values, obtaining the linear bound of Theorem~\ref{thm:decay}. No graph topology enters.
+
+For its regular-box entropy consequence, let $B=A^c$, remove an inner boundary shell $C$ of thickness $\ell$ from $A$ with remaining $X$. In a rectangular box of full face area $S$, $|C|\le S\ell$ and the number of sites at each distance to $B$ is at most $S$. For a pure branch, $\rho_{XB}$ has rank at most $2^{S\ell}$; its trace-distance product comparison implies the top $2^{S\ell}$ eigenmass of $\rho_X\otimes\rho_B$ is at least $1-d_y$. The top $M$ product eigenmass is at most top $M$ mass of either marginal (for each eigenindex of one factor at most $M$ eigenindices of the other can be used). Thus the mean Schmidt tail beyond $2^{S\ell}$ is at most $\min(1,C S a^\ell+8Ne^{-c_*t})$. It is zero once $S\ell\ge N$. As in \cite{planar}, entropy is bounded by $\ln\zeta(2)+2\sum_k\lambda_k\ln k$ using the scalar Gibbs comparator $k^{-2}/\zeta(2)$. Integrating log-index tails and splitting at $\ell=O(\log(2+S))$ gives $O(S\log(2+S))+O(N^2e^{-c_*t})$. Exact higher-dimensional area scaling not asserted.
+
+\section{A universal operational purification criterion}\label{sec:minimax}
+This section applies to any efficient finite-input/finite-physical-output instrument, not just the graph models. Write $\mathcal N_y(\rho)=M_y\rho M_y^\dagger$, $\int M_y^\dagger M_y\,d\nu=I$, and let 
+\[
+ \varepsilon=\sup_\rho\int p_\rho(y)[1-\lambda_{\max}(\omega_{\rho,y})]d\nu.
+\]
+Define $\delta_{\rm same}$ as infimum diamond distance to entanglement-breaking cq instruments preserving the full record distributions for every input, and $\delta_{\rm any}$ the infimum allowing altered record distributions on the same output label space.
+\begin{theorem}[Uniform impurity and entanglement breaking]
+\[
+ 2\varepsilon\le\delta_{\rm same}\le \min(2,2\sqrt{2\varepsilon}),
+ \qquad
+ \varepsilon\le\delta_{\rm any}\le\delta_{\rm same}.
+\]
+There is a single pure state estimator on the physical output, based only on record, with uniform expected trace distance (half norm) at most $\sqrt{\min(1,2\varepsilon)}$.
+\end{theorem}
+\begin{proof}
+Let $P_y$ range over measurable density fields on the physical output. Use the maximally mixed input's record measure as finite reference, discarding zero Kraus branches. The density-valued field set is weak-* compact convex in finite-dimensional matrix-valued $L^\infty$: positivity tested against nonnegative integrable functions and a countable dense set of constant vectors, trace one likewise closed. Its linear image
+\[
+ \mathcal B=\left\{\int M_y^\dagger P_y M_y\,d\nu\right\}
+\]
+is compact convex in finite-dimensional Hermitian space, since coefficients integrable by $\int M_y^\dagger M_y=I$. For every input $\rho$ the maximum of $\Tr \rho B$ over $\mathcal B$ equals the average top posterior eigenvalue, by pointwise measurable top-eigenprojection selection (fixed basis tie rule), hence at least $1-\varepsilon$. Bilinear minimax gives a single field $P_y^*$ such that $B(P^*)\ge(1-\varepsilon)I$. Prepare $P_y^*$ using the original record measurement effect, preserving reference marginal and record law for every input. For a purified input each true normalized joint output is pure; its squared fidelity to $P_y^*\otimes\omega_{R,y}$ is $\Tr P_y^*\omega_{B,y}^2\ge(\Tr P_y^*\omega_{B,y})^2$ by Schmidt expansion and scalar Jensen. Thus actual mean trace distance at most $\sqrt{2\varepsilon}$ by fidelity and Jensen, yielding the diamond upper bound uniformly over purified inputs. For the pure estimator round $P_y^*$ measurably to its top rank-one projection $Q_y$, with $I-Q_y\le2(I-P_y^*)$ because nonleading eigenvalues at most $1/2$. Hence $\E[1-\Tr Q_y\omega_y]\le\min(1,2\varepsilon)$ and the stated trace distance.
+
+Conversely for any input purification, use the record-dependent normalized true pure-branch projector as a test. The true probability is 1, while a separable conditional branch of any EB output has overlap at most $\lambda_{\max}(\omega_{B,y})$. Conditional separability holds also for continuous classical outputs by disintegration of the finite-dimensional separable cone (test by countable dense separating witnesses). With identical record law this yields $\varepsilon\le\delta/2$ after supremum over inputs, $\delta$ diamond norm. For altered record law, the test bound differs by at most record TV$\le\delta/2$ in addition, yielding $\varepsilon\le\delta$. 
+\end{proof}
+In particular Theorem~\ref{thm:pure} gives a \emph{single} record-law-preserving EB approximation in logarithmic time, uniformly in total dimension; this is stronger than an input-dependent separable comparison. No efficient computation of the minimax field claimed, and no equivalent assertion for unflagged non-efficient channels.
+
+\section{Spacetime conditional locality}
+\subsection{The coherent unretained-record instrument}
+For a recent time window, split the product reference record into kept paths $y$ (local monitoring and internal Brownian bond controls in $U$) and unretained labels $z'$. For arbitrary pure physical-reference input $\psi$, let
+\[
+ \Psi_y(z')=(M_{y,z'}\otimes I_R)\psi
+ \in \mathcal H_Q\otimes\mathcal H_R\otimes E_{\rm out},\qquad
+ E_{\rm out}=L^2(\nu_{\rm out}).
+\]
+This is a vector-valued amplitude map: $\|\Psi_y\|^2=p_{\rm in}(y)$ is precisely the actual kept record density, and normalization gives a pure conditional state $\omega_y$ on physical+reference+outer record Hilbert. Measuring the coordinate PVM on $E_{\rm out}$ produces the actual classical outside-record cq density (for continuous labels use multiplication projections on $L^2$; diagonal vector outer-product density defines a CPTP measurement by linear extension). Thus no unobserved records are assigned a spurious physical law.
+
+Set $Y=R E_{\rm out}$ and retain $X,Y$ of copy 1. The four-amplitude identity and square-root Born factor now apply to the kept record:
+\[
+Z_y=p_{\rm in}(y)^2(\omega_{XY,y}-\omega_{X,y}\otimes\omega_{Y,y}),
+\quad 
+\E_y d_y\le\sqrt2\int\sqrt{\|Z_y\|_1}\,d\nu_{\rm in}.
+\]
+Each of the four amplitude factors has its \emph{own} outer Hilbert coordinate, sharing only kept $y$. Integrated squared-norm of each factor includes the full outer reference law, as part of its vector norm. This is essential for H\"older and the correct actual normalization.
+
+\subsection{Clipped graph and reference/outside decoupling}
+Expand the amplitude only over bonds with at least one endpoint in $U$, leaving outside-only bonds as homogeneous background. In each inside bin use the usual internal hyperedges, but an active crossing bond-bin joins its two inside time-boundary vertices and is marked as a boundary contact. No outside vertex explored. A site-bin incident to either internal or crossing active slot is dirty. Other inside site-bins have no incident selected or background bond and factor independently, with same clean split as before (inside monitor records kept). Bad components now meet $X$ and either bottom or a crossing mark. A good component avoids initial states and every active crossing; all its tensor connections are truly inside and depend only on shared kept paths. Swapping its two copies on both ket/bra permutes choices exactly, leaving $E_{\rm out}$ and $R$ untouched. Outside components may connect through background or common outside sites, but any component communicating this way is marked bad. Good full-top swaps cancel under partial trace as before: all other physical top vertices in a good component are discarded, and no swap acts on $Y$.
+
+Apply \eqref{eq:familyfour} to this bad set. Prefactors depend only on selected exact clipped components. Resummation of unrestricted outside clean splits and amplitude choices is algebraically identical, including crossing slots not incident on selected vertices. For fixed prescribed activations, the four grouped amplitudes are vectors in their respective outer Hilbert spaces. Their hidden all-equal inside label sums and mixed patterns have identical scalar weights as before. Applying H\"older over kept paths and hidden labels uses each vector's $L^2$ norm including its own outer coordinates; consequently iterated single-copy coefficient estimates integrate both kept and outer reference increments, with previous outside record Hilbert retained as a side register. This yields precisely the same family weights, without assuming shared outer paths or actual independence of unkept outcomes. For Poisson integrate full independent clock schedules in each outer Hilbert; the single-copy coarse coefficient bound is uniform in schedule. Kept clean clock statuses have the required independent probabilities. All outside choices unrestricted.
+
+The clipped auxiliary exploration inherits conditional independence and degree bounds; any active crossing mark supplies at most one additional inside vertex. Root $i$ reaching a mark requires at least $d_G(i,V\setminus U)$ inside vertices, while bottom needs $T+1$. The family estimate thus gives
+\begin{equation}\label{eq:clipped}
+ \E_y\|\omega_{X,E_{\rm out},R}-\omega_X\otimes\omega_{E_{\rm out},R}\|_1
+ \le \min\{2,8\sum_{i\in X}(a^{d_G(i,V\setminus U)}+e^{-c_*t})\}.
+\end{equation}
+This is uniform in initial correlations and outside Hilbert dimension. Measuring $E_{\rm out}$ and tracing $R$ contracts the norm: the cq joint divergence becomes exactly the conditional average of $\|\rho_{X|y,z'}-\omega_{X|y}\|_1$ under the actual outside-record law. This proves the full-record versus retained-record marginal bound. With $U=V$ and $Y=R$ alone, the same proof gives local reference decoupling $ \min(2,8|X|e^{-c_*t})$ regardless total graph size.
+
+\subsection{Uniform input and recent-history estimator}
+Write $A_{y,z'}(\rho)=\Tr_{Q\setminus X}M_{y,z'}\rho M_{y,z'}^\dagger$, $p_{\rho}(y,z')=\Tr A_{y,z'}(\rho)$. For measurable density field $P_y$, use risk
+\[
+ L(\rho,P)=\int\|A_{y,z'}(\rho)-p_\rho(y,z')P_y\|_1\,d\nu_{\rm in}\,d\nu_{\rm out}.
+\]
+As above density fields weak-* compact under a finite measure equivalent to the common sigma-finite retained reference law. Risk convex and weak-* lower semicontinuous in the field: integrated trace norm supremum over measurable bounded Hermitian tests, each linear coefficient of $P_y$ integrable (integrate $p_\rho$ times test over $z'$ first). For every finite prior on inputs append its classical label $J$ into initial reference, apply \eqref{eq:clipped}, and then measure both $J,E_{\rm out}$. This yields average risk at most $\delta_{X,U}$ for the Bayes retained posterior of the mixture. 
+
+For any finite input list the attainable upward set of simultaneous risk vectors is closed convex (compact fields and lower semicontinuity). If the vector with every component $\delta_{X,U}$ lay outside, strict separation would give nonnegative separating coefficients, normalized to a finite prior, with minimum average risk above $\delta_{X,U}$, contradiction. Thus every finite input list admits a common estimator satisfying all these bounds. The closed field risk sublevels have the finite intersection property, so a single $P_y$ works for every input simultaneously. This proves the full-record posterior estimation part of Theorem~\ref{thm:local}, not just estimation of the retained posterior. For longer history condition earlier records: the conditional input is arbitrary and future specified dynamics have independent new increments. Apply uniform bound and average earlier records. Only last-window records within $U$ enter the estimator.
+
+A useful separate temporal consequence with $U=V$ is diamond approximation of the recorded \emph{local-output} channel by one record-law-preserving EB instrument at error $\min(2,16|X|e^{-c_*t})$. The same finite-prior argument gives local estimator risk at most $\delta=\min(2,8|X|e^{-c_*t})$; reference decoupling from \eqref{eq:clipped} with no outside environment gives mean distance from product of local/reference marginals at most $\delta$. Replacing local marginal by estimator changes mean distance at most $\delta$ for every reduced input, giving the asserted reference-uniform diamond bound.
+
+\section{Exterior-model-independent estimator}\label{sec:exterior}
+Fix $U$ and its internal model, target $X$, monitoring strength, and at each inside site at most $z$ total incident internal and possible boundary port slots. A boundary port may couple that site to an arbitrary finite exterior quantum system, with deterministic norm $\le J$ or sum of Brownian direction squared norms $\le j$. Missing ports have zero interaction. Outside-only dynamics may be the corresponding efficient time-local models with arbitrary finite parameters, or independent time-local amplitude processes infinitesimally mean-square isometric (also at intermediate scheduled jumps); a mere terminal isometry for arbitrary non-Markov dynamics is not enough. No feedback into $U$ from outside except the bounded ports. Let $r_i=1+d_U(i,\partial_{\rm ports})$ with infinity if no accessible port. This lower bounds distance to outside in any allowed extension. Define $\delta=\min(2,8\sum_{i\in X}[a^{r_i}+e^{-c_*t}])$.
+
+We claim the estimator in Theorem~\ref{thm:local} can be chosen from this fixed internal model and port bounds, \emph{uniformly over unknown exterior dynamics, graph size/geometry, and initial states}. To see this consider any finite prior of pairs (exterior model $j$, initial density $\rho_j$) with weights $\pi_j$. Keep common internal reference paths $y$, since local dynamics shared, but allow each model its own outside Hilbert $K_j$, purifier $R_j$ and record coordinate measure $\nu_{{\rm out},j}$. Pad boundary ports with zeros when absent and, for each finite family, crossing Brownian directions with zero-generator directions when needed. For each initial purification $\psi_j$ define
+\[
+ E_j=K_j\otimes R_j\otimes L^2(\nu_{{\rm out},j}),\qquad
+ E=\bigoplus_j E_j,\qquad
+ \Psi_y=\bigoplus_j\sqrt{\pi_j}\,(M^{(j)}_{y,z'_j}\otimes I)\psi_j .
+\]
+This is a vector in $\mathcal H_U\otimes E$, with norm square exactly mixture actual kept law, no probability ratio between different exterior reference spaces. Coordinate measurement of the orthogonal sector $j$ and outer record $z'_j$ gives actual conditional class and outside observations. Treat internal bonds and common padded ports as the distinguished expansion slots, outside dynamics as background in each sector. Four-amplitude graph and swaps are now on $U$ only. A good clipped component avoids bottom and active ports, so its operators depend only on the identical internal model and shared kept paths, even for exterior sector indices different across copies. It never swaps model flags or exterior record variables. Thus full-top swap invariance and family cancellation after tracing except $X,E$ hold exactly.
+
+The single-amplitude $L^2$ bounds are applied separately in each sector, including independent exterior reference coordinates, then summed orthogonally. All homogeneous mean-square norm drift cancels with independent time-local exterior processes, regardless their strength or dimension; forcing on an internal bond or boundary port has the same bounds. In Brownian case the sum of squared direction norms is bounded \emph{per sector}; we do not replace it by a potentially larger sum of directionwise suprema over sectors. Conditional previous vectors can have arbitrary sector weights, and the same uniform bound still sums. Forced clean sites share inside scalar factors and hidden labels. Hence the clipped family resummation and four-amplitude H\"older argument hold with $E$ in place of $E_{\rm out},R$, uniform number of exterior models. Root reaching marked port needs at least $r_i$ inside vertices; therefore the analogue of \eqref{eq:clipped} gives mean decoupling error at most $\delta$ between $X$ and $E$. Measure exterior sector and outside record in $E$ to get
+\[
+ \sum_j\pi_j\,\E_{{\rm Born},j}\|\rho_{X|y,z'_j}-P_y^{\rm prior}\|_1\le\delta
+\]
+for the actual retained posterior of this finite mixture. This holds for EVERY finite prior of model-input pairs. Their retained reference coordinate is common; take any finite measure equivalent to that fixed sigma-finite reference (not any one model's posterior). Per-pair risk convex weak-* lower semicontinuous in the density field exactly as above, with each pair's own exterior coordinate integrated. Finite-prior separation and compact finite intersection therefore give one estimator for all allowed exterior models and inputs, independent of exterior parameters or Hilbert sizes. Temporal conditioning again applies uniformly for unknown initial physical state. The theorem asserts existence of the local-model-only estimator, not a computationally efficient method to find it.
+
+\section{Prior and scope}
+The dynamical purification phase picture and error-protected subspaces of monitored random circuits were established by Gullans--Huse \cite{gullans}. Bompais et al.~\cite{bompais}, Section 6, identify continuous-time extension and size/frequency scaling as future directions of finite-dimensional discrete-time exponential purification and chosen-prior filter stability. Our strong continuous-time interacting theorems concern uniform size bounds and record-only estimators, not all monitoring rates or every chosen-prior filter. Lieb--Robinson velocity bounds and information propagation with measurement, e.g. \cite{locality}, address related but distinct locality questions; conditional mean full-record posterior approximation requires treatment of unretained outcome conditioning, supplied here by coherent outer-record decoupling. Standard quantum smoothing, e.g. \cite{smoothing}, treats inference with partial records; we give uniform quantitative local-record sufficiency in specified strongly monitored dynamics. The direct trace-correlation/Schmidt-tail proof does not infer an exact higher-dimensional area law. All strong thresholds sufficient, not optimal. No claim of arbitrary non-Markov/feedback exterior dynamics, pathwise locality, efficient minimax evaluation, general all-rate phase classification, formal Lean verification or externally established priority. 
+
+\paragraph{AI disclosure.} AI assistance was used to develop, check and prepare this manuscript. Internal independent mathematical review has been completed; external peer review remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{gaussian} S. S. Rangineeni, \emph{A rigorous strong-monitoring area law and purification bound for one-dimensional free fermions}, companion manuscript (2026).
+\bibitem{planar} S. S. Rangineeni, \emph{Universal logarithmic purification and area laws in strongly monitored one-dimensional interacting systems}, companion manuscript (2026).
+\bibitem{gullans} M. J. Gullans and D. A. Huse, \emph{Dynamical purification phase transition induced by quantum measurements}, Phys. Rev. X 10, 041020 (2020).
+\bibitem{bompais} M. Bompais, N. H. Amini, J. P. Garrahan, M. Gu\c{t}\u{a}, \emph{The rate of purification of quantum trajectories}, J. Phys. A 59, 395301 (2026), \href{https://arxiv.org/abs/2601.14023}{arXiv:2601.14023}.
+\bibitem{locality} \emph{Locality and error correction in quantum dynamics with measurement}, \href{https://arxiv.org/abs/2206.09929}{arXiv:2206.09929}.
+\bibitem{smoothing} \emph{Quantum state smoothing: why the types of observed and unobserved measurements matter}, New J. Phys. (2019), \href{https://doi.org/10.1088/1367-2630/ab396e}{doi:10.1088/1367-2630/ab396e}.
+\end{thebibliography}
+\end{document}

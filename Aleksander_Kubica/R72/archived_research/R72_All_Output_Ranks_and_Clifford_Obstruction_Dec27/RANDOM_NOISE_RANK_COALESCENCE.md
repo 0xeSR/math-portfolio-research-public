@@ -1,0 +1,50 @@
+# Rank coalescence and exact cutoff for Haar-refreshed randomly changing noisy channels, including bounded interacting components
+Private R72 continuation, 27 December 2026. Generalizes the all-output-ranks Haar theorem to arbitrary iid random noise maps, even with changing ranks and supports. In particular permits genuine entangling gates and varying internal interaction partitions inside fixed, bounded-size components. Does not claim growing-component entangling cutoff or historical priority.
+
+## Theorem
+Let d≥2 be fixed. Let (N_j,U_j) be independent across macrosteps, with N_j sampled from an arbitrary fixed probability distribution over CPTP maps M_d→M_d, and U_j independent Haar on U(d), independent also of N_j. Define Φ_t=(N_t∘Ad_{U_t})⋯(N_1∘Ad_{U_1}), normalized Choi J_t, baseline K_t=I/d⊗Φ_t(I/d), and μ_t=E[1−F(J_t,K_t)] for root fidelity. Set
+
+  ū = E[||B_{N_j}||_F²/(d²−1)],
+
+where B_N acts on the real traceless Hermitian subspace. If 0<ū<1, then μ_t=Θ_{d,distribution}(ū^t). For n independent spatial components with copies of this macrostep law the reference-complete product cutoff is log n/(−log ū) in macrosteps with a bounded window in probability, under the earlier product criterion. The input dimension d can itself be a block dimension q^k for fixed k≥2, not just a single-site dimension. No requirement that N_j preserve a reference state, be memoryless within its macrostep, share output support/rank, or be tensor-product on the k sites.
+
+If ū=1 all sampled maps are unitary a.s. (no forgetting); if ū=0 all sampled maps are replacers a.s. (one-step forgetting). If the distribution consists solely of unitaries/replacers and 0<ū<1, the exact μ_t=(1−1/d)ū^t.
+
+## Rank-coalescence lemma
+For a fixed CPTP N with D_N=rank N(I), define f_N(r)=max_{rank ρ=r} rank N(ρ). Output support depends only on input support, and the maximum is attained since ranks take finitely many values. f_N is nondecreasing because one can extend an input subspace, and the output support spans Kraus images of that input subspace. For any rank-r state ρ, independent Haar U satisfies rank N(UρU†)=f_N(r) a.s.: choose a maximal-rank Kraus-column minor nonzero for some U and use that its squared modulus is real analytic and not identically zero. This is the identity established in the previous rank-growth proof. For a channel neither unitary nor replacer the same proof gives
+
+  f_N(r)≥min(D_N,r+1),  f_N(r)=D_N for r≥D_N.
+
+For a unitary f_N(r)=r. For a replacer all values are its fixed output rank. These assertions hold for every fixed N and hence a.s. when N is independently sampled; the exceptional Haar set can depend on N. Measurability of resulting rank events follows since output rank is a Borel function of density matrices.
+
+Consider a coupled pure input vv† and maximum-rank input I/d, evolved under the same random word of length L. At every stage support of the first output is included in support of the second since vv†≤d(I/d), an inequality preserved by CP maps. In particular equality of ranks is equivalent to equality of supports, and support equality persists under every subsequent channel (positive matrices on identical finite-dimensional support dominate each other up to positive scalar multiples). If their ranks before a fresh nonunitary nonreplacer noise step are r^-<r^+, their fresh ranks a.s. are f_N(r^-),f_N(r^+). If these remain unequal, then f_N(r^-)<D_N, and the preceding lower bound forces f_N(r^-)≥r^-+1. Thus every such step either coalesces the two supports or strictly increases the smaller rank. A unitary preserves both ranks, and a replacer immediately coalesces and kills all input dependence. Consequently any word containing at least d−1 nonunitary nonreplacer macrosteps coalesces the support from a pure and maximally mixed input a.s., irrespective of the ranks and orientations of the sampled output supports at each step. This statement also applies when nonunitary steps are interleaved with unrelated unitary steps; the count (not consecutive run length) controls the failure probability.
+
+## Uniform block regularization with arbitrary random support
+Write p_U=Pr[N is unitary], p_G=Pr[N nonunitary and nonreplacer], p_R=Pr[N replacer]. Boundary cases are as in the theorem. If p_G=0 then a realized sequence is either all unitary (probability p_U^t) or a replacer (otherwise), which proves the exact formula with ū=p_U. Assume p_G>0, so ū>p_U since the unitarity of each channel counted in p_G is strictly positive. Choose a positive integer L≥d−1 such that
+
+  b_L := ∑_{j=0}^{d−2} binom(L,j) p_G^j p_U^(L−j) < ū^L.
+
+If p_U=0 this is zero for L≥d−1. Otherwise the ratio tends to zero by an exponential beating a polynomial. This is the probability that an independent random block of L macrosteps contains no replacer and fewer than d−1 rank-growth steps.
+
+Let Q be the realized random block channel and let σ be any previous baseline chosen from prior history. Choose a top eigenvector v so σ≥vv†/d. The distributions of the pair (Q(vv†),Q(I/d)) and the sampled map-category record are independent of v because U_1 is independent Haar, while U_1(I/d)U_1†=I/d. On a block with no replacer and ≥d−1 rank-growth steps, rank coalescence implies supp Q(vv†)=supp Q(I/d). Since Q(vv†)/d≤Q(σ)≤d Q(I/d), the baseline Q(σ) has exactly the same support. Define λ_min^+(ρ) as the smallest strictly positive eigenvalue of a density matrix ρ. On this event λ_min^+(Q(σ))≥λ_min^+(Q(vv†))/d. Choose δ>0 small enough that
+
+  b:=b_L + Pr[no replacer, ≥d−1 rank-growth steps, λ_min^+(Q(v_0v_0†))<dδ] < ū^L.
+
+The probability added tends to zero as δ↓0 because every nonzero finite-dimensional density matrix has strictly positive λ_min^+, even when rank deficiency occurs and varies with words. The bound b is uniform conditional on arbitrary past: the block is iid from past and v may be selected according to past. On a block containing a replacer, the whole realized channel Φ becomes a replacer, so its Choi difference is zero. Every remaining block not included in the b-probability exceptional event has baseline minimum positive eigenvalue ≥δ, with support matching the full output from Q(I/d). No continuity assumption on ranks or eigenvalues of sampled channels is required.
+
+## Bures metric on dynamically changing supports and recurrence
+For every realization J_t is supported on reference C^d⊗S_t, S_t=supp σ_t, since its output marginal equals σ_t. To see the general fact, for the projector P onto S_t^⊥, Tr[(I⊗P)J_t]=0 and positivity implies (I⊗P)J_t=J_t(I⊗P)=0. K_t is strictly positive on that reduced joint support. Define g_t=g_{K_t}(J_t−K_t) in the reduced matrix algebra as in the preceding R72 note. For any next block Q, viewed as a map from S_t into S_{t+L}=supp Q(σ_t), the restriction is CPTP: all positive inputs on S_t are dominated by positive multiples of σ_t and therefore have output supported on S_{t+L}. Thus the exact variational contraction argument applies between reduced supports and gives g_{t+L}≤g_t on every path. This avoids invoking inverse matrices on the ambient singular complement. On a replacer block g_{t+L}=0. On every block with baseline min-positive-eigenvalue at least δ,
+
+  g_{t+L} ≤ [d/(2δ)] ||Δ_{t+L}||_2²
+           ≤ [M^(2L)/(2dδ)] ||A_t||_F²,
+
+where Δ_t=J_t−K_t and M=√d bounds all Hermitian Hilbert–Schmidt operator norms of a CPTP map in fixed dimension: ||N(X)||_2≤||N(X)||_1≤||X||_1≤√d||X||_2 for Hermitian X. The Choi identity ||Δ_t||_2²=||A_t||_F²/d² holds on ambient space and unchanged upon restriction. A_t is the traceless action of Φ_t. Conditional first choose N, then use orthogonal Haar twirling for its B_N; averaging N gives exact E[||A_{t+1}||_F²|past]=ū||A_t||_F². Hence E||A_t||_F²=(d²−1)ū^t. On bad blocks invoke pathwise g_{t+L}≤g_t and the uniform conditional failure bound b<ū^L. Therefore
+
+  E g_{t+L} ≤ b E g_t + [M^(2L)/(2dδ)](d²−1)ū^t.
+
+As in the preceding proof, iterate at multiples of L and use pathwise monotonicity between them to obtain E g_t=O(ū^t). The Bures path upper 1−F≤g_t is valid within the reduced joint support (same fidelity as the ambient matrices); Fuchs–van de Graaf lower 1−F≥||Δ_t||²_2/8 gives Ω(ū^t) directly. This proves the exact exponent.
+
+## Spatial interpretation and clear limitation
+Consider n independent bounded-size components each containing k physical q-level sites (d=q^k). A macrostep starts with an independent global Haar unitary on that component, followed by any sampled finite physical circuit of entangling and local gates and CPTP noise maps entirely inside that component. For example its internal two-site pairings may vary randomly during and across macrosteps; channels may reset, discard coherences, change rank or substantially alter baseline temperature. If macrostep laws are iid across component and time, this is precisely the theorem. Every component evolves independently but input entanglement across components and an arbitrary passive external reference are permitted by the product complete-criterion. The theorem also tolerates components of varying bounded dimensions and distributions via the prior heterogeneous product criterion if local deficit rates/constants are controlled explicitly; a common scalar center is only asserted for iid components.
+
+This is genuine spatial interaction inside each bounded component, not interaction between independently factored components or a claim for arbitrary local circuit depth and architecture. In particular the proof does not bound constants uniformly as k grows, does not construct a constant-depth exact Haar unitary on a growing lattice, and does not settle changing pairings whose union connects unboundedly many sites. The full-component Haar refresh assumption is essential in this proof. The finite Clifford obstruction in the sibling note shows why simply replacing it with a 2-design can fail even at one qubit. Exact exponent formulas are in macrosteps, not a statement about universal elementary gate count. No prior-art novelty claim; no Lean or independent kernel replay claimed.

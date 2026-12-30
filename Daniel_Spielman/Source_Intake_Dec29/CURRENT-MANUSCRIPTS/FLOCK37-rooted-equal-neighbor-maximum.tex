@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title{\textbf{The Exact Scrambling Bound for Rooted Equal-Neighbor Products}}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n\ge 2$. We determine the maximum scrambling coefficient of a product of $n-1$ equal-neighbor stochastic matrices whose communication graphs are rooted and contain self-loops. The maximum is $1-1/n!$. In particular, the bound $1-n^{-(n-1)}$ of Cao, Spielman, and Morse is attained in their flocking model only for $n=2$. The universal estimate follows from the first meeting of two reachable support sets and monotonicity of row overlap; an explicit frontier construction attains equality. A Lean formalization of the finite-product theorem, including the attaining family, is supplied. The result concerns the finite-product coefficient, not the joint spectral radius over infinite products.
+\end{abstract}
+
+\section{Problem and result}
+Cao, Spielman, and Morse consider equal-neighbor flocking matrices in a varying rooted communication network \cite{csm}. Following equation (12) on page 2360, they distinguish an attaining rooted stochastic matrix from an actual flocking matrix, leaving attainment of their numerical bound unresolved in the latter class except in dimension two. We prove a sharp replacement bound for that class.
+
+Let $V$ be a finite set of cardinality $n$. For each communication step let $N(i)\subseteq V$ be the row-neighbor set of vertex $i\in V$, with $i\in N(i)$, and suppose the directed graph whose arcs run from $i$ to the elements of $N(i)$ has a vertex reachable from every other vertex. (These arcs reverse the usual information-flow convention.) The actual equal-neighbor matrix is
+\begin{equation}\label{eq:flock}
+ F_{ij}=\begin{cases}|N(i)|^{-1},&j\in N(i),\\0,&j\notin N(i).\end{cases}
+\end{equation}
+For a row-stochastic matrix $P$, put
+\begin{equation}\label{eq:mu}
+ \mu(P)=\max_{i,j\in V}\left(1-\sum_{k\in V}\min\{P_{ik},P_{jk}\}\right).
+\end{equation}
+We read the product from left to right, as a row-vector walk; because all matrix sequences are allowed, reversing the list gives the chronological product used in \cite{csm}.
+
+\begin{theorem}\label{thm:main}
+For every sequence of $n-1$ matrices of the form \eqref{eq:flock} satisfying the rootedness condition,
+\begin{equation}\label{eq:factorial}
+ \mu(F_1F_2\cdots F_{n-1})\le 1-\frac{1}{n!}.
+\end{equation}
+For each $n\ge 2$, there exists an admissible sequence attaining equality. Thus the right-hand side of \eqref{eq:factorial} is the exact finite-product maximum.
+\end{theorem}
+
+\begin{corollary}
+The upper bound $1-n^{-(n-1)}$ in \cite[Eq.~(12)]{csm} is attained by an actual rooted flocking matrix sequence when $n=2$ but not when $n\ge 3$.
+\end{corollary}
+\begin{proof}
+For $n=2$ the two expressions agree. For $n\ge 3$, the factors $2,3,\ldots,n$ are all at most $n$ and at least one is strictly smaller; hence $n!<n^{n-1}$. Theorem~\ref{thm:main} gives the strict improvement.
+\end{proof}
+
+\section{Universal overlap estimate}
+Let $P_u=F_1\cdots F_u$, with $P_0=I$. For each pair $i,j$, write $S_u$ and $T_u$ for the supports of rows $i$ and $j$ of $P_u$. All entries are nonnegative, and matrix multiplication identifies the evolution of a support with the union of row-neighbor sets in the next graph. Self-loops imply $S_u\subseteq S_{u+1}$ and $T_u\subseteq T_{u+1}$.
+
+\begin{lemma}\label{lem:meeting}
+If $i\ne j$, the supports meet by step $n-1$. If their first meeting is at step $t$, then for $0\le u<t$,
+\begin{equation}\label{eq:support}
+ |S_u|,\ |T_u|\le n-t+u.
+\end{equation}
+\end{lemma}
+\begin{proof}
+While the sets are disjoint, they cannot both be unchanged in the next rooted graph. Indeed, an unchanged support would be a nonempty set closed under that graph's row-neighbor relation, so would contain the vertex reachable from all vertices. Two such sets cannot be disjoint. Consequently, whenever the sets are still disjoint after a step, their combined cardinality has increased by at least one. Starting with two singletons, after $n-1$ disjoint steps the combined cardinality would exceed $n$.
+
+Before the first meeting, $S_{t-1}$ and $T_{t-1}$ are disjoint, of combined cardinality at most $n$. From time $u$ to $t-1$ there are $t-1-u$ steps of combined growth at least one. Therefore
+\[
+ |S_u|+|T_u|\le n-(t-1-u).
+\]
+Each support is nonempty, yielding \eqref{eq:support} for both.
+\end{proof}
+
+\begin{lemma}\label{lem:overlap}
+If $k\in S_t\cap T_t$ at the first meeting, then
+\begin{equation}\label{eq:joint}
+ (P_t)_{ik},\ (P_t)_{jk}\ge \frac{(n-t)!}{n!}\ge\frac1{n!}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a positive path contribution from row $i$ to vertex $k$ in $t$ steps. At step $u$ every neighbor of the preceding path vertex is contained in $S_u$, since that vertex belonged to $S_{u-1}$. Its positive transition weights are consequently at least $1/|S_u|$. For $u<t$ apply \eqref{eq:support}; at $u=t$ use $|S_t|\le n$. The chosen path contributes at least
+\[
+ \frac{1}{(n-t+1)(n-t+2)\cdots n}=\frac{(n-t)!}{n!}.
+\]
+The same argument for a path from row $j$ proves the second estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:mon}
+For any nonnegative row probability vectors $p,q$ and row-stochastic $F$,
+\begin{equation}\label{eq:mon}
+ \sum_k\min\{(pF)_k,(qF)_k\}\ge\sum_a\min\{p_a,q_a\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $k$, both $(pF)_k$ and $(qF)_k$ are at least $\sum_a\min\{p_a,q_a\}F_{ak}$. Sum over $k$ and use the unit row sums of $F$.
+\end{proof}
+For distinct rows, Lemma~\ref{lem:overlap} gives overlap at least $1/n!$ at the first meeting; Lemma~\ref{lem:mon} preserves that overlap through the remaining steps. Identical rows have overlap one. Taking the finite maximum in \eqref{eq:mu} proves the upper bound of Theorem~\ref{thm:main}.
+
+\section{An attaining rooted sequence}
+Take $V=\{0,1,\ldots,n-1\}$ and put $r=n-1$. At step $t\in\{1,\ldots,n-1\}$ let the row-neighbor sets be
+\begin{equation}\label{eq:construction}
+ N_t(i)=\begin{cases}
+ \{0,1,\ldots,t\},&i=t-1,\\
+ \{i,t-1\},&i<t-1,\\
+ \{i,r\},&t\le i<r,\\
+ \{r\},&i=r.
+ \end{cases}
+\end{equation}
+Every set contains its vertex. Each vertex reaches $r$ in the row-neighbor relation: if $i<t-1$ it reaches $t-1$ first, the frontier $t-1$ reaches $t$, and if $t\ne r$ then $t$ reaches $r$. Thus each individual graph is rooted.
+
+From row zero the support after step $t$ is exactly $\{0,\ldots,t\}$. To reach $r$ in exactly $n-1$ steps, a path must advance to the newly reached frontier at every step. Among previously reachable vertices only $t-1$ can reach $t$ in step $t$. Hence the unique path from zero to $r$ in $n-1$ steps has weight
+\begin{equation}\label{eq:path}
+ (P_{n-1})_{0r}=\prod_{t=1}^{n-1}\frac{1}{t+1}=\frac1{n!}.
+\end{equation}
+Row $r$ stays a point mass at $r$ throughout. The overlap of rows zero and $r$ is exactly \eqref{eq:path}. Applying \eqref{eq:mu} proves attainment and completes the proof of Theorem~\ref{thm:main}.
+
+\section{Relation to previous work and verification}
+The general rooted-product bound in \cite{csm} uses the lower bound $1/n$ for every positive entry. The subsequent treatment in \cite{cma} retains that generic coefficient. Huang and Yu \cite{hy} study the spectral behavior of fixed equal-neighbor matrices, rather than products with arbitrarily changing rooted graphs. F\"ugger, Nowak and Schwarz \cite{fns} give sharp asymptotic and approximate consensus results for other algorithms; these do not identify the maximum in Theorem~\ref{thm:main}. The explicit first-meeting argument above uses the original equal-neighbor rule to replace this generic estimate. Targeted checks for the factorial coefficient, equal-neighbor rooted products, and exact attainment did not locate a matched prior proof. This is evidence for an unresolved precise question, not a claim of certified priority.
+
+The finite model and proof have been formalized in Lean 4.29.0-rc4 with Mathlib revision \texttt{294b7c26a7cac74c34b43ddace82c85ebff331b1}. The six-project-module source closure was rebuilt in an isolated environment. The declarations \path{Flock.factorial_overlap}, \path{Flock.factorial_scrambling_upper}, \path{Flock.exact_factorial_scrambling}, and \path{Flock.source_exact_maximum} check the actual row product bound and attaining schedule. The printed endpoint axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no \texttt{sorryAx} occurs. The source archive contains the replay script, dependency identification, and SHA-256 manifest.
+
+\section*{Reproducible source identification}
+Original question: \cite{csm}, page 2360, immediately after Eq.~(12). The companion archive contains the full source closure, fresh kernel output, pinned dependencies, and a source-to-theorem map. As a separate arithmetic check, enumerating every admissible product for $n=2,3$ gives maxima $1/2$ and $5/6$ (3 and 2,601 products, respectively). The explicit witnesses were also checked exactly for $2\le n\le 12$. These finite computations do not replace the proof for all $n$.
+
+\begin{samepage}
+\noindent\textbf{AI assistance.} I directed the research project and relied heavily on OpenAI's AI systems to explore proof strategies, write and revise this manuscript, develop the Lean formalization, and perform verification and literature checks. The mathematical and priority claims remain subject to independent review.\par
+\end{samepage}
+\begin{thebibliography}{9}
+\bibitem{csm} M. Cao, D. A. Spielman, and A. S. Morse. A lower bound on convergence of a distributed network consensus algorithm. \emph{Proceedings of the 44th IEEE Conference on Decision and Control and European Control Conference}, pp. 2356--2361, 2005. \href{https://pure.rug.nl/ws/files/2941026/2005C03CDC-ECC05_consensusCao.pdf#page=6}{Author manuscript, Eq.~(12)}.
+\bibitem{cma} M. Cao, A. S. Morse, and B. D. O. Anderson. Reaching a consensus in a dynamically changing environment: convergence rates, measurement delays, and asynchronous events. \emph{SIAM Journal on Control and Optimization}, 47(2):601--623, 2008. \href{https://doi.org/10.1137/060657029}{doi:10.1137/060657029}.
+\bibitem{hy} Y. Huang and C. Yu. Uniform upper bound of the second largest eigenvalue of stochastic matrices with equal-neighbor rule. \emph{Journal of the Franklin Institute}, 354:6033--6043, 2017. \href{https://doi.org/10.1016/j.jfranklin.2017.06.015}{doi:10.1016/j.jfranklin.2017.06.015}.
+\bibitem{fns} M. F\"ugger, T. Nowak, and M. Schwarz. Tight bounds for asymptotic and approximate consensus. \emph{Journal of the ACM}, 68, 2021. \href{https://doi.org/10.1145/3485242}{doi:10.1145/3485242}.
+\end{thebibliography}
+\end{document}

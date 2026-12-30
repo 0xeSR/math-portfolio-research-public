@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Laurent Basis of Circular Minors for Every Electrical Cell},
+pdfsubject={Kenyon research questions, no. 101}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A Laurent Basis of Circular\\Minors for Every Electrical Cell}\\[0.4em]
+\large Kenyon research questions, no. 101}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For each minimal network with $m$ edges, one set of $m$ actual noninterlaced minors gives integer Laurent expansions of all nonzero noninterlaced minors. Each resulting function is strictly positive on the whole positive orthant.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Positive Laurent expressions from a base set~\cite{QuestionSource}.
+
+A minimum-size singular witness, with a second choice by the order of its diagonal entries, makes each cofactor a product of earlier residuals. This is the additional step needed to turn rational reconstruction into Laurent reconstruction. The positive-function assertion in Conjecture 2 follows from a subtraction-free evaluation in the same basis. Coefficient signs after collection are a separate issue.
+
+\part{The corner recursion}
+\section{Two comparison problems}
+A circular planar network is drawn in a disk with specified boundary vertices in cyclic order. Its response matrix maps boundary data to currents after harmonic extension through the interior. We choose the sign making off-diagonal entries nonnegative. A circular minor has disjoint row and column lists $p_1,\dots,p_j$ and $q_1,\dots,q_j$ in cyclic order $p_1,\ldots,p_j,q_j,\ldots,q_1$. Its sign is then fixed. We include the empty minor of value one. The support is the set of strictly positive circular minors of a response matrix.
+
+We use two structural facts about these networks. The support determines the electrical class and hence the medial strand matching of a minimal representative \cite[Theorems~2.9 and 2.10]{ALT}. Minimal means that the medial strands are simple, with no interior loops and with at most one crossing per pair. The positive response cell of a minimal $m$-edge representative is parametrized homeomorphically by its $m$ positive conductances, by the inverse theorem reviewed in \cite[Section~1]{S101}. These inputs concern actual positive networks.
+
+\begin{theorem}\label{thm:known}
+Fix a minimal network with $m$ edges and consider real symmetric zero-row-sum arrays satisfying the forced zero equations of its cell. Positivity of $m$ specified circular minors suffices for membership in the positive cell. Their positive values are independently prescribable and all other nonzero circular minors are subtraction-free rational functions of them.
+\end{theorem}
+\section{A recursion for the fixed type}
+Use symmetric response matrices with positive off-diagonal sign convention and zero row sums. A prescribed type means that the identically zero circular minors of the graph are known. They are determined by connectivity, so the count concerns tests on the entries of the given response, with no tests needed to rediscover the type. In fact the argument works with any symmetric array on which those forced zero equations hold. The conclusion is membership in the positive response cell. A minimal graph then has the recovered positive conductances by the inverse theorem.
+
+\subsection{Revealing a corner}
+
+Obtain the support from the unit-conductance network or its disjoint paths. Call that matrix the reference. Throughout, a positive or zero decision made in specifying the procedure uses \textbf{only this reference}. Write a minor as $[I\mid J]$, with both lists in the order used for the determinant. A circular pair lists the rows on one arc and columns on the other in opposite circular orders. The empty minor is 1.
+
+Process the unordered off-diagonal entries in order of \textbf{decreasing shorter circular distance}, breaking ties in any fixed way. Suppose the current entry is $x=L_{ab}$, with the shorter arc from $a$ to $b$ of length $r$ clockwise. At exact antipodes either orientation works. Put
+\[
+M_{ij}=L_{a-i,b+j}
+\]
+
+with circular indexing, using exactly these positions:
+\[
+i,j\ge0,\qquad i+j\le n-2r,
+\]
+
+omitting positions on the last diagonal whose underlying pair comes later than $\{a,b\}$. This is a finite lower ideal in the product order, a left-justified array with weakly decreasing row lengths. Only $M_{00}=x$ is new. A minor is used only if its whole rectangle of entries is available.
+
+Every circular minor whose last entry is $x$ occurs in this array and contains its corner. Indeed, any selected vertex strictly inside the short arc would give a shorter cross pair with one endpoint, impossible. Thus the two endpoints are consecutive selected vertices in different lists. After transposing and reversing both lists if needed, rows run backwards from $a$, columns forwards from $b$. The largest offsets satisfy the displayed bound by applying the distance comparison at the far corner. Conversely every minor in this array is circular because the two index arcs are disjoint. In particular the old rectangular submatrices are totally nonnegative in the reference.
+
+In this array perform the following recursion.
+
+\begin{itemize}
+\item Look for the first positive entry $M_{d0}$ below the corner and the first positive entry $M_{0e}$ to its right. If either is absent, or the position $(d,e)$ is unavailable, stop with the corner itself.
+\item Otherwise put $p=M_{de}>0$. Retain rows with indices $0$ or $>d$, columns with indices $0$ or $>e$, and replace $M$ by the signed Schur complement
+\end{itemize}
+\[\mathfit{M'_{ij}=\epsilon_i\epsilon_j
+            (M_{ij}-M_{ie}M_{dj}/p),\qquad
+      \epsilon_0=-1,\quad\epsilon_l=1\ (l>0).}\]
+
+Use only positions for which the entire rectangle with the pivot is present. Recurse at $(0,0)$. Record each pivot row and column, preserving order.
+
+Let $I,J$ be the lists of all recorded indices in the original array. Set
+\[
+D=[0I\mid0J],\qquad C=[I\mid J].             \qquad (\mathrm{1})
+\]
+
+The cofactor $C$ is positive, uses old entries only, and the final Schur corner is $D/C$. If $D>0$, include \textbf{that actual circular minor} in the test. If $D=0$, include nothing for this entry.
+
+The recursion works directly with signs of minors. For example, after $I,J$ have been selected, the sign for a candidate offset $d$ below the corner is the sign of $[I d\mid 0 J]$, and for $e$ to the right it is the sign of $[0 I\mid J e]$. The pivot values are ratios of successive cofactors. This follows from the signed Schur identity below. Thus only connectivity is needed to choose the list.
+
+\section{The corner lemma}
+
+Consider any finite lower ideal array with reference data whose available rectangular submatrices are totally nonnegative. A trial array agrees in support and sign for \textbf{all} minors not using its corner. Suppose its terminal minor $D$ is zero when the reference value is zero, and has any prescribed positive value when the reference value is positive. Then all minors containing the corner also agree in support and sign. They can be computed by additions, multiplications and divisions by previously certified positive quantities, with forced zeros supplied. Moreover for any fixed such old data and any allowed value of $D$ there is exactly one trial corner achieving it.
+
+Here ``using its corner'' requires both row zero and column zero. We prove the assertion by induction on array size.
+
+\textbf{Stop case.} In every available rectangle through the corner, either the rest of the first row or the rest of the first column vanishes. Thus every relevant determinant factors into the corner and its cofactor. This proves the claim, including the empty-cofactor case.
+
+\textbf{Reduction.} Otherwise $p>0$ in the reference by the minor $M_{00}M_{de}-M_{0e}M_{d0}\ge0$, and therefore also in the trial by agreement on old entries. For lists $U,V$ in the reduced array, its minor times $p$ equals the original minor with $d,e$ inserted in sorted order. To check, bring the pivot to the first position in both lists, subtract multiples of its row and expand. In each list containing zero the permutation makes one interchange, compensated by the indicated sign. This works separately for each list.
+
+Thus the reduced reference is totally nonnegative on available rectangles. The reduced trial has the prescribed old support, since only its corner can depend on the new variable. The terminal minors upstairs and downstairs differ by the factor $p$ in their respective arrays. This proves the cofactor statement in (1) by induction and shows that both inputs satisfy the reduced hypotheses. Applying induction gives all minors which contain both the pivot row and the pivot column as well as the corner, with no skipped intermediate indices. The corner itself follows from
+\[
+x=M'_{00}+M_{0e}M_{d0}/p.               \qquad (\mathrm{2})
+\]
+
+It is positive in both arrays.
+
+\textbf{Rectangles and gaps.} In any rectangle through zero whose furthest row is $<d$ or furthest column is $<e$, use the stop-case factorization and (2). In every other such rectangle the rows strictly between 0 and $d$ vanish on the rectangle. Indeed, for $0<i<d$ and $j>0$, the reference minor in rows $i,d$ and columns $0,j$ gives $0\le -M_{ij}M_{d0}$. The trial shares these zeros. The analogous argument handles the columns skipped before $e$. Hence minors using these indices are zero. We can delete them in the remaining argument, so that $d,e$ are the first indices after zero in this rectangle.
+
+It remains to pass from lists containing the pivot row and column to lists omitting one or both. We give the details, including when a cofactor vanishes. Fix lists $U,V$ after zero of equal size, and denote
+\[
+X=[0U\mid 0V],\qquad B=[U\mid V].
+\]
+
+\textbf{Zero cofactor.} If $B=0$, then $X=0$ in the reference. Indeed every nonsingular totally nonnegative square matrix has positive trailing principal minors. Its last diagonal entry is positive since a positive entry in the last column and a positive entry in the last row force that corner by a two-by-two minor. Pivot there and use the same assertion for the nonsingular totally nonnegative Schur complement, or for size one stop immediately.
+
+Write $k=|U|$. If all the size $k-1$ minors in the cofactor are zero, its rank in the trial is at most $k-2$ as well, and adjoining one row and one column cannot give full rank. Otherwise choose a positive subcofactor deleting row $i$, column $j$. By Desnanot--Jacobi deleting rows $0,i$ and columns $0,j$, the product of $X$ with this subcofactor is, up to signs, the sum or difference of two products. One product contains $B=0$. The other is a product of old minors. It vanishes in the reference, hence in the trial. So $X=0$ in the trial too. This reasoning also covers $k=1$ with empty subcofactor. It is important for the assertion that arbitrary values of the positive test variables work.
+
+\textbf{Positive cofactor.} Assume $B>0$, hence also positive in the trial. The case with both pivots present has already been handled. First handle the cases missing one, then those missing both.
+
+If both are missing and $[dU\mid eV]>0$, ordinary condensation gives
+\[
+X[dU\mid eV]=[0dU\mid0eV] B+[0U\mid eV][dU\mid0V].           \qquad (\mathrm{3})
+\]
+
+The denominator is old, and each factor on the right has the required agreement by the earlier steps.
+
+Otherwise a missing row $d$ can replace some $i\in U$ so that
+$[d(U\setminus i)\mid V]>0$, or the same holds for a missing column. To see the row assertion, the row of $d$ on $V$ is nonzero when $e\in V$, since $p>0$. When both are missing and the extension in (3) is singular, a zero such row would give the extension determinant $pB>0$, impossible. Now use that the rows of the cofactor are a basis. The column case is identical.
+
+Write $U'=U\setminus i$, with order inherited. The short row Plücker relation gives
+\[
+X[dU'\mid V]=[0dU'\mid0V] B+[dU\mid0V][0U'\mid V].        \qquad (\mathrm{4})
+\]
+
+For the sign, the three extra rows are $0<d<i$ with common rows $U'$ and extra column 0. This is \href{https://arxiv.org/pdf/1309.3011\#page=5}{Alman--Lian--Tran (3.1.4)}. The unknown on the right now contains one more pivot index, with the other list unchanged. The denominator and other factors are old. Use the transposed identity for a missing column. Both (3) and (4) have only positive sums of the surviving products. Thus their zero and positive patterns are identical in the trial. This finishes the induction for arbitrary gaps.
+
+Finally $D$ depends affinely on $x$ with positive slope $C$ since only the first entry varies. This proves the existence and uniqueness assertion and completes the corner lemma.
+
+\section{Counting independent tests}
+
+Proceed through all entries. The corner lemma gives an induction over the actual signed trial values if they are provided, and also gives a reconstruction from arbitrary positive values of the selected minors. At every step the old cofactor is positive. The scalar equation for $x$ is uniquely solvable, and the just-proved sign result ensures the same support for the next step. The entries recovered in this way are subtraction-free rational expressions by (2)--(4) and the signed Schur minor identities. Add the diagonal by row sums.
+
+By \href{https://arxiv.org/pdf/1309.3011\#page=4}{Alman--Lian--Tran, Theorems 2.9 and 2.10} the result is a response matrix of exactly the given type. The selected minors are distinct because each has its own last entry. If their number is $b$, the positive cell is now homeomorphic to $(0,\infty)^b$ by evaluation and rational reconstruction. On the other hand the cell of a minimal $m$-edge graph has dimension $m$ by \href{https://arxiv.org/pdf/1411.7425\#page=1}{the electrical inverse theorem recalled in Kenyon--Wilson, \S{}1}. Invariance of dimension gives $b=m$. All positivity implications extend to well-defined signed responses of the prescribed network since the forced zeros are polynomial identities after clearing the response denominators.
+
+\part{Choosing the Laurent basis}
+\setcounter{section}{0}
+\renewcommand{\theHsection}{II.\arabic{section}}
+\section*{Pivot convention}
+We use the corner recursion and its lemma proved in Part I. The order processes unordered terminal pairs by decreasing shorter circular distance with a fixed tie rule. The proof below distinguishes positivity as a function from coefficient positivity.
+
+\textbf{Proof of \href{https://arxiv.org/pdf/1411.7425\#page=24}{Kenyon--Wilson, Conjecture 2}.} On the cell of any minimal $m$-edge circular planar network there is a choice of $m$ actual noninterlaced minors such that every nonzero noninterlaced minor is
+
+\medskip\noindent\textbf{1.}\quad a Laurent polynomial over $\mathbb Z$ in the chosen minors, and
+\medskip\noindent\textbf{2.}\quad a strictly positive function throughout their positive orthant, with a subtraction-free rational expression.
+
+These are the two properties asked in Conjecture 2. We do not prove that every coefficient after collection is positive.
+
+\section{Choose a witness of minimum size and cost}
+
+Keep the order from Part I. Call the position of an unordered pair in this order its time, starting at zero. Every rectangular subarray under consideration has distinct times at its entries. In any rectangle with ordered row and column lists, the latest pair is at its first or last diagonal position. Indeed a selected vertex in the open shorter arc of the latest pair would give a later cross pair. Equivalently, over a rectangle in the offset coordinates of Part I the shorter distance is the minimum of two affine functions of the offset sum, one increasing and the other decreasing. The maximum time is therefore at one of the two extreme sums, even when ties of distance have to be broken. This applies to subrectangles with gaps as well.
+
+Write $x$ for a current corner, $M$ for its available array, and $z_x$ for the last signed Schur corner in the recursion for Part I. Thus $z_x=x-\beta_x$ for an interpolation threshold determined by old entries only. The minor in (1) there is its cofactor times $z_x$. The procedure calls $x$ free if $z_x>0$ on the reference, forced otherwise.
+
+Lower $x$ to $\beta_x$, keeping old entries fixed, and write $M^0$ for this local array. All its available rectangular submatrices are totally nonnegative. In detail, the stop-case corner is set to zero. Apply the steps (2)--(4) of the corner lemma in reverse. The zero-cofactor minors are unchanged since they do not depend on the corner. This proves the claim. More generally, lowering to that value always gives the same support for $M^0$ for all positive data with the specified original support. The active pivot lists do not use the corner, and all the nonzero denominators in that induction are old. One can see this directly by comparing two such lowered arrays in that induction, starting with zero at the terminal step in both.
+
+A \textbf{witness} is a pair of increasing index lists $I=(i_1,\ldots,i_k)$, $J=(j_1,\ldots,j_k)$ after zero with
+\[
+C=[I\mid J]>0,\qquad [0I\mid0J]_{M^0}=0.                    \qquad\mathrm{(1)}
+\]
+All rectangles have to be available. This choice is nonempty by the corner lemma. The sign of the second determinant at the lowered corner can be tested on the reference by the equality $[0I\mid0J]_M=Cz_x$. All references to equality and rank below concern the actual prescribed support, and the selected witness works throughout the positive cell.
+
+Choose a witness of minimum $k$, then of minimum cost
+\[\mathfit{\sum_{h=1}^k 2^{\operatorname{time}(i_h,j_h)} .
+                                                                    \qquad\mathrm{(2)}}\]
+
+Ties may be settled arbitrarily. In a replacement it suffices that every changed-in diagonal pair is earlier than one particular changed-out pair to reduce (2), since the powers of two below a given one sum to less than it. Write $D_x=[0I\mid0J]_M$. Include $D_x$ in the basis precisely when $x$ is free.
+
+The main point is the following factorization on the positive cell:
+\[
+C=\prod_{h=1}^k z_{(i_h,j_h)} .       \qquad\mathrm{(3)}
+\]
+Here each subscript is the original unordered terminal pair at that position. The factors are strictly positive residuals at earlier times. In particular they come from free positions. The order in which the factors are removed will matter in the proof.
+
+\section{The singular square controls its whole rectangle}
+
+Assume $k>0$. Put $i_0=j_0=0$ and call the $(k+1)$-square in (1) at the lowered corner $D^0$. It has rank $k$.
+
+\textbf{Every minor deleting one row and one column of this square is positive.} The left and right nullspaces each have dimension one. If a row coefficient in a left null vector vanished, it could not be the coefficient at 0 since $C>0$. Deleting that row would leave dependent rows. Among the $k$ columns of $J$ choose $k-1$ independent on the remaining $k-1$ nonzero-index rows, possible by invertibility of $C$'s matrix. This gives a smaller witness, a contradiction. The same proof applies to the right null vector. The adjugate is a nonzero multiple of their outer product, proving the assertion by nonnegativity.
+
+\textbf{The entire rectangular interval $[0,i_k]\times[0,j_k]$ has rank $k$ in $M^0$.} For a gap row, restrict to columns $0,J$ and insert the row between the selected ones. If the rank increased, the signed maximal minors would span the one-dimensional space of relations among these $k+2$ rows. The sign of each nonzero coefficient is determined up to common sign by the parity of its row position, since every unsigned maximal minor is nonnegative. But the old dependence, extended by a zero at the gap, has nonzero opposite signs at the two rows flanking the gap. Their positions now differ by two, impossible. The column statement is identical.
+
+For completeness, these two span statements also control an entry at the intersection of two gaps. Predict it using the row and column combinations from the selected square. If the discrepancy were nonzero, take any $k$ selected rows and $k$ selected columns and append the two gaps in their natural positions. The determinant is the discrepancy times the positive selected determinant, with the insertion sign. Omitting a selected row first on one side and then on the other side of the gap changes that sign, contradicting nonnegativity. This proves the full rank claim.
+
+In particular the $k$ positive-index selected rows form a basis for the rows of this full rectangle, and likewise for columns. Any substitution of one of those rows by a gap row with nonzero coefficient on it in that basis gives another witness, after sorting. Its cofactor is nonzero by multilinearity and positive by total nonnegativity. The enlarged square remains singular. The same applies to a column. We use this replacement rule repeatedly.
+
+\section{Peeling a selected square}
+
+Start with the cofactor in (1). Repeatedly remove the row and column of the latest entry of the current square. This always removes a matched endpoint pair, so at each stage the two lists have indices $l,\ldots,r$ for some $1\le l\le r\le k$. Denote the square by $B$, its latest entry by $q$, and the matrix left on deleting that entry's row and column by $R$. Write $h=r-l$. Both $\det B$ and $\det R$ are positive, since a nonsingular totally nonnegative square has positive principal minors. Here only removal of endpoints is needed, which follows directly from Gaussian elimination at either of the two diagonal ends as in Part I.
+
+Orient the current square from $q$. Thus it has top-left entry $q$ and lower-right block $R$. If necessary reverse both lists. The available array for the \textbf{earlier} corner $q$ contains the entire rectangular interval from $q$ to the other end of $B$. This follows from the time order and the lower-ideal property. The intervals in its two axes point in the same directions as in the original array if $q$ is the first end, in the reverse directions if it is the last end, up to matrix transposition. This is also the convention for a one-entry square, using the shorter arc to decide the direction. At exact antipodes nothing else is available.
+
+Number the two oriented distances from $q$ by $d,e$, and let $a,b$ be the distances of the other end of $B$. The following statements refer to the \textbf{original positive entries}. Within the selected positive-index interval these are unchanged by lowering $x$.
+
+\subsection{Span inside the interval}
+
+Every row strictly after $q$'s row and up to distance $a$ is, on the interval of columns of $B$, in the span of the $h$ retained rows of $R$, taken with the column of $q$ included. The same statement holds for columns. In fact the span statements hold on the whole original interval of Part II, Section 2 in $M^0$.
+
+Here is the cost argument for the rows. A selected row in the stated range is already one of the retained rows. For a gap row in this range, expand it in the basis of Part II, Section 2. A nonzero coefficient on $q$'s row or on a previously removed row would permit replacement of that row. When reinserting in sorted order, exactly the diagonal positions between the old and new locations can change. For an earlier removal, all the changed pairs lie in the square that was present when that row was removed. Its latest entry was the removed pair, which is absent after replacement. For $q$'s row use $B$ itself. In each case the cost strictly drops. Thus these coefficients vanish, proving the assertion.
+
+\subsection{Span just outside the interval}
+
+Suppose a pair of distances $u>a,\ v>b$ is available at the $q$ step. Then \textbf{at least one} of the following holds.
+
+\begin{itemize}
+\item The row at distance $u$ is in the span of the retained rows on the interval of columns of $B$.
+\item The column at distance $v$ is in the span of the retained columns on the interval of rows of $B$.
+
+\end{itemize}
+We will only use this when both distances are positive. To verify the claim, first suppose there is a previously removed diagonal pair immediately beyond the far end of $B$, allowing also the original corner $x$ as such a pair. It has later time than $q$. Since $q$'s array is a lower ideal, the trial pair cannot reach or pass that pair on both axes. Thus on at least one axis it lies strictly in the intervening gap.
+
+Suppose it is the row axis. Use the replacement argument again. We spell out the bounds because this row is just outside the current square. Write the lists in the direction from $q$ towards the far end.
+
+\medskip\noindent\textbf{1.}\quad If replacing $q$'s row, every new pair lies between $q$ and the point at distances $(u,b)$. This rectangle lies in the array of $q$, and no new pair equals $q$.
+\medskip\noindent\textbf{2.}\quad If replacing an already removed row on the near side, the changed portion runs from that earlier removal to the new row, ending on the old far column. The two diagonal extremes of this bounding rectangle are the removed pair and the pair at $(u,b)$. The latter is strictly earlier than $q$, hence earlier than the removed pair.
+\medskip\noindent\textbf{3.}\quad If replacing an already removed row on the far side, the gap row lies inside the square at the time of that removal. Its latest pair is removed by the exchange.
+
+The same comparisons work when both original lists are reversed. In particular the cost decreases in every permitted replacement. The gap row therefore has the required span, by Part II, Section 2. Use the column argument when it is the column axis that stopped short.
+
+The only remaining case has \textbf{no} previously removed pair beyond the far end, even counting $x$. Thus $q$ points in the forward direction of the original lists and the current interval runs through $k$. The trial pair is beyond both final indices. The entire extended rectangle, including the old corner $x$, is available at the original step. In the notation of Part I, $q$ has forward distance $r_x+i_l+j_l$, where $r_x$ is the shorter distance of $x$. Therefore
+\[
+i_l+u+j_l+v
+                  \le n-2r_x-i_l-j_l < n-2r_x .
+\]
+Use $M^0$ on this rectangle. Append the exterior row and column to $D^0$ in order. Desnanot--Jacobi with the first and last indices gives
+\[\mathfit{\det(\text{extension})\,C
+                   =0-\det(\text{row replacement})\,
+                          \det(\text{column replacement}).        \qquad\mathrm{(4)}}\]
+
+The two replacements here replace row 0 or column 0 by the corresponding exterior index. All determinants are nonnegative. At least one replacement vanishes. If it is the row replacement, the exterior row on $0,J$ is in the span of the $k$ selected rows because their restriction to $J$ is invertible. The dependence extends to every column gap. Indeed a gap column on the selected square is in the column span by Part II, Section 2. If its value on the exterior row differed from that linear prediction, the discrepancy times a nonzero selected $k$-minor would give opposite signs by omitting selected columns on the two different sides of the gap. Here use the $k$ positive-index rows together with the exterior row. This is the same sign argument as in Part II, Section 2.
+
+Replacing any basis row at or before the position of $q$ with nonzero coefficient would again yield a witness and decrease cost, by cases 1 and 2 above. Consequently only retained rows are used. If the column replacement vanishes, transpose the argument. This completes the proof of the outside span statement.
+
+\section{Why the earlier pivot recursion gives precisely the desired ratio}
+
+Run the corner recursion of Part I at $q$, on its entire available array, including any entries outside $B$. We show
+\[
+z_q=\frac{\det B}{\det R}.             \qquad\mathrm{(5)}
+\]
+It is important to allow pivots at gap indices and allow early termination.
+
+\textbf{No pivot goes outside.} Suppose the first such pivot is at $u,v$ in oriented distances. Let $U,V$ be the lists of preceding pivots at this step and $G=[M_{ij}]_{i\in U,j\in V}$ their matrix in the oriented array, with $\det G>0$. We use the empty matrix conventions. If only one index goes outside the interval, use the inside span assertion on the other index. If both go outside use the outside span assertion. Up to transposition we thus have a pivot row at $u>a$, and a column at $v$ in the span of the retained columns on the full row interval of $B$. Every column of $V$ has this same property.
+
+Use the following notation in the oriented array. On the retained rows of $R$ write $H,K$ for the columns $V,v$, and on the pivot rows $U$ write $G,b'$ for these same columns. On the top row write $w,\xi$ for their values, and $r'$ for the entries in the retained columns of $R$. The span statements and invertibility of $R$ imply
+\[
+w=r' R^{-1} H,\qquad \xi=r'R^{-1}K.
+\]
+On the other hand
+\[
+K=H G^{-1} b'.                    \qquad\mathrm{(6)}
+\]
+Indeed, every retained row is strictly before $u$. On the previous pivot rows the identity is automatic. At this stage any still present such row has zero in the corner column, since $u$ was chosen first there. Its entry in the new pivot column vanishes by the skipped-row argument of Part I. Rows skipped at earlier stages also have zero residual at column $v$. At their removal, their residuals on every subsequent pivot column and on $v$ were zero by the same two-by-two inequality, since all those columns are available in the rectangle through $u,v$. Subsequent elimination therefore leaves these residuals zero. Writing the residual as the Schur complement of $G$ gives (6). Signed Schur complements change only signs of residuals, which do not affect vanishing.
+
+These identities give $\xi=wG^{-1}b'$. But the recursion chose $v$ because the top row has a \textbf{nonzero} residual there. This is a contradiction.
+
+\textbf{At termination.} All previous pivots are now inside the rectangle of $B$. In its remaining part either the whole residual first column below the corner or the whole residual first row to its right vanishes. Otherwise the first positive on each side could be paired inside the available rectangle. Suppose the column vanishes. Reuse $U,V,G,H,w,r'$, now letting $K,b'$ be the \textbf{corner column} on the retained and pivot rows, respectively. Then (6) holds by the same argument, including skipped rows. The inside span assertion gives $w=r'R^{-1}H$, so
+\[
+z_q=q-wG^{-1}b'=q-r'R^{-1}K=\frac{\det B}{\det R}.
+\]
+Use the transpose in the other case. This proves (5), including one-entry squares. Iteration through the selected indices proves (3).
+
+\section{Laurent reconstruction and the size of the basis}
+
+Use $D_x$ as coordinate at each free position and set $D_x=0$ at forced positions. There are $m$ free positions by Part I, because the choice of a different witness preserves exactly which residuals are positive. Now
+\[
+D_x=z_x C,\qquad D_x=x C+A_x,
+\]
+where $A_x$ is the same determinant with corner replaced by zero and therefore a polynomial over $\mathbb Z$ in earlier entries. The first formula and (3) show by induction that every free $z_x$ is a Laurent monomial in the selected minors, with coefficient one. The second formula gives $x=(D_x-A_x)/C$ with monomial denominator. This proves the Laurent assertion for all entries and hence for all circular minors by taking determinants.
+
+Positive values of all chosen coordinates are completely free. In order, prescribe $z_x=D_x/C$ using the already computed earlier factors, and at the original test position of Part I prescribe its own cofactor times that residual. This is an allowed positive value, or the required zero, and its computation uses positive rational operations on the positive inputs. Reconstruct by Part I. The support and the lowered-corner support stay fixed, so all witness equalities just used remain valid. In particular the resulting minors really take the prescribed values. The same argument expresses every surviving minor by subtraction-free rational operations. This proves both requested properties in the same basis. As identities of rational functions the Laurent formulas extend after clearing denominators wherever the response is defined and the selected minors are nonzero.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Net100.gap\_dependent} and \texttt{Net100.no\_departure} verify span and interpolation implications. \texttt{Net100.peel} and \texttt{Net100.triangular} check the product and Laurent induction. The circular order, use of total nonnegativity throughout the gaps and assembly of the witness construction are in the text.\par}
+
+The accompanying \texttt{Kenyon101.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S101} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425}{\emph{The space of circular planar electrical networks}}.
+\bibitem{ALT} J.~Alman, C.~Lian and B.~Tran, \emph{Circular planar electrical networks: Posets and positivity}, \href{https://arxiv.org/abs/1309.3011}{arXiv:1309.3011}.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425v3\#page=24}{The space of circular planar electrical networks, Conjecture 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

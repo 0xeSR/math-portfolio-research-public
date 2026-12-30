@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A fixed-threshold batched interlacing algorithm for restricted invertibility}
+\author{Sai Suhas Rangineeni}
+\date{28 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+\begin{abstract}
+Marcus, Spielman and Srivastava's with-replacement algorithm for restricted invertibility computes a separate characteristic polynomial and approximates a root for every child of a partial assignment. We give an arithmetic improvement: evaluate all children at one strict, fixed root threshold, sharing a single score matrix and descending through cached sums of outer products. For $m$ columns in dimension $n$ and $k$ selections, the cost improves by removing the multiplicative $m$ from repeated determinant work under the source's arithmetic model. No root-separation condition is needed. The result strengthens historical candidate MSS006, not a second independent question.
+\end{abstract}
+\section{Source and guarantee}
+Section 4 of \cite{mss}, at the end of PDF page 16, explicitly identifies improving the stated $O(kmn^{\omega+1})$ arithmetic runtime as an open algorithmic direction. Let $u_1,\ldots,u_m\in\mathbb R^n$, $1\le k\le \operatorname{rank}[u_1\ \cdots\ u_m]$, and define $M=m^{-1}\sum_i u_i u_i^T$. For a partial assignment $\sigma=(s_1,\ldots,s_j)$ set $C_\sigma=\sum_{a=1}^j u_{s_a}u_{s_a}^T$. The published expected characteristic polynomial identity is
+\[
+ f_\sigma(x)=\left.(1-\partial_t)^{k-j}\det(xI-C_\sigma+tM)\right|_{t=0}.
+\]
+The source gives an interlacing family and each polynomial has a common factor $x^{n-k}$, since every leaf matrix has rank at most $k$. The normalized monic degree-$k$ polynomials $p_\sigma=f_\sigma/x^{n-k}$ retain real-rootedness of every convex combination of siblings, hence common interlacing. Their smallest root equals the $k$th largest root of $f_\sigma$. For any requested $\varepsilon>0$, the aim is a leaf with this root at least $\lambda-\varepsilon$, where $\lambda$ is the smallest root of $p_\emptyset$; this is the source's additive-accuracy goal, not an exact maximizer or bit-complexity claim.
+
+\section{A single strict threshold}
+\begin{lemma}
+If the monic degree-$k$ children $p_i$ have a common interlacer and every root of their average is greater than $y$, then at least one child has $(-1)^k p_i(y)>0$, and every child with this sign has all roots greater than $y$.
+\end{lemma}
+\begin{proof}
+For $k=1$ the claim is immediate. Otherwise let $b$ be the smallest interlacer root. Each child has its first root at most $b$ and its remaining roots at least $b$, so $(-1)^kp_i(b)\le0$. The same holds for the average. As all average roots exceed $y$, necessarily $b>y$. At $y$, every factor except possibly the first in the signed child product is positive. A positive signed product therefore means every root exceeds $y$. The average signed value is positive, so some child has that sign.
+\end{proof}
+Using the source's Sturm isolation, choose $y$ with $\lambda-\varepsilon<y<\lambda$, $y>0$. If $\lambda\le\varepsilon$, any leaf is sufficient by positive semidefiniteness. In the remaining case a strict positive lower endpoint is obtained by enough isolation; if an enclosure straddles $\varepsilon$, take a strict lower endpoint with width less than $\varepsilon$, or conclude the trivial bound. A repeated positive child selection at fixed $y$ maintains the invariant and never accumulates root-approximation error. Since $y^{n-k}>0$, the sign can be evaluated directly on $f_\sigma$.
+\section{Shared evaluation and guaranteed invertibility}
+At a node write $C=C_\sigma$, $q=k-j-1$, $B(t)=yI-C+tM$ and $L(h)=[(1-\partial_t)^q h](0)$. The actual child assignment polynomial at $y$ is $f_{\sigma i}(y)=L(\det(B(t)-u_i u_i^T))$. Choose $n+1$ distinct purely imaginary nonzero nodes $t_\ell=(\ell+1)\mathrm i$. Each $B(t_\ell)$ is nonsingular: if $B(t_\ell)z=0$ then taking the imaginary part of $z^*B(t_\ell)z$ gives $z^*Mz=0$. As $M=m^{-1}\sum_i u_i u_i^*$, each $u_i^*z=0$. In particular $Mz=Cz=0$ even with repeated prefix columns. Thus $yz=0$ and $z=0$. This also works for singular $M$.
+The determinant polynomial has degree at most $n$ in $t$. With the Lagrange polynomials $\ell_\ell$ write $w_\ell=L(\ell_\ell)$. The determinant lemma and exact interpolation give
+\begin{align*}
+ a&=\sum_\ell w_\ell\det B(t_\ell),\
+ T&=\sum_\ell w_\ell\det B(t_\ell)B(t_\ell)^{-1},\
+ f_{\sigma i}(y)&=a-\operatorname{tr}(Tu_iu_i^T).
+\end{align*}
+Although evaluations use complex field arithmetic, the final coefficient functional on the real input polynomial is real. Thus all children share a single matrix $T$ and scalar $a$.
+\section{Cache and arithmetic bound}
+For each node $S$ of a balanced binary tree over the column indices cache $|S|$ and $Q_S=\sum_{i\in S}u_iu_i^T$. Its signed aggregate score is
+\[
+ G(S)=(-1)^k\bigl(|S|a-\operatorname{tr}(TQ_S)\bigr).
+\]
+The root has positive score by averaging and the threshold invariant. Query a left child; if its score is positive descend left, otherwise the right child's score is positive by additivity. In at most $\lceil\log_2m\rceil$ comparisons reach a leaf satisfying the lemma. Repeat for all $k$ stages using the same cached tree.
+\begin{theorem}
+The returned leaf satisfies the above additive root guarantee. The arithmetic work is
+\[
+ O\bigl(mn^2+kn^{\omega+1}+kn^2\log(m+1)+n^2\log(R/\varepsilon)\bigr),
+\]
+in the source's polynomial-scale accuracy regime, for an upper interval bound $R$ (e.g. $1+k\max_i\|u_i\|^2$).
+\end{theorem}
+The padded tree uses at most $4m$ nodes, hence $O(mn^2)$ arithmetic and storage. Constructing all interpolation polynomials costs $O(n^3)$; for each $q$ their functional weights are obtained in $O(n^2)$ using $L(t^a)=(-1)^a\binom qa a!$ for $a\le q$ and zero otherwise. Per stage the $n+1$ determinants and inverses cost $O(n^{\omega+1})$, the matrix accumulation $O(n^3)$, and binary descent $O(n^2\log(m+1))$. Source root isolation is performed only once; outside its accuracy regime keep the initial isolation cost separate. Field operations over $\mathbb C$ cost a constant number of real field operations. This is neither a finite-precision stability theorem nor a lower bound or globally optimal algorithm. For tiny $m$ the original method can be used if cheaper.
+\section{Verification and priority}
+The accompanying Lean files verify the determinant lemma aggregation, group additivity, exact polynomial bridge with the source functional, common-separator threshold and positive binary selection. New proofs remove the imaginary grid invertibility premise for arbitrary normalized all-column Gram matrices and repeated-prefix Grams, then connect those matrices to the source evaluation. The published interlacing theorem and expected determinant identity are credited ingredients. The reconstructed Lean closure additionally stores actual cached counts and outer-product matrices; verifies padded power-of-two tree construction (at most $4m$ nodes), exact score sums, positive binary descent, and at most $1+\lfloor\log_2m\rfloor$ queried nodes per stage; instantiates the fixed imaginary integer grid without a nonsingularity assumption; and constructs the actual repeated-column prefix list with the strict root invariant and cumulative query count. The full arithmetic endpoint combines cache-node, grid and query counts with the external cost of one determinant/inverse and initial root isolation. As in the source, arithmetic operation primitives are mathematical inputs, not machine-code timing. The exact-rational demo independently tests direct completion sums and grouped scores. The included replay pins Lean 4.29.0-rc4 and Mathlib 294b7c26a7cac74c34b43ddace82c85ebff331b1. All stated kernel endpoints use standard axioms only.
+The 2026 experimental-design work \cite{ed} gives a related interlacing method but not this fixed-threshold score-aggregation algorithm. Column subset selection \cite{css} targets a different objective. A targeted current primary-literature search did not identify a prior matching combination; independent priority review remains necessary. The prior source's theorem and characteristic-polynomial method are not claimed as new. This is a same-row strengthened solution. Recovery provenance: the newer original verification package was lost in workspace cleanup. The five core modules and earlier manuscript have been recovered byte-for-byte from the retained PASS2 archive. The cache, stage, prefix execution and arithmetic closure have been independently reconstructed and freshly checked; this is not a byte-identical copy of the lost package.
+\paragraph{AI disclosure.} OpenAI AI assistance was used for literature screening, mathematical reconstruction, Lean development and manuscript drafting. No independent peer review or external submission is claimed.
+\begin{thebibliography}{9}
+\bibitem{mss} A. W. Marcus, D. A. Spielman, N. Srivastava. Interlacing Families III: Sharper Restricted Invertibility Estimates, §4, 2017. \url{https://arxiv.org/pdf/1712.07766#page=16}
+\bibitem{ed} Experimental Design Using Interlacing Polynomials. \url{https://cs.uwaterloo.ca/~lapchi/papers/interlacing-design.pdf}
+\bibitem{css} Interlacing Polynomial Method for the Column Subset Selection Problem. \url{https://arxiv.org/abs/2303.07984}
+\end{thebibliography}
+\end{document}

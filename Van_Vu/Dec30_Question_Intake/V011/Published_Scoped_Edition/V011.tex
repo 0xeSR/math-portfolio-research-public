@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A minimum-degree obstruction to random symmetric sparsification},
+pdfsubject={Losing rank on a nonsingular support with strong vertex expansion}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A minimum-degree obstruction to random symmetric sparsification}\\[0.4em]
+\large Losing rank on a nonsingular support with strong vertex expansion}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Conjecture~10.3 of Costello and Vu. The obstruction survives the requirements that the original matrix be nonsingular and have zero diagonal, that all degrees be asymptotic to $n/2$, and that every nonempty set gain at least $m$ neighbors up to saturation. For $m=2t^2$, $n=4t^2+2t$ and $p=t^{-3/2}$, the sparsified matrix has nullity at least $(2-o(1))t$ with high probability. The ratio $mp/\log n$ tends to infinity. The obstruction also occurs with zero-one weights.
+\end{abstract}
+
+\section{The proposed criterion}
+
+For a symmetric $n\times n$ matrix $W$, let $Q(W,p)$ retain each entry on and above the diagonal independently with probability $p$ and replace every other such entry by zero. Reflect the result across the diagonal. Costello and Vu \cite[Sec.~10, Conj.~10.3]{CV} ask whether a lower bound $m$ on every row's number of nonzero entries suffices for asymptotic nonsingularity whenever
+\[
+ (1+\epsilon)\log n/m<p<1/2 .
+\]
+A rectangular bipartite block with unequal sides already has a dimension obstruction before sampling. We show how to start with an invertible matrix, ensure large vertex neighborhoods, and nevertheless create a large rank deficit with high probability.
+
+\begin{theorem}\label{th:counter}
+For even integers $m,q\ge2$ put $L=m+q$ and $n=2m+q$. There exists an invertible symmetric zero-diagonal matrix $W$ with entries in $\{0,1,2\}$, all degrees between $m+1$ and $L+1$, and
+\begin{equation}\label{eq:exp}
+ |N(U)|\ge\min(n,m+|U|)\qquad(\varnothing\ne U\subseteq[n]),
+\end{equation}
+where $N(U)$ consists of the rows meeting the columns in $U$ in a nonzero entry. For $Z\sim\operatorname{Bin}(L/2,p)$ one can couple the sparsification and $Z$ so that
+\[
+ \operatorname{nullity}Q(W,p)\ge q-2Z.
+\]
+In particular the probability of nonsingularity is at most $Lp/q$.
+\end{theorem}
+
+\subsection{Construction}
+
+For even $h$ let $H_h$ be the permutation matrix of the involution $(1\,2)(3\,4)\cdots(h-1\,h)$. Write $J_{a,b}$ for the all-ones matrix of the indicated shape, and abbreviate $J_m=J_{m,m}$. Split the indices into $S$ and $T$ of sizes $L$ and $m$. Take
+\[
+ B=\begin{pmatrix} J_m+I_m\\ J_{q,m}\end{pmatrix},\qquad
+ W=\begin{pmatrix}H_L&B\\ B^t&2H_m\end{pmatrix}.
+\]
+The first $m$ and last $q$ positions of $S$ are paired separately. All cross entries are nonzero. A nonempty set contained in one part sees the entire opposite part and its own matching image, which has the same cardinality as the set. A set meeting both parts sees everything. These observations prove the degree and neighborhood statements.
+
+\begin{lemma}
+The original matrix is nonsingular.
+\end{lemma}
+\begin{proof}
+Write a kernel vector as $(x,y,z)$ of lengths $m,q,m$, and write $s=\sum_i z_i$. Let $\tau,\pi$ denote the matched partners on the two blocks of $S$. The three types of equations are
+\[
+ x_{\tau(i)}+s+z_i=0,\qquad y_{\pi(j)}+s=0,\qquad
+ \sum_a x_a+\sum_b y_b+x_i+2z_{\tau(i)}=0 .
+\]
+The first two give $\sum_a x_a=-(m+1)s$ and $\sum_b y_b=-qs$. Substitution in the last equation gives $z_{\tau(i)}=(m+q+2)s$ for all $i$. Hence $s=m(m+q+2)s$ and $s=0$. Substituting back gives $z=x=y=0$.
+\end{proof}
+
+\subsection{The lost rank}
+
+Let $Z$ count the surviving edges of the matching in $S$. The two mirrored entries of such an edge use a single Bernoulli variable. Thus $Z$ has the law in Theorem~\ref{th:counter}. All $L$ columns in $S$ are supported on the $m$ rows of $T$ together with at most $2Z$ rows of $S$. It follows that
+\[
+ \operatorname{rank} Q(W,p)\le m+2Z+|T|=2m+2Z .
+\]
+This proves the nullity bound. Equivalently, a nonzero term of the determinant must send the $L$ columns injectively into at least $L$ rows, so $2Z\ge q$ is necessary for nonsingularity. Markov's inequality gives
+\[
+ \mathbb P(\text{nonsingular})\le \frac{2\mathbb E Z}{q}=\frac{Lp}{q}.
+\]
+This last inequality uses only the one-edge marginals. It completes the proof of Theorem~\ref{th:counter}.
+
+\begin{corollary}\label{cor:asymptotic}
+Conjecture~10.3 fails even when $mp/\log n\to\infty$, all row counts are $(1/2+o(1))n$, the original matrix is nonsingular and \eqref{eq:exp} holds.
+\end{corollary}
+\begin{proof}
+Set $m=2t^2$, $q=2t$ and $p=t^{-3/2}$ with $t$ an integer tending to infinity. Then $mp=2\sqrt t$, $n=4t^2+2t$, and $Lp/q=(1+1/t)/\sqrt t$. Furthermore $\mathbb E Z=O(\sqrt t)$, so $Z\le t^{3/4}$ with probability tending to one. The nullity is then at least $2t-2t^{3/4}$. This sequence meets the proposed inequalities for every fixed $\epsilon>0$ and all sufficiently large $t$.
+\end{proof}
+
+\section{Zero-one weights and slower sparsification}
+
+A zero-one version uses $B_0$ with top block $J_m-I_m$ and bottom block $J_{q,m}$. Take the bottom-right block of $W$ to be zero, leaving $H_L$ unchanged. The minimum degree is at least $m$. Since $H_L^{-1}=H_L$, the negative of the Schur complement is
+\[
+ B_0^t H_L B_0=H_m+(L-2)J_m.
+\]
+It acts by $1+m(L-2)$ on the all-ones direction and by the invertible $H_m$ on its orthogonal complement. Thus the input is invertible and the same matching count proves the same nullity estimate. The stronger neighborhood property in \eqref{eq:exp} was asserted only for the first construction.
+
+There is considerable freedom in the sampling regime. For any $p=p(m)\to0$ with $mp/\log m\to\infty$, take $q$ to be the least even integer at least $m\sqrt p$. Then $q=o(m)$, $mp=o(q)$ and $Lp/q\to0$. Thus even arbitrarily slow decay of the retention probability is compatible with this obstruction. A minimum row count does not measure how many entries must survive in the larger part to accommodate its excess of columns.
+
+
+
+\section*{Formal verification}
+\texttt{MaskedMatching} verifies the determinant argument over an integral domain, the bound on the number of surviving endpoints and the original kernel equations for arbitrary block sizes. \texttt{MatchingLoss} proves the probability estimate for any measurable retention law with the given expectation, the numerical bound and the disjoint-neighborhood count. The paper gives the block construction, asymptotics and the zero-one variant. An independent rational computation checks the original ranks and the size of the obstruction at small even block sizes.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CV} K.~P.~Costello and V.~Vu,
+\href{https://arxiv.org/abs/0711.2696}{On the rank of random sparse matrices},
+Combin.\ Probab.\ Comput.\ \textbf{19} (2010), 321--342. See the preprint, p.~23, Conjecture~10.3.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

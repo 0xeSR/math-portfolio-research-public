@@ -1,0 +1,35 @@
+# Independent audit and complete-diamond gap for arbitrary global unitaries
+Private R72, 27 Dec 2026. This note audits the root proof `R72_Root_Arbitrary_Unitary_Choi_Cutoff_Dec27/Proof.md` and records a valid reduction plus an auxiliary obstruction. No unrestricted complete sharp cutoff claimed.
+
+## Root theorem audit: PASS
+The full unital trace-preserving superoperator splits into normalized identity and traceless blocks. Arbitrary unitary adjoint action gives an orthogonal matrix on the real traceless Hermitian space. Schatten Hölder in equal exponents 2t proves ||A_t||_F²≤||B||_{2t}^{2t}=(1+∑ s_j^{2t})^n−1. This step is valid for all global unitaries, unlike Pauli permutation argument. Reference filtering by sqrt(Dρ) cancels the normalized-Choi prefactor 1/D; the filtered Δ has expansion ∑ (ρ^{1/2} F_j^T ρ^{1/2})⊗Φ(F_j). Restrict to support of ρ. For W=ρ⊗τ the noncommutative Hölder step ||Δ||_1≤||W^{-1/4}ΔW^{-1/4}||_2 follows since ||W^{1/4}||_4²=1. The inverse factors leave D^{1/2}ρ^{1/4}F_j^Tρ^{1/4}. The resulting squared Hilbert–Schmidt norm is D Tr(GH), with G=matrix of the positive Hilbert–Schmidt self-adjoint map X↦ρ^{1/2} Xρ^{1/2} restricted to traceless Hermitians, H the output Hilbert–Schmidt Gram. Both are real symmetric PSD; ||G||op≤||ρ||∞. Thus ½ trace distance≤½√{D||ρ||∞[(1+∑ s_j^{2t})^n−1]}. Signed SVD local compensation U_1=W†G_1, U_j=W†G_jV† for N=Ad_V N_diag Ad_W yields intended product/connected diagonal frame up to final output V. Bell probes give independent biased bits at max singular rate; lower via Hellinger correct. The reference condition κ=D||ρ||∞ is essential in this proof. No claim of Choi-optimal diamond in arbitrary unitary class.
+
+## Exact auxiliary bridge to full diamond
+For unital TP Φ:M_D→M_D, let E_j be orthonormal Hermitian output basis with E_0=I/√D and E_j traceless j≥1. Put X_j=Φ†(E_j). With pure input ψ whose reduced system state is ρ (Schmidt basis aligned by initial unitary), the weighted Hilbert–Schmidt quantity controlling half trace distance squared as above is
+
+    D ∑_{j≥1} Tr(ρ^{1/2} X_j ρ^{1/2} X_j).
+
+Indeed expand output on E_j and use the same filter Gram; transpose/conjugation in chosen Schmidt basis does not change the expression. For Hermitian X, in eigenbasis of ρ, ∑_{ab}√(ρ_aρ_b)|X_ab|²≤∑_{ab}(ρ_a+ρ_b)|X_ab|²/2=Tr(ρ X²). Therefore every pure input satisfies
+
+    ½||output−τ⊗ρ_R||_1 ≤ ½√{D ||Q_tr(Φ)||∞},
+    Q_tr(Φ)=∑_{j≥1} Φ†(E_j)^2.
+
+The all-basis variant Q_all=Q_tr+I/D always includes identity term, which cannot be omitted inside the prefactor. The sufficient conjecture for full exact sharp cutoff is
+
+    Q_all(Φ_t) ≤ D^{-1}(1+∑ s_j^(2t))^n I.
+
+This is true in Clifford/Pauli case by Fourier permutation Hölder and Q_all being scalar. It would prove the root sharp upper for every pure input without κ. It is unproved for arbitrary non-Clifford controls. For arbitrary Φ, Q_all generally not scalar even when Φ is a two-layer depolarizing circuit: see exploratory numerics, not a theorem from those numerics.
+
+## Why a generic conditional Hölder cannot fill this gap
+On an 8-dimensional three-qubit system let vectorization |X〉〉 define the HS/bipartite space. P is the orthogonal projection onto normalized Pauli vectors |Z_i〉〉/√8, i=1,2,3. Let f=(Z_1+Z_2+Z_3−Z_1Z_2Z_3)/2, the majority sign function on three classical bits. It is Hermitian unitary (diagonal ±1; direct evaluation on the eight bit strings). Set Q=|f〉〉〈〈f|/8. Each projector has uniform partial trace: Tr_2 P=3I/8; Tr_2 Q=I/8. Every positive power equals that projector, so uniform reduced trace holds for every power. But P|f〉〉=|(Z_1+Z_2+Z_3)/2〉〉, whose operator norm as a physical matrix is 3/2. Thus ||Tr_2(P Q P)||∞ = (9/4)/8 > √3/8 = √(||Tr_2 P^4||∞ ||Tr_2 Q^4||∞). A naive partial-trace conditional Schatten Hölder product inequality fails spectacularly, even with flat partial traces and eigenvectors of the nonzero eigenspaces maximally entangled. This does not disprove the physical Q_all conjecture: P,Q have differing spectra and P is Fourier truncation, not a CPTP map on physical operators. One needs to exploit symmetry and CP structure of actual noise.
+
+## Why replacing complete entropy coefficient by r² fails
+For qubit depolarizing shrink λ∈(0,1), use Bell-diagonal state J(a)=(1−a)I/4+a|Ω〉〈Ω|, a>0 small. Reference marginal is tracial. D(J(a)||I/4)=(1+3a)ln(1+3a)/4+3(1−a)ln(1−a)/4=(3/2)a²−a³+O(a⁴). Depolarization of the system sends a→λa. Therefore D(J(λa)||I/4)−λ²D(J(a)||I/4)=λ²(1−λ)a³+O(a⁴)>0 for sufficiently small positive a. Complete relative entropy SDPI cannot have factor λ². This is not a counterexample to sharp diamond forgetting; it rules out the naive constant substitution into entropy tensorization.
+
+## Exploratory search (not certification)
+For n=2, random global unitaries, multiple Pauli diagonals and depths tested using direct dense matrices (approximately 12k tests; exact count from script loop 6 parameter triples ×4 depths ×500 =12000). No observed violation of the stronger Q_all conjecture, though Q_all is generally nonscalar. For n=3 all 5040 basis permutations fixing input zero, and n=4 30k random plus up to 200k annealed basis permutations, isotropic λ=.5 depth2, no violation. For n=3, λ=.5, depth2, 50×2000 randomized complex Givens optimization evaluations from identity/random unitaries, no violation. Scripts `/tmp/r72_qt_explore/qtest.py` and `quantum_qtest.py` retained temporarily. These are floating-point explorations only and provide no proof; no claim about bigger n or arbitrary unitaries.
+
+## Hypercontractivity scope / prior hold
+King arXiv:1210.8412 ordinary normalized Schatten hypercontractivity for depolarizing/qubit selfadjoint semigroups yields sharp *unassisted* cutoff under arbitrary global unitary interleavings where it applies: sequential exponent update p_0=1+r^{2t}, p_j−1=r^(−2j)(p_0−1), final p_t=2, classical estimate of pure input norm. This does not imply sharp diamond for intermediate Schmidt spectra. For a general Pauli CPTP map with Bloch singular norm r, dividing eigenvalues by r may leave only a positive, not completely positive, map; tensor partial transpose does not preserve Schatten p norms. Do not invoke arbitrary-noise hypercontractivity without verified assumptions. Kochanowski arXiv:2610.04023 (Oct 2026) provides multi-indexed complete-HC tensorization, not a local sharp parameter; Dong et al. arXiv:2606.17729v3 provides ordinary hypercontractivity approximate/exact tensorization under stated reversible PODS conditions. Neither automatically fixes the Bell relative-entropy obstruction. Combining ordinary 1→2 smoothing with an independent Choi Frobenius stage in a simple factorization costs two periods of logarithmic depth, not the one sharp threshold. Complete SDPI logarithmic order itself is prior as documented in sibling unital note (Yan–Du–Chen–Ma 2025). Historical novelty of exact κ-bounded result and Pauli-connected sharp theorem not established.
+
+No unrestricted R72 resolution; this is a rigorous audit and a concrete target/failed generic route. No public disclosure or formal Lean replay.

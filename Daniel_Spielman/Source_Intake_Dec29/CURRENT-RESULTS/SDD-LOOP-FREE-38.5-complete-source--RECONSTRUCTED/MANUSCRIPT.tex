@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A loop-free repeated-squaring inverse chain}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+Spielman's graph theory text leaves open a convenient proof that removes the diagonal of each adjacency matrix in the repeated-squaring SDDM solver. We show it suffices to retain a symmetric bound inferred from entrywise nonnegativity. The same source sparse-approximation and local inverse lemmas suffice; no approximation between successive original diagonals is required.
+\end{abstract}
+\section{Exact source difficulty}
+In \emph{Spectral and Algebraic Graph Theory}, \S38.5, printed p.~305, Spielman explicitly discusses subtracting the diagonal of $A$ from both $D$ and $A$. This worsens the negative-side bound $\beta$; he does not see a nice proof exploiting the apparent simplification. We address that precise proof difficulty, not an independent new solver runtime bound.
+\begin{theorem}
+For positive diagonal $D$ and symmetric entrywise nonnegative $A$ satisfying $A\preceq aD$ for $0<a<1$, consider successive sparsified approximations
+\[
+ D_{i+1}-A_{i+1}\approx_{\epsilon_i}D_i-A_iD_i^{-1}A_i,
+\]
+where $A_{i+1}$ is symmetric entrywise nonnegative and has zero diagonal, and $0\le\epsilon_i\le1/20$. The two-sided bound $-a_iD_i\preceq A_i\preceq a_iD_i$ holds at every stage, with $a_0=a$ and $a_{i+1}=1-(1-a_i^2)e^{-2\epsilon_i}$. All $D_i$ are positive. Whenever $(4/3)^K(1-a)\ge1/2$, some $N\le K+2$ satisfies $3D_N/4\preceq D_N-A_N\preceq5D_N/4$.
+\end{theorem}
+Here $X\approx_t Y$ means $e^{-t}X\preceq Y\preceq e^tX$. Existence of source sparse approximations uses the established sparsifier: decompose the squared SDDM matrix into its graph Laplacian and its nonnegative excess row-sum diagonal, sparsify the Laplacian and preserve the excess diagonal. The adjacency after that operation has zero diagonal. The standard SDDM squaring property and sparsifier are prior inputs.
+\section{The loop-free recurrence}
+Nonnegativity implies $|x^TAx|\le |x|^TA|x|\le a x^TDx$. Let $B=AD^{-1}A$; the published squared bound $B\preceq a^2D$ also follows from polarizing $a x\pm D^{-1}Ax$ and applying the two-sided bound just obtained. With $C=\operatorname{diag}(B)$, set $D'=D-C$ and $A'=B-C$. Then $C\succeq0$, $D'\succ0$, $D'-A'=D-B$ and
+\[
+ A'\preceq a^2D-C\preceq a^2(D-C)=a^2D'.
+\]
+The entrywise absolute-vector estimate gives the other side. Thus the loss of a separate negative-side parameter causes no difficulty.
+ 
+Let $\widehat D-\widehat A\approx_\epsilon D'-A'$ with $\widehat A$ also nonnegative symmetric and zero diagonal. Testing on coordinate vectors gives $e^{-\epsilon}D'\preceq\widehat D\preceq e^\epsilon D'$ and $\widehat D\succ0$. Now
+\[
+ \widehat D-\widehat A\succeq e^{-\epsilon}(1-a^2)D'
+ \succeq e^{-2\epsilon}(1-a^2)\widehat D.
+\]
+Again the negative side follows from nonnegativity. This proves the recurrence, without comparing $D_i$ with $D_{i+1}$.
+ 
+For $g_i=1-a_i$, we have $g_{i+1}=(2g_i-g_i^2)e^{-2\epsilon_i}$ and $0<g_i\le1$. Since $e^{-2\epsilon_i}\ge9/10$, when $g_i\le1/2$ we get $g_{i+1}\ge(4/3)g_i$. Some $i\le K$ therefore has $g_i\ge1/2$; the next gap is at least $27/40$, and the next at least $3/4$. At $N=i+2$ take $a_N\le1/4$ to obtain the desired diagonal comparison.
+\section{The actual inverse recursion}
+Write $f_i(x)=x^T(D_i-A_i)^{-1}x$ and $T_i=I+A_iD_i^{-1}$. Let $F_i(h)(x)=(x^TD_i^{-1}x+h(T_ix))/2$. Peng--Spielman's published local inverse estimate gives $f_i\approx_{\epsilon_i}F_i(f_{i+1})$ and requires the squared-matrix approximation, not consecutive-diagonal similarity. The terminal comparison and standard inverse order reversal give a constant error $\beta=1/3$ for $f_N\approx_\beta x^TD_N^{-1}x$. Because the added diagonal inverse form is nonnegative, $F_i$ preserves multiplicative error. Composition adds exponents. Induction proves the recursive inverse estimate with error at most $\beta+\sum_{i<N}\epsilon_i$. Taking $\epsilon_i\le\min(1/20,1/(3(K+2)))$ ensures this is at most $2/3$. No inverse identity, local inverse bound or sparse approximation algorithm is claimed new.
+\section{Formal scope and priority}
+The six restored historical modules prove the actual form inequalities, diagonal removal, squaring, recurrence and inverse error. A reconstructed source-endpoint module proves the one-sided initial condition and combined actual inverse recursion, \texttt{actual\_source\_inverse}, using the published local and terminal inverse estimates explicitly. Fresh replay must show only standard axioms. The original 2014 paper credits Perron--Frobenius for the symmetric bound and explicitly restores the removed diagonal; its inverse estimate itself does not need consecutive-diagonal similarity. Targeted prior search found these ingredients and later different chains, not this exact simplified textbook argument. No exhaustive priority or faster solver implementation is asserted.
+ 
+\noindent\textbf{Disclosure.} AI assistance was used in mathematical exploration, formalization, source screening and drafting. This is a reconstructed package after environment loss, not an assertion of historical byte identity.
+\begin{thebibliography}{9}
+\bibitem{sagt} D. A. Spielman. \emph{Spectral and Algebraic Graph Theory}, draft, chapter 38, \S38.5, printed p. 305. \url{https://cs-www.cs.yale.edu/homes/spielman/sagt/sagt.pdf}
+\bibitem{ps} R. Peng and D. A. Spielman. An efficient parallel solver for SDD linear systems. 2014. \url{https://arxiv.org/pdf/1311.3286}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\setlength{\parskip}{.28em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Hamiltonian cycles in Knuth's ternary shift-and-save-or-bump digraph}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the shift-and-save-or-bump digraph $SB(3,n)$ has a Hamiltonian cycle for every positive odd integer $n$. A finite matching on cyclic necklaces provides the choices of when to bump. The matching is obtained by a parity-switching operator over $\mathbb F_2$ on each support-stabilizer orbit, and an induction joins the three rotation cycles associated with each matched pair. A complete Lean formalization of the positive theorem proves a closed $3^n$-step traversal through every ternary word exactly once, with every cyclic edge an allowed save or bump arc. Combining the theorem with Li's earlier nonexistence result for even $n$ gives the ternary classification. We also present an explicit successor rule for odd prime $n$; its general proof is written, not yet formalized. The positive result addresses the ternary-alphabet case of the more general odd-length problem.
+\end{abstract}
+
+\section{The result}
+
+For $m>1$, let $SB(m,n)$ have vertex set $\{0,\ldots,m-1\}^n$, with directed edges
+\[
+x_1x_2\cdots x_n \longrightarrow
+x_2\cdots x_n x_1
+\qquad\hbox{or}\qquad
+x_2\cdots x_n (x_1+1\bmod m).
+\]
+This is Knuth's digraph in Exercise 7.2.2.4--223 of \emph{The Art of Computer Programming}, Pre-Fascicle 8A \cite{knuth}. Exercise 225 asks for a construction at order three for every alphabet size. A later version of its answer asks more generally for odd orders $n>2$; the later wording is recorded in \cite{scout,inventory}.
+
+\begin{theorem}\label{thm:main}
+For every positive odd integer $n$, the directed graph $SB(3,n)$ has a Hamiltonian cycle.
+\end{theorem}
+
+\begin{corollary}
+For every positive integer $n$, the graph $SB(3,n)$ is Hamiltonian if and only if $n$ is odd.
+\end{corollary}
+The negative direction is Li's prior theorem \cite{li}. The positive direction, which is our contribution, is the theorem formally verified here. The general question for all alphabet sizes at all odd orders is not resolved by this manuscript. The separate order-three problem for all alphabet sizes was treated in \cite{scout}.
+
+Write $\mathbb Z_3=\{0,1,2\}$ and, for a suffix $t\in\mathbb Z_3^{n-1}$, let $c_t$ be the three-cycle $0t\to 1t\to 2t\to 0t$. Let $\rho$ denote rotation by one position. For $T\subseteq\mathbb Z_3^{n-1}$, put
+\[
+\pi_T=\rho\circ\prod_{t\in T} c_t .
+\]
+The cycles $c_t$ have disjoint supports. The map $\pi_T$ is a permutation and uses precisely the permitted arcs: it bumps the first symbol before rotation when the suffix belongs to $T$ and saves it otherwise. Conversely, on a Hamiltonian cycle the choice for any fixed suffix must be uniform in the leading symbol: if it were nonconstant around the three leading symbols, a bump followed by a save would send two vertices to the same successor.
+
+A necklace is a class under rotation. Write $[w]$ for the necklace containing the word $w$; nonzero means different from $[0^n]$.
+
+\section{A matching of all nonzero necklaces}
+
+\begin{lemma}\label{lem:match}
+If $n$ is odd, the nonzero ternary necklaces admit a partition into pairs of the form $\{[1t],[2t]\}$, for suffixes $t$ of length $n-1$.
+\end{lemma}
+
+\begin{proof}
+Divide the nonzero necklaces into classes according to the rotation orbit of their nonzero support pattern. Fix one representative nonempty support $P\subseteq\mathbb Z/n\mathbb Z$. A word supported on $P$ may be identified with a bit word on $P$, by encoding 1 and 2 as 0 and 1. Let $H$ be the group of rotations preserving $P$. Ternary necklaces in this support class are exactly the $H$-orbits of bit words on $P$: two words supported on $P$ are rotations of one another precisely when the rotation preserves $P$, and every necklace of this support class has a representative supported on $P$.
+
+Choose a coordinate $p\in P$ and let $O$ be its $H$-orbit. The rotation group acts freely on the cyclic positions, so $|O|=|H|$, which divides the odd number $n$. In particular $|O|$ is odd. Let $F_i$ flip the bit at coordinate $i\in O$. These involutions commute, and we define an operator on bit-word functions with coefficients in $\mathbb F_2$ by
+\[
+(Xv)(w)=\sum_{i\in O}v(F_iw).
+\]
+In characteristic two,
+\[
+X^2=\sum_{i\in O}F_i^{*2}+\sum_{i<j}2F_i^*F_j^*=I.
+\]
+Here $F_i^*v=v\circ F_i$. The choice of $O$ is invariant under $H$, so conjugating the summands by any element of $H$ permutes them. Consequently $X$ preserves the subspace of functions constant on the $H$-orbits.
+
+Call an orbit even or odd according to the parity of the number of 2s. Let $E$ and $D$ be the two orbit-label sets; $X$ interchanges the spaces of functions supported on the two parity classes. Since $X^2=I$, the induced maps
+\[
+\mathbb F_2^{E}\longrightarrow\mathbb F_2^{D}
+\quad\hbox{and}\quad
+\mathbb F_2^{D}\longrightarrow\mathbb F_2^{E}
+\]
+are inverse. In particular $|E|=|D|$. Join $e\in E$ and $d\in D$ when some word of one orbit is a single flip in $O$ of a word in the other. The induced matrix of $X$ has nonzero entries only along this adjacency.
+
+For completeness, Hall's condition follows directly from injectivity. If $S\subseteq E$, restrict the domain to bit functions supported on $S$. Images are supported on the neighbor set $N(S)\subseteq D$; the restricted map is still injective. Hence
+\[
+2^{|S|}\leq 2^{|N(S)|},\qquad |S|\leq |N(S)|.
+\]
+Hall's finite marriage theorem \cite{hall} gives a matching covering $E$, and equality of the two class sizes makes it perfect.
+
+Thus the necklace labels of this support class are paired by a single 1--2 flip, with no labels repeated. Applying this construction independently to all support classes gives a pairing of every nonzero ternary necklace. For each paired edge, rotate the changed coordinate to position zero; the two representatives then have the same tail and different leading symbols 1 and 2. This supplies the required suffix $t$.
+\end{proof}
+
+\section{Joining the rotation cycles}
+
+\begin{lemma}\label{lem:join}
+Given such a pairing of all nonzero necklaces, choose one realizing suffix $t$ from each pair and let $T$ be the set of those suffixes. Then $\pi_T$ is a single cycle.
+\end{lemma}
+
+\begin{proof}
+Initially the permutation is $\rho$, whose cycles are the necklaces. Process the suffixes in order of increasing number of nonzero symbols (equivalently, decreasing number of zeros). Distinct pairs give distinct suffixes: a shared suffix would share its two nonzero-leading necklaces.
+
+We maintain one large cycle containing the zero necklace and all previously joined pairs, with each other necklace still an individual cycle. For the next suffix $t$, the necklaces $[1t]$ and $[2t]$ are different and previously unused. The necklace $[0t]$ is either the zero necklace or is in a previously used pair, since a nonzero-leading representative of $[0t]$ has a suffix with strictly fewer nonzero symbols than $t$.
+
+Thus the three vertices $0t,1t,2t$ belong to three distinct cycles of the present permutation. Composing it with $c_t$ replaces the three outgoing edges at these vertices cyclically: the successor of $0t$ becomes the old successor of $1t$, the successor of $1t$ becomes the old successor of $2t$, and the successor of $2t$ becomes the old successor of $0t$. Traversing the new edges in turn traverses each of the three former cycles once and then returns to the starting point. Therefore this operation joins the three cycles without affecting any other cycle, establishing the invariant.
+
+Every nonzero necklace is matched and eventually joined. The resulting permutation is $\pi_T$, and its only cycle contains all $3^n$ vertices.
+\end{proof}
+
+Lemmas \ref{lem:match} and \ref{lem:join} establish Theorem \ref{thm:main}. A finite bipartite matching algorithm applied to the necklace graph can find the pairs and hence the bump set; this is a constructive finite procedure, not a claimed polynomial-time algorithm in $n$.
+
+\section{An explicit rule for odd prime order}
+
+For an odd prime $n$, a simpler choice dispenses with the matching search. For $t=t_1\cdots t_{n-1}$ let $T$ contain precisely the suffixes satisfying either
+\begin{enumerate}
+\item $t$ contains a zero, and the binary support pattern $1s_1\cdots s_{n-1}$, $s_j=[t_j\ne 0]$, is lexicographically at least as large as every rotation; or
+\item $t\in\{1,2\}^{n-1}$ and $\sum_{j:t_j=2}j\equiv0\pmod n$.
+\end{enumerate}
+
+\begin{theorem}
+For an odd prime $n$, this choice of $T$ makes $\pi_T$ a Hamiltonian cycle.
+\end{theorem}
+\begin{proof}
+It suffices by Lemma \ref{lem:join} to show that every nonzero necklace contains exactly one representative $xt$ with $x\ne0$ and $t\in T$. Selection of a suffix does not depend on whether its leading nonzero symbol is 1 or 2, and the two corresponding necklaces are distinct by their opposite parity.
+
+For a necklace with both zero and nonzero letters, its support pattern is not constant. A nonconstant pattern of prime length has $n$ distinct rotations, of which exactly one is lexicographically largest; it starts with 1. This is precisely the representative selected by rule (1).
+
+If there are no zero letters, write $W$ for the number of 2s and $\tau$ for the sum of their positions, indexed by $0,\ldots,n-1$. Rotating by $i$ changes $\tau$ to $\tau-iW\pmod n$. When $0<W<n$, primality implies exactly one rotation has sum zero. If $W=0$ or $W=n$, the word is constant, its necklace consists of one word, and the position sum is either zero or $n(n-1)/2$, also zero modulo $n$. This proves the uniqueness under rule (2).
+\end{proof}
+
+For $n=3$, the suffix set is $\{00,10,20,11,22\}$. The successive first letters from the zero word are
+\[
+\texttt{000101112110210020120221222}.
+\]
+The general prime-rule proof above is a written companion to the formally verified existence theorem; it is not claimed to be independently Lean-checked for all primes.
+
+\section{Formal verification and reproducibility}
+
+The principal declaration in \texttt{HamiltonianOdd.lean} is:
+\begin{verbatim}
+theorem ternary_odd_exact_cycle (n : Nat) [NeZero n]
+    (hn : n % 2 = 1) : HamiltonianCycle n
+\end{verbatim}
+The formal predicate is not an abstract graph assumption. Its vertex type is the actual finite ternary word type $\operatorname{Fin}(n)\to\operatorname{Fin}(3)$, and its graph arcs are the actual rotation and rotation-after-bump maps. It asserts existence of a successor $f$ such that, writing $0^n$ for the zero word,
+\[
+\begin{gathered}
+f^{3^n}(0^n)=0^n,\\
+(f^i(0^n))_{0\leq i<3^n}\ \text{is a permutation of the enumeration of all ternary words},\\
+(f^i(0^n),f^{(i+1)\bmod 3^n}(0^n))\ \text{is an allowed directed edge for every }0\leq i<3^n.
+\end{gathered}
+\]
+The enumeration is proved to have $3^n$ distinct members and to contain every ternary word. The formal proof constructs the exact stabilizer and full necklace quotients, proves the finite Hall theorem and matching, then establishes the directed reachability-preserving three-cycle join and ranked assembly. No external Hall, determinant, spectral, or cycle-decomposition premise is assumed in this positive theorem.
+
+All 17 accompanying Lean modules were freshly checked using Lean 4.29.0-rc4 with \texttt{--trust=0} and warnings as errors, followed by independent \texttt{leanchecker} replay. The principal axiom report lists only standard \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Source-only files, per-module replay logs and SHA-256 manifests accompany the manuscript. The original C++ program is included unchanged; a fresh run reproduced the matching construction for $n=1,3,5,7,9$ and the explicit prime rule for $n=3,5,7,11$. These tests are secondary to the all-odd-$n$ formal proof.
+
+Li's nonexistence theorem for even $n$ is a credited previous result rather than a new formally checked claim in this package. Likewise, the broader arbitrary-alphabet odd-order problem and the general explicit prime-rule theorem do not fall under the verified positive ternary declaration.
+
+\begin{thebibliography}{9}
+\bibitem{knuth}
+D. E. Knuth, \emph{The Art of Computer Programming}, Volume 4, Pre-Fascicle 8A, Hamiltonian Paths and Cycles, \S7.2.2.4, Exercises 223--225. Public draft:
+\href{https://cs.stanford.edu/~knuth/fasc8a.pdf}{Stanford draft PDF}.
+\bibitem{li}
+S. Li, $SB(3,n)$ has no Hamiltonian cycle when $n$ is even: a sign-of-permutation proof, with extension to all odd $m\equiv3\pmod4$, arXiv:2605.09489, 2026.
+\bibitem{scout}
+Scout, A simple successor rule gives a Hamiltonian cycle in Knuth's shift-and-save-or-bump digraph $SB(m,3)$ for every $m>1$, ScienceJournal.ai, October 6, 2026.
+\href{https://sciencejournal.ai/studies/sha256:1ad340cc60a3be28daaa0a4099af254a799d5d0d363a103e609dedc36a556bb8}{Study and verification record}.
+\bibitem{inventory}
+Spin-arb, TAOCP inventory, Exercise 225 investigation and finite-search evidence, December 8, 2026. \url{https://github.com/spin-arb/knuth-fascicles/pull/144}.
+\bibitem{hall}
+P. Hall, On representatives of subsets, \emph{Journal of the London Mathematical Society} 10 (1935), 26--30.
+\end{thebibliography}
+
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\R}{\mathbb R}
+\title{Synchronization over \(\SO(d)\) using the bottom \(d-1\) connection eigenvectors}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bandeira, Singer and Spielman left open an improved analysis of rotation synchronization using only \(d-1\) connection eigenvectors. We give a local rectangular polar-rounding algorithm, valid also when a block is singular, and prove the same dimensional constant as their full orthogonal synchronization bound with the sum of only the bottom \(d-1\) eigenvalues. The supplied Lean development reports a kernel-checked endpoint specifying the actual spectral blocks and orientation-corrected singular-value polar factors.
+\end{abstract}
+
+\section{The source question and result}
+Let \(G=(V,w)\) be a finite, undirected weighted graph of positive degrees, and let \(\rho_{uv}\in\SO(d)\), \(\rho_{vu}=\rho_{uv}^{\mathsf T}\), be relative edge rotations. Write \(D_u=\sum_v w_{uv}\), \(W=\sum_uD_u\) and let \(\gamma=\lambda_2(\mathcal L_0)>0\) be the ordinary normalized-Laplacian spectral gap. Let \(\lambda_1\leq\cdots\) be the eigenvalues of the normalized connection Laplacian \(\mathcal L_1\), counting multiplicity. For a rotation potential \(Q\) define
+\[
+ \nu(Q)=\frac{\sum_{u,v}w_{uv}\|Q_u-\rho_{uv}Q_v\|_\F^2}{2dW}.
+\]
+Theorem 2.6 of \cite{BSS} bounds the output of its full \(O(d)\) spectral method by \(1026d^3\sum_{i=1}^d\lambda_i/\gamma\). Section 6 explicitly proposes replacing those \(d\) eigenvectors by \(d-1\) in the special orthogonal case, deferring the analysis. The following theorem answers that specific question for every \(d\ge2\).
+
+\begin{theorem}
+Use the first \(d-1\) real orthonormal eigenvectors of \(\mathcal L_1\), undo the degree normalization, scale by \(\sqrt W\), and form a \(d\times(d-1)\) block at each vertex. Pad the block by a zero last column. Obtain an orthogonal polar factor of this square padded matrix by singular-value decomposition, and flip its last column if necessary to obtain positive determinant. The local factors give a rotation potential satisfying
+\begin{equation}\label{eq:main}
+ \nu(Q)\leq\frac{1026d^3}{\gamma}\sum_{i=1}^{d-1}\lambda_i .
+\end{equation}
+Singular local blocks are allowed; no simplicity assumption on the spectrum is needed.
+\end{theorem}
+This is a real-arithmetic spectral rounding guarantee. It is not a floating-point solver or conditioning theorem. The proof does not use the last connection eigenvector.
+
+\section{Normalization and local rounding}
+Divide the weights by \(W\) and write \(p_u=D_u/W\), so \(\sum_u p_u=1\). Throughout the argument use the rescaled weights, denoted again by \(w_{uv}\). The normalized scalar and connection matrices can be represented by row Gram forms with edge weights \(w_{uv}/2\). Their respective quadratic forms are
+\begin{align*}
+  \frac12\sum_{u,v}w_{uv}\left(\frac{x_u}{\sqrt{p_u}}-
+       \frac{x_v}{\sqrt{p_v}}\right)^2,\\
+  \frac12\sum_{u,v}w_{uv}\left\|\frac{x_u}{\sqrt{p_u}}-
+       \rho_{uv}\frac{x_v}{\sqrt{p_v}}\right\|^2 .
+\end{align*}
+Expansion using reciprocal rotations, symmetric weights and the degree equation identifies these forms with \(I-D_p^{-1/2}\mathsf W D_p^{-1/2}\) (with \(D_p=\operatorname{diag}(p)\), and \(\mathsf W=(w_{uv})\) the weight matrix) and its block-connection analogue. The scaling cancels all degree/volume factors.
+
+The padded matrix \(X_u\) has a zero last column and retained columns \(x_a(u)\), \(a<d\). Orthogonality of eigenvectors gives
+\[
+ \sum_u p_u\langle x_a(u),x_b(u)\rangle=\delta_{ab},\quad
+ e_a=\sum_{u,v}w_{uv}\|x_a(u)-\rho_{uv}x_a(v)\|^2=2\lambda_a .
+\]
+Put \(E=\sum_{a<d}e_a\).
+
+\begin{lemma}[Orientation completion]
+For \(A,B\in\SO(d)\) the squared distance between their last columns is at most the sum of squared distances between corresponding retained columns.
+\end{lemma}
+\begin{proof}
+Flip the last column of \(A\) to obtain \(C\) of determinant \(-1\). The identity
+\(C^{\mathsf T}(C+B)B^{\mathsf T}=(C+B)^{\mathsf T}\) implies \(\det(C+B)=0\).
+For a nonzero kernel vector \(z\), \((C-B)z=2Cz\); hence \(\|C-B\|_\F^2\ge4\).
+If the last columns of \(A,B\) have squared distance \(t\), those of \(C,B\) have squared distance \(4-t\). Thus the retained error is at least \(t\).
+\end{proof}
+
+For a padded matrix \(X\), let \(R(X,Q)\) denote its squared discrepancy on the retained columns. Choose a square SVD \(X B=U\operatorname{diag}(s)\), with \(U,B\) orthogonal and \(s_j\ge0\). Existence, including zero singular directions, follows by diagonalizing \(X^{\mathsf T}X\), normalizing its positive singular images, and extending the resulting orthonormal system. The polar factor \(P=UB^{\mathsf T}\) obeys
+\[
+ \|X-P\|_\F^2=\sum_j(s_j-1)^2
+ \le\sum_j(s_j^2-1)^2=\|X^{\mathsf T}X-I\|_\F^2.
+\]
+If \(\det P=-1\) flip its last column. The retained errors are unchanged, and the omitted-column contribution to both square defects is exactly \(1\). Consequently
+\begin{equation}\label{eq:gram}
+ R(X,Q)\le\sum_{a,b<d}\bigl((X^{\mathsf T}X-I)_{ab}\bigr)^2 .
+\end{equation}
+
+\section{A local norm-deviation estimate}
+Define
+\begin{align*}
+ D(X)&=\sum_{a<d}(\|x_a\|-1)^2,\\
+ P(X)&=\sum_{a,b<d,\ a\ne b}(\|x_a+x_b\|-\sqrt2)^2
+\end{align*}
+where the latter pair sum is ordered. The SVD completion satisfies
+\begin{equation}\label{eq:local}
+ R(X,Q)\le40d\bigl(D(X)+P(X)\bigr).
+\end{equation}
+Indeed, if every retained-column norm is at most \(2\), each diagonal Gram-error square is at most \(9\) times the associated norm-deviation square. Each pair-sum norm is at most \(4\), and \(|t^2-2|\le6|t-\sqrt2|\) in this range. By polarization and the squared three-term inequality, the off-diagonal Gram-error square for \(a,b\) is at most
+\[
+ 27(\|x_a+x_b\|-\sqrt2)^2+
+ 7(\|x_a\|-1)^2+7(\|x_b\|-1)^2 .
+\]
+Sum and apply \eqref{eq:gram}. Otherwise \(D(X)\ge1\). Since every column of \(Q\) has unit norm, the two-term squared norm bound gives
+\[
+ R(X,Q)\le4D(X)+6(d-1)\le40dD(X).
+\]
+This also applies to the same polar choice in the bad case.
+
+\section{Global bound from the scalar gap}
+For \(f\ge0\) with second moment \(\sum_u p_u f(u)^2=s^2\), let \(\bar f=\sum_u p_u f(u)\). Then \(0\le\bar f\le s\), and
+\[
+ \sum_u p_u(f(u)-s)^2=2s(s-\bar f)\le2(s^2-\bar f^2).
+\]
+Expanding the vector \(\sqrt{p_u}(f(u)-\bar f)\) in the scalar eigenbasis, orthogonal to the zero-eigenvector \(\sqrt{p_u}\), yields
+\[
+ \gamma\sum_u p_u(f(u)-\bar f)^2
+ \le\tfrac12\sum_{u,v}w_{uv}(f(u)-f(v))^2.
+\]
+Also \(\gamma\le2\) by the squared two-term inequality and the degree equation.
+The reverse triangle inequality, invariance of norms under edge rotations, and the moment identities imply
+\[
+ \sum_u p_uD(X_u)\le E/\gamma,\qquad
+ \sum_u p_uP(X_u)\le4d E/\gamma .
+\]
+For the second inequality use
+\(\|(x_a+x_b)(u)-\rho_{uv}(x_a+x_b)(v)\|^2\le
+ 2\|x_a(u)-\rho_{uv}x_a(v)\|^2+2\|x_b(u)-\rho_{uv}x_b(v)\|^2\)
+and sum ordered pairs. Thus \eqref{eq:local} gives
+\[
+ \sum_u p_u R(X_u,Q_u)\le200d^2 E/\gamma .
+\]
+Orientation completion bounds the full squared edge discrepancy by twice the retained one. Split it into the two local rounding differences and the raw edge difference. The squared three-term bound and symmetry of the weighted row/column sums yield
+\begin{align*}
+ F&:=\sum_{u,v}w_{uv}\|Q_u-\rho_{uv}Q_v\|_\F^2\\
+ &\le6\left(E+2\sum_up_u R(X_u,Q_u)\right)\\
+ &\le(2400d^2+12)E/\gamma\le1026d^4 E/\gamma .
+\end{align*}
+Here \(d\ge2\) and \(\gamma\le2\). Since \(E=2\sum_{a<d}\lambda_a\) and \(\nu(Q)=F/(2d)\), this is precisely \eqref{eq:main}.
+
+\clearpage
+\section{Formal verification and prior scope}
+The proof package uses Lean 4.29.0-rc4 and Mathlib revision:\par
+\noindent\texttt{294b7c26a7cac74c34b43ddace82c85ebff331b1}.\par
+The theorem\par
+\noindent\texttt{CL001R.actual\_first\_d\_minus\_one}\par
+\noindent specifies the actual degree-unscaled bottom eigenvector blocks, explicitly including the local factor relation \texttt{OrientedPolar}. The relation \texttt{SquarePolar} records a genuine nonnegative singular-value factorization; \texttt{OrientedPolar} records either its positive-determinant polar factor or its last-column flip. The independent-choice theorem\par
+\noindent\texttt{CL001R.actual\_any\_first\_d\_minus\_one}\par
+\noindent proves the same bound for every genuine local SVD polar factor with the prescribed orientation correction, including singular-value tie and nullspace choices. The rank lemmas \texttt{lowSelect\_rank} and \texttt{retained\_rank} identify precisely the bottom \(d-1\) indices. The ordinary spectral gap and graph moment estimates are proved, not additional oracles. The supplied package records a fifteen-module pinned source replay with standard axioms. A current selective-cache check verified the scalar moment-deviation lemma but did not replay the spectral and SVD closure, whose dependencies are absent from the available cache. The accompanying audit distinguishes historical principal receipts from current checks. The formal basis is Mathlib’s canonical orthonormal eigenbasis; the written algebra applies to any ordering of genuine bottom eigenvectors with multiplicity.
+
+Earlier orthogonal synchronization and the \(d=2\) angular specialization are due to the literature credited in \cite{BSS}. The 2015 spectral point-localization work \cite{CLS} uses all \(d\) bottom eigenvectors. A targeted search of subsequent connection-Laplacian synchronization and spectral rounding results did not identify a prior matching general \(d-1\) guarantee. This is not an exhaustive priority claim. The manuscript refines the historical CL001 candidate, not a second tally entry.
+
+\begin{thebibliography}{9}
+\bibitem{BSS} A. S. Bandeira, A. Singer and D. A. Spielman,
+A Cheeger inequality for the graph connection Laplacian,
+\emph{SIAM J. Matrix Anal. Appl.} 34 (2013), 1611--1630.
+\href{https://doi.org/10.1137/120875338}{doi:10.1137/120875338}.
+Section 6, p. 1627; \href{https://web.math.princeton.edu/~amits/publications/Cheeger_published_SIMAX.pdf#page=17}{author copy}.
+\bibitem{CLS} M. Cucuringu and J. Woodworth, Point localization and density estimation from ordinal kNN graphs using synchronization (2015), Appendix.
+\href{https://ww3.math.ucla.edu/camreport/cam15-05.pdf#page=18}{UCLA CAM report 15-05}.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

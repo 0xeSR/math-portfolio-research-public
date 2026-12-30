@@ -1,0 +1,658 @@
+Q1
+Gilbert.PlaneEuler.reduction {V C : Type} {H : SimpleGraph V} {L : Gilbert.SixSite.Layout H}
+  (R : Gilbert.PlaneEuler.Rotation L C) [Fintype V] {E : Type} [Fintype C] [Fintype E] [LinearOrder V]
+  [DecidableRel H.Adj] (d : E → H.Dart) (full : ∀ (f : H.Dart), ∃ e, d e = f ∨ d e = f.symm)
+  (eu : Fintype.card V + Fintype.card C = Fintype.card E + 2) :
+  Gilbert.PlaneBasis.SimpleBasis (Gilbert.SixGraph.graph L) ∧
+    Fintype.card (Gilbert.SixGraph.Y H) ≤ 13 * Fintype.card V ∧
+      ∀ (k : ℕ) (io : Bool),
+        Gilbert.GraphDecision.Repair (Gilbert.SixGraph.graph L) Gilbert.SixGraph.wt (H.edgeFinset.card + k) io ↔
+          ∃ S, Gilbert.Bivalued.IsVC H S ∧ S.card ≤ k
+Gilbert.PlaneMatrix.transfer {V : Type} [Fintype V] [LinearOrder V] {H : SimpleGraph V} [DecidableRel H.Adj]
+  (L : Gilbert.SixSite.Layout H) {C : Type} (P : Gilbert.PlaneParity.Frame L C) :
+  Gilbert.CliqueDriver.Represents (Gilbert.PlaneMatrix.matrix L) (Gilbert.SixGraph.graph L) Gilbert.SixGraph.wt ∧
+    Gilbert.PlaneMatrix.scans H ≤ Gilbert.PlaneMatrix.bound (Fintype.card V) ∧
+      Gilbert.PlaneBasis.SimpleBasis (Gilbert.SixGraph.graph L) ∧
+        (∀ (e : Sym2 (Gilbert.SixGraph.Y H)), Gilbert.SixGraph.wt e = 1 ∨ Gilbert.SixGraph.wt e = 6) ∧
+          ∀ (k : ℕ) (io : Bool),
+            Gilbert.GraphDecision.Repair (Gilbert.SixGraph.graph L) Gilbert.SixGraph.wt (H.edgeFinset.card + k) io ↔
+              ∃ S, Gilbert.Bivalued.IsVC H S ∧ S.card ≤ k
+Gilbert.PlaneBasis.planar_reduction {V : Type} {G : SimpleGraph V} [Fintype V] [LinearOrder V] [DecidableRel G.Adj]
+  {C : Type} {L : Gilbert.SixSite.Layout G} (P : Gilbert.PlaneParity.Frame L C) :
+  Gilbert.PlaneBasis.SimpleBasis (Gilbert.SixGraph.graph L) ∧
+    Fintype.card (Gilbert.SixGraph.Y G) ≤ 13 * Fintype.card V ∧
+      ∀ (k : ℕ) (io : Bool),
+        Gilbert.GraphDecision.Repair (Gilbert.SixGraph.graph L) Gilbert.SixGraph.wt (G.edgeFinset.card + k) io ↔
+          ∃ S, Gilbert.Bivalued.IsVC G S ∧ S.card ≤ k
+Gilbert.PlaneSparse.certificate {V C : Type} [LinearOrder V] [Fintype V] {H : SimpleGraph V}
+  {L : Gilbert.SixSite.Layout H} (P : Gilbert.PlaneParity.Frame L C) :
+  Gilbert.PlaneParity.Certificate (Gilbert.SixGraph.graph L) (Gilbert.PlaneChecks.test P)
+Gilbert.PlaneBasis.basis {V : Type} {G : SimpleGraph V} {I : Type}
+  {t : Gilbert.PlaneParity.Lab V → I → Gilbert.PlaneParity.Bit} [Fintype V] (a : Gilbert.PlaneParity.Certificate G t) :
+  Gilbert.PlaneBasis.SimpleBasis G
+Gilbert.SixLayout.subcubic.{u_1} {V : Type u_1} [LinearOrder V] [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
+  (m : H.maxDegree ≤ 3) :
+  ∃ L,
+    Fintype.card (Gilbert.SixGraph.Y H) ≤ 13 * Fintype.card V ∧
+      (∀ (e : Sym2 (Gilbert.SixGraph.Y H)), Gilbert.SixGraph.wt e = 1 ∨ Gilbert.SixGraph.wt e = 6) ∧
+        ∀ (k : ℕ) (io : Bool),
+          Gilbert.GraphDecision.Repair (Gilbert.SixGraph.graph L) Gilbert.SixGraph.wt (H.edgeFinset.card + k) io ↔
+            ∃ C, Gilbert.Bivalued.IsVC H C ∧ C.card ≤ k
+Gilbert.SixReduction.reduction.{u_1} {V : Type u_1} [LinearOrder V] {H : SimpleGraph V} [Fintype V] [DecidableRel H.Adj]
+  (L : Gilbert.SixSite.Layout H) (k : ℕ) (io : Bool) :
+  Gilbert.GraphDecision.Repair (Gilbert.SixGraph.graph L) Gilbert.SixGraph.wt (H.edgeFinset.card + k) io ↔
+    ∃ C, Gilbert.Bivalued.IsVC H C ∧ C.card ≤ k
+Gilbert.SixPotential.on_graph.{u_1} {V : Type u_1} [LinearOrder V] {H : SimpleGraph V} {L : Gilbert.SixSite.Layout H}
+  {P : Gilbert.Bivalued.Ports H} {U : Finset V} [Fintype V] [DecidableRel H.Adj] (l : Gilbert.SixSite.Local L P U ∅)
+  (r : Gilbert.SixSite.Strip L P U ∅) (io : Bool) :
+  Gilbert.SupportWalk.On (Gilbert.SixGraph.graph L) Gilbert.SixGraph.wt (Gilbert.SixGraph.support L P U) io
+Gilbert.SixLower.local_charge.{u_1} {V : Type u_1} [LinearOrder V] {H : SimpleGraph V} [Fintype V] [DecidableRel H.Adj]
+  {L : Gilbert.SixSite.Layout H} {Z : Finset (Gilbert.SixTags.Label H)}
+  {d : Gilbert.SixGraph.Y H → Gilbert.SixGraph.Y H → ℝ} (p : Gilbert.Glue.PM Finset.univ d)
+  (h : Gilbert.SixLower.Keeps L Z d) : Gilbert.Bivalued.unpaid H Z.toLeft ⊆ Z.toRight.toLeft
+Gilbert.SixLower.strip_charge.{u_1} {V : Type u_1} [LinearOrder V] {H : SimpleGraph V} [Fintype V] [DecidableRel H.Adj]
+  {L : Gilbert.SixSite.Layout H} {Z : Finset (Gilbert.SixTags.Label H)}
+  {d : Gilbert.SixGraph.Y H → Gilbert.SixGraph.Y H → ℝ} (p : Gilbert.Glue.PM Finset.univ d)
+  (h : Gilbert.SixLower.Keeps L Z d) : Gilbert.Bivalued.bare H Z.toLeft ⊆ Z.toRight.toRight
+Gilbert.LightPaths.trivial_repair.{u_1} {V : Type u_1} {w : Sym2 V → ℝ} {a b : ℝ} [Fintype V] (G : SimpleGraph V)
+  (ha : 0 < a) (ab : a < b) (wts : ∀ (e : Sym2 V), w e = a ∨ w e = b) (small : b ≤ 2 * a) (io : Bool) :
+  Gilbert.SupportWalk.On G w ∅ io
+Gilbert.LightPaths.light_test.{u_1} {V : Type u_1} {G : SimpleGraph V} {w : Sym2 V → ℝ} {S : Finset (Sym2 V)} {a b : ℝ}
+  [Fintype V] (ha : 0 < a) (ab : a < b) (wts : ∀ (e : Sym2 V), w e = a ∨ w e = b) (L : ℕ) (lo : ↑L * a < b)
+  (hi : b ≤ (↑L + 1) * a) (io : Bool) :
+  Gilbert.SupportWalk.On G w S io ↔
+    ∀ (x y : V),
+      G.Adj x y →
+        io = true ∨ s(x, y) ∉ S →
+          w s(x, y) = b → ∀ (p : (G.deleteEdges ↑S).Walk x y), (∀ e ∈ p.edges, w e = a) → L < p.length
+Gilbert.StripAssembly.assembly.{u_1, u_2} {V : Type u_1} [Fintype V] [DecidableEq V] (H : SimpleGraph V)
+  [DecidableRel H.Adj] {E : Type u_2} (c₀ : V → ℕ) (localOK : Gilbert.Bivalued.Ports H → V → Finset E → Prop)
+  (left right : Gilbert.Bivalued.Ports H → Sym2 V → Prop)
+  (port : ∀ (P : Gilbert.Bivalued.Ports H), ∀ e ∈ H.edgeFinset, left P e ∨ right P e ↔ e ∉ Gilbert.Bivalued.bare H P)
+  (localCost :
+    ∀ (P : Gilbert.Bivalued.Ports H) (u : V),
+      have k := c₀ u + if u ∈ Gilbert.Bivalued.unpaid H P then 1 else 0;
+      (∃ X, localOK P u X ∧ X.card = k) ∧ ∀ (X : Finset E), localOK P u X → k ≤ X.card)
+  (k : ℕ) :
+  (∃ P X Y,
+      (∀ (u : V), localOK P u (X u)) ∧
+        (∀ e ∈ H.edgeFinset, Gilbert.StripAssembly.Covers (left P e) (right P e) (Y e)) ∧
+          Finset.card P + ∑ u, (X u).card + ∑ e ∈ H.edgeFinset, Finset.card (Y e) ≤
+            ∑ u, c₀ u + 2 * H.edgeFinset.card + k) ↔
+    ∃ C, Gilbert.Bivalued.IsVC H C ∧ C.card ≤ k
+Gilbert.Bivalued.reduction_value.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (H : SimpleGraph V)
+  [DecidableRel H.Adj] (c₀ : V → ℕ) (k : ℕ) :
+  (∃ P, Gilbert.Bivalued.bare H P = ∅ ∧ Gilbert.Bivalued.cost H c₀ P ≤ ∑ u, c₀ u + H.edgeFinset.card + k) ↔
+    ∃ C, Gilbert.Bivalued.IsVC H C ∧ C.card ≤ k
+Gilbert.Bivalued.reduction_value_strip.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (H : SimpleGraph V)
+  [DecidableRel H.Adj] (c₀ : V → ℕ) (k : ℕ) :
+  (∃ P,
+      Gilbert.Bivalued.cost H c₀ P + (H.edgeFinset.card + (Gilbert.Bivalued.bare H P).card) ≤
+        ∑ u, c₀ u + 2 * H.edgeFinset.card + k) ↔
+    ∃ C, Gilbert.Bivalued.IsVC H C ∧ C.card ≤ k
+Gilbert.ConnectorCount.single_strip.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (F : SimpleGraph V)
+  [DecidableRel F.Adj] (ev : ∀ (v : V), Even (F.degree v)) (L s p : ℕ) (large : 4 ≤ L)
+  (tri : L = 4 → ∀ (x y z : V), F.Adj x y → F.Adj y z → ¬F.Adj z x) (heavy : s + p ≤ 1)
+  (light : (F.edgeFinset.card - s + p) * (L - 2) ≤ L) (cross : 0 < F.edgeFinset.card + p) :
+  F.edgeFinset = ∅ ∧ p = 1 ∧ s = 0
+
+Q2
+Gilbert.TraceGap.pair {phase : ℕ → Fin 3} {n : ℕ} {x y : ℕ → Gilbert.TraceLink.Slot} {K : ℝ}
+  {p : ℕ → Gilbert.TraceCaps.State} {op : ℕ → Gilbert.TraceLink.Action} {A B : Fin 3 → Bool} (mono : Monotone phase)
+  (tr : ∀ i < n, Gilbert.TraceLink.Triangle (p i))
+  (eq : ∀ i < n, Gilbert.TraceLink.Equations K (p i) (p (i + 1)) (op i)) (X : Gilbert.TraceGap.Track n phase x p op A)
+  (Y : Gilbert.TraceGap.Track n phase y p op B)
+  (co : ∀ (i j k : ℕ), i ≤ j → j ≤ k → k ≤ n → phase i = phase k → x i = y i → x k = y k → x j = y j)
+  (long : 15 < (Gilbert.TraceGap.switches n phase x).card) :
+  ∃ u,
+    Gilbert.TraceTail.dense phase (Gilbert.TraceGap.agrees n x y) (Gilbert.TraceGap.switches n phase x) u ∧
+      {i ∈ Gilbert.TraceGap.switches n phase x | u < i}.card ≤ 12 ∧
+        {i ∈ Gilbert.TraceGap.switches n phase y | u < i}.card ≤ 12
+Gilbert.JointLemma.switches {n cut : ℕ} {p : Gilbert.TraceCaps.State} {P : ℕ → Gilbert.TraceCaps.State}
+  {o : Gilbert.TraceCaps.Order3} {K w : ℝ} {T : ℕ → Finset Gilbert.TraceCaps.State} {a : ℕ → Gilbert.TraceLink.Action}
+  {d r : ℕ → Gilbert.TraceLink.Slot → ℕ} (pre : Gilbert.TraceLink.Triangle p)
+  (act : Gilbert.TraceLink.Equations K p (P 0) (Gilbert.TraceLink.Action.upper o.z w)) (D : (P 0).d o.y = p.d o.x + w)
+  (R : (P 0).r o.y = p.r o.x - w) (pos : 0 < (P 0).r o.y) (tr : ∀ t ≤ n, Gilbert.TraceLink.Triangle (P t))
+  (nn : ∀ t ≤ n, ∀ (i : Fin 3), 0 ≤ (P t).r i) (eq : ∀ t < n, Gilbert.TraceLink.Equations K (P t) (P (t + 1)) (a t))
+  (pass : ∀ t < n, Gilbert.Replacement.Pass (P t) (a t))
+  (still : ∀ t < n, Gilbert.TraceLink.Follows (P t) (P (t + 1)) (a t) true o.y o.y)
+  (labels : Gilbert.JointOrigins.Labels K o P a n cut d r) (old : d n o.y < cut) (unmarked : r n o.y ≤ cut)
+  (mem : P 0 ∈ T 0)
+  (step :
+    ∀ t < n, ∀ q ∈ T t, Gilbert.Replacement.Pass q (a t) → ∃ Q ∈ T (t + 1), Gilbert.TraceLink.Equations K q Q (a t))
+  (last : Gilbert.PrefixPruning.Best (T n) (P n)) {Q : Gilbert.TraceCaps.State} {c j : Gilbert.TraceLink.Slot} {v : ℝ}
+  (cap : Gilbert.TraceLink.Equations K (P n) Q (Gilbert.TraceLink.Action.upper c v)) (sw : j ≠ o.y)
+  (d2 : Q.d j = (P n).d o.y + v) (r2 : Q.r j = (P n).r o.y - v) (S : ℕ → ℝ)
+  (schedule : ∀ t < n, Gilbert.JointRun.intact a t → S t = Gilbert.JointRun.motion a o.z t) :
+  ∃ h,
+    Gilbert.JointThreshold.Available a n w S h ∧
+      (P 0).r o.z ≤ h ∧
+        h ≤ w ∧
+          Gilbert.OffsetCount.Best true {x | Gilbert.JointExtremum.options o w h (T 0) x (p.r o.x)} (p.d o.x) ∧
+            Gilbert.OffsetCount.Best false {y | Gilbert.JointExtremum.options o w h (T 0) (p.d o.x) y} (p.r o.x)
+Gilbert.JointWord.centers.{u_1, u_2} {I : Type u_1} {L : Type u_2} {v : I → ℝ} (d : L → Gilbert.JointWord.Data)
+  (z : Gilbert.JointWord.Named v 0) :
+  ∃ f,
+    ∀ (l : L) (n : ℕ) (K A B H : ℝ) (p : ℕ → Gilbert.TraceCaps.State) (a : ℕ → Gilbert.TraceLink.Action)
+      (T : ℕ → Finset Gilbert.TraceCaps.State) (S : ℕ → ℝ),
+      Gilbert.JointExtremum.History n (d l).order K A B (d l).w H p a T →
+        T 0 = (d l).layer →
+          (∀ t < n, Gilbert.JointRun.intact a t → S t = Gilbert.JointRun.motion a (d l).order.z t) →
+            Gilbert.JointWord.Named v (d l).w →
+              (∀ t < n, Gilbert.JointWord.Named v (S t)) →
+                (∀ t < n,
+                    ∀ (i : Gilbert.TraceLink.Slot) (u : ℝ),
+                      a t = Gilbert.TraceLink.Action.upper i u → Gilbert.JointWord.Named v u) →
+                  ((∃ x, Gilbert.OffsetCount.value v x = A) ∨ ∃ x, Gilbert.OffsetCount.value v x = B) →
+                    ∀ (sign : Bool), ∃ c, Gilbert.OffsetCount.center v f c = if sign = true then A + B else -(A + B)
+Gilbert.JointExtremum.lemma_two {n : ℕ} {o : Gilbert.TraceCaps.Order3} {K A B w H : ℝ} {p : ℕ → Gilbert.TraceCaps.State}
+  {a : ℕ → Gilbert.TraceLink.Action} {T : ℕ → Finset Gilbert.TraceCaps.State}
+  (r : Gilbert.JointExtremum.History n o K A B w H p a T) (S : ℕ → ℝ)
+  (schedule : ∀ t < n, Gilbert.JointRun.intact a t → S t = Gilbert.JointRun.motion a o.z t) :
+  ∃ h,
+    Gilbert.JointThreshold.Available a n w S h ∧
+      H ≤ h ∧
+        h ≤ w ∧
+          Gilbert.OffsetCount.Best true {x | Gilbert.JointExtremum.options o w h (T 0) x B} A ∧
+            Gilbert.OffsetCount.Best false {y | Gilbert.JointExtremum.options o w h (T 0) A y} B
+Gilbert.JointThreshold.threshold {n : ℕ} {o : Gilbert.TraceCaps.Order3} {K A w H : ℝ} {p : ℕ → Gilbert.TraceCaps.State}
+  {a : ℕ → Gilbert.TraceLink.Action} (r : Gilbert.JointRun.Run n o K A w H p a) (S : ℕ → ℝ)
+  (schedule : ∀ t < n, Gilbert.JointRun.intact a t → S t = Gilbert.JointRun.motion a o.z t) (nn : 0 ≤ H) :
+  ∃ h,
+    Gilbert.JointThreshold.Available a n w S h ∧
+      H ≤ h ∧
+        h ≤ w ∧
+          ∃ u,
+            u 0 = h ∧
+              (∀ t < n, Gilbert.Replacement.Safe (u t) (a t)) ∧
+                (∀ t < n, u (t + 1) = Gilbert.Replacement.advance o.z (u t) (a t)) ∧ u n = 0
+Gilbert.JointStrict.demand {K h : ℝ} {p q P Q : Gilbert.TraceCaps.State} {op : Gilbert.TraceLink.Action}
+  {e : Gilbert.TraceLink.Slot} {good : Gilbert.TraceLink.Slot → Prop} (rel : Gilbert.Replacement.Rel e h p q)
+  (safe : Gilbert.Replacement.Safe h op) (a : Gilbert.TraceLink.Equations K p P op)
+  (b : Gilbert.TraceLink.Equations K q Q op)
+  (ih : ∀ (i : Gilbert.TraceLink.Slot), good i → Gilbert.JointStrict.Strict e i h (p.r i) (q.r i))
+  (i : Gilbert.TraceLink.Slot) (g : Gilbert.JointStrict.cleanR p P good i op) :
+  Gilbert.JointStrict.Strict e i (Gilbert.Replacement.advance e h op) (P.r i) (Q.r i)
+Gilbert.JointStrict.dist {K h : ℝ} {p q P Q : Gilbert.TraceCaps.State} {op : Gilbert.TraceLink.Action}
+  {e : Gilbert.TraceLink.Slot} {good : Gilbert.TraceLink.Slot → Prop} (rel : Gilbert.Replacement.Rel e h p q)
+  (a : Gilbert.TraceLink.Equations K p P op) (b : Gilbert.TraceLink.Equations K q Q op)
+  (ih : ∀ (i : Gilbert.TraceLink.Slot), good i → p.d i < q.d i) (i : Gilbert.TraceLink.Slot)
+  (g : Gilbert.JointStrict.cleanD p P good i op) : P.d i < Q.d i
+Gilbert.RailReduction.reduction {n T : ℕ} {x : ℕ → ℕ} (hT : 1 ≤ T) (hx : ∀ i < n + 1, 1 ≤ x i)
+  (sum : ∑ i ∈ Finset.range (n + 1), x i = 2 * T) :
+  Gilbert.RailWidth.TreeCertificate (Gilbert.RailGraph.graph n) (Gilbert.RailBags.spine n) Gilbert.RailBags.leaf
+      Gilbert.RailWidth.parent ∧
+    Gilbert.RailWidth.PathCertificate (Gilbert.RailGraph.graph n) (Gilbert.RailBags.path n) ∧
+      (∀ e ∈ (Gilbert.RailGraph.graph n).edgeSet,
+          ∃ w, 1 ≤ w ∧ w ≤ 4 * T + 6 * n + 8 ∧ Gilbert.RailGraph.wt T x e = ↑w) ∧
+        ∀ (io : Bool),
+          Gilbert.GraphDecision.Repair (Gilbert.RailGraph.graph n) (Gilbert.RailGraph.wt T x) (n + 1) io ↔
+            Gilbert.RailReduction.Partition n T x
+Gilbert.RailGraph.bridge (n T : ℕ) (x : ℕ → ℕ) (io : Bool) :
+  Gilbert.GraphDecision.Repair (Gilbert.RailGraph.graph n) (Gilbert.RailGraph.wt T x) (n + 1) io ↔
+    Gilbert.RailGraph.Fits n T x io
+Gilbert.RailLower.necessity {n T : ℕ} {x : ℕ → ℕ} {io : Bool} (totalWeight : ∑ i ∈ Finset.range (n + 1), x i = 2 * T)
+  (fit : Gilbert.RailGraph.Fits n T x io) : Gilbert.RailGraph.Split n T x
+Gilbert.RailUpper.sufficiency {n T : ℕ} {x : ℕ → ℕ} (hT : 1 ≤ T) (hx : ∀ i < n + 1, 1 ≤ x i) (io : Bool)
+  (split : Gilbert.RailGraph.Split n T x) : Gilbert.RailGraph.Fits n T x io
+Gilbert.RailWidth.tree (n : ℕ) :
+  Gilbert.RailWidth.TreeCertificate (Gilbert.RailGraph.graph n) (Gilbert.RailBags.spine n) Gilbert.RailBags.leaf
+    Gilbert.RailWidth.parent
+Gilbert.RailWidth.chain (n : ℕ) :
+  Gilbert.RailWidth.PathCertificate (Gilbert.RailGraph.graph n) (Gilbert.RailBags.path n)
+Gilbert.ProfileSemantics.upper {K w : ℝ} {p q : Gilbert.TraceCaps.State} {c : Gilbert.TraceLink.Slot}
+  {x : Gilbert.TraceLink.Slot → ℝ} (eq : Gilbert.TraceLink.Equations K p q (Gilbert.TraceLink.Action.upper c w))
+  (h : Gilbert.ProfileSemantics.Metric x) :
+  Gilbert.ProfileSemantics.Fits q x ↔ Gilbert.ProfileSemantics.Fits p x ∧ x c ≤ w
+Gilbert.ProfileSemantics.lower {K w : ℝ} {p q : Gilbert.TraceCaps.State} {c : Gilbert.TraceLink.Slot}
+  {x : Gilbert.TraceLink.Slot → ℝ} (eq : Gilbert.TraceLink.Equations K p q (Gilbert.TraceLink.Action.lower c w))
+  (h : Gilbert.ProfileSemantics.Metric x) :
+  Gilbert.ProfileSemantics.Fits q x ↔ Gilbert.ProfileSemantics.Fits p x ∧ w ≤ x c
+Gilbert.ProfileSemantics.slide {K w : ℝ} {p q : Gilbert.TraceCaps.State} {x : Gilbert.TraceLink.Slot → ℝ}
+  (o : Gilbert.TraceCaps.Order3) (tr : Gilbert.TraceLink.Triangle p) (pos : ∀ (i : Fin 3), 0 ≤ p.r i)
+  (bound : ∀ (i : Fin 3), p.d i ≤ K) (t : Gilbert.IntervalCharge.Tri (x o.z) (x o.x) (x o.y))
+  (cap : ∀ (i : Gilbert.TraceLink.Slot), x i ≤ K) (lo : 0 ≤ w) (hi : w ≤ K) (keep : Bool)
+  (eq :
+    Gilbert.TraceLink.Equations K p q
+      (if keep = true then Gilbert.TraceLink.Action.keep o.z w else Gilbert.TraceLink.Action.remove o.z w)) :
+  Gilbert.ProfileSemantics.Fits q x ↔ Gilbert.ProfileSemantics.Extension p o x w (if keep = true then w else K)
+Gilbert.PrefixPruning.prefixes.{u_1} {L : Type u_1} (A : ℕ → L → Finset Gilbert.TraceCaps.State) (K : ℝ)
+  (allowed : ℕ → L → Gilbert.TraceLink.Action → L → Prop)
+  (nonneg : ∀ (n : ℕ) (l : L), ∀ p ∈ A n l, ∀ (i : Fin 3), 0 ≤ p.r i)
+  (prev :
+    ∀ (n : ℕ) (m : L),
+      ∀ q ∈ A (n + 1) m,
+        ∃ l p op, p ∈ A n l ∧ allowed n l op m ∧ Gilbert.Replacement.Pass p op ∧ Gilbert.TraceLink.Equations K p q op)
+  (next :
+    ∀ (n : ℕ) (l m : L) (p : Gilbert.TraceCaps.State) (op : Gilbert.TraceLink.Action),
+      p ∈ A n l →
+        allowed n l op m → Gilbert.Replacement.Pass p op → ∃ q ∈ A (n + 1) m, Gilbert.TraceLink.Equations K p q op)
+  (n : ℕ) (m : L) (q : Gilbert.TraceCaps.State) (best : Gilbert.PrefixPruning.Best (A n m) q) :
+  Gilbert.PrefixPruning.Pruned A K allowed n m q
+Gilbert.RailCycles.partition_iff.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I] [DecidableEq I] [DecidableEq E]
+  (R : Gilbert.RailCycles.System I E) (w : I → ℕ) (T : ℕ) (total : ∑ i, w i = 2 * T) :
+  (∃ S, S.card ≤ Fintype.card I ∧ Gilbert.RailCycles.Hits R w T S) ↔ ∃ A, ∑ i ∈ A, w i = T
+Gilbert.DisjointTraces.corrected {K : ℝ} {p : ℕ → Gilbert.TraceCaps.State} {op : ℕ → Gilbert.TraceLink.Action} {n : ℕ}
+  (a : ℕ → Gilbert.TraceCaps.Order3) (A B : Bool) (tr : ∀ i < n, Gilbert.TraceLink.Triangle (p i))
+  (eq : ∀ i < n, Gilbert.TraceLink.Equations K (p i) (p (i + 1)) (op i))
+  (px : A = false → ∀ (i : ℕ), 0 < (p i).r (a i).x) (py : B = false → ∀ (i : ℕ), 0 < (p i).r (a i).y)
+  (x : ∀ i < n, Gilbert.TraceLink.Follows (p i) (p (i + 1)) (op i) A (a i).x (a (i + 1)).x)
+  (y : ∀ i < n, Gilbert.TraceLink.Follows (p i) (p (i + 1)) (op i) B (a i).y (a (i + 1)).y) :
+  Gilbert.DisjointTraces.events a n ≤ 1
+Gilbert.OffsetCount.profile_count.{u_1, u_2} {A : Type u_1} {L : Type u_2} [Fintype A] [Fintype L]
+  (P : Finset (Fin 6 → ℝ)) (v : A → ℝ) (extremum : L → Gilbert.OffsetCount.Word A → Gilbert.OffsetCount.Word A → ℝ)
+  (anti : ∀ p ∈ P, ∀ q ∈ P, (∀ (i : Fin 6), p i ≤ q i) → p = q)
+  (descr :
+    ∀ p ∈ P,
+      ∃ long,
+        (∀ (i : Fin 6), ¬long i → ∃ x, p i = Gilbert.OffsetCount.value v x) ∧
+          ∀ (i j : Fin 6), long i → long j → ∃ d, p i - p j = Gilbert.OffsetCount.diff v extremum d) :
+  have s := Fintype.card A ^ 50;
+  P.card ≤ (s + (s + 2 * (Fintype.card L * (s * s))) * (s * s)) ^ 6
+
+Q3
+Gilbert.Metered.complete.{u_1} {V : Type u_1} [LinearOrder V] [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {B : ℕ} (tw : Gilbert.BagDecision.WidthAtMostTwo G) (w : Sym2 V → ℕ) (io : Bool) (hw : ∀ e ∈ G.edgeFinset, 1 ≤ w e)
+  (hi : ∀ e ∈ G.edgeFinset, w e ≤ B) :
+  have v := Fintype.card V;
+  have n := 2 * (v - 2) + 1;
+  ∃ k r c,
+    Gilbert.RepairOutput.repair Finset.univ G.edgeFinset w io = some (k, r) ∧
+      Gilbert.RepairOutput.Output G w io k r ∧
+        (∀ e ∈ G.edgeFinset, r e ≤ 1 + n * B + n * (n * B)) ∧
+          Gilbert.Metered.bill Finset.univ G.edgeFinset w io = some c ∧
+            c ≤ Gilbert.Metered.polynomial v G.edgeFinset.card
+Gilbert.GreedyCost.measured_ok.{u_1} {V : Type u_1} [LinearOrder V] (n : ℕ) (S : Finset V) (A : Finset (Sym2 V))
+  (w : Gilbert.BagMinor.Width S A) (size : S.card = n + 2) :
+  ∃ p c,
+    Gilbert.GreedyCost.measured n S A = some (p, c) ∧
+      Gilbert.GreedyWidth.compile n S A = some p ∧ c ≤ (n + 1) * Gilbert.GreedyCost.phase (2 * n + 2)
+Gilbert.ListWork.extra.{u_1} {V : Type u_1} [LinearOrder V] {D : Finset (Sym2 V)} {w : Sym2 V → ℕ} {io : Bool} {M R : ℕ}
+  (hw : ∀ e ∈ D, 1 ≤ w e) (t : Gilbert.TaggedNet.Tree V) {N : ℕ} (size : Gilbert.TaggedNet.leaves t ≤ N)
+  (a : Gilbert.WidthProgram.Every (fun u => Gilbert.WidthProgram.Records M io u ≤ R) (Gilbert.IntegerDP.view D w t)) :
+  Gilbert.ListWork.backward D w io M t ≤ Gilbert.TaggedNet.leaves t ^ 2 * Gilbert.ListWork.stage N D.card M R
+Gilbert.RepairOutput.correct.{u_1} {V : Type u_1} [LinearOrder V] [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {w : Sym2 V → ℕ} (tw : Gilbert.BagDecision.WidthAtMostTwo G) (hw : ∀ e ∈ G.edgeFinset, 1 ≤ w e) (io : Bool) :
+  ∃ k r,
+    Gilbert.RepairOutput.repair Finset.univ G.edgeFinset w io = some (k, r) ∧ Gilbert.RepairOutput.Output G w io k r
+Gilbert.ExecutableBounds.solve.{u_1} {V : Type u_1} [LinearOrder V] [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {B : ℕ} (tw : Gilbert.BagDecision.WidthAtMostTwo G) (sz : 2 ≤ Fintype.card V) (w : Sym2 V → ℕ)
+  (hw : ∀ e ∈ G.edgeFinset, 1 ≤ w e) (hi : ∀ e ∈ G.edgeFinset, w e ≤ B) (io : Bool) :
+  have n := 2 * (Fintype.card V - 2) + 1;
+  have M := G.edgeFinset.card + 1;
+  ∃ p k r,
+    Gilbert.GreedyWidth.compile (Fintype.card V - 2) Finset.univ G.edgeFinset = some p ∧
+      Gilbert.TaggedNet.leaves p = n ∧
+        Gilbert.RepairOutput.repair Finset.univ G.edgeFinset w io = some (k, r) ∧
+          Gilbert.RepairOutput.Output G w io k r ∧
+            (∀ e ∈ G.edgeFinset, r e ≤ 1 + n * B + n * (n * B)) ∧
+              Gilbert.DPWork.cost G.edgeFinset w io M p + Gilbert.RecoveryWork.rebuildCost G.edgeFinset w io M p ≤
+                n * (M + Gilbert.DPWork.cap M (n * M)) + n ^ 2 * Gilbert.RecoveryWork.unit M (n * M)
+Gilbert.GreedyWidth.compiled.{u_1} {V : Type u_1} [LinearOrder V] (n : ℕ) (S : Finset V) (A : Finset (Sym2 V))
+  (w : Gilbert.BagMinor.Width S A) (size : S.card = n + 2) :
+  ∃ p u v,
+    Gilbert.GreedyWidth.compile n S A = some p ∧
+      Gilbert.TaggedNet.Valid p S u v ∧ A ⊆ Gilbert.TaggedNet.keys p ∧ Gilbert.TaggedNet.leaves p = 2 * n + 1
+Gilbert.IntegerDP.implements.{u_1} {V : Type u_1} [DecidableEq V] (D : Finset (Sym2 V)) (w : Sym2 V → ℕ)
+  (hw : ∀ e ∈ D, 1 ≤ w e) (io : Bool) (M : ℕ) (t : Gilbert.TaggedNet.Tree V) :
+  Gilbert.IntegerDP.Implements M (Gilbert.IntegerDP.tab D w io M t)
+    (Gilbert.IntervalProgram.eval io (Gilbert.IntegerDP.view D w t))
+Gilbert.TableBounds.bounds.{u_2} {V : Type u_2} [LinearOrder V] [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  (tw : Gilbert.BagDecision.WidthAtMostTwo G) (size : 2 ≤ Fintype.card V) (w : Sym2 V → ℕ)
+  (pos : ∀ e ∈ G.edgeFinset, 1 ≤ w e) (io : Bool) :
+  have n := 2 * (Fintype.card V - 2) + 1;
+  have M := G.edgeFinset.card + 1;
+  ∃ p,
+    Gilbert.GreedyWidth.compile (Fintype.card V - 2) Finset.univ G.edgeFinset = some p ∧
+      Gilbert.TaggedNet.leaves p = n ∧
+        Gilbert.DPWork.cost G.edgeFinset w io M p ≤ n * (M + Gilbert.DPWork.cap M (n * M)) ∧
+          ∀ (B : ℕ),
+            (∀ e ∈ G.edgeFinset, w e ≤ B) →
+              ∀ c < M,
+                Gilbert.TableBounds.Limited (n * B)
+                  (Gilbert.IntegerDP.read (Gilbert.IntegerDP.tab G.edgeFinset w io M p) c)
+Gilbert.RecoveryWork.overhead.{u_1} {V : Type u_1} [DecidableEq V] {D : Finset (Sym2 V)} {w : Sym2 V → ℕ} {io : Bool}
+  {M R : ℕ} (hw : ∀ e ∈ D, 1 ≤ w e) (t : Gilbert.TaggedNet.Tree V)
+  (bound :
+    Gilbert.WidthProgram.Every (fun p => Gilbert.WidthProgram.Records M io p ≤ R) (Gilbert.IntegerDP.view D w t)) :
+  Gilbert.RecoveryWork.rebuildCost D w io M t ≤ Gilbert.TaggedNet.leaves t ^ 2 * Gilbert.RecoveryWork.unit M R
+Gilbert.RecoverySize.all.{u_1} {V : Type u_1} [DecidableEq V] {D : Finset (Sym2 V)} {w : Sym2 V → ℕ} {io : Bool}
+  {M N B : ℕ} (hw : ∀ e ∈ D, 1 ≤ w e) (hi : ∀ e ∈ D, w e ≤ B) (t : Gilbert.TaggedNet.Tree V) :
+  Gilbert.RecoverySize.Bounded D w io M N B t
+Gilbert.WidthProgram.evaluator.{u_1} {V : Type u_1} [DecidableEq V] {w : Sym2 V → ℝ} [Fintype V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] (tw : Gilbert.BagDecision.WidthAtMostTwo G) (hw : ∀ e ∈ G.edgeSet, 1 ≤ w e) :
+  ∃ p,
+    ∀ (io : Bool),
+      (∀ (c : ℕ), Gilbert.GraphDecision.Repair G w c io ↔ Finset.Nonempty (Gilbert.IntervalProgram.eval io p c)) ∧
+        ∀ (M : ℕ),
+          Gilbert.WidthProgram.Every (fun t => Gilbert.WidthProgram.Records M io t ≤ (2 * Fintype.card V + 1) * M) p
+Gilbert.WidthProgram.compile_plan.{u_1} {V : Type u_1} [DecidableEq V] {A : Finset (Sym2 V)} {S : Finset V} {u v : V}
+  {n : ℕ} (t : Gilbert.WidthTwo.Net S A u v n) (D : Finset (Sym2 V)) (w : Sym2 V → ℝ) (hw : ∀ e ∈ D, 0 ≤ w e) :
+  ∃ E p,
+    Gilbert.WidthDecision.Listing D A w E ∧
+      Gilbert.WidthProgram.Realizes p n fun io x c => Gilbert.SPExact.Feas S E u v x c io
+Gilbert.BagDecision.root_test.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {w : Sym2 V → ℝ} (tw : Gilbert.BagDecision.WidthAtMostTwo G) (hw : ∀ e ∈ G.edgeSet, 1 ≤ w e) (io : Bool) :
+  have M := G.edgeFinset.card + 1;
+  (G.edgeFinset = ∅ ∧ ∀ (c : ℕ), Gilbert.GraphDecision.Repair G w c io) ∨
+    ∃ n f F r b,
+      n + 3 = 2 * Fintype.card V ∧
+        Gilbert.Network.Built M n f F ∧
+          Gilbert.TableWork.Count M n F r b ∧
+            F.card ≤ n * M ∧
+              r ≤ n ^ 2 * M ∧
+                2 * b ≤ n * (n - 1) * M ^ 2 ∧ ∀ c < M, Gilbert.GraphDecision.Repair G w c io ↔ ∃ t, (c, t) ∈ F
+Gilbert.MergeIntervals.rows {A B : Gilbert.MergeIntervals.Family} {n : ℕ} {f : ℝ → ℕ} {M c : ℕ}
+  {F : Finset Gilbert.IntervalCharge.Row} (tab : Gilbert.IntervalCharge.Table f M F) (hc : c < M)
+  (s : Gilbert.MergeIntervals.Steps A B n) (valid : Gilbert.MergeIntervals.Valid A)
+  (rep : ∀ (x : ℝ), f x ≤ c ↔ Gilbert.MergeIntervals.Hits A x) :
+  Finset.card B = {p ∈ F | p.1 = c}.card ∧ Finset.card B + n ≤ Finset.card A
+Gilbert.IntervalWork.polynomial {M n : ℕ} {F : Finset Gilbert.IntervalCharge.Row} {r w : ℕ}
+  (count : Gilbert.TableWork.Count M n F r w) :
+  ∃ a,
+    Gilbert.IntervalWork.Work M n F (n * M) w a ∧
+      a ≤ M * ((n ^ 2 * M ^ 2) ^ 3 + (n ^ 2 * M ^ 2) ^ 2) ∧ 2 * w ≤ n * (n - 1) * M ^ 2 ∧ r ≤ n ^ 2 * M
+Gilbert.GraphDecision.graph_decision.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {E : List (Gilbert.SPExact.Edge V)} {w : Sym2 V → ℝ} (a : Gilbert.GraphDecision.Input G w E)
+  (con : G.Connected) (hw : ∀ e ∈ G.edgeSet, 1 ≤ w e) {u v : V} (sp : Gilbert.SPComplete.SP Finset.univ E u v)
+  (io : Bool) :
+  have m := G.edgeFinset.card;
+  ∃ f F r b,
+    Gilbert.Network.Built (m + 1) m f F ∧
+      Gilbert.TableWork.Count (m + 1) m F r b ∧
+        F.card ≤ m * (m + 1) ∧
+          r ≤ m ^ 2 * (m + 1) ∧
+            2 * b ≤ m * (m - 1) * (m + 1) ^ 2 ∧ ∀ c ≤ m, Gilbert.GraphDecision.Repair G w c io ↔ ∃ t, (c, t) ∈ F
+
+Q4
+Gilbert.BitResults.clique {M : Gilbert.BitTape.Machine} {io : Bool} {f : ℕ → ℕ} {d : ℕ}
+  (ok : Gilbert.CliqueBits.Accepts M io f d) :
+  ∃ e g,
+    ∀ (k n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+      ∃ z,
+        Gilbert.BitResults.answer M z (g k * (n + 1) ^ e) (Gilbert.BitResults.prepare G k) ∧
+          (z = true ↔ ¬G.CliqueFree k)
+Gilbert.CliqueDriver.transfer {ask : Gilbert.CliqueDriver.Oracle} {io : Bool} {f : ℕ → ℕ} {d : ℕ}
+  (ok : Gilbert.CliqueDriver.Specification ask io f d) :
+  ∃ e g,
+    ∀ (k n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+      ((Gilbert.CliqueDriver.run G ask k).1 = true ↔ ¬G.CliqueFree k) ∧
+        (Gilbert.CliqueDriver.run G ask k).2 ≤ g k * (n + 1) ^ e
+Gilbert.CliqueDriver.solves {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (k : ℕ)
+  {ask : Gilbert.CliqueDriver.Oracle} {io : Bool} {f : ℕ → ℕ} {d : ℕ}
+  (ok : Gilbert.CliqueDriver.Specification ask io f d) :
+  ((Gilbert.CliqueDriver.run G ask k).1 = true ↔ ¬G.CliqueFree k) ∧
+    (Gilbert.CliqueDriver.run G ask k).2 ≤ Gilbert.CliqueDriver.time f d k n
+Gilbert.SlotDecode.builds (I : Gilbert.CliqueCut.Inst) [DecidableEq I.U] [Fintype I.U] :
+  Gilbert.SlotDecode.grid I = Gilbert.CliqueMatrix.matrix I
+Gilbert.CliqueMatrix.cell_iff (I : Gilbert.CliqueCut.Inst) [DecidableEq I.U] (x y : Gilbert.FiniteReduction.Target I) :
+  (Gilbert.CliqueMatrix.cell I x y ≠ 0 ↔ (Gilbert.FiniteReduction.targetGraph I).Adj x y) ∧
+    ((Gilbert.FiniteReduction.targetGraph I).Adj x y →
+      ↑(Gilbert.CliqueMatrix.cell I x y) = Gilbert.FiniteReduction.weights I s(x, y))
+Gilbert.CliqueOutput.transfer {n k : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n) (ab : G.Adj a b)
+  (hk : 2 ≤ k) {solve : Gilbert.CliqueTransfer.Solver} {io : Bool} {f : ℕ → ℕ} {d : ℕ}
+  (ok : Gilbert.CliqueTransfer.Correct solve io f d) :
+  have I := Gilbert.OrdinaryClique.encode G a b hk;
+  have out :=
+    solve (Gilbert.FiniteReduction.Target I) (Gilbert.FiniteReduction.targetGraph I) (Gilbert.FiniteReduction.weights I)
+      I.K;
+  (out.1 = true ↔ ¬G.CliqueFree k) ∧
+    (Gilbert.CliqueOutput.output G a b hk).card + out.2 ≤ Gilbert.CliqueTransfer.total f d 2 k n
+Gilbert.OrdinaryClique.reduce {n k : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] {a b : Fin n} (ab : G.Adj a b)
+  (hk : 2 ≤ k) :
+  have I := Gilbert.OrdinaryClique.encode G a b hk;
+  Finite (Gilbert.FiniteReduction.Target I) ∧
+    I.K ≤ 2 * (k * k * (k + 1)) + k ∧
+      (∀ (e : Sym2 (Gilbert.Cut.Vtx (Gilbert.FiniteReduction.Core I) I.K)),
+          Gilbert.FiniteReduction.weights I e = 2 ∨ Gilbert.FiniteReduction.weights I e = 2 * ↑I.ell + 5) ∧
+        ∀ (io : Bool),
+          ¬G.CliqueFree k ↔
+            Gilbert.PositiveReduction.Positive (Gilbert.FiniteReduction.targetGraph I)
+              (Gilbert.FiniteReduction.weights I) I.K io
+Gilbert.CliqueTransfer.query {n k : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n) (ab : G.Adj a b)
+  (hk : 2 ≤ k) {solve : Gilbert.CliqueTransfer.Solver} {io : Bool} {f : ℕ → ℕ} {d : ℕ}
+  (ok : Gilbert.CliqueTransfer.Correct solve io f d) (r build : ℕ)
+  (work : build ≤ Gilbert.CliqueTransfer.size k n ^ r) :
+  have I := Gilbert.OrdinaryClique.encode G a b hk;
+  have out :=
+    solve (Gilbert.FiniteReduction.Target I) (Gilbert.FiniteReduction.targetGraph I) (Gilbert.FiniteReduction.weights I)
+      I.K;
+  (out.1 = true ↔ ¬G.CliqueFree k) ∧ build + out.2 ≤ Gilbert.CliqueTransfer.total f d r k n
+Gilbert.CliqueTransfer.fpt (f : ℕ → ℕ) (d r : ℕ) : Gilbert.CliqueTransfer.Bound (Gilbert.CliqueTransfer.total f d r)
+Gilbert.PositiveReduction.positive_reduction (I : Gilbert.CliqueCut.Inst) [Finite I.U] :
+  Finite (Gilbert.FiniteReduction.Target I) ∧
+    I.K ≤ 2 * (I.k * I.k * (I.k + 1)) + I.k ∧
+      (∀ (e : Sym2 (Gilbert.Cut.Vtx (Gilbert.FiniteReduction.Core I) I.K)),
+          Gilbert.FiniteReduction.weights I e = 2 ∨ Gilbert.FiniteReduction.weights I e = 2 * ↑I.ell + 5) ∧
+        ∀ (io : Bool),
+          I.Clique ↔
+            Gilbert.PositiveReduction.Positive (Gilbert.FiniteReduction.targetGraph I)
+              (Gilbert.FiniteReduction.weights I) I.K io
+Gilbert.ReductionSize.vertex_count (I : Gilbert.CliqueCut.Inst) [Fintype I.U] :
+  have g := Fintype.card I.Gad;
+  Nat.card (Gilbert.FiniteReduction.Target I) ≤
+    2 + (Fintype.card I.U + (g * (2 * I.m + 2) + g * (6 * (I.m + 1)) * ((I.K + 1) * I.ell))) + (I.K + 1) * 2
+
+Q5
+Gilbert.BitResults.cut {M : Gilbert.BitTape.Machine} {io : Bool} {C : ℝ} {q b d : ℕ} (hc : 0 ≤ C)
+  (ok : Gilbert.DemandBits.Accepts M io C q b d) {a : ℝ} (p : 0 < a) :
+  ∃ n₀,
+    ∀ (D : Gilbert.DemandGraph.Data) [inst : DecidableRel D.base.Adj],
+      n₀ ≤ D.n →
+        (Function.Injective fun i => (D.s i, D.t i)) →
+          have xs := Gilbert.BitTape.pack (Gilbert.DemandBits.records D);
+          ∃ ys t,
+            Gilbert.BitTape.Runs M xs ys t ∧
+              xs.length + t ≤ Gilbert.DemandBits.limit D.n + b * (Gilbert.DemandBits.limit D.n + 1) ^ d ∧
+                Gilbert.DemandGraph.Multicut D (Gilbert.DemandBits.project D ys) ∧
+                  ∀ (F : Finset (Gilbert.DemandGraph.Arc D)),
+                    Gilbert.DemandGraph.Multicut D F →
+                      ↑(Gilbert.DemandBits.project D ys).card ≤ Real.exp (a * √(Real.log ↑D.n)) * ↑F.card
+Gilbert.DemandThreshold.quantitative {io : Bool} {ask : Gilbert.DemandDriver.Oracle} {C : ℝ} {q b d : ℕ} (hc : 0 ≤ C)
+  (ok : Gilbert.DemandDriver.Specification ask io C q b d) {a : ℝ} (p : 0 < a) :
+  ∃ n₀,
+    ∀ (D : Gilbert.DemandGraph.Data) [inst : DecidableRel D.base.Adj],
+      n₀ ≤ D.n →
+        (Function.Injective fun i => (D.s i, D.t i)) →
+          Gilbert.DemandGraph.Multicut D (Gilbert.DemandDriver.run D ask).1 ∧
+            (∀ (F : Finset (Gilbert.DemandGraph.Arc D)),
+                Gilbert.DemandGraph.Multicut D F →
+                  ↑(Gilbert.DemandDriver.run D ask).1.card ≤ Real.exp (a * √(Real.log ↑D.n)) * ↑F.card) ∧
+              (Gilbert.DemandDriver.run D ask).2 ≤ (6 + b * 3 ^ d) * (D.n + 1) ^ (10 + 5 * d)
+Gilbert.DemandDriver.transfer (D : Gilbert.DemandGraph.Data) [DecidableRel D.base.Adj] (hn : 2 ≤ D.n)
+  (uniq : Function.Injective fun i => (D.s i, D.t i)) {io : Bool} {ask : Gilbert.DemandDriver.Oracle} {C : ℝ}
+  {q b d : ℕ} (hc : 0 ≤ C) (ok : Gilbert.DemandDriver.Specification ask io C q b d) :
+  Gilbert.DemandGraph.Multicut D (Gilbert.DemandDriver.run D ask).1 ∧
+    (∀ (F : Finset (Gilbert.DemandGraph.Arc D)),
+        Gilbert.DemandGraph.Multicut D F →
+          ↑(Gilbert.DemandDriver.run D ask).1.card ≤ C * 5 ^ q * Real.log ↑D.n ^ q * ↑F.card) ∧
+      (Gilbert.DemandDriver.run D ask).2 ≤ Gilbert.DemandDriver.duration b d D.n
+Gilbert.DemandCost.computed (D : Gilbert.DemandGraph.Data) [DecidableRel D.base.Adj] {io : Bool}
+  {S : Finset (Sym2 (Gilbert.DemandGraph.W D))} (ok : Gilbert.MulticutTransfer.Feasible D io S) :
+  Gilbert.DemandCost.extract D S = Gilbert.DemandProjection.project D S
+Gilbert.DemandCost.price (D : Gilbert.DemandGraph.Data) [DecidableRel D.base.Adj] (hn : 2 ≤ D.n)
+  (uniq : Function.Injective fun i => (D.s i, D.t i)) (S : Finset (Sym2 (Gilbert.DemandGraph.W D))) :
+  Gilbert.DemandCost.bill D S ≤ Gilbert.DemandCost.costBound D.n
+Gilbert.DemandMatrix.entry (D : Gilbert.DemandGraph.Data) [DecidableRel D.base.Adj] (x y : Gilbert.DemandGraph.W D)
+  (v : ℤ) : (x, y, v) ∈ Gilbert.DemandMatrix.matrix D ↔ Gilbert.DemandMatrix.cell D x y = v
+Gilbert.DemandMatrix.matrix_size (D : Gilbert.DemandGraph.Data) [DecidableRel D.base.Adj] (hn : 2 ≤ D.n)
+  (uniq : Function.Injective fun i => (D.s i, D.t i)) : (Gilbert.DemandMatrix.matrix D).card ≤ D.n ^ 10
+Gilbert.DemandProjection.reduction (D : Gilbert.DemandGraph.Data) (k : ℕ) :
+  (∀ (x y : Gilbert.DemandGraph.W D),
+      (Gilbert.DemandGraph.graph D).Adj x y → 1 ≤ Gilbert.DemandGraph.weight D s(x, y)) ∧
+    (∀ (x y : Gilbert.DemandGraph.W D) (p : (Gilbert.DemandGraph.graph D).Walk x y),
+        Gilbert.Q5.wt (Gilbert.DemandGraph.weight D) p < Gilbert.DemandGraph.weight D s(x, y) →
+          Gilbert.DemandGraph.weight D s(x, y) - Gilbert.Q5.wt (Gilbert.DemandGraph.weight D) p = 1) ∧
+      Fintype.card (Gilbert.DemandGraph.W D) = D.n + D.d * (Gilbert.DemandGraph.m D + 1) ∧
+        ∀ (io : Bool),
+          (∃ F, F.card ≤ k ∧ Gilbert.DemandGraph.Multicut D F) ↔
+            Gilbert.PositiveReduction.Positive (Gilbert.DemandGraph.graph D) (Gilbert.DemandGraph.money D) k io
+Gilbert.DemandProjection.projection (D : Gilbert.DemandGraph.Data) (S : Finset (Sym2 (Gilbert.DemandGraph.W D)))
+  (mr : Gilbert.Cut.MRFeasible (Gilbert.DemandGraph.graph D) (Gilbert.DemandGraph.money D) S) :
+  Gilbert.DemandGraph.Multicut D (Gilbert.DemandProjection.project D S) ∧
+    (Gilbert.DemandProjection.project D S).card ≤ S.card
+Gilbert.MulticutTransfer.transfer (D : Gilbert.DemandGraph.Data) (hn : 2 ≤ D.n)
+  (uniq : Function.Injective fun i => (D.s i, D.t i)) (io : Bool) (S : Finset (Sym2 (Gilbert.DemandGraph.W D)))
+  (ok : Gilbert.MulticutTransfer.Feasible D io S) (C : ℝ) (hc : 0 ≤ C) (q : ℕ)
+  (ratio :
+    ∀ (T : Finset (Sym2 (Gilbert.DemandGraph.W D))),
+      Gilbert.MulticutTransfer.Feasible D io T →
+        ↑S.card ≤ C * Real.log ↑(Fintype.card (Gilbert.DemandGraph.W D)) ^ q * ↑T.card) :
+  Gilbert.DemandGraph.Multicut D (Gilbert.DemandProjection.project D S) ∧
+    ∀ (F : Finset (Gilbert.DemandGraph.Arc D)),
+      Gilbert.DemandGraph.Multicut D F →
+        ↑(Gilbert.DemandProjection.project D S).card ≤ C * 5 ^ q * Real.log ↑D.n ^ q * ↑F.card
+Gilbert.Applications.cut_iff_hit.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] [DecidableEq ι] {M : ℕ}
+  (paths : ι → Finset (Finset α)) (A : Finset α) (k : ℕ) (sub : ∀ (i : ι), ∀ P ∈ paths i, P ⊆ A)
+  (ne : ∀ (i : ι), ∀ P ∈ paths i, P.Nonempty) (copies : A.card < M) :
+  (∃ S, Gilbert.Q5.IsHit M paths S ∧ S.card ≤ k) ↔ ∃ F, Gilbert.Q5.IsMulticut paths F ∧ F.card ≤ k
+Gilbert.GreedyFamily.greedy (k n : ℕ) : Gilbert.GreedyFamily.Run n (Gilbert.GreedyFamily.live k) ↔ n = k
+Gilbert.GreedyFamily.unbounded (C : ℝ) (hc : 0 ≤ C) (K : ℕ) :
+  ∃ k ≥ K,
+    2 ≤ k ∧
+      Gilbert.GreedyFamily.Run k (Gilbert.GreedyFamily.live k) ∧
+        (∀ (S : Finset Gilbert.GreedyFamily.Label), Gilbert.GreedyFamily.Covers k S → 2 ≤ S.card) ∧
+          (∃ S, S.card = 2 ∧ Gilbert.GreedyFamily.Covers k S) ∧
+            ↑k / 2 > C * 4 * Real.log (Gilbert.GreedyFamily.vertices k)
+
+Q6
+Gilbert.ERComplete.sparse (lam : ℝ) (hl : 1 < lam) (η : ℝ) :
+  0 < η →
+    Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n =>
+      Gilbert.GiantLimit.Conclusion (Gilbert.GiantLimit.scale (Real.log lam) n) η
+Gilbert.ERPaths.average (lam : ℝ) (hl : 1 < lam) (η : ℝ) (he : 0 < η) :
+  Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n =>
+    Gilbert.ERPaths.Randomized (Gilbert.GiantLimit.scale (Real.log lam) n) η
+Gilbert.ERPaths.exists_system.{u_1} {V : Type u_1} {G : SimpleGraph V} (c : G.Connected) :
+  Nonempty (Gilbert.Fat.PathSystem G)
+Gilbert.ERLarge.linear {lam : ℝ} (a : 1 < lam) :
+  ∃ γ, 0 < γ ∧ Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s => γ * ↑n ≤ ↑s.N
+Gilbert.ERGrowth.whp (lam : ℝ) (a : 1 < lam) : Gilbert.ERCounts.Raw lam (Gilbert.ERGrowth.growth lam)
+Gilbert.ERExpansion.failure {n : ℕ} {lam θ : ℝ} (R : Gilbert.ERExpansion.Rate lam θ) (A : Finset (Fin n)) (r : ℕ)
+  (T : ℝ) (big : lam ≤ ↑n) : Gilbert.ERTilt.risk lam (Gilbert.ERExpansion.slow R A r T) ≤ Real.exp (-(R.c * T))
+Gilbert.ERMeet.meeting (lam : ℝ) (a : 1 < lam) : Gilbert.ERCounts.Raw lam Gilbert.ERMeet.Meeting
+Gilbert.ERComplete.far_pairs {lam γ ε : ℝ} (a : 1 < lam) (hg : 0 < γ)
+  (big : Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s => γ * ↑n ≤ ↑s.N) (he : 0 < ε) :
+  Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s => Gilbert.ERTransfer.far (Real.log lam) ε n s ≤ ε * ↑s.N ^ 2
+Gilbert.ERComplete.diam {lam γ : ℝ} (a : 1 < lam) (hg : 0 < γ)
+  (big : Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s => γ * ↑n ≤ ↑s.N) :
+  ∃ C,
+    2 ≤ C ∧
+      Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s =>
+        ∀ (x y : Fin s.N), ↑(s.G.dist x y) ≤ C * Gilbert.GiantLimit.scale (Real.log lam) n
+Gilbert.ERWitness.comparison {n : ℕ} {F : Gilbert.ERWitness.Outcome n → Prop} {m : Gilbert.ERWitness.Outcome n → ℕ}
+  {S : Gilbert.ERWitness.Outcome n → Finset (Gilbert.ERLaw.Pair n)} {q lam : ℝ} (h : Gilbert.ERWitness.Witness F m S)
+  (a : 0 < q) (k : q < Gilbert.ERLaw.prob lam n) (t : ℝ)
+  (bound :
+    ∀ (c : Gilbert.ERWitness.Outcome n),
+      F c → ↑(m c) * Real.log (Gilbert.ERLaw.prob lam n / q) - ↑(S c).card * (Gilbert.ERLaw.prob lam n - q) ≤ t) :
+  Gilbert.ERTilt.risk lam F ≤ Real.exp t
+Gilbert.ERFinal.from_counts (lam α C : ℝ) (hl : 1 < lam) (ha : 0 < α) (hc : 2 ≤ C)
+  (counts : ∀ (ε δ : ℝ), 0 < ε → 0 < δ → Gilbert.ERCounts.Raw lam (Gilbert.ERCounts.Counts (Real.log lam) α ε δ))
+  (growth :
+    Gilbert.ERCounts.Raw lam fun n b =>
+      ∀ (w : Fin n) (r : ℕ),
+        ↑{v | (Gilbert.ERLaw.graph b).Reachable w v ∧ (Gilbert.ERLaw.graph b).dist w v = r}.card ≤
+          (↑r + 1) ^ 2 * lam ^ r * Real.log ↑n)
+  (diam :
+    Gilbert.ERCounts.Raw lam fun n b =>
+      ∀ (x y : Fin n), ↑((Gilbert.ERLaw.graph b).dist x y) ≤ C * Gilbert.GiantLimit.scale (Real.log lam) n)
+  (η : ℝ) :
+  0 < η →
+    Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n =>
+      Gilbert.GiantLimit.Conclusion (Gilbert.GiantLimit.scale (Real.log lam) n) η
+Gilbert.ERGeometry.large {n : ℕ} (b : Gilbert.ERLaw.SampleSpace n) (a : 0 < n) :
+  (Gilbert.ERGeometry.pairs (Gilbert.ERLaw.graph b)).card ≤ n * (Gilbert.ERLaw.giant b).N
+Gilbert.ERGeometry.far_bound {n : ℕ} (b : Gilbert.ERLaw.SampleSpace n) (a : 0 < n) (u ε : ℝ) :
+  Gilbert.ERTransfer.far u ε n (Gilbert.ERLaw.giant b) +
+      ↑(Gilbert.ERGeometry.close (Gilbert.ERLaw.graph b) (Gilbert.ERTransfer.radius u ε n)).card ≤
+    ↑(Gilbert.ERGeometry.pairs (Gilbert.ERLaw.graph b)).card
+Gilbert.ERCounts.effects {lam α ε δ : ℝ} (hd : δ ≤ α / 2)
+  (h : Gilbert.ERCounts.Raw lam (Gilbert.ERCounts.Counts (Real.log lam) α ε δ)) :
+  Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s =>
+    α / 2 * ↑n ≤ ↑s.N ∧ Gilbert.ERTransfer.fraction (Real.log lam) ε n s ≤ 2 * δ
+Gilbert.ERLaw.probability (lam : ℝ) (n : ℕ) (event : Gilbert.GiantLimit.Sample → Prop) :
+  ∑ s ∈ (Gilbert.ERLaw.law lam).support n with event s, (Gilbert.ERLaw.law lam).mass n s =
+    ∑ b, if event (Gilbert.ERLaw.giant b) then Gilbert.ERLaw.weight lam b else 0
+Gilbert.ERLaw.giant_max {n : ℕ} (b : Gilbert.ERLaw.SampleSpace n) (h : 0 < n) :
+  ∃ C,
+    Gilbert.ERLaw.giant b = Gilbert.ERLaw.relabel C ∧
+      (Gilbert.ERLaw.giant b).N = Nat.card ↥C ∧
+        ∀ (B : (Gilbert.ERLaw.graph b).ConnectedComponent), Nat.card ↥B ≤ Nat.card ↥C
+Gilbert.ERTransfer.reduction (lam γ C : ℝ) (hl : 1 < lam) (hg : 0 < γ) (hc : 2 ≤ C)
+  (size : Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s => γ * ↑n ≤ ↑s.N)
+  (growth :
+    Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s =>
+      ∀ (w : Fin s.N) (r : ℕ), ↑{v | s.G.dist w v = r}.card ≤ (↑r + 1) ^ 2 * lam ^ r * Real.log ↑n)
+  (diam :
+    Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n s =>
+      ∀ (x y : Fin s.N), ↑(s.G.dist x y) ≤ C * Gilbert.GiantLimit.scale (Real.log lam) n)
+  (typical :
+    ∀ (ε : ℝ),
+      0 < ε →
+        Filter.Tendsto
+          (Gilbert.ERTransfer.expected (Gilbert.ERLaw.law lam) (Gilbert.ERTransfer.fraction (Real.log lam) ε))
+          Filter.atTop (nhds 0))
+  (η : ℝ) :
+  0 < η →
+    Gilbert.GiantLimit.Whp (Gilbert.ERLaw.law lam) fun n =>
+      Gilbert.GiantLimit.Conclusion (Gilbert.GiantLimit.scale (Real.log lam) n) η
+Gilbert.GiantLimit.limit (μ : Gilbert.GiantLimit.Law) {u γ C : ℝ} (hu : 0 < u) (hg : 0 < γ) (hc : 0 < C)
+  (inputs :
+    ∀ (ε : ℝ),
+      0 < ε →
+        ε ≤ 1 / 4 → Gilbert.GiantLimit.Whp μ fun n => Gilbert.GiantLimit.Good u γ C (Gilbert.GiantLimit.scale u n) ε)
+  (η : ℝ) : 0 < η → Gilbert.GiantLimit.Whp μ fun n => Gilbert.GiantLimit.Conclusion (Gilbert.GiantLimit.scale u n) η
+Gilbert.GiantLimit.transfer {u γ C L ε η : ℝ} {s : Gilbert.GiantLimit.Sample} (hu : 0 < u) (hg : 0 < γ) (hc : 0 < C)
+  (hl : 2 ≤ L) (he : 0 < ε) (hs : ε ≤ 1 / 4) (small : (3 + 2 * C) * ε ≤ η) (dec : Gilbert.SphereDecay.err u ε γ L ≤ ε)
+  (good : Gilbert.GiantLimit.Good u γ C L ε s) : Gilbert.GiantLimit.Conclusion L η s
+Gilbert.SphereDecay.estimate {u ε γ L N : ℝ} (hu : 0 < u) (he : 0 < ε) (hsmall : ε ≤ 1 / 4) (hg : 0 < γ) (hl : 2 ≤ L)
+  (hn : γ * Real.exp (u * L) ≤ N) {D r : ℕ} (hd : ↑D ≤ (1 + ε) * L) (hr : ↑r ≤ (1 / 2 - ε) * L + 1) :
+  (↑D + 1) * Gilbert.Fat.nb (Gilbert.SphereDecay.g u L) r * √(Gilbert.Fat.T (Gilbert.SphereDecay.g u L) D) / N ≤
+    Gilbert.SphereDecay.err u ε γ L
+Gilbert.TriangleMeans.lower.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  (Q : Gilbert.Fat.PathSystem G) [Nonempty V] (con : G.Connected) {g : ℕ → ℝ}
+  (hg : ∀ (w : V) (r : ℕ), ↑{v | G.dist w v = r}.card ≤ g r) (hg0 : ∀ (r : ℕ), 0 ≤ g r) (δ D : ℕ) (ρ : ℝ)
+  (hρ : ↑{e | D < G.dist e.1 e.2}.card = ρ * ↑(Fintype.card V) ^ 2) :
+  (↑δ + 1) * (1 - (3 * ρ + (↑D + 1) * Gilbert.Fat.nb g δ * √(Gilbert.Fat.T g D) / ↑(Fintype.card V))) ≤
+      Gilbert.TriangleMeans.mean (Gilbert.Fat.MinsizeLE Q) ∧
+    (↑δ + 1) * (1 - (3 * ρ + (↑D + 1) * Gilbert.Fat.nb g (δ + 1) * √(Gilbert.Fat.T g D) / ↑(Fintype.card V))) ≤
+      Gilbert.TriangleMeans.mean (Gilbert.Fat.SlimLE Q)
+Gilbert.TriangleMeans.upper.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  (Q : Gilbert.Fat.PathSystem G) [Nonempty V] (D B : ℕ) (db : D ≤ B) (diam : ∀ (x y : V), G.dist x y ≤ B) (ρ : ℝ)
+  (hρ : ↑{e | D < G.dist e.1 e.2}.card = ρ * ↑(Fintype.card V) ^ 2) :
+  Gilbert.TriangleMeans.mean (Gilbert.Fat.SlimLE Q) ≤ ↑D / 2 + 3 * ρ * (↑B - ↑D) / 2
+Gilbert.Applications.slim_limit (s p d q X : ℕ → ℝ) (C : ℝ) (hs : Filter.Tendsto s Filter.atTop (nhds (1 / 2)))
+  (hp : Filter.Tendsto p Filter.atTop (nhds 0)) (hd : Filter.Tendsto d Filter.atTop (nhds 1))
+  (hq : Filter.Tendsto q Filter.atTop (nhds 0)) (lower : ∀ᶠ (n : ℕ) in Filter.atTop, s n * (1 - p n) ≤ X n)
+  (upper : ∀ᶠ (n : ℕ) in Filter.atTop, X n ≤ d n / 2 + C * q n) : Filter.Tendsto X Filter.atTop (nhds (1 / 2))
+
+Q7
+Gilbert.FiniteLadder.finite_obstruction (n : ℕ) (hn : 1 ≤ n) :
+  Finite (Gilbert.FiniteLadder.W n) ∧
+    (Gilbert.FiniteLadder.H n).Connected ∧
+      Function.Injective Gilbert.FiniteLadder.mark ∧
+        Fintype.card (Gilbert.Ladder.Idx n) = 2 * n + 2 ∧
+          (∀ (i j k : Gilbert.Ladder.Idx n), Nonempty (Gilbert.FiniteLadder.Triangle i j k)) ∧
+            ∀ (T : (i j k : Gilbert.Ladder.Idx n) → Gilbert.FiniteLadder.Triangle i j k)
+              (t : Gilbert.Ladder.Idx n → Gilbert.Ladder.Idx n → ℝ),
+              (∀ (x y z w : Gilbert.Ladder.Idx n), Gilbert.fp t x y z w = 0) →
+                have m := ↑(Fintype.card (Gilbert.Ladder.Idx n));
+                have a := (∑ i, ∑ j, ∑ k, ↑(Gilbert.FiniteLadder.slim (T i j k))) / m ^ 3;
+                a ≤ 24 * ↑n / m ^ 3 ∧
+                  4 * ↑n / m ^ 2 ≤ Gilbert.avgErr Gilbert.FiniteLadder.metric t ∧
+                    m / 6 * a ≤ Gilbert.avgErr Gilbert.FiniteLadder.metric t
+Gilbert.ScaledLadder.bounded_slim_linear_error (N : ℕ) (h : 1 ≤ N)
+  (T : (i j k : Gilbert.Ladder.Idx N) → Gilbert.FiniteLadder.Triangle i j k)
+  (t : Gilbert.Ladder.Idx N → Gilbert.Ladder.Idx N → ℝ)
+  (tree : ∀ (x y z w : Gilbert.Ladder.Idx N), Gilbert.fp t x y z w = 0) :
+  have n := ↑(Fintype.card (Gilbert.Ladder.Idx N));
+  (∑ i, ∑ j, ∑ k, n ^ 2 * ↑(Gilbert.FiniteLadder.slim (T i j k))) / n ^ 3 ≤ 12 ∧
+    n ≤ Gilbert.avgErr (fun i j => n ^ 2 * Gilbert.FiniteLadder.metric i j) t
+
+Q8
+Gilbert.FiniteLadder.uniform_expanders.{u_1, u_2} {I : Type u_1} {V : I → Type u_2} [(i : I) → Fintype (V i)]
+  [∀ (i : I), Nonempty (V i)] [(i : I) → DecidableEq (V i)] (graphs : (i : I) → SimpleGraph (V i))
+  [(i : I) → DecidableRel (graphs i).Adj] (d : ℕ) (α : ℝ) (pos : 0 < α) (con : ∀ (i : I), (graphs i).Connected)
+  (deg : ∀ (i : I) (v : V i), (graphs i).degree v ≤ d) (exp : ∀ (i : I), Gilbert.EdgeExpansion (graphs i) α) (i : I) :
+  (Gilbert.avgFp fun x y => ↑((graphs i).dist x y)) ≤ 9 * ↑d / α

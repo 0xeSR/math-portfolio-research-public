@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Free energy of periodic isoradial dimers},
+pdfsubject={Kenyon research questions, no. 304}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Free energy of periodic isoradial dimers}\\[0.4em]
+\large Kenyon research questions, no. 304}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Béatrice de Tilière proved that the free energy along the natural toroidal exhaustion equals Kenyon's local angle sum. We convert the period-cell formula to one vertex, compute the response to common weight scaling and give a quantitative concavity estimate for the local term.
+
+\end{abstract}
+
+\section{The exhaustion and its limit}
+
+Kenyon's discussion of normalized discrete determinants
+\cite[pp.~15, 23]{K} highlights a difficulty with limits on finite
+graphs. An infinite graph alone does not prescribe a boundary
+condition. De Tilière identifies the prediction for periodic
+isoradial dimers in the comment after her Theorem~1 and explicitly
+credits Kenyon with posing the question \cite[pp.~4--5]{D}.
+
+Take a doubly periodic bipartite planar graph $G$ with its
+color-preserving period lattice $\Lambda$ and a periodic isoradial
+embedding of radius one. Each face has its circumcenter in its closure.
+For each edge $e$ the two face centers and the two endpoints
+form a rhombus. Write $2\theta_e$ for its angle at an endpoint
+and take the critical weight $w_e=2\sin\theta_e$. We use
+nondegenerate angles in the differential calculation below.
+In the finite graph $G_n=G/(n\Lambda)$ put
+\[
+           Z_n(w)=\sum_{M\text{ perfect matching of }G_n}
+                             \prod_{e\in M} w_e.
+\]
+Each edge of the quotient is counted with its multiplicity.
+Let $v$ be the number of vertices of $G_1$.
+
+\begin{theorem}[De Tilière {\cite[Theorem 1]{D}}]
+For this critical isoradial model the logarithmic partition
+function per period cell satisfies
+\[
+ \lim_{n\to\infty}\frac{\log Z_n(w)}{n^2}
+     =\sum_{e\in E(G_1)} f(\theta_e),\qquad
+ f(t)=\frac{t\log(2\sin t)+L(t)}{\pi},\quad
+ L(t)=-\int_0^t\log(2\sin u)\,du .
+\]
+\end{theorem}
+
+Thus the toroidal version has an affirmative answer. The formula
+uses only the edge angles of the fundamental cell. It evaluates
+the positive partition function without requiring any particular
+untwisted torus determinant to be nonzero.
+
+\section{Change of convention}
+
+\begin{proposition}
+For any $a>0$, with the same finite graphs and all edge weights
+multiplied by $a$, the limiting log partition function per vertex is
+\[
+        \frac1v\sum_{e\in E(G_1)} f(\theta_e)+\frac12\log a .
+\]
+\end{proposition}
+\begin{proof}
+The quotient $G_n$ has $vn^2$ vertices. A perfect matching
+has exactly $vn^2/2$ edges, so every summand and hence $Z_n$
+is multiplied by $a^{vn^2/2}$. Take the logarithm and divide by
+$vn^2$ before passing to the limit. No assumption of criticality
+for the rescaled numerical weights is needed.
+\end{proof}
+
+Passing to a sublattice of index $r$ multiplies the number of
+vertices and the edge sum of a period cell by $r$. The per-vertex
+formula is therefore unchanged. For example, a square-grid
+color period with two vertices has four edges of half-angle
+$\pi/4$ and critical weight $\sqrt2$. Returning to unit weights
+cancels the logarithmic term and gives $2L(\pi/4)/\pi$ per vertex.
+
+\section{Sensitivity to angular dispersion}
+
+The local term has derivatives
+\[
+        f'(t)=\frac{t\cot t}{\pi},\qquad
+        f''(t)=\frac{\sin t\cos t-t}{\pi\sin^2t}.
+\]
+In the first derivative the two logarithms cancel. Since
+$t-\sin t\cos t=2\int_0^t\sin^2u\,du$ and
+$\sin u\ge (u/t)\sin t$ on $0\le u\le t\le\pi/2$,
+we have $f''(t)\le -2t/(3\pi)$. Consequently for $m$ angles
+$t_i\in[\delta,\pi/2)$, $\delta>0$, with mean $\bar t$,
+\[
+  \sum_i f(t_i)\le m f(\bar t)
+       -\frac{\delta}{3\pi}\sum_i(t_i-\bar t)^2.
+\]
+Indeed $f(t)+\delta t^2/(3\pi)$ is concave on this interval.
+This comparison applies to angle lists. It does not assume that
+equalizing the angles is feasible on a prescribed graph.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{CellEnergy.perVertex} proves convergence in the per-vertex convention given the cell limit. \texttt{CellEnergy.productShift}, \texttt{CellEnergy.normalizedShift} and \texttt{CellEnergy.limitShift} check the common scaling factor, its logarithmic effect and passage to the limit. The cell limit uses the cited theorem. The angle derivative is calculated in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon304.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon,
+\href{https://arxiv.org/pdf/math-ph/0202018v1\#page=15}{The Laplacian and $\bar\partial$ operators on critical planar graphs},
+especially the discussion of exhaustion.
+\bibitem{D} B.~de Tilière,
+\href{https://doi.org/10.1007/s00440-006-0041-2}{Partition function of periodic isoradial dimer models},
+\href{https://arxiv.org/pdf/math/0605583v1\#page=4}{Theorem 1 and attribution}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

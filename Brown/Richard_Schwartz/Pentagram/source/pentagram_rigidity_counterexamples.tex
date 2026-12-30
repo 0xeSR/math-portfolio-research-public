@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}\newcommand{\Ph}{\Phi}\newcommand{\re}{\operatorname{Re}}
+\title{An explicit counterexample to the Pentagram Rigidity Conjecture}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\hypersetup{pdftitle={An explicit counterexample to the Pentagram Rigidity Conjecture},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}\maketitle
+\begin{abstract}
+Let $T_k$ be the $k$-diagonal map on $n$-gons. R.~Schwartz conjectured that for coprime $(n,k)$ with $n\ge 7$ and $3\le k<n/2$, a convex $n$-gon has a $T_k$-orbit that is convex for all $j\in\Z$ only if it is Poncelet. We show that this is false in general. First we give an explicit convex $10$-gon over $\mathbb Q(\sqrt{3634})$ that is not Poncelet and satisfies $T_3^2(P)\sim P$, so its orbit consists of two convex projective shapes. This counterexample is verified in Lean 4. We then show that failure is typical. The linearization of $T_k$ at the regular $n$-gon splits into explicit $2\times2$ blocks of determinant $1$. When some block is elliptic, and none is parabolic, a conserved cross-ratio product traps non-Poncelet orbits near the regular $n$-gon for all time. An elliptic block exists whenever $n>3k$. For $k=3$ the conjecture fails for every $n\ge10$ coprime to $3$, which leaves only $n=7,8$. Conversely, if every block with $m\ge3$ is hyperbolic, then every orbit that stays near the regular $n$-gon is Poncelet. This suggests a corrected conjecture: rigidity holds when all these blocks are hyperbolic. We give numerical evidence for it.
+\end{abstract}
+
+\section{Statement}
+For an $n$-gon $P=(P_j)_{j\in\Z/n}$ let $T_k(P)_j=P_jP_{j+k}\cap P_{j+1}P_{j+k+1}$. The Pentagram Rigidity Conjecture \cite[Conj.~1.1]{S2} says that for $\gcd(n,k)=1$, $n\ge7$, $3\le k<n/2$, a convex $P$ is Poncelet if and only if $T_k^j(P)$ is convex for all $j\in\Z$. It is proved for centrally symmetric octagons with $k=3$ \cite{S1,S2}. Put
+\[
+\chi=\frac{\pi}{n},\quad \varphi=\frac{k\pi}{n},\quad t=\frac{\tan\varphi}{\tan\chi},\quad \kappa=t+\frac1t>2,\qquad
+\tau_m=2\cos m\varphi\cos m\chi+\kappa\,\sin m\varphi\sin m\chi .
+\]
+Call an integer $m\in[3,n/2]$ \emph{elliptic}, \emph{parabolic} or \emph{hyperbolic} if $|\tau_m|<2$, $=2$, $>2$ respectively.
+
+\begin{theorem}\label{main}
+Let $\gcd(n,k)=1$ and $3\le k<n/2$. Suppose some divisor $d\ge1$ of $n$ has this property: among the $m\in[3,n/2]$ divisible by $d$, at least one is elliptic and none is parabolic. Then every neighbourhood of the regular $n$-gon contains a convex $n$-gon $P$ that is not Poncelet and for which $T_k^j(P)$ is convex for all $j\in\Z$.
+\end{theorem}
+\begin{theorem}\label{three}
+If $n>3k$ then $m=3$ is elliptic. So the conjecture fails for every coprime pair with $k\ge3$, $n>3k$ and no parabolic $m$.
+\end{theorem}
+\begin{corollary}\label{kthree}
+For $k=3$ the conjecture fails for every $n\ge10$ with $3\nmid n$.
+\end{corollary}
+\begin{theorem}\label{local}
+Let $\gcd(n,k)=1$ and $3\le k<n/2$, and suppose that every $m\in[3,n/2]$ is hyperbolic. Then the class of the regular $n$-gon has a neighbourhood $\mathcal U$ in the space of projective classes of labelled convex $n$-gons with this property: if the class of $T_k^j(P)$ lies in $\mathcal U$ for all $j\in\Z$, then $P$ is Poncelet.
+\end{theorem}
+So when no mode is parabolic, rigidity holds near the regular $n$-gon if and only if no mode is elliptic. (The polygons in Theorem \ref{main} can be chosen so that their whole orbit stays in any given neighbourhood; see its proof.)
+
+Theorem \ref{main} (testing all $d\mid n$ numerically) covers $10841$ of the $13252$ coprime pairs with $7\le n\le300$, and $8651$ of the $8686$ pairs that also satisfy $n>3k$. The other $35$ have a parabolic mode that no choice of $d$ removes; the first is $(16,5)$. For $(7,3)$ and $(8,3)$ every mode is hyperbolic.
+
+\section{An explicit counterexample for $(n,k)=(10,3)$}
+Let $w=\sqrt{3634}$ and
+\[ a=\frac{184+w}{219},\qquad b=\frac{w-184}{219},\qquad h=\frac{w}{276},\qquad c(s)=(s^2,s,1),\]
+\[\sigma(x,y,z)=(z+2hy,\;y,\;x-2hy). \]
+In homogeneous coordinates put $P_1,\dots,P_5=c(a),\,c(\tfrac a2),\,c(0),\,c(\tfrac b2),\,c(b)$ and $P_{1-i}=\sigma(P_i)$, with indices mod $10$. In the affine chart $\bigl(\frac{x-z}{x+z},\frac{2y}{x+z}\bigr)$ the vertices $P_0,\dots,P_9$ are approximately
+\begin{gather*}
+(0.3254,0.9941),\ (0.1088,0.9941),\ (-0.5255,0.8508),\ (-1,0),\ (-0.8522,-0.5232),\\
+(-0.5161,-0.8565),\ (0.1420,-0.8565),\ (0.6237,-0.5232),\ (1,0),\ (0.8971,0.8508).
+\end{gather*}
+\begin{theorem}\label{explicit}
+$P$ and $T_3(P)$ are strictly convex, and $T_3^2(P)_i=A\,P_{i-1}$ as projective points for all $i$, where
+\[A=\begin{pmatrix}4576908&-58618\,w&6974520\\ 28566\,w&-6427350&28566\,w\\ 6222282&-29417\,w&3824670\end{pmatrix}.\]
+$P$ is not inscribed in a conic. So $T_3^j(P)$ is convex for all $j\in\Z$, and $P$ is not Poncelet.
+\end{theorem}
+\begin{proof}
+The first two claims are finite computations in $\Z[\sqrt{3634}]$: the signs of $2\cdot80$ determinants and $10$ projective equalities. Since $T_3$ commutes with projective maps, every $T_3^j(P)$ is projectively equivalent, up to a shift of labels, to $P$ or $T_3(P)$. The points $P_1,P_2,P_3,P_4,P_5$ determine the conic $y^2=xz$, and $P_0$ is not on it.
+\end{proof}
+The file \texttt{lean/PentagramRigidity.lean} states the conjecture for all coprime $(n,k)$ with $n\ge7$, $3\le k<n/2$, defines convexity up to projective equivalence as in \cite{S2}, and proves its negation from this example. It has no \texttt{sorry} and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (Lean 4.37.0 with Mathlib, according to the supplied project manifest and check log). The remaining sections are not formalized.
+
+The example comes from the coincidence $3^2\equiv-1\pmod{10}$, which makes $T_3$ the square of a simpler map up to relabelling. Below, $\tau_3=0$ for $(10,3)$, so $M_3^2=-I$. Numerically, the solutions of $T_3^2(P)\sim P$ near the regular $10$-gon form a $5$-parameter family that contains convex non-Poncelet polygons.
+
+\section{Linearization at the regular $n$-gon}
+Let $P^0_p=e^{2\pi ip/n}$ and perturb it to $P_p=e^{2\pi ip/n}(1+u_p+iv_p)$. For the $m$-th Fourier mode write $u_p=\re(Ue^{2\pi imp/n})$, $v_p=\re(iVe^{2\pi imp/n})$ with $(U,V)\in\C^2$.
+\begin{lemma}\label{lin}
+After rescaling, and up to multiplication by a unit complex number, $dT_k$ acts on $(U,V)$ by
+\[
+M_m=\begin{pmatrix}\cos m\chi&\tan\chi\sin m\chi\\ \cot\chi\sin m\chi&-\cos m\chi\end{pmatrix}
+\begin{pmatrix}\cos m\varphi&\tan\varphi\sin m\varphi\\ \cot\varphi\sin m\varphi&-\cos m\varphi\end{pmatrix},
+\]
+which is real, with $\det M_m=1$ and $\operatorname{tr}M_m=\tau_m$.
+\end{lemma}
+\begin{proof}
+Take the chord whose endpoints are at angles $\alpha\pm\varphi$. In the frame of direction $\alpha$ write it as $x=\cos\varphi+h+sy$. To first order
+\[h=\tfrac{\cos\varphi}2(u_++u_-)-\tfrac{\sin\varphi}2(v_+-v_-),\qquad s=\tfrac{1}{2\sin\varphi}\bigl(\cos\varphi(u_+-u_-)-\sin\varphi(v_++v_-)\bigr).\]
+On mode $m$, centred at $\alpha$, this gives
+\[h=\cos\varphi\,(\cos m\varphi\,U+\tan\varphi\sin m\varphi\,V),\qquad s=i(\cot\varphi\sin m\varphi\,U-\cos m\varphi\,V).\]
+Intersecting the chords centred at $\beta\pm\chi$ is the dual computation and gives the left factor, after dividing by the new radius $\cos\varphi/\cos\chi$. The unit factor is the shift of labels by $(k+1)/2$. Each factor has determinant $-1$, and the trace is immediate.
+\end{proof}
+Let $\cP$ be the manifold, of dimension $2n-8$, of projective classes of labelled strictly convex $n$-gons near $x_0=[P^0]$. Let $\Ph$ be the local diffeomorphism of $\cP$ induced by $T_k$, so $\Ph(x_0)=x_0$. The projective group accounts for modes $0$ and $\pm1$ and, through affine maps, for one complex line in mode $2$. Hence $T_{x_0}\cP$ is the sum of the quotient of mode $2$ by that line and of the modes $3\le m\le n/2$. Since $\tau_2=2$ and affine directions have eigenvalue $1$, $d\Ph$ has eigenvalues of modulus $1$ on the mode-$2$ quotient. If $n$ is even then $k$ is odd, so $\tau_{n/2}=\pm\kappa$ is hyperbolic. So elliptic modes satisfy $m<n/2$.
+
+\section{A conserved quantity}
+Lift vertices to $\R^3$ and write $[a,b,c]$ for the determinant of $P_a,P_b,P_c$. Define
+\[
+F(P)=\prod_{i}\left|\frac{[i,i-1,i-k]\,[i,i+1,i+k]}{[i,i-1,i+k]\,[i,i+1,i-k]}\right|
+=\prod_{j}\left|\frac{[j,j+1,j+k]\,[j,j+k-1,j+k]}{[j,j+1,j+k+1]\,[j,j+k,j+k+1]}\right| .
+\]
+The $i$-th factor on the left is a cross ratio of the lines joining $P_i$ to $P_{i\pm1}$ and $P_{i\pm k}$. The second form follows by shifting indices. $F$ is projectively invariant.
+\begin{lemma}\label{inv} $F\circ T_k=F$. \end{lemma}
+\begin{proof}
+For $s\in\{1,k\}$ let $(D_sP)_j=P_j\times P_{j+s}$, so $T_k=D_1D_k$. We show $F\circ D_s=F$. Let $s=k$ and $Q=D_kP$. Then $Q_i\times Q_{i+k}$ is a multiple of $P_{i+k}$ and $Q_i\times Q_{i-k}$ is a multiple of $P_i$. These multiples cancel in the $i$-th factor of $F(Q)$, which becomes
+\[
+\left|\frac{[i-1,i+k-1,i]\,[i+1,i+k+1,i+k]}{[i-1,i+k-1,i+k]\,[i+1,i+k+1,i]}\right|.
+\]
+Taking the product over $i$ and shifting indices gives the second form of $F(P)$. The factors of $F$ are unchanged when the roles of $1$ and $k$ are exchanged, so the same argument works for $s=1$.
+\end{proof}
+
+\begin{lemma}\label{hess}
+For $1<m<n/2$ let $P_p=e^{2\pi ip/n}/(1+W\cos(2\pi mp/n))$ with $W\in\R$. Then $\log F(P)=\log F(P^0)-\frac n4S_mW^2+O(W^3)$, where
+\[
+S_m=2\cot\chi\cot\varphi\left(\frac{\sin m(\varphi-\chi)}{\sin(\varphi-\chi)}-\frac{\sin m(\varphi+\chi)}{\sin(\varphi+\chi)}\right)^2
+=\frac{2\sin 2\chi\,\sin2\varphi\;\bigl((M_m)_{21}\bigr)^2}{\sin^2(\varphi-\chi)\sin^2(\varphi+\chi)} .
+\]
+In particular $S_m>0$ if $m$ is elliptic, and $S_2>0$.
+\end{lemma}
+\begin{proof}
+With $q=1/r$, a triple at angular gaps $2a\chi,2b\chi$ has determinant $r_0r_ar_{a+b}\,L$, where $L=q_0\sin2b\chi+q_{a+b}\sin2a\chi-q_a\sin2(a+b)\chi$. The factors $r$ cancel in $F$. At $q\equiv1$, $L=L_{a,b}:=4\sin a\chi\sin b\chi\sin(a+b)\chi$. First-order terms sum to zero over $p$, and $\sum_p\re(ze^{2\pi imp/n})^2=\frac n2|z|^2$. So the second-order term of $\log F$ is $-\frac n4S_mW^2$ with $S_m=E_{1,k-1}+E_{k-1,1}-E_{1,k}-E_{k,1}$ and
+\[
+E_{a,b}=L_{a,b}^{-2}\left|\sin2b\chi+\zeta^{a+b}\sin2a\chi-\zeta^a\sin2(a+b)\chi\right|^2,\qquad \zeta=e^{2im\chi}.
+\]
+Writing this as a rational function of $e^{2i\chi},e^{2i\varphi},e^{2im\chi},e^{2im\varphi}$ and factoring gives the first formula. The second uses
+$\sin(\varphi+\chi)\sin m(\varphi-\chi)-\sin(\varphi-\chi)\sin m(\varphi+\chi)=-2\sin\chi\sin\varphi\,(M_m)_{21}$, which follows from the addition formulas.
+If $(M_m)_{21}=0$ then $M_m$ is triangular with determinant $1$ and $|\tau_m|\ge2$, so this does not happen for elliptic $m$. Finally $(M_2)_{21}=2(\cos^2\varphi-\cos^2\chi)\ne0$.
+\end{proof}
+
+\begin{lemma}\label{def}
+Let $g=\log F-\log F(P^0)$ on $\cP$. Then $dg(x_0)=0$. The Hessian $D^2g(x_0)$ is block diagonal in $m$, and it is negative definite on each elliptic mode and on the mode-$2$ quotient.
+\end{lemma}
+\begin{proof}
+Relabelling together with rotation acts on mode $m$ by $e^{2\pi im/n}$ and preserves $F$. No nonzero covector on $T_{x_0}\cP$ is invariant, so $dg(x_0)=0$. Distinct modes are inequivalent representations, so the blocks are orthogonal. For $2\le m<n/2$ invariance makes the block a Hermitian form $H_m$ on $\C^2$. The reflection $p\mapsto-p$ acts by $(U,V)\mapsto(\bar U,\bar V)$, so $H_m$ is real. Unit scalars preserve $H_m$, so Lemmas \ref{lin} and \ref{inv} give $M_m^{\mathsf T}H_mM_m=H_m$.
+
+If $m$ is elliptic, $M_m$ is conjugate to a rotation of angle not in $\pi\Z$, so its invariant symmetric forms are the multiples of one definite form. By Lemma \ref{hess} the $U$-coefficient of $H_m$ is negative, so $H_m$ is negative definite. If $m=2$, the affine line lies in the kernel of $H_2$ because $F$ is projectively invariant. So $H_2$ has rank at most $1$. Its $U$-coefficient is negative by Lemma \ref{hess}, so it is negative definite on the quotient.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Let $\cP_d\subset\cP$ be the $\Ph$-invariant submanifold of classes fixed by relabelling by $n/d$ and rotating back. Its tangent space at $x_0$ is the sum of the modes divisible by $d$. By hypothesis the centre space $E^c$ of $d\Ph|_{\cP_d}$ consists of the elliptic modes divisible by $d$ and, if $d\le2$, the mode-$2$ quotient. By Lemma \ref{def}, $D^2g$ is negative definite on $E^c$.
+
+Let $W^c\subset\cP_d$ be a $C^3$ local centre manifold at $x_0$. It is tangent to $E^c$ and locally invariant under $\Ph^{\pm1}$. In a chart centred at $x_0$ there are $c_0,\rho>0$ and $\Lambda\ge1$ with $-g(x)\ge c_0|x|^2$ for $x\in W^c$, $|x|\le\Lambda\rho$, and $\Ph^{\pm1}(x)\in W^c$, $|\Ph^{\pm1}(x)|\le\Lambda|x|$ for $x\in W^c$, $|x|\le\rho$. Let $0<\varepsilon<c_0\rho^2$ and
+\[K=\{x\in W^c:\ |x|\le\rho,\ -g(x)\le\varepsilon\}.\]
+If $x\in K$ then $|\Ph^{\pm1}(x)|\le\Lambda\rho$ and $-g(\Ph^{\pm1}(x))=-g(x)\le\varepsilon$. So $|\Ph^{\pm1}(x)|^2\le\varepsilon/c_0<\rho^2$ and $\Ph^{\pm1}(x)\in K$. Hence $K$, a neighbourhood of $x_0$ in $W^c$, is invariant under $\Ph^{\pm1}$. For small $\rho$ every point of $K$ is a class of convex polygons, so each point of $K$ has a convex orbit for all $j\in\Z$.
+
+It remains to find non-Poncelet points in $K$. \emph{If Poncelet classes $x_i\ne x_0$ tend to $x_0$, then every limit of directions $(x_i-x_0)/|x_i-x_0|$ lies in mode $2$.} Indeed, since $n\ge5$, the conic through the vertices tends to the unit circle. After a projective map near the identity we may take $x_i$ inscribed in the unit circle, with vertices at angles $2\pi p/n+v_p$ and $\delta=\max|v_p|$. Its edges are tangent to a conic near the circle of radius $\cos\chi$. Edge $p$ is at distance $\cos(\chi+\frac12(v_{p+1}-v_p))$ from the origin. The support function of a conic near a circle is, up to $O(\delta^2)$, a trigonometric polynomial of degree at most $2$. So the modes $m\ge3$ of $v_{p+1}-v_p$, and hence those of $v_p$, are $O(\delta^2)$. This proves the claim. Since $E^c$ contains an elliptic mode $m\ge3$, points of $K$ approaching $x_0$ along that mode are eventually not Poncelet. \qed
+
+\section{Proof of Theorem \ref{three} and Corollary \ref{kthree}}
+Let $n>3k$. For real $m\in[2,3]$ put $x=m\varphi$, $y=m\chi$, so $0<y<x<\pi$. Let $f(m)=2\cos x\cos y+\kappa\sin x\sin y=2\cos(x-y)+(\kappa-2)\sin x\sin y$, so $f(3)=\tau_3$. As $\sin x\sin y>0$ and $0<x-y<\pi$, $f(m)>-2$. Also $f(m)<2$ is equivalent to $h(m)>\frac{\kappa-2}4$, where $h(m)=\sin^2\frac{x-y}2/(\sin x\sin y)$. A direct computation gives $f(2)=2$, so $h(2)=\frac{\kappa-2}4$. It suffices that $h$ is increasing. With $\psi(u)=u\cot u$,
+\[ m\,\frac{h'(m)}{h(m)}=2\psi\!\left(\tfrac{x-y}2\right)-\psi(x)-\psi(y). \]
+Since $\psi(u)=1-2\sum_{j\ge1}\zeta(2j)(u/\pi)^{2j}$, $\psi$ is decreasing and concave on $(0,\pi)$. So $\psi(x)+\psi(y)\le2\psi(\frac{x+y}2)<2\psi(\frac{x-y}2)$. This proves Theorem \ref{three}.
+
+Now let $k=3$, $n\ge10$, $3\nmid n$. Then $m=3$ is elliptic, and by Theorem \ref{main} with $d=1$ it suffices to find the parabolic modes. Write $y=m\chi\in(0,\frac\pi2]$ and $v=\sin^2y$. Then $\tau_m=2+(3\kappa-10)v-4(\kappa-2)v^2$. This equals $2$ only for $v=0$ and for the value of $v$ at $m=2$, so never for $3\le m\le n/2$. With $c=\cos2\chi$ one has $\kappa=(8c^2+2)/(4c^2-1)$, and $\tau_m=-2$ becomes $\cos^22y=4c^2\cos^2y$. If $\cos2y=2c\cos y$ then $\cos y=\frac12(c+\sqrt{c^2+2})>1$ because $c>\frac12$, which is impossible. Otherwise
+\[\cos2y+\cos(y+2\chi)+\cos(y-2\chi)=0 .\]
+By the Conway--Jones classification of vanishing sums of cosines of rational angles \cite{CJ}, the three terms are, up to order and a common sign, one of
+\[(0,a,-a),\qquad (\cos\theta,\cos(\theta+\tfrac{2\pi}3),\cos(\theta-\tfrac{2\pi}3)),\qquad (\tfrac12,\tfrac12,-1),\qquad (\tfrac12,-\cos\tfrac\pi5,\cos\tfrac{2\pi}5).\]
+Using $0<2\chi\le\frac\pi5$ and $0<y\le\frac\pi2$, a short check rules out the last three. The first forces $y+2\chi=\frac\pi2$ and $8\chi=\frac\pi2$, that is $n=16$, $m=6$. So Theorem \ref{main} applies with $d=1$ for all $n\ne16$. For $n=16$ take $d=4$: the modes are $m=4$, with $\tau_4=\frac\kappa2-1\approx0.828$, and $m=8$, with $\tau_8=-\kappa$. So the theorem applies again. \qed
+
+\section{Proof of Theorem \ref{local}}
+Now $d\Ph(x_0)$ has eigenvalues of modulus $1$ only on the mode-$2$ quotient, so the centre space $E^c$ has dimension $2$. Let $W$ be a $C^1$ local centre manifold of $\Ph$ at $x_0$. There is a neighbourhood $\mathcal V$ of $x_0$ such that every $x$ with $\Ph^j(x)\in\mathcal V$ for all $j\in\Z$ lies in $W$ \cite{V}.
+
+\emph{A disc of Poncelet classes.} For $\zeta\in\C$ with $|\zeta|<1$ put
+\[\theta_p(\zeta)=\frac{2\pi p}n+2\sum_{j\ge1}\frac{\operatorname{Im}\bigl(\zeta^je^{4\pi ijp/n}\bigr)}{j\,(1+|\zeta|^{2j})},\qquad p\in\Z/n,\]
+and let $P^\zeta$ be the polygon with vertices $e^{i\theta_p(\zeta)}$. If $\zeta=qe^{2i\alpha}$ with $0<q<1$, the Fourier series of the Jacobi amplitude shows that $\theta_p(\zeta)+\alpha=\operatorname{am}\bigl(\tfrac{2K}\pi(\tfrac{2\pi p}n+\alpha)\bigr)$ for the modulus with nome $q$. So $P^\zeta$ is Poncelet, by Jacobi's proof of Poncelet's theorem. The class $x(\zeta)$ of $P^\zeta$ is a real analytic function of $\zeta$ near $0$, with $x(0)=x_0$. Its derivative at $0$ is the mode-$2$ vector $(U,V)=(0,-2\zeta)$. The affine directions in mode $2$ are those with $U=V$, so this derivative maps $\C$ isomorphically onto $E^c$. Hence $D_\varepsilon=\{x(\zeta):|\zeta|<\varepsilon\}$ is an embedded $2$-disc for small $\varepsilon$.
+
+\emph{The disc lies in $W$.} By Schwartz's theorem on the Poncelet grid \cite{S3} (see also \cite{LT}), $T_k(P^\zeta)$ is projectively equivalent, with its labels, to $P^{\zeta'}$ where $\zeta'=\zeta e^{2\pi i(k+1)/n}$. So $\Ph(x(\zeta))=x(\zeta')$ with $|\zeta'|=|\zeta|$, and $\Ph^j(D_\varepsilon)=D_\varepsilon$ for all $j$. For small $\varepsilon$ we have $D_\varepsilon\subset\mathcal V$, and therefore $D_\varepsilon\subset W$.
+
+\emph{Conclusion.} $D_\varepsilon$ and $W$ are both $2$-dimensional, so $D_\varepsilon$ is open in $W$ by invariance of domain. Choose a neighbourhood $\mathcal U\subset\mathcal V$ of $x_0$ with $\mathcal U\cap W\subset D_\varepsilon$. If the orbit of $x$ stays in $\mathcal U$, then $x\in W\cap\mathcal U\subset D_\varepsilon$, so $x$ is the class of a Poncelet polygon. \qed
+
+\section{A corrected conjecture}
+\begin{conjecture}\label{corr}
+Let $\gcd(n,k)=1$, $n\ge7$, $3\le k<n/2$, and suppose that every $m\in[3,n/2]$ is hyperbolic. Then a convex $n$-gon $P$ is Poncelet if and only if $T_k^j(P)$ is convex for all $j\in\Z$.
+\end{conjecture}
+\begin{center}\begin{tabular}{lrl}
+\toprule
+Modes $m\in[3,n/2]$ & pairs & original statement\\
+\midrule
+covered by Theorem \ref{main} & 10841 & false\\
+some elliptic, but not covered & 48 & expected false\\
+none elliptic, some parabolic & 64 & open\\
+all hyperbolic & 2299 & true near the regular $n$-gon\\
+\bottomrule
+\end{tabular}\end{center}
+The table counts the $13252$ coprime pairs with $7\le n\le300$ and $3\le k<n/2$. The first pair in the second row is $(16,5)$. Conjecture \ref{corr} concerns the last row, which begins with $(7,3)$, $(8,3)$, $(9,4)$, $(11,4)$, $(11,5)$, $(12,5)$. The modes were classified in floating point. For $(8,3)$, Schwartz proved the statement for centrally symmetric octagons \cite{S2}. There is numerical evidence away from the regular $n$-gon too.
+\begin{itemize}
+\item \emph{Near other Poncelet polygons.} We computed the derivative of $T_k$ on projective classes at Poncelet $n$-gons of elliptic modulus from $0.01$ to $0.9999$. For $(7,3)$, $(8,3)$, $(9,4)$ and $(11,4)$ all eigenvalues are real and only the double eigenvalue $1$, which comes from the Poncelet family itself, has modulus $1$.
+\item \emph{Periodic orbits.} From random convex polygons we solved $T_k^a(P)\sim P$ up to relabelling, and kept solutions with a convex orbit and vertices not on a conic. For $(7,3)$ and $(8,3)$ with $a\le5$, and $(9,4)$, $(11,4)$, $(12,5)$ with $a\le3$, there were none in $40500$ to $195150$ random starts for each pair. The same search finds many for $(10,3)$ and $(11,3)$, where mode $3$ is elliptic.
+\end{itemize}
+
+\section{Remarks}
+\begin{remark}[An elementary family] For $n=4d$, $k=3$, $d\ge4$, $3\nmid d$, no centre manifold theorem is needed. On $4d$-gons with $d$-fold dihedral symmetry and symmetry axes through vertices, modulo scale, $\Ph$ is a map of a $3$-manifold whose derivative at $x_0$ is a rotation (mode $d$) together with the contraction $-1/t$ (mode $2d$). Conservation of $F$ keeps the forward orbit of a nearby point $x$ near $x_0$. Any $\omega$-limit point $x^*$ of that orbit has a full two-sided orbit near $x_0$, and $x^*\neq x_0$ because $F(x^*)=F(x)\ne F(x_0)$. A Poncelet $4d$-gon with $d$-fold symmetry, $d\ge3$, is regular, so $x^*$ is a counterexample.
+\end{remark}
+\begin{remark}[Why the octagon is special] In that family $\tau_d=\frac\kappa2-1$, so mode $d$ is elliptic exactly when $t<3+2\sqrt2$. For $n=8$ one has $t=\tan\frac{3\pi}8/\tan\frac\pi8=3+2\sqrt2$, the borderline value, and mode $d=2$ is then the affine/Poncelet mode. This is consistent with the theorems of \cite{S1,S2}.
+\end{remark}
+\begin{remark}[What is not settled] Conjecture \ref{corr} is proved only near the regular $n$-gon. We also have no result for pairs where parabolic modes cannot be avoided.
+\end{remark}
+\begin{remark}[Numerical checks] The script \texttt{verify.py} checks Lemma \ref{inv} in exact rational arithmetic, compares Lemmas \ref{lin} and \ref{hess} with finite differences, and solves for a two-sided $(10,3)$ orbit directly, without using $F$. That orbit is convex throughout the computed window and its vertices do not lie on a conic. The script also iterates $T_3$ on $4d$-gons with radii $1.02,1,0.98,1$ repeating. For $n=16,20$ the orbit stays convex and polygons in the middle of the orbit are not inscribed in a conic. For $n=8$ it converges to a Poncelet octagon, as in \cite[Thm.~1.3]{S2}. Rounding errors that break the symmetry grow by a factor of about $3.4$ per step, so one must enforce the symmetry or use high precision. With $1000$ digits and no symmetry imposed, $1600$ iterates of the $16$-gon are convex. These checks are not part of the proof.
+\end{remark}
+
+\section*{Verification and provenance}
+ Theorem~\ref{explicit} and the failure of the conjecture are checked by Lean. The general results (Theorems~\ref{main}, \ref{three} and~\ref{local}, Corollary~\ref{kthree}) have not been formalized or peer reviewed, and Conjecture~\ref{corr} is supported only by the evidence described above.
+
+\noindent The accompanying source package preserves the supplied Lean project and its original reported check results. The project uses Lean 4.37.0 and Mathlib v4.37.0. This preparation of the preprint did not rerun the Lean project.
+
+\begin{thebibliography}{9}
+\bibitem{CJ} J. H. Conway and A. J. Jones, Trigonometric diophantine equations (On vanishing sums of roots of unity), \emph{Acta Arith.} 30 (1976), 229--240.
+\bibitem{S1} R. E. Schwartz, A textbook case of pentagram rigidity, arXiv:2108.07604 (2021).
+\bibitem{S2} R. E. Schwartz, Pentagram rigidity for centrally symmetric octagons, \emph{Int. Math. Res. Not. IMRN} 2024, no. 12, 9535--9561; arXiv:2111.08358.
+\bibitem{S3} R. E. Schwartz, The Poncelet grid, \emph{Adv. Geom.} 7 (2007), 157--175.
+\bibitem{LT} M. Levi and S. Tabachnikov, The Poncelet grid and billiards in ellipses, \emph{Amer. Math. Monthly} 114 (2007), 895--908.
+\bibitem{V} A. Vanderbauwhede, Centre manifolds, normal forms and elementary bifurcations, \emph{Dynamics Reported} 2 (1989), 89--169.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

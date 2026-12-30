@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A subset formula at a closed right boundary},
+pdfsubject={Staircase tableaux with no delta labels}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A subset formula at a closed right boundary}\\[0.4em]
+\large Staircase tableaux with no delta labels}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We solve the three relations of Corteel, Stanley, Stanton and Williams for staircase tableaux of a specified type with $\delta=0$. The expression has $2^w$ terms for a word containing $w$ white positions. Each term is a product evaluated at explicitly indexed points of an affine orbit. The sum specializes polynomially, with a direct interpolation rule at the exceptional parameters.
+\end{abstract}
+
+\section{A sum indexed by the white positions}
+
+Write $D$ for a black position and $E$ for a white position.
+Let $Z_\sigma=Z_\sigma(\alpha,\beta,\gamma,0;q)$ in the notation
+of \cite{CSSW}. This is the weight polynomial of staircase
+tableaux whose diagonal has type $\sigma$, with the weight of
+a $\delta$ set to zero. Problem~5.3 specifically asks for a
+formula in this specialization of Problem~5.2. We give an
+independent solution using only Theorem~4.8 of that paper.
+The index set in our formula depends just on the white positions.
+
+Work first over $\mathbb Q(\alpha,\beta,\gamma,q)$. For $j\ge0$
+define
+\begin{align*}
+     x_j &=q^j+\beta\sum_{i=0}^{j-1}q^i,\\
+     L_j &=\frac{\alpha\beta x_j}{x_j-x_{j+1}},&
+     U_j &=\beta+\gamma x_j-L_j.
+\end{align*}
+Here $x_0=1$, $x_{j+1}=q x_j+\beta$, and
+$x_j-x_{j+1}=q^j(1-q-\beta)$.
+
+\begin{theorem}\label{main}
+Let $W=\{i:\sigma_i=E\}$. For $S\subseteq W$ put
+$j_i=|\{s\in S:s>i\}|$. Then
+\begin{equation}\label{subset}
+ Z_\sigma=\sum_{S\subseteq W}
+ \prod_{i\notin W}\alpha x_{j_i}
+ \prod_{i\in W\setminus S}L_{j_i}
+ \prod_{i\in S}U_{j_i}.
+\end{equation}
+The rational sum represents a polynomial. Section~\ref{special}
+gives a finite evaluation formula even at vanishing denominators.
+\end{theorem}
+
+For example, $DE$ gives
+$\alpha(L_0+x_1U_0)=\alpha\{(\beta+\gamma)(q+\beta)+\alpha\beta\}$.
+In contrast $ED$ gives $\alpha(L_0+U_0)=\alpha(\beta+\gamma)$.
+Thus assigning the correct side to the count $j_i$ matters.
+
+\section{Uniqueness from the boundary and exchange relations}
+
+Use the empty value $Z_\varnothing=1$ and the relations from
+\cite[Thm.~4.8]{CSSW},
+\begin{align}
+ Z_{uDEv}&=qZ_{uEDv}+\alpha\beta(Z_{uDv}+Z_{uEv}),\label{exchange}\\
+ \alpha Z_{Ev}&=\gamma Z_{Dv}+\alpha\beta Z_v,\label{left}\\
+ Z_{uD}&=\alpha Z_u.\label{right}
+\end{align}
+For clarity, these determine the answer over our field.
+Suppose the values on all shorter words are known. For a word
+containing a $D$, take its rightmost $D$. When it is last,
+\eqref{right} applies. Otherwise use \eqref{exchange} to move
+that $D$ one place to the right. All terms other than the moved
+word have shorter length. Induction on the number of trailing
+$E$ letters determines every word containing a $D$. Finally
+\eqref{left} determines the all-white word, since $\alpha\ne0$
+in the rational function field. This proves uniqueness.
+
+\section{Two operators on the affine orbit}
+
+For functions of a nonnegative integer $j$, define
+\[
+   (\mathcal D f)_j=\alpha x_j f_j,\qquad
+   (\mathcal E f)_j=L_j f_j+U_j f_{j+1}.
+\]
+Starting from the constant function $1$, act successively with
+the operators in word order and evaluate the result at $j=0$.
+Call this value $V_\sigma$. Expanding the expression from the
+outermost operator back to the first reads the word from right
+to left. At each $E$ there is a choice between staying in place
+and increasing the index by one. The latter choices are exactly
+the set $S$ in \eqref{subset}. The current index at each step is
+$j_i$, proving that $V_\sigma$ equals the displayed sum.
+
+Since $x_0=1$, the last operator $\mathcal D$ gives
+\eqref{right}. For the first operator the identity
+$\alpha\mathcal E1=\gamma\mathcal D1+\alpha\beta\,1$
+follows from the definition of $U_j$. Linearity of the remaining
+operators gives \eqref{left}.
+
+For the bulk relation we need
+\[
+   \mathcal E\mathcal D
+     =q\mathcal D\mathcal E+\alpha\beta(\mathcal D+\mathcal E).
+\]
+The coefficient of $f_{j+1}$ agrees on the two sides by
+$x_{j+1}=qx_j+\beta$. The two coefficients of $f_j$ agree
+precisely by
+\[
+       \alpha(x_j-x_{j+1})L_j=\alpha^2\beta x_j .
+\]
+The identity acts on the result of any prefix and is preserved
+by every suffix. This proves \eqref{exchange}. The empty value
+is one, so uniqueness proves Theorem~\ref{main}.
+
+\section{Special parameters and evaluation cost}\label{special}
+
+The defining tableau sum is polynomial and has $q$-degree at
+most $d=\binom{|\sigma|}{2}$, the number of off-diagonal cells.
+After clearing denominators, the identity already proved is
+therefore an identity of polynomials over the integers. In
+particular setting $\alpha=0$ is harmless even though uniqueness
+used $\alpha\ne0$.
+
+For numerical parameters in a field of characteristic zero let
+$P(t)$ denote the right side of \eqref{subset} at $q=t$. Choose
+any $d+1$ distinct values $T$ avoiding $0$ and $1-\beta$. For
+example take the first $d+1$ positive integers avoiding the latter.
+Then for every $q$, including the two exceptional values,
+\[
+       Z_\sigma(q)=\sum_{t\in T}P(t)
+               \prod_{s\in T\setminus\{t\}}\frac{q-s}{t-s}.
+\]
+Indeed both sides agree on $T$ and have degree at most $d$.
+The expression is finite even when the two exceptional points
+coincide.
+
+At regular parameters the sum has a compact evaluation.
+Words with $w$ white letters visit only $0,\ldots,w$.
+In a scan from the right, combine the products for all choices
+with the same current index by addition. A black letter scales
+each entry and a white letter sends each entry to its own
+index and the next. The cost is $O(|\sigma|(w+1))$ field
+operations and $O(w+1)$ storage. This also follows from the
+two diagonals of the operators above.
+
+
+
+\section*{Formal verification}
+The module \texttt{WhiteSubsets} derives the sum over masks from the three relations and the empty value over a field at generic parameters. The theorem \texttt{subsetFormula} combines the uniqueness argument with the explicit expansion for arbitrary words. The identification of the tableau polynomial with the input relations uses \cite[Thm.~4.8]{CSSW}. Polynomial continuation and interpolation are treated in this paper. A separate exact-arithmetic test compares 567 evaluations against cell enumeration, including zero rates and both exceptional divisors.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CSSW} S.~Corteel, R.~Stanley, D.~Stanton and L.~Williams,
+\href{https://arxiv.org/pdf/1007.5174v2\#page=26}{Formulae for Askey--Wilson moments and enumeration of staircase tableaux},
+arXiv:1007.5174v2, Definitions~1.1--1.2, Secs.~4--5.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+OpenAI Codex assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

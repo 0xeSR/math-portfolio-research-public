@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Recovering a Strand Matching by Individual Positivity Tests},
+pdfsubject={Kenyon research questions, no. 103}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Recovering a Strand Matching\\by Individual Positivity Tests}\\[0.4em]
+\large Kenyon research questions, no. 103}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+An unknown finite circular planar response matrix on $n$ terminals requires at most $\binom n2$ tests of individual noninterlaced minors to identify its strand matching. The worst-case bound is sharp in this model with isolated terminals allowed.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Identify the strand matching within the specified test budget~\cite{QuestionSource}.
+
+All auxiliary arithmetic uses the previous yes-or-no answers alone. At each newly reached corner the old support determines the query. Assigning the queried trial minor the value zero or one reconstructs all new support bits by a single transfer lemma. The empty network and each one-edge alternative certify the lower bound.
+
+\section{Two comparison problems}
+A circular planar network is drawn in a disk with specified boundary vertices in cyclic order. Its response matrix maps boundary data to currents after harmonic extension through the interior. We choose the sign making off-diagonal entries nonnegative. A circular minor has disjoint row and column lists $p_1,\dots,p_j$ and $q_1,\dots,q_j$ in cyclic order $p_1,\ldots,p_j,q_j,\ldots,q_1$. Its sign is then fixed. We include the empty minor of value one. The support is the set of strictly positive circular minors of a response matrix.
+
+We use two structural facts about these networks. The support determines the electrical class and hence the medial strand matching of a minimal representative \cite[Theorems~2.9 and 2.10]{ALT}. Minimal means that the medial strands are simple, with no interior loops and with at most one crossing per pair. The positive response cell of a minimal $m$-edge representative is parametrized homeomorphically by its $m$ positive conductances, by the inverse theorem reviewed in \cite[Section~1]{KW}. These inputs concern actual positive networks.
+
+\begin{theorem}\label{thm:known}
+Fix a minimal network with $m$ edges and consider real symmetric zero-row-sum arrays satisfying the forced zero equations of its cell. Positivity of $m$ specified circular minors suffices for membership in the positive cell. Their positive values are independently prescribable and all other nonzero circular minors are subtraction-free rational functions of them. In the model of branching only on signs of polynomials in the array entries, the worst-case number of tests is at least $m$.
+\end{theorem}
+\begin{theorem}\label{thm:hidden}
+Given a finite circular planar response matrix of unknown type, its strand matching can be determined by querying the positivity of at most $\binom n2$ individual circular minors. Exactly $m$ tests return positive for an input of minimal edge count $m$ if the procedure is run to the end. Among deterministic individual-minor procedures the bound is sharp when isolated boundary vertices are allowed.
+\end{theorem}
+
+The two questions correspond to Conjecture~1 and the last question in Section~5 of \cite{KW}. In the second problem the trial array below is computed from the query bits only. Work on known data, including nonuniform precomputation of a finite table for each $n$, is free in this model. We make no claim on bit complexity.
+
+\section{A recursion for the fixed type}
+Use symmetric response matrices with positive off-diagonal sign convention and zero row sums. A prescribed type means that the identically zero circular minors of the graph are known. They are determined by connectivity, so the count concerns tests on the entries of the given response, with no tests needed to rediscover the type. In fact the argument works with any symmetric array on which those forced zero equations hold. The conclusion is membership in the positive response cell. A minimal graph then has the recovered positive conductances by the inverse theorem.
+
+\subsection{Revealing a corner}
+
+Obtain the support from the unit-conductance network or its disjoint paths. Call that matrix the reference. Throughout, a positive or zero decision made in specifying the procedure uses \textbf{only this reference}. Write a minor as $[I\mid J]$, with both lists in the order used for the determinant. A circular pair lists the rows on one arc and columns on the other in opposite circular orders. The empty minor is 1.
+
+Process the unordered off-diagonal entries in order of \textbf{decreasing shorter circular distance}, breaking ties in any fixed way. Suppose the current entry is $x=L_{ab}$, with the shorter arc from $a$ to $b$ of length $r$ clockwise. At exact antipodes either orientation works. Put
+\[
+M_{ij}=L_{a-i,b+j}
+\]
+
+with circular indexing, using exactly these positions:
+\[
+i,j\ge0,\qquad i+j\le n-2r,
+\]
+
+omitting positions on the last diagonal whose underlying pair comes later than $\{a,b\}$. This is a finite lower ideal in the product order, a left-justified array with weakly decreasing row lengths. Only $M_{00}=x$ is new. A minor is used only if its whole rectangle of entries is available.
+
+Every circular minor whose last entry is $x$ occurs in this array and contains its corner. Indeed, any selected vertex strictly inside the short arc would give a shorter cross pair with one endpoint, impossible. Thus the two endpoints are consecutive selected vertices in different lists. After transposing and reversing both lists if needed, rows run backwards from $a$, columns forwards from $b$. The largest offsets satisfy the displayed bound by applying the distance comparison at the far corner. Conversely every minor in this array is circular because the two index arcs are disjoint. In particular the old rectangular submatrices are totally nonnegative in the reference.
+
+In this array perform the following recursion.
+
+\begin{itemize}
+\item Look for the first positive entry $M_{d0}$ below the corner and the first positive entry $M_{0e}$ to its right. If either is absent, or the position $(d,e)$ is unavailable, stop with the corner itself.
+\item Otherwise put $p=M_{de}>0$. Retain rows with indices $0$ or $>d$, columns with indices $0$ or $>e$, and replace $M$ by the signed Schur complement
+\end{itemize}
+\[\mathfit{M'_{ij}=\epsilon_i\epsilon_j
+            (M_{ij}-M_{ie}M_{dj}/p),\qquad
+      \epsilon_0=-1,\quad\epsilon_l=1\ (l>0).}\]
+
+Use only positions for which the entire rectangle with the pivot is present. Recurse at $(0,0)$. Record each pivot row and column, preserving order.
+
+Let $I,J$ be the lists of all recorded indices in the original array. Set
+\[
+D=[0I\mid0J],\qquad C=[I\mid J].             \qquad (\mathrm{1})
+\]
+
+The cofactor $C$ is positive, uses old entries only, and the final Schur corner is $D/C$. If $D>0$, include \textbf{that actual circular minor} in the test. If $D=0$, include nothing for this entry.
+
+The recursion works directly with signs of minors. For example, after $I,J$ have been selected, the sign for a candidate offset $d$ below the corner is the sign of $[I d\mid 0 J]$, and for $e$ to the right it is the sign of $[0 I\mid J e]$. The pivot values are ratios of successive cofactors. This follows from the signed Schur identity below. Thus only connectivity is needed to choose the list.
+
+\section{The corner lemma}
+
+Consider any finite lower ideal array with reference data whose available rectangular submatrices are totally nonnegative. A trial array agrees in support and sign for \textbf{all} minors not using its corner. Suppose its terminal minor $D$ is zero when the reference value is zero, and has any prescribed positive value when the reference value is positive. Then all minors containing the corner also agree in support and sign. They can be computed by additions, multiplications and divisions by previously certified positive quantities, with forced zeros supplied. Moreover for any fixed such old data and any allowed value of $D$ there is exactly one trial corner achieving it.
+
+Here ``using its corner'' requires both row zero and column zero. We prove the assertion by induction on array size.
+
+\textbf{Stop case.} In every available rectangle through the corner, either the rest of the first row or the rest of the first column vanishes. Thus every relevant determinant factors into the corner and its cofactor. This proves the claim, including the empty-cofactor case.
+
+\textbf{Reduction.} Otherwise $p>0$ in the reference by the minor $M_{00}M_{de}-M_{0e}M_{d0}\ge0$, and therefore also in the trial by agreement on old entries. For lists $U,V$ in the reduced array, its minor times $p$ equals the original minor with $d,e$ inserted in sorted order. To check, bring the pivot to the first position in both lists, subtract multiples of its row and expand. In each list containing zero the permutation makes one interchange, compensated by the indicated sign. This works separately for each list.
+
+Thus the reduced reference is totally nonnegative on available rectangles. The reduced trial has the prescribed old support, since only its corner can depend on the new variable. The terminal minors upstairs and downstairs differ by the factor $p$ in their respective arrays. This proves the cofactor statement in (1) by induction and shows that both inputs satisfy the reduced hypotheses. Applying induction gives all minors which contain both the pivot row and the pivot column as well as the corner, with no skipped intermediate indices. The corner itself follows from
+\[
+x=M'_{00}+M_{0e}M_{d0}/p.               \qquad (\mathrm{2})
+\]
+
+It is positive in both arrays.
+
+\textbf{Rectangles and gaps.} In any rectangle through zero whose furthest row is $<d$ or furthest column is $<e$, use the stop-case factorization and (2). In every other such rectangle the rows strictly between 0 and $d$ vanish on the rectangle. Indeed, for $0<i<d$ and $j>0$, the reference minor in rows $i,d$ and columns $0,j$ gives $0\le -M_{ij}M_{d0}$. The trial shares these zeros. The analogous argument handles the columns skipped before $e$. Hence minors using these indices are zero. We can delete them in the remaining argument, so that $d,e$ are the first indices after zero in this rectangle.
+
+It remains to pass from lists containing the pivot row and column to lists omitting one or both. We give the details, including when a cofactor vanishes. Fix lists $U,V$ after zero of equal size, and denote
+\[
+X=[0U\mid 0V],\qquad B=[U\mid V].
+\]
+
+\textbf{Zero cofactor.} If $B=0$, then $X=0$ in the reference. Indeed every nonsingular totally nonnegative square matrix has positive trailing principal minors. Its last diagonal entry is positive since a positive entry in the last column and a positive entry in the last row force that corner by a two-by-two minor. Pivot there and use the same assertion for the nonsingular totally nonnegative Schur complement, or for size one stop immediately.
+
+Write $k=|U|$. If all the size $k-1$ minors in the cofactor are zero, its rank in the trial is at most $k-2$ as well, and adjoining one row and one column cannot give full rank. Otherwise choose a positive subcofactor deleting row $i$, column $j$. By Desnanot--Jacobi deleting rows $0,i$ and columns $0,j$, the product of $X$ with this subcofactor is, up to signs, the sum or difference of two products. One product contains $B=0$. The other is a product of old minors. It vanishes in the reference, hence in the trial. So $X=0$ in the trial too. This reasoning also covers $k=1$ with empty subcofactor. It is important for the assertion that arbitrary values of the positive test variables work.
+
+\textbf{Positive cofactor.} Assume $B>0$, hence also positive in the trial. The case with both pivots present has already been handled. First handle the cases missing one, then those missing both.
+
+If both are missing and $[dU\mid eV]>0$, ordinary condensation gives
+\[
+X[dU\mid eV]=[0dU\mid0eV] B+[0U\mid eV][dU\mid0V].           \qquad (\mathrm{3})
+\]
+
+The denominator is old, and each factor on the right has the required agreement by the earlier steps.
+
+Otherwise a missing row $d$ can replace some $i\in U$ so that
+$[d(U\setminus i)\mid V]>0$, or the same holds for a missing column. To see the row assertion, the row of $d$ on $V$ is nonzero when $e\in V$, since $p>0$. When both are missing and the extension in (3) is singular, a zero such row would give the extension determinant $pB>0$, impossible. Now use that the rows of the cofactor are a basis. The column case is identical.
+
+Write $U'=U\setminus i$, with order inherited. The short row Plücker relation gives
+\[
+X[dU'\mid V]=[0dU'\mid0V] B+[dU\mid0V][0U'\mid V].        \qquad (\mathrm{4})
+\]
+
+For the sign, the three extra rows are $0<d<i$ with common rows $U'$ and extra column 0. This is \href{https://arxiv.org/pdf/1309.3011\#page=5}{Alman--Lian--Tran (3.1.4)}. The unknown on the right now contains one more pivot index, with the other list unchanged. The denominator and other factors are old. Use the transposed identity for a missing column. Both (3) and (4) have only positive sums of the surviving products. Thus their zero and positive patterns are identical in the trial. This finishes the induction for arbitrary gaps.
+
+Finally $D$ depends affinely on $x$ with positive slope $C$ since only the first entry varies. This proves the existence and uniqueness assertion and completes the corner lemma.
+
+\section{Counting independent tests}
+
+Proceed through all entries. The corner lemma gives an induction over the actual signed trial values if they are provided, and also gives a reconstruction from arbitrary positive values of the selected minors. At every step the old cofactor is positive. The scalar equation for $x$ is uniquely solvable, and the just-proved sign result ensures the same support for the next step. The entries recovered in this way are subtraction-free rational expressions by (2)--(4) and the signed Schur minor identities. Add the diagonal by row sums.
+
+By \href{https://arxiv.org/pdf/1309.3011\#page=4}{Alman--Lian--Tran, Theorems 2.9 and 2.10} the result is a response matrix of exactly the given type. The selected minors are distinct because each has its own last entry. If their number is $b$, the positive cell is now homeomorphic to $(0,\infty)^b$ by evaluation and rational reconstruction. On the other hand the cell of a minimal $m$-edge graph has dimension $m$ by \href{https://arxiv.org/pdf/1411.7425\#page=1}{the electrical inverse theorem recalled in Kenyon--Wilson, \S{}1}. Invariance of dimension gives $b=m$. All positivity implications extend to well-defined signed responses of the prescribed network since the forced zeros are polynomial identities after clearing the response denominators.
+
+\section{The number of tests for a known type}
+We prove the lower bound in Theorem~\ref{thm:known}. The $m$ free terminal minors supply coordinates $u_1,\ldots,u_m$ with a rational map to the entries by the preceding recursion. The forced vanishing identities and recovery of the $u_i$ as actual minors hold throughout the positive orthant. They therefore hold identically as rational identities, including at signed specializations wherever the denominators used in reconstruction remain nonzero.
+
+Suppose that a comparison tree has depth $k<m$. Pull back the finitely many test polynomials to rational functions. Include the reconstruction denominators in the finite list of numerators and denominators. Choose positive integers $w_i$ so distinct monomials within each nonzero polynomial have different weights under the scalar product with $w$. One may take successive powers of an integer larger than every occurring exponent. Set
+\[
+ u_i=(-1)^{\epsilon_i} t^{w_i},\qquad \epsilon_i\in\{0,1\},\quad t>0.
+\]
+For sufficiently small $t$, uniformly over these finitely many signs and polynomials, each nonzero polynomial has the sign of its unique lowest-weight monomial. All required denominators stay nonzero. For a nonzero rational test the change of sign from $\epsilon=0$ is the parity of a linear form in the bits. A zero rational function gives a constant answer.
+
+Follow the branch from $\epsilon=0$. Its at most $k$ parities have a common nonzero kernel vector, by counting or linear algebra over the field of two elements. This flip follows the very same branch and satisfies the forced zero equations, but has a negative free circular minor. This contradicts correctness on the signed domain. The lower bound requires no condition on the degrees of the tests. It concerns the domain in Theorem~\ref{thm:known}. \qed
+
+\section{Identifying an unknown type}
+We now prove Theorem~\ref{thm:hidden}. Let $L$ be the unknown response matrix. Start an auxiliary symmetric array $R$ at zero. The invariant after each step is that every circular minor whose whole cross rectangle consists of revealed entries has the same zero or positive sign in $R$ and $L$. Its value need not be the same. At a new corner do the following.
+\begin{enumerate}
+\item Compute the pivot lists from $R$ alone, using the old-minor tests in the recursion. In particular, at each intermediate step neither the below-corner nor the right-of-corner test uses the new corner. All its entries belong to earlier unordered pairs. The invariant therefore gives exactly the pivot lists that would have been chosen on $L$.
+\item For the resulting lists $I,J$, ask the single question $[0I\mid 0J]_L>0$. Denote its answer by $b\in\{0,1\}$. Since $L$ is promised to be a response matrix, a negative answer means that this minor is zero.
+\item In $R$ compute $C=[I\mid J]_R>0$ and $Z=[0I\mid0J]_R$ with the new corner set to zero. Insert $(b-Z)/C$ in the two symmetric positions. No other position of the corner array contains that unordered pair. Thus the new trial minor equals $b$.
+\end{enumerate}
+
+The corner lemma applied with $L$ as reference and $R$ as trial restores the invariant. The algorithm uses the reference only conceptually in this proof. The trial values are rational, by induction. At the end, insert the diagonals by the row sums. The trial now has the whole support of $L$. The positive answers occurred exactly where a free coordinate would have been chosen on the actual cell, so there were $m$ of them.
+
+For an explicit finite decoder, list the medial matchings of the $2n$ boundary slots. Draw each in minimal position and use its checkerboard network, discarding any identification of distinct prescribed boundary vertices. Compute the supports with unit conductances and record the associated matching. The classification recalled above makes the lookup unambiguous. Equivalently run the query procedure on the reference networks and save the matching for each bit word. Equality of words gives identical final trial arrays, hence identical supports and identical matchings.
+
+Finally compare the empty network with one having only the edge $\{i,j\}$ and all other vertices isolated. The only circular minors whose positivity differs are the singleton tests on this pair, up to transpose. The all-zero path of any correct individual-minor decision tree must therefore test every pair. This proves sharpness. Larger compound polynomials can test several pairs at once, so this last lower bound is specific to individual circular minors. \qed
+
+\section*{Verification scope}
+The companion modules \texttt{Pivot100}, \texttt{Border100} and \texttt{Transfer100} check the distance, pivot and zero identities, Schur complement, replacement and sign algebra. The modules \texttt{HiddenCell} and \texttt{MinimumTests} check the adaptive induction under the transfer hypothesis, the assignment of a trial corner, the all-zero query path argument and the finite parity obstruction. The indexing of circular rectangles, assembly of the corner lemma, dimension and leading-term arguments, and electrical classification are in the text or the cited literature.
+
+The script \texttt{adaptive\_strands.py} provides an oracle implementation and a separate exhaustive audit. Up to six terminals it constructs the trial from the bits alone and compares every circular minor sign with the reference. At larger sizes it checks the next queried minor at every common bit prefix and uniqueness of the output words.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Terminals & Matchings & Proper prefixes & Tests\\
+\midrule
+2 & 2 & 1 & 1\\
+3 & 8 & 7 & 3\\
+4 & 52 & 53 & 6\\
+5 & 464 & 484 & 10\\
+6 & 5,184 & 5,368 & 15\\
+7 & 68,928 & 70,645 & 21\\
+8 & 1,057,584 & 1,075,396 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+The enumeration uses labeled boundary vertices with no dihedral quotient. It is a finite check of the construction.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{HiddenCell.recover} proves the adaptive invariant argument under a one-step transfer hypothesis. \texttt{HiddenCell.isolatedEdges} and \texttt{MinimumTests.invisible} handle lower-bound steps, and \texttt{Net100.schur} supplies the pivot identity. The full transfer lemma and support classification are justified in the text.\par}
+
+The accompanying \texttt{Kenyon103.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KW} R.~Kenyon and D.~B.~Wilson, \emph{The space of circular planar electrical networks}, \href{https://arxiv.org/abs/1411.7425}{arXiv:1411.7425}.
+\bibitem{ALT} J.~Alman, C.~Lian and B.~Tran, \emph{Circular planar electrical networks: Posets and positivity}, \href{https://arxiv.org/abs/1309.3011}{arXiv:1309.3011}.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425v3\#page=27}{The space of circular planar electrical networks, \S{}5, decision procedure question}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

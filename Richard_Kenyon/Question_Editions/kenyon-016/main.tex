@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Extracting reduced web coefficients in rank three},
+pdfsubject={Kenyon research questions, no. 16}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Extracting reduced web coefficients in rank three}\\[0.4em]
+\large Kenyon research questions, no. 16}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Evaluation on rational flat connections recovers the rank-three coefficients without a sign convention for highest terms. The construction uses a spanning forest in the graph and the reduced trace basis on the punctured planar surface.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Extract reduced 3-web coefficients~\cite{QuestionSource}.
+
+We use trace-basis classes. Where the surface convention includes the exchange of parallel loops, it must be imposed before solving for coefficients. Traces cannot distinguish successive parallel factors by their order. The rank test in the proof also detects duplicate trace columns before evaluation.
+
+\section{Reading coefficients off the Kasteleyn determinant}\label{sec:peel}
+\subsection{The questions}
+Let $G$ be a bipartite graph embedded in a disc with $g\ge2$ holes, $n\in\{2,3\}$, $\Phi$ a flat $\SL_n(\C)$ connection, and $\K(\Phi)$ the Kasteleyn matrix. By \cite{DKS},
+\begin{equation}\label{eq:sum}
+\pm\det\K(\Phi)=\sum_{\lambda}C_\lambda\Tr(\phi_\lambda),\qquad C_\lambda\in\Z_{\ge0},
+\end{equation}
+where $\lambda$ runs over simple laminations ($n=2$) or isotopy classes of reduced webs ($n=3$). Only finitely many $C_\lambda$ are non-zero. The traces are linearly independent \cite{FG,SW},
+so the $C_\lambda$ are determined by the function $\Phi\mapsto\det\K(\Phi)$. Problems 5 and 6 of \cite{K} ask how to extract them. For $n=3$ and $g=2$ this is the open problem of \cite[Section 6.2]{DKS}, solved there when two boundary components lie in adjacent faces of $G$.
+\section{A finite evaluation algorithm}
+We use the trace bases of \cite{K,DKS} at the stated rank. The following construction applies to any finite number of holes. For an annulus use the usual basis of parallel essential loops, with both directions distinguished at rank three and the loop-exchange convention of \cite[Section 6.1]{DKS}. On a disc there is just the scalar label. In rank two contractible loops are removed for a factor of two. In rank three clear triple edges, contractible loops, bigons and squares by the skein rules. Keep both terms whenever the rule branches. The number of trivalent vertices decreases under a bigon or square reduction. At fixed vertex count the removal of a loop reduces the number of loops. The expansion terminates.
+
+Enumerate the edge multiplicities in $\{0,\ldots,n\}$ summing to $n$ at every vertex. This is a finite search. Reduce them as just described and collect the candidate trace functions $T_1,\ldots,T_r$. Every nonzero coefficient of the determinant occurs on this list. Only the possible labels are used in this step.
+
+Cut the surface along a system of arcs to a disc. A flat connection up to gauge is specified by $g$ matrices in $\mathrm{SL}_n$ up to simultaneous conjugation. Read the transport along each edge by the sequence of signed arc crossings. Products, inverses and invariant tensor contractions are polynomial in the matrix entries modulo $\det A_j-1$ for each generator $A_j$. This gives an exact duplicate test for trace functions by polynomial reduction. For example on each matrix use the open chart where its leading $(n-1)$-minor is nonzero, solve the determinant equation for its last diagonal entry, and clear denominators. Two functions agree precisely when their difference has zero numerator on the product chart, since the chart is dense. Use one column for each distinct basis label.
+
+Enumerate rational points in this chart by increasing numerator and denominator bounds, skipping poles. At each tuple compute the row of basis values and retain it if it increases rank. Stop at rank $r$. Indeed, rational chart points are Zariski dense by induction on the number of free coordinates. If the retained span failed to have full rank, a nonzero linear combination of the traces would vanish identically. This contradicts independence. At the retained tuples evaluate the signed determinant with the convention in \eqref{eq:sum}, then solve
+\[
+                   \sum_{j=1}^r T_j(A_i) C_j = f(A_i)
+                    \qquad(1\le i\le r).
+\]
+These values are unique and equal the requested coefficients. The sign of the signed determinant is fixed by evaluating at the trivial connection in the nonempty model. For an empty model all coefficients vanish. If the underlying surface has more holes than the graph uses, no step requires the holonomies seen by the graph to generate the entire group. The search uses all surface holonomies as evaluation parameters.
+
+A collection of labels that distinguishes objects with identical trace cannot be recovered in that finer sense from this determinant alone. The formula concerns the coefficients of the independent trace basis. In coordinates with a triangular leading-term order, the following variant avoids a dense solve.
+
+\section{A rounding certificate for reduced web coefficients}
+Use the finite rank-three triangular system in the project extraction argument under the same coordinate and surface hypotheses. Normalize its diagonal to one, put $H$ equal to the maximal total leading degree, and write $b=(I+P)c$ with strictly higher-level columns in each row of $P$. As in \#15, $P^{H+1}=0$. In particular
+\[
+c_i=\sum_{j=0}^H(-1)^j(P^j b)_i .
+\]
+
+Only directed paths starting at $i$ contribute to that coefficient. Its computation need not visit other connected components of the trace-dependency graph.
+
+Suppose the matrix is exact and each measured entry of $b$ has absolute error at most $\delta$. If the absolute row sums of $P$ are at most $M$, the error at depth $k$ in the parallel recurrence is at most $\delta(1+M+\cdots+M^{k-1})$. Indeed each next row has error at most $\delta+M E$ for previous maximum $E$. The initial error between the two iterates is zero. For integral target coefficients, rounding is therefore exact whenever
+\[
+2\delta\sum_{j=0}^H M^j<1 .
+\]
+
+For rational targets of known common denominator $D$, use $D\delta$ in this test. An analogous row-specific test follows by replacing the geometric sum with the row sum of $\sum_{j=0}^H |P|^j$ using entrywise absolute values. No integrality of general real-weight coefficients is assumed.
+
+
+\section{Extraction from one target evaluation}
+
+For integral Kasteleyn data one can replace the interpolation
+on several connections by one evaluation at a large rational
+connection. The same works after clearing rational weights.
+This is an evaluation count. The bit length can be large.
+
+Fix the candidate list and use the product chart above with
+$d$ free coordinates. Put the signed determinant and every
+candidate trace over one known common denominator $Q$. Denote
+the resulting integral polynomials by $F$ and $P_j$. Choose
+$D\ge2$ strictly larger than every individual coordinate degree
+of $F,Q,P_j$. Choose an integer $H\ge1$ bounding the absolute
+coefficients of $F$ and $Q$. These bounds do not require
+symbolically expanding the target determinant. For example,
+clear denominators of the Kasteleyn entries with $\delta$
+and write $A=\delta\K$ of order $N$. Take $Q=\rho\delta^N$
+where $\rho$ clears the trace denominators. The target is
+$\pm\rho\det A$. A coefficient bound for it is
+\[
+       \|\rho\|_1 N! \left(\max_{i,j}\|A_{ij}\|_1\right)^N ,
+\]
+using sums of absolute coefficients. For degrees use the
+corresponding bound by addition under multiplication and
+maximum under addition. Bounds on all intermediate expressions
+can be propagated through their arithmetic formulas.
+
+Let $B=2H+1$ and evaluate at $x_j=B^{D^j}$,
+$0\le j<d$. The monomial of exponent vector $u$ evaluates
+to $B^{\sum_j u_jD^j}$. These exponents run bijectively
+over $0,\ldots,D^d-1$ by base-$D$ division. Thus if $p_i$
+are the integral coefficients of $F$ in this order, the one
+integer $z=F(x)$ is $\sum_i p_iB^i$. Recover the coefficients
+successively by
+\[
+                p_i=((z+H)\bmod B)-H,\qquad
+                z\ \longleftarrow\ (z-p_i)/B .
+\]
+At each step the signed digit is recovered uniquely in
+$[-H,H]$. The same argument applied to $Q$ shows that $Q(x)$
+cannot vanish, since the zero polynomial and $Q$ would
+otherwise have identical coefficients. Take $\delta$ to
+include all the original chart factors so the proposed
+connection is defined.
+
+Let $M$ have as columns the coefficient vectors of the $P_j$.
+All entries are computed from the candidate traces, independently
+of the requested coefficients. Clearing the same nonzero
+denominator preserves their independence. Hence $M^\mathsf{T}M$
+is invertible over the rationals: its kernel has zero squared
+image norm. The recovered vector is exactly
+\[
+                   C=(M^\mathsf{T}M)^{-1}M^\mathsf{T}p .
+\]
+When the overall Kasteleyn sign is not supplied one may
+decode either sign and choose the one giving nonnegative
+coefficients, with the zero vector unambiguous. This avoids
+a separate target evaluation for the sign.
+
+\subsection{Rank three on the annulus}
+
+Take two edges between one black and one white vertex
+forming an essential cycle, giving $I+tA$ with $\det A=1$.
+Write $\Delta$ for the leading two-by-two minor. The missing
+entry is one minus the determinant with that entry zero,
+divided by $\Delta$. Clearing $\Delta$ once suffices in the
+target and the three traces $1,\operatorname{tr}A,
+\operatorname{tr}(A^{-1})$. Each individual degree is at most
+two by multilinearity of the determinant. For $t=2$ the
+solver in \texttt{onevalue.py} takes $D=3$ and
+$H=3!(1+t)^3(1+3!)$. Its one target integer has 27,426
+bits and yields $(9,2,4)$. Indeed
+$\det(I+2A)=9+2\operatorname{tr}A+4\operatorname{tr}(A^{-1})$.
+The program also checks the full recovered coefficient table
+at $t=1,3$ and treats the two-dimensional example.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TraceGrid.oneValue} proves exact recovery from the chosen single value given the independent polynomial columns and coefficient bound. \texttt{TraceGrid.bounded} and \texttt{SignedExtraction.decode} check the two encodings. \texttt{SignedExtraction.gram} proves invertibility of the linear solve. Candidate enumeration, the trace basis and clearing chart denominators are justified in the manuscript. \texttt{DimerTransfers.parallel} verifies the finite triangular alternative.\par}
+
+The accompanying \texttt{Kenyon016.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{DKS} D.~C.~Douglas, R.~Kenyon, H.~Shi, \emph{Dimers, webs, and local systems}, \href{https://arxiv.org/abs/2205.05139}{arXiv:2205.05139}.
+\bibitem{FG} V.~Fock, A.~Goncharov, \emph{Moduli spaces of local systems and higher Teichm\"uller theory}, Publ. Math. Inst. Hautes \'Etudes Sci. 103 (2006), 1--211.
+\bibitem{K} R.~Kenyon, \emph{Some combinatorial problems arising in the dimer model}, \href{https://arxiv.org/abs/2401.01876}{arXiv:2401.01876}.
+\bibitem{SW} A.~S.~Sikora, B.~W.~Westbury, \emph{Confluence theory for graphs}, Algebr. Geom. Topol. 7 (2007), 439--478.
+\par
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2401.01876v1\#page=11}{Some combinatorial problems arising in the dimer model, Problem 6, coefficient extraction}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

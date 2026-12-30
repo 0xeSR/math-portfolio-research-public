@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Variance bounds for dimer pattern densities},
+pdfsubject={Kenyon research questions, no. 310}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Variance bounds for dimer pattern densities}\\[0.4em]
+\large Kenyon research questions, no. 310}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Boutillier's theorem on pattern densities answers a research direction proposed by Kenyon. We state the fluctuation law for generic non-frozen measures and compute the variance of Laplacian tests. The resulting two-sided estimate becomes an identity on radial tests.
+
+\end{abstract}
+
+\section{A translated pattern}
+
+Cédric Boutillier credits Richard Kenyon with suggesting the
+study of pattern densities in dimer models \cite[p.~91]{B}.
+We use the precise scaling question of \cite[Sections 1.2 and 1.4]{B}.
+The observable is the total number of translates of a local
+event, tested against a smooth window.
+
+Take a planar bipartite doubly periodic weighted dimer graph in a
+generic non-frozen Gibbs state as in \cite{B}. Fix an admissible
+pattern $P$ of finitely many specified edges and a marked vertex.
+Write $I_x$ for the indicator that the translate indexed by
+$x\in\Z^2$ occurs and $u_x$ for its marked point. Use the
+area-one period normalization and, in the massless case, the
+spectral coordinates of \cite[Section 2]{B}. For
+$\varphi\in C_c^\infty(\R^2)$ define
+\[
+    X_\epsilon(\varphi)=\epsilon\sum_{x\in\Z^2}
+        \varphi(\epsilon u_x)\big(I_x-\mathbb E I_x\big).
+\]
+
+\begin{theorem}[Boutillier {\cite[Theorem 2]{B}}]
+The field converges on finite lists of tests to a centered
+Gaussian field. In the massive phase it is white noise with
+intensity $A=\sum_x\Cov(I_0,I_x)$. In the generic massless
+phase, with distinct conjugate spectral zeros on the unit torus,
+it is the sum of independent white noise and a directional
+derivative of a planar free field. Its covariance is
+\[
+  A\int\varphi\psi+\frac1\pi\iint
+      G(u,v)\,\partial_a\varphi(u)\,\partial_a\psi(v)\,du\,dv,
+  \qquad G(u,v)=-\frac1{2\pi}\log|u-v|.
+\]
+The intensity $A$ and vector $a$ depend on the pattern and state.
+\end{theorem}
+
+The formula for $A$ as a sum of covariances is used only in
+the massive phase. For the calculations below take $a=0$ in
+that phase.
+
+\section{Directional dependence}
+
+\begin{proposition}
+For $h\in C_c^\infty(\R^2)$ real, put $N=\|\Delta h\|_2^2$.
+The limiting variance on the test $-\Delta h$ lies in
+\[
+               [AN,(A+|a|^2/\pi)N].
+\]
+When $h$ is radial it equals $(A+|a|^2/(2\pi))N$.
+\end{proposition}
+\begin{proof}
+Derivatives commute on smooth functions. Applying the fundamental
+solution identity $-\Delta G=\delta$ and integrating by parts
+turns the free-field term in the variance into
+\[
+             \pi^{-1}S,\qquad S=\int |(\nabla^2h)a|^2 .
+\]
+For $a^\perp=(-a_2,a_1)$ write $T=\int |(\nabla^2h)a^\perp|^2$.
+Pointwise, the sum of the two squared lengths is
+$|a|^2((\Delta h)^2-2\det\nabla^2 h)$. Two integrations by parts
+give $\int h_{11}h_{22}=\int h_{12}^2$, hence $S+T=|a|^2N$.
+Both terms are nonnegative. Rotating by a right angle gives
+$S=T$ for radial $h$. Substitution proves both statements.
+\end{proof}
+
+One can recover the radial value without a radial test by
+averaging the limiting variances for $h$ and its quarter-turn.
+The second test replaces $S$ by $T$, leaving $N$ unchanged.
+This averaging uses the geometry of the tests and does not
+assume that the original graph has rotational symmetry.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{PatternNoise.rotate}, \texttt{PatternNoise.integralSum}, \texttt{PatternNoise.window} and \texttt{PatternNoise.isotropic} verify the complementary Hessian identity and the deductions from integration by parts, positivity and radial symmetry. The limit law is cited. The analytical passage from the field to these scalar quantities is in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon310.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{B} C.~Boutillier,
+\href{https://doi.org/10.1007/s00220-006-0175-1}{Pattern densities in non-frozen planar dimer models},
+Commun.\ Math.\ Phys.\ \textbf{271} (2007), 55--91.
+\href{https://d-nb.info/124000303X/34\#page=6}{Theorem 2}
+and \href{https://d-nb.info/124000303X/34\#page=37}{attribution}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

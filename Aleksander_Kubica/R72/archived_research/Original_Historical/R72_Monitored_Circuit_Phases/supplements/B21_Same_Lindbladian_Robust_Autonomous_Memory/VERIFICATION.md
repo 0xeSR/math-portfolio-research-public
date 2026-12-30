@@ -1,0 +1,2 @@
+# Verification status
+Author-named 10-page manuscript, independently correspondence-audited against the cross-checked source proofs of the all-invertible same-Lindbladian autonomous construction, arbitrary-code distance-scale proof, 2D toric and nongeometric QLDPC instances, and low/high record-efficiency regimes. Compiled twice with no layout warnings and all ten rendered pages inspected. Full continuous/measure-theoretic and physical claims are written mathematics, not Lean or external peer review; prior tools and explicit scope credited.

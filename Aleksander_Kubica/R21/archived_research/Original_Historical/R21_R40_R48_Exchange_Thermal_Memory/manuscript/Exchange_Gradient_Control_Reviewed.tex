@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,95,99}
+\definecolor{ink}{RGB}{23,43,67}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}
+\raggedbottom
+\makeatletter
+\def\ps@custom{\def\@oddhead{\rightmark\hfill}\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{custom}
+\newcommand{\opening}[2]{\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small Sai Suhas Rangineeni | RESEARCH DRAFT\hfill 15 DECEMBER 2026}\par
+\vspace{4pt}\hrule height .6pt\vspace{14pt}
+{\noindent\color{ink}\LARGE\bfseries #1\par}
+\vspace{9pt}
+{\noindent\large #2\par}\vspace{12pt}}
+
+\hypersetup{pdftitle={Exchange gates that average static magnetic gradients}}
+\markright{\small\sffamily\color{sea} SPIN CONTROL \quad / \quad LINEAR ARRAYS}
+\newcommand{\sx}{\mathbf S}
+\newcommand{\sw}{\mathrm{SWAP}}
+\begin{document}
+\opening{Exchange gates that average static magnetic gradients}{Positive pulses on a line of spins, with a six-spin CNOT schedule and a calibration stress test}
+
+\noindent\textbf{Main result.} On a line of $n\ge3$ spins, any layer of simultaneous exchange rotations on the even bonds or on the odd bonds can be implemented in $2n$ alternating matchings so that
+\[
+ \frac1T\int_0^T U_c(t)^\dagger S_j^\mu U_c(t)\,dt
+           =\frac1n\sum_{k=1}^n S_k^\mu
+ \quad\text{for every site }j\text{ and }\mu=x,y,z .
+\]
+Here $U_c$ is the full continuous control propagator. All exchange rates are nonnegative and bounded. The equality includes the time spent applying the gate. Consequently the first-order response to arbitrary static local fields, including operator coefficients on a shared bath, is purely collective. On the logical factor of three-spin exchange qubits this gives fourth-order infidelity in a weak static drift model.
+
+\medskip
+\noindent\textbf{Concrete application.}
+On six spins we compile the 13-slot Fong--Wandzura CNOT [1] using only its linear array and adjacent exchanges. A separate shorter construction treats different common fields on the two triples. Both are tested against the original sequence at the same peak exchange rate. No interface links are required to test classical magnetic gradients.
+
+\begin{center}
+\begin{tabular}{lrr}\hline
+Control & time in full-SWAP units & constant intervals\\\hline
+Original sequence & 15.892 & 13\\
+Two different triple fields & 169.248 & 159\\
+Independent site fields & 568.501 & 496\\\hline
+\end{tabular}
+\end{center}
+\noindent\textbf{Tradeoff.} In 32 simulated static field patterns at one weak noise level the median paired reduction in entanglement infidelity was about $14\,000$ with exact exchange amplitudes. With $0.1\%$ static link calibration scatter the long sequence lost in 31 of 32 patterns. The table and these results describe idealized control models. No physical device was operated.
+
+\vfill
+\noindent{\small\color{sea}Theory and simulation or conditional analysis for independent review. No experimental or worldwide priority claim. See final section for AI disclosure and verification scope.}
+\newpage
+\section{A pulse with a prescribed endpoint and zero first moment}
+Choose one full SWAP at maximum exchange as the time unit, so $0\le J\le\pi$ for $J\,\sx_j\cdot\sx_{j+1}$ and $\sx=(X,Y,Z)/2$. Up to scalar phase the pulse is $\exp(-\ii\theta F/2)$, where $F=\sw_{j,j+1}$ and $\dot\theta=J$. For any component write $D=S_j^\mu-S_{j+1}^\mu$. Since $FDF=-D$, the conjugated difference is
+\[
+                      D\cos\theta+\ii FD\sin\theta .
+\]
+The sum is unchanged. Thus $\int e^{\ii\theta(t)}dt=0$ makes the time average of either spin exactly half the sum, independent of the terminal angle.
+
+\begin{lemma}[Positive controls]\label{shape}
+Every requested angle modulo $2\pi$ has such a pulse of duration less than four, with at most three constant pieces. The duration can be extended arbitrarily by time dilation and inverse amplitude rescaling.
+\end{lemma}
+\begin{proof}
+Represent the angle as $\pi b$ with $3/2\le b<7/2$. Sweep from zero to $\pi b$ at speed $\pi$. This contributes $2e^{\ii\pi b/2}\sin(\pi b/2)/\pi$ to the integral.
+\begin{itemize}
+\item If $b\ge2$, pause halfway for $-2\sin(\pi b/2)/\pi$. Total time $b-2\sin(\pi b/2)/\pi$ is increasing and bounded above by $3.5+\sqrt2/\pi<4$.
+\item If $b<2$, wait at both endpoints for $-\tan(\pi b/2)/\pi$ each. The two phasors sum to the negative of the sweep contribution. Total time is at most $2+2/\pi$.
+\end{itemize}
+Time dilation multiplies the zero integral by the dilation and preserves the terminal angle.
+\end{proof}
+
+\noindent In particular a full SWAP can use area $3\pi$ and a pause of $2/\pi$ at angle $3\pi/2$. The desired identity can use a $2\pi$ sweep. In the compiled sequence an unused bond of a matching can still be driven. Only unmatched end sites are idle by construction.
+
+\medskip
+The field model concerns differential magnetic shifts, which can create both logical errors and leakage. An exchange gain error changes the accumulated control angle itself. The zero moment above does not cancel that error. Section 6 tests both effects together.
+\newpage
+\section{A whole layer in two traversals}
+Index bonds from zero starting at the left end. Each matching contains all available bonds of a parity. The target specifies an angle on every bond of one parity, including zeros.
+
+\begin{theorem}[Uniform site average]\label{full}
+Run $2n$ alternating matchings starting with the parity opposite the target. In the first $2n-1$ matchings use SWAPs. In the last use angle $\pi+\phi_j$ on each bond with target $\phi_j$. Shape every pulse by Lemma~\ref{shape} and equalize \emph{all} matching durations to the longest pulse by dilation. The result is the target layer up to phase, with the average on page 1 and duration $T<8n$.
+\end{theorem}
+\begin{proof}
+Initially omit the added angles. A label moves by one site each step, keeps its direction in the interior and waits one step at each reflecting end before turning. Indeed an interior move changes both site parity and active bond parity. An unpaired endpoint instead sees the parity switch. Each label consequently traverses the periodic list
+\[
+                   1,2,\ldots,n-1,n,n,n-1,\ldots,2,1
+\]
+up to a cyclic shift. In $2n$ steps it returns and occupies each site twice before the steps. Thus the net permutation is identity. Adding the desired angles in the last matching yields the target because exchanges on each bond commute with their own SWAPs.
+
+Fix a physical site. During a matching, the average of its conjugated spin is the mean of the incoming and outgoing spin labels of the \emph{unmodified} permutation trajectory. This remains true in the last step by the zero moment, including for a modified angle. An idle endpoint has identical incoming and outgoing labels. Over a full cycle either list contains each label twice, and the step durations agree. This proves the operator identity on the entire Hilbert space.
+\end{proof}
+
+\noindent\textbf{Why equalization matters.}
+Synchronizing only the simultaneous pulses within each matching can give an exact ideal gate and leave a nonzero differential moment. Our first numerical implementation exhibited exactly this error. The compiled CSV uses one common duration across all $2n$ matchings for each target layer.
+
+\medskip
+For the six-spin sequence each of the 13 original slots uses just one parity. Thus 156 matchings suffice. The number of constant intervals is larger because different pulses pause at different times. Grouping disjoint exchanges into separate parity layers extends this construction to arbitrary nearest-neighbor exchange circuits. No negative exchange or instantaneous permutation is needed.
+\newpage
+\section{From the integral identity to a gate-error bound}
+Allow an uncontrolled Hamiltonian
+\[
+ H_d(t)=H_E(t)+\sum_{j,\mu} S_j^\mu\otimes B_{j\mu}(t)=G(t)+V(t).
+\]
+Here $G$ includes $H_E$ and uses the spatial mean of the coefficients at every site. The centered part $V$ uses their deviations. All exchange controls commute with $G(s)$ at every time. For constant $V$ the previous theorem gives $\int U_c^\dagger V U_c\,dt=0$ separately on each compiled layer. A fixed prefix of prior controls merely conjugates this zero.
+
+\begin{proposition}[Finite duration]\label{finite}
+On each layer of length $T_l$ take the local time origin at its start, set $V_0=V(0)$, and bound $\norm{V(t)}\le v_l$, $\norm{[G(t),V_0]}\le c_l$. Let $U$ be the actual gate and $U_*$ its counterpart with $V$ omitted. Then
+\[
+ \norm{U-U_*}\ \le\ \sum_l\left[
+   \int_0^{T_l}\norm{V(t)-V_0}\,dt+
+   \frac{T_l^2}{2}(c_l+v_l^2)\right].                              \tag{1}
+\]
+\end{proposition}
+\begin{proof}
+In the interaction frame of the control and the collective propagator $U_G$, the remaining generator is $A(t)=U_c^\dagger U_G^\dagger V(t)U_G U_c$. The integral of its frozen counterpart $U_c^\dagger V_0 U_c$ vanishes. Replacing $V(t)$ costs the first integral. Since $\frac{d}{dt}U_G^\dagger V_0 U_G=\ii U_G^\dagger[G(t),V_0]U_G$, the additional integral costs at most $c_l T_l^2/2$. In the integral equation for the remaining propagator $W$ replace $W(t)$ by $I$ once. The error is bounded by $\int_0^{T_l}v_l^2 t\,dt$ since $\norm{W(t)-I}\le v_l t$. Telescope products of unitaries.
+\end{proof}
+
+For a scaled static drift $H_d=\epsilon H_1$, $v_l=O(\epsilon)$ and $c_l=O(\epsilon^2)$. Thus the amplitude error is $O(\epsilon^2)$ and the probability of failing any projection passed with certainty by $U_*$ is $O(\epsilon^4)$. This includes the encoded maximally entangled test with arbitrary gauge and all leakage counted as failure. With a fast bath of fixed strength the commutator can instead be first order. There is no quartic guarantee for arbitrary bath dynamics or fluctuations of the controls.
+\newpage
+\section{A shorter sequence for two different common fields}
+Take three spins on each side in chain order $A_3A_2A_1B_1B_2B_3$. If the field is uniform within each triple the centered part is a sum of components of $D=D_1+D_2+D_3$ times bath operators, with $D_j=\sx_{A_j}-\sx_{B_j}$. Internal exchanges leave $D$ invariant at all intermediate times.
+
+For each of the six central pulses in [1] move its commuting partner before it. Form a window containing all internal exchanges since the preceding central pulse, then this central pulse. Include the remaining internal tail only in the last window. Call the durations of the internal portions before and after $L,R$ respectively. The central target is $h\pi$, $h=1/2$ or $3/2$.
+
+\medskip
+\noindent\textbf{Central shape.} For $h=1/2$ sweep to $5\pi/2$, pausing $1/\pi$ at $\pi$ and $1/\pi+R$ at $3\pi/2$. For $h=3/2$ sweep to $3\pi/2$, pausing $1/\pi$ at zero, $R$ at $\pi/2$ and $1/\pi$ at the end. Use speed $\pi$. The phasor integral is $-R e^{\ii h\pi}$ in each case, exactly canceling the central difference accumulated in the tail. Let $U$ denote the central duration plus $R$. The pulse and tail contribute $U(D_2+D_3)$ in the frame immediately after the first internal portion.
+
+\medskip
+\noindent\textbf{Cancellation before the central shape.} Insert the following identity cycle after the first internal portion. Repeat six times a central full SWAP, parallel 12 SWAPs on both sides, then parallel 23 SWAPs on both sides. Each step lasts one unit. Insert two additional pauses immediately after central SWAPs 3 and 4, before their internal steps. Their lengths are $L+U/2$ and $U/2$.
+
+\begin{proof}
+Without pauses the first three repetitions rotate the ordered pairs back into place and swap the two triples. The next three repeat the same continuous controls. They commute with reflection exchanging the triples, which negates $D$. Thus their integrals cancel, including inside SWAPs. At pause 3 the toggled difference is $-D$, and at pause 4 it is $D_1-D_2-D_3$. Including the two internal portions and central shape the total is
+\[
+ LD-(L+U/2)D+(U/2)(D_1-D_2-D_3)+U(D_2+D_3)=0 .
+\]
+All contributions are expressed up to the same conjugation by the first internal portion, which fixes $D$. Equation (1) applies with windows as layers.
+\end{proof}
+\newpage
+
+\section{Simulations with two live interfaces}
+We used the six data spins plus two interface spins and a bath spin. The chain controls have peak rate $\pi$. Each original slot is as short as its largest requested angle allows, with the partner exchange rescaled to finish at the same time. The ideal target and encoding are given in the companion \emph{An exchange gate with two live spin interfaces}, Sections 1--2. The maximally entangled logical test counts leakage as failure and traces the gauges.
+
+For the first comparison use static drift $\epsilon$ times the following Hamiltonian. Each interface couples to its own three spins by exchange, at strengths $0.91$ on $A$ and $1.17$ on $B$. Add independent standard normal coefficients on each Pauli of the interfaces and bath and on all three exchanges among those spins. There are no crossed links. For the second comparison also add Gaussian site fields with standard deviation $0.4$ on every data Pauli before scaling. Within a comparison the same random gauge and bath vector and drift are used throughout. Both use seed 567123. Values are expected $1-F_e$ from full propagation, rounded.
+
+\begin{center}\small
+\begin{tabular}{c|rr|rr}\hline
+ &\multicolumn{2}{c|}{two triple fields}&\multicolumn{2}{c}{added site gradients}\\
+$\epsilon$ & original & short correction & original & full correction\\\hline
+0.0005 & $1.07\,10^{-5}$ & $3.34\,10^{-8}$ & $9.71\,10^{-5}$ & $1.35\,10^{-7}$\\
+0.001 & $4.29\,10^{-5}$ & $5.31\,10^{-7}$ & $3.88\,10^{-4}$ & $3.98\,10^{-6}$\\
+0.002 & $1.71\,10^{-4}$ & $8.14\,10^{-6}$ & $1.55\,10^{-3}$ & $1.85\,10^{-4}$\\
+0.004 & $6.83\,10^{-4}$ & $1.15\,10^{-4}$ & $6.20\,10^{-3}$ & $2.91\,10^{-3}$\\
+0.008 & $2.71\,10^{-3}$ & $1.70\,10^{-3}$ & $2.46\,10^{-2}$ & $4.37\,10^{-2}$\\
+0.016 & $1.05\,10^{-2}$ & $1.69\,10^{-2}$ & $9.54\,10^{-2}$ & $3.93\,10^{-1}$\\\hline
+\end{tabular}
+\end{center}
+
+The fully corrected case already loses at $\epsilon=0.008$ in this realization. The long control time allows higher-order dynamics to accumulate. These are illustrative parameter sweeps. No universal crossover or inferred laboratory rate follows from one draw.
+
+\subsection*{Independent checks within the package}
+The shorter sequence was checked on all 64 dimensions by integrating the toggled difference analytically within each interval and evaluating the resulting matrices numerically. The maximum Frobenius residual over windows and components was below $2.2\,10^{-14}$. The arbitrary-site construction was checked by numerical quadrature on the one-excitation sector, on all 13 slots and 20 additional layers of lengths 3 to 12. Its maximum moment entry residual was below $2.1\,10^{-14}$. A separate reader of the exported CSVs checked all 64 dimensions by direct interval integration. Both corrected schedules matched the original unitary after phase removal within $4\,10^{-14}$ per entry and their targeted moment residuals were below $7\,10^{-14}$ per entry. The analytic proof covers arbitrary lengths.
+\newpage
+\section{How much calibration accuracy does it need?}
+We separately simulated six spins with no interface, independent static magnetic fields $\sum_{j,\mu}b_{j\mu}S_j^\mu$ and coherent calibration errors. The $b_{j\mu}$ are independent centered Gaussians of standard deviation $\sigma_B$ per SWAP time. Each of five links has a static fractional gain error $e_j$ of standard deviation $\sigma_J$, independent and Gaussian. Each commanded rate on link $j$ becomes $(1+e_j)J_j$. Both sequences use the same draws. All 16 encoded logical and gauge columns are propagated, using a maximally mixed gauge. The 32 seeds are 5500 through 5531. The table holds $\sigma_B=10^{-3}$ fixed.
+
+\begin{center}\small
+\begin{tabular}{r|rr|rr}\hline
+ &\multicolumn{2}{c|}{median $1-F_e$}&median paired& improved\\
+$\sigma_J$ & original & site correction & ratio & out of 32\\\hline
+0 & $2.64\,10^{-4}$ & $1.91\,10^{-8}$ & $14\,037$ & 32\\
+$10^{-5}$ & $2.64\,10^{-4}$ & $1.81\,10^{-6}$ & $134$ & 32\\
+$10^{-4}$ & $2.65\,10^{-4}$ & $1.79\,10^{-4}$ & $1.36$ & 19\\
+$10^{-3}$ & $3.05\,10^{-4}$ & $1.78\,10^{-2}$ & $0.0165$ & 1\\
+$10^{-2}$ & $4.53\,10^{-3}$ & $0.821$ & $0.00678$ & 0\\\hline
+\end{tabular}
+\end{center}
+The ratio is original error divided by corrected error for each paired seed, then the median. It can differ from a ratio of medians. At zero calibration scatter, reducing $\sigma_B$ from $10^{-3}$ to $2.5\,10^{-4}$ reduces median corrected error from $1.91\,10^{-8}$ to $7.28\,10^{-11}$, close to the factor $4^4$ expected in the perturbative regime. Small absolute numbers from double precision are diagnostics.
+
+\subsection*{Suggested device comparison}
+First characterize the five link gains and the stationarity of the local fields over 569 full-SWAP times. With the same peak exchange, interleave original and corrected gates, with differential field offsets of both signs. Include a duration-matched idle control. Compare entanglement or process fidelity and leakage, reporting all trials. Vary injected gain scatter separately. Pulse rise times, idle exchange, correlated drive errors, fast noise and readout errors are absent from these simulations. If field stationarity or amplitude stability is insufficient, the long schedule may be a poor choice.
+
+\medskip
+The observable test in the companion paper uses singlet measurements and local exchange rotations. It can check a gate producing a Bell pair. Establishing the full gate fidelity and separating errors as small as those in this table require additional characterization and adequate statistical precision.
+\newpage
+\subsection*{Calibration sensitivity}
+\noindent\small Each mark is one simulated field pattern at $\sigma_B=10^{-3}$. Above the horizontal line the correction reduced error. The vertical scale is logarithmic. Horizontal jitter separates seeds.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(405,142)
+\put(0,133){\makebox(405,8){\footnotesize Original infidelity divided by corrected infidelity}}
+\put(0,28){\makebox(38,0)[r]{\scriptsize $10^{-4}$}}\put(44,28){\color{ink!20}\rule{350pt}{0.3pt}}
+\put(0,46){\makebox(38,0)[r]{\scriptsize $10^{-2}$}}\put(44,46){\color{ink!20}\rule{350pt}{0.3pt}}
+\put(0,64){\makebox(38,0)[r]{\scriptsize $10^{0}$}}\put(44,64){\color{ink!80}\rule{350pt}{0.7pt}}
+\put(0,82){\makebox(38,0)[r]{\scriptsize $10^{2}$}}\put(44,82){\color{ink!20}\rule{350pt}{0.3pt}}
+\put(0,100){\makebox(38,0)[r]{\scriptsize $10^{4}$}}\put(44,100){\color{ink!20}\rule{350pt}{0.3pt}}
+\put(0,118){\makebox(38,0)[r]{\scriptsize $10^{6}$}}\put(44,118){\color{ink!20}\rule{350pt}{0.3pt}}
+\put(79,14){\makebox(0,0){\scriptsize $0$}}
+\put(60.12,104.45){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(82.54,101.49){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(67.20,97.65){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(89.62,108.35){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(74.28,90.35){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(96.70,103.38){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(81.36,103.26){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(66.02,99.77){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(88.44,96.86){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(73.10,96.78){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(95.52,102.48){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(80.18,97.31){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(64.84,101.98){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(87.26,96.65){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(71.92,98.32){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(94.34,100.30){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(79.00,89.85){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(63.66,103.32){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(86.08,105.02){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(70.74,102.44){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(93.16,104.69){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(77.82,99.99){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(62.48,91.75){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(84.90,101.85){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(69.56,98.55){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(91.98,101.15){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(76.64,101.89){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(61.30,101.84){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(83.72,101.84){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(68.38,99.35){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(90.80,98.49){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(75.46,102.64){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(149,14){\makebox(0,0){\scriptsize $10^{-5}$}}
+\put(130.12,86.71){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(152.54,85.11){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(137.20,79.66){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(159.62,82.22){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(144.28,79.62){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(166.70,83.72){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(151.36,82.74){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(136.02,90.48){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(158.44,83.65){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(143.10,96.08){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(165.52,79.80){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(150.18,81.15){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(134.84,85.29){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(157.26,88.31){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(141.92,93.61){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(164.34,85.60){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(149.00,74.94){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(133.66,80.64){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(156.08,79.05){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(140.74,82.63){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(163.16,83.51){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(147.82,89.97){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(132.48,80.94){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(154.90,78.90){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(139.56,79.48){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(161.98,79.08){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(146.64,81.98){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(131.30,87.48){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(153.72,84.15){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(138.38,79.94){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(160.80,90.12){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(145.46,88.22){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(219,14){\makebox(0,0){\scriptsize $10^{-4}$}}
+\put(200.12,68.84){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(222.54,67.11){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(207.20,61.65){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(229.62,64.20){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(214.28,61.88){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(236.70,65.90){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(221.36,64.70){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(206.02,72.79){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(228.44,65.90){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(213.10,84.00){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(235.52,61.79){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(220.18,63.28){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(204.84,67.40){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(227.26,70.61){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(211.92,77.24){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(234.34,67.91){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(219.00,57.06){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(203.66,62.66){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(226.08,61.01){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(210.74,64.58){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(233.16,65.65){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(217.82,72.60){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(202.48,63.29){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(224.90,60.92){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(209.56,61.48){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(231.98,61.08){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(216.64,63.95){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(201.30,69.62){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(223.72,66.17){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(208.38,62.23){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(230.80,72.41){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(215.46,70.16){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(289,14){\makebox(0,0){\scriptsize $10^{-3}$}}
+\put(270.12,51.33){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(292.54,49.76){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(277.20,45.30){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(299.62,47.34){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(284.28,44.96){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(306.70,48.16){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(291.36,47.66){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(276.02,54.92){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(298.44,48.73){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(283.10,66.14){\color{sea}\rule{1.9pt}{1.9pt}}
+\put(305.52,44.16){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(290.18,45.91){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(274.84,49.82){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(297.26,53.81){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(281.92,59.90){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(304.34,50.57){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(289.00,40.48){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(273.66,45.90){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(296.08,44.46){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(280.74,46.89){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(303.16,47.73){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(287.82,56.06){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(272.48,45.94){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(294.90,44.72){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(279.56,44.55){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(301.98,43.85){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(286.64,48.24){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(271.30,51.89){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(293.72,50.60){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(278.38,45.15){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(300.80,54.59){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(285.46,52.87){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(359,14){\makebox(0,0){\scriptsize $10^{-2}$}}
+\put(340.12,44.97){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(362.54,44.67){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(347.20,46.62){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(369.62,48.35){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(354.28,48.01){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(376.70,41.02){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(361.36,44.87){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(346.02,43.67){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(368.44,44.28){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(353.10,52.20){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(375.52,39.77){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(360.18,42.94){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(344.84,43.89){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(367.26,49.38){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(351.92,52.93){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(374.34,45.44){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(359.00,42.98){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(343.66,43.91){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(366.08,44.71){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(350.74,40.66){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(373.16,37.58){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(357.82,51.51){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(342.48,40.62){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(364.90,47.48){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(349.56,42.90){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(371.98,41.27){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(356.64,47.50){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(341.30,43.13){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(363.72,49.21){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(348.38,42.44){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(370.80,44.03){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(355.46,47.65){\color{red!60!black}\rule{1.9pt}{1.9pt}}
+\put(0,1){\makebox(405,7){\small Static fractional link scatter $\sigma_J$}}
+\end{picture}
+\end{center}
+\small
+\subsection*{Implementation and provenance}
+\noindent\textbf{Control files.} The archive contains two CSV files named \emph{chain\_controls} and \emph{gradient\_controls}. Each row gives a duration in full-SWAP units and the five rates divided by the maximum exchange. Multiply each rate fraction by $\pi$ and its row duration to recover the angle. The first file contains both the original and shorter correction as separate designs. The second contains the general correction. Repeated rows and zero-rate pauses are intentional.
+
+\medskip
+\noindent\textbf{Formalization.} The accompanying Lean file verifies the return and occupancy count for both initial parities on six sites, the telescoping average of consecutive samples, and the signed dwell identity of Section 4. The six-site enumeration uses kernel evaluation. The general reflection argument and the operator-valued integrals are mathematical proofs in this draft. The simulations use floating-point arithmetic.
+
+\medskip
+\noindent\textbf{Prior work.} Dynamically corrected exchange gates and permutation-based spin decoupling have a significant literature. The specific questions here are whether an entire matching of arbitrary angles can be inserted in a positive finite-duration open-chain sequence with an exact operator average, and what the resulting time and calibration costs are on a two-qubit gate. The targeted literature check does not establish priority or optimality.
+
+\begin{enumerate}
+\item B. H. Fong and S. M. Wandzura, \emph{Universal quantum computation and leakage reduction in the 3-qubit decoherence free subsystem}, \arx{1102.2909}. The ideal CNOT schedule comes from their Figure 1.
+\item G. T. Hickman, X. Wang, J. P. Kestner and S. Das Sarma, \emph{Dynamically corrected gates for an exchange-only qubit}, \arx{1303.6950}.
+\item B. Sun et al. (2024), \emph{Full-permutation dynamical decoupling in triple-quantum-dot spin qubits}, \arx{2208.11784}.
+\item A. J. Weinstein et al., \emph{Universal logic with encoded spin qubits in silicon}, \doi{10.1038/s41586-023-05777-3}. The additional controls here have not been demonstrated by that experiment.
+\end{enumerate}
+
+\noindent The passive memory results in the companion paper require different assumptions.
+\newpage
+\section*{Verification and disclosure}
+\textbf{Sai Suhas Rangineeni}\par
+The accompanying original MemoryBounds.lean source verifies 15 shared algebraic, analytic and finite combinatorial implications. The current replay migrates the proof source to Lean 4.33.0 / pinned Mathlib; actual status and edits are in the verification log. Shared declarations must not be counted as 15 distinct declarations for each paper. The mathematical hypotheses are exactly those in the statements. The full physical spectral, device, experimental, coding and end-to-end claims are not Lean formalized. Numerical and conditional work is not evidence of a fabricated device, achieved fidelity or practical lifetime.
+\section*{AI disclosure}
+AI was used extensively for mathematical development, theoretical modeling, numerical computation, formalization, review and manuscript preparation under the author's direction. This does not assert that the author personally derived every argument or independently checked every line.
+\end{document}

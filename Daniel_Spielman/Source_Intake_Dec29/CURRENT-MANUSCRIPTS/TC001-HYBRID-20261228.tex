@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dmin}{d_{\min}}
+\title{Hybrid minimum-distance bounds for\protect\\ linear turbo-like codes}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine periodic impulse cancellation with finite-state boundary constraints to give a worst-case minimum-distance bound for the two architectures of Bazzi, Mahdian and Spielman. For three repetitions or parallel branches, memory $M$, payload length $n$ and arbitrary interleavers, the bound is
+$100(M+1)2^M(\lfloor\sqrt n\rfloor+1)$ for $n\ge64\cdot 2^{2M}$.
+At $M=2u$ and $n=2^{24u}$ with $u\ge16$, it is at least a factor $2^u$ smaller than both of the published upper-bound expressions. A general hybrid theorem is available for every split of the branches into two classes. The argument uses time-invariant binary linear constituents, including recursive and nonrecursive ones; it does not assert optimality or strict domination at every parameter.
+\end{abstract}
+
+\section{Source and scope}
+Bazzi, Mahdian and Spielman~\cite{BMS} ask in Section IV whether one can interpolate between their Theorems 1 and 2. The first theorem applies to general finite-state constituents (including nonlinear ones), and gives
+\[
+ U_1=3k^2n^{1-1/k}M^{1/k}+2^kkM+k+1
+\]
+when $n>2^kkM$. The second theorem is for linear convolutional constituents and gives
+\[
+ U_2=16k^2n^{1-1/\lceil k/2\rceil}2^{2M}\log_2 n+6\log_2 n.
+\]
+The latter applies when $M<(\log_2 n-3)/k$ for repeat-convolute codes, and when $M<(\log_2 n-3)/k-\log_2k$ for parallel codes. Our hybrid theorem is in the common linear setting. It improves their joint envelope in an explicit growing-memory regime, and can be combined with both previous bounds by taking the minimum wherever they apply.
+
+The source's Section II uses one input and one output bit per constituent transition. Model a constituent by
+\[
+ s_0=0,\qquad s_{t+1}=A s_t+e x_t,\qquad y_t=C s_t+d x_t,
+\]
+where $s_t,e\in\F^M$, $A$ and $C$ are linear, and $d\in\F$. The systematic bits are included in both architectures.
+
+In repeat-convolute encoding, every information index $i$ has $k$ occurrence times, specified by a bijection $[n]\times[k]\simeq[kn]$, and one constituent reads the entire repeated stream. In parallel concatenation, each branch reads its own permutation of the $n$ bits, independently resetting the constituent before starting. Here $[n]=\{0,\ldots,n-1\}$. No extra termination bits are used, as in the source model.
+
+\section{Two cancellation mechanisms}
+\begin{lemma}[Impulse pairing]
+There exist integers $\tau\ge0$ and $\delta>0$ with $\tau+\delta\le 2^M$ for which $A^\tau e=A^{\tau+\delta}e$.
+If two distinct impulse times are in an interval of $\ell$ consecutive times and are congruent modulo $\delta$, the two impulses together produce output of weight at most $\ell+\tau+1$.
+\end{lemma}
+\begin{proof}
+There are only $2^M$ possible states, so the first $2^M+1$ states of the impulse orbit include a repeated state. Applying $A$ gives periodicity of the orbit from that point onward. Let $a<b$ denote the times of the two impulses. Their state responses cancel from time $b+\tau+1$ onwards, because $\delta$ divides $b-a$. Before time $a$ the output is zero, and $b-a<\ell$. Therefore the nonzero output can occur only within an interval of length at most $\ell+\tau+1$. The argument does not require an invertible state-transition matrix.
+\end{proof}
+
+\begin{lemma}[Boundary cancellation]
+Suppose input streams $u_1,\ldots,u_q$ are supported in a common collection of $B$ active bins, each of length at most $\ell$. If $q>BM$, then a nonzero coefficient vector in $\F^q$ can be chosen so that the state of $\sum_i c_i u_i$ is zero at the endpoint of each active bin. The output weight of that combination is at most $B\ell$. The same statement holds for independently reset branches, counting branch--bin pairs.
+\end{lemma}
+\begin{proof}
+Each endpoint contributes at most $M$ homogeneous linear equations on the coefficient vector; rank--nullity gives a nonzero kernel vector. Starting at zero, whenever an inactive bin follows active bins its initial state is zero. Inactive bins have zero input, so the state and output remain zero there. The output is supported in the active bins. This argument applies separately to each parallel branch.
+\end{proof}
+
+\section{General hybrid bound}
+Partition the repetition or branch count as $k=r+s$. Let $N=kn$ for repeat-convolute encoding or $N=n$ for parallel encoding. Choose positive bin lengths $\ell_1,\ell_2$, and bin counts $b_1,b_2$ with $N\le b_i\ell_i$ for $i=1,2$ (per branch in the parallel case).
+\begin{theorem}
+If the impulse period is as above and
+\begin{equation}
+ 2(2sM)b_2^{2s}+(b_1\delta)^r<n,
+ \label{eq:size}
+\end{equation}
+then for either architecture, for every interleaver,
+\begin{equation}
+ \dmin\le 2q+qr(\ell_1+\tau+1)+2s\ell_2,
+ \qquad q=2sM+1 .
+ \label{eq:hybrid}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Assign each payload index its first signature, consisting of the bins and residues modulo $\delta$ of its first $r$ occurrences. There are at most $(b_1\delta)^r$ distinct signatures. Within each class, pair indices disjointly, leaving at most one index unpaired. Hence more than $(q-1)b_2^{2s}$ disjoint pairs exist by~\eqref{eq:size}.
+
+Give each pair a second signature containing the $\ell_2$-bin of each of both indices' remaining $s$ occurrences, in a fixed order. There are at most $b_2^{2s}$ such signatures. Some class contains at least $q$ disjoint pairs. Select exactly $q$ pairs from that class. For each pair, its first $r$ pairs of impulses have matching bins and residues; the combined first-part output therefore weighs at most $r(\ell_1+\tau+1)$.
+
+The remaining impulses from all selected pairs are supported in at most $2s$ common bins, or branch--bin pairs. Apply boundary cancellation to these $q>2sM$ remaining-part streams to choose a nonzero coefficient vector. Use the same coefficients to combine the original input pairs. Because the pairs are disjoint, this is a nonzero payload of weight at most $2q$. Its first-part output weighs at most $qr(\ell_1+\tau+1)$ by linearity and subadditivity; its remaining-part output weighs at most $2s\ell_2$. Adding systematic weight proves~\eqref{eq:hybrid}. The input is systematic, so the resulting codeword is distinct from the zero codeword.
+\end{proof}
+
+\section{Explicit interpolation at three branches}
+\begin{corollary}
+For $k=3$, if $n\ge64\cdot2^{2M}$ then every code of either source architecture obeys
+\begin{equation}
+ \dmin\le 100(M+1)2^M(\lfloor\sqrt n\rfloor+1).
+ \label{eq:three}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $r=2$, $s=1$, $D=2^M$, $S=\lfloor\sqrt n\rfloor$, $B=\lfloor S/(4D)\rfloor$, and $\ell=21D(S+1)$. Then $B\ge2$, $4DB\le S$ and $S+1\le7DB$. Consequently $B\ell\ge3(S+1)^2>3n$. Also $M\le D^2$ and $\delta\le D$ give
+\[
+ 4MB^2+(B\delta)^2\le 5(DB)^2 < n,
+\]
+since $16(DB)^2\le S^2\le n$ and $DB>0$. Set both bin counts to $B$ and both bin lengths to $\ell$. Using $q=2M+1$ and $\tau\le D$, the bound in~\eqref{eq:hybrid} is at most
+\[
+ (4M+4)21D(S+1)+12(M+1)D
+ \le100(M+1)D(S+1).
+\]
+\end{proof}
+
+\begin{corollary}
+For every integer $u\ge16$, with $M=2u$, $n=2^{24u}$ and $k=3$, the bound~\eqref{eq:three} is at most $2^{15u}$ while both $U_1$ and $U_2$ are at least $2^{16u}$.
+\end{corollary}
+\begin{proof}
+The length meets the corollary's requirement. The source conditions hold: $8\cdot3\cdot 2u<2^{24u}$ and $3(2u+2)+3<24u$, where $\log_2 3<2$ suffices for the parallel condition. The two published leading factors $n^{2/3}$ and $2^{2M}\sqrt n$ both equal $2^{16u}$. The new bound is at most $200(2u+1)2^{14u}\le2^{15u}$. The last inequality holds at $u=16$ and persists by induction because the linear factor grows by less than two each step.
+\end{proof}
+
+The theorem supplies a genuine intermediate estimate rather than merely choosing one of the original bounds. It does not show that the exact distance grows at the new upper-bound rate, nor does it provide strict domination for every $k$, $M$, or $n$.
+
+\section{Extension to a fixed output width}
+Although the interpolation question uses one output bit per transition, the same construction gives a bound for a constituent with $h\ge1$ output bits at each step. Each readout coordinate may be an arbitrary linear function of the shared state and current input. The witness is common to all readout coordinates: pair selection and the choice of kernel vector depend only on $A,e$ and the interleavers. The impulse-period and boundary-state arguments apply to every readout. Consequently the general bound is
+\[
+ 2q+h\bigl(qr(\ell_1+\tau+1)+2s\ell_2\bigr)
+\]
+including the systematic bits exactly once. For $k=3$, the bound is at most $h\cdot100(M+1)2^M(\lfloor\sqrt n\rfloor+1)$. The explicit growing-memory regime therefore also yields a factor $2^v$ separation whenever $h2^v\le2^u$. For each fixed width $h$, this is exponential in $u$ for suitably increasing $v$. This extension is not required for the printed one-output question.
+
+\newpage
+\section{Prior results and formal verification}
+The source credits Kahale and Urbanke~\cite{KU} for random-interleaver asymptotics and impulse periodicity, and Breiling~\cite{Breiling} for worst-case logarithmic bounds with two branches. Earlier fixed-constituent distance bounds for two-branch parallel codes do not establish the claimed three-branch growth-memory interpolation. The new proof uses the two mechanisms already present separately in the source. A targeted literature review found no matching exact hybrid theorem; this is not a claim of exhaustive priority.
+
+The accompanying Lean files formalize the finite-state encoder, the impulse orbit, disjoint pairing, linear kernel argument, both hybrid bounds, the explicit arithmetic and Hamming distances between actual systematic codewords. Main scalar endpoints, all under namespace \texttt{TC001}, are:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \texttt{actual\_three\_repeat\_distance}
+\item \texttt{actual\_three\_parallel\_distance}
+\item \texttt{actual\_strict\_repeat\_distance}
+\item \texttt{actual\_strict\_parallel\_distance}
+\end{itemize}
+Additional endpoint certificates:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \texttt{source\_interpolation\_certificate}: both actual codewords, source memory hypotheses, and exact integer-factor separation.
+\item \texttt{actual\_hybrid\_repeat} and \texttt{actual\_hybrid\_parallel}: general actual-codeword hybrid.
+\item \texttt{vector\_hybrid\_repeat}, \texttt{vector\_hybrid\_parallel},\\ and \texttt{vector\_source\_comparison}: fixed-width extension.
+\end{itemize}
+The pinned version is Lean 4.29.0-rc4 with the \href{https://github.com/leanprover-community/mathlib4/tree/294b7c26a7cac74c34b43ddace82c85ebff331b1}{specified Mathlib revision}.
+The verification package includes the full source dependency closure and a fresh replay script.
+
+\paragraph{AI disclosure.}
+AI-assisted derivation, reconstruction, manuscript drafting and formal checking. Independent mathematical and literature review is recommended before dissemination.
+
+\begin{thebibliography}{9}
+\bibitem{BMS} L. Bazzi, M. Mahdian, and D. A. Spielman, The Minimum Distance of Turbo-Like Codes, \emph{IEEE Transactions on Information Theory}, 2009, \S II, IV. \url{https://www.cs.yale.edu/homes/spielman/Research/tc.pdf}.
+\bibitem{KU} N. Kahale and R. Urbanke, On the minimum distance of parallel and serially concatenated codes, ISIT 1998.
+\bibitem{Breiling} M. Breiling, A logarithmic upper bound on the minimum distance of turbo codes, \emph{IEEE Transactions on Information Theory}, 2004.
+\end{thebibliography}
+\end{document}

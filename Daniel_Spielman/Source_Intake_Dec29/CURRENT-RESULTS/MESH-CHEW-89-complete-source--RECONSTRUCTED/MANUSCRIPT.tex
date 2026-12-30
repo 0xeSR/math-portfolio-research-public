@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amsfonts}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A sharper contraction constant for parallel\\ periodic Chew refinement}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Spielman, Teng and \"Ung\"or's two-dimensional periodic Chew refinement analysis gives a contraction window of 98 parallel rounds and singles out this constant in its discussion. We replace it by 89 for the same maximal-independent insertion rule. We retain a sharper estimate in the original geometric argument and use actual annular disk packing. The classical planar Voronoi structure is an explicit prior-geometry interface in the Lean proof.
+\end{abstract}
+\section{Source statement}
+In a periodic point set, Chew's criterion uses the global shortest current Delaunay edge. For $\beta\ge\sqrt2$, a circumcircle is eligible if its radius exceeds $\beta$ times that edge length. Two eligible circles conflict if each contains the other's center. The source selects a maximal independent subset and inserts all its centers. Lemma 4 of \cite{stu} gives a window of 98 rounds for a $3/4$ contraction of the maximum radius, and Section 6 names the constant as likely nonoptimal. We address only this Lemma 4 constant; the separate Ruppert constant and existential algorithm conjectures are not asserted here.
+\begin{theorem}
+If the initial maximum circumradius is at most $R>0$, after 89 rounds of the stated periodic Chew algorithm either no bad circle remains or every Delaunay circumradius is at most $3R/4$, for every legal maximal-independent selection.
+\end{theorem}
+\section{Geometry and sharper packing}
+A periodic Voronoi cell about its site $p$ is a bounded convex polygon (four unit translates of $p$ bound it); local finiteness means finitely many halfspace constraints suffice. Its vertices are centers of empty Delaunay circles touching $p$. Thus any point $x$ has a nearest site $p$ and is in the convex hull of the cell's vertices. At least one such vertex $v$ satisfies $\langle x-p,v-x\rangle\ge0$, since the weighted average is zero. If its radius is $r_v=\|v-p\|$, then
+\[
+ \|x-p\|^2+\|v-x\|^2\le r_v^2. \tag{1}
+\]
+This also proves maximum-radius monotonicity under insertion, because the distance of a point to its nearest old site is bounded by an old circumradius, and distances to the enlarged site set cannot increase. The smallest pair separation $s$ is the shortest Delaunay edge (the closest-pair diameter disk is empty). Every selected center is at distance greater than $\beta s\ge s$ from old points and any two selected centers have distance greater than at least one selected radius by independence. The old shortest pair remains. Hence the current threshold $t=\beta s$ stays constant.
+
+Suppose after 89 rounds a remaining bad circle of radius $r>3R/4$ centered at $o$ exists. It is also true that $r>t$. Before each round take (1) with $x=o$. Emptiness of the final circle gives $\|o-p\|\ge r$. Thus the circle at $v$ is bad, with radius $r_v\ge r$; monotonicity gives $r_v\le R$. Keeping the stronger estimate in (1), rather than the source's relaxed displacement $3R/4$, we have
+\[
+ \|v-o\|^2<R^2-9R^2/16=7R^2/16,
+ \qquad \|v-o\|<2R/3 .
+\]
+Maximality gives a selected center $w$ equal to $v$ or conflicting with it. In the latter case choose an old site $q$ touching the selected circle. Emptiness of the circle at $v$ and mutual containment give
+\[
+ r_v\le\|q-v\|\le r_w+\|w-v\|\le2r_w.
+\]
+In either case $r_w\ge3R/8$ and $\|w-o\|\le R+2R/3=5R/3$. All selected centers are final sites, so their distances to $o$ are at least $r>3R/4$. Those chosen in different rounds are pairwise separated by at least $3R/8$ because earlier selected centers are old sites for later empty circles.
+
+The 89 open disks of radius $3R/16$ around these centers are disjoint, and also disjoint from the open disk of radius $9R/16$ around $o$. They all lie in the disk of radius $5R/3+3R/16$ around $o$. Area comparison and division by $\pi R^2>0$ would give
+\[
+ 89(3/16)^2+(9/16)^2\le(5/3+3/16)^2.
+\]
+The maximum permissible number is $\lfloor7192/81\rfloor=88$, contradiction. Every remaining bad radius is therefore at most $3R/4$; if one remains, its radius exceeds the threshold, and all good circles have radius at most that threshold. This proves the claim.
+\section{Formal scope and priority}
+The three accompanying Lean sources establish actual Euclidean disk measures and disjoint packing, empty Delaunay triples, the source conflict/radius estimate, maximum radius monotonicity, complete maximal-independent point-set updates and the exact shortest-pair threshold invariant. Endpoint \texttt{Chew89.actual\_round\_window}. The prior bounded Voronoi polygon duality is explicit in \texttt{VoronoiGeometry}; its periodic applicability is given above. The earlier package was independently replayed standard-only; the present files are reconstructed from the conversation after workspace loss, with a fresh restoration replay required. Targeted searches had found no same-rule numerical 89 prior; no exhaustive priority or optimality claim.
+\paragraph{Disclosure.} AI assistance was used in source screening, derivation, Lean formalization and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{stu} D. A. Spielman, S.-H. Teng, A. \"Ung\"or. Parallel Delaunay refinement: algorithms and analyses. 2002. \url{https://arxiv.org/pdf/cs/0207063v1}.
+\bibitem{fortune} S. Fortune. Voronoi diagrams and Delaunay triangulations. Handbook of Discrete and Computational Geometry, Section 2. \url{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Fortune2.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Order-inverse-disorder resonance windows in the planar Anderson--Bernoulli model}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We sharpen the initial local spectral exclusion used in the large-disorder planar Anderson--Bernoulli multiscale analysis. A direct weighted Schur complement on collapsed low-potential clusters gives resolvent decay in every perfect box outside energy intervals of radius $C/V$, rather than a power $V^{-1+\theta}$. The finite local radius is sharp in order, already for a five-site star. Taking the first geometric scale of order $\log\log V$, the revised initial decay remains sufficient for Li's multiscale iteration, giving a large-disorder localization statement outside a disorder-dependent finite union of intervals of total length $V^{-1+o(1)}$. This does not prove localization at every energy or at arbitrary nonzero disorder, as asked by Ding and Smart.
+\end{abstract}
+
+\section{Source and result}
+Let $H=-\Delta+W$ on $\ell^2(\mathbb Z^2)$, with $W(x)\in\{0,V\}$ independently and equiprobably. Our norm $|x|$ is the lattice $\ell^\infty$ norm and the Laplacian uses the four nearest neighbors. The almost sure spectrum for $V>8$ is $[0,8]\cup[V,V+8]$. Ding and Smart~\cite{DS}, Problem 1.2, ask for Anderson localization throughout the spectrum at arbitrary fixed positive disorder. Their localization conclusion concerns exponential decay of polynomially bounded generalized eigenfunctions, stronger than merely identifying the spectral set.
+
+Li~\cite{Li}, Theorem 1.1, proves localization at large disorder outside finitely many fixed-center windows of radius $V^{-1/4}$ (and their reflected upper-band windows). The earlier internal partial draft for Q31 improved the radius to $V^{-1+\theta}$ for arbitrary fixed $\theta>0$ by crossing several high-potential barriers. Its direct boundary-resolvent estimate deteriorates at radius $C/V$: a local inverse can have norm proportional to $V$, and a barrier then supplies only a constant gain. We replace that boundary induction with a global weighted block inversion, and allow the finite list of exceptional centers to depend on $V$.
+
+For an odd integer $r$, let
+\[
+ \mathcal E_r=\bigcup_{S\subset Q_r(0),\, S\text{ connected}}
+          \operatorname{spec}((-\Delta)_S),
+\]
+where the restrictions are Dirichlet. Hence $\mathcal E_r\subset[0,8]$ and $|\mathcal E_r|\le r^2 2^{r^2}$.
+
+\begin{theorem}[Large-disorder refinement]
+There are numerical constants $A,K,V_0>0$ such that for every fixed $V\ge V_0$ there is an odd $r\asymp K\log\log V$ for which Anderson localization holds almost surely outside
+\[
+ \mathcal W_V=
+ \bigcup_{e\in\mathcal E_r}
+ \left([e-A/V,e+A/V]\ \cup\ [V+8-e-A/V,V+8-e+A/V]\right).
+\]
+In particular,
+\[
+ |\mathcal W_V|_{\rm Leb}\le 4A r^2 2^{r^2}/V
+ =V^{-1+o(1)}\qquad(V\to\infty).
+\]
+The centers are allowed to vary with $V$; there is no claim of a fixed finite list of centers at the radius $A/V$.
+\end{theorem}
+The proof gives a new deterministic finite-volume initialized estimate and then checks its use in the established large-disorder multiscale proof of Li. We give the parameter changes and the source locations explicitly.
+
+\section{A geometric observation for perfect boxes}
+Use Li's frame geometry: $r$-bits $Q_r(b)$, interior $\Omega_r(b)=Q_{(1-2\epsilon_0)r}(b)$, and frame $F_r(b)=Q_r(b)\setminus\Omega_r(b)$. A bit is admissible in Li Definition 2.4 if, in particular, a low-potential path in its frame starting on its inner outer-box boundary cannot reach a point at distance $\epsilon_0r/30$. A box $Q$ is perfect when every contained bit is admissible (Li Definition 2.18). Admissibility reads only the fixed potentials on the frames.
+
+Li's covering geometry, used explicitly at the start of the proof of Proposition 2.21, provides for every $x\in Q$ a contained bit $Q_r(b)$ with $x\in Q_r(b)$ and
+\[
+ \operatorname{dist}(x,Q\setminus Q_r(b))\ge\epsilon_0r/7.
+\]
+Consequently, in a perfect box, each connected low-potential component lies in a single contained $r$-bit, no matter how the interiors of all the bits are filled.
+
+Indeed, if a low path from $x$ exited the chosen bit, let $z$ be the last site inside the bit before its first exit. Then $z$ is a site of its inner outer-box boundary and $|z-x|\ge\epsilon_0r/7-1>\epsilon_0r/30$. Traversing the path backwards from $z$, stop upon first reaching distance at least $\epsilon_0r/30$. The intervening path is inside the frame: every point is at distance at most $\epsilon_0r/30+1$ from the boundary site $z$, while the frame thickness is $\epsilon_0r$ up to harmless lattice rounding. This is a forbidden low path in the frame. Thus a low component containing $x$ never leaves that bit. Its diameter is at most $r$.
+
+The cut modifications $H^{\mathcal R,t}$ of Li Definition 2.16 rescale certain edges on boundaries of $S_r(b)$ by a factor in $[0,1]$. By Li Lemma 2.8, the outer boundary of $S_r(b)$ is high, so none of these cut edges joins two low sites. In particular the low-low adjacency block is unchanged for every permitted cut choice and every $t\in[0,1]$.
+
+\section{Weighted Schur complement at radius $A/V$}
+\begin{lemma}[Uniform initialized estimate]
+Let $Q$ be an $r$-dyadic perfect box, with arbitrary interiors and any of the allowed cuts. Let $E\in[0,8]$ with
+\[
+ \Delta=\operatorname{dist}(E,\mathcal E_r)>A/V,
+ \qquad A=256\mathrm e^2.
+\]
+For all sufficiently large $V$, the inverse exists and satisfies
+\[
+ |(H^{\mathcal R,t}_Q-E)^{-1}(x,y)|\le
+ V\exp\!\left(-\frac{|x-y|}{r+1}\right)
+ \quad (x,y\in Q).
+\]
+\end{lemma}
+\begin{proof}
+Collapse each connected component of low sites to a zero-length component, and give every other nearest-neighbor edge length one (retain the original nearest-neighbor graph even if some hopping terms are cut). Denote the resulting shortest-path pseudometric by $d_*$. Each low component has spatial diameter at most $r$. A path with $k$ positive-cost edges has at most $k+1$ runs of zero-cost edges, each with displacement at most $r$, and each positive-cost edge has displacement one. Hence
+\[
+ |x-y|\le (r+1)(d_*(x,y)+1).
+\tag{1}
+\]
+For fixed $y$, conjugate by the diagonal weight $e^{d_*(x,y)}$. It is constant on low components and changes across any other edge by a factor between $e^{-1}$ and $e$.
+
+Split the conjugated matrix at energy $E$ into low and high site spaces:
+\[
+ \begin{pmatrix}L&B\\ C&D\end{pmatrix}.
+\]
+The low block $L$ is unchanged by conjugation and is the direct sum of Dirichlet $-\Delta$ on its low components minus $E$. Each such component is inside one $r$-bit, so $\|L^{-1}\|\le1/\Delta$. The weighted high block has diagonal $V+4-E$ and off-diagonal row and column absolute sums at most $4e$. Thus for $V\ge8+8e$ its inverse exists by a Neumann series and $\|D^{-1}\|\le2/V$. The two weighted cross couplings each have norm at most $4e$ by the row-and-column sum bound. Consequently
+\[
+ \|BD^{-1}C\|\le32e^2/V,\qquad
+ \|L^{-1}BD^{-1}C\|<1/8.
+\]
+The low Schur complement $S=L-BD^{-1}C$ has $\|S^{-1}\|\le2/\Delta\le2V/A$. The exact block triangular factorization yields
+\[
+ \left\|\begin{pmatrix}L&B\\ C&D\end{pmatrix}^{-1}\right\|
+ \le (1+8e/V)^2\max(2V/A,2/V)\le 8V/A
+\]
+for $V\ge\max(8+8e,\sqrt A)$, using the norm of each triangular factor bounded by one plus the norm of its off-diagonal block. This establishes invertibility as well as the estimate; no prior assumption that the global resolvent exists is needed. Empty low or high spaces obey the corresponding simpler diagonal-block bound. Undoing conjugation at $(x,y)$, where the weight at $y$ equals one, and applying (1) gives
+\[
+ |G(x,y)|\le(8V/A)e^{-d_*(x,y)}
+ \le(8e/A)V e^{-|x-y|/(r+1)}
+ \le V e^{-|x-y|/(r+1)}.
+\]
+All bounds apply uniformly over the permitted cuts and interior assignments.
+\end{proof}
+
+The identical unweighted argument for an arbitrary connected set $S\subset Q_r(b)$ gives
+\[
+ \operatorname{dist}(E,\operatorname{spec}(H_S))\ge A/(8V).
+\tag{2}
+\]
+There is no need for a frame or perfect-box assumption here: each low component inside $S$ is already a connected subset of the bit. This supplies the small-domain spectral avoidance needed for the cutting proof of the Wegner estimate.
+
+\section{Sharp order of the local spectral exclusion}
+Consider the five-site plus shape comprising a central site and its four neighbors. Let the center be low and the four leaves high, with Dirichlet restriction. Its Hamiltonian on equal-leaf vectors has the eigenvalue
+\[
+ E_-(V)=4-d,\qquad d=\frac{\sqrt{V^2+16}-V}{2}.
+\]
+The corresponding eigenvector has center value 1 and all leaf values $d/4$, because $d(V+d)=4$. For $V\ge4$,
+\[
+ \frac{2}{V}\le d\le\frac4V.
+\]
+Indeed $d>0$, $d^2+Vd=4$, which gives $d\le4/V\le1\le V$, and hence $4\le2Vd$. For every fixed bit size $r$ containing this star, $4\in\mathcal E_r$ from the isolated central site, and for all sufficiently large $V$ the nearest member of the finite distinct set $\mathcal E_r$ to $E_-(V)$ is $4$. Thus any proposed uniform nonresonance condition for all connected $S\subset Q_r$ which excludes only $o(V^{-1})$-radius intervals about the unperturbed centers fails: this actual eigenvalue would lie outside them. This is an exact finite-domain example, not a counterexample to Anderson localization.
+
+\section{Passing the initialized estimate through Li's multiscale argument}
+We verify the changes to the established proof rather than assume that its original decay parameter is independent of our first bound. Fix the small parameters of Li Theorem 4.7, taking $0<\delta<\epsilon$ with its additional stated inequalities, and fix $\kappa<1/2$ as there. All absolute constants in these choices are independent of $V$. Let $c_1>0$ be the admissibility exponent of Li Proposition 2.6, and choose
+\[
+ r=\text{an odd integer in }[K\log\log V,K\log\log V+2],
+ \qquad \gamma_1=\frac{1}{(r+1)\log V}.
+\]
+Choose $K$ sufficiently large depending on $c_1,\epsilon,\delta$. For all large $V$, this satisfies Li's condition $V>\exp(r^2)$ and every fixed lower bound on $r$. Choose the same initial $r$-dyadic scale $L_1\asymp\exp(c_1\delta r/2)$ as Li; retain his subsequent scale sequence $L_{k+1}\in[\tfrac12L_k^{1/(1-6\epsilon)},L_k^{1/(1-6\epsilon)}]$, densities and frozen-set construction. In particular
+\[
+ L_1^{-\delta}=O((\log V)^{-c_1\delta^2 K/2})
+ =o(\gamma_1).
+\tag{3}
+\]
+The sum of all $L_j^{-\delta}$ is at most $2L_1^{-\delta}$ for large $V$, by the superlinear scale growth. For the new decay sequence $\gamma_k=\gamma_1-\sum_{j<k}L_j^{-\delta}$ it follows that
+\[
+ \gamma_k\ge\gamma_1/2\gg L_j^{-\delta}\quad\text{for every }k,j\ge1.
+\tag{4}
+\]
+This is the change enabling the radius $A/V$: the decay exponent need not be independent of $V$ because the first geometric scale is allowed to grow slowly.
+
+The precise modifications to the proof of Li Theorem 4.7 are as follows.
+
+\begin{enumerate}
+\item \textbf{Initial scale.} Replace Proposition 2.21 by the weighted Schur-complement lemma. It gives $|G(x,y)|\le V^{1-\gamma_1|x-y|}$ and works for all choices of interior potentials and permitted cuts with fixed perfect frames. Proposition 2.19 is unchanged. A perfect box therefore satisfies the original good-box definition with decay $\gamma_1$ (and hence with any smaller $\gamma_j$), including its allowed prefactor $V^{L_j^{1-\epsilon}}$. The original base range $L_j\le\exp(c_1r)$ and its probability $1-L_j^{-6}$ are unchanged.
+\item \textbf{Conditional Wegner estimate (Proposition 3.18).} The exclusion condition $E\notin J_r^V$ is invoked in its proof at (3.18) to ensure that the isolated cut blocks $H_{S_r(b)}$ have no eigenvalues in $[E-V^{-R_4},E+V^{-R_4}]$. Our (2) ensures this under $\operatorname{dist}(E,\mathcal E_r)>A/V$, because $R_4\ge1$ and $A/8>1$. The equality of spectral counts and crossing/noncrossing site definitions therefore hold exactly as in that proof. All other hypotheses, including the eigenfunction mass estimates, regularity of the frozen sets, and the unique-continuation and Sperner arguments, are unchanged. They do not use the size of the exceptional intervals elsewhere.
+\item \textbf{Gluing.} Li Lemma 4.2 assumes a decay parameter $1\ge m\ge2R_5^{-\delta}$ on the smaller boxes. For the scale choices in Claim 4.12 this is met by $m=\gamma_{k-1}$ and (4). The lemma reduces $m$ by $R_5^{-\delta}$, precisely the retained recurrence for $\gamma_k$.
+\item \textbf{Wegner-input eigenfunction estimate.} In the proof of Claim 4.10, the source uses $\gamma_{k-j}\ge1/(10r)$ to bound
+\[
+ 4L_{k-j} V^{L_{k-j}^{1-\epsilon}-\gamma_{k-j}L_{k-j}/8}
+ \le V^{-cL_{k-j}^{1-\delta}}.
+\]
+By (4), for all large $V$ one has $\gamma_{k-j}\ge C L_{k-j}^{-\delta}$ with an arbitrarily large fixed $C$. Since $\epsilon>\delta$, this gives exactly the required displayed inequality (absorbing the prefactor). In particular it gives the same defect mass/localization estimates used to invoke Proposition 3.18. The energy-continuity step in Lemma 4.5 is also unchanged: its factor $\gamma_{k-j}\log V$ is at least a constant multiple of $1/(r+1)$, and the separation of the large scale powers absorbs this factor. These are the uses of a lower bound on the decay rate in that proof.
+\end{enumerate}
+
+Thus the induction yields the same probability bounds for good boxes at every scale with decay bounded below by the fixed positive $\gamma_1/2$ for the specified $V$. The same standard multiscale-to-localization argument invoked after Li Theorem 4.7 (and in the proof of his Theorem 1.1 from Theorem 1.4) applies: at fixed disorder there is a positive uniform-in-scale decay rate and the same bad-box probability bounds, for energies in the open complement of the exceptional intervals. No uniformity in all $V$ of the decay constant is needed for the asserted almost-sure localization at each fixed $V$. The spectral reflection $W\mapsto V-W$, $u(x)\mapsto(-1)^{x_1+x_2}u(x)$ gives the upper band with energy map $E\mapsto V+8-E$. The cardinality estimate on $\mathcal E_r$ then proves the total-length assertion.
+
+\section{Scope, limitations, and verification}
+Unlike the earlier fixed-center $V^{-1+\theta}$ result, this refinement uses $r=r(V)$; the exceptional centers depend on the disorder. In particular $4$ remains an excluded center for every $V$, and the result neither covers all energies nor weak disorder. It is a written strengthening of the large-disorder analysis, relying on the established analytic and multiscale inputs explicitly identified above. The weighted collapse argument is deterministic and covers all interior assignments and admissible cuts simultaneously.
+
+The recent OpenAI preprint~\cite{OA} asserts pure point spectrum for the continuous uniform distribution at every positive disorder, relies on rank-one spectral averaging with respect to that continuous site law in its final spectral step, and does not assert exponential decay. The new edge-localization theorem of Li, Liu, and Zhang~\cite{LLZ} extends spectral-edge localization to every lattice dimension. Neither provides the full planar two-point-law conclusion.
+
+The companion \texttt{SmartQ31Star.lean} verifies the exact real algebra for the five-site star, its sharp order-$V^{-1}$ gap, and the Schur margin inequality, with strict Lean 4.29.0-rc4 compilation and standard axioms only. The finite operator and infinite-volume multiscale steps are written arguments, not end-to-end Lean proofs. Historical priority of this radius/total-length refinement is not independently established. This is partial progress toward Ding--Smart Problem 1.2.
+
+\begin{thebibliography}{9}
+\bibitem{DS} J. Ding and C. K. Smart, Localization near the edge for the Anderson Bernoulli model on the two dimensional lattice, Invent. Math. 219 (2020), 467--506, Problem 1.2. \url{https://arxiv.org/pdf/1809.09041}.
+\bibitem{Li} L. Li, Anderson--Bernoulli localization at large disorder on the 2D lattice, arXiv:2002.11580, Theorem 1.1 and Sections 2--4. \url{https://arxiv.org/pdf/2002.11580}.
+\bibitem{OA} OpenAI, Pure-point spectrum for the two-dimensional Anderson model at every positive disorder, 23 September 2026. \href{https://github.com/openai/math/tree/main/preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026}{Online preprint.}
+\bibitem{LLZ} L. Li, S. Liu, and L. Zhang, Localization near the edge for the lattice Anderson--Bernoulli model on general dimension, arXiv:2609.30209. \url{https://arxiv.org/abs/2609.30209}.
+\end{thebibliography}
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

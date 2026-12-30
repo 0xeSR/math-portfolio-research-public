@@ -1,0 +1,66 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=22mm]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}\newcommand{\Prob}{\mathbb P}\newcommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\title{Gaussian-smoothed relative singular-value gaps of rectangular matrices}
+\author{Sai Suhas Rangineeni}\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We bound small relative singular-value gaps in arbitrary real rectangular matrices perturbed by independent Gaussian entries. For centers of Frobenius norm at most one and noise standard deviation $0<\sigma\le1$, we obtain $72171n^7/(\sigma\sqrt{x})$ for gap threshold $1/x$, $x>1$. The printed unrestricted-noise statement of Spielman and Teng's Conjecture 24 fails by a scaling obstruction. Replacing $\sigma^{-1}$ by $\max(1,\sigma)/\sigma$ yields a valid all-scale correction.
+\end{abstract}
+\section{Statement and scope}
+Let $M\in\R^{m\times n}$, $1\le m\le n$, $\norm M_F\le1$, and $B=M+\sigma G$ with independent standard real Gaussian entries in $G$. Write $s_1\ge\cdots\ge s_m>0$ for the singular values, positive almost surely, now verified under the actual shifted rectangular Gaussian product law. Set $D=m+n+1$. The following bound covers Conjecture 24 of \cite{st} in the intended small-noise regime. It includes repeated positive singular values at distinct spectral indices.
+\begin{thm}\label{thm}
+For $x>1$, $\sigma>0$,
+\[
+ \Prob\left\{\exists i<j:\frac{s_i-s_j}{s_j}\le\frac1x\right\}
+ \le \frac{33D^7\max(1,\sigma)}{\sigma\sqrt{x}}.
+\]
+For $0<\sigma\le1$ the bound is at most $72171n^7/(\sigma\sqrt{x})$.
+\end{thm}
+\section{Actual sorted spectrum and full rank}
+The full $m n$ Gaussian entry product is grouped into the independent product of its $m$ Euclidean row laws. At every stage $k<m\le n$, $k$ linearly independent rows span a proper subspace; choose a unit normal to this span. Its scalar Gaussian coordinate is nondegenerate and has zero probability of being exactly zero, so a fresh independent Gaussian row avoids the span almost surely. Induction using the product Fubini law proves independence of all centered rows. Translation by an arbitrary deterministic matrix preserves Gaussian null sets by the exact positive density ratio. Thus the actual shifted rows are independent almost surely for every $\sigma>0$; their Gram determinant is nonzero, and the positive semidefinite Gram eigenvalues are all positive. This full-rank statement is verified on the literal entrywise Gaussian law.
+
+For the sorted spectrum, the Hermitian eigenvalues $\lambda_i$ in the native descending order are antitone. The actual singular values are their square roots. An explicit index equivalence links these sorted Gram eigenvalues to the arbitrary Gram eigenbasis indices used in the dilation proof. If $i<j$, then $s_i\ge s_j>0$; multiplying the asserted relative ratio by the positive denominator yields exactly the checked all-pairs gap event at these two distinct spectral indices. Adjacent indices are a special case. The null rank-deficient set can be removed from the ratio event without changing its measure. Therefore the order and denominator in the actual source are not merely informal conventions.
+\section{Dilation and scalar fibers}
+Consider the padded symmetric dilation
+\[
+ {\cal H}(B)=\begin{pmatrix}0&B&0\\B^\top&0&0\\0&0&0\end{pmatrix}.
+\]
+A positive singular value $s$ with unit left and right singular vectors $u,v$ gives the unit eigenvector $(u,v,0)/\sqrt2$ at $s$. Distinct orthogonal Gram eigenvectors yield orthogonal dilation vectors, also for repeated positive eigenvalues. Every such dilation vector has at least one left coordinate $i$ and one right coordinate $j$ of absolute magnitude at least $\eta=1/(2D)$.
+\begin{lem}
+If a symmetric matrix $H$ has two orthogonal unit eigenvectors with eigenvalues at distance at most $\epsilon$, the principal minor deleting $i$ has an eigenvalue within $\epsilon$ of the first eigenvalue.
+\end{lem}
+\begin{proof}
+Choose a unit vector in their two-dimensional span with zero $i$th coordinate. Its residual norm at the first eigenvalue is at most $\epsilon$. Deletion preserves the norm and does not increase the residual. Expansion in a minor eigenbasis gives the conclusion.
+\end{proof}
+Condition on all entries of $B$ except the scalar $t$ joining the selected coordinates. Varying $t$ changes the dilation along $E_{ij}+E_{ji}$; the minor deleting $i$ is fixed. Orient the first witness eigenvector to have its $i$th coordinate at least $\eta$ and fix the sign sector of its $j$th coordinate. Fix also a minor eigenvalue $\nu$. Let $t,t'$ be two admissible scalar values with respective unit eigenvectors $z,z'$ in this sector and eigenvalues $\lambda,\lambda'$ within $\epsilon$ of $\nu$. Symmetry yields
+\[
+ (t-t')(z_i z'_j+z_j z'_i)=(\lambda-\lambda')\langle z,z'\rangle .
+\]
+The left coefficient has magnitude at least $2\eta^2$ because its summands have the same sign. The right side has magnitude at most $2\epsilon$. Thus each admissible scalar fiber has diameter at most $\epsilon/\eta^2$, and the probability in that fiber is bounded by $2\epsilon/(\sigma\eta^2)$ using the scalar Gaussian density bound $1/\sigma$. Nonempty fibers lie in intervals of twice their diameter; the witness event is measurable by projection of a closed set with witness variables restricted to compact balls and taking a countable exhaustion. Union over at most $D-1$ minor eigenvalues and $2D^2$ oriented coordinate pairs bounds the absolute gap event by
+\begin{equation}\label{abs}
+ \frac{4D^3\epsilon}{\sigma\eta^2}=\frac{16D^5\epsilon}{\sigma}.
+\end{equation}
+\section{Relative gaps}
+Set $R=\max(1,\sigma)$, $r=\sqrt x$. The event where some entry of $\sigma G$ has magnitude at least $Rr$ has probability at most $mn\sigma^2/(R^2r^2)\le D^2/r^2$. Otherwise every entry of $B$ is bounded in magnitude by $1+Rr\le2Rr$. The positive dilation eigenvalues are then bounded by $2D^2Rr$ (a coarse matrix norm estimate). Relative gaps at most $1/x$ imply absolute gaps at most $\epsilon=2D^2R/r$. By \eqref{abs}, the resulting probability is at most $32D^7R/(\sigma r)$. Adding the complementary event and using $D\ge1$, $r>1$, $R\ge\sigma$ gives Theorem~\ref{thm}. When $\sigma\le1$, $D\le3n$ yields $33\cdot3^7=72171$.
+\section{Failure of the literal all-noise bound}
+\begin{thm}
+There exist no positive constants $c,k_1,k_2,k_3$ as in printed C24 uniformly over all $\sigma>0$.
+\end{thm}
+\begin{proof}
+Fix $m=n=2$, $M=0$, and $x=2$. The entrywise box of radius $\sigma/100$ around $\sigma I_2$ has positive probability $p$ independent of $\sigma$, by Gaussian scaling. On the box every entry of $BB^\top-\sigma^2I_2$ has magnitude at most $\sigma^2/40$. Its eigenvalue magnitudes are at most $4\sigma^2/40$. Therefore both singular values lie in $[0.9\sigma,1.1\sigma]$ and their relative gap is less than $1/2$. The conjectured right side for these fixed dimensions and threshold tends to zero as $\sigma\to+\infty$, contradicting the positive probability $p$.
+\end{proof}
+\section{Prior work and interpretation}
+Meyer, Musco and Musco \cite{mmm} use Minami's diagonal-perturbation bound for real symmetric or PSD matrices; their discussion after Lemma 12 leaves the analogous direct singular-value result as a future direction. Their perturbation law differs from arbitrary real rectangular means with independent Gaussian noise. Multiplicatively deformed sample covariance models \cite{sc} and singular-subspace diffusion estimates \cite{lm} have different premises. Standard dilation and spectral averaging methods are not new here. This is a historical portfolio reconstruction; the unrestricted-noise scaling obstruction is not a separate question count. Negative literature searches are not proofs of priority.
+\paragraph{Machine-checked scope.} The recovered inherited sources and new independently checked bridges establish the actual arbitrary-center full-rank law, sorted Gram spectrum, exact adjacent relative gap with its true denominator, all-scale corrected probability estimate, and a direct contradiction of the literal no-cap conjecture at sorted adjacent indices. The four new modules contain the all-noise scale-dependent cutoff, full iid row-rank law, and sorted source endpoints. This is a reconstruction after loss of the previous workspace, not byte-identical to the earlier complete package. Historical source modules and all direct standard-axiom replay logs are supplied. The all-pairs event is stronger than the adjacent source event.
+\paragraph{Disclosure.} AI assisted mathematical research, Lean formalization, literature checks and manuscript drafting for the named author. The manuscript has not been submitted or peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{st} D. A. Spielman and S.-H. Teng, Smoothed analysis of algorithms and heuristics: progress and open questions, in \emph{Foundations of Computational Mathematics, Santander 2005}, Cambridge University Press, 2006, pp. 274--342. \href{https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf\#page=57}{Author PDF, Conjecture 24, p.57}.
+\bibitem{mmm} R. Meyer, C. Musco and C. Musco, On the unreasonable effectiveness of single vector Krylov methods, SODA 2024. \href{https://arxiv.org/html/2305.02535v3\#S5}{arXiv:2305.02535v3, Sect. 5}.
+\bibitem{sc} Gaps between singular values of sample covariance matrices, \href{https://arxiv.org/abs/2502.15002}{arXiv:2502.15002}, 2025.
+\bibitem{lm} Lai and Mangoubi, Singular subspace perturbation bounds via rectangular random matrix diffusions, ICLR 2025. \href{https://arxiv.org/abs/2406.02502}{arXiv:2406.02502}.
+\end{thebibliography}
+\end{document}

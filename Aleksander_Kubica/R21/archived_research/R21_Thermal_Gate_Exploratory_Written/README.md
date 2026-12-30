@@ -1,0 +1,1 @@
+Exploratory static detailed balance gate obstruction in specified reversible encoding/full-rank Gibbs reference model. Root written argument; independent audit and priority pending. Not native 3D passive memory/initialization/FT resolution. No Lean or rating; R72 cross-reference.

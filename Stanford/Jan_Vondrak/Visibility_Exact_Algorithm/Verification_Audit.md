@@ -1,0 +1,7 @@
+# Portfolio intake audit — 29 December 2026
+
+Original supplied archive SHA-256 db4e827923b5f9f9880b86edc4c2f534d5b9a286c1a86b4061a8a728bcd8b62c. All supplied SHA256SUMS verified; endpoint SHA-256 74c326290d5505c6c0aef1544488680599aac5646c3e34629c2c2874242c48a1 matches the supplied independent audit. The nine-module trust-zero receipt reports only standard Lean axioms. The pinned 4.19/Mathlib toolchain is unavailable on the intake computer; no fresh Lean replay is claimed.
+
+The author-hosted original GD 1999 paper, p. 337, confirms Conjecture 3 asks for a terminating exact algorithm for even-sided regular polygons with every pair intersection retaining all sides. The concrete real geometric maximum, finite search, field-parametric decision procedure and extension correctness, and algebraicity of the coefficient generator are represented in the Lean endpoints. Standard real algebraic field representation and root-isolation implementation are established mathematics described in the written argument; the external SymPy code is not itself Lean verified. No numerical clique maximum or efficiency claim, and no claim that classical elimination or algebraic-number arithmetic is novel.
+
+The supplied Python reference was inspected, and k=4 exact normal and size-two feasibility examples reran successfully. The manuscript was typeset with author metadata, abstract, clickable references and generic AI disclosure; mathematics and Lean source unchanged.

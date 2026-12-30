@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The Annular Determinant and Its Catalan Increment},
+pdfsubject={Kenyon research questions, no. 247}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{The Annular Determinant\\and Its Catalan Increment}\\[0.4em]
+\large Kenyon research questions, no. 247}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The determinant in size $2m$ is the prescribed power of $1-\zeta$ by Kenyon and Wilson's later Theorem~A.5. Its order at one obeys a recurrence with Catalan increments.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kenyon and Wilson (see the cited sources within the main text). The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Prove the displayed power of 1$-$$\zeta$ formula for the determinant of the annular matrix~\cite{QuestionSource}.
+
+Taking the ratio of consecutive central binomial coefficients gives the recurrence directly. Iterating gives a positive integer sum for the order of vanishing and identifies its asymptotic scale.
+
+\section{A recurrence for the determinant exponent}
+
+\href{https://arxiv.org/pdf/1107.3377v2\#page=42}{Theorem A.5 of the later paper} proves \href{https://arxiv.org/pdf/1107.3377v1\#page=29}{Conjecture 6.2}. For $n=2m$ the power of $1-\zeta$ is
+\[
+e_m=4^{m-1}-\tfrac12\binom{2m}{m}.
+\]
+The exponent vanishes at $m=1$ and is positive thereafter.
+
+\textbf{Increment.} The central binomial ratio is $4-2/(m+1)$. Substitution gives
+\[
+e_{m+1}=4 e_m + \frac1{m+1}\binom{2m}{m}.
+\]
+In particular the excess over quadrupling is precisely a Catalan number. The ratios $e_m/4^{m-1}$ increase strictly to one, by the central binomial asymptotic. Evaluating two nonsingular determinants needs only the ratio of the two linear factors raised to $e_m$.
+
+Lean checks the growth comparison and the determinant quotient. The determinant theorem itself comes from Kenyon and Wilson.
+
+
+\section{Order of vanishing}
+For $m\ge2$ the exact order of vanishing at $\zeta=1$ is $e_m$. In particular, for any fixed $a,b$ with $a,b\ne1$, the ratio of the corresponding determinants is $((1-a)/(1-b))^{e_m}$. From the Catalan recurrence one also obtains
+\[
+   e_m=\sum_{j=1}^{m-1}4^{m-1-j}\frac1{j+1}\binom{2j}{j}.
+\]
+This follows by starting with $e_1=0$ and substituting the recurrence successively. In particular the order is an integer even without appealing to the original expression with a factor of one half.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{AddedTheorems.binomialStep} and \texttt{AddedTheorems.detRatio} check growth and determinant ratios. The exact determinant is the literature theorem.\par}
+
+The accompanying \texttt{Kenyon247.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1107.3377v1\#page=29}{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on $\mathbb{Z}$$^{2}$, Version 1, Conjecture 6.2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

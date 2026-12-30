@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Curvature and the probability of a cycle in a surface network},
+pdfsubject={Kenyon research questions, no. 72}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Curvature and the probability\\of a cycle in a surface network}\\[0.4em]
+\large Kenyon research questions, no. 72}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For the Levi-Civita forest law conditioned to have one cycle, we compare the exact connection weights with squared holonomy. A bound on the lifted rotation yields a sharp total variation estimate in terms of the allowed weight ratios.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Probabilistic effects of natural geometric connections~\cite{QuestionSource}.
+
+The local rotation gives the weight $2-2\cos\theta$ in the connection determinant of \cite{K,KK}. Keeping the lift matters for the quadratic approximation. The comparison below gives a curvature-dependent probability bound and a squared-area law on constant-curvature disks.
+
+\section{Small rotations}
+We consider a probabilistic consequence of the determinant formulas in \cite{K}. First take a finite graph and the Levi-Civita forest law of \cite{KK} conditioned to have one cycle. If $w$ is the product of conductances and $\theta$ is the specified real rotation on a unicycle, the two masses before normalization are $w(2-2\cos\theta)$ and $w\theta^2$. The second uses an actual lift of the rotation. Assume a positive total squared weight. For $|\theta|\le u<\sqrt{12}$ one has
+\[
+       (1-u^2/12)\theta^2\le 2-2\cos\theta\le \theta^2 .
+\]
+Indeed apply $x-x^3/6\le\sin x\le x$ at $x=|\theta|/2$ and square the nonnegative bounds. The cubic estimate follows by integrating $\cos x\ge1-x^2/2$. Zero angles have zero mass in both laws.
+
+The one-cycle comparison bounds each tilted weight between $s^2$ and $1$ times its reference weight, for $s=\sqrt{1-u^2/12}>0$ when all rotation magnitudes are at most $u<\sqrt{12}$. For any such pair of finite laws the total variation bound improves to
+\[
+\frac{1-s}{1+s}=\frac{u^2}{12(1+s)^2}.
+\]
+In particular the leading constant at small rotation is $1/48$.
+
+Write $a,b$ for the reference masses on an event and its complement, $c,d$ for the corresponding tilted masses. The event probabilities $x=a/(a+b)$ and $y=c/(c+d)$ satisfy $s^2y(1-x)\le x(1-y)$ because $c\le a$ and $d\ge s^2 b$. Put $H=x+s^2(1-x)$. Then $yH\le x$ and
+\[
+((1+s)x+1-s)H-(1+s)x=(1-s)((1+s)x-s)^2.
+\]
+Divide by $(1+s)H$ and repeat on the complement. The masses $(a,b,c,d)=(s,1,s,s^2)$ attain the bound, proving optimality given the interval alone. No assertion of exact attainability on embedded graphs is needed. Lean checks both directions, including events with zero mass, and the equality example.
+
+
+\section{Sharp small-curvature comparison on the entire principal interval}
+For $0<u<2\pi$ we may use $s=\sin(u/2)/(u/2)$ in the same total variation bound. Indeed $\sin x/x$ decreases on $(0,\pi)$, since $\sin x-x\cos x$ starts at zero and has positive derivative $x\sin x$. Thus $\theta^{-2}(2-2\cos\theta)$ lies between $s^2$ and one. This extends the range of the comparison. For a contractible simple geodesic cycle bounding a disk, parallel transport gives the integral of Gaussian curvature over that disk modulo $2\pi$. Use the integral itself as lift. At constant curvature $\kappa$ the quadratic model weights the enclosed area squared, because the common factor $\kappa^2$ cancels upon normalization when $\kappa\ne0$. At zero curvature interpret the assertion by a limit if the area-weighted model has positive total weight.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Holonomy72.curvature} verifies the small-angle comparison. \texttt{SharpTilt.pairBound} and \texttt{SharpTilt.extreme} give the normalized event bound and its extremizer. The relation to integrated curvature is the geometric parallel transport formula.\par}
+
+The accompanying \texttt{Kenyon072.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028}{\emph{Spanning forests and the vector bundle Laplacian}}.
+\bibitem{KK} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974}{\emph{Random curves on surfaces induced from the Laplacian determinant}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028v3\#page=35}{Spanning forests and the vector bundle Laplacian, \S{}14, item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Parametrizing Grassmannian Pairs with Common Plucker Signs},
+pdfsubject={Kenyon research questions, no. 212}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Parametrizing Grassmannian\\Pairs with Common Plucker Signs}\\[0.4em]
+\large Kenyon research questions, no. 212}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Two ordered-root constructions parametrize the full-support pairs with equal Pl\"ucker signs. A finite sign-invariant cell decomposition gives charts in the presence of common vanishing minors.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Give an explicit parametrization of pairs of Grassmannian points with matching Plücker signs that produce pure 2-determinantal laws~\cite{QuestionSource}.
+
+Normalize a common basis in the two row representatives. Along a ray from a generic point the signs can change only at ordered real roots. The full construction includes all intervals where the prescribed signs return. The cell version uses a common pivot and includes equality sections.
+
+\section{Orientation and probability}
+Choose oriented rank-$r$ row representatives $U,V$ on $n$ labels. Write $p_I,q_I$ for corresponding Pl\"ucker coordinates with increasing column order and suppose their signs agree, including the zeros. Then
+\[
+     \det(UV^\top)=\sum_{|I|=r}p_I q_I>0
+\]
+by Cauchy--Binet and full rank. In particular
+\[
+   \frac{\det(U\operatorname{diag}(t_1,\ldots,t_n)V^\top)}
+        {\det(UV^\top)}
+   =\sum_{|I|=r} \frac{p_I q_I}{\det(UV^\top)}\prod_{i\in I}t_i
+\]
+is the generating polynomial of the basis law in \cite{K}. A common pivot can be made the first block by the same permutation in both matrices. Taking the block to the identity in each divides the minors by the respective pivot determinants. These have equal signs, so all sign comparisons and normalized probabilities are preserved. In these coordinates the tests are signs of corresponding square subminors of the remaining blocks, since the identity block supplies only fixed signs.
+
+\section{The parameter set}
+
+For the generic pairs in \href{https://arxiv.org/pdf/2501.18349v2\#page=20}{\S{}6.2}, use the common chart $(I,A),(I,B)$. Start at a fixed Cauchy matrix $A_0$ with entries $1/(i+j)$ for positive row and column indices. Every square minor is nonzero by the Cauchy determinant.
+
+Choose a direction $D$ of sup norm one. All minors along $A_0+sD$ are univariate polynomials nonzero at zero. Sort their positive real roots. Choose $s$ inside any complementary interval, also allowing the center separately. This covers every generic $A$. Repeat from $A$ to obtain $B$, retaining exactly those intervals on which all the signs equal the starting signs. Retain intervals across later recrossings as well. Parameterize finite intervals by affine interpolation and infinite ones by $l+u/(1-u)$, $0<u<1$. Normalized products of corresponding minors give the probabilities.
+
+\textbf{Shared zeros.} Use the lexicographically first common nonzero pivot. Take a sign-invariant cylindrical algebraic decomposition for the two lists of minors. Keep cells of matching signs with this pivot. At each lift a section takes the specified ordered root and a sector uses the same interval maps. This gives a finite, potentially large, algebraic atlas.
+
+Lean checks interpolation, coverage and probability normalization. The decomposition theorem is external.
+
+
+In the ray construction one can also recover the parameters from any noncentral target. Its displacement from the center of the ray determines its sup norm and its direction, and the sorted root list identifies the unique complementary interval containing that norm. Endpoints of intervals are excluded only in the full-support chart. For the more general cell construction, sign invariance is applied to both families in the same decomposition, so independent changes of pivot cannot lose a common sign condition. The cases of rank zero and full rank each give a single law.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{SignCharts.interpolate}, \texttt{SignCharts.coverage} and \texttt{SignCharts.unbounded} verify the interval maps. \texttt{SignCharts.normalized} checks the probability sum. The common charts and use of cylindrical algebraic decomposition are in the written proof.\par}
+
+The accompanying \texttt{Kenyon212.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/2501.18349v2\#page=20}{\emph{Multideterminantal measures}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2501.18349v2\#page=20}{Multideterminantal measures, \S{}6.2, discussion after equation (11)}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

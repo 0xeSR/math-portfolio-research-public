@@ -1,0 +1,63 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exponential partial-pivot growth under symmetric zero-preserving Gaussian perturbations}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sankar, Spielman and Teng ask whether symmetric matrices can retain large Gaussian-elimination growth factors under zero-preserving perturbations and partial pivoting. We give an explicit normalized family of dimension $2N$ with inverse-polynomial noise whose partial-pivoting growth is at least $\frac13(4/3)^{N-1}$ with probability at least $3/4$. Every diagonal is perturbed independently, and every structurally nonzero off-diagonal pair receives exactly one independent Gaussian perturbation.
+\end{abstract}
+\section{The source question}
+The zero-preserving model in \cite[\S6]{sst} perturbs all diagonal entries and the nonzero off-diagonal entries of a symmetric matrix, preserving symmetry. Section~7.3 asks whether large growth persists under partial pivoting; a later version also asks about complete pivoting. We answer the partial-pivoting question alone. The construction combines the paper's own symmetric block embedding with its nonsymmetric lower-triangular growth example (both in \S7.2), using structural zeros to preserve pivot order even after diagonal noise.
+\begin{theorem}\label{t}
+For every integer $N\ge2$ there is a real symmetric $2N\times2N$ matrix $A_0$ with $\|A_0\|_2\le1$ such that, under the symmetric zero-preserving Gaussian perturbation of standard deviation $\sigma=1/(64N^2)$, partial pivoting encounters a nonzero pivot entry with magnitude relative to the input maximum at least
+\[
+ \frac{1}{3}\left(\frac43\right)^{N-1}
+\]
+with probability at least $3/4$, for any tie-breaking policy. In particular the usual upper-factor entry growth is exponentially large.
+\end{theorem}
+\section{Construction and probability}
+Index $B\in\mathbf R^{N\times N}$ from $0$ to $N-1$. Its last column is all ones. In the preceding columns use diagonal entries $2$, entries $-1$ strictly below the diagonal, and zeros above it. Define
+\[
+ H=\begin{pmatrix}0&B^\top\\ B&0\end{pmatrix},\qquad A_0=H/(4N).
+\]
+The Frobenius norm of $A_0$ is at most one, since all $4N^2$ entries have magnitude at most $2/(4N)$. Let $g$ collect $N^2+2N$ independent standard Gaussian coordinates for the cross-block entries and all diagonal entries. Ignore the coordinates of structural cross-block zeros and use the same coordinate for both members of each nonzero mirrored pair. Let $E(g)$ denote this symmetric noise matrix. The perturbed matrix is
+\[
+ A=A_0+\sigma E(g)=\frac{1}{4N}\left(H+\frac{E(g)}{16N}\right).
+\]
+Call $g$ good when $\|g\|_2\le4N$. Its squared norm has expectation $N^2+2N\le3N^2$, so Markov's inequality gives probability at least $13/16>3/4$. On this event every raw perturbation (inside the parentheses) has magnitude at most $1/4$. The input entry maximum in this raw scale is at most $9/4$.
+\section{Forced pivots and exponential growth}
+We work in raw scale, since multiplying the input by a positive common scalar leaves pivot comparisons and elimination multipliers unchanged. Keep original row labels and delete the selected label from the active set after each pivot. Initially the first $N$ columns in the bottom block have the pattern of $B$ with perturbations; the corresponding top block has only diagonal noise.
+   
+For column $k$, $0\le k<N-1$, the bottom row with label $k$ has entry in $[7/4,9/4]$, while every other active bottom row has magnitude at most $5/4$ and every top row at most $1/4$. These entries are exactly unchanged by all earlier eliminations: every earlier selected row has a structural zero in column $k$. Thus bottom row $k$ is the unique partial pivot. For any active bottom row $i>k$, its elimination multiplier is negative and at most $-1/3$, as its entry is at most $-3/4$ and the pivot entry is at most $9/4$.
+
+Let $v_i^{(k)}$ be the last left-block column entry of active bottom row $i$ at the beginning of step $k$. Initially it is at least $3/4$ for every $i$. For $i>k$ the Schur update gives
+\[
+ v_i^{(k+1)}\ge v_i^{(k)}+\tfrac13 v_k^{(k)}.
+\]
+Induction yields $v_i^{(k)}\ge(3/4)(4/3)^k$ for every remaining bottom row. At $k=N-1$ any maximizing active row, including any allowed tie, therefore has absolute pivot magnitude at least $(3/4)(4/3)^{N-1}$. Dividing by the raw input maximum $9/4$ proves the asserted bound.
+
+\section{Full-rank probability and successful completion}
+Fix all cross-block Gaussian entries $p$; the remaining diagonal coordinates $d$ are independent standard Gaussians. The actual normalized matrix has the form $A=\sigma(C(p)+\operatorname{diag}d)$ with $\sigma>0$ and deterministic $C(p)$. For an arbitrary real square $k\times k$ matrix $C$ and $\delta>0$, the diagonal-perturbation estimate
+\[
+  \Pr\bigl(|\det(C+\operatorname{diag}d)|<\delta^k\bigr)\le 2k\delta
+\]
+follows inductively by expanding the determinant in the first diagonal variable: its affine slope is the determinant of the complementary principal minor. If this slope has magnitude at least $\delta^{k-1}$, the one-dimensional bad interval has length at most $2\delta$ and standard Gaussian density is at most one. Otherwise use the induction hypothesis on the minor, then integrate. Sending $\delta$ to zero gives zero singularity probability for each cross block. The full literal independent entry product splits into the cross and diagonal product laws, so Fubini gives zero singularity probability in the actual symmetric masked model. This statement is kernel-checked, not merely an unverified polynomial argument.
+
+At any stage of elimination an active matrix with linearly independent active columns has a nonzero entry in every remaining column. Each maximizing partial pivot is therefore nonzero. Column independence is preserved by the Schur update: suppose a coefficient vector $x$ supported on the remaining columns except $c$ gives a vanishing combination of the updated rows other than the chosen pivot row $r$. Set its pivot-column coefficient to $y_c=-\sum_j A_{rj}x_j/A_{rc}$, leaving every other coefficient unchanged. This yields a vanishing column combination in all original active rows, including $r$ by construction; hence $y=0$ and $x=0$. This verifies successful continuation for any ordering of the remaining columns and any maximal pivot at the growth step. Since full rank initially gives column independence, the explicit forced prefix and the large next pivot belong to a successful full GEPP. No later pivot needs to be hypothesized. Intersecting the high-growth Borel event with the full-rank event does not reduce its probability. The checked endpoint therefore certifies the ordinary upper-factor growth for the actual Gaussian masked family.
+
+\section*{Verification, prior work, and scope}
+The original seven durable symmetric-mask modules and three historical diagonal-law modules were independently replayed at pinned Lean 4.29.0-rc4 and Mathlib. Three new reconstructed modules check the literal full-rank Gaussian law (including the actual split and scalar normalization), active-column independence and successful completion, and the Borel full-rank high-growth event for every maximizing next pivot. The integrated standard-axiom endpoint is in \texttt{SymGEPPRebuildFinal.lean}. This reconstruction after workspace loss is not byte-identical to the earlier completed source. Deterministic growth examples and symmetric ill-conditioning examples in \cite{sst} are credited, as are the deterministic growth results of \cite{su}. The precise combined model here retains every diagonal perturbation. A targeted search for this exact masked symmetric partial-pivot question located no matched earlier resolution; this is not a certificate of priority.
+
+This proof, manuscript and formalization were developed with substantial assistance from OpenAI's AI systems. No independent peer review is implied. The complete-pivoting question is outside this result.
+\begin{thebibliography}{9}
+\bibitem{sst} A. Sankar, D. A. Spielman and S.-H. Teng. Smoothed analysis of the condition numbers and growth factors of matrices. \emph{SIAM J. Matrix Anal. Appl.} 28 (2006), 446--476. \href{https://arxiv.org/pdf/cs/0310022\#page=28}{Revised preprint, \S7.3}; \href{https://www.cs.yale.edu/homes/spielman/PAPERS/ge.pdf\#page=24}{earlier author version}.
+\bibitem{su} R. Shah and J. Urschel. Entry growth in Gaussian elimination. \href{https://arxiv.org/abs/2608.19189}{arXiv:2608.19189}.
+\end{thebibliography}
+\end{document}

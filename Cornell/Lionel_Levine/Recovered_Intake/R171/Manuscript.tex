@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spatial Constancy of Graphon Chip-Firing Activity for Arbitrary Integrable Configurations},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\title{Spatial Constancy of Graphon Chip-Firing Activity\\
+for Arbitrary Integrable Configurations}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the spatial-constancy conclusion of Kiss, Levine and T\'othm\'er\'esz's graphon chip-firing conjecture for every nonnegative integrable initial configuration, without bounded normalized mass. The printed interval $[0,1]$ is not correct; the bounds depend on the degree-weighted mean mass. The proof separates the cumulative floor recurrence into a linear stationary Markov average and a bounded residual, uses a maximal inequality to pass from bounded to integrable data, and invokes the published transition-mixing theorem. A fresh Lean reconstruction checks the Markov argument in an abstract stationary probability model and a constant-graphon counterexample; named Lebesgue and original pinned-library replay remain separate.
+\end{abstract}
+\section{Statement and normalization}
+Let $W:[0,1]^2\to[0,1]$ be a connected symmetric measurable graphon, $d(x)=\int W(x,y)\,dy$ and $\sigma\ge0$ an integrable chip configuration. The parallel update and odometer $u_n$ are those of \cite{KLT}; multiple firings in one step are permitted.
+\begin{theorem}
+There exist finite constants $a,b$ satisfying
+\[
+ \max(0,M-1)\le a\le b\le M,\qquad M=\frac{\int\sigma}{\int d},
+\]
+such that $\liminf_{n\to\infty}u_n(x)/n=a$ and
+$\limsup_{n\to\infty}u_n(x)/n=b$ for almost every $x$.
+\end{theorem}
+The result does not assert $a=b$. The printed $[0,1]$ restriction in Conjecture 4.4 and Theorem 4.3 of \cite{KLT} fails: choose $W\equiv1$ and $\sigma\equiv2$. Then $d=1$, two firings occur at every point in every step, the configuration is stationary, and $u_n=2n$.
+
+\section{Markov normalization and exact residual split}
+Set $D=\int d>0$, $\pi(dx)=d(x)\,dx/D$, and define
+\[
+ Ph(x)=\frac{\int W(x,y)h(y)\,dy}{d(x)},\qquad
+ g(x)=\frac{\sigma(x)}{d(x)}.
+\]
+Connectedness gives $d>0$ almost everywhere. Symmetry and Fubini imply $\pi P=\pi$ and $\int g\,d\pi=M$. Use Borel representatives and a common conull set for the countably many identities. The exceptional degree-zero set is immaterial.
+If $q_n=(U^n\sigma)/d$ denotes the normalized configuration, the multiple-firing rule gives
+\[
+ u_0=0,\quad u_{n+1}-u_n=\lfloor q_n\rfloor,\qquad
+ q_{n+1}=q_n-(u_{n+1}-u_n)+P(u_{n+1}-u_n).
+\]
+Summing, $q_n=g+Pu_n-u_n$. Integer translation of the floor yields
+\begin{equation}
+ u_{n+1}=\lfloor g+Pu_n\rfloor.
+\end{equation}
+The $u_n$ are nonnegative and integrable by induction, since $u_{n+1}\le g+Pu_n$.
+Define $S_n=\sum_{j=0}^{n-1}P^jg$, $v_n=S_n-u_n$, and
+$r_{n+1}=g+Pu_n-u_{n+1}$. Then $0\le r_{n+1}<1$ and
+\[
+ v_0=0,\quad v_{n+1}=Pv_n+r_{n+1},\quad 0\le v_n\le n.
+\]
+By positivity and $P1=1$, for all $n,k\ge0$,
+\begin{equation}\label{eq:residual}
+ 0\le v_{n+k}-P^kv_n\le k.
+\end{equation}
+The nonlinear rounding error is bounded even when the initial normalized data are unbounded.
+
+\section{Convergence of the linear component}
+For bounded $g$, Claim 4.8 of \cite{KLT} gives almost-everywhere convergence of the Cesaro averages of $P^j g$ to $\pi(g)$. In the bipartite case the two subsequences converge to their two conditional stationary means, whose average is the full mean (each side has stationary mass $1/2$ by symmetry).
+
+Here is a direct passage to $g\in L^1(\pi)$ from bounded data. For $h\ge0$ integrable and $\epsilon>0$, define $T_0=0$ and
+\[
+ T_j=\sum_{i<j}P^i(h-\epsilon),\qquad
+ F_N=\max(0,T_1,\ldots,T_N),\qquad E_N=\{F_N>0\}.
+\]
+As $T_j=h-\epsilon+PT_{j-1}$ and $T_{j-1}\le F_N$, we have
+$F_N\le h-\epsilon+PF_N$ on $E_N$. Integrating there, using $F_N=0$ off $E_N$, $PF_N\ge0$, and $\int PF_N\,d\pi=\int F_N\,d\pi$, gives
+$\epsilon\pi(E_N)\le\int h\,d\pi$. Taking the increasing union gives
+\begin{equation}\label{eq:maximal}
+ \pi\left\{\sup_{n\ge1}\frac1n\sum_{i<n}P^ih>\epsilon\right\}
+ \le \frac{\int h\,d\pi}{\epsilon}.
+\end{equation}
+Apply \eqref{eq:maximal} to $h=g-\min(g,L)$. The integral of this tail tends to zero. The bounded Cesaro averages of $\min(g,L)$ converge to its stationary mean. For each fixed $\epsilon>0$, taking $L\to\infty$ shows that the exceptional event of averages failing eventually to lie within $4\epsilon$ of $M$ has measure zero. A countable sequence of positive $\epsilon$ proves
+\begin{equation}\label{eq:linear}
+ S_n(x)/n\longrightarrow M\qquad\text{for almost every }x.
+\end{equation}
+
+\section{Spatial agreement of the residual limits}
+Claim 4.8 of \cite{KLT} gives the following pairwise transition comparison on a common conull set: for any $x,y$ there and any $\delta>0$, there exist fixed integers $k,l$ such that
+\[
+ |P^kh(x)-P^lh(y)|\le N\delta
+ \quad\text{for every measurable }0\le h\le N.
+\]
+In the nonbipartite case take equal large shifts. In the bipartite case equal even shifts work within one side, while across the sides one uses a large even shift and an odd shift. Applying one Markov step to the other side's conditional stationary law sends it to the first side, and total variation does not increase. No mixing rate is required.
+
+Apply the comparison to $v_n$ with $N=n$ and use \eqref{eq:residual}:
+\[
+ |v_{n+k}(x)-v_{n+l}(y)|\le k+l+n\delta.
+\]
+Since $0\le v_m\le m$, for $n\ge1$ this implies
+\[
+ \left|\frac{v_{n+k}(x)}{n+k}-\frac{v_{n+l}(y)}{n+l}\right|
+ \le \frac{2(k+l)}n+\delta.
+\]
+Fixed shifts preserve liminf and limsup. Letting $n\to\infty$ and then $\delta\downarrow0$ shows that the normalized residual's liminf and limsup are spatially constant. Equation \eqref{eq:linear} and $u_n=S_n-v_n$ prove the theorem. The interval follows from $u_n\ge0$ and $0\le v_n\le n$.
+
+\section{Formal verification and scope}
+The owner packet records the original Lean formalization. A separate Lean 4.33/Std reconstruction checks the exact floor recurrence, residual split, ordered-field liminf/limsup existence, finite and countable maximal inequalities, integrable tail extension and stationary Markov transfer. The principal declaration \texttt{GraphonIntegrable.kernel\_activity} takes the two published mixing conclusions as explicit hypotheses in an abstract stationary Markov probability model. The counterexample and rank-one case appear in \texttt{GraphonRangeRefutation}; a literal one-point probability model proves nonvacuity. The original pinned named Lebesgue/graphon libraries and the published mixing theorem were not independently recompiled in this reconstruction. The graphon specialization is given mathematically above using Claims 2.1, 4.6 and 4.8. Neither Theorem 4.3 nor Conjecture 4.4 is a premise.
+
+\begin{thebibliography}{1}
+\bibitem{KLT}
+V. Kiss, L. Levine and L. T\'othm\'er\'esz,
+\emph{The devil's staircase for chip-firing on random graphs and on graphons},
+Random Structures \& Algorithms 66(1) (2025).
+\href{https://doi.org/10.1002/rsa.21255}{doi:10.1002/rsa.21255};
+\href{https://arxiv.org/abs/2004.13104}{arXiv:2004.13104}.
+\end{thebibliography}
+\section*{AI disclosure}
+AI assisted in mathematical research, formalization, manuscript preparation and verification. This is an unrefereed research draft; external peer review and exhaustive priority confirmation remain pending.
+\end{document}
+

@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A finite population-width test for binary substitutions},
+pdfsubject={Kenyon research questions, no. 58}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A finite population-width\\test for binary substitutions}\\[0.4em]
+\large Kenyon research questions, no. 58}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For primitive binary substitutions with second eigenvalue of modulus one, a finite graph decides divergence of the population width. We give a primitive matrix forcing nonmixing for every ordering and compute the linear rate along each geometric progression of cell lengths.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Is there a combinatorial test for condition (1.3) when the second eigenvalue has modulus one, and can the incidence matrix force a mixing verdict?~\cite{QuestionSource}
+
+For aperiodic substitutions \cite[Theorem 1.4]{K} converts the width decision into a mixing decision under its gcd or irrational-roof hypothesis. Failure of the corresponding necessary hypothesis excludes mixing. For a given primitive matrix there are finitely many orders of both words, so the decision can also be applied to each order. In the explicit example all orders have bounded width along powers of two.
+
+\section{A combinatorial test}
+
+\href{https://arxiv.org/pdf/math/0406503}{Kenyon--Sadun--Solomyak, Question 1 and Theorem 1.4} ask for a combinatorial description of divergence of the binary population width. The criterion below applies to primitive substitutions on two symbols whose second eigenvalue has modulus one. The topological mixing implications use the gcd and roof hypotheses of their theorem.
+
+\textbf{Test.} Pass to the length-normalized word below. Color a pair of cell states good if every cycle reachable from it in the synchronous digit graph has zero weight. The width fails to diverge precisely when some positive separation has only good pairs. A finite search decides the latter property. The accompanying \texttt{mixing58.py} implements the test.
+
+\section{Normalization}
+
+Square the substitution, which preserves the primitive language. This changes $-1$ to $1$, makes a letter prolongable and gives a positive incidence matrix $M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ with columns for images. A real binary matrix with a Perron root has real alternative eigenvalue. Write $q=a+d-1>1$. Choose positive integer lengths $\ell$ proportional to $(a-1,b)$ and integral weights $w$ proportional to $(c,1-a)$. Then $\ell M=q\ell$ and $wM=w$. A tile has $\ell_i$ unit cells with state (letter, offset). Each cell becomes a word of $q$ cells by taking the corresponding block of the expanded tile.
+
+Let $F(j)$ sum weights before letter $j$ in a one-sided fixed word. Let $H(x)$ sum weights of tiles completed before the cell boundary $x$. Both have bounded steps and zero asymptotic slope by the Perron frequencies. For each fixed span $m$ their increments have Cesàro mean zero, since the sum telescopes at the ends. Bounded steps therefore give at least one increment of absolute value at most twice the step bound. This supplies the centered condition in Width58.lean.
+
+At a fixed symbolic length the difference of two increments of $F$ is the difference of zero counts times $w_0-w_1$. Thus failure of (1.3) is equivalent to a uniform bound on all absolute increments at infinitely many lengths. This property is unchanged by the clock from tile indices to unit cells. In fact the start position of tile $i$ is $\alpha i+\beta F(i)$ with rational $\alpha>0,\beta$, by solving $\ell_j=\alpha+\beta w_j$. The inverse clock taking a cell to its tile satisfies the inverse relation up to a bounded offset. Both are coarsely onto, and the heights agree. A bounded height increment thus means a bounded error in physical displacement from the corresponding displacement at zero. Bounded steps absorb this error and the rounding of the starting point. Time58.lean verifies both the bounded-error transfer and the affine estimate.
+
+\section{Why only geometric progressions matter}
+
+Put $D(m)=\sup_x|H(x+m)-H(x)|$. The cell state $s(x)$ determines both $s(qx+j)$ and $H(qx+j)-H(x)$ for $0\le j<q$. Iteration gives a function $f_{k,r}$ of the initial state for every $Q=q^k$ and $0\le r<Q$.
+
+Suppose $D(Qm+r)\le B$. For starts $Qx$ the increment equals
+\[
+H(x+m)-H(x)+ f_{k,r}(s(x+m))-f_{k,0}(s(x)).
+\]
+For any fixed pair of endpoint states the coarse increments thus differ by at most $2B$. They have bounded jumps as $x$ increases. Since some increment is close to zero and there are only finitely many pairs, all absolute coarse increments are bounded by a constant independent of $m,k,r$. This is the prefix estimate in Width58.lean.
+
+For each $m$, store all triples $(s(x),s(x+m),H(x+m)-H(x))$, and the corresponding triples at span $m+1$. This record determines the bound for every descendant $Qm+r$. A general fine start $Qx+d$ adds zero or one carry to $m$. The triple and the digits give the exact fine increment. See Profile58.lean.
+
+If infinitely many lengths have $D\le B$, arbitrarily large prefixes have infinitely many such descendants. For each $a>0$ repeatedly divide lengths at least $a$ by $q$ until the prefix lies in $[a,qa)$. One of these finitely many prefixes must recur infinitely often. The prefix estimate bounds all their records, including the extra unit of span. Two different such prefixes $m<n$ have the same record. Whenever $D(Qm+r)\le B$, also $D(Qn+r)\le B$. Subtracting increments gives $D(Q(n-m))\le 2B$ for arbitrarily high powers $Q$. Apply the prefix estimate once more to obtain a uniform bound at \textbf{every} $q^k(n-m)$. The converse is immediate. See Return58.lean.
+
+\section{Finite search}
+
+For each state pair $(u,v)$ and digit $j$, move to the two child states at $j$, with cost the height offset of the second minus that of the first. A path sums the two offset differences for a digit string. Their absolute values are bounded exactly when every reachable cycle has weight zero. A nonzero cycle can be repeated, and otherwise deleting cycles leaves a simple path. The program uses longest-path relaxations for both signs and backward propagation.
+
+Let $E_m$ contain the pairs at separation $m$. The condition $\sup_k D(q^k m)<\infty$ is equivalent to $E_m$ containing only good pairs. For fixed $m$ the base increment is bounded by $m$ times the step bound and the other term is the path cost. This equivalence is Pairs58.lean.
+
+Start with $(E_0,E_1)$. The first set is diagonal, and the second is obtained by closing all adjacent child pairs under the last-child/first-child update. For each digit $r$, the next table is $(E_{qm+r},E_{qm+r+1})$. To compute either component with offset $d=r$ or $r+1$, try every start digit $j$ and use the pair in $E_{m+\lfloor(j+d)/q\rfloor}$ at child digits $j,(j+d)\bmod q$. This is a deterministic map on a finite set. Explore the reachable tables after a nonzero leading digit, stopping at a witness or exhaustion. Digits58.lean proves the carry rule and path-cost identity. The Python traversal itself is a separate implementation.
+
+\section{A matrix forcing nonmixing}
+
+The matrix with columns $(0,2),(1,1)$ is primitive with eigenvalues $2,-1$. Its only orders are $0\mapsto11$ and $1\mapsto01$ or $10$. In every even block of length $2n$, one parity contributes no zeros and the other contributes $n$ minus the zero count of a parent block of length $n$. Thus at lengths $2^k$ the width is at most one, independently of the image order. Digits58.lean proves this for towers of successive parents, so it does not require the original substitution itself to fix a one-sided word.
+
+Both orders are aperiodic. Indeed every zero has the same parity of position in any aligned tower, so a period must be even. Reading the variable symbol of each two-letter image then gives a parent period half as large. Iterating up a substitution tower contradicts the existence of a positive period. As a cross-check, the program returns divergence for the paper's pair of images 001 and 11100, and bounded widths along the normalized powers for 001 and 11001. Their incidence matrices coincide.
+
+
+\section{Rates along geometric progressions}
+
+Use the length normalization, clock $H$, separation-pair sets $E_m$ and finite weighted digit graph of the unit-eigenvalue test. Write $D(m)=\sup_x|H(x+m)-H(x)|$. For each fixed positive integer $m$,
+\[
+D(q^k m)=k\,\lambda(E_m)+O_m(1),
+\]
+where $\lambda(E_m)$ is the largest \textbf{absolute mean edge weight} of a directed cycle reachable from $E_m$. This is an exactly computable rational, and the sets of base-$q$ representations of $m$ giving each possible rate are regular languages.
+
+\textbf{Proof.} The digit recursion expresses the increment as an initial increment of absolute value at most $D(m)$ plus the cost of a $k$-step path from the corresponding pair. Conversely every such path is realizable by a digit string appended at an occurrence of that pair. Erase cycles successively from the path. Each erased piece has absolute weight at most its length times $\lambda$, while the remaining simple path has bounded length and weight. This gives the upper estimate. For the lower estimate take a fixed access path to an extremal simple cycle, then repeat the cycle and stop after the appropriate final segment. The incomplete turn and access cost are bounded independently of $k$. The same is true of the initial increment.
+
+The finite automaton computing $(E_m,E_{m+1})$ can output the maximum mean value at each accepting state. This gives the regular-language assertion. The formula concerns the cell clock. Passage to the symbolic nonmixing criterion uses the earlier proof.
+
+Lean checks normalization of a bounded-error linear estimate to a limit. The path argument and finite automaton interpretation are in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Width58.symbol\_criterion} verifies the reduction given the two changes of clock. \texttt{Width58.change\_clock} and \texttt{Width58.linear\_defect} check those transfers under the stated bounded-error assumptions. The reachability search and the geometric rate proof are provided in the text.\par}
+
+The accompanying \texttt{Kenyon058.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, Lorenzo Sadun, Boris Solomyak, \href{https://arxiv.org/pdf/math/0406503}{\emph{Topological mixing for substitutions on two letters}}.
+\bibitem{QuestionSource} Richard Kenyon, Lorenzo Sadun, Boris Solomyak, \href{https://arxiv.org/pdf/math/0406503v2\#page=19}{Topological mixing for substitutions on two letters, \S{}5, item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

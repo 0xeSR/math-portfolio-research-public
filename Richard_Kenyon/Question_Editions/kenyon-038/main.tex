@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Subdivision of slit increments and the interior Schwarzian variation},
+pdfsubject={Kenyon research questions, no. 38}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Subdivision of slit increments\\and the interior Schwarzian variation}\\[0.4em]
+\large Kenyon research questions, no. 38}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+With a common physical cutoff, the starting-edge estimate of Kenyon's Lemma~7 is incompatible with subdivision at fixed index. We prove a necessary logarithmic profile and derive the interior Schwarzian coefficient from the infinitesimal conformal map.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can one give an intrinsic proof of the slit-energy increment formula of Lemma~7?~\cite{QuestionSource}
+
+On page 11 of \cite{K}, the slit in $U_j$ ends at physical length $2(j-1)\epsilon$. Thus the two meshes share three of the relevant domains after translation. The printed $O(\epsilon)$ bound at a fixed initial index would survive as an exact equality in the limit. The arithmetic contradiction below rules out the lemma with that precision. It leaves room for an endpoint error summable in the index.
+
+\section{An obstruction and a Schwarzian calculation}
+
+There is no proof of all the estimates in Lemma 7 as printed. Start the cut at a straight edge. Use the common physical slit-length and cutoff convention in the limiting energy at both meshes. The slit length in $U_j$ is $2(j-1)\epsilon$. Choose the same physical cutoff $\delta\ll\epsilon$ and common base point at both mesh sizes. On $[2\epsilon,4\epsilon]$ the change at $j=3$ is exactly the sum of the two changes at $j=4,5$ on mesh $\epsilon/2$. All three indices are in the starting regime for small mesh. The asserted $6/(\pi j)+O(\epsilon)$ would imply $1/3=1/4+1/5$. See Slit38.lean. A logarithmic increment such as $\log(1+1/j)$ differs from $1/j$ by a summable $O(j^{-2})$, which need not vanish at fixed $j$. The objection concerns the lemma's precision. It gives no counterexample to the final determinant asymptotic.
+
+There is an intrinsic explanation for the interior term. For a differentiable Schwarz--Christoffel family from the right half-plane normalize the tip at zero, the fixed base at infinity and $f_t(z)=t+z^2+bz^3+cz^4+\cdots$. The velocity $V=\partial_t f_t/f_t'$ is imaginary on the imaginary axis away from vertices by tangential motion. At fixed polygonal vertices the local power expansions give removable singularities of $V$. Reflection, its one tip pole and linear growth at infinity give
+\[
+V=1/(2z)+v_0+v_1z,\qquad v_0=-3b/4,\quad v_1=9b^2/8-c.
+\]
+At a fixed corner $f=w_i+A_i(z-z_i)^{\beta_i}+\cdots$, comparison of coefficients gives $\partial_t\log A_i=\beta_i V'(z_i)$, with $-\beta_\infty v_1$ in the reciprocal coordinate at infinity. Put $\alpha_i=\beta_i-1$ at finite corners, $\alpha_\infty=-1-\beta_\infty$ and $r_i=z_i^{-2},\,r_\infty=0$. The tip exponent is 1 in $f'$ and the other exponents sum to $-1$. The linear coefficient in the regular part of $f''/f'$ gives $\sum\alpha_i r_i=9b^2/4-4c$.
+
+In Kenyon's boundary expression for normalized energy use the conjugate $-2\log|f'|/\pi$ at the jumps $-2\alpha_i$. A fixed physical cutoff contributes $\log|A_i|/\beta_i$ to the finite part of $\log|f'|$ at a finite corner. At infinity the sign reverses. The tip coefficient is fixed. Thus the energy derivative is
+\[\mathfit{-\tfrac4\pi\operatorname{Re}\sum_{i\ne{\rm tip}}\alpha_i(v_1-r_i/2)
+=-\tfrac4\pi\operatorname{Re}(3c-9b^2/4)
+=-\tfrac4\pi\operatorname{Re}S\sqrt{f_t-t}(0).}\]
+
+A step of length $2\epsilon$ yields the interior coefficient. Variation38.lean checks the jet identities, sum and model log estimate. The differentiable conformal family, reflection and boundary energy formula in this separate interior calculation are analytic inputs.
+
+\subsection{The only candidate compatible with subdivision}
+
+Suppose limiting increments $a_n$, for a step from length $n$ to $n+1$ in common units, satisfy $a_n=a_{2n}+a_{2n+1}$ for every $n\ge1$ and $na_n\to c$. Then necessarily
+\[
+a_n=c\log(1+1/n).
+\]
+In the numbering of the earlier obstruction the index is $n=j-2$. Thus the only possible consistent profile with this asymptotic is $c\log((j-1)/(j-2))$ for $j\ge3$. This identifies a candidate if the fixed-index limits exist. It does not prove their existence.
+
+\textbf{Proof.} The comparison sequence $b_n=\log(1+1/n)$ is positive, has the same subdivision identity and satisfies $nb_n\to1$. Thus for all sufficiently large $m$ we have $|a_m-cb_m|\le\varepsilon b_m$. The two children of a parent satisfying this estimate force it at the parent by addition. Iterating back to any fixed $n$ and taking $\varepsilon$ to zero proves the claim.
+
+There is a quantitative obstruction at the first comparison. If the coarse increment equals the sum of the fine increments, the three errors from $c/3,c/4,c/5$ cannot all be smaller than $7c/180$ for $c>0$, since the mismatch is $7c/60$. This gives a mesh-independent obstruction with a common cutoff.
+
+Lean proves the logarithmic subdivision rule, uniqueness from the equivalent ratio limit and the three-error inequality.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Slit38.literal} checks the mesh-halving contradiction. \texttt{SlitConsistency.unique} and \texttt{SlitConsistency.errors} give the subdivision and quantitative error implications. \texttt{Slit38.sqrt\_schwarzian} checks the jet algebra. Differentiability of the conformal family is a hypothesis in the separate variation calculation.\par}
+
+The accompanying \texttt{Kenyon038.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/math-ph/0011042}{\emph{The asymptotic determinant of the discrete Laplacian}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math-ph/0011042v1\#page=34}{The asymptotic determinant of the discrete Laplacian, \S{}8, item 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

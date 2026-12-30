@@ -1,0 +1,10 @@
+# R178 / Charles Smart — compactness bridge for lifted subgradients and dual support
+Private research verification checkpoint, 27 December 2026. 13 named Lean 4.33 strict compiler and separate leanchecker passes.
+
+The actual (n+1)-dimensional flattening of J(p,r) is shown convex and its ordinary subgradient is proved literally equivalent to LiftedSubgrad J p q r h, by exact coordinate snoc, displacement and dot identities. Ordinary subgradient sets of finite nonnegative convex functions are shown coordinate-bounded and closed under arbitrary coordinate approximations. Finite convex sublevels are similarly approximation-closed using the earlier explicit local Lipschitz estimate.
+
+The actual block quadratic in (q,h) is proved equal to the ordinary quadratic form of the explicit flattened symmetric block matrix. Thus the specialized lifted-subgradient maximum premise hjetmax is derived from the single general real theorem that every nonempty closed bounded subset of finite-dimensional space attains maxima of quadratic polynomials. Nonemptiness follows from the verified subgradient extraction and lift where their stated hypotheses apply.
+
+The actual J-sublevel set is proved coordinate-bounded, with radius k/δ under the lower norm bound δN≤J and norm dominance of each coordinate. Together with convex-sublevel closedness, the single general real theorem that linear functionals attain maxima on nonempty closed bounded finite-dimensional sets now yields the exact dual cone-support premise hdual. The flattening and actual compact-set eligibility are proved, not assumed.
+
+Remaining interfaces: realization of these ordered-field vectors as actual real Euclidean space, compact extrema (Heine–Borel), supporting hyperplane theorem, real norms, standard C² Taylor/derivative transfer and viscosity test equivalence, nested sublevel proximity, Morfe and ACJS. These generic standard real facts are explicit theorem premises, not new uninterpreted axioms; they are not formalized in this no-Mathlib environment. No full viscosity theorem or priority assertion. AI assisted.

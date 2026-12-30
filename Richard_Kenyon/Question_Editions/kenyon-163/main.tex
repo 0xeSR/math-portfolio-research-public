@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Escaping Digits and the Two-Digit Reflection Exception},
+pdfsubject={Kenyon research questions, no. 163}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Escaping Digits and the\\Two-Digit Reflection Exception}\\[0.4em]
+\large Kenyon research questions, no. 163}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+With at least three digits the dimension of the boundary of a full-lattice similarity tile approaches the ambient dimension as one digit escapes, at inverse-logarithmic error or better. An orientation-reversing two-digit family disproves the unrestricted assertion.
+
+\end{abstract}
+
+\section*{Question and result}
+
+With the expansion matrix and all but one digit fixed, must the dimension of the tile boundary approach the ambient dimension as the last digit escapes to infinity?~\cite{QuestionSource}
+
+A large overlap after translation forces a relation $P(A)v=b$ in the moving digit with $P(0)=1$. Integrality rules out a nontrivial kernel and bounds the digit size. The third residue class is essential. With only two classes a commuting unimodular transformation stretches a parallelogram while preserving its boundary dimension.
+
+\section{Set-up}
+We address Conjecture~6.1 of \cite{KLSW}. Let $A$ be an expanding similarity of $\mathbb R^n$ with integer entries, expansion ratio $r$ and $q=|\det A|=r^n$. A digit set $D$ represents each coset of $A\mathbb Z^n$ once. Denote the compact attractor by $T$, so $AT=T+D$. We use the full integer lattice tiling assumption of \cite[Theorem~7.4]{KLSW}.
+
+Write $D_k=D+AD+\cdots+A^{k-1}D$. This set has $q^k$ elements and represents the cosets modulo $A^k\mathbb Z^n$ once, by digitwise reduction. We use the consequence of \cite[Corollary~7.3]{KLSW}
+\begin{equation}\label{eq:loss}
+  \dim_H\partial T\ \ge\
+  \frac{\log \min_{0\ne z\in\mathbb Z^n}|D_k\setminus(D_k+z)|}
+       {k\log r}.
+\end{equation}
+Indeed the column sum used there is $q^k-|D_k\cap(D_k+z)|$ for a nonzero neighbor difference $z$. Taking a minimum over all nonzero translations can only weaken the bound.
+
+\section{One digit goes to infinity}
+\begin{theorem}\label{thm:escape}
+Let $q\ge3$. Fix $A$ and $q-1$ digits. For all eligible sets obtained by adjoining a digit $v$,
+\[
+               n-\dim_H\partial T
+                 =O\left(1/\log\|v\|\right)
+                 \qquad(\|v\|\to\infty).
+\]
+\end{theorem}
+\begin{proof}
+Fix a length $k$ and $z\ne0$. Compare pairs of words with $d-d'=z$, $d,d'\in D_k$. If $z\in A^k\mathbb Z^n$ there are none. Otherwise let $j<k$ be largest with $z\in A^j\mathbb Z^n$. The digits of every such pair agree up to place $j-1$, counting from the lowest power. At place $j$ the digit of the second word is obtained from the first by subtracting the nonzero class of $A^{-j}z$ modulo $A\mathbb Z^n$.
+
+If more than $(1-1/q)q^k$ first words occur, then every possible digit occurs in place $j$, because the omitted slice for even one digit has size $q^{k-1}$. The permutation at that place has no fixed point. Thus there is a pair in which $v$ goes to a fixed digit and, since $q\ge3$, another pair in which a fixed digit goes to a fixed digit. Subtract their two translation identities and divide by $A^j$. This gives
+\begin{equation}\label{eq:small}
+                P(A)v=b,\qquad
+                P(X)=1+\sum_{h=1}^{k-1}c_h X^h,
+\end{equation}
+where the $c_h$ are integers of absolute value at most two, and $b$ is a sum at each power of at most four signed fixed digits. The use of a third class here replaces a separation estimate requiring $r>2$.
+
+The integer matrix $P(A)$ is nonsingular. Otherwise its kernel contains a nonzero integer vector $x$. Writing $P(A)=I-AB(A)$ gives $x=A^m B(A)^m x$ for all $m$. This would make $A^{-m}x$ a nonzero integer vector tending to zero.
+
+Let $b_0\ge1$ bound the fixed digit norms, and $S_k=\sum_{h<k}r^h$. Then $\|P(A)\|\le2 S_k$ and $\|b\|\le4b_0 S_k$. The product of the singular values of $P(A)$ is at least one, so $\|P(A)^{-1}\|\le (2S_k)^{n-1}$. Consequently \eqref{eq:small} implies $\|v\|\le C r^{nk}$ with $C$ independent of $z,k,v$. Taking $k=\lfloor\log\|v\|/(2n\log r)\rfloor$ excludes this for large $\|v\|$. The minimum loss in \eqref{eq:loss} is then at least $q^{k-1}$, giving $\dim_H\partial T\ge n-n/k$.
+\end{proof}
+
+\section{The two-digit exception}
+With similarity understood to permit reflections, the statement without any cardinality restriction fails. Put
+\[
+       A=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+       B=3I+2A=\begin{pmatrix}5&2\\2&1\end{pmatrix},\qquad
+       v_j=B^j(1,0)^T .
+\]
+Then $A^2=2I$, $B$ is unimodular and commutes with $A$, and $\|v_j\|\ge5^j$. The pair $v_j,Av_j$ is a lattice basis. In this basis $A$ sends the first vector to the second and the second to twice the first. Hence $0,v_j$ are complete representatives, the tile is the unit parallelogram in this basis, and the boundary has dimension one at every $j$.
+
+If $q=2$, the integer $r^2$ is $2^{2/n}$, so $n=1$ or $2$. In dimension one, after translating the fixed digit to zero the attractor scales by the absolute digit difference, precluding escape at unit volume. In dimension two an orientation-preserving similarity is complex multiplication. With one digit translated to zero, varying the second from $1$ to $v$ multiplies the tile by $v$. Unit area again precludes escape. The reflection example is needed for the unrestricted assertion.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{EscapingDigit.inject}, \texttt{EscapingDigit.missing} and \texttt{EscapingDigit.twoStep} check divisibility, omitted-slice and lattice calculations. The norm estimate, geometric example and cited contact-graph dimension bound are in the text.\par}
+
+The accompanying \texttt{Kenyon163.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KLSW} R. Kenyon, J. Li, R. Strichartz and Y. Wang, \href{https://www.iumj.indiana.edu/IUMJ/FTDLOAD/1999/48/1616/pdf}{\emph{Geometry of self-affine tiles II}}, Indiana Univ. Math. J. 48 (1999), Sections~6--7.
+\bibitem{QuestionSource} Richard Kenyon, Jie Li, Robert S. Strichartz, Yang Wang, \href{https://www.iumj.indiana.edu/IUMJ/FTDLOAD/1999/48/1616/pdf\#page=3}{Geometry of self-affine tiles II, \S{}6, printed p. 27, Conjecture 6.1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

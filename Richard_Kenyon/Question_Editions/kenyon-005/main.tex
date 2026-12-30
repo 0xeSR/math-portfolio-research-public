@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Counting square-grid loops with zero face winding},
+pdfsubject={Kenyon research questions, no. 5}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Counting square-grid loops with zero face winding}\\[0.4em]
+\large Kenyon research questions, no. 5}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The rooted count vanishes at odd length. At even length its exponential correction to $4^n$ has order $\sqrt{n\log n}$ in the logarithm by the free metabelian return theorem. A finite flow sum computes every count exactly.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Saloff-Coste and Zheng~\cite{SZ}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Count square-grid loops with zero winding at every face~\cite{QuestionSource}.
+
+For a finite closed planar walk, the integer flow of an edge is the difference of the two adjacent winding numbers, with the sign fixed by the edge orientation. The winding is zero far away. Thus zero flow and zero face winding coincide. Splitting into two half-walks yields the exact sum of squares below. The published growth order and the additional argument for a sharp constant are distinct results.
+
+\section{Introduction}
+Kenyon asked how many closed paths of length $n$ in $\Z^2$ have winding number $0$ around every face \cite[Problem 5]{K}. In terms of the free group $F$ with two generators, these are the words of length $n$, reduced or not, that represent elements of $[[F,F],[F,F]]$. A closed path has this property if and only if it crosses each edge equally often in both directions. So for $d\ge2$ let the \emph{flow} of a path in $\Z^d$ be the function $f(x,y)=\#(\text{steps }x\to y)-\#(\text{steps }y\to x)$ on the edges, and let $p_n$ be the probability that simple random walk of length $n$ has flow $0$. In $\Z^2$ the number in question is $4^np_n$, where paths start at a fixed point. For $d=2$ Erschler (unpublished), and in general Saloff-Coste and Zheng \cite{SZ}, found the order of magnitude of $-\log p_n$. We determine its asymptotics.
+
+Let $\omega_d$ be the volume of the unit ball in $\R^d$ and let $\lambda_d$ be the first Dirichlet eigenvalue of $-\Delta$ on it, so $\lambda_2=j_{0,1}^2$ and $\lambda_3=\pi^2$. Put $\mu=\lambda_d\omega_d^{2/d}$. By the Faber--Krahn inequality $\mu v^{-2/d}$ is the least first eigenvalue for sets of volume $v$.
+\begin{theorem}\label{wind}
+For $d\ge2$ and even $n\to\infty$
+\[p_n=\exp\bigl(-(\kappa_d+o(1))\,n^{\frac d{d+2}}(\log n)^{\frac2{d+2}}\bigr),\]
+where
+\[\kappa_d=\min_{v>0}\Bigl(\frac{d-1}{d+2}v+\frac\mu{2d}v^{-\frac2d}\Bigr)=\frac{d+2}2\Bigl(\frac{d-1}{d+2}\Bigr)^{\frac2{d+2}}\Bigl(\frac{\lambda_d\omega_d^{2/d}}{d^2}\Bigr)^{\frac d{d+2}}.\]
+In particular the number of paths in Kenyon's question is $4^n\exp(-(\kappa_2+o(1))\sqrt{n\log n})$. Here $\kappa_2=\frac{\sqrt\pi}2j_{0,1}=2.1312\ldots$ and $\kappa_3=3.2481\ldots$
+\end{theorem}
+\noindent The first term is the price for flow $0$ on a set of volume $v$, in suitable units, and the second one is the price for staying in it.
+
+\begin{corollary}
+Let $F_d$ be the free group with $d\ge2$ generators. The probability that simple random walk on the free metabelian group $F_d/F_d''$, with the images of the free generators and their inverses as steps, is at the starting point at time $n$ is $p_n$. So it has the asymptotics of Theorem \ref{wind}.
+\end{corollary}
+\begin{proof}
+By the Magnus embedding a word is trivial in $F_d/F_d''$ if and only if its path in $\Z^d$ has flow $0$; see \cite{SZ}.
+\end{proof}
+
+\begin{corollary}\label{lif}
+Let the edges of $\Z^d$, $d\ge2$, have independent phases, uniform on the unit circle, and let $P_\theta$ be simple random walk with these phases: $P_\theta f(x)=\frac1{2d}\sum_{y\sim x}\theta_{xy}f(y)$, $\theta_{yx}=\overline{\theta_{xy}}$. Its integrated density of states near the edge of the spectrum satisfies, as $\eta\downarrow0$,
+\[\nu[1-\eta,1]=\exp\Bigl(-(A_d+o(1))\,\eta^{-d/2}\log\frac1\eta\Bigr),\qquad A_d=\frac{d-1}2\,\omega_d\Bigl(\frac{\lambda_d}{2d}\Bigr)^{d/2}.\]
+\end{corollary}
+\noindent For random magnetic fields on $\Z^2$ Lifshitz tails were first studied by Nakamura \cite{N}. The bound (\ref{coins}) below is also close to the survival probability of a random walk among random traps, for which Biskup and K\"onig \cite{BK} found asymptotics with variational constants. We have not found the constants $\kappa_d$ and $A_d$ in the literature.
+
+\section{The lower bound}
+Let $L=(n/\log n)^{1/(d+2)}$ and $S_n=n^{\frac d{d+2}}(\log n)^{\frac2{d+2}}$, so that
+\[\frac n{L^2}=L^d\log n=S_n .\]
+Let $P$ be the transition operator of simple random walk.
+
+\begin{proof}[Proof of the lower bound]
+Let $h=n/2$, and let $q$ be the law of the flow of a walk of length $h$ from $0$. A path from $0$ followed by the reverse of another one has flow $0$ if and only if the two have the same flow. So $p_n=\sum_fq(f)^2\ge q(\mathcal A)^2/|\mathcal A|$ for every finite set $\mathcal A$ of flows. By translation invariance we may start at any other point.
+
+Fix $v>0$. Let $B$ be the set of lattice points in a ball with volume $vL^d$, and let $\varphi>0$, $\sum_B\varphi^2=1$, be the first eigenfunction of $P$ on $B$ with value $0$ outside $B$. Let $\lambda$ be its eigenvalue. With the first eigenfunction of the ball as a test function we have $1-\lambda\le(1+o(1))\frac\mu{2d}v^{-2/d}L^{-2}$. Let $\widehat P(x,y)=P(x,y)\varphi(y)/(\lambda\varphi(x))$. This is a Markov chain on $B$, reversible with respect to $\pi=\varphi^2$. We claim that for its stationary version of length $h$
+\begin{equation}\label{var}\E_\pi\sum_{\text{edges}}f(x,y)^2\le h .\end{equation}
+Let $\psi$ be the function of a step that is $1$ on $(x,y)$, $-1$ on $(y,x)$ and $0$ otherwise. Let $\psi_j$ be its value at the $j$-th step and $g(z)=\E(\psi_1\mid X_0=z)$. By reversibility $\E(\psi_1\mid X_1=z)=-g(z)$. So for $j\ge1$ we have $\E\psi_1\psi_{1+j}=-\langle g,\widehat P^{j-1}g\rangle_\pi$, and
+\[\E_\pi f(x,y)^2=h\,\E_\pi\psi_1^2-2\Bigl\langle g,\sum_{k=1}^{h-1}\sum_{l=0}^{k-1}\widehat P^{\,l}g\Bigr\rangle_\pi\le h\,\E_\pi\psi_1^2,\]
+since $1+z+\dots+z^{k-1}\ge0$ for $-1\le z\le1$. The sum of $\E_\pi\psi_1^2$ over all edges is $1$. This proves (\ref{var}).
+
+The points with $\pi(x)<\frac1{4|B|}$ have total mass at most $\frac14$. So by (\ref{var}) and Markov's inequality there is $x$ with $\pi(x)\ge\frac1{4|B|}$ such that the chain from $x$ satisfies $\E_x\sum f^2\le2h$. Let $\mathcal A$ be the set of flows of paths of length $h$ from $x$ in $B$ with $\sum f^2\le4h$. A path from $x$ to $y$ in $B$ has for the random walk the probability $\lambda^h\frac{\varphi(x)}{\varphi(y)}$ times that for $\widehat P$, and $\varphi\le1$. So
+\[q(\mathcal A)\ge\tfrac12\lambda^h(4|B|)^{-1/2}.\]
+A flow in $B$ with given endpoints is determined by its values outside a spanning tree, that is, on at most $J=(d-1)|B|+1$ edges. There are at most $\bigl(C(1+\sqrt{h/J})\bigr)^J$ integer vectors in $\Z^J$ with square sum at most $4h$, and at most $|B|$ endpoints. So
+\[\log|\mathcal A|\le(1+o(1))(d-1)vL^d\cdot\tfrac12\log\frac n{L^d}=(1+o(1))\frac{d-1}{d+2}vL^d\log n=(1+o(1))\frac{d-1}{d+2}v\,S_n .\]
+Hence $-\log p_n\le(1+o(1))\bigl(n(1-\lambda)+\frac{d-1}{d+2}vS_n\bigr)\le(1+o(1))\bigl(\frac\mu{2d}v^{-2/d}+\frac{d-1}{d+2}v\bigr)S_n$. Take the best $v$.
+\end{proof}
+
+\section{The upper bound}
+\begin{proof}[Proof of the upper bound]
+\emph{Independent coins.} Group the steps into $m=n/2$ double steps, and let $Y_0,\dots,Y_m$ be the positions at even times. They have even coordinate sum; we call such points even. If a double step goes from $x$ to $x\pm e_i\pm e_j$ with $i\ne j$, it goes along two sides of a face of $\Z^d$, and there are two equally likely ways to do so. They differ by the boundary of that face. A face has one diagonal with even ends, so the double step belongs to one face. Given $(Y_t)$, the flow is therefore a fixed function plus $\sum_fZ_f\,\partial f$, where the $Z_f$ are independent and $Z_f$ is, up to a shift, binomial with parameters $k_f,\frac12$. Here $k_f$ is the number of double steps that belong to $f$. (Double steps $\pm2e_i$ have only one way, and those that return have flow $0$.)
+
+Let $\mathcal F$ be the set of faces parallel to $e_1$. The boundaries $\partial f$, $f\in\mathcal F$, are linearly independent: in a finite sum $\sum_{\mathcal F}c_f\,\partial f$ the coefficient at the edge from $z$ to $z+e_j$, $j\ne1$, is up to sign the difference of the $c_f$ for the two faces of $\mathcal F$ at this edge, which are translates by $e_1$. If all are $0$, then $c_f$ is constant along a line, so it is $0$. Fix also the coins of the faces not in $\mathcal F$. Then at most one choice of the $Z_f$, $f\in\mathcal F$, gives flow $0$. A binomial variable with parameters $k,\frac12$ takes each value with probability at most $(1+k)^{-1/2}$. Hence
+\begin{equation}\label{coins}p_n\le\E\prod_{f\in\mathcal F}(1+k_f)^{-1/2}.\end{equation}
+
+\emph{Projection.} Fix $R$ and project to the torus $T=(\Z/N)^d$, $N=2\lceil RL/2\rceil$. Since $\prod(1+k_f)\ge1+\sum k_f$, the bound (\ref{coins}) remains true if $k_f$ is now the number of double steps that belong to the face $f$ of $T$. The torus has $O(R^dL^d)$ points, so it has only $e^{O(R^dL^d)}=e^{o(S_n)}$ subsets. This is why no large deviation theorem is needed.
+
+Fix small $\eps,\delta>0$ and let $K=n^{\frac2{d+2}-\eps}$. Let $H$ be the set of even points of $T$ visited at least $K$ times by $Y_0,\dots,Y_{m-1}$. We may leave out two events.
+
+(i) \emph{At least $\delta m$ of these visits are to points outside $H$.} Call a visit early if there were fewer than $K$ visits to the same point before. Then there are at least $\delta m$ early visits. A double step belongs to a face of $\mathcal F$ with probability $2(d-1)/d^2$, independently of the past. So, except with probability $e^{-cn}$, at least $c\,\delta m$ of the double steps after early visits do. Let $k_f^x\le K$ be the number of those that start at $x$ and belong to $f$. Each face has two even corners and $\log(1+k)/k$ is decreasing, so
+\[\sum_{\mathcal F}\log(1+k_f)\ge\frac12\sum_{x,f}\log(1+k_f^x)\ge\frac{\log(1+K)}{2K}\,c\,\delta m\ge n^{\frac d{d+2}+\frac\eps2}\]
+for large $n$. This event contributes only $e^{-n^{d/(d+2)+\eps/2}/2}+e^{-cn}$ to (\ref{coins}).
+
+(ii) \emph{At least $\delta L^d$ points are bad.} Let each even point of $T$ have its own independent sequence of double steps, to be used at the successive visits. Call $x$ bad if for some $l\ge K$ one of the $4(d-1)$ displacements $\pm e_1\pm e_j$ occurs less than $l/(4d^2)$ times among the first $l$ of them. Each has probability $1/(2d^2)$, so $x$ is bad with probability at most $e^{-cK}$, independently of the others. So (ii) has probability at most $e^{O(R^dL^d)-c\delta KL^d}\le e^{-n^{1-2\eps}}$, which is negligible for small $\eps$.
+
+Otherwise each point of $H$ that is not bad lies on $4(d-1)$ faces of $\mathcal F$ with $k_f\ge K/(4d^2)$. Each face has two even corners, so there are at least $2(d-1)(|H|-\delta L^d)$ such faces, and up to negligible terms
+\begin{equation}\label{sumH}p_n\le\sum_{H\subset T}\Bigl(\frac K{4d^2}\Bigr)^{-(d-1)(|H|-\delta L^d)}\,\PP\bigl(Y\text{ is outside }H\text{ at most }\delta m\text{ times}\bigr).\end{equation}
+
+\emph{Confinement.} Let $s=M/L^2$ with a large constant $M$, and let $D$ be the multiplication by $1$ on $H$ and by $1-s$ on the other even points. By Chebyshev's inequality the probability in (\ref{sumH}) is at most
+\[(1-s)^{-\delta m}\langle1_{Y_0},(DP^2)^m1\rangle\le e^{2s\delta m}\,(1-s)^{-1/2}|T|^{1/2}\,\bigl\|D^{1/2}P^2D^{1/2}\bigr\|^m,\]
+where $P^2$ acts on functions on the even points, and $2s\delta m=\delta M S_n$.
+\begin{lemma}\label{fk}
+Let $0<v_0<v_1$ and $\rho>0$. There are arbitrarily large $R$ and $M$ such that for all large $L$, all $v\in[v_0,v_1]$ and all sets $H$ of at most $vL^d/2$ even points of $T$
+\[\bigl\|D^{1/2}P^2D^{1/2}\bigr\|\le1-\Bigl(\frac\mu dv^{-2/d}-\rho\Bigr)L^{-2}.\]
+\end{lemma}
+\noindent Now let $|H|=vL^d/2$. By the lemma the summand in (\ref{sumH}) is $\exp(-\Theta S_n)$ with
+\[\Theta\ge(d-1)\Bigl(\frac v2-\delta\Bigr)\Bigl(\frac2{d+2}-2\eps\Bigr)+\frac\mu{2d}v^{-2/d}-\frac\rho2-\delta M-o(1)\]
+for $v\in[v_0,v_1]$. For $v<v_0$ the norm is at most that for $v_0$, since it increases with $H$. For $v>v_1$ we use only the first term. Choose $v_0$ small and $v_1$ large, then $R,M$ by the lemma, and then $\delta,\eps$ small. Then $\Theta\ge\kappa_d-2\rho$ in all cases. There are $e^{o(S_n)}$ summands, so $p_n\le e^{-(\kappa_d-3\rho)S_n}$ for large $n$.
+\end{proof}
+\begin{proof}[Proof of Lemma \ref{fk}]
+Suppose that the bound fails for some $R,M$ and arbitrarily large $L$. Then there are $L\to\infty$, $v$, $H$ and functions $g$ on the even points with $\|g\|=1$ and
+\[\langle g,(1-D^{1/2}P^2D^{1/2})g\rangle\le\Lambda L^{-2},\qquad\Lambda=\tfrac\mu dv^{-2/d}-\rho .\]
+Let $w=D^{1/2}g$ on the even points and $w=PD^{1/2}g$ on the odd ones. The left side is
+\[s\sum_{x\notin H}g(x)^2+\langle w,(1-P)w\rangle,\qquad\langle w,(1-P)w\rangle=\frac1{2d}\sum_{\text{edges }xy}(w(x)-w(y))^2 .\]
+So $\sum_{x\notin H}g(x)^2\le\Lambda/M$, and $\|w\|^2\to2$. Scale space by $1/L$ and $w/\sqrt2$ so that its norm in $L^2$ is preserved. By Rellich's theorem a subsequence of these functions converges strongly in $L^2$ to a function $W$ on the torus of side $R$ with $\|W\|=1$ and $\int|\nabla W|^2\le d\,\Lambda$. Further, the indicator functions of $H$ converge weakly to some $\frac12\chi$ with $0\le\chi\le1$ and $\int\chi\le v$, because the even points have density $\frac12$. We have $\int W^2(1-\chi)\le\Lambda/M$. Here $v$ now is the limit of the values above.
+
+If this happens for the same $R$ and all large $M$, we take a limit again and get such $W,\chi$ with $\int W^2(1-\chi)=0$. Then $\chi=1$ where $W\ne0$, so $\{W\ne0\}$ has volume at most $v$, while $\int|\nabla W|^2\le\mu v^{-2/d}-d\rho$. If such $W$ exist for all large $R$, cut each torus open: in each coordinate direction there is a slab of width $1$ that carries at most $\frac2R$ of $\int(W^2+|\nabla W|^2)$, and we multiply $W$ by a cutoff function that vanishes in the middle of the slab. The new function is defined on $\R^d$, is $0$ outside a set of volume at most $v$, and its norm and Dirichlet integral differ from the old ones by $O(R^{-1/2})$. For large $R$ this contradicts the Faber--Krahn inequality.
+\end{proof}
+
+\section{The Lifshitz tail}
+\begin{proof}[Proof of Corollary \ref{lif}]
+The mean of the product of the phases along a closed path is $1$ if its flow is $0$, and $0$ otherwise. So $\int z^nd\nu(z)=\E\langle1_0,P_\theta^n1_0\rangle=p_n$, and $\nu$ is symmetric. De Bruijn's Tauberian theorem \cite[Theorem 4.12.9]{BGT} turns Theorem \ref{wind} into the claim with $A_d=\kappa_d^{(d+2)/2}(\frac d{d+2})^{d/2}$, which is the number above.
+\end{proof}
+
+\section{A finite gap between zero winding and every nonzero pattern}
+For a walk from the origin write its integer edge flow using one reference orientation per undirected edge. For a nonzero finitely supported circulation $u$ let $C_{2m}(u)$ be the number of closed walks with that flow. On the square lattice a finitely supported face winding pattern specifies this flow by taking differences across edges. The zero pattern has a quantitative advantage at \textbf{each even length}, independently of the asymptotic result.
+\[
+C_{2m}(u)\le (1-K^{-2}) C_{2m}(0),\qquad
+K=\lfloor 2m/\|u\|_1\rfloor+1 .
+\]
+
+In particular there are no ties with a nonzero pattern.
+
+\textbf{Proof.} Let $a(f)$ count $m$-step walks from the origin with flow $f$. Split a closed walk at its midpoint and read the second half backwards. Its two flows differ by $u$, and the divergence condition forces their endpoints to agree. This is a bijection, so
+\[\mathfit{C_{2m}(u)=\sum_f a(f)a(f-u),\qquad
+2\big(C_{2m}(0)-C_{2m}(u)\big)=\sum_f(a(f)-a(f-u))^2 .}\]
+
+The support has flow norm at most $m$, so a translate by $K u$ has disjoint support. Telescope $a(f)-a(f-Ku)$ in $K$ steps and apply Cauchy--Schwarz. After summing over $f$, the left squared difference totals $2C_{2m}(0)$ and the right side is at most $2K^2(C_{2m}(0)-C_{2m}(u))$. All sums can be restricted to the union of the finitely many translated supports.
+
+The same proof works on any locally finite graph for flows, with a fixed start. It also gives an exact algorithm by counting only half-length walks. \href{https://arxiv.org/abs/1307.5332}{Saloff-Coste--Zheng} concerns the asymptotic return order.
+
+\section*{Computational checks}
+\noindent For $n=2,4,\dots,12$ the numbers $4^np_n$ in $\Z^2$ are $4$, $28$, $232$, $2092$, $19864$, $195352$, and in $\Z^3$ the numbers $6^np_n$ are $6$, $66$, $876$, $12786$, $197796$, $3183156$. The conditional bound behind (\ref{coins}) was checked for all sequences of even positions with $n\le10$ in $\Z^2$ and $n\le6$ in $\Z^3$. The inequality used for (\ref{var}) was tested on $300$ random chains. Such small $n$ do not test the constants $\kappa_d$: corrections of relative order $1/\log n$ are to be expected.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{FlowOverlap.cost}, \texttt{FlowOverlap.telescope} and \texttt{FlowOverlap.force} prove the finite autocorrelation estimate. The growth order uses Saloff-Coste and Zheng.\par}
+
+The accompanying \texttt{Kenyon005.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BGT} N.~Bingham, C.~Goldie, J.~Teugels, \emph{Regular variation}, Cambridge University Press, 1987.
+\bibitem{BK} M.~Biskup, W.~K\"onig, \emph{Long-time tails in the parabolic Anderson model with bounded potential}, Ann. Probab. 29 (2001), 636--682.
+\bibitem{K} R.~Kenyon, \emph{Open problems}, web page, \href{https://gauss.math.yale.edu/~rwk25/openprobs/index.html}{gauss.math.yale.edu/$\sim$rwk25/openprobs}.
+\bibitem{N} S.~Nakamura, \emph{Lifshitz tail for 2D discrete Schr\"odinger operator with random magnetic field}, Ann. Henri Poincar\'e 1 (2000), 823--835.
+\bibitem{SZ} L.~Saloff-Coste, T.~Zheng, \emph{Random walks on free solvable groups}, Math. Z. 279 (2015), 811--848, \href{https://arxiv.org/abs/1307.5332}{arXiv:1307.5332}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html}{Open problems, Archived Yale list, item 5}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

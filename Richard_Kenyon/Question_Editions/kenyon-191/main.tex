@@ -1,0 +1,929 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Dense double-dimer chords and the Dirichlet arc loop ensemble},
+pdfsubject={Kenyon research questions, no. 191}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Dense double-dimer chords and\\the Dirichlet arc loop ensemble}\\[0.4em]
+\large Kenyon research questions, no. 191}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We prove convergence of the chord measure to the endpoint pairs of the Dirichlet arc loop ensemble in two regimes. The first uses the continuum pairing law followed by a dense limit with weakly balanced alternating signs. The second is simultaneous on an even square grid with a node at every perimeter vertex. We unfold a matching on two glued squares to randomize all chain signs, compute a reflected covariance by subtracting inverse kernels, and use the resulting second moments to recover the boundary chords from bulk cell distances. Both limits are invariant under disk automorphisms.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Is the random chord diagram obtained by conformally mapping the box to the disk and joining double-dimer partners M\"obius invariant in the dense limit?~\cite{QuestionSource}
+
+The chord measure retains the multiplicities of all pairs off the diagonal. We obtain the same answer with evenly spaced continuum nodes and with a full square matching superposed on an independent matching of the square stripped of its perimeter. The simultaneous result uses the ordinary half-plane loop theorem and the interior estimates specified in Section~\ref{simultaneous}.
+
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\section{Setting and claim}
+Let $\T$ be the unit circle and take $2n$ cyclically ordered nodes $z_1,\ldots,z_{2n}$. Use the double-dimer pairing law of Kenyon and Wilson \cite[Section 2.4]{KW}, with the lattice limit taken for these fixed nodes. Equivalently it is the noncrossing law specified by their confining-subset formula with chordal distances. The chord measure puts mass one at each unordered pair of partners. Its space is $(\T^2\setminus\mathrm{diag})/\mathrm{swap}$, with vague convergence for measures. This topology tests all macroscopic chords and retains multiplicity.
+
+Write $\sigma_n$ for the sign on the circle alternating between $+1$ and $-1$ at the nodes. Assume
+\begin{equation}\label{balance}
+                         \sigma_n\longrightarrow0
+              \quad\text{weakly against continuous functions in arclength.}
+\end{equation}
+This covers equally spaced nodes, their images under fixed smooth circle diffeomorphisms, and fixed changes of boundary coordinate with absolutely continuous length measure in the original coordinate. Indeed boundedness of the signs permits $L^1$ tests.
+
+\begin{theorem}\label{result}
+Under (\ref{balance}) the chord measure converges in law to the endpoint measure of the arc loop ensemble $A_{-\lambda,\lambda}$ in $\D$. In particular the limit is M\"obius invariant.
+\end{theorem}
+
+This answers the invariance question of \cite[Figure 6]{KW} in the continuum-node setting of that section. It concerns the pairing and uses no hypothesis of convergence of the lattice paths themselves. The result also permits diagonal sequences in which the lattice error in the finite pairing distribution tends to zero in total variation. Theorem~\ref{dense-grid} below treats the simultaneous limit for a square with a node at every perimeter vertex.
+
+\paragraph{Fields and arcs.}
+Normalize the Dirichlet Gaussian free field (GFF) by the kernel
+$G_D(z,w)=\log|(1-z\bar w)/(z-w)|$ on the disk. Then $\lambda=\pi/2$ and a level line has jump $2\lambda=\pi$. This multiplies the fields in \cite{QW} by $\sqrt{2\pi}$. The Neumann covariance $G_N$ on mean-zero tests has
+\begin{equation}\label{N}
+        (G_N-G_D)(z,w)=-2\log|1-z\bar w|
+\end{equation}
+up to functions of one variable. Denote the Dirichlet covariance in the components cut out by an arc collection $A$ by $G^A$, zero between different components. For a real smooth interior density $f$ of integral zero, $P f$ is its harmonic balayage on the circle, so a harmonic extension paired with $f$ equals its boundary values paired with $P f$. We use angle measure $d\theta$ rather than probability measure for the densities.
+
+\section{Two choices of jumps for a finite pairing}
+For balanced signs $\epsilon_i\in\{-1,1\}$ at the nodes put
+\[
+ U_\epsilon=\prod_{i<j}|z_i-z_j|^{\epsilon_i\epsilon_j/2}.
+\]
+Write $\epsilon^0$ for alternating signs. Call a link pattern compatible with $\epsilon$ when its pairs have opposite signs. The Kenyon--Wilson law satisfies
+\begin{equation}\label{kw}
+        \PP(\text{compatible with }\epsilon)=U_\epsilon/U_{\epsilon^0}.
+\end{equation}
+Indeed flip the alternating signs on the subset where the two sign lists differ. Compatibility says that this subset is paired internally, and the product is the confining-subset ratio in \cite{KW}. The tests determine the pairing law by the triangular Dyck incidence matrix.
+
+\begin{lemma}\label{couplings}
+One may draw simple disjoint arcs $A_n$ with this endpoint law such that the following two field constructions hold.
+\begin{enumerate}
+\item Label each complementary cell by the constant $+\lambda$ or $-\lambda$ prescribed by its boundary intervals, with boundary values $\lambda\sigma_n$. Add independent zero-boundary GFFs in the cells. The result has Dirichlet covariance and mean $u_n$, the harmonic extension of $\lambda\sigma_n$.
+\item Given the arcs, give each arc independently a fair jump $\pm\pi$. The cell constants are then defined up to an additive constant by following the adjacency tree. Given the resulting list of boundary jumps $\pi\epsilon$, adding independent cell GFFs gives the Dirichlet GFF with the corresponding stepped boundary data, modulo the same constant.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take the GFF level lines for alternating boundary conditions. Their pattern probabilities are $Z_\beta/U_{\epsilon^0}$ for the pure multiple $\mathrm{SLE}_4$ partition functions \cite[Theorem 1.4]{PW}. They have (\ref{kw}) by the conformal block expansion \cite[(3.10)--(3.12)]{LW}. The domain Markov property of the level lines gives the stated independent residual fields. For a compatible choice of jumps the height on a cell is constant along its entire boundary, since a shielded interval bounded by a complete pair has net jump zero.
+
+For general balanced signs, cut the cyclic order at a minimum of the running sum. The jump list is then a Dyck list. Theorem 4.1 of \cite{LW}, with the common height shifted, gives pattern probabilities $\ind_{\mathrm{compatible}} Z_\beta/U_\epsilon$. The use of the circle follows by conformal covariance. Conditional on a compatible pattern the joint arc law is independent of this jump list. Indeed expose all but a specified arc by starting at the prescribed up-jumps for the other arcs. On the event they realize their specified pairs the remaining domain has just the two unmatched jumps, and its two boundary values differ by $\pi$. The conditional curve there is chordal $\mathrm{SLE}_4$. This holds for each choice of remaining arc, so global multiple SLE uniqueness \cite[Theorem 1.2]{BPW} applies. This argument also gives the residual field property by the successive level line couplings.
+
+There are $2^n$ possible jump assignments per pattern. Randomizing them gives each list probability $2^{-n}U_\epsilon/U_{\epsilon^0}$ by (\ref{kw}), and then the conditional pattern and arc laws just described. This proves the second construction.
+\end{proof}
+
+\section{Boundary variance}
+For each arc $a$, choose one side in the disk and the corresponding interval on the circle, consistently. For zero-mass tests set
+\[
+                s_a(f)=\int_{\mathrm{side}(a)} f,\qquad
+                t_a(g)=\int_{\mathrm{interval}(a)}g .
+\]
+Changing the choice negates both coordinates. Conditional on $A_n$, the random cell contribution to the second field of Lemma~\ref{couplings} is $\pi\sum_a \xi_a s_a(f)$ and its harmonic boundary contribution is $\pi\sum_a \xi_a t_a(Pf)$, with the same independent signs $\xi_a$. Taking the mean square difference of the field and its harmonic boundary part gives
+\begin{equation}\label{trace}
+  \pi^2\E\sum_{a\in A_n}(s_a(f)-t_a(Pf))^2+\E G^{A_n}(f,f)=G_D(f,f).
+\end{equation}
+
+\begin{lemma}\label{edge}
+For $g$ a smooth real boundary density of integral zero with primitive $H$ in angle,
+\[
+      \pi^2\E\sum_{a\in A_n} t_a(g)^2
+      \ \longrightarrow\
+      \int_0^{2\pi}\int_0^{2\pi}
+          \frac{(H(\theta)-H(\phi))^2}{|e^{i\theta}-e^{i\phi}|^2}\,d\theta\,d\phi.
+\]
+This expression for $g=Pf$ is $(G_N-G_D)(f,f)$. The prelimit expectations are bounded by $C\|g\|_\infty^2$ and the signed sum $\pi\sum_a\xi_a t_a(g)$ has bounded fourth moments for each fixed $g$.
+\end{lemma}
+\begin{proof}
+For one odd $i$ and one even $j$ the pair probability from (\ref{kw}) is
+\[
+           \frac{b_i b_j}{|z_i-z_j|^2},\qquad
+           b_i=\prod_{k\ne i}|z_i-z_k|^{(-1)^{1+i+k}}.
+\]
+Both measures $\sum_{i\ {\rm odd}}(b_i/2)\delta_{z_i}$ and its even counterpart converge to uniform probability on the circle. To see this, choose a unit complex constant in
+\[
+           R_n(z)=c_n\frac{\prod_{j\ {\rm even}}(z-z_j)}
+                               {\prod_{i\ {\rm odd}}(z-z_i)}
+\]
+so that its boundary values are purely imaginary and its real part is positive inside. Interlacing makes this choice possible. In fact on the circle each linear factor is a constant times $e^{i\theta/2}$ times a real sine. After rotation the simple pole coefficients in the basis $(z_i+z)/(z_i-z)$ are real and have the same sign because the zeros alternate with the poles. Choose that sign positive. Their magnitudes are $b_i/2$ by residues and the remaining constant is imaginary. The reciprocal has the analogous representation for even sites. The imaginary part of the principal logarithm of $R_n$ is bounded with alternating boundary values $\pm\pi/2$, and $\log|R_n(0)|=0$. Thus (\ref{balance}) and harmonic conjugacy give $R_n\to1$ locally uniformly. The two positive measures have mass at most one by evaluation at zero and their Poisson integrals converge to one. This proves the measure claim.
+
+The squared difference quotient extends continuously across the diagonal. Integrating against these two measures proves the limit and uniform bound. In the convention $H_m=(2\pi)^{-1}\int H(\theta)e^{-im\theta}\,d\theta$ the integral is $4\pi^2\sum_{m\ne0}|m|\,|H_m|^2$, by the geometric series for a difference of powers. This is the quadratic form of $-2\log|e^{i\theta}-e^{i\phi}|$ on $g=H'$. Harmonic extension in both variables gives (\ref{N}).
+
+For the moment bound let $B$ be the sites of positive boundary jumps. By Lemma~\ref{couplings} their probability is proportional to
+\[
+    \prod_{i<j:\ i,j\in B}|z_i-z_j|^2
+                \prod_{i\in B}\prod_{j\ne i}|z_i-z_j|^{-1},\qquad |B|=n .
+\]
+This is a projection determinantal process by the Vandermonde formula. The signed sum is, up to sign, $2\pi$ times the centered sum of $H$ over $B$, by integration by parts and sign symmetry.
+
+Here is a short moment argument. For a real diagonal matrix $L$ of values of $H$ and a projection $P_0$, the log moment generating function of the centered linear statistic has second derivative
+\[
+              \|(1-P_t)L P_t\|_{\rm HS}^2,
+\]
+where $P_t$ projects onto $e^{tL/2}\operatorname{im}P_0$. Indeed exponential tilting multiplies each row of a basis matrix by the corresponding diagonal entry of $e^{tL/2}$, and the variance formula follows by the one- and two-site minors. Put $E=e^{tL/2}$. Since $E$ commutes with $L$,
+\[
+        (1-P_t)L P_t=(1-P_t)E(1-P_0)L P_0 E^{-1}P_t .
+\]
+Thus the second derivative is at most $e^{2|t|\|L\|}$ times its value at zero, uniformly bounded for $|t|\le1$ by the variance already proved. Integration gives uniformly bounded exponential moments of both signs, hence the fourth moment.
+\end{proof}
+
+\section{The local set limit}
+Include the circle in all closed sets when taking Hausdorff limits. Use the alternating labels $h_n$ from the first construction of Lemma~\ref{couplings}, so $h_n$ is $\pm\lambda$ on each cell. We claim that the closed sets with these labels converge in distribution to the Dirichlet arc loop ensemble $A$ with its alternating labels. We spell out the needed argument because Hausdorff convergence by itself would not identify the chords.
+
+For any fixed interior point $z$, uniformly on compact subsets,
+\begin{equation}\label{thin}
+       \PP\{\operatorname{dist}(z,A_n)<r\}\le C/|\log r|
+\end{equation}
+for small $r$. In fact total variance for a smooth nonnegative approximate point mass $\phi$ gives $G_D(\phi,\phi)-\E G^{A_n}(\phi,\phi)=\Var\int h_n\phi\le\lambda^2$. The difference of Green kernels is nonnegative. Shrinking the mass at $z$ and using Fatou bounds the expectation of the log ratio of the disk conformal radius to the cell conformal radius by $\lambda^2$. Deterministic interior points are missed almost surely by the finite SLE arcs. The quarter theorem now gives (\ref{thin}).
+
+Take a convergent subsequence in the space of compact sets together with labels on a countable dense subset of the disk, using an almost surely convergent realization. The limit misses each fixed interior point almost surely by (\ref{thin}) and has zero area by integration. Each compact connected subset of a limiting cell is eventually disjoint from $A_n$ and in a single prelimit cell. Consequently the labels converge locally to a constant sign on each cell, and as bounded functions in $L^1$. The cells are simply connected since the full closed set including the circle is connected. For $z$ away from the limiting set the kernel limit of the domains containing $z$ is its limiting cell. This follows from compact containment and Hausdorff convergence, since no open neighborhood meeting the limiting set can stay in the domains. By the Carath\'eodory kernel theorem, the Green kernels converge off the diagonal also when the two points are in different limiting cells. In that case if a second point is in the same prelimit domain, its preimage by a normalized disk map must approach the circle. Domination by $G_D$ gives convergence of the integrated covariances.
+
+Since $u_n\to0$ locally uniformly by (\ref{balance}), the first decomposition of Lemma~\ref{couplings} passes to a zero-boundary GFF decomposed into this bounded label function and zero-boundary residual fields on the limiting cells. This follows directly by the conditional Gaussian characteristic functions for finite collections of tests. In particular this gives a thin local set with values $\pm\lambda$, with no singular part supported on the closed set. Uniqueness of two-valued local sets \cite[Proposition 3.1]{AS} identifies it as $A_{-\lambda,\lambda}$. We use the properties recalled in \cite[Sections 2 and 3]{QW}. In the open disk $A$ is a locally finite family of disjoint boundary-to-boundary simple arcs. Its cells form a tree by adjacency across arcs. Neighboring labels have opposite signs. The law is conformally invariant. Giving the arcs independent fair jumps $\pm\pi$ instead and adding the independent cell fields yields a Neumann GFF modulo constants by \cite[Theorem 1]{QW}.
+
+\section{Separation counts}
+Let $N_n(z,w)$ and $N(z,w)$ count arcs separating two interior points in $A_n$ and $A$. They are tree distances. We show joint convergence of all finite distance matrices at deterministic interior sites.
+
+\begin{lemma}\label{counts}
+For $z,w$ in a compact subset of the disk,
+\begin{align}
+ \E N_n(z,w)&=\PP(h_n(z)\ne h_n(w))+V_n(z,w)
+                           -\frac{(u_n(z)-u_n(w))^2}{\pi^2},\label{var}\\
+ V_n(z,w)&=\E\sum_{a\in A_n} t_a(P(\delta_z-\delta_w))^2
+                              \le C |z-w|^2.\notag
+\end{align}
+For each fixed $z,w$ the random variables $N_n(z,w)$ are uniformly integrable.
+\end{lemma}
+\begin{proof}
+For a difference of two smooth approximate point masses, subtract the second moments of the two field constructions. Their residual covariances cancel. Independent signs on the arcs in the second construction give the sum of squared cuts. Its other description as a GFF with random stepped boundary gives the sum of squared boundary cuts after subtracting the Dirichlet variance. In the first construction the deterministic mean contributes the squared difference of $u_n$. Shrink the masses for fixed $n$ to get (\ref{var}), since the alternating squared label difference divided by $\pi^2$ is the indicator of different labels. Lemma~\ref{edge} and the interior gradient bound for the Poisson kernel give the estimate.
+
+For a fixed smooth zero-mass test $f$, the variable $Z_n(f)=\sum_a\xi_a s_a(f)$ has bounded fourth moment uniformly in $n$. Indeed $\pi Z_n(f)$ is the conditional expectation of the second field applied to $f$ given arcs and signs. Use Jensen and its description by a Dirichlet GFF plus the harmonic boundary term of Lemma~\ref{edge}. For $f_0=\delta_z-\delta_w$ its signed cut variable can be approximated in $L^2$ uniformly in $n$ by these smooth versions. To smooth a point by a probability density within distance $r$, Jensen bounds the squared error by the average of $\E N_n(z,z')$ for $|z-z'|\le r$. This tends uniformly to zero by (\ref{var}) and (\ref{thin}). Therefore $Z_n(f_0)^2$ are uniformly integrable, as they are uniformly approximable in $L^1$ by variables bounded in $L^2$. Taking conditional expectations given the arcs preserves uniform integrability and gives $N_n(z,w)$.
+\end{proof}
+
+\begin{lemma}\label{identify}
+Jointly with the labeled sets, $N_n$ converges in law to the arc loop ensemble distance $N$ on any countable list of fixed interior sites.
+\end{lemma}
+\begin{proof}
+Include a countable dense list of sites and all dyadic subdivisions of line segments joining them. The distances are tight by (\ref{var}). Pass to a joint subsequential almost sure realization as before and denote the limiting pseudometric by $N'$. It vanishes between sites of a common limiting cell since they can be joined by a compact path in that cell. Parity of $N_n$ gives inequality of alternating labels exactly at odd distances. In particular
+\[
+      \PP(N_n(z,w)\ge 2)\le
+         \tfrac12\E[N_n(z,w)-\ind_{\{h_n(z)\ne h_n(w)\}}]
+                      \le C |z-w|^2
+\]
+on compacts, and the same bound holds for $N'$ by convergence of integer values.
+
+On each listed segment the chance that any one of its $2^k$ subsegments has endpoints at $N'$ distance at least two is at most $C2^{-k}$. Almost surely all sufficiently fine dyadic subdivisions avoid this event, simultaneously in the sense of a countable intersection over segments. Take two adjacent limiting cells. A disk around an interior point of their common arc can be chosen meeting only these two cells and that arc, by local finiteness and local straightening of a simple arc. Use a listed segment in this disk with endpoints in opposite cells. Some consecutive subdivision points are in different cells, so the $N'$ distance of these cells is one. The triangle inequality along the tree now gives $N'\le N$. This direction allows for the possibility that a very thin passage in a prelimit cell joins two distinct limiting cells.
+
+To rule that out we use the sharp second moment. Let $V$ be the limit of $V_n$ from Lemma~\ref{edge}. Uniform integrability gives
+\[
+          \E N'(z,w)=\PP(h(z)\ne h(w))+V(z,w),
+\]
+where $h$ is the limiting alternating label. In the arc loop ensemble itself the two field decompositions in \cite{QW} imply for smooth zero-mass $f$
+\[
+       \pi^2\E\sum_{a\in A} s_a(f)^2
+            =\E\left(\int f h\right)^2 + (G_N-G_D)(f,f).
+\]
+Indeed conditional on the cells the independent jumps give the squared norm of the individual cut integrals. Equivalently take conditional expectations of the random cell contribution given the geometry and finitely many independent jump signs, and increase their number. The jump series is the cell labeling of \cite[Theorem 1]{QW}. Only the upper bound on the sum by the right side is needed here. Take differences of smooth approximate point masses and use Fatou on the left. By (\ref{N}) and Lemma~\ref{edge} the covariance term divided by $\pi^2$ tends to $V(z,w)$. This proves
+\[
+                \E N(z,w)\le\PP(h(z)\ne h(w))+V(z,w).
+\]
+Together with $N'\le N$ this gives equality almost surely for the whole countable list. It identifies every subsequential limit.
+\end{proof}
+
+\section{From cell distances to the boundary pairing}
+For a finite list of smooth compactly supported real zero-mass densities $f_j$, use vectors $s_a=(s_a(f_j))_j$. We consider them up to a common sign per arc. We first show convergence in law of the point measures of nonzero such vectors off zero, and convergence of the expected sums of squared norms.
+
+Root the cell tree at a deterministic interior site $o$. Choose for each cut the side away from $o$. For other sites $z_i$ the vector
+\[
+                V(z_i)=(\ind_{\{a\ \mathrm{separates}\ o,z_i\}})_a
+\]
+has squared norm $N(o,z_i)$, and similarly before the limit. The distance matrix on these sites and $o$ determines the multiset of all nonempty cut patterns, including multiplicities. Indeed the two root paths to $z_i,z_j$ have common initial length
+\[
+                    \frac{N(o,z_i)+N(o,z_j)-N(z_i,z_j)}2 .
+\]
+On the path to $z_i$, the $k$th edge cuts off exactly the indices $j$ for which this expression is at least $k$. Count it only for the least index on that side. Two distinct edges inducing the same pattern are counted separately at different depths.
+
+The integral of $f_j(z)V(z)$ is the column of cut integrals. Approximate all columns by empirical averages at independent uniform points on a compact disk containing the supports, with the constant area factor. The expected sum of squared column $\ell^2$ errors is at most $C/m$ for $m$ points, uniformly also before the limit, since the expected distances to $o$ are bounded on the compact disk by Lemmas~\ref{counts} and \ref{identify}. For fixed $m$ the empirical multiset is determined by the distance matrix and the sampled positions, so convergence follows from Lemma~\ref{identify} by integration over positions.
+
+For a Lipschitz test $\psi$ on vectors, even under sign change and vanishing on a ball of radius $\delta>0$, use
+\begin{equation}\label{lip}
+  \left|\sum_a\psi(v_a)-\sum_a\psi(w_a)\right|
+       \le\frac{\operatorname{Lip}(\psi)}{\delta}
+               (\|v\|_2+\|w\|_2)\|v-w\|_2 .
+\end{equation}
+Only indices where one of the norms is at least $\delta$ contribute. The norms on the right sum squares over all arcs and coordinates. Cauchy--Schwarz and the approximation show joint convergence of the test sums. For the expected squared norms themselves use polarization of the common initial length above, convergence in expectation from Lemma~\ref{identify} and the uniform bound on compact sets. This applies to lists including arbitrary linear combinations of the tests.
+
+Now fix a finite list of smooth boundary densities $g_j$ of integral zero. Approximate them by $f_{j,r}$ on thin compact annuli tending to the circle, with angular densities $g_j$ and a common smooth nonnegative radial probability density supported on $(1-2r,1-r)$. Then $P f_{j,r}\to g_j$ uniformly and $G_D(f_{j,r},f_{j,r})\to0$. For the latter use positivity of the kernel, bounded angular density and the angular average of the disk Green function at radii $\rho,\rho'$, which is $-\log\max(\rho,\rho')$. It follows from (\ref{trace}) and Lemma~\ref{edge} that
+\begin{equation}\label{toward}
+    \sup_n\E\sum_{a\in A_n}|s_a(f_{j,r})-t_a(g_j)|^2
+                                     \longrightarrow0 .
+\end{equation}
+For the limiting arcs the columns of $s_a(f_{j,r})$ are Cauchy in mean squared norm as $r\downarrow0$. Apply the just-proved convergence of expected squared norms to $f_{j,r}-f_{j,r'}$ and use (\ref{toward}). Their limit has entries $t_a(g_j)$ since on each individual crosscut the indicator of the chosen side converges radially at all boundary points except its two endpoints. Equivalently apply Fatou to the column differences as $r'\to0$ for fixed $r$. A second application of (\ref{lip}) now gives the convergence for the boundary vectors.
+
+Finally take primitives of $g_j$ to be the real and imaginary parts of $z$ and $z^2$ on the circle. The boundary vector of a chord $\{z,w\}$ is then
+\[
+                          \pm (z-w,z^2-w^2).
+\]
+Off zero this determines the unordered endpoints continuously, since division yields $z+w$. The vector norm controls chord length from below and above up to fixed factors. The squared norm bound ensures local finiteness off the diagonal. Continuous compactly supported chord tests are recovered by uniform approximation by even Lipschitz vector tests away from zero, with the error controlled by the same squared norm bound. This proves convergence of the chord point measures. Invariance follows from that of $A$ and equivariance of endpoint extraction, proving Theorem~\ref{result}.
+
+
+\section{The lattice with a node at every perimeter vertex}\label{simultaneous}
+
+There is a second way to make the nodes dense. Take a $2m$ by $2m$ grid
+of square centers in $Q=(0,1)^2$, with mesh $\delta=1/(2m)$. Independently
+sample uniform matchings of the full grid and of the grid left after
+removing the entire perimeter. The superposition has one chain end at
+each perimeter vertex. Attach short outward stubs to the sides, using
+diagonal stubs to the four corners, and take the image of the endpoints
+under a conformal map $\chi:Q\to\D$.
+
+\begin{theorem}\label{dense-grid}
+In this model the chord measure converges to the same law as in
+Theorem~\ref{result}. In particular the microscopic spacing in this
+square model gives M\"obius invariance.
+\end{theorem}
+
+The related folding coupling and alternating boundary models of
+Lis, Rey and Ryan \cite{LRR} explain the two choices of arc signs at
+finite mesh. Their arc statistics include the number and parity at
+a bulk point with a distinguished boundary portion. In the present
+all-perimeter model we use two-point covariance, including the mixed
+bulk and boundary terms, to recover the entire random endpoint
+measure. We give the argument separately. In particular, no estimate uniform in
+the number of marked points is being inferred from a convergence theorem
+for a fixed number of marks. We use the following inputs. The inverse
+kernel for even boards, including its regular part in the interior, is
+given in \cite{even}. For the geometry we use the ordinary half-plane
+loop limit \cite[Theorem 1.1]{loops}, the interior comparison in
+\cite{corner}, and the exterior-uniform local identity for the ordinary
+height in \cite{chains}. The two latter arguments use only interior
+windows here. We detail the transfer, since comparison near a side for
+a bounded number of deletions would be insufficient.
+
+\subsection{Gluing two copies of the board}
+
+Use white-to-black orientation and the four complex unit directions as
+entries of $K$, with white rows and black columns. A unit directed edge
+in direction $d$ gives the increment from its right face to its left.
+Write $P$ for the full inverse and $M$ for the inner inverse extended
+by zeros. Let $X_e$ be the first occupation minus the second. With the
+stubs, these increments multiplied by $\pi$ define a height
+$\Phi_\delta$ whose boundary values alternate between $\lambda$ and
+$-\lambda$. The additive constant is fixed by that prescription. In fact
+the stubs balance the divergence at the endpoints and the endpoint
+colors alternate. Thus
+\begin{equation}\label{grid-series}
+ \Phi_\delta=h_\delta+\pi\sum_j \xi_j I_{\delta j}.
+\end{equation}
+Here $h_\delta$ is the alternating cell label of the chains,
+$I_{\delta j}$ are inside indicators of closed loops, and the
+$\xi_j$ are independent fair signs given the geometry. Indeed the
+chains are disjoint crosscuts, each cell reaches a boundary interval,
+and the fixed colors force the chain jumps. Doubled edges give zero.
+
+Identify corresponding perimeter vertices of two copies of the full
+grid. Keep both copies of each perimeter edge. This is a bipartite
+sphere graph with the same Kasteleyn phases on both sheets. Every
+quadrilateral has alternating phase ratio $-1$, and the digons have
+ratio $+1$. In a single uniform matching of this graph let $Y_e$ be the
+upper occupation minus the lower. On unfolding, all chains still have
+opposite endpoint colors, since a noncrossing pairing of an alternating
+list pairs opposite colors. Both end edges of a chain are therefore
+on the same sheet. Switching sheets independently on the chains so
+that every end edge is on top produces precisely a full and an inner
+matching. Each pair has the same number of preimages, two choices per
+chain. Hence the increments $\pi Y_e$ give the height with independent
+fair chain jumps as well as the independent loop signs, modulo constants.
+
+Write $s,t=\pm1$ for sheet indices. The glued inverse in those indices
+is
+\[
+                        (P+st M)/2 .
+\]
+The formula is independent of the index at an identified vertex. In
+multiplication at an interior row the two inverse identities add or
+cancel for a source off the seam. A seam source uses just the full
+inverse and gives zero there. A seam row sums the two contributions,
+leaving the full inverse identity, also on the seam. This proves the
+formula even at the four corners.
+
+Let $F_\delta$ be the covariance of the second height minus that of the
+first on tests of total mass zero, including boundary tests. By
+independence of the signs, with $s_a$ denoting cut mass using the same
+side on the boundary as in the bulk,
+\begin{equation}\label{grid-cov}
+ F_\delta(f,g)=\pi^2\E\sum_a s_a(f)s_a(g)
+                         -\operatorname{Cov}(h_\delta(f),h_\delta(g)).
+\end{equation}
+For increments across edges $e=(w,b), e'=(w',b')$ the same difference is
+\begin{equation}\label{grid-prod}
+ \pi^2 K_e K_{e'} (P-M)(b,w') (P-M)(b',w).
+\end{equation}
+Indeed for an ordinary inverse $C$ the two-edge covariance is the
+diagonal occupation term minus $K_e K_{e'} C(b,w') C(b',w)$, by
+differentiating the determinant \cite{dimers}. The diagonal terms agree
+in the two models. The sheet signs on the glued graph leave the two
+mixed products of $P$ and $M$, in place of the two unmixed products
+in the independent pair. This argument includes coincident edges.
+
+\subsection{Bounds and the reflected term}
+
+With $\ell$ lattice distance there is an absolute constant such that
+\begin{equation}\label{grid-green}
+ |P(b,w)|+|M(b,w)|\le C/(1+\ell(b,w)).
+\end{equation}
+For detail, in the real convention of \cite{even} the normal equations
+on a square split into two scalar grid Laplacians. Each coordinate
+reflects at one end and is killed at the other. Inverting the
+first-order operator thus uses one first difference of a Green column,
+with zero across a killed end. The continuous-time heat kernel on a
+line with jump rate one per edge satisfies
+\[
+ |\nabla^j p_t(k)|\le C(1+t)^{-(1+j)/2}
+                   (1+|k|/\sqrt{1+t})^{-4},\qquad j=0,1.
+\]
+For $t\ge1$ integrate the Fourier multiplier
+$(e^{iu}-1)^j e^{-2t(1-\cos u)}$ directly or four times by parts,
+scaling $u$ by $1/\sqrt t$ and bounding by a Gaussian times a
+polynomial. For $t\le1$ use the Poisson jump count. Even reflection
+at the outside half-step and odd reflection at the killing site
+give the same bounds up to constants for $t\le m^2$ by summing
+images. The product with one difference integrates at cost
+$C/(1+\ell)$. For later times the mixed interval modes are
+$\cos((k+1/2)\pi(j+1/2)/(m+1/2))$ on $0\le j<m$, up to reversal.
+Their eigenvalues are bounded below by $c(k+1/2)^2/m^2$, so the
+differentiated product is at most $Cm^{-3}e^{-ct/m^2}$. Its integral
+costs $O(m^{-1})$. Use $m-1$ in the inner board.
+
+On compact interior sets we can be more precise, including when the
+two sites coalesce. Use integer indices beginning at $(0,0)$ for
+the full square. Give black sites of even-even and odd-odd type
+indices $a=0,1$, and white sites of odd-even and even-odd type
+indices $b=0,1$. In formulas with these type indices let $z,w$ denote
+the black and white positions. Use a conformal chart $\phi:Q\to
+\mathbb H$, with infinity on a straight side. Put $x=\phi(z)$,
+$y=\phi(w)$ and take $R$ from the explicit formula of \cite{even},
+the product of the two square roots at the switching corners with
+the prescribed constant phase. Put
+\[
+ A(z,w)=\frac{R(x)}{x-y}\frac{\phi'(w)}{R(y)},\qquad
+ B(z,w)=\frac{R(x)}{x-\bar y}\overline{\frac{\phi'(w)}{R(y)}} .
+\]
+In the two-component convention of that formula the full column,
+scaled by $2\pi/\delta$, has terms
+\[
+ A+(-1)^b B+(-1)^{a+b}\bar A+(-1)^a\bar B.
+\]
+Indeed the second white type uses the field $-iA+iB$ before restoring
+the factor $i$ and taking the indicated black component. In the
+translated inner board both types reverse. The singular term is
+interpreted by subtracting the \emph{same lattice plane column} in the
+two boards. The regular remainders converge uniformly through the
+pole by the interior maximum principle on a disk after this subtraction
+\cite[compactness off the tips]{even}. The regular part of $A$ is
+obtained by subtracting $1/(z-w)$ and is continuous on the diagonal.
+The two squares have the same limiting chart in their own coordinates.
+Consequently, uniformly on each such compact product,
+\begin{equation}\label{grid-ref}
+ P-M=\frac{\delta}{\pi}
+         \big((-1)^b B+(-1)^a\bar B\big)+o(\delta).
+\end{equation}
+
+In particular $\E\Phi_\delta\to0$ locally uniformly. In a straight
+dual step of direction $d$, the crossing sign times $K_e$ is $-id$.
+The expected increment is this factor times $\pi(P-M)$ at the
+crossed edge. Both parities reverse on the next parallel step, so
+neighboring terms cancel to $o(\delta)$ on compacts. The central
+face has mean zero by quarter-turn rotation, which exchanges the two
+colors and negates the boundary levels. Use two straight paths from
+that face.
+
+For a pair of straight dual paths in the interior, group successive
+steps in twos in each path. In the product in \eqref{grid-prod} the
+two terms with only one parity sign on each path average to zero.
+The product of the two signs on a single step of direction $d$ is
+$-d^2$. Also
+\[
+ B(z,w)\overline{B(w,z)}
+             =-\frac{\phi'(z)\overline{\phi'(w)}}{(x-\bar y)^2}.
+\]
+Thus the limit per unit product of lengths, for directions $d,d'$, is
+\[
+ -2\operatorname{Re}
+    \frac{d\overline{d'}\phi'(z)\overline{\phi'(w)}}{(x-\bar y)^2}.
+\]
+This is the mixed directional derivative of $-2\log|x-\bar y|$.
+In disk coordinates it is the mixed derivative of the kernel
+\[
+             L(z,w)=-2\log|1-\chi(z)\overline{\chi(w)}|.
+\]
+The difference is a sum of one-variable functions. Riemann summation
+along rectilinear paths therefore gives $F_\delta\to L$ on pairs of
+interior point differences, uniformly on compacts, including common
+endpoints. Each continuum site is represented by a nearest face. In
+particular
+\begin{equation}\label{grid-local}
+ |F_\delta(\delta_z-\delta_w,\delta_z-\delta_w)|
+                         \le C_K(|z-w|+\delta)^2\qquad(z,w\in K)
+\end{equation}
+on each fixed compact $K\subset Q$, by the bound in \eqref{grid-ref}
+along short paths.
+
+\subsection{Tests reaching the seam}
+
+For an interior difference paired with a difference of boundary gaps,
+the same limit holds. Keep the interior path in a compact set. Extend
+the second path to the wall along a normal, or by a short staircase
+at a corner, including the final step across a perimeter edge. The
+last portion of length $r$ is separated from the first path and costs
+$O(r+\delta)$ by \eqref{grid-green} and \eqref{grid-prod}. Take
+$\delta\to0$ first. The estimates are uniform for the wall points and
+for interior points in a fixed compact. For two disjoint closed
+boundary intervals with separated endpoints take two disjoint inset
+paths following their intervals, with short terminal paths. They have
+separation bounded below independently of small insets, so the same
+argument gives the $L$ limit for their two increments.
+
+For clarity, the latter increments give the intensity of chords between
+the two intervals. The alternating boundary heights are deterministic.
+On the glued board a chord gives opposite jumps at its two ends, with
+a fair sign. Thus minus the covariance of the two increments divided
+by $\pi^2$ is the expected number of such chords. Equivalently, after
+taking limits, in the disk angular coordinates the intensity on a pair
+of disjoint intervals is
+\begin{equation}\label{grid-intensity}
+          \frac{2}{\pi^2}\,
+          \frac{d\theta\,d\alpha}{|e^{i\theta}-e^{i\alpha}|^2}.
+\end{equation}
+This follows by taking the negative mixed angular derivative of the
+boundary kernel $L$. For individual perimeter vertices $i,j$ the same
+increment argument and \eqref{grid-green} give a pair probability at
+most $C/(1+\ell(i,j))^2$, since the paths about the two vertices
+have bounded lattice length. The map $\chi$ is Lipschitz on the
+closed square by reflection on the sides and quadratic behavior at
+the corners. For a smooth primitive $H$ on the circle the squared
+difference of its endpoint values is therefore at most
+$C_H\delta^2(1+\ell(i,j))^2$. Pairs at physical distance below $r$
+contribute at most $C_H(r+\delta)$ in expectation. This removes the
+diagonal cutoff when using \eqref{grid-intensity}.
+
+It follows, by integration or polarization, that
+\begin{equation}\label{grid-L}
+                    F_\delta(f,g)\longrightarrow L(f,g)
+\end{equation}
+for any pair of smooth zero-mass tests, each either compactly supported
+in the bulk or smooth in angle on the wall. A wall test uses the
+integrated mass of its successive gaps. For the wall-wall case sum both
+orders of the intensity with factor $1/2$ and use Lemma~\ref{edge}.
+The mixed case follows by integrating the point differences. Coordinates
+of tests are changed by pushforward of densities throughout.
+
+\section{Identification of the limiting lattice cells}
+
+\subsection{Two interior inputs and their transfer}
+
+For an interior window call a law comparable from above to a reference
+if events of reference probability tending to zero have probability
+tending to zero under that law, also along subsequences. We need the
+following facts about the two boards.
+
+\begin{enumerate}
+\item On compact windows both laws are comparable from above to the
+\emph{same} ordinary Temperleyan half-plane law, taken with its bottom
+a fixed distance below the square and aligned to the lattice.
+\item For a smooth compact test $g$ in $Q$, a smooth $f$ supported in
+an interior disk, and any exterior edge function $Z$ of the pair with
+$|Z|\le1$, we have, uniformly in $Z$,
+\begin{equation}\label{grid-ward}
+ \E[Z e^{i\Phi_\delta(g-\Delta f)}]
+  =e^{-2\pi\int fg-\pi\int|\nabla f|^2}
+                       \E[Z e^{i\Phi_\delta(g)}]+o(1).
+\end{equation}
+\end{enumerate}
+
+Here are the details concerning the inner board. The comparison in
+\cite[interior comparison and height translation]{corner} uses the
+odd $(2m+1)$ square with southwest vertex removed, an intermediate
+law denoted by $O$. Its comparison to the half-plane is independent
+of the even board. The proof comparing an even law to $O$ works for
+both present boards with this single $O$. Indeed on the common
+interior face rectangle the raw heights, defined with reference
+occupation $1/4$ and matching fractional parts, have a bounded
+difference coupling. The boundary layers have bounded height since
+the alternating perimeter flux gives bounded partial sums and moving
+a bounded number of steps changes the height by a bounded amount.
+Fixing the outer layers of both boards leaves the same interior
+height constraints. The monotone face updates between fixed translates
+of the $O$ height therefore give the coupling, with one more layer
+allowed at each side for the inner square.
+
+To recall the rest of the comparison, overlay the tested matching with
+an independent $O$ matching. In a fixed interior annulus a traversing
+alternating segment carries two adjacent levels of the difference.
+Their absolute values are tight simultaneously over segments by the
+bounded coupling and the tight number of macroscopic loops of an
+ordinary $O$ pair \cite{corner}. Indeed one vertex of the segment
+lies outside the strict interiors of all loops smaller than its
+displacement, since otherwise it stays strictly inside one such
+outermost loop. An incident face outside those small loops gives the
+bound. Open components meeting the interior have their levels bounded
+by a deterministic constant, by following them to the outer layers.
+The integer translation estimate for the restricted $O$ height
+\cite[Lemma 5.6]{BL} now shifts the two levels of every such crossing
+outside this deterministic interval while preserving a positive lower
+bound on the probability of a tested interior event of positive lower
+probability. More precisely, first restrict to a fixed high-probability
+bound on all the levels, then translate the independent $O$ height on
+a rectangle containing the annulus by a larger fixed integer. All
+completions have the open components missing the test window. Exchanging
+the two matchings on all open components interchanges their domains
+and preserves the interior event. This weight-preserving involution
+works for either induced even subgrid. This proves the comparison with
+no relative parity assumption for the two squares.
+
+Comparison passes to independent products by integrating one variable
+at a time and using level sets. For the second assertion use the
+ordinary one-height identity of \cite[local Gaussian identity]{chains}
+on a mean-zero test $g$ supported in a slightly larger interior disk.
+Its factor is $\exp(-\pi\int fg-(\pi/2)\int|\nabla f|^2)$.
+The conditional error given the exterior tends to zero in $L^1$ by
+testing against its conjugate phase. It is a bounded function of the
+pattern in a compact enlargement, common to the three laws, since
+conditional completions are uniform and the mean-zero test uses only
+local edges. Use the ordinary centering for both boards. The first
+assertion transfers this estimate separately, and multiplying the
+identities at opposite signs cancels the centerings. A general $g$ can
+be replaced near the disk by such a mean-zero test. The remaining
+factor is exterior measurable by paths from the boundary, taking a
+slightly smaller disk to keep a margin around the support of $f$.
+This proves \eqref{grid-ward}.
+
+\subsection{Moment estimates}
+
+For any two faces of an even board, at physical positions $z,w$, the
+absolute covariance of the centered heights is bounded by
+\begin{equation}\label{grid-log}
+ C\big(1+\log_+(1/(|z-w|+\delta))\big).
+\end{equation}
+To see this, the centered occupation flow has zero divergence at
+every vertex, including on the perimeter, so its height is pinned to
+zero on the exterior face. Sum increments on two paths to the exterior.
+If horizontal separation dominates send the rightmost face east and
+the other north. Otherwise send the higher face north and the other
+east. At distances $j,k$ along the paths in lattice steps the separation
+plus one is at least $c(1+|z-w|/\delta+j+k)$, up to a fixed change of
+constant. Apply the two-edge covariance formula and \eqref{grid-green}
+and sum. Faces outside the inner board use its exterior value. For
+separated points approaching the wall the covariance tends to zero.
+Indeed use a shortest path to the exterior for the first point and a
+path for the second moving away from the first along the coordinate
+of largest separation. The paths remain separated and the first has
+vanishing physical length. These arguments apply to the sum of the
+two centered covariances for $\Phi_\delta$. The mean is bounded by
+$\lambda$ by \eqref{grid-series}.
+
+These estimates imply tightness on compact subsets as distributions.
+For example the second moments of pairings of a smooth cutoff times
+any Fourier mode are uniformly bounded, so use a negative Sobolev
+norm of order $-2$ and compactness in a weaker norm. For each test
+bounded in absolute value by one on a ball of radius $r$ and zero
+elsewhere the upper limit of the second moment is at most
+$Cr^4(1+|\log r|)$. For any limiting field $\Phi$, any fixed
+$z\in Q$ and a conformal map $\psi:\D\to Q$ centered at $z$ let
+$g_\epsilon$ be the pushforward by $\psi$ of a smooth radial probability
+density on $1-2\epsilon<|\zeta|<1-\epsilon$. Then
+\begin{equation}\label{grid-outer}
+                  \E|\Phi(g_\epsilon)|^2\longrightarrow0 .
+\end{equation}
+Indeed for each fixed annulus the mean converges to zero. Use the
+separated boundary bound and dominated convergence for pairs of
+distinct angles. The logarithmic bound is dominated by a constant
+plus the absolute log of the angular separation because the inverse
+map is Lipschitz. Lower semicontinuity of the second moment suffices
+in passing to $\Phi$. The same conclusion holds with bounded angular
+multipliers, by the same proof.
+
+\subsection{Compactness of the labeled sets and loop contributions}
+
+Include the boundary in the union $A_\delta$ of the chains. On compact
+interior windows the comparison just proved transfers the following
+consequences of the ordinary loop convergence \cite{loops}.
+Counts of disjoint passages through a fixed buffered annulus are tight.
+Two disjoint through portions cannot approach one another arbitrarily
+closely in the core of a ball, in the sense that the successive upper
+probability tends to zero as mesh then approach distance go to zero.
+And the probability that a through portion comes within $r$ of a fixed
+interior site goes to zero in the same successive limits. For the
+reference law, only finitely many limiting loops of a fixed minimum
+diameter occur in disk coordinates. They are continuous simple disjoint
+curves missing every fixed site almost surely. Two separated visits on
+one loop with a trip to the rim between them are separated in parameter
+by uniform continuity. These facts give the three assertions by curve
+convergence, with slightly enlarged windows and margins at the rims.
+The events use just the portions within a window. A diagonal sequence
+transfers the successive bounds under the comparison. In particular
+any chain near a fixed interior point must make a passage out of a
+fixed surrounding ball.
+
+Pass along a joint subsequence to a Hausdorff limit $A$, labels on a
+countable dense set, and a limiting field, using an almost sure
+representation. The limit $A$ misses each fixed interior point almost
+surely and has zero area. The labels tend locally to constants in
+each component of $Q\setminus A$, and in $L^1$ to the resulting
+bounded function $h$. The components are simply connected since $A$
+is connected and includes the boundary.
+
+We record carefully the loop series in this limit. Order loops by
+decreasing area inside them, using geometric tie breaks, and append
+zero indicators and dummy signs. Retain in the joint subsequence the
+closed traces, the areas, and the inside indicators $I_j$ in the
+limit. One can first retain indicator values on a dense set of fixed
+sites. For a loop of positive limiting area the trace avoids each
+fixed interior site almost surely by the through-portion argument.
+Thus the indicators converge locally off the limiting trace and in
+$L^1$. At zero limiting area $L^1$ convergence to zero is automatic.
+Every positive-area limiting trace is disjoint from $A$ in the
+interior by the two-portion assertion, applied in a sufficiently small
+ball about any putative contact. Each of its indicators vanishes in a
+neighborhood of every interior point of $A$, since the prelimit loops
+cannot enclose any part of a chain. These assertions hold for the
+whole countable list.
+
+For any smooth compact test $f$, small loops of diameter at most $r$
+make an error of squared $L^2$ norm at most $O_f(r^2(1+|\log r|))$
+in the successive upper limit. Cover the support by $O_f(r^{-2})$
+balls of radius $r$. The inside of each contributing small loop lies
+in an enlarged ball. Use a smooth nonnegative bump majorizing $|f|$
+there. The sum of squared integrals on loop interiors is bounded in
+expectation by the second moment on that bump divided by $\pi^2$,
+by \eqref{grid-series}. Now apply the ball estimate. For fixed $r$,
+the number of larger loops whose interiors meet the support is tight.
+Indeed loops with traces in a slightly enlarged compact are counted
+by finitely many buffered passage tests. A loop missing that enlargement
+but containing a point of the support contains a ball of fixed size
+from a finite list, so the same second moment argument bounds their
+number in expectation. Among these larger loops a tail in area order
+has individually vanishing integrals in probability uniformly as the
+tail index increases. In fact $\E\sum_j |I_{\delta j}(1)|^2$ is
+uniformly bounded by \eqref{grid-log} and \eqref{grid-series}, including
+the whole board. Together with tightness of the count this suffices for
+the tail on $f$ in probability.
+
+It follows that jointly
+\begin{equation}\label{grid-limit}
+                     \Phi=h+\pi\sum_{j\ge1}\xi_j I_j
+\end{equation}
+on compact tests, with independent fair signs given the unsigned data.
+The coefficients are square summable in expectation on each nonnegative
+compact test by Fatou. Thus the series converges in $L^2$. Use countably
+many smooth majorants of a compact exhaustion. For almost every fixed
+$(A,h)$ the same summability holds conditionally for all the majorants.
+By continuity on each compact we may use \eqref{grid-limit} in that
+conditional law for every smooth test, also one chosen after fixing
+$(A,h)$.
+
+\subsection{The field given the chains}
+
+First \eqref{grid-ward} passes unconditionally to the limit. It passes
+also given $(A,h)$ for disks missed with clearance. Indeed a bounded
+continuous functional of the closed set and its labels, cut off when
+the chains are too close to the disk, is exterior measurable. Follow
+the chains from their ends until either one enters the cutoff region
+or all are traced. In the latter event all labels are determined.
+Use countably many such functions, disks, cutoffs and tests, then
+continuity and a partition of unity for $f$. The identity iterates
+with the cross terms given by integration by parts. Thus with
+$U=Q$ unconditionally, and with $U=Q\setminus A$ conditionally, the
+limiting identity holds whenever $f$ has compact support in $U$.
+
+For either law it follows on $U$ that $\Phi=\Gamma_U+V$ with a
+Dirichlet GFF $\Gamma_U$ and an independent harmonic function $V$.
+Indeed $\Phi(-\Delta f)$ are jointly centered Gaussian of covariance
+$2\pi\int\nabla f\cdot\nabla f'$. Complete this family in the
+Dirichlet norm and use the weak zero-boundary solution of
+$-\Delta f_g=g$ to define $\Gamma_U(g)$. The characteristic function
+identity cancels the cross terms against the remainder, which annihilates
+all such Laplacians and is distributionally harmonic. In $Q$ the
+radial averages \eqref{grid-outer} give $V(z)=0$ for each fixed $z$,
+since the radial GFF variance is at most $-\log(1-2\epsilon)$. Thus
+the unconditional law is the Dirichlet GFF.
+
+For the conditional law fix $z$ in a countable dense set and let $O$
+be its cell. Work with $(A,h)$ fixed and with conformal maps
+$\varphi:\D\to O$, $\psi:\D\to Q$ centered at $z$. The latter is
+deterministic. We prove $V(z)=h(z)$ while allowing loops to approach
+the outer boundary. Put
+\[
+                W_{r,s}=\text{the component of }z\text{ in }
+                    \varphi(s\D)\cap\psi(r\D),\qquad 0<r,s<1 .
+\]
+Take harmonic measure from $z$ at first exit of $W_{r,s}$, averaging
+$r$ with the radial distribution used for $g_\epsilon$ above.
+Smooth by convolution with a radial compact probability bump of radius
+$\eta_s\to0$ small enough to stay inside $O$, using the positive
+distance from $\varphi(s\overline{\D})$ to $O^c$. Call the resulting
+test $q_{\epsilon,s}$. It averages every harmonic function on $O$ to
+its value at $z$.
+
+For fixed $0<t<1$, all these domains contain
+$\varphi(t\overline\D)$ once $\epsilon$ is small and $s$ close to one.
+The $\Gamma_O$ variance on the test is then at most $-\log t$.
+In fact the exit measure applied in one variable to the nonnegative
+Green kernel is bounded above by the kernel with pole at $z$ by
+superharmonicity. All exit points for the other variable have
+$\varphi^{-1}$ radius at least $t$, and radial smoothing in both
+variables can only decrease the energy. Hence
+$\Phi(q_{\epsilon,s})-h(z)$ converges in conditional $L^2$ to
+$V(z)-h(z)$ as $\epsilon\to0$, $s\to1$.
+
+By \eqref{grid-limit} the last limit belongs to the closed subspace of
+signed sums $\pi\sum_j\xi_j a_j$ with unsigned measurable coefficients
+of finite expected squared norm. Closedness follows from the sign
+isometry. We show each coefficient is zero. An exit at
+$\partial\varphi(s\D)$ inside the fixed compact
+$\psi((1-\epsilon)\overline\D)$ approaches the interior set $A$
+uniformly as $s\uparrow1$ for fixed $\epsilon$. Otherwise a subsequence
+would converge at positive distance from $A$ inside $O$, contradicting
+continuity of $\varphi^{-1}$ there. Its contribution to any fixed
+$I_j(q_{\epsilon,s})$ therefore vanishes almost surely, also after
+smoothing, by the neighborhood property above. An exit at
+$\partial\psi(r\D)$ is a submeasure of ordinary exit from $\psi(r\D)$,
+by following the same Brownian motion. After averaging and smoothing
+its contribution is at most $I_j(g_\epsilon)$ plus an error tending to
+zero, since convolution for fixed $\epsilon$ tends to the identity
+in $L^1$. The two bounds suffice even if the two boundaries intersect.
+
+Finally
+\[
+       \pi^2\E\sum_j I_j(g_\epsilon)^2\le\E|\Phi(g_\epsilon)|^2
+                          \longrightarrow0
+\]
+by the unconditional sign identity and \eqref{grid-outer}. Take a
+deterministic sequence along which these bounds are summable, so the
+conditional second moments given $(A,h)$ tend to zero almost surely as
+well. Taking $s\uparrow1$ first along each step and using bounded
+convergence for the first exit contribution forces every $a_j=0$.
+This proves the claim. A countable dense set and harmonicity give
+$V=h$ throughout the cells.
+
+There is no extra distribution on $A$. Approximate a compact test by
+smooth cutoffs away from $A$, bounded by a fixed majorant. The label
+converges by zero area, the signed series by the square summability
+against the majorant, and the GFF by domination by the Green kernel
+of $Q$. The full conditional field is consequently $h$ plus independent
+Dirichlet fields in the cells. Uniqueness \cite[Proposition 3.1]{AS}
+again gives the arc loop ensemble.
+
+\section{Recovering the lattice chords}
+
+As before let $N_\delta(z,w)$ be the number of separating chains for
+two nearest faces, with $f_0=\delta_z-\delta_w$. Equation
+\eqref{grid-cov} gives
+\[
+ \E N_\delta(z,w)=\PP(h_\delta(z)\ne h_\delta(w))
+    +\pi^{-2}\big(F_\delta(f_0,f_0)-(\E h_\delta(f_0))^2\big).
+\]
+This is the separation identity needed for Lemma~\ref{identify}.
+The $O((|z-w|+\delta)^2)$ bound in \eqref{grid-local} takes the
+place of the bound on $V_n$. We give the integrability detail.
+
+For each smooth mean-zero compact test $f$ the signed height on the
+glued graph has bounded fourth moment. First, the variance is bounded
+by \eqref{grid-log} and \eqref{grid-L}. Write the test as edge
+occupations with coefficients $O_f(\delta)$ in a compact window on
+the two sheets. Indeed integrate a smooth compact vector field of
+divergence $f$ on face boundaries and sum by parts. Such a field can
+be constructed in a rectangle by subtracting the product of a unit
+horizontal bump with the vertical marginal, integrating the difference
+horizontally and the product vertically. For the fourth cumulant
+expand
+\[
+               \log\det(1+(K(t)-K(0))K(0)^{-1}),
+\]
+where the glued edge entries are multiplied by exponentials of $t$
+times their coefficients. A term with $k$ differentiated matrix factors
+has total coefficient $O_f(\delta^4)$ and is bounded after summation
+by a constant times
+\[
+  \delta^4\sum_{v_1,\ldots,v_k}
+            \prod_{j=1}^k(1+\ell(v_j,v_{j+1}))^{-1},
+                  \qquad v_{k+1}=v_1,\quad 1\le k\le4.
+\]
+Use the glued inverse formula and \eqref{grid-green}, absorbing bounded
+edge offsets and sheet multiplicities. For $k=1,2$ this costs at most
+$C\delta^2(1+|\log\delta|)$. For $k=3,4$ fix the initial site and
+bound the convolution by Young's inequality with $k$ factors of
+exponent $k/(k-1)$. The truncated kernel on the lattice ball of
+radius $C/\delta$ has that norm $O(\delta^{-(1-2/k)})$ by shell
+summation. Thus the bound is $O(\delta^{4-k})$. The mean is zero by
+sheet symmetry. Jensen's inequality given the chains and their signs
+gives the same fourth moment bound for the signed chain contribution.
+
+For a fixed interior site, smoothing a point over distance $r$ has
+signed chain error in mean square bounded by $\pi^2$ times the average
+expected separating count, using Jensen and sign orthogonality.
+The separation identity, the local bound and point avoidance show
+that this tends to zero in the successive limits. Apply this to both
+points in $f_0$. As in Lemma~\ref{counts}, uniform integrability of
+$N_\delta(z,w)$ follows. The limiting expectation is precisely the
+one in Lemma~\ref{identify}, by the mean limit and the pointwise
+version of \eqref{grid-L}. The dyadic argument of that lemma now
+applies without change, taking the mesh limit at fixed subdivisions
+first. It gives convergence of all finite cell distance matrices.
+The empirical reconstruction then gives convergence of the bulk
+cut vectors and their expected squared norms.
+
+It remains to relate them to the endpoints. Take a smooth zero-mass
+wall density $g$ in angle and its annular versions $f_r$ as before,
+in disk coordinates pulled back to the square. From \eqref{grid-cov},
+using that the alternating boundary label is deterministic,
+\begin{align*}
+ \pi^2\E\sum_a |s_a(f_r)-t_a(g)|^2
+    &=\Var h_\delta(f_r)+F_\delta(f_r-g,f_r-g)\\
+    &\le\Var\Phi_\delta(f_r)+F_\delta(f_r-g,f_r-g).
+\end{align*}
+The upper limit of the variance tends to zero by the separated
+boundary estimate proving \eqref{grid-outer}. The second term tends
+at fixed $r$ to $L(f_r-g,f_r-g)$ by \eqref{grid-L}. This tends to
+zero by the integrable logarithmic bound in angular separation for the
+disk kernel, or by Fourier expansion. This is the required version of
+\eqref{toward}, with successive limits. Apply \eqref{lip} and
+the same two complex primitives to finish the proof of
+Theorem~\ref{dense-grid}. The proof identifies the pairing even if
+portions of paths in a thin boundary layer cannot be tracked
+individually.
+
+
+\section*{Verification and scope}
+The file \texttt{ArcCuts.lean} checks finite common-depth reconstruction, endpoint recovery and several separation and variance identities. The file \texttt{ArcProjections.lean} checks the projection tilt identity, variance expansion and algebra for the boundary weights. The script \texttt{chord\_limits.py} checks all patterns through fourteen nodes at rational real-line locations, using exact inversion, all balanced sign assignments and reconstruction from the gap distances. The GFF couplings, convergence and boundary approximation require the proofs and cited results above. The glued inverse, covariance subtraction and parity calculation have further algebraic checks in \texttt{Fold191.lean}. On the $2\times2$, $2\times4$, $2\times6$, $4\times4$ and $4\times6$ grids, \texttt{fold191.py} independently enumerates all three matching laws and checks \eqref{grid-prod} for every ordered pair of edges with rational arithmetic in a real gauge.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ArcCuts.prefix\_depth} and \texttt{ArcCuts.chord} give components of the finite cut reconstruction. \texttt{ArcProjections.tilt} verifies the tilt identity. \texttt{Fold191.covariance}, \texttt{Fold191.stagger}, \texttt{Fold191.average} and \texttt{Fold191.reflection} check the algebra of the two-sheet formula and the limiting reflected kernel. The analytic estimates, field identification and convergence arguments are given above.\par}
+
+The accompanying \texttt{Kenyon191.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KW} R. W. Kenyon and D. B. Wilson, Double-dimer pairings and skew Young diagrams, \href{https://arxiv.org/pdf/1007.2006v2}{arXiv:1007.2006v2}, Sections 2.3--2.4 and Figure 6.
+\bibitem{PW} E. Peltola and H. Wu, Global and local multiple SLEs for $\kappa\le4$ and connection probabilities for level lines of GFF, \href{https://arxiv.org/abs/1703.00898}{arXiv:1703.00898}.
+\bibitem{LW} M. Liu and H. Wu, Scaling limits of crossing probabilities in metric graph GFF, \href{https://arxiv.org/abs/2004.09104}{arXiv:2004.09104}.
+\bibitem{BPW} V. Beffara, E. Peltola and H. Wu, On the uniqueness of global multiple SLEs, \href{https://arxiv.org/abs/1801.07699}{arXiv:1801.07699}.
+\bibitem{AS} J. Aru and A. Sep\'ulveda, Two-valued local sets of the 2D continuum Gaussian free field, \href{https://arxiv.org/abs/1801.03828}{arXiv:1801.03828}.
+\bibitem{QW} W. Qian and W. Werner, Coupling the Gaussian free fields with free and with zero boundary conditions via common level lines, \href{https://arxiv.org/abs/1703.04350}{arXiv:1703.04350}.
+\bibitem{even} S.~S.~Rangineeni, \emph{The coupling kernel of even-sided domino polygons}, companion paper 183.
+\par\pagebreak[4]
+\bibitem{corner} S.~S.~Rangineeni, \emph{Double-dimer paths between corners of the even square}, companion paper 256.
+\bibitem{chains} S.~S.~Rangineeni, \emph{Boundary chains in the half-plane double-dimer model}, companion paper 187.
+\bibitem{loops} OpenAI, \emph{The curve scaling limit of half-plane double dimers}, \href{https://github.com/openai/math/tree/main/preprints/The-curve-scaling-limit-of-half-plane-double-dimers-September-23-2026}{preprint with proof sources}, September 2026.
+\bibitem{dimers} R.~Kenyon, \emph{Lectures on dimers}, \href{https://arxiv.org/abs/0910.3129}{arXiv:0910.3129}.
+\bibitem{BL} A.~Bannier and B.~Laslier, \emph{Does a portion of dimer configuration determines its domain of definition?}, \href{https://arxiv.org/abs/2210.13398}{arXiv:2210.13398}.
+\bibitem{LRR} M.~Lis, L.~Rey and K.~Ryan, \emph{Conformally invariant boundary arcs in double dimers}, \href{https://arxiv.org/abs/2409.18015}{arXiv:2409.18015}.
+\par
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip
+  \pagebreak[4]
+\fi
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1007.2006v2\#page=17}{Double-dimer pairings and skew Young diagrams, Figure 6 caption}.
+\end{thebibliography}
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,8 @@
+# R178 / Charles Smart — assembled lifted viscosity step from literal upper contacts
+Private research verification checkpoint 27 December 2026. 7 new named Lean theorems, strict compiler and independent leanchecker PASS.
+
+The main theorem actual_lifted_jet_schur starts with the actual normalized local upper contact Ψ of u(x)+t on a finite-coordinate cylinder, and explicit directional Taylor2 approximations of Ψ with horizontal slope p, arbitrary vertical slope r, and block Hessian A,b,c. It derives r=1 and c≥0 from the vertical Taylor approximation itself, and N(p)≤B from the horizontal Taylor approximation plus the local Lipschitz bound. For each η>0 it constructs the actual affine-restricted touching test and proves all its directional Taylor approximations (not merely an asserted abstract Schur jet). Applying the original Aronsson subsolution interface to this smooth restricted test yields q in the actual Subgrad H p with qᵀ[A−bbᵀ/(c+η)]q≥0.
+
+The assembled actual_lifted_subsolution theorem then combines the verified bounded Hamiltonian support and vertical subgradient bound with the previous eta-removal theorem, obtaining a lifted subgradient (q,h) at (p,r) with nonnegative actual block quadratic form. This closes the finite-coordinate Taylor/contact and Schur-jet transfer portion of the core Finsler lift.
+
+Explicit remaining interfaces: actual real C² tests give the directional Taylor2 predicates; affine/quadratic restriction preserves real smoothness; the compact continuous maximum of the lifted subgradient block quadratic exists; actual Euclidean norm realization and topology; standard supporting separation and compactness; Morfe and ACJS prior theorems. No full real PDE proof, no new priority claim. AI assisted.

@@ -1,0 +1,295 @@
+\subsection{Two-sided interface composition and stationary Bell overlap}
+\label{sec:stationary-bell-overlap}
+
+There is an exact normalized way to join two independent slabs.
+It gives useful spatial composition bounds for \emph{moving},
+record-conditioned interfaces, rather than a fixed physical encoder.
+All entropies in this subsection are in bits.
+
+For density matrices \(\sigma\) on \(X\) and \(\tau\) on an
+isomorphic \(Y\), take independent purifications on \(RX\) and \(YS\),
+and perform the complete product Weyl--Bell measurement on \(XY\).
+Write \(P\) for its classical outcome and
+\[
+                         b(\sigma,\tau)=S(R|P).
+\]
+Each conditional state of \(RS\) is pure. This quantity is independent
+of the chosen purifications. Given an aligned spatial partition
+\(X=\bigotimes_jX_j,\ Y=\bigotimes_jY_j\), let \(P_j\) be the local
+Bell outcomes, \(b_j=b(\sigma_j,\tau_j)\), and write total correlation
+as
+\[
+ C(\sigma)=\sum_j S(\sigma_j)-S(\sigma),\quad
+ C(\tau)=\sum_j S(\tau_j)-S(\tau),\quad
+ C(P)=\sum_j H(P_j)-H(P).
+\]
+
+\begin{theorem}[Two-sided Bell composition]\label{thm:bell-two-sided}
+For arbitrary finite-dimensional independent interface states as above,
+\[
+ \sum_j b_j-C(\sigma)-C(\tau)+C(P)
+ \ \leq\ b(\sigma,\tau)\
+ \leq\ \sum_j b_j+\min\{C(\sigma),C(\tau)\}+C(P).             \tag{1}
+\]
+Also \(C(P)\leq C(\sigma)+C(\tau)\). If one interface is a product over
+the partition, the upper bound improves to \(b(\sigma,\tau)\leq\sum_j b_j\).
+\end{theorem}
+
+\begin{proof}
+For the lower bound, let \(RX\) be pure and keep \(\tau_Y\) independent.
+The entropy reduction is
+\(S(\sigma)-b(\sigma,\tau)=I(R:P)\).
+The chain rule and the product structure of the Bell measurement give
+\begin{align*}
+ I(R:P)+C(P)
+  &=\sum_j I(R P_{<j}:P_j)\\
+  &\leq\sum_j I(R X_{<j}Y_{<j}:P_j)
+   \leq\sum_j I(R X_{\ne j}Y_{<j}:P_j).
+\end{align*}
+For the first inequality, evaluate \(P_j\) before the commuting other
+Bell instruments, then apply their local channels to the earlier
+inputs. Set \(R_j=RX_{\ne j}\), a purification of \(\sigma_j\).
+Because \(R_jX_j\) is independent of \(Y\), the last terms obey
+\[
+ I(R_jY_{<j}:P_j)
+ \leq I(R_j:P_j)+I(Y_{<j}:X_jY_j|R_j)
+ = S(\sigma_j)-b_j+I(Y_{<j}:Y_j).
+\]
+Here the first inequality is conditional data processing under the
+local Bell channel. Summing gives the lower bound in (1).
+
+For the reverse inequality, first treat a bipartition into groups
+\(A,B\), and let \(E X_A X_B\) purify \(\sigma_{AB}\).
+The quantities \(b_A,b_B,b_{AB}\) obey
+\begin{align*}
+ b_A+b_B-b_{AB}
+ ={}& I(X_A:X_B)-I(X_B:P_A|E)-I(X_A:P_B|E)\\
+    &+I(P_A:P_B|E)-I(P_A:P_B).                              \tag{2}
+\end{align*}
+Indeed \(E X_B\) purifies \(\sigma_A\), and \(E X_A\) purifies
+\(\sigma_B\); express the three \(b\)'s as initial entropy minus
+Holevo information and apply the chain rule. The terms involving
+one \(P\) are evaluated with the other quantum input retained;
+those involving both \(P\)'s use both outcomes.
+
+Set \(Z_A=X_AY_A,\ Z_B=X_BY_B\).
+For arbitrary local channels on \(Z_A,Z_B\), with outputs
+\(P_A,P_B\), Stinespring dilation proves
+\[
+ I(P_A:Z_B|E)+I(Z_A:P_B|E)-I(P_A:P_B|E)
+ \leq I(Z_A:Z_B|E).                                         \tag{3}
+\]
+In fact dilate to \(P_A F_A,P_B F_B\).
+The right side expands into the three terms on the left
+and \(I(F_A:F_B|E P_A P_B)\geq0\). Isometries preserve
+the CMI marginals used in the expansion. Enlarge the quantum
+inputs in (2) from \(X_B,X_A\) to \(Z_B,Z_A\), respectively,
+and invoke (3). Independence of \(\sigma,\tau\) and pure-state
+duality for \(E X_A X_B\) give
+\[
+ I(Z_A:Z_B|E)=I(X_A:X_B|E)+I(Y_A:Y_B)
+             =I(X_A:X_B)+I(Y_A:Y_B).
+\]
+Hence
+\[
+                  b_{AB}\leq b_A+b_B+I(Y_A:Y_B)+I(P_A:P_B).
+\]
+Interchanging the two interface states gives the same bound
+with \(I(X_A:X_B)\) in place of \(I(Y_A:Y_B)\).
+Recursing over a binary partition tree, the sums of intergroup
+mutual informations telescope to the corresponding total
+correlations. This proves the upper bound in (1).
+The bound on \(C(P)\) is data processing for total correlation
+under the product Bell channels on independent \(\sigma_X,\tau_Y\).
+
+If \(\tau\) is product, its induced covariant Bell POVM on \(X\)
+is product. The efficient complement channel \(\mathcal C\)
+of that POVM, with both projected quantum output and classical
+label, is likewise product. Thus
+\[
+ b(\sigma,\tau)=S(\mathcal C(\sigma))-H(P)
+    =\sum_j b_j-C(\mathcal C(\sigma))+C(P).
+\]
+Since \(C(P)\leq C(\mathcal C(\sigma))\leq C(\sigma)\), the improved
+upper bound follows. Swap the interfaces if \(\sigma\) is product.
+\end{proof}
+
+\paragraph{Actual Haar slab law.}
+For two independently sampled mixed-input recorded slabs \(A_w,B_z\)
+on dimension \(D=d^L\), put
+\(q_A=\operatorname{Tr}(A_w^\dagger A_w)/D\),
+\(q_B=\operatorname{Tr}(B_z^\dagger B_z)/D\).
+The corresponding normalized Choi vectors are
+\(\operatorname{vec}(A_w)/\sqrt{Dq_A}\),
+\(\operatorname{vec}(B_z)/\sqrt{Dq_B}\), with interface marginals
+\(\sigma=A_wA_w^\dagger/(Dq_A)\),
+\(\tau=(B_z^\dagger B_z)^{\mathsf T}/(Dq_B)\).
+For a tensor product of local Weyl matrices \(P\), choose the
+Bell bra \(D^{-1/2}\sum_{x,y}P_{yx}\langle x|\langle y|\).
+Contraction produces the branch vector
+\[
+        \frac{\operatorname{vec}(B_z P A_w)}
+                     {\sqrt{D^3q_Aq_B}},\qquad
+        p_P(w,z)=\frac{q_{B_z P A_w}}{D^2q_Aq_B},
+        \quad q_K=\operatorname{Tr}(K^\dagger K)/D .
+\]
+Thus the joint record and Bell probability density is
+\(q_{B_z P A_w}/D^2\) per \(P\), against the product slab base
+measures. The second slab's first full Haar matching absorbs \(P\)
+by right multiplication on each pair. This is a measure-preserving
+record relabeling \(z\mapsto z'\) with \(B_{z'}=B_zP\), masks and
+outcomes unchanged. Hence after relabeling and summing all \(D^2\)
+Bell outcomes, the joined law and Choi spectra are exactly the
+actual concatenated mixed-input Born law. This is a complete
+trace-preserving Bell measurement, not conditioning on the rare
+identity Bell outcome. The right-invariance needed is only the
+product onsite Weyl invariance of the first full matching.
+
+\begin{corollary}[Stationary moving-slab entropy density]
+\label{cor:stationary-bell-density}
+Let \(\sigma^\infty_\ell\) and \(\tau^\infty_\ell\) be independent
+samples of the actual infinite-line forward and time-reversed
+stationary posterior marginals on an even interval of \(\ell\) sites,
+with the input/output transpose convention above. Then
+\[
+ \lim_{\ell\to\infty,\ \ell\ {\rm even}}
+       \frac{1}{\ell}\mathbb E\,b(\sigma^\infty_\ell,\tau^\infty_\ell)
+                  =h_\infty .                              \tag{4}
+\]
+\end{corollary}
+
+\begin{proof}
+The reverse schedule has measurements before adjoint Haar gates and
+reversed layer order; its Kraus products are adjoints of the forward
+products, hence the same mixed-input record-density spectrum after
+reversal. It is still efficient and unital with the two-layer
+period, so its stationary entropy density is also \(h_\infty\).
+Take two independent slabs of fixed even depth \(T\), with the
+appropriate matching parities, on an even ring of length \(L\).
+The exact Bell joining gives expected joined entropy \(H_{L,2T}\).
+Partition into even \(\ell\)-blocks, ignoring a negligible remainder.
+
+For fixed \(T,\ell\), the required finite-ring local posterior
+law converges to the infinite-line \(T\)-window law. One way to
+justify this beyond unconditional causal cones is a persistent
+separator: choose disjoint bonds whose two endpoints have been
+monitored in all \(T\) layers, probability \(p^{2T}\) per bond.
+In the forward schedule take bonds inactive in the first matching.
+For the reverse measurement-before-gate schedule take bonds
+inactive in the final matching: the endpoints are known pure
+before every crossing and projected again before the next layer,
+so no final quantum coupling remains across the separator.
+In either case the intervening normalized segment state is a
+function of its local records (classical scalar couplings do
+not change it). With probability approaching one, separators bound
+the fixed queried interval on both sides within a finite arc.
+Its local record law agrees with the infinite-line law for
+large \(L\) by finite causal cones, then the arc can grow.
+This proves the convergence for \(p>0\); \(p=0\) is trivially mixed.
+
+Write \(f_T(\ell)\) for the mean Bell entropy of independent local
+forward/reverse \(T\)-window marginals and \(s_{f,T}(\ell),s_{b,T}(\ell)\)
+for their mean entropies. Set
+\[
+ a_T=s_{f,T}(\ell)/\ell-h_T,\qquad
+ b_T=s_{b,T}(\ell)/\ell-h_T .
+\]
+Both are nonnegative by the finite-window entropy-density
+characterization. The expected interface total correlations divided
+by \(L\) tend respectively to \(a_T,b_T\). Taking \(L\to\infty\)
+in (1) and its bound on \(C(P)\) gives
+\[
+ h_{2T}\geq f_T(\ell)/\ell-a_T-b_T,\qquad
+ h_{2T}\leq f_T(\ell)/\ell+a_T+b_T+\min(a_T,b_T).
+\]
+At fixed \(\ell\), the conditional-state matrix martingales converge as
+\(T\to\infty\); finite-dimensional Bell entropy is continuous
+(including null outcomes by their vanishing weights). Hence
+\(f_T,s_{f,T},s_{b,T}\) converge to their stationary analogues, while
+\(h_T,h_{2T}\to h_\infty\). Finally the stationary forward and reverse
+entropy-density laws give
+\(s_{f,\infty}(\ell)/\ell,s_{b,\infty}(\ell)/\ell\to h_\infty\).
+The squeeze proves (4), in precisely this order of limits.
+\end{proof}
+
+Equation (4) identifies the entropy density of an actual normalized
+join of two independently sampled stationary moving interfaces.
+It does not establish a finite-volume stationary mixed state or
+renewal after winding. In particular, a long finite-ring posterior
+need not have the stationary interface total-correlation density,
+even if its local marginals resemble the stationary ones.
+Accumulating the spatial boundary errors in (1) over exponentially
+many time slabs is not justified. A separate finite-volume stability
+argument is still needed for a phase-wide exponential passive
+lifetime.
+
+
+\begin{corollary}[Stationary joined spectral typicality]
+For the independent stationary interface samples in
+Corollary~\ref{cor:stationary-bell-density}, draw the complete Bell
+outcome by its actual probability, and let \(\rho_{\ell,P}\) be
+the conditional reference posterior of the joined pure branch.
+Then for every fixed \(\epsilon>0\),
+\[
+ \mathbb E\operatorname{Tr}\bigl(
+  \rho_{\ell,P}{\bf1}_{\rho_{\ell,P}>2^{-(h_\infty-\epsilon)\ell}}
+                              \bigr)\longrightarrow0
+\]
+(where trivial if \(h_\infty-\epsilon\leq0\)), and averaged
+spectral mass below \(2^{-(h_\infty+\epsilon)\ell}\) is
+exponentially small. No exponential lower-surprisal rate is asserted.
+\end{corollary}
+\begin{proof}
+For fixed \(\sigma,\tau\), nonselective complete Bell measurement
+leaves the reference marginal \(\sigma^{\mathsf T}\) unchanged:
+\(\mathbb E_P\rho_{\ell,P}=\sigma^{\mathsf T}\).
+Thus the concave hinge \(F_b(X)=\operatorname{Tr}\min(X,bI)\)
+satisfies \(\mathbb E_P F_b(\rho_{\ell,P})\leq F_b(\sigma)\).
+Take \(b=2^{-(h_\infty+\epsilon)\ell}\) and
+\(b'=2^{-(h_\infty+\epsilon/2)\ell}\).
+Since the number of eigenvalues of \(\sigma\) above \(b'\)
+is at most \(1/b'\), we have
+\[
+ F_b(\sigma)\leq
+ \operatorname{Tr}(\sigma{\bf1}_{\sigma\leq b'})+b/b'.
+\]
+Stationary forward upper-surprisal typicality makes the averaged
+right side exponentially small. This bounds the joined spectral
+mass below \(b\). By Corollary~\ref{cor:stationary-bell-density},
+the joined mean entropy divided by \(\ell\) tends to \(h_\infty\).
+Under spectral-mass eigenvalue sampling the normalized surprisal
+\(Z=-\ell^{-1}\log_2\lambda\) has universal bound
+\(\Pr(Z>u)\leq2^{-\ell(u-\log_2d)}\) for \(u>\log_2d\).
+Consequently uniform integrability and the upper-tail estimate
+give \(\mathbb E(Z-h_\infty)_+\to0\). The mean entropy limit
+then gives \(\mathbb E(h_\infty-Z)_+\to0\), proving the asserted
+high-eigenmass exclusion.
+\end{proof}
+
+There is also a useful cancellation in the lower composition bound.
+For fixed \(\tau\), put \(g_j(\sigma_j)=S(\sigma_j)-b(\sigma_j,\tau_j)\).
+This is entropy reduction of the efficient Bell POVM and is concave
+in its input. For a mixture over a classical label \(W\) with mean
+\(\bar\sigma\), the concavity gap is at least \(I(W:P_j)\):
+it equals the input Holevo information minus the average output
+Holevo information, and the full efficient instrument data
+processing gives the stated classical part. On the other hand,
+\[
+ \mathbb E_W C(P|W)=C(P)+I(W:P)-\sum_j I(W:P_j)
+\]
+by the entropy chain rules. Hence
+\[
+ \mathbb E_W\left[\sum_jg_j(\sigma_{j,W})-C(P|W)\right]
+ \leq\sum_jg_j(\bar\sigma_j)-C(P)-I(W:P).
+\]
+Since (1) gives \(S(\sigma)-b(\sigma,\tau)\leq
+\sum_j g_j(\sigma_j)+C(\tau)-C(P)\), the global input total
+correlation cancels from the loss bound. For a long actual
+prefix, forgetting all but a recent fixed window gives, by
+unitality, its mixed-input window posterior as the conditional
+average of that prefix. This supplies a recent-window
+upper bound on the joined loss, without assuming stationary
+total correlation for the long finite-ring input. The available
+bound still controls density rather than establishing exponentially
+small absolute loss, so does not prove passive renewal.
+

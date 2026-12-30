@@ -1,0 +1,13 @@
+# R203 — actual unordered edge/cardinality bridge
+
+This is an additive fresh Std-only Lean 4.33 reconstruction for R203, *Mean four-point hyperbolicity of bounded-degree expanders*. The mathematical source is the current manuscript in Yale_Professor_Master_Staging/Manuscripts_and_Verification/R203/R203_Mean_Four_Point_Hyperbolicity.tex (SHA256 2e74d9395a982351c4fc39227c1ba3f8fcd1b45cd4cf64b89541b62853c30c2d). The preceding GilbertQ7Graph, GilbertQ7Fit, GilbertQ8, GilbertQ8Sharp files are copied unchanged, separately verified dependencies; their declarations are excluded from the new count.
+
+Fresh scope (37 named declarations: 27 theorems, 10 definitions, across three modules):
+
+* R203EdgeLists: explicit nodup upper-oriented actual unordered edge lists and crossing lists; exact membership specifications; exact vertex subset/neighbor cardinalities; handshake incidence equals twice literal edge cardinality and boundary indicator sum equals literal crossing-edge cardinality.
+* R203CardinalityPrincipal: manuscript symmetric edge-expansion condition over actual cardinalities equivalent to the prior small-cut condition; literal graph mean four-point defect; literal edge and degree principal inequalities; exact conjunction `R203Cardinality.manuscript_full_chain` gives mean defect ≤ 3|E|/(nα) ≤ 3d/(2α). Independently proves any actual edge crossing two ball thresholds must cross the same threshold.
+* R203LayerCuts: concatenation of actual boundary edge lists over any nodup list of radii is nodup and contained in the actual edge list. Thus `R203Layers.actual_layer_cut_sum` proves the threshold sum of natural-cardinality edge cuts is at most the natural-cardinality edge set, without invoking scalar pair charging.
+
+The existing verified dependency chain establishes actual finite minimal-walk graph distances, threshold/median concentration, centering and ordered four-vertex sums. The new principal theorem uses that chain, with no new analytic hypotheses beyond generic ordered field. It applies to connected finite nonempty simple undirected graphs on Fin n; finite vertex relabeling is ordinary mathematical convention. This does not instantiate the named Mathlib real field or replay the older pinned Mathlib toolchain, resolve average slimness/minsize, or establish external novelty. The prior internal coefficient 3d/(2α) is not asserted as a previously published bound. No historical priority claim.
+
+Replay order: GilbertQ7Graph, GilbertQ7Fit, GilbertQ8, GilbertQ8Sharp, R203EdgeLists, R203CardinalityPrincipal, R203LayerCuts. Compile with LEAN_PATH=. lean -DwarningAsError=true -o Module.olean Module.lean, followed by independently leanchecker Module.

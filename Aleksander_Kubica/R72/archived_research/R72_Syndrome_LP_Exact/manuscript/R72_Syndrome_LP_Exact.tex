@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\deficit}[1]{[#1]_+}
+\title{Finite Syndrome-Color Optimization and Logical-Support Cover Certificates}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+\begin{abstract}
+We give exact finite optimization identities for the syndrome-color
+rate problem motivated by stabilizer-code recovery. In particular,
+the minimum loss on a color simplex is total rate minus maximal color
+rate; a syndrome-cover constraint is feasible exactly when its
+positive deficits sum to at most one. We derive a common decoder
+certificate with loss at most four times a weighted binary logical
+cover cost under explicit composition and incidence assumptions.
+All of these finite statements are independently kernel-checked in
+Lean 4.33.0 over ordered fields. This companion does not formalize
+the analytic quantum channel or asymptotic perturbation theory from
+which these finite rates arise.
+\end{abstract}
+
+\section{Finite loss and deficit elimination}
+Let $G$ be a nonempty finite duplicate-free color set. A decoder is
+a probability vector $d\in\Delta(G)$ and the finite loss for rates
+$r_g\geq0$ is $\sum_g r_g(1-d_g)$.
+
+\begin{theorem}[Exact single-syndrome minimum]
+The minimum loss over $\Delta(G)$ is
+$\sum_g r_g-\max_g r_g$.
+\end{theorem}
+\begin{proof}
+Choose a maximizer $g_*$, which exists by finiteness.
+Every simplex vector has $\sum_g r_gd_g\leq
+r_{g_*}\sum_g d_g=r_{g_*}$, with equality when concentrated at $g_*$.
+\end{proof}
+
+\begin{theorem}[Exact cover feasibility]
+For any costs $D_g$, a decoder satisfying $D_g+d_g\geq1$ for all
+$g$ exists if and only if $\sum_g(1-D_g)_+\leq1$.
+If $D_g\geq0$ and $D_g+D_h\geq1$ for every distinct pair,
+then the doubled costs $2D_g$ have such a decoder.
+\end{theorem}
+\begin{proof}
+Necessarily $d_g\geq(1-D_g)_+$, so their sum cannot exceed one.
+Conversely assign these deficits and place the remaining probability
+on any color. Under the pairwise condition at most one of the
+doubled deficits is positive, and its size is at most one.
+\end{proof}
+
+\section{Incidence and a common decoder}
+Let $I,E$ be finite lists of sites and error labels, respectively.
+Write $S(e)\subseteq I$ for the support of error $e$;
+all sums below use the stated lists (physical indexing is
+duplicate-free). Let $w_i\geq0$ be site cover weights, and put
+$W(e)=\sum_{i\in S(e)}w_i$. A rate vector $r_e\geq0$ is feasible under
+caps $a_i$ if $\sum_{e:i\in S(e)}r_e\leq2a_i$.
+Some errors are direct logical errors; they have loss one.
+Other untagged errors have loss zero. Tagged errors have syndrome
+$s$ and color $g$ and loss $1-d_{s,g}$.
+
+\begin{theorem}[Incidence weak duality]
+If $p(e)\leq W(e)$ for every error, then every feasible rate vector
+satisfies $\sum_e r_ep(e)\leq2\sum_i a_iw_i$.
+\end{theorem}
+\begin{proof}
+By finite sum interchange the weighted right-hand side before using
+the capacities is exactly
+\[
+\sum_e r_eW(e)=\sum_i w_i\sum_{e:i\in S(e)}r_e.
+\]
+Nonnegativity of rates and weights proves the inequality.
+\end{proof}
+
+\begin{theorem}[Logical-support cover]
+Suppose all direct logical errors satisfy $W(e)\geq1$.
+Suppose also that for every pair of tagged errors with the same
+syndrome but distinct colors there exists a direct logical error
+$c$ whose support lies in $S(e)\cup S(f)$.
+Then a common syndrome decoder exists such that for \emph{every}
+feasible rate vector (not just a chosen optimizer),
+\[
+\sum_e r_e p_d(e)\leq4\sum_i a_iw_i.
+\]
+\end{theorem}
+\begin{proof}
+For every nonempty syndrome-color class choose a minimal-weight
+representative and set its cost $D_{s,g}$ to that minimum. For an
+empty class take cost one. These choices exist by finiteness.
+All are nonnegative. For two nonempty distinct classes, their
+representatives compose as hypothesized, hence
+$1\leq W(c)\leq W(e)+W(f)=D_{s,g}+D_{s,h}$.
+If a class is empty, the same pairwise inequality follows from
+nonnegativity. By Theorem 2 choose a simplex decoder in each
+syndrome with $1-d_{s,g}\leq2D_{s,g}$. Thus each tagged error has
+loss at most $2W(e)$, and this also holds for all untagged errors
+by the direct-cover assumption or zero loss. Apply Theorem 3
+to weights $2w_i$.
+\end{proof}
+
+\section{Formal scope and reproducibility}
+The exact finite certificates are in four Std-only modules:
+\texttt{SyndromeLP}, \texttt{DeficitCover},
+\texttt{IncidenceDual}, and \texttt{LogicalCover}.
+The actual endpoint \texttt{logical\_cover\_fixed\_decoder}
+includes selection of minimum representatives and the union
+support bound. The proof does not assume a pairwise constraint
+on freely chosen minima. The 34 named theorem declarations all
+passed strict Lean compilation and separate \texttt{leanchecker}
+kernel replay; seven principal endpoints are distinguished from
+27 supporting statements. Their axiom audit reports only the
+standard Lean axioms (or no axioms). The mathematical source is
+the companion canonical written analysis of fixed-budget
+infinitesimal stabilizer recovery. Its independently audited
+sections 1--6 are archived verbatim.
+The finite proof assumes an explicit composition law and rates;
+it does not establish the physical Pauli representation,
+channel-to-rate reduction, minimax interchange, strong LP duality,
+or analytic finite-action and all-code recovery theorems in Lean.
+No historical priority claim follows from this verification.
+
+\begin{thebibliography}{9}
+\bibitem{canonical} S. S. Rangineeni, \emph{Exact syndrome-aware
+fractional action geometry: stabilizer first-order worst recovery,
+fixed randomized decoder}, accompanying research note, 2026.
+\end{thebibliography}
+\section*{AI disclosure}
+AI assisted substantially in developing the mathematical arguments,
+formal proof scripts, manuscript preparation, and verification.
+The formal scope and remaining written-only steps are stated
+explicitly; external expert review and priority assessment are
+pending.
+\end{document}

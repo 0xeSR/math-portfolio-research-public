@@ -1,0 +1,257 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The space-restricted Erdős--Lovász covering problem in uniformity four},
+  pdfauthor={Sai Suhas Rangineeni},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The space-restricted Erdős--Lovász covering problem in uniformity
+four}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Abstract.} Let q(r,4) be the minimum number of distinct edges of
+an intersecting 4-uniform hypergraph on r available vertices with
+transversal number four. We determine it for every r≥7, answering
+Question 4.4 of Alon--Bucić--Christoph--Krivelevich, \emph{The power of
+many colours}, in uniformity four. The values are 35, 17, 12, 10, and
+then 9 for every r≥11. The novel space-restricted values are at
+r=8,9,10. In particular, the r=8 lower bound reduces to eleven exact
+rational inequalities over two normalized cases with a total of twenty
+branch-and-bound nodes. The r=9 and r=10 lower bounds are elementary.
+
+\subsection{1. Statement and reduction}\label{statement-and-reduction}
+
+Source: N. Alon, M. Bucić, M. Christoph, M. Krivelevich, \emph{The power
+of many colours}, Forum of Mathematics, Sigma, DOI 10.1017/fms.2024.120,
+Q4.4, printed p.21,
+https://web.math.princeton.edu/\textasciitilde nalon/PDFS/manycolors3.pdf.
+The question allows r available vertices; isolated ones can be added. We
+resolve its s=4 case, not every uniformity s.
+
+Let V be the vertex set, H a family of distinct 4-subsets of V, with
+every two intersecting. For nonempty H, τ(H)≤4 since any edge is a
+transversal. Thus τ(H)=4 if and only if for every triple T⊂V there
+exists E∈H disjoint from T; smaller transversals can be extended to
+triples. The target family is nonempty. At r=7, the complement of each
+triple is its unique disjoint 4-set, forcing all binom(7,4)=35 edges.
+These edges are intersecting. This value is already stated in the source
+for r=2s−1.
+
+\subsection{2. Elementary lower bounds}\label{elementary-lower-bounds}
+
+The unrestricted bound q(4)=9 is due to A. Tripathi, \emph{A result on
+intersecting families with maximum transversal size}, arXiv:1409.4610;
+J. Barát, arXiv:2011.04444 §6.1, further proves uniqueness of the 9-edge
+example (11 nonisolated vertices). We cite the known unrestricted bound
+rather than claim it as new.
+
+For r≤10, suppose m=9. Sum degree 36 forces a vertex v with degree ≥4.
+Degree ≥5 leaves at most four edges not through v. Pair these edges and
+choose a common vertex in each pair (or choose a vertex in a leftover
+edge). Together with v these make a transversal of size at most 3,
+impossible. Therefore v has degree exactly 4. Five edges avoid it. No
+vertex w can lie in at least three of those five, since choosing v,w and
+a point common to the remaining at most two edges gives a transversal of
+size ≤3. But the five residual 4-edges have 20 incidences on at most 9
+vertices, contradicting maximum residual degree 2. Thus m≥10 for r≤10.
+This also accords with the previously known uniqueness result.
+
+For r=9 use the complementary family B=\{V\textbackslash{}E:E∈H\}. It is 5-uniform and
+every triple lies in some B. Every pair P is contained in at least 3
+blocks of B: the seven possible third vertices must be covered, and a
+block containing the pair supplies just three. Summing pair degrees
+through each vertex gives 4 d\_B(v)≥8·3=24, so d\_B(v)≥6. Summing vertex
+degrees gives 5m≥54, hence m≥11.
+
+If m=11, d\_B consists of eight 6's and one 7. Accordingly the original
+H has eight degree-5 vertices (high) and one degree-4 vertex (low). For
+a high v, six edges avoid it. Each other vertex has degree ≤3 in the
+residual family, for otherwise v,w and one vertex intersecting the
+remaining at most two edges would give a 3-cover. Thus the co-degree
+between two distinct high vertices is ≥2, and between a high and the low
+is ≥1. For each high v, the sum of all co-degrees involving v is
+3d\_H(v)=15, exactly the minimum 7·2+1. In particular every high--low
+co-degree equals 1. The low vertex then has co-degree sum 8,
+contradicting 3·4=12. Hence m≥12.
+
+\subsection{3. Exact 8-vertex exclusion}\label{exact-8-vertex-exclusion}
+
+Normalize one edge to 0123. The triple 012 is not a transversal, so
+another edge avoids it and, to intersect 0123, contains 3 and three of
+4567. Permute 4567 to make the second edge 3456. Similarly triple 013
+has a disjoint edge, containing 2 and three of 4567. The stabilizer of
+the first two edges permutes 4,5,6, so the third edge is 2456 (case 0)
+or 2457 (case 1). There are no other cases.
+
+Index the 70 candidate 4-sets in lexicographic order and let x\_E be
+their 0/1 indicators. The following system of 267 inequalities holds: -
+56 triples T: Σ\_(E disjoint T) x\_E≥1. - 35 unordered disjoint pairs
+E,F: x\_E+x\_F≤1. - 28 pairs P: Σ\_(E disjoint P) x\_E≥3. Indeed six
+third points must appear in some complement of an edge avoiding P, each
+such complement adds exactly two possible third points. - 8 vertices v:
+Σ\_(E avoiding v) x\_E≥7. There are 21 possible triples containing v,
+and every complementary 4-set containing v includes three of these
+triples. - 140 box constraints 0≤x\_E≤1.
+
+Add the three present edges in the appropriate normalized case, and
+their three complements excluded. If m≤16, add Σ\_E x\_E≤16.
+
+The attached proof certificate is a binary tree for each case. An
+internal node branches on x\_E=0 or1. A leaf supplies nonnegative
+rational multipliers on the currently applicable inequalities, with
+weighted coefficient vector exactly the all-ones vector and weighted
+lower bound strictly greater than 16. Thus the corresponding leaf
+contradicts the cap. The rational lower bounds are:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Number of tree nodes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Leaf lower bounds, in depth-first order
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 9 & 705/44, 97/6, 611/38, 97/6, 33/2 \\
+1 & 11 & 289/18, 97/6, 33/2, 869/54, 33/2, 33/2 \\
+\end{longtable}
+
+The certificate is provided as JSON, with each row and weight explicit,
+and independently verified using exact rational arithmetic. No reliance
+on floating-point LP optimality is necessary. The Lean theorem for each
+normalized case contains the explicit inequalities as arguments and uses
+standard linear-combination proofs at every leaf. The geometric
+normalization just established maps each possible hypergraph into one of
+the two cases. Thus m≥17.
+
+For clarity, we also supply a separate exact branch-and-bound
+enumeration using bitsets. This uses only cardinality upper bounds on
+the possible uncovered triples a selection of edges can cover. Its
+independent implementation uses a different candidate order, verifying
+both normalized cases. The LP proof is far smaller and is the main
+lower-bound certificate.
+
+\subsection{4. Sharp witnesses}\label{sharp-witnesses}
+
+Here each four-digit string denotes a 4-set of labels in
+\{0,\ldots,r−1\}; for r=11 we use the JSON witness with an explicit
+integer 10 to avoid ambiguity.
+
+r=8, \textbar H\textbar=17: \{0,1,2,3\}, \{0,1,2,7\}, \{0,1,3,7\},
+\{0,1,4,5\}, \{0,2,3,7\}, \{0,2,4,5\}, \{0,3,4,6\}, \{0,5,6,7\},
+\{1,2,3,7\}, \{1,2,4,5\}, \{1,2,4,6\}, \{1,2,5,6\}, \{1,3,5,6\},
+\{1,4,6,7\}, \{2,3,5,6\}, \{2,4,6,7\}, \{3,4,5,7\}.
+
+r=9, \textbar H\textbar=12: \{0,1,2,3\}, \{0,1,4,7\}, \{0,2,4,6\},
+\{0,2,5,8\}, \{0,3,5,7\}, \{0,6,7,8\}, \{1,2,5,7\}, \{1,3,6,8\},
+\{1,4,5,6\}, \{2,3,4,7\}, \{2,6,7,8\}, \{3,4,5,8\}.
+
+r=10, \textbar H\textbar=10: \{0,1,2,3\}, \{0,3,4,6\}, \{0,5,7,8\},
+\{0,6,7,9\}, \{1,2,6,8\}, \{1,3,7,9\}, \{1,4,5,6\}, \{2,4,5,9\},
+\{2,4,7,8\}, \{3,5,8,9\}.
+
+r=11, \textbar H\textbar=9: \{0,1,2,3\}, \{0,5,9,10\}, \{0,6,7,9\},
+\{1,4,8,9\}, \{1,5,6,10\}, \{2,5,7,8\}, \{2,6,8,10\}, \{3,4,5,6\},
+\{3,4,7,10\}.
+
+All edges are distinct and 4-uniform; every pair meets; every triple has
+a disjoint edge. The finite checks are supplied in the certificate and
+verification folder. Adding isolated vertices to the last family gives
+all r≥11. Together with the lower bounds this proves the complete stated
+curve.
+
+\subsection{5. Verification and prior
+art}\label{verification-and-prior-art}
+
+Independent mathematical and exact-arithmetic audit reconstructed every
+row from the lexicographic 4-set indexing and checked every certificate
+multiplier and branch. Targeted current-source search found no matching
+space-restricted table. The existing unrestricted q(4)=9, its 11-vertex
+witness, and r=7 were already established; the novel exact minima are
+r=8,9,10. Priority search is bounded, not a guarantee of worldwide
+priority. The package includes standard-axiom-only Lean proofs within
+the explicitly documented scope.
+
+\subsection{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

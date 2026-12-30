@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Spectral Probes for Recovering Conductances on a Surface},
+pdfsubject={Kenyon research questions, no. 197}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Spectral Probes for Recovering\\Conductances on a Surface}\\[0.4em]
+\large Kenyon research questions, no. 197}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+On a known labelled graph, a separating family of unitary tests and one summed inverse spectral moment per edge with an interior endpoint suffice to recover the conductances. A strictly convex objective gives uniqueness and a stability estimate.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Which supplementary spectral data permit recovery of surface-network conductances beyond the annulus?~\cite{QuestionSource}
+
+The response supplies the missing boundary moments. A determinant ratio computes each rank-one probe. Distinct edge homologies can be separated by finitely many character evaluations, and labelled deletions recover individually indistinguishable parallel edges. Invisible contractible loops are explicitly excluded.
+
+\section{Conventions}
+We address the questions in \cite[Section~1.2]{KW} and \cite[Section~5]{K}. We use finite positive resistor networks on a compact connected oriented surface with nonempty boundary and specified nodes $B$ on its boundary. Every network component is to meet $B$. We take the Dirichlet-to-Neumann matrix with positive diagonal for trivial transport. The corresponding response $L$ of \cite{K} is its negative. All flat connections have group $\mathbb C^\times$ or $\mathrm{SL}_2(\mathbb C)$ and rank $r=1$ or $2$. We specify a boundary frame by the chosen cut disk. Changing frames conjugates node blocks in the usual way. We compare responses as rational functions on the representation space, wherever the Dirichlet system is invertible.
+
+\section{Supplementary data on a known graph}
+Now take a labelled graph with known transports at finitely many unitary tests $z$. Let $c_e>0$ be unknown and let $B_{ez}=b_{ez}b_{ez}^*$ be the elementary Hermitian matrix for edge $e$ at test $z$. Here $b_{ez}^* f$ is the difference from the transported endpoint value, in rank one. Write
+\[
+      \Delta_z(c)=\sum_e c_e B_{ez},\qquad
+      M_z(c)=\Delta_z(c)+\Pi_B
+\]
+with a unit mass at every boundary node. These matrices $M_z$ are positive definite since zero energy would make a section parallel and zero on each component meeting the boundary. For a network with no nodes this part of the construction may instead use one labelled grounding vertex per component and supply all the edge data.
+
+\begin{theorem}\label{thm:recovery}
+Suppose the map $\mathcal A c=(\Delta_z(c))_z$ on real edge vectors is injective. In addition to the response, supply the following one real number for each edge with at least one interior endpoint.
+\[
+       y_e=\sum_z\operatorname{tr}(B_{ez}M_z^{-1})
+            =\sum_{z,\lambda}\frac{\|\mathcal P_{\lambda,z} b_{ez}\|^2}{\lambda},
+\]
+where $\mathcal P_{\lambda,z}$ is the spectral projection for eigenvalue $\lambda$ of $M_z$. These data determine all labelled conductances. If $s>0$ is the smallest singular value of $\mathcal A$ in Euclidean and summed Frobenius norms and $L$ bounds all the operator norms of $M_z$ for two inputs, then the completed data satisfy
+\[
+                      \|c-c'\|_2\le (L/s)^2\|y-y'\|_2 .
+\]
+\end{theorem}
+\begin{proof}
+The boundary block of $M_z^{-1}$ is $(I+\Lambda_z)^{-1}$. Thus all omitted $y_e$ follow from the response. The spectral expression follows by decomposition, and optionally each summand can instead be obtained as $\det(M_z+B_{ez})/\det M_z-1$.
+
+Minimize the following function over positive edge vectors $x$.
+\[
+                  y\cdot x-\sum_z\log\det M_z(x).
+\]
+Its gradient vanishes at the true input. With $X=M_z(c), Y=M_z(c')$ and $D=X-Y$, the inverse difference $Y^{-1}-X^{-1}=Y^{-1}D X^{-1}$ gives
+\begin{align*}
+ (c-c')\cdot(y'-y)
+     &=\sum_z\operatorname{tr}(D Y^{-1}D X^{-1})\\
+     &=\sum_z\|Y^{-1/2}D X^{-1/2}\|_F^2
+       \ \ge\ L^{-2}s^2\|c-c'\|_2^2 .
+\end{align*}
+Each step uses Hermitian $D$. This proves strict convexity and uniqueness, and Cauchy--Schwarz gives the estimate. For data known to come from a network the minimum is attained at the input, without a boundary compactness assumption.
+\end{proof}
+
+\section{Separating tests and parallel edges}
+For a simple loopless graph the trivial connection alone makes $\mathcal A$ injective by the off-diagonal entries. In a fixed surface marking orient parallel edges consistently. Their off-diagonal entries are sums of conductances times the characters of their relative homology classes, with endpoint paths fixed once. Distinct exponents are separated by evaluating on a finite grid of roots of unity of order larger than the coordinate ranges. Discrete Fourier orthogonality then gives independence. Identical classes can be combined for this step. To split them afterwards, a labelled deletion gives
+\[
+ \sum_z\left(1-\frac{\det(M_z-c_eB_{ez})}{\det M_z}\right)=c_e y_e .
+\]
+Use the determinant identity even when a deletion disconnects a component. The common $y_e$ is positive for a nonloop edge. One can omit one deletion per class since its sum is known. Invisible contractible self-loops have zero edge matrix in every flat test, so their weights cannot be recovered from those tests. They may be excluded in the usual loopless convention. No minimality of the proposed spectral information is assumed.
+
+
+\section{Exactly what the trace data retain}
+
+There is an equivalence even without the injectivity
+hypothesis. For arbitrary real input vectors for which
+all the tested matrices are positive definite, equality
+of all completed readings is equivalent to
+\[
+          M_z(c)=M_z(c')\qquad\text{for every }z.
+\]
+Indeed the sum of the nonnegative terms in the energy
+identity vanishes when the readings agree. Since both
+square roots are invertible, each term vanishes only
+at equality of the corresponding matrices. The reverse
+implication follows from the definition. One may even
+use real parts of the traces and arbitrary complex
+coefficient matrices whenever the matrices at both
+inputs are Hermitian positive definite. The energy
+identity only requires their difference to be Hermitian.
+
+Write $\mathcal B_e=(B_{ez})_z$ in the real vector
+space of tuples of complex matrices. Extend a basis
+of the span of the boundary-only tuples to a basis
+of the full span by selecting additional edges.
+Only the readings of the additional edges need be
+supplied. Indeed every relation
+$\mathcal B_e=\sum_f w_f\mathcal B_f$ with real
+coefficients gives $y_e=\sum_f w_f y_f$ by linearity
+of the trace at a fixed input. Thus if the ranks of
+the two spans are $r_B,r$, respectively, $r-r_B$
+additional numbers suffice to recover the entire
+matrix tuple. This counts identical parallel tuples
+only once.
+
+There is a sharp dimension statement for the data
+\emph{in isolation}. Without any response supplied,
+no collection of fewer than $r$ continuous real numbers
+can determine the matrix tuple on an open neighborhood
+of a positive input. Keep all but $r$ independent
+columns fixed, meaning that only the corresponding
+$r$ conductances vary. The tuple is injective there.
+A continuous separating map with fewer coordinates
+would give, by padding with zeros, an injective map
+of an open set of $\mathbb R^r$ into a proper subspace
+of $\mathbb R^r$, contradicting invariance of domain.
+The $r$ readings of a basis attain this bound. This
+argument makes no claim of minimality after the full
+response has been supplied.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{SurfaceTests.rankOne}, \texttt{SurfaceTests.inverseGap}, \texttt{SurfaceTests.identify} and \texttt{SurfaceTests.stable} verify determinant, inverse and comparison identities. The Hermitian norm estimate and the design of separating probes are given in the text. \texttt{ProbeRecovery.strict} and \texttt{ProbeRecovery.energy} verify the full complex Hermitian trace argument. \texttt{ProbeRecovery.allTests} and \texttt{ProbeRecovery.recover} prove the equivalence and uniqueness, \texttt{ProbeRecovery.offDiagonal} checks the separating-entry test, and \texttt{ProbeRecovery.compressed} verifies the restriction to a spanning set of measurements.\par}
+
+The accompanying \texttt{Kenyon197.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, \emph{The Laplacian on planar graphs and graphs on surfaces}, \href{https://arxiv.org/abs/1203.1256v1}{arXiv:1203.1256v1}, Sections~4--6.
+\bibitem{KW} R. Kenyon and D. Wilson, \emph{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on planar graphs}, \href{https://arxiv.org/abs/1107.3377v2}{arXiv:1107.3377v2}, Section~1.2.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/1203.1256v1\#page=38}{The Laplacian on planar graphs and graphs on surfaces, \S{}5, answer to item 2, continuing through p. 39}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

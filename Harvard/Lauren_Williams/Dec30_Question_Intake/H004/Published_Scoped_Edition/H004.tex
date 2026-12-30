@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Counting positroid tiles by bitonic permutations},
+pdfsubject={Question 5.16 of Parisi, Sherman-Bennett, Tessler and Williams}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Counting positroid tiles by bitonic permutations}\\[0.4em]
+\large Question 5.16 of Parisi, Sherman-Bennett, Tessler and Williams}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a full-dimensional rank-$(k+1)$ positroid polytope on $n$ elements, count the $k$-subsets of $\{2,\ldots,n-1\}$ whose associated bitonic words pass a cyclic basis test. The resulting integer is the number of tiles in every positroid tiling. Each tile contains exactly one of the selected simplices. The formula follows by an ordered specialization of the Parke--Taylor identity of Parisi, Sherman-Bennett, Tessler and Williams.
+\end{abstract}
+
+\section{A test using only bases}
+
+Let $0\le k\le n-2$ and let $M$ be a positroid of rank $k+1$
+on $[n]$ whose basis polytope $\Gamma_M$ has dimension $n-1$.
+Parisi, Sherman-Bennett, Tessler and Williams show in
+\cite[Corollary~5.15]{P} that every positroid tiling of this
+polytope has the same size. Their Question~5.16 asks for an
+explicit combinatorial formula for that size.
+
+For $D\subseteq\{2,\ldots,n-1\}$ with $|D|=k$, set
+$U=\{2,\ldots,n-1\}\setminus D$. Form the word
+\[
+                w_D=(D^\downarrow,\ 1,\ U^\uparrow,\ n)
+\]
+using decreasing and increasing order, respectively. For every
+$r\in[n]$, rotate the word cyclically to end at $r$. Let $I_r(w_D)$
+be the set of letters $i$ occurring later than $i+1$ in the
+rotated word, with $n+1$ interpreted as $1$. Denote the basis
+set of $M$ by $\mathcal B(M)$.
+
+\begin{theorem}\label{th}
+The number of tiles in any positroid tiling of $\Gamma_M$ is
+\[
+ \boxed{\displaystyle
+       \sum_{\substack{D\subseteq\{2,\ldots,n-1\}\\|D|=k}}
+          \ \prod_{r=1}^n\mathbf1_{\{I_r(w_D)\in\mathcal B(M)\}} .}
+\]
+Every tile contains exactly one of the full-dimensional
+simplices selected by this sum.
+\end{theorem}
+
+No tiling is needed to perform the tests. For each $D$ the
+first set, at $r=n$, is $\{n\}\cup\{d-1:d\in D\}$.
+Moving the first letter $a$ to the end removes $a-1$ cyclically
+from the descent set and inserts $a$. These are the only two
+comparisons that change. Thus at most $n\binom{n-2}{k}$ basis
+queries suffice, with a single exchange between consecutive
+queries for the same $D$.
+
+\section{The specialization}
+
+We recall the inputs from \cite[Definitions~2.25--2.30 and 5.1--5.3]{P}.
+Index cyclic words by writing $n$ last. Those with $k+1$ cyclic
+left descents index the simplices
+\[
+            \Delta(w)=\operatorname{conv}\{e_{I_r(w)}:r\in[n]\},
+\]
+where $e_I$ is the characteristic vector. The relevant
+full-dimensional positroid polytopes are unions of these
+simplices of the same triangulation. Let $W(R)$ consist of
+those words whose simplex lies in $R$. For $\Gamma_M$,
+\[
+ w\in W(\Gamma_M)\quad\Longleftrightarrow\quad
+               I_r(w)\in\mathcal B(M)\quad\text{for every }r .
+\]
+Indeed, any zero-one vector in a convex hull of zero-one vectors
+must itself be among them, by inspecting each coordinate of a
+convex combination with positive weights. The converse follows
+by convexity.
+
+For columns $(1,z_i)^t$ let
+\[
+       F_w(z)=\prod_{i=1}^n(z_{w_{i+1}}-z_{w_i}),\qquad w_{n+1}=w_1.
+\]
+The Parke--Taylor function is $1/F_w$. Write $e=(1,2,\ldots,n)$
+for the identity word. Proposition~5.4 of \cite{P} states that
+for a tile the sum of the functions $1/F_w$ over its simplices
+equals $(-1)^k/F_e$. The functions add across a tiling, since
+a full-dimensional simplex cannot belong to two tiles with
+disjoint interiors. Therefore, if $R$ has a tiling of size $N_R$,
+\begin{equation}\label{weight}
+              N_R=\sum_{w\in W(R)}(-1)^k\frac{F_e(z)}{F_w(z)} .
+\end{equation}
+
+Take $z_i=t^{-i}$ for $0<t<1$. For each edge $a\to b$ factor
+$t^{-\max(a,b)}$ out of its difference. The remaining factor
+is $\operatorname{sgn}(b-a)(1-t^{|b-a|})$. Write $d(w)$ for
+the number of downward edges in the cyclic word and put
+\[
+       H(w)=\sum_{a\to b}\max(a,b)
+           =\frac{n(n+1)}2+\sum_{a\to b}(b-a)_+ .
+\]
+The directed arc from $1$ to $n$ has net displacement $n-1$.
+Consequently
+\[
+ H(w)-H(e)=
+       \sum_{1\leadsto n}(a-b)_+
+       +\sum_{n\leadsto1}(b-a)_+\ge0 ,
+\]
+where each sum runs over the directed edges on the indicated
+arc. Equality holds precisely for an increasing arc followed
+by a decreasing arc. These are exactly the cyclic words
+$w_D$ for arbitrary $D$ before the condition on its size.
+
+Each summand in \eqref{weight} has the form
+\[
+   \frac{(-1)^{k+1}}{(-1)^{d(w)}}\,t^{H(w)-H(e)}
+   \frac{\prod_{a\to b\ \mathrm{in}\ e}(1-t^{|b-a|})}
+        {\prod_{a\to b\ \mathrm{in}\ w}(1-t^{|b-a|})}.
+\]
+Both products tend to one as $t$ decreases to zero. A term
+with positive defect therefore vanishes. For a surviving word,
+$I_n(w_D)=\{n\}\cup\{d-1:d\in D\}$ gives $|D|=k$.
+There are exactly $|D|+1$ downward edges, including the return
+to $1$. The displayed sign is consequently positive. Passing
+to the limit in the finite sum gives the formula in
+Theorem~\ref{th}. Applying the argument to a single tile with
+its one-tile tiling proves the final assertion.
+
+\section{Examples}
+
+For the entire hypersimplex all tests succeed, yielding
+$\binom{n-2}{k}$. For a nonuniform example in rank two,
+take $n\ge4$ and the positroid with all pairs except $\{1,2\}$
+as bases. Columns $(1,t_i)^t$ with $t_1=t_2<t_3<\cdots<t_n$
+realize this matroid. Its polytope is full-dimensional since
+the differences of bases include every coordinate difference,
+using a common auxiliary index distinct from the pair and
+avoiding the forbidden basis. The candidate $D=\{2\}$ fails
+because $I_1=\{1,2\}$. For $D=\{d\}$ with $d>2$ the word has
+$1,2$ consecutive in this order and $I_1=\{1,d\}$. Letter
+$1$ is a descent only in the rotation ending at $1$, so all
+these candidates pass. The result is $n-3$ tiles.
+
+
+
+\section*{Formal verification}
+The Lean module \texttt{BitonicCount} checks the degree computation, the equivalence between zero defect and monotonicity of both arcs, and the leading sign. Its theorem \texttt{count} derives the zero-defect count from the normalized finite sum and survivor signs. The input identity comes from \cite{P}. The correspondence with bases is proved above. The companion program checks all cyclic words through $n=9$ directly and implements the counting formula.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{P} M.~Parisi, M.~Sherman-Bennett, R.~Tessler and L.~Williams,
+\href{https://arxiv.org/pdf/2404.03026v2\#page=25}{The magic number conjecture for the $m=2$ amplituhedron and Parke--Taylor identities},
+arXiv:2404.03026v2 (2024), Secs.~2 and 5.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

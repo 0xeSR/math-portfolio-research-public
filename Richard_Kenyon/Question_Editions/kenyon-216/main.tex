@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Matching Formula for General Octahedron Updates},
+pdfsubject={Kenyon research questions, no. 216}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A Matching Formula for\\General Octahedron Updates}\\[0.4em]
+\large Kenyon research questions, no. 216}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Every finite legal history of bipartite square moves with positive data gives a planar two-terminal matching ratio. Two integer labels per move yield a finite expression for that ratio without constructing the unfolded graph. We also give an individual coefficient formula in the Laurent case.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Solve the general octahedron recurrence on arbitrary bipartite graphs~\cite{QuestionSource}.
+
+Products, sums and reciprocals have exact rules for the full and terminal-deleted matching sums. Counting how often each earlier value is used gives the two-label constraint. The queried face and its history determine the recurrence, including repeated neighbors.
+
+\section{The recurrence}
+The second question of \cite[Section 1.6]{IPAM} asks for a solution of the general octahedron recurrence on bipartite graphs. We use the face interpretation, in which a square with cyclic neighbors $a,b,c,d$ and old value $u$ is replaced by a face with
+\[
+                       u'u=ac+bd.
+\]
+The surrounding values are preserved. A contraction or its inverse carries forward the corresponding face labels. Compare the spider moves in \cite[Section 2.9]{BBG}, where periodic minimal graphs have a spectral and multiweb interpretation, and Speyer's formula for the classical lattice \cite{S}. On a graph with several possible moves the input must identify which value is requested. We use the initial data and a legal move history up to that value. On an infinite graph we need only a finite dependency set for the output.
+
+The formulas hold more generally for the following input, including vertex updates with the products taken over two designated neighbor sets. Number the new values $1,\ldots,n$ in a topological order and let $n$ be the target. Take nonnegative integer multiplicities $p_{ij},q_{ij},r_{ij}$ for $j<i$ and positive initial monomials $A_i,B_i,C_i$. The equations are
+\begin{equation}\label{e:exchange}
+        X_i C_i\prod_{j<i}X_j^{r_{ij}}
+        =A_i\prod_{j<i}X_j^{p_{ij}}+B_i\prod_{j<i}X_j^{q_{ij}} .
+\end{equation}
+In a face update the old value contributes to the divisor, and opposite pairs supply the two products. Put initial factors directly in the three monomials. Repeated neighbors and weights are allowed. A simultaneous layer with no mutual dependencies may be ordered arbitrarily.
+
+\section{A planar network}
+For a balanced bipartite graph $G$ with a black and a white terminal on the outer face let $Z(G)$ be its weighted perfect matching sum and $D(G)$ the sum after deleting the two terminals. We use networks with both sums positive. Put $V(G)=Z(G)/D(G)$. A single terminal edge of weight $w$ has $(Z,D)=(w,1)$.
+
+Use fresh copies whenever a subexpression occurs twice. Join networks by these operations.
+\begin{enumerate}
+\item For a sum identify corresponding terminals in parallel. The new pair is $(Z_1D_2+D_1Z_2,D_1D_2)$. Each branch has equally many internal vertices of both colors, so both terminals must be served by the same branch.
+\item For a product insert an edge of weight one between the first white and second black terminals, leaving the outer terminals. The pair is $(Z_1Z_2,D_1D_2)$. The edge cannot be used in a full matching, by color balance on either side. It must be used when both outer terminals are deleted.
+\item For a reciprocal attach new terminal leaves by edges of weight one. In the full matching these edges are forced. The pair becomes $(D,Z)$.
+\end{enumerate}
+The three operations preserve planarity with the indicated terminals on the outer face by drawing the two factors in disks. Parallel edges are permitted.
+
+\begin{theorem}\label{t:network}
+Unfold the dependency graph from the target to the initial factors. Replace products, sums and reciprocals in (\ref{e:exchange}) by these three operations. On the resulting auxiliary graph the target is $Z(G)/D(G)$.
+\end{theorem}
+\begin{proof}
+The pair identities give the corresponding operations on $V$. Induction on the unfolded tree proves the formula. Equivalently, add a distinguished terminal edge of weight one. The target is the odds of absence against presence of this edge.
+\end{proof}
+
+\section{Two integer labels per move}
+To avoid unfolding, write $H_{ij}=p_{ij}+q_{ij}+r_{ij}$ below the diagonal and zero elsewhere. For each $j$ define
+\[
+        M_j=\left(I+H+H^2+\cdots+H^{n-1}\right)_{nj}.
+\]
+This counts paths including multiplicities, with the empty path at $n$. For $\xi\in\{0,1\}$ choose integers $0\le k_j\le z_j\le M_j$ satisfying
+\begin{equation}\label{eq:con}
+ z_j=\xi\,{\bf1}_{j=n}+
+       \sum_{i>j}\left(p_{ij}k_i+q_{ij}(z_i-k_i)+r_{ij}(M_i-z_i)\right).
+\end{equation}
+Define the finite sum
+\[
+    T_\xi=\sum_{(z,k)\ {\rm satisfying}\ (\ref{eq:con})}
+       \prod_{i=1}^n \binom{z_i}{k_i}
+       A_i^{k_i}B_i^{z_i-k_i}C_i^{M_i-z_i}.
+\]
+
+\begin{theorem}
+The full and deleted matching sums of Theorem~\ref{t:network} are $T_1$ and $T_0$ respectively. In particular $X_n=T_1/T_0$. A common bound on the number of candidate states for either sum is $\prod_i (M_i+1)(M_i+2)/2$.
+\end{theorem}
+\begin{proof}
+Each occurrence of a network has one of two conditions, full and deleted. It calls the same multiset of child networks irrespective of its condition, hence there are $M_i$ occurrences of type $i$. Let $z_i$ count full occurrences. In a full occurrence choose either the first or the second product to serve the terminals. For $k_i$ first choices the first product supplies $p_{ij}k_i$ full occurrences of type $j$ and the second supplies $q_{ij}(z_i-k_i)$. A full parent calls its divisor in deleted condition. A deleted parent calls both summands in deleted condition and its divisor in full condition, supplying $r_{ij}(M_i-z_i)$ further full calls. This proves (\ref{eq:con}).
+
+Starting at the root and processing in decreasing order, when type $i$ is reached the actual full occurrences have been specified. Exactly $\binom{z_i}{k_i}$ choices of their first branches are available. The input edges contribute the indicated monomial. Every other connecting edge has weight one and its occupancy is forced. This procedure lifts any admissible labeling and counts each matching once. The bound follows by counting all pairs without the equations.
+\end{proof}
+For instance start from $x=3,y=2$ and replace the older variable by $(1+y^2)/x$, advancing the pair each time. At the third move $(M_1,M_2,M_3)=(5,2,1)$. The sums are 4440 and 1620, giving $74/27$. The labels combine every separate use of the first value without losing the multiplicity of its choices.
+
+\section{Individual Laurent coefficients}
+Suppose the initial data are monomials in $s$ independent variables and the requested value is Laurent, as in ordinary cluster mutation \cite{FZ}. Write $N=T_1$ and $D=T_0$. Choose an integral grading $w$ with distinct values on the distinct exponent vectors in $D$. A sufficiently large mixed radix using the coordinate ranges of the state weights works. Let $d x^\nu$ be the term of smallest grade in $D$ after like terms are combined and put $R=D/(d x^\nu)-1$. Then
+\[
+   [x^\gamma]X_n=[x^\gamma]\frac{N}{d x^\nu}
+   \sum_{k=0}^{w\cdot\gamma-\min_w N+w\cdot\nu}(-R)^k .
+\]
+An empty sum is zero, and $\min_w$ denotes the smallest grade. Indeed all grades of $R$ are at least one, so geometric expansion in the grading gives the finite expression. For coordinate $j$ one need only use exponents between $\min_j N-\min_j D$ and $\max_j N-\max_j D$, since extremal degrees add in products over a domain. The coefficient formula may involve signs. For related formulas using cluster $F$-polynomials see \cite{LMN}.
+
+\section*{Verification and scope}
+The Lean file \texttt{MoveMatchings.lean} checks the pair operations, their composition on arbitrary expression trees, the square identity and the local multiplicity and binomial identities. The matching interpretation and graph construction are written arguments. The reference script \texttt{move\_matchings.py} performs the local sum by collecting partial states and independently enumerates graph matchings. It tests repeated factors and 240 finite instances. Neither periodicity nor a preferred geometric completion is needed. If different histories are related by a known consistency theorem, each formula gives that common value. An unlabelled graph by itself specifies no such equality.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{MoveMatchings.evaluate} and \texttt{MoveMatchings.exchange} check the evaluation and local update identities. \texttt{MoveMatchings.localSum} checks the local multiplicity sum. The planar realization, assembly of the state count and coefficient extraction are in the text.\par}
+
+The accompanying \texttt{Kenyon216.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{IPAM} Participants in Geometry, Statistical Mechanics, and Integrability, \href{https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf}{IPAM Spring 2024 report}, Sections 1.4 and 1.6.
+\bibitem{BBG} T. Berggren, A. Borodin and T. George, Tau functions in the dimer model, \href{https://arxiv.org/abs/2612.18992}{arXiv:2612.18992}.
+\bibitem{S} D. Speyer, Perfect matchings and the octahedron recurrence, J. Algebraic Combin. 25 (2007), 309--348.
+\bibitem{FZ} S. Fomin and A. Zelevinsky, The Laurent phenomenon, \href{https://arxiv.org/abs/math/0104241}{math/0104241}.
+\bibitem{LMN} F. Lin, G. Musiker and T. Nakanishi, Two formulas for $F$-polynomials, \href{https://arxiv.org/abs/2112.11839}{arXiv:2112.11839}.
+\bibitem{QuestionSource} David Adame-Carrillo, Niklas Affolter, Nezhla Aghaei, Mikhail Basok, Vladimir Boskovic, Seok Hyun Byun, Anastasia Chavez, Qian Chen, Philippe Di Francesco, Yu Feng, Terrence George, Richard Kenyon, Augustin Lafay, Ian Le, Christina Meng, Hanna Mularczyk, Hariharan Narayanan, Igor Pak, Greta Panova, Eveliina Peltola, Leonid Petrov, Sanjay Ramassamy, Colleen Robichaux, Marianna Russkikh, Jeanne Scott, Meredith Shea, Srivatsa Tata, Michele Tienni, Hieu Trung Vu, Hao Wu, Damir Yeliussizov, Lingfu Zhang, Chenchen Zhao, Zhengye Zhou, \href{https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf\#page=6}{Geometry, Statistical Mechanics, and Integrability, \S{}1.6, outlook item 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

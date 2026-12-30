@@ -1,0 +1,54 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{A zero joint assignment probability in the nonuniform Gram--Schmidt Walk design}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Positive probabilities of treatment for every experimental unit do not guarantee that a pair can receive treatment together. We exhibit this obstruction in the nonuniform Gram--Schmidt Walk with two units, treatment probability $1/4$ for each, and robustness parameter $1/2$. Exact enumeration gives joint treatment probability zero. This disproves the unrestricted extension of the pairwise positivity bound proposed in the 2021 working paper of Harshaw, S\"avje, Spielman and Zhang. It does not contradict their symmetric-design result.
+\end{abstract}
+\section{The historical question}
+In the symmetric design, each unit receives either treatment with probability $1/2$. For distinct units, Lemma~4 of \cite{source} gives a positive lower bound on the probability of each of the four possible joint assignments. Section~13.1 allows any target vector $\pi\in(0,1)^n$ by initializing the fractional assignment at $2\pi-\mathbf{1}$. The conjecture at the end of Supplement~A1 asks whether the bound extends to this version. Here nonuniform refers to treatment versus control: the target probabilities of two different units need not differ.
+\begin{theorem}
+For the nonuniform Gram--Schmidt Walk of \cite{source}, there exist $n=2$ units with common marginal treatment probability $1/4$ and robustness parameter $\phi=1/2$ for which $\Pr(Z_1=+1,Z_2=+1)=0$.
+\end{theorem}
+\section{The first boundary hit}
+Give both units the scalar covariate $x_1=x_2=1$, so the maximum covariate norm is $\xi=1$. The augmented columns are $b_i=(\sqrt\phi\,e_i,\sqrt{1-\phi}\,x_i/\xi)$. Both coordinates start at $-1/2$. If $p$ is the first pivot and $q$ the other unit, the direction $u$ minimizes
+\[
+ \|Bu\|^2=\tfrac12(u_p^2+u_q^2)+\tfrac12(u_p+u_q)^2
+ \quad\text{subject to }u_p=1.
+\]
+The objective is $(u_q+1/2)^2+3/4$ and has the unique minimizer $u_q=-1/2$. A scalar step $s$ must satisfy
+\[
+ |-1/2+s|\le1,\qquad |-1/2-s/2|\le1,
+\]
+so its feasible interval is $[-1/2,1]$. The walk picks an endpoint, with probabilities chosen to make the expected step zero.
+\newpage
+\section{The terminal law}
+At the first step one coordinate necessarily freezes at $-1$. The other coordinate, now at $y\in(-1,1)$, is the only permissible pivot and moves to $+1$ on the next step with probability $(1+y)/2$. In the table, the coordinate order is $(p,q)$, conditional on either choice of first pivot.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+First step & Probability & State after step & Active unit & $\Pr(\text{active ends }+1)$\\ \midrule
+$1$ & $1/3$ & $(1/2,-1)$ & $p$ & $3/4$\\
+$-1/2$ & $2/3$ & $(-1,-1/4)$ & $q$ & $3/8$\\ \bottomrule
+\end{tabular}
+\end{center}
+Each of the two mixed outcomes has probability $1/4$. Both units end at $-1$ with probability $1/2$; the probability that both end at $+1$ is zero. This law is invariant under swapping the units, so uniformly randomizing the first pivot leaves it unchanged. Both specified marginals are attained, yet the treatment--treatment cell is empty. This proves the theorem. In particular, no strictly positive bound depending on $n,\phi,\pi$ alone can hold for all admissible data at these parameter values.
+\section{Scope and reproducibility}
+The conjecture is the one in the 2021 working paper, not an attribution of a false theorem to the journal article. The later version \cite{later} retains the nonuniform initialization and first-order marginal law. Neither that marginal law nor unbiasedness of the treatment-effect Horvitz--Thompson estimator is at issue. A pairwise inverse-probability formula, in contrast, cannot divide by the missing cell's probability. Rao and Zhang \cite{rz} study covariance guarantees for unequal assignment probabilities; their bounds address a different question.
+
+The accompanying Lean proof derives the unique first direction from the augmented squared norm, the maximal feasible endpoint choices, the active and frozen coordinates, and the eight-path probability law. Its terminal theorem is \texttt{nonuniform\_conjecture\_false}. A separate exact-rational calculation recomputes the distribution from the cube constraints. The literature search and version comparison are recorded separately; no independent priority certification is asserted.
+
+\paragraph{AI disclosure.} An AI research assistant contributed to the counterexample, formalization, literature checks and manuscript preparation. No external submission or peer review is represented.
+\begin{thebibliography}{9}\small
+\bibitem{source} C.~Harshaw, F.~S\"avje, D.~A.~Spielman and P.~Zhang. \href{https://cowles.yale.edu/sites/default/files/2022-11/balancingcovariates-balancing-covariates-randomized-experiments-gram-schmidt-walk-design.pdf\#page=55}{Balancing covariates in randomized experiments with the Gram--Schmidt Walk design}. Working paper, 25 February 2021, \S13.1 and Supplement~A1, A4.2.
+\bibitem{later} Same authors. \href{https://arxiv.org/html/1911.03071v7}{Revised manuscript, arXiv:1911.03071v7}, Supplement~S7.1. Journal article: \href{https://doi.org/10.1080/01621459.2023.2285474}{doi:10.1080/01621459.2023.2285474}.
+\bibitem{rz} A.~Rao and P.~Zhang. \href{https://proceedings.mlr.press/v258/rao25a.html}{On distributional discrepancy for experimental design with general assignment probabilities}. AISTATS 2025, PMLR~258, 1486--1494.
+\end{thebibliography}
+\end{document}

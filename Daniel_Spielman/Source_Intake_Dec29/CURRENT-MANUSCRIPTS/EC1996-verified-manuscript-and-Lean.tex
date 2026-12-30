@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{Natural in-place sequential error reduction\\for Spielman's explicit clustered codes}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Spielman's 1996 paper explicitly requested a correctness proof of a natural sequential decoder for its explicit clustered error-reduction codes, rather than simulation of parallel rounds. We analyze a deterministic immediate-update local decoder on precisely that edge--vertex architecture. Each private check block remains fixed, possibly corrupted; each visit uses the currently modified message bits. A charging argument bounds new errors and the number of bad clusters, yielding a contraction. An operation-budget stopping rule guarantees that the residual message error count is at most half the original check-error count, without access to either error count. All constants in the correctable threshold are positive and uniform for a suitable original explicit expander and fixed local-code family. A sparse queue makes the decoder linear-time in the fixed-degree unit-cost model.
+\end{abstract}
+\section{Source and setting}
+Daniel A. Spielman \cite{sp}, Section VIII (p.~1731), requests a natural sequential decoder for the explicit construction of Section V. His Section IV already supplies such a decoder for a different, randomized parity-check family. We address the explicit construction of his Definition 16, using a shared edge-bit for each edge of a $d$-regular graph $G$ on $n$ vertices, and a fixed private check block of $k$ bits at each vertex. At each vertex the $d$ incident edge bits form the systematic message of a fixed local code $S$, encoding its $k$ private check bits. Put $M=|E(G)|=dn/2$. The original Definition 1 seeks error reduction $1/2$ within a fixed positive fraction of total length, requiring the number of wrong shared message bits at output to be at most half the original number of corrupt check bits. In particular this implies both conditions of his Lemma 2, including full correction when checks are clean.
+
+We suppose that the local code has minimum Hamming distance at least $8r$ for some integer $1\le r\le d$. Use a sufficient small-set edge bound
+\begin{equation}\label{eq:sparse}
+  28 |E(A)|\le r |A|\qquad (|A|\le s)
+\end{equation}
+and set the integer error threshold $T=\lfloor2rs/7\rfloor$. Thus $21T\le6rs$. Section~\ref{sec:params} shows how these parameters follow from the original fixed-degree construction. No new expander-existence or local-code-existence claim is needed.
+
+\section{Sequential local algorithm}
+The received shared message word is $w$, and the fixed received private checks are $c$. A vertex visit examines its current local word. If a local codeword lies within Hamming distance $r$, replace the shared message entries by the message entries of that codeword, leaving the private checks unchanged. Otherwise make no change. The candidate is unique by minimum distance. Each visit uses the current shared message word; updates are not postponed until the end of a pass.
+
+In a pass, initially enqueue all currently unsatisfied clusters, once each, in any order. Pop a vertex, visit it, and enqueue any affected unvisited and unqueued vertex adjacent to a flipped edge. No vertex is revisited within that pass. Affected vertices are exactly endpoints of actually modified message edges. At every step, any currently unsatisfied unvisited vertex is queued. Consequently at the end all unvisited vertices are satisfied, and their bounded-distance updates would be no-operations. The result is therefore identical to a full immediate-update sweep with the visited order followed by the omitted vertices. This also holds for the flip count.
+
+\begin{lemma}[Contraction]\label{lem:contract}
+If initially $v$ shared message bits and $t$ private check bits are wrong, and $7(2v+t)\le6rs$, a single immediate-update sweep produces at most $v'$ errors where
+\[
+             24v'\le5(2v+t).
+\]
+\end{lemma}
+\begin{proof}
+Write $Q=2v+t$. For each visit let $D$ be its true local defect count just before the visit; let $W$ count all newly incorrect shared edge flips over the sweep, with repetition. Maintain the true error incidence count in unvisited clusters, including their private check errors. Initially it equals $Q$. Removing a visited vertex subtracts $D$. Each newly wrong bit can add at most one to the remaining incidence count, because an edge has exactly two endpoints. Telescoping yields $\sum D\le Q+W$.
+
+A visit introducing a new error must select a wrong local codeword. Then the true codeword is at distance at least $8r$ from the selected one, so $D\ge7r$; at most $r$ bits change. Hence $7W\le\sum D$, implying $6W\le Q$ and $\sum D\le7Q/6$.
+
+Let $B$ contain vertices visited with true defect count $D>r$. Then $r|B|\le\sum D\le7Q/6$, so $|B|\le s$. Every final wrong edge either arose at some newly wrong flip or was wrong initially and has both endpoints in $B$: a visit with $D\le r$ corrects all its incident message positions. Accordingly $v'\le W+|E(B)|$. By \eqref{eq:sparse}, $|E(B)|\le r|B|/28\le Q/24$. Together with $W\le Q/6$ this gives the claimed bound.
+\end{proof}
+
+\section{A stopping rule with unknown error counts}
+Suppose $v,t\le T$. By Lemma~\ref{lem:contract}, $v'\le T$ and the requisite small-set condition remains valid after every pass. Two passes already imply $v''\le\max(v,t)/2$: if $H=\max(v,t)$, then $24v'\le15H$, giving $576v''\le270H$. With clean checks, $2v'\le v$ in each pass and all errors disappear after finitely many iterations.
+
+The stronger Definition 1 guarantee follows from a single stopping rule. Charge one per visit, per enqueue, per actual message flip, and one additional unit per pass. The number of initial active vertices is at most $Q$. The binary flip balance gives total flips $v-v'+2W\le Q$. Each flip affects at most two endpoints, so new enqueues are at most $2Q$; visits are at most $3Q$. The non-overhead work is therefore at most $6Q$.
+
+Whenever $2v\le t$, the same condition holds thereafter because $24v'\le5(2v+t)\le10t$. Otherwise $6v'\le5v$ and the charge of a completed pass is at most $24v+1\le145(v-v')$, since the integer count decreases strictly, with $v\le6(v-v')$. Thus any completed run still outside the target $2v\le t$ has accumulated charge at most $145v_0\le145M$. The final guarantee does not require sensing this event: simply complete passes until the total charge first meets or exceeds $146M$. Since at least one unit is charged per pass, the process terminates after at most $146M$ passes for $M>0$; $M=0$ is trivial. The final pass may overshoot by at most $18T+1\le18M+1$.
+
+\begin{theorem}[Definition 1 reduction]
+The budget decoder on the clustered model satisfying \eqref{eq:sparse} and the local distance assumption, with $v_0,t\le T\le M$, returns a message word with $2v_{\mathrm{out}}\le t$. Its main charge is at most $164M+1$. It does not use $v_0$, $t$, or the original transmitted word when decoding.
+\end{theorem}
+The preceding argument proves the theorem. The true word and defect counts occur only in the correctness proof.
+
+\section{Work model and implementation}
+Store the original graph adjacency and two endpoints for each edge. The fixed local codeword table is of constant size because $d,k$ are chosen constants. Testing a local word, identifying and updating changed positions, and examining affected vertices requires constant work per visit and changed bit in the fixed-degree unit-cost model. Keep a persistent active deque with an indexed record for each vertex, and separate FIFO seen/queued flags with timestamps for the current pass. Initialize active membership by a single vertex scan. When a message bit changes, test only its two endpoints to maintain the exact active deque. At each pass copy the current active deque into the pass queue. Its length is no larger than the number of visits in that pass.
+
+An equivalent implementation records visits, and refreshes the persistent active deque by replaying those local changes on a second copy of the message buffer, retaining the updated copy from pass to pass. The order of refreshing is to remove affected records and append the affected records still unsatisfied, keeping all other records in their existing order. With endpoint handles in a doubly linked deque, each such edit is constant cost. No global scan or sort occurs per pass. The list representation in the formal proof is a mathematical semantics for these operations, not a claim about the running time of Lean's functional list evaluation.
+
+The main charge covers comparisons and updates up to constants depending on $d,k$. Local active-list refreshes charge at most twice the bit flips, and copying the initial queue and replaying visits charge at most twice the visits. Include initial scan and allocation of the two message buffers as $O(M+n)$ operations. Consequently the total work is $O(M+n)$, hence linear in block length. The strengthened formal endpoint 	exttt{source\_concrete\_natural\_decoder} includes these active-queue maintenance counts and uses an arbitrary fixed enumeration of the graph vertices only for one-time initialization. Its main charge plus maintenance plus the initialization visit count is at most $492M+3+n$.
+\section{Positive explicit threshold}\label{sec:params}
+Suppose $G$ obeys the induced-edge inequality in Spielman's Lemma 8:
+\[
+ 2|E(A)|\le d|A|^2/n+\lambda|A|.
+\]
+Choose a sufficiently large fixed $d$ from the original explicit graph family with $\lambda/d$ small. The fixed local systematic code has a positive relative minimum distance, measured relative to $d$, say $\eta$. Put $r=\lfloor \eta d/8\rfloor$, choosing $d$ large enough that $\eta d\ge16$ and $\lambda\le\eta d/448$. Then $r\ge\eta d/16$, so $\lambda\le r/28$. Put $s=\lfloor rn/(28d)\rfloor$. For every $|A|\le s$ the induced-edge inequality yields \eqref{eq:sparse}. The threshold $T=\lfloor2rs/7\rfloor$ grows linearly with $M$ for fixed $r,d$; more explicitly, for all sufficiently large $n$, $T\ge r^2 M/(98d^2)$. The source's original expander and local code existence inputs yield such parameters. In particular, specialize to its rate-$4/5$ systematic local code, so $k=d/4$, $M+kn=3M/2$ and the reduction code has rate $2/3$. The proved threshold is at least $r^2/(147d^2)$ of total encoded length for sufficiently large $n$. These are positive fixed constants as required by Definition~1. This proves the correctability guarantee for the explicit clustered family, with possibly smaller sufficient constants than the original parallel analysis.
+
+\section{Formalization and prior literature}
+The accompanying Lean package contains the local code interface, immediate-update semantics, charge inequalities, expansion transfer, worklist invariant, and budget loop. The scope is a deterministic algorithm on actual finite clustered codes with the original induced-edge and distance bounds. The graph and local-code existence theorems are credited prior mathematical inputs. The cost model counts constant-local-degree operations; it does not assert complexity of evaluating Lean's list functions.
+
+Spielman's thesis \cite{thesis}, Section 3.4, also uses parallel reduction for the explicit clustered construction, whereas its Section 3.2 uses a direct sequential decoder for a randomized parity-check construction. Later sequential bit-flip or alternating-vertex decoders for ordinary expander codes, including Z\'emor \cite{zemor}, address different decoding models. More recent quantum error-reduction codes \cite{wills} use a different lossless Z-graph architecture and syndrome-bit updates. No matching exact result for the original frozen-private-check clustered model was located in the targeted prior-literature audit. No exhaustive priority or publication claim is made.
+\paragraph{AI disclosure.}
+Substantial OpenAI AI assistance was used in developing the mathematical argument, formal verification, reconstruction and manuscript preparation. The author should independently verify the result and attribution before external distribution. No external submission has been made.
+\begin{thebibliography}{9}
+\bibitem{sp} D. A. Spielman, Linear-time encodable and decodable error-correcting codes, \emph{IEEE Trans. Inform. Theory} 42(6), 1723--1731, 1996. \href{https://doi.org/10.1109/18.556668}{DOI}; \href{https://www.cs.yale.edu/homes/spielman/PAPERS/linearTimeIT.pdf}{author's copy}.
+\bibitem{thesis} D. A. Spielman, \emph{Computationally Efficient Error-Correcting Codes and Holographic Proofs}, MIT PhD thesis, 1995, Chapter 3. \href{https://www.cs.yale.edu/homes/spielman/PAPERS/thesis.pdf}{Thesis}.
+\bibitem{zemor} G. Z\'emor, On expander codes, \emph{IEEE Trans. Inform. Theory} 47(2), 835--837, 2001. \href{https://ieeexplore.ieee.org/document/910593}{Article}.
+\bibitem{wills} A. Wills, T.-C. Lin, R. Y. Zhang, M.-H. Hsieh, Linear-time encodable and decodable quantum error-correcting codes, \href{https://arxiv.org/abs/2603.04543}{arXiv:2603.04543}, 2026.
+\end{thebibliography}
+\end{document}

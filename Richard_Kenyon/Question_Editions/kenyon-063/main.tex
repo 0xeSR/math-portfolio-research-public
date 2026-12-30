@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Computing the angular volume of an individual polymer tree},
+pdfsubject={Kenyon research questions, no. 63}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Computing the angular volume\\of an individual polymer tree}\\[0.4em]
+\large Kenyon research questions, no. 63}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For every labeled tree and positive radii we give lower counts converging to its volume. A two-angle shell estimate gives an explicit upper error of order $M^{-1/2}$ for a grid with $M$ angular choices per edge.
+
+\end{abstract}
+
+\section*{Question and result}
+
+What is the planar angular volume of the region corresponding to each contact tree?~\cite{QuestionSource}
+
+A nonedge constraint only involves the signed path joining its endpoints. Retaining cells strictly inside all of these constraints gives a lower bound valid even for unrealizable trees. The midpoint estimate supplies the opposite bound without a regularity hypothesis on the entire contact boundary. The enclosed integer program computes examples for unit contact distance.
+
+\section{An exact count limit for each tree}
+
+Use every labeled tree once, rooted at disk 1. Fix an ordering of its $d=n-1$ edges and index the nonedges by $s$. On the unique path joining the endpoints of $s$, use signed step lengths $a_{se}$ (sum of the two radii, signed by traversal direction), zero elsewhere. Let $r_s$ be the sum of the endpoint radii. Define
+\[
+D_s(x)=\sum_e a_{se}\exp(ix_e),\qquad K_s=2\sum_e|a_{se}|.
+\]
+For $M=1,2,\ldots$ let $w=2\pi/M$ and count $N_T(M)$ of the $M^d$ integer vectors $b\in\{0,\ldots,M-1\}^d$ satisfying \textbf{every} test
+\[
+|D_s(wb)|>r_s+K_sw.
+\]
+Then
+\[\mathfit{L_T(M)=w^d N_T(M)\ \le\ \operatorname{vol}BP_R(T),\qquad
+\lim_{M\to\infty}L_T(M)=\operatorname{vol}BP_R(T).}\]
+
+The factor 2 is deliberately conservative. In a half-open box based at $wb$ the distance changes by at most $K_sw$. Thus the counted boxes lie inside the required region and cover every point whose gaps exceed $2K_sw$. These inner regions increase to the exact tree region because nonedges must be strictly separated. Continuity of measure from below finishes the proof. There is no assumption that any given tree is realizable. Individual counts need not increase monotonically.
+
+Mesh63 proves disjointness, coverage and Lebesgue volume of the boxes. Contact63 checks the inclusions and the limit. Volume63 proves the displacement bound and instantiates the general theorem for signed paths. The Lean index is $M-1$. All inequalities use exact real numbers.
+
+
+\section{A rate for midpoint tests}
+
+For the tree test in the volume formula, evaluate each mesh cell at its center instead of its corner. Write $d=n-1$, $w=2\pi/M$ and $L_s=\sum_e|a_{se}|$ for a nonedge path $s$. Accept the cell when $|D_s|>r_s+L_sw/2$ at its center for every $s$. The normalized volume missed by this lower sum, relative to $(2\pi)^d$, is at most
+\[
+\min\left(1,\ \sum_s\sqrt{\frac{2r_s L_s w+(L_s w)^2}{a_s b_s}}\right),
+\]
+where $a_s,b_s$ are the largest two edge lengths on the path. They exist since $s$ is a nonedge. This is $O_T(M^{-1/2})$ for every fixed tree with positive radii. If there are no nonedges the error is zero.
+
+\textbf{Proof.} Displacement within a cell is at most $L_s w/2$ from the center, so a missed admissible point lies in a shell $r_s\le|D_s|\le r_s+t$ with $t=L_s w$. Fix all but the two chosen independent uniform angles. Absorb signs into their phases. Write $R=|v+b_s e^{i\phi}|$ for the length of the partial sum before including $a_s e^{i\theta}$. Conditional on $\phi$, the squared distance is constant plus $2a_s R\cos\theta$ after a phase shift. For $0\le x\le y\le\pi$,
+\[
+\cos x-\cos y\ge2((y-x)/\pi)^2 .
+\]
+Thus the angular probability of the shell is at most $\sqrt{(2r_st+t^2)/(4a_s R)}$. A zero $R$ occurs on a null set. Orient $v$ along the first coordinate, so $R\ge b_s|\sin\phi|$. The chord bound $\sin x\ge2x/\pi$ on the first quadrant gives $\mathbb E|\sin\phi|^{-1/2}\le2$. Average and take the union bound. Rotating every angle by one mesh step preserves the test, so fixing one angle and multiplying the count by $M$ also removes one enumeration dimension.
+
+Lean checks the cosine inequality and the conditional angular window estimate. Integration, rotation symmetry and the union bound are in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Polymer.exact\_count}, \texttt{Polymer.displacement} and \texttt{Polymer.individual} verify the mesh construction, displacement control and volume limit. \texttt{ContactRates.window} gives the two-angle estimate. The final integration and finite union bound are proved here.\par}
+
+The accompanying \texttt{Kenyon063.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, Peter Winkler, \href{https://arxiv.org/pdf/0709.2325}{\emph{Branched Polymers}}.
+\bibitem{QuestionSource} Richard Kenyon, Peter Winkler, \href{https://arxiv.org/pdf/0709.2325v1\#page=16}{Branched Polymers, \S{}4, item 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

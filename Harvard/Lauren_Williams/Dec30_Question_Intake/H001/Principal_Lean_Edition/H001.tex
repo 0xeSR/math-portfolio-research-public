@@ -1,0 +1,29 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\author{Sai Suhas Rangineeni}\date{30 December 2026}
+\title{\textbf{A boundary obstruction for signed cells of symmetric matrices}\\[0.3em]\large Principal formal edition}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a topological obstruction to a continuous parametrization of the entire strict alternating principal-minor sign locus of real symmetric matrices by one positive orthant. The locus admits opposite signs of a fixed off-diagonal entry but no zero of that entry. The result addresses the literal signed-cell question in Williams and Yan, Question 6.10. The exact continuous-image impossibility is formalized in Lean.
+\end{abstract}
+\section{The sign locus}
+For $n\ge2$, consider the set $\mathcal{S}_n$ of real symmetric matrices with $(-1)^{|I|}\det A_{I,I}<0$ for every nonempty $I\subseteq[n]$.
+\begin{theorem}
+No continuous map on a positive orthant $(0,\infty)^s$, for any finite $s$, has range equal to $\mathcal{S}_n$.
+\end{theorem}
+\begin{proof}
+If the locus is empty the result is immediate. Otherwise choose $A$ in it and distinct indices $i,j$. The one-by-one inequalities give $A_{ii},A_{jj}>0$. The two-by-two inequality gives $A_{ii}A_{jj}-A_{ij}^2<0$, so $A_{ij}\ne0$. Congruence by a diagonal sign matrix $D$ with one negative entry at $i$ and the others positive preserves every principal determinant: on an index subset $I$, its determinant is multiplied by $(\det D_I)^2=1$. Thus $DAD$ belongs to the same locus and has $(i,j)$ entry $-A_{ij}$. Any connected subset containing both matrices would contain one with zero $(i,j)$ entry by continuity, a contradiction. A positive orthant is connected, and its continuous image is connected. Therefore it cannot have this entire locus as its range.
+\end{proof}
+Williams and Yan ask in Question 6.10 whether this strict principal-minor sign specification can describe one signed cell. In the ordinary signed-seed interpretation, fixing signs identifies its strictly nonzero coordinates with a positive orthant, and the chart is continuous. The theorem obstructs equality with the full sign locus. An additional entrywise-positive restriction would be a different locus; this edition makes no assertion about that restriction or the construction of contained charts.
+\section{Exact formal coverage}
+The source defines real symmetric entries and all nonempty principal minors with arbitrary injective indexing. \texttt{PrincipalSigns.noSeedOrthant} is the precise continuous-orthant image inequality. \texttt{PrincipalSigns.obstruction} and \texttt{preserved} formalize the topological and sign-congruence steps. The exact Lean 4.37 source was independently compiled trust-zero and kernel-replayed on Lean 4.34.1, Mathlib commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}. All seven reported declarations have only standard axioms. The application to signed seed terminology uses its ordinary continuous parametrization interpretation, not an independent formalization of cluster algebras.
+\section*{Reference}
+L. K. Williams and A. Yan, \emph{Signed seeds and G-gradings on cluster algebras}, arXiv:2610.03612v1, Question 6.10. \url{https://arxiv.org/abs/2610.03612}.
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here. Historical priority and external mathematical review remain unconfirmed.
+\end{document}

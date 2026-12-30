@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A common-noise coupling of a bundle Gaussian field and random forests},
+pdfsubject={Kenyon research questions, no. 89}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A common-noise coupling of a bundle\\Gaussian field and random forests}\\[0.4em]
+\large Kenyon research questions, no. 89}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The complex bundle Gaussian free field is a conditional average of forest interpolants of a single edge-noise sample. We bound the covariance for a finite average and express the relative forest normalizations by an exponential observable of the field.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Relation to the bundle Gaussian free field~\cite{QuestionSource}.
+
+We take a finite graph with a unitary line connection and nonsingular bundle Laplacian. The row minors select precisely the weighted cycle-rooted forest law of \cite{K}. All interpolants see one common noise. Independent noises would yield a different covariance. This coupling does not require an infinite-curvature limit.
+
+\section{A coupling to the bundle Gaussian free field}
+
+Let $D$ be the covariant derivative with rows scaled by square roots of conductances and $\Delta=D^*D$ nonsingular. Choose an ordered list $f$ of $|V|$ edge rows with mass $|\det D_f|^2$. Repeated rows vanish. The line-bundle theorem identifies its unordered law with the CRSF law, since the common permutation multiplicity cancels. Independently sample standard circular complex white noise $\eta$ on the edges with covariance $I$. Interpolate $X_f=D_f^{-1}\eta_f$ on the sampled forest.
+
+Cauchy--Binet and Cramer's rule give
+\[\mathfit{\mathbb E[X_f\mid\eta]=\Delta^{-1}D^*\eta,\qquad
+(\Delta^{-1}D^*)(\Delta^{-1}D^*)^*=\Delta^{-1}.}\]
+
+Thus the average of these interpolants at fixed noise is a complex bundle GFF. Singular samples have mass zero. Binet89 and Field89 check the matrix equalities including the singular minors. Gaussianity follows from linearity in Gaussian noise. The answer gives a finite coupling and leaves infinite-curvature scaling outside its scope.
+
+
+Let the bundle derivative have $m$ rows and $n\ge1$ independent columns. Use one common white noise and average $r$ independent volume-sampled forest interpolants conditional on that noise. With $G=(D^*D)^{-1}$ the covariance of the average lies between $G$ and
+\[
+(1+(m-n)/r)G
+\]
+in positive semidefinite order.
+
+\textbf{Proof.} For one interpolant and a direction $x$, the conditional variance given a nonsingular row set $S$ is $x^*(D_S^*D_S)^{-1}x$. Multiply by $|\det D_S|^2$. The result is the coefficient of $t$ in $\det(D_S^*D_S+t xx^*)$. The same coefficient on singular sets is nonnegative. By Cauchy--Binet it sums squared minors using the added row $x^*$ and $n-1$ old rows. Summing over all $S$ counts each such minor $m-n+1$ times. Division by $\det(D^*D)$ gives the one-sample upper bound $(m-n+1)x^*Gx$.
+
+Cross terms for distinct draws give exactly $x^*Gx$ by the common-noise conditional mean. Combining terms proves the upper estimate. The lower estimate is conditional variance decomposition. Lean checks the minor multiplicity, summation inequality and averaging algebra. Singular row sets are retained only in the upper estimate.
+
+
+\section{A ratio identity for changing the connection}
+Let $L=D^*D$ and let $L'$ arise from a second unitary connection on the same network. Suppose both matrices are positive definite. For a centered circular complex Gaussian $\Phi$ of covariance $L^{-1}$,
+\[
+        \mathbb E\exp(-\Phi^*(L'-L)\Phi)
+                      =\frac{\det L}{\det L'} .
+\]
+Indeed the density is $\pi^{-|V|}\det L\,e^{-\phi^*L\phi}$ in complex Lebesgue coordinates. Multiplication by the indicated factor replaces the exponent by that of $L'$, and integration proves the identity. Thus the relative normalizations of the two forest ensembles are also determined by a single expectation in the first field. This identity only requires that the two Gaussian integrals be finite. It does not assume a common support of the two forest laws.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Bundle89.binet}, \texttt{Bundle89.conditional\_mean} and \texttt{Bundle89.covariance} check the matrix identities. \texttt{ForestNoise.averaging} checks the finite covariance comparison. The Gaussian integral follows by changing the quadratic form.\par}
+
+The accompanying \texttt{Kenyon089.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KK} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974}{\emph{Random curves on surfaces induced from the Laplacian determinant}}.
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028}{\emph{Spanning forests and the vector bundle Laplacian}}.
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974v2\#page=32}{Random curves on surfaces induced from the Laplacian determinant, \S{}6, item 4}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

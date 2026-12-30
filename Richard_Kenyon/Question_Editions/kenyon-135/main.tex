@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Closed Critical Gauges for Laminar Bipartite Graphs},
+pdfsubject={Kenyon research questions, no. 135}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Closed Critical Gauges\\for Laminar Bipartite Graphs}\\[0.4em]
+\large Kenyon research questions, no. 135}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a bipartite graph with laminar row neighborhoods and the stated positive slack, the critical gauge at unit input weights is a product of rational survival factors. A three-block family gives rational functions of the size and yields connected covers of bounded degree.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Graph families with closed-form critical gauges~\cite{QuestionSource}.
+
+The number of unused neighbors of each row is deterministic when rows are exposed in inclusion order. The ordinary uniform matching marginals then factor by vertices and solve the critical equations. Pullback preserves these equations because a cover is locally bijective.
+
+\section{Nested rows}
+
+For \href{https://arxiv.org/pdf/2506.12171}{Kenyon--Wolfram, Question 10.1} consider a bipartite graph with $n$ rows and columns and row neighborhoods $\{1,\ldots,d_i\}$, with $d_i$ nondecreasing, $d_n=n$ and $d_i>i$ for $i<n$. Put $h_i=d_i-i+1$ and $s_j=\min\{i:d_i\ge j\}$. Then on each allowed edge its critical weight for unit input weights is
+\[
+P_{ij}=\frac1{h_i}\prod_{s_j\le t<i}(1-1/h_t).
+\]
+Indeed expose a uniform perfect matching from row 1 onward. There are always $h_i$ available columns and the number of completions is independent of the choice, by nesting. The formula is the survival probability of column $j$ times its conditional selection probability. Thus the table is doubly stochastic. It factors as a row multiplier $h_i^{-1}\prod_{t<i}(1-1/h_t)$ times a column multiplier $1/\prod_{t<s_j}(1-1/h_t)$. The critical gauge equations and uniqueness give the result. This family has the additional property that its ordinary uniform matching probabilities already equal its critical weights.
+
+For rational dependence on the size parameter take $a$ rows adjacent only to the first $c$ columns, and $n-a$ full rows, with $0<a<c<n$. The three positive block weights are $1/c,(c-a)/(c(n-a)),1/(n-a)$ in top left, bottom left and bottom right order. This gives rational functions when $a,c,n$ are affine integer functions of a common parameter. The same weights pull back along arbitrary connected graph covers because each incident edge lifts once at each vertex. For example, use a cyclic shift on one edge on a cycle and identity on all other lifted edges. This gives connected examples of unbounded size and bounded degree when the base is fixed. No classification of all possible families is claimed.
+
+
+\section{The general laminar case}
+
+The nested-neighborhood formula extends to square bipartite graphs whose nonempty row neighborhoods are laminar, meaning any two are disjoint or one contains the other. Order rows $N_i$ by nondecreasing size. Set $h_i=|N_i|$ minus the number of earlier rows contained in $N_i$. Assume $h_i\ge1$ and $h_i\ge2$ if $N_i$ meets a later row.
+
+Expose a matching in row order. There are always exactly $h_i$ choices in row $i$. Earlier rows either lie inside $N_i$ or miss it. Uniform choices therefore give the uniform perfect matching. On an allowed edge its marginal is
+\[
+P_{ij}=\frac1{h_i}\prod_{k<i,\ j\in N_k}(1-1/h_k).
+\]
+This follows by following column $j$ until row $i$. All factors actually used are positive by the assumptions.
+
+Put $a_k=1-1/h_k$ when $h_k>1$, and one otherwise. A column factor is $\prod_{k:j\in N_k}a_k$. Divide it by $h_i\prod_{k\ge i:N_i\subseteq N_k}a_k$ to recover $P_{ij}$, since later neighborhoods meeting $N_i$ contain it. Thus the matching marginals factor by row and column. They already sum to one at every vertex and give the critical gauge for unit weights. Lean checks the product factorization once the laminar inclusion test is supplied.
+
+\section{Arbitrary prescribed positive margins}
+
+The same structure has a closed solution without
+integrality or equal-sized vertex classes. Give row
+$i$ positive mass $r_i$ and column $j$ positive mass
+$s_j$ with equal total. Keep the laminar order above
+and define
+\[
+   H_i=\sum_{j\in N_i}s_j-
+        \sum_{\substack{k<i\\N_k\subseteq N_i}}r_k .
+\]
+A positive scaling of the unit entries exists if and
+only if $H_i\ge r_i$ for all $i$, with strict inequality
+whenever $N_i$ meets any later row. In that case put
+$p_i=r_i/H_i$. The unique scaled table vanishes off
+the allowed edges and is
+\[
+      P_{ij}=p_i s_j\prod_{\substack{k<i\\j\in N_k}}(1-p_k)
+                  \qquad (j\in N_i).
+\]
+In particular rational data give a rational table.
+
+\begin{proof}
+In any feasible table the mass of the columns of
+$N_i$ remaining after earlier rows is exactly $H_i$.
+Each earlier row is either contained there or disjoint.
+Row $i$ must use $r_i$ and every later row meeting it
+must use a positive amount there. This proves necessity.
+
+Conversely at row $i$ take a proportion $p_i$ of
+each remaining column mass in its neighborhood.
+Inductively the available total is $H_i$, so the
+row is satisfied. No column is overfilled. Equality
+of total mass then satisfies all columns. On an
+allowed entry all earlier survival factors are
+positive. Put $b_k=1-p_k$ if $p_k<1$ and $b_k=1$
+otherwise. The factorization is
+\[
+  x_i=\frac{p_i}{\prod_{k\ge i,\,N_i\subseteq N_k}b_k},
+  \qquad y_j=s_j\prod_{k:j\in N_k}b_k,\qquad
+  P_{ij}=x_i y_j \quad (j\in N_i).
+\]
+Indeed the later factors on a given allowed column
+are exactly those for rows containing all of $N_i$.
+
+Finally any other scaling $Q_{ij}=u_iv_j$ on this
+support satisfies
+\[
+      \sum_{ij:\,j\in N_i}(P_{ij}-Q_{ij})
+                           (\log P_{ij}-\log Q_{ij})=0 .
+\]
+The logarithmic difference splits into a row and a
+column term, so each sum cancels by the margins.
+Every summand is nonnegative and strict at unequal
+entries, proving uniqueness of the table. The factors
+themselves can of course be rescaled reciprocally
+on a component.
+\end{proof}
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Gauge135.critical} and \texttt{Gauge135.grows} check the three-block equations and growth. \texttt{ConditionalTables.splitProduct} checks the factorization step. The matching interpretation, cover construction and use of critical gauge uniqueness are in the text. \texttt{LaminarGauge.existence}, \texttt{LaminarGauge.unique} and \texttt{LaminarGauge.formula} prove the general weighted criterion, uniqueness and closed form for all ordered laminar supports. The proof uses explicit row, column and multiplicative factor computations.\par}
+
+The accompanying \texttt{Kenyon135.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S135} Richard Kenyon, Catherine Wolfram, \href{https://arxiv.org/pdf/2506.12171}{\emph{The multinomial dimer model}}.
+\bibitem{QuestionSource} Richard Kenyon, Catherine Wolfram, \href{https://arxiv.org/pdf/2506.12171v3\#page=66}{The multinomial dimer model, \S{}10, Question 10.1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

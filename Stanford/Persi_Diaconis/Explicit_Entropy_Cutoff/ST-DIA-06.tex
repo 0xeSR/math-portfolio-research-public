@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\setlength{\parskip}{.28em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\title{An explicit polynomial-time construction attaining Wilson's binary entropic cutoff}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{center}An affirmative answer to Question 1 of Persi Diaconis, Bernoulli (2013), in the requested $N=2n$ regime.\end{center}
+\begin{abstract}
+
+We give a deterministic algorithm, polynomial in the output dimension n, for choosing 2n distinct nonzero vectors in $\mathbb F_{2}^{n}$ whose discrete-time uniform-increment walk has a total-variation cutoff at Wilson's entropic time. The construction is independent of the accuracy parameter. It uses simultaneous lower smoothing of large Hamming spheres by a binary linear quotient, followed by a Vandermonde outer code. The fixed-count occupancy law is treated directly. A kernel-checked formalization accompanies the proof.
+
+\end{abstract}
+
+\section{The result}
+
+Let $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. There is a unique $p* \in $ (0,1/2) with $H_{2}(p*)=1/2$. Define $\tau  = -(1/2) \operatorname{ln}(1-2p*)$ and $T_{n}=2n\tau  \approx $ 0.24853n.
+
+\textbf{Theorem.} There is a deterministic polynomial-time algorithm (measured in n, not log n) that for all sufficiently large n produces a family $g_{1},\ldots ,g_{2n}$ of distinct nonzero vectors in $\mathbb F_{2}^{n}$. They generate $\mathbb F_{2}^{n}$ and the walk is aperiodic. Write $Q_{n}$ for the uniform law on the generators and $U_{n}$ for the uniform law on $\mathbb F_{2}^{n}$. For any nonnegative integer times $t_{n}$ such that $t_{n}/(2n) \to $ c,
+
+\begin{itemize}
+\item if 0 $\le $ c $< \tau $, then $\Vert Q_{n}^{*t_{n}}-U_{n}\Vert \mathrm{TV} \to $ 1;
+
+\item if c $> \tau $, then $\Vert Q_{n}^{*t_{n}}-U_{n}\Vert \mathrm{TV} \to $ 0.\end{itemize}
+
+In particular this holds at the integer times $\operatorname{floor}((1\pm \varepsilon )T_{n})$, for every fixed $0<\varepsilon <1$, with one and the same family of generators.
+
+Diaconis [1, Example 6 and Question 1] asks for an explicit choice in Wilson's almost-all cutoff theorem, specifically suggesting $N=2n$. This answers that case. No claim is made for all possible ratios N/n or all Abelian groups.
+
+\section{Local lower smoothing}
+
+Choose integers $j\ge 1$ and
+
+\begin{gather*}b = 16j^{4}, h = 8j^{3}, s = 4j^{2}, m = b/2+h, r = m-s,\\
+D = 2^{m+4h}, \beta  = 1-b^{-3}.\end{gather*}
+
+Call a Hamming sphere $S_w \subset  \mathbb F_{2}^{b}$ good when its cardinality C(b,w) is at least D. We show that for all sufficiently large j there is a binary $r\times b$ matrix B having distinct nonzero columns and
+
+\begin{gather*}\Pr(BX=y) \ge  \beta  / 2^r\end{gather*}
+
+for all output vectors y and every uniform X on a good sphere.
+
+First let A be a uniformly random binary $m\times b$ matrix, and $Q=2^m$. Independence of the rows gives $\Pr(Ax=Ax')=1/Q$ for $x\ne x'$. If $\mu _w$ denotes the conditional output distribution for a fixed A, its expected squared $L^{2}$ deviation from uniform is at most $1/|S_w|$. Cauchy--Schwarz therefore gives
+
+\begin{gather*}E_A \Vert \mu _w-U\Vert \mathrm{TV} \le  (1/2) \sqrt{Q/|S_w|} \le  2^{-2h}/2.\end{gather*}
+
+The expected sum over good w is at most $(b+1)2^{-2h}/2$. The probability of a zero or repeated column is at most $(b+b^{2})/Q$, by a union bound over column and pair-sum tests. Consequently for sufficiently large j there is a matrix A having distinct nonzero columns and sum of the total-variation distances at most $\delta =2^{-h}$, by Markov's inequality and the union bound.
+
+For y in $\mathbb F_{2}^{m}$ set $d_w(y)=\operatorname{max}(0,1-Q\mu _w(y))$ and $d_{0}(y)=\operatorname{min}(1,\sum _w d_w(y))$, summing over good w. Each $d_w$ belongs to [0,1] and has uniform mean equal to total variation; hence $d_{0}$ dominates each $d_w$ and has mean at most $\delta $.
+
+Let F be the set consisting of zero, all columns of A, and all pairwise sums, so $|F|\le 1+b+b^{2}$. Construct a subspace $H_l$ of dimension l, starting at $H_0=\{0\}$, and maintain $H_l\cap F=\{0\}$. A new shift a is forbidden only if it belongs to $H_l+F$. Thus the fraction of forbidden shifts is at most
+
+\begin{gather*}\rho  = 2^s (1+b+b^{2})/Q.\end{gather*}
+
+For $l\le s$ put $d_l(y)=|H_l|^{-1}\sum _{u\in H_l}d_{0}(y+u)$ and $\Phi _l=E_y \operatorname{exp}(2^l d_l(y))$. When an allowed shift a is added, the resulting $d_{l+1}$ is the average of $d_l(y)$ and $d_l(y+a)$. The mean over all shifts a of the corresponding exponential potential is exactly $\Phi _l^{2}$, by the bijection $(y,a)\mapsto (y,y+a)$. Therefore an allowed shift has $\Phi _{l+1}\le \Phi _l^{2}/(1-\rho )$. Initially $\operatorname{exp}(x)\le 1+(e-1)x$ for $0\le x\le 1$, so ln $\Phi _{0}\le (e-1)\delta $. Induction, followed by retaining a maximum term in the finite average, gives
+
+\begin{gather*}\max_y d_s(y) \le  \operatorname{ln}(Q)/2^s + (e-1)\delta  - \operatorname{ln}(1-\rho ).\end{gather*}
+
+This is at most $b^{-3}$ for all sufficiently large j: $m=O(j^{4})$, $s=4j^{2}$, $h=8j^{3}$, and $\rho $ decays exponentially in $j^{4}$. Quotient by $H_s$ and identify the quotient with $\mathbb F_{2}^{r}$, using any linear coordinates. Each pushed-forward sphere law has normalized density at least $1-\operatorname{max} d_s$, because its normalized density is the average of the original normalized densities on the coset. The quotient preserves the distinct nonzero columns since no column or nonzero column difference belongs to $H_s$. This proves the local claim.
+
+The actual algorithm does not search for the auxiliary subspace: it searches directly for the first binary $r\times b$ matrix, in row-major lexicographic order, passing the following integer certificate:
+
+\begin{quote}\small no column is zero or repeated;\\
+for all good w and all $y\in \mathbb F_{2}^{r}$,\\
+\[b^3 2^r |\{x\in S_w:B x=y\}|\ge (b^3-1)C(b,w).\]\end{quote}
+
+By the argument above the search succeeds eventually, and the test is precisely the stated minorization. This makes the construction deterministic without evaluating any real exponential.
+
+\section{Outer construction and exact rounding}
+
+Let $N=2n$. Choose the largest nonnegative integer j with $2^{b(j)^3}\le n$ (with the small dimensions handled by a fixed fallback). Then $j\to \infty $ and $n<2^{b(j+1)^3}$; also $b(j+1)\le 16b(j)$ for $j\ge 1$. Use the preceding local matrix B for this j.
+
+Set $L=16384b^{2}$, $d=Lr$, $M=Lb$, $K=\operatorname{floor}(N/M)$, $R=N-KM$, $k=\operatorname{ceil}(n/d)$, and $S=(h-s)L$. Thus $2d=M+2S$. We have, eventually,
+
+\begin{gather*}8192b^{3} \le  d \le  16384b^{3},\\
+2^d \ge  2n,  2d \le  n,  K \ge  8j,  M \le  4j S.\end{gather*}
+
+For example, the lower and upper bounds for d follow from $b/2\le r\le b$; the field size bound follows from $n<2^{4096b^{3}}$. All other eventual inequalities follow directly because n grows at least as $2^{b^{3}}$ while the parameters are polynomial in j. The inequality $M\le 4jS$ follows by substitution. Since $kd\le n+d$ and $R<M\le 2d$,
+
+\begin{gather*}2(K-k+1)d \ge  2KS-R.\end{gather*}
+
+Here $2KS-R\ge KS$ for $K\ge 8j$. Since d $\le $ M, this implies $K\le 8j(K-k+1)$; in particular $k\le K$. Also $k\ge 2$ by $n\ge 2d$.
+
+Choose the first monic irreducible polynomial of degree d over $\mathbb F_{2}$, ordered lexicographically by coefficient tuple (constant coefficient first, highest non-leading coefficient last). Existence for every positive degree is the standard finite-field theorem. An exact certificate rejects a polynomial iff it equals the product of two monic polynomials of positive degrees summing to d; all such pairs can be checked by binary coefficient convolution. Write $F=\mathbb F_{2}[X]/(f)$, using the coefficient basis $1,X,\ldots ,X^{d-1}$.
+
+Use the first K elements $a_{0},\ldots ,a_{K-1}$ in integer order of the d-bit representation (least significant bit is the constant coefficient). Group KM generator labels into K superblocks, each with L local blocks of b. Map each local word by B into r coordinates. Pack L outputs, local block index first, into one field element $u_i$, giving d consecutive bits.
+
+Apply the linear Vandermonde map
+
+\begin{gather*}(u_i) \mapsto  (\sum _i a_i^v u_i)_{v=0,\ldots ,k-1}\end{gather*}
+
+and keep the first n binary coordinates in field-row-major order. Every k columns of this $k\times K$ field matrix are invertible: a nontrivial linear dependence of the rows on a selection of k distinct points would be a polynomial of degree $<k$ vanishing at k distinct field elements. Hence a uniform independent input on any k symbols makes the output uniform, regardless of independent values of all other symbols; the truncation is surjective.
+
+The images of the KM unit input vectors are our main generators, in (superblock, local block, column) order. They are distinct nonzero: the first field row contains the packed local column; within a superblock these are distinct and nonzero, including across disjoint local coordinate groups. Since $n\ge 2d$, the second row survives too. If generators belonging to different superblocks coincided, equality of their nonzero first-row value u and their second-row values $a_i u$ and $a_{i'}u$ would force $a_i=a_{i'}$, a contradiction.
+
+Fill the R leftover labels with the first unused nonzero n-bit vectors in integer order, scanning integers from 0 through N inclusive. This interval lies within the n-bit range for $n\ge 3$, and excluding zero and the KM previous vectors leaves at least R candidates. The complete family has exactly N distinct nonzero vectors.
+
+\section{Supercritical walk: fixed-count, discrete time}
+
+Let $t=t_{n}$ with $t/N\to c>\tau $. Choose constants $\tau <a<c<C$, then p satisfying $p*<p<(1-e^{-2a})/2$, with $p<1/2$. A local block receives a binomial count $T\sim\operatorname{Bin}(t,b/N)$, and standard binomial exponential tail bounds imply
+
+\begin{gather*}\Pr(T<ab\ \text{or}\ T>Cb) \le  O(\operatorname{exp}(-\kappa b))\end{gather*}
+
+for some $\kappa >0$ independent of the block and sufficiently large n.
+
+Condition on the entire ordered allocation of the t iid labels to local blocks and the leftover group. Conditional on this allocation, the within-block labels are independent uniform words; the original allocation itself need not have independent counts. For $T=s'\in [ab,Cb]$, the parity vector W of a local word is invariant under coordinate permutations, hence uniform conditional on its weight. The mean of its weight is
+
+\begin{gather*}b(1-(1-2/b)^{s'})/2,\end{gather*}
+
+between $b(1-e^{-2a})/2$ and b/2. Changing one label changes the weight by at most 2. The bounded-difference inequality thus puts the weight in $[pb,(1-p)b]$ with failure $O(\exp(-\kappa' b))$, uniformly for the indicated counts; the margin from each endpoint is a fixed positive multiple of b.
+
+The method of types gives $C(b,w)\ge 2^{bH_2(w/b)}/(b+1)$. For weights in this interval the entropy is at least $H_{2}(p)>1/2$. Since $(m+4h)/b\to 1/2$, all these spheres are good eventually. The local certificate therefore implies that conditional on a good count, the output law dominates uniform with coefficient $\beta $ times the probability of a good weight. More precisely it is a mixture of an independent uniform output with this coefficient and an arbitrary residual law; for bad counts take the coefficient zero. The mixture representation follows by subtracting the uniform mass pointwise and normalizing the nonnegative remainder. Cases of zero residual mass need no normalization.
+
+Conditional on the entire allocation, choose independent mixture flags for all local blocks, then generate their outputs independently given the flags. The unconditional failure probability of each flag is at most
+
+\begin{gather*}e_b = b^{-3} + O(\operatorname{exp}(-\kappa '' b)).\end{gather*}
+
+A superblock is successful if all its L flags succeed. By the union bound and linearity of expectation, the expected number of failed superblocks is at most K L $e_b$. Markov's inequality implies the probability that fewer than k superblocks succeed is at most
+
+\begin{gather*}K L e_b / (K-k+1) \le  8j L e_b.\end{gather*}
+
+Condition on the allocation, flags, failed outputs, and leftover outputs. Successful symbols are independent uniform field values. With at least k of them, the Vandermonde property proves uniformity of the final output, even after the translation by all other contributions and projection. Thus total variation is bounded above by 8j L $e_b$. Since $L=O(j^{8})$, $b=16j^{4}$, this bound tends to zero. This argument is for the actual t discrete iid steps; no independent-count or Poisson approximation is used.
+
+\section{Subcritical walk and ergodicity}
+
+This half holds for arbitrary lists of $N=2n$ vectors. Let $t/N\to c<\tau $ and choose $c<a<\tau $ and $(1-e^{-2a})/2<p<p*$. The full input parity vector has expected weight $N(1-(1-2/N)^t)/2$, whose ratio to N tends to $(1-e^{-2c})/2<p$. For sufficiently large n, bounded differences (increment influence at most 2 and $t=O(N))$ give weight at most floor(pN) with probability tending to one (the $t=0$ case is immediate). The Hamming ball has size at most $(N+1)2^{NH_2(p)}$. Its image under the generator linear map has no larger size. Under uniform output, this image has probability at most $(N+1)2^{NH_2(p)-n}\to 0$. Taking that image as the test set in total variation proves convergence to one.
+
+For the constructed generators the upper estimate gives, eventually, some t with total variation $<1/2$. The support A of the t-step law then has size $>2^{n}/2$, by the support lower bound. For every y, A intersects y+A, hence y is the sum of two elements of A. Thus every point can be reached in 2t steps. In particular a generator can be reached in 2t steps, and appending that generator gives a closed word of odd length 2t+1. Repeating a generator twice gives a return of length two, so the irreducible walk has period one. This also proves generation directly, without presupposing ergodicity.
+
+The two floor limits follow because $\operatorname{floor}((1\pm \varepsilon )2n\tau )/(2n)\to (1\pm \varepsilon )\tau $. The entropy equation determines the same cutoff time as Wilson's numerical example.
+
+\section{Deterministic polynomial-time algorithm}
+
+The mathematical selection is explicitly specified by the following bounded searches and operations.
+
+\begin{enumerate}
+\item Compute j by checking $b(j)^3\le \lfloor\log_2 n\rfloor$, rather than constructing powers larger than n. Compute the integer parameters above; return a fixed zero list on the finitely many exceptional dimensions where the prescribed searches or rounding guards fail.
+\item Enumerate $r\times b$ matrices in row-major lexicographic order of 0,1. For each, check column distinctness and enumerate all b-bit input words, tabulating counts indexed by their weight and their binary matrix output. Check the integer certificate exactly. Retain the first successful matrix.
+\item Enumerate monic degree-d polynomials in low-coefficient-first lexicographic order. For each, check all monic factor pairs of positive degrees summing to d by bit convolution. Retain the first passing polynomial.
+\item Compute main generator images using field polynomial arithmetic and reductions modulo the chosen polynomial; use the prescribed integer-order evaluation points and the prescribed coordinate and label order.
+\item Append the first R nonzero unused bit vectors by the finite integer scan. Return the ordered list.
+\end{enumerate}
+
+The number of local matrices is $2^{br}\le 2^{b^{3}}\le n$; for each, the exhaustive input scan has size $2^b\le n$ and the table has at most $(b+1)2^r$ entries. All integer arithmetic in the local certificate has polynomially bounded bit length. The field has $2^d\le n^{16384}$ elements and the factor-pair test has at most $(d-1)2^d$ pairs per candidate, each tested with polynomially many bit operations in d. Hence the polynomial search takes O(poly(d) $2^{2d})$ bit operations, polynomial in n. Field operations use ordinary binary polynomial multiplication/reduction. There are at most 2n columns with at most n output bits each. The final scan has N+1 candidates and can use direct comparisons against the main and already chosen columns. All operations are polynomial in n, including output, with large but fixed exponents (the field search is $O(\operatorname{poly}(d)n^{32768})$); this is not proposed as a practical algorithm for small input.
+
+The optional small-dimension zero fallback is only a convention for a total function: the asserted distinct, nonzero, generating family is eventual, as necessarily required for asymptotic cutoff. The proof is uniform in the desired accuracy, and the algorithm contains no choice depending on c or $\varepsilon $.
+
+\section{Certified statement and scope}
+
+The companion Lean theorem \texttt{ExplicitCutoff.selected\_cutoff} in Reachability.lean establishes the two floor limits, eventual injection and nonzero columns, eventual reachability and an odd closed word for the actual selectedGenerators function. The \texttt{selectedGenerators\_good} theorem verifies that the selected local matrix and polynomial feed the prescribed assembly, including integer-order evaluation and leftover selection. UpperLimit and Subcritical contain the ratio-limit statements. The finite concentration, allocation, quotient, and Vandermonde arguments are also formalized, not just tested on examples.
+
+Lean uses abstract quotient-field coordinates with classical types; the mathematical algorithm above implements the exact choices by binary arithmetic. The proof of polynomial bit complexity is supplied here, not asserted as a formalized Turing-machine runtime theorem or executable Lean extraction. The independent kernel replay and integrity manifest are included separately.
+
+\section*{References}
+
+[1] P. Diaconis, Some things we've learned about Markov chain Monte Carlo, Bernoulli (2013), Example 6 and Question 1. \url{https://arxiv.org/pdf/1309.7754#page=9}
+
+[2] D. B. Wilson, Random random walks on $Z_{2}^d$, Probability Theory and Related Fields (1997). \url{https://doi.org/10.1007/s004400050116}
+
+[3] J. Hermon and S. Olesker-Taylor, Cutoff for almost all random walks on Abelian groups, J. Eur. Math. Soc. 28 (2026), 1913--1977, Open Problem 1. \url{https://doi.org/10.4171/JEMS/1743}
+
+[4] M. Pathegama and A. Barg, Smoothing of binary codes, uniform distributions, and applications. \url{https://arxiv.org/abs/2308.11009}
+
+The construction here answers the narrower binary $N=2n$ question. The general question in [3] is not claimed solved.
+
+
+
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.\end{document}

@@ -1,0 +1,5 @@
+# Native high-monitoring complete written manuscript
+
+Sai Suhas Rangineeni. This is a concise, self-contained synthesis of the previously internally independently audited complex-Haar high-monitoring temporal spectrum, exact entropy-order freezing and logarithmic passive quantum memory proofs. It is NOT the full low-measurement phase/lifetime theorem, and not a complete Lean formalization. The more detailed original written proofs and audit notes remain in `../../research_supplements/`; the source manifest lists exact referenced bytes. No external publication, faculty acceptance, or priority assurance. The verified PDF was built from the matching TeX and visually inspected across all nine pages. No new claims of human contributions; AI disclosure appears in the manuscript. Expert review and author contribution confirmation are required before submission.
+
+The manuscript does not include subsequent cubic coefficient, broad subcritical bounds, or orthogonal extension as principal theorems; those are separately scoped proofs. No interim ZIP.

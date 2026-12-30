@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}\newcommand{\E}{\mathbb{E}}\renewcommand{\P}{\mathbb{P}}\newcommand{\1}{\mathbf 1}
+\DeclareMathOperator{\conv}{conv}\DeclareMathOperator{\Var}{Var}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{A central limit theorem for the volume of random polytopes\\ in convex bodies of dimension three and four}
+\author{[Author name]}\date{Draft, 25 December 2026. Not for circulation.}
+\begin{document}\maketitle
+\begin{abstract}
+Let $K_n$ be the convex hull of $n$ independent uniform points in a convex body $K\subset\R^d$. Central limit theorems for the volume of $K_n$ are known for smooth bodies, for polytopes, and for all planar bodies. Van Vu lists the case of a general body among his favorite open problems, and it was recently described as open in all dimensions $d\ge3$. We prove it for every convex body in $\R^3$ and in $\R^4$, with rates that are uniform in $K$. The main step bounds the number of pairs of caps of a given volume which overlap in a given smaller volume. As a corollary, for $d\in\{3,4\}$ the variance of the volume of $K_n$ has order $n^{-1}$ times the volume of the wet part $K(v\le1/n)$, for every convex body $K$ of volume one.
+\end{abstract}
+
+\section{Results}
+Let $K\subset\R^d$ be a convex body with volume $|K|=1$. A \emph{cap} of $K$ is a set $K\cap h$ with $h$ a closed half-space. For $x\in K$ let $v(x)=v_K(x)$ be the smallest volume of a cap containing $x$, and write $K(v\le t)=\{x\in K:v(x)\le t\}$. For $\eta\ge1$ put
+\[V=V_K(\eta)=\eta\,|K(v\le1/\eta)| .\]
+There is $c=c(d)>0$ with $V\ge c(\log\eta)^{d-1}$ for all large $\eta$ \cite{BL}, see also \cite[Theorem 4.1]{Bsur}. Let $F_n=1-|\conv\{X_1,\dots,X_n\}|$ for independent uniform points $X_i$ in $K$, and let $F^{\rm P}_\eta$ be the same quantity for a Poisson process of intensity $\eta$ on $K$. Let $d_W$ be the Wasserstein distance and $Z$ a standard Gaussian variable.
+
+\begin{theorem}\label{main}
+There are absolute constants $C,n_0$ such that for every convex body $K\subset\R^3$ of volume one, all real $\eta\ge n_0$ and all integers $n\ge n_0$,
+\[d_W\Bigl(\frac{F^{\rm P}_\eta-\E F^{\rm P}_\eta}{\sqrt{\Var F^{\rm P}_\eta}},Z\Bigr)\le C\,\frac{\log V_K(\eta)}{\sqrt{V_K(\eta)}},\qquad
+d_W\Bigl(\frac{F_n-\E F_n}{\sqrt{\Var F_n}},Z\Bigr)\le C\,\frac{\log V_K(n)}{\sqrt{V_K(n)}} .\]
+\end{theorem}
+\begin{theorem}\label{main4}
+There are absolute constants $c,C,n_0>0$ such that for every convex body $K\subset\R^4$ of volume one, all real $\eta\ge n_0$ and all integers $n\ge n_0$, both distances in Theorem~\ref{main} are at most $C\,V_K(\eta)^{-c}$ and $C\,V_K(n)^{-c}$, respectively.
+\end{theorem}
+In particular, for every convex body in $\R^3$ or $\R^4$ the volume of the convex hull of $n$ independent uniform points satisfies the central limit theorem as $n\to\infty$. The proof gives a very small value of $c$ in Theorem~\ref{main4}, and we did not try to optimise it.
+\begin{corollary}\label{var}
+Let $d\in\{3,4\}$. There are absolute constants $c,C>0$ such that $c\,n^{-1}|K(v\le1/n)|\le\Var F_n\le C\,n^{-1}|K(v\le1/n)|$ for every convex body $K\subset\R^d$ of volume one and $n\ge n_0$.
+\end{corollary}
+\textbf{What was known.} The theorem is due to Reitzner \cite{Rei} and Vu \cite{Vu} for bodies with $C^2$ boundary and positive curvature, to B\'ar\'any and Reitzner \cite{BRp} for polytopes, and to Pardon \cite{P1,P2} for all planar bodies; Th\"ale \cite{Th} found the optimal rate in the plane, by the same probabilistic tool that we use. The question for general $K$ is in Vu's list of favorite problems \cite{Vuweb}. Th\"ale \cite{Th} writes in November 2026 that it remains open for $d\ge3$. The lower bound in Corollary~\ref{var} is due to B\'ar\'any and Reitzner \cite{BRv}, for all $d$; we include a short proof (Proposition~\ref{lower}), so that the argument does not depend on the form of the statement in \cite{BRv}.
+
+\textbf{The difficulty.} A point close to the boundary may lie in many different caps of volume $1/n$. Near the apex of a circular cone in $\R^d$ a point $x$ lies in about $(1/(n\,v(x)))^{1-2/d}$ of them, and adding such a point to the sample changes the volume in all of them. In dimension two this number is at most logarithmic. We show that the example of the cone is the worst case (Proposition~\ref{point}), and that for $d=3$ this is good enough. For $d=4$ the resulting bound is just not good enough: it would allow a family of caps in which any two overlap in the smallest possible volume, as the lines of a projective plane do. In Section~\ref{sec4} we exclude this. If two caps have such an overlap, then, apart from a small number of pairs, their shadows in a suitable chart look like two round bodies of comparable size which touch, so one shadow lies in a moderate multiple of the other. There is not enough room for many caps of this kind.
+
+\section{Caps}
+Constants $c,C>0$ depend only on $d$ and may change from line to line. For a convex body $L$ and $z\in L$ let $M_L(z,\lambda)=z+\lambda[(L-z)\cap(z-L)]$ be the Macbeath region. For a cap $A$ of height $h$ let $A^\lambda$ be the parallel cap of height $\lambda h$, where $A^\lambda=L$ if the height exceeds the width of $L$. We use the following facts.
+\begin{itemize}\itemsep2pt
+\item[(F1)] $|A^\lambda|\le\lambda^d|A|$ for $\lambda\ge1$. If $z\in A$, then $L\cap M_L(z,\lambda)\subset A^{\lambda+1}$. If $M_L(x,\frac12)\cap M_L(y,\frac12)\ne\emptyset$, then $M_L(x,1)\subset M_L(y,5)$ \cite[Section 2]{BRp}.
+\item[(F2)] For $s\le c$ and $\lambda\ge1$ we have $|K(v\le\lambda s)|\le C\lambda^d|K(v\le s)|$ \cite[(2.2) and Claim 2.6]{BRp}. If $v(x)\le c$, then $|M_K(x,1)|\ge c\,v(x)$ \cite{BL}.
+\item[(F3)] For a convex body $L\subset\R^k$ and $\tau>0$ we have $|L(v_L\le\tau)|\le C|L|\,(\tau/|L|)^{2/(k+1)}$. Indeed, for $|L|=1$ the volume of $L(v_L\le1/n)$ is at most a constant times the expected missed volume of the hull of $n$ uniform points \cite{BL}, which is largest for ellipsoids \cite{Gr}; see also \cite[Theorems 3.1 and 4.4]{Bsur}.
+\item[(F4)] Let $A$ be a convex body with centroid $g$ and $S=(A-g)\cap(g-A)$. Then $|S|\ge2^{-d}|A|$ \cite{MP} and $A-g\subset dS$.
+\item[(F5)] $|L|\,|L^\circ|\le C$ if $L$ has centroid $0$, and $|L|\,|L^\circ|\ge c$ if $L=-L$.
+\end{itemize}
+
+\textbf{Families of caps.} Let $L$ be a convex body and let $\mathcal A$ be a set of caps of $L$ whose volumes lie in an interval $[c's,s]$. For $A\in\mathcal A$ with centroid $g$ put $M_A=M_L(g,1)$. By (F4), $A\subset M_L(g,d)$ and $|M_A|\ge2^{-d}|A|$. At least half of $M_A$ lies in $A$, so $|M_A|\le2|A|$. Choose a maximal subset $\{A_1,\dots,A_m\}$ of $\mathcal A$ for which the regions $M_L(g_i,\frac12)$ are pairwise disjoint. We call it a \emph{net} of $\mathcal A$, and put $D_i=A_i^{5d+6}$.
+\begin{lemma}\label{net}
+There is $N=N(d,c')$ such that for each $i$ there are at most $N$ centrally symmetric convex bodies $B_{i,1},B_{i,2},\dots\subset L$ with $|B_{i,q}|\ge cs$, with the following property. For every $A\in\mathcal A$ there are $i$ and $q$ with $B_{i,q}\subset A\subset D_i$. Moreover $|D_i|\le Cs$, and the sets $A_i\cap M_L(g_i,\frac12)$ are pairwise disjoint with volume at least $cs$.
+\end{lemma}
+\begin{proof}
+Let $g$ be the centroid of $A$. There is $i$ such that $M_L(g,\frac12)$ meets $M_L(g_i,\frac12)$. Write $M_L(g,1)=g+S$ and $M_L(g_i,1)=g_i+S_i$. By (F1), $g+S\subset g_i+5S_i$ and $g_i+S_i\subset g+5S$. By symmetry, $S\subset5S_i$ and $S_i\subset5S$, and $g\in g_i+5S_i$. So $A\subset g+dS\subset M_L(g_i,5d+5)$, and $A\subset D_i$ by (F1). Let $h=\{\ell\le\alpha\}$ be the half-space with $A=L\cap h$, and let $p\in S$ maximise $\ell$ (the linear part) over $S$. Then $g-\frac p2+\frac12S$ lies in $g+S$, and $\ell\le\ell(g)\le\alpha$ on it. So $A$ contains the translate $g-\frac p2+\frac12S\supset g-\frac p2+\frac1{10}S_i$, whose centre lies in $g_i+5S_i$. Let $Q$ be a finite set in $g_i+5S_i$ such that every point of $g_i+5S_i$ lies in $q+\frac1{20}S_i$ for some $q\in Q$; its size can be bounded in terms of $d$. Take for $B_{i,q}$ the sets $q+\frac1{20}S_i$ which lie in $L$. The rest is clear.
+\end{proof}
+
+\subsection{Caps through a point}
+Fix $s\le c$, let $\{A_i\}$ be a net of the set of all caps $A$ of $K$ with $\frac s2\le|A|\le s$, and let $D_i$ be as above.
+\begin{proposition}\label{point}
+Let $d\ge3$. Let $x\in K$ be the centre of a centrally symmetric convex body $B\subset K$ with $|B|\ge\sigma$. Then at most $C(s/\sigma)^{1-2/d}$ of the caps $D_i$ contain $x$.
+\end{proposition}
+\begin{proof}
+Let $x=0$ and let $D_i\ni0$. Since $|D_i\cap B|\ge\frac12|B|$, we may assume $\sigma\le Cs$. Write $D_i=\{y\in K:\ip{n_i}y\le a_i\}$ with $a_i\ge0$, and let $h_i$ be the height of $D_i$. Put $u_i=n_i/(a_i+h_i)$. Then $D_i^2=\{y\in K:\ip{u_i}y\le1\}$, and $\ip{u_i}y\ge-1$ on $K$. The set $D_i^*=\{y\in K:\ip{u_i}y\le3\}$ is contained in $D_i^6$, so its volume is at most $Cs$. Let
+\[P=\{w:\ip wy\ge-2\text{ for }y\in K\},\qquad E_i=\{w:|\ip{w-u_i}y|\le\tfrac14\text{ for }y\in D_i^*\}.\]
+
+(i) \emph{$|P|\le C/\sigma$ and $|E_i|\ge c/s$.} We have $P\subset2B^\circ$, and (F5) applies. The set $E_i-u_i$ is $\frac14$ times the polar body of the symmetric body $\conv(D_i^*\cup-D_i^*)\subset D_i^*-D_i^*$, whose volume is at most $Cs$.
+
+(ii) \emph{$E_i\subset P$.} Let $w\in E_i$ and $y\in K$. If $y\in D_i^*$, then $\ip wy\ge-1-\frac14$. Otherwise $y'=3y/\ip{u_i}y$ lies in $D_i^*$, so $\ip w{y'}\ge3-\frac14$ and $\ip wy>0$.
+
+(iii) \emph{A cap of $P$.} Let $c_i$ be the centroid of $D_i^2$ and $P_i=\{w\in P:\ip w{c_i}\le2\}$. Then $0\in P_i$ and $E_i\subset P_i$. For $w\in P_i$ and $y\in D_i^2$ we have $\ip w{y-c_i}\ge-4$. So $|P_i|\le C/|D_i^2|\le C/s$ by (F5).
+
+(iv) \emph{Volume of the union.} Let $T$ be an affine map such that $|TP|=1$ and $TP$ lies in a ball of radius $C$. Put $o=T(0)$ and $\tau=C/(s|P|)$, so that $|TP_i|\le\tau$. Let $P_h$ be the section of $TP$ by the hyperplane at signed distance $h$ from $o$, in some fixed direction. Let $w\in TE_i\cap P_h$ with $h\ne0$. The set $TP_i\cap P_h$ is a cap of $P_h$ which contains $w$, and its convex hull with $o$ is contained in $TP_i$. So its $(d-1)$-dimensional volume is at most $d\tau/|h|$, and $v_{P_h}(w)\le d\tau/|h|$. By (F3) in dimension $d-1$,
+\[\Bigl|T\bigcup_iE_i\Bigr|\le\int_{-C}^CC|P_h|^{1-2/d}\Bigl(\frac{d\tau}{|h|}\Bigr)^{2/d}dh\le C\tau^{2/d},\]
+because $2/d<1$. Hence $|\bigcup E_i|\le C|P|\,(s|P|)^{-2/d}\le Cs^{-2/d}\sigma^{-(1-2/d)}$.
+
+(v) \emph{Multiplicity.} Let $w\in E_i\cap E_j$ and $y\in D_j$. Then $\ip wy\le\frac54$. If $\ip{u_i}y>2$, then $y'=2y/\ip{u_i}y$ is in $D_i^*$, so $\ip w{y'}\ge\frac74$, while $\ip w{y'}\le\max(0,\ip wy)\le\frac54$, a contradiction. So $D_j\subset D_i^*$. By Lemma~\ref{net} there are at most $C$ such $j$ for each $i$.
+
+By (i), (iv) and (v) the number of caps is at most $C\,s\,|\bigcup E_i|\le C(s/\sigma)^{1-2/d}$.
+\end{proof}
+
+\subsection{Caps meeting a cap}
+\begin{proposition}\label{overlap}
+Let $d\ge3$. For every $i$ and every integer $l$ there are at most $C2^{l(2-4/d)}$ indices $j$ with $2^{-l-1}s<|D_i\cap D_j|\le2^{-l}s$.
+\end{proposition}
+\begin{proof}
+Let $J$ be the set of these $j$. Since $|D_i|\le Cs$ we may assume $l\ge-C$. If $D_j\subset D_i$, then $|D_i\cap D_j|\ge|A_j|\ge\frac s2$ and $l\le1$; by Lemma~\ref{net} there are at most $C$ such $j$. Now let $D_j\not\subset D_i$ and $R_j=D_i\cap D_j$. This is a cap of the convex body $D=D_i$. Let $H$ be the hyperplane which cuts off $D_i$. A segment in $D_j$ from a point of $R_j$ to a point of $D_j\smallsetminus D_i$ crosses $H$, so $R_j$ contains a point $q_j\in H$.
+
+Apply an affine map such that $|D|=1$ and $D$ lies in a ball of radius $C$. Then $|R_j|\le C2^{-l}$. Let $D_h$ be the section of $D$ at distance $h>0$ from $H$. If $y\in R_j\cap D_h$, then $R_j\cap D_h$ is a cap of $D_h$ containing $y$, and its convex hull with $q_j$ is contained in $R_j$. So $v_{D_h}(y)\le C2^{-l}/h$, and as before, by (F3),
+\[\Bigl|\bigcup_jR_j\Bigr|\le\int_0^CC\Bigl(\frac{2^{-l}}h\Bigr)^{2/d}dh\le C2^{-2l/d}.\]
+Take a net of the set of caps $\{R_j\}$ of $D$. By Lemma~\ref{net} it has at most $C2^l\cdot2^{-2l/d}$ elements, and every $R_j$ contains one of at most $C2^{l(1-2/d)}$ centrally symmetric bodies $B\subset D$. In the original coordinates $|B|\ge c2^{-l}s$. If $R_j\supset B$, then $D_j$ contains the centre of $B$. By Proposition~\ref{point} this happens for at most $C2^{l(1-2/d)}$ indices $j$.
+\end{proof}
+For $d=3$ the exponent $2-\frac4d=\frac23$ is less than $1$.
+\begin{corollary}\label{sum}
+Let $d=3$. For every $i$ and $0<\tau\le s$,
+\[\sum_j|D_i\cap D_j|\le Cs,\qquad\sum_j|D_i\cap D_j\cap K(v\le\tau)|\le Cs\,(\tau/s)^{1/3}.\]
+\end{corollary}
+\begin{proof}
+The first sum is at most $\sum_{l\ge-C}C2^{2l/3}2^{-l}s$. For the second, let $R=D_i\cap D_j$ with $|R|\approx2^{-l}s$. A cap of $K$ of volume at most $\tau$ cuts $R$ in a cap of $R$, so $R\cap K(v\le\tau)\subset R(v_R\le\tau)$. By (F3) its volume is at most $C2^{-l}s\min\{1,(2^l\tau/s)^{1/2}\}$. The sum over $l$ of $2^{-l/3}\min\{1,(2^l\tau/s)^{1/2}\}$ is at most $C(\tau/s)^{1/3}$.
+\end{proof}
+
+\section{Difference operators}
+Let $d\ge3$. Let $\eta$ be large, $t=1/\eta$, $V=V_K(\eta)$, and let $\Pi$ be a Poisson process of intensity $\eta$ on $K$ and $F=1-|\conv\Pi|$. Write $D_xF(\Pi)=F(\Pi\cup\{x\})-F(\Pi)$ and $D^2_{x,z}F=D_x(D_zF)$. We call a cap \emph{empty} if it contains no point of $\Pi$.
+\begin{lemma}\label{empty}
+If $y\in\conv(\Pi\cup\{x\})\smallsetminus\conv\Pi$, then some empty cap contains $x$ and $y$. If the second difference in $x,z$ of the function $\Pi\mapsto\1[y\notin\conv\Pi]$ is not zero, then some empty cap contains $x$, $y$ and $z$.
+\end{lemma}
+\begin{proof}
+A point $y$ is outside $\conv\Pi$ if and only if some empty cap contains $y$. In the first claim any empty cap containing $y$ contains $x$. In the second, let $\alpha,\alpha_x,\alpha_z,\alpha_{xz}$ be the values of the function at $\Pi$, $\Pi\cup\{x\}$, $\Pi\cup\{z\}$, $\Pi\cup\{x,z\}$. If $\alpha=0$ or $\alpha_{xz}=1$ the second difference vanishes. So $\alpha=1$, $\alpha_{xz}=0$ and $\alpha_x=\alpha_z$. If $\alpha_x=\alpha_z=0$, every empty cap containing $y$ contains $x$ and $z$. If $\alpha_x=\alpha_z=1$, there are affine functions $\ell_0,\ell_1$, negative on $\Pi$ and non-negative at $y$, with $\ell_0(x)<0$ and $\ell_1(z)<0$. Let $\ell_\theta=(1-\theta)\ell_0+\theta\ell_1$. It is negative on $\Pi$ and non-negative at $y$, so $\max\{\ell_\theta(x),\ell_\theta(z)\}\ge0$ for every $\theta$ because $\alpha_{xz}=0$. In particular $\ell_0(z)\ge0$ and $\ell_1(x)\ge0$. Let $\theta$ be the largest number with $\ell_\theta(z)\ge0$. Then $\theta<1$ and $\ell_{\theta'}(x)\ge0$ for $\theta'>\theta$, so $\ell_\theta(x)\ge0$.
+\end{proof}
+
+Let $s_j=2^jt$ for $0\le j\le J$, where $J$ is the largest index with $s_J\le c$. For each $j$ take a net of the caps of volume between $s_j/2$ and $s_j$, with the sets $D^{(j)}_i$ and $B^{(j)}_{i,q}$ of Lemma~\ref{net}, $i\le m_j$. For $j\ge1$ let $\Omega^{(j)}_i$ be the event that some $B^{(j)}_{i,q}$ contains no point of $\Pi$, and let $\Omega^{(0)}_i$ be the sure event. Let $\Omega_\infty$ be the event that some $B^{(J)}_{i,q}$ contains no point of $\Pi$. Then
+\[\P(\Omega^{(j)}_i)\le Ce^{-c2^j},\qquad\P(\Omega_\infty)\le Ce^{-c\eta}.\]
+By Lemma~\ref{net} and (F2),
+\begin{equation}\label{m}
+m_j\le\frac{|K(v\le s_j)|}{cs_j}\le C2^{(d-1)j}V .
+\end{equation}
+\begin{lemma}\label{diff}
+For $x,z\in K$,
+\begin{align*}
+|D_xF|&\le\1_{\Omega_\infty}+\sum_{j,i}\1_{\Omega_i^{(j)}}|D_i^{(j)}|\,\1[x\in D_i^{(j)}],\\
+|D^2_{x,z}F|&\le\1_{\Omega_\infty}+\sum_{j,i}\1_{\Omega_i^{(j)}}|D_i^{(j)}|\,\1[x,z\in D_i^{(j)}].
+\end{align*}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{empty}, $|D_xF|$ is at most the volume of the union of the empty caps which contain $x$, and $|D^2_{x,z}F|$ at most that of the empty caps which contain $x$ and $z$. If an empty cap has volume more than $s_J$, a parallel cap of volume $s_J$ is empty, and $\Omega_\infty$ occurs. An empty cap of volume between $s_j/2$ and $s_j$, $j\ge1$, contains some $B_{i,q}^{(j)}$ and is contained in $D^{(j)}_i$. A cap of volume at most $t$ is contained in a parallel cap of volume $t$, hence in some $D_i^{(0)}$.
+\end{proof}
+Let $\mu$ be $\eta$ times Lebesgue measure on $K$, $N_j(x)=\#\{i:x\in D_i^{(j)}\}$, $\theta_j=C2^jt\,e^{-c2^j}$ and $\varepsilon=Ce^{-c\eta}$. By Lemma~\ref{diff} and Minkowski's inequality $\|D_xF\|_{L^4(\P)}\le a(x)$ and $\|D^2_{x,z}F\|_{L^4(\P)}\le b(x,z)$, where
+\[a(x)=\varepsilon+\sum_j\theta_jN_j(x),\qquad b(x,z)=\varepsilon+\sum_j\theta_j\sum_i\1[x\in D_i^{(j)}]\,\1[z\in D_i^{(j)}].\]
+
+Let $f(z)=\int b(x,z)^2\mu(dx)$ and $\mathcal B a(z)=\int b(x,z)a(x)\mu(dx)$. Since $\mu(D_i^{(j)})\le C2^j$, \eqref{m} gives
+\begin{equation}\label{first}
+\int a\,d\mu\le CtV .
+\end{equation}
+Here and below, the terms with $\varepsilon$ are smaller than any power of $t$, and we omit them; note $\mu(K)=\eta$. Moreover $\sum_i\1[x\in D^{(j)}_i]\,\1[z\in D^{(j)}_i]\le N_j(x)$ shows that $b(x,z)\le a(x)$, so
+\begin{equation}\label{fB}
+f(z)\le\int b(x,z)a(x)\,\mu(dx)=\mathcal Ba(z) .
+\end{equation}
+Let $S_j:\ell^2\to L^2(\mu)$, $S_ju=\sum_iu_i\1_{D_i^{(j)}}$. The matrix of $S_j^*S_j$ has the non-negative entries $\mu(D_i^{(j)}\cap D_{i'}^{(j)})$, so $\|S_j\|^2$ is at most its largest row sum. We have $\sum_j\theta_jN_j=\sum_j\theta_jS_j\1$, and the integral operator $\mathcal B$ equals $\sum_j\theta_jS_jS_j^*$.
+\begin{lemma}\label{int}
+Let $d=3$. Then
+\[\int a^2d\mu\le Ct^2V,\quad\int(\mathcal Ba)^2d\mu\le Ct^4V,\quad\int f^2d\mu\le Ct^4V,\]
+and $\int a^3d\mu\le Ct^3V\log V$.
+\end{lemma}
+\begin{proof}
+The row sums of the matrix of $S_j^*S_j$ are at most $C2^j$ by Corollary~\ref{sum}, so $\|S_j\|^2\le C2^j$. The norm of $a$ in $L^2(\mu)$ is at most $\sum_j\theta_j(C2^jm_j)^{1/2}\le CtV^{1/2}$. The norm of $\mathcal B$ on $L^2(\mu)$ is at most $\sum_j\theta_jC2^j\le Ct$. This gives the first two bounds, and the third follows from \eqref{fB}.
+
+For the last bound, $a^3\le(\sum\theta_j)^2\sum_j\theta_jN_j^3$ by H\"older's inequality. For an integer $k$ let $K_k$ be the set of $x\in K$ with $2^{-k-1}s_j<v(x)\le2^{-k}s_j$; $N_j$ vanishes on $K_k$ if $k<-C$. By (F2) and Proposition~\ref{point}, $N_j\le C2^{k/3}$ on $K_k$; also $N_j\le m_j$. By Corollary~\ref{sum}, $\int_{K_k}N_j^2d\mu=\sum_{i,i'}\mu(D_i^{(j)}\cap D_{i'}^{(j)}\cap K_k)\le Cm_j2^j2^{-k/3}$. Hence
+\[\int N_j^3d\mu\le\sum_{k\ge-C}Cm_j2^j2^{-k/3}\min\{2^{k/3},m_j\}\le C2^jm_j(1+\log m_j)\le C2^{4j}\,V\log V .\qedhere\]
+\end{proof}
+
+\section{The lower variance bound}
+This section holds in every dimension $d\ge2$. As above, $\Pi$ is a Poisson process of intensity $\eta$ on a convex body $K\subset\R^d$ of volume one, $F=1-|\conv\Pi|$ and $t=1/\eta$.
+\begin{proposition}\label{lower}
+There are $c,\eta_0>0$, depending only on $d$, such that $\Var F\ge c\,\eta^{-1}|K(v\le1/\eta)|$ for $\eta\ge\eta_0$.
+\end{proposition}
+The idea is to find about $V_K(\eta)$ places near the boundary in which one point of $\Pi$ can be moved, with an effect on the volume of order $t$ that does not interact with the other places.
+\begin{lemma}\label{pieces}
+Let $A=\{y\in K:\ell(y)\le\alpha\}$ be a cap of height $h$ with centroid $g$, and let $S=(A-g)\cap(g-A)$. There are pairwise disjoint convex sets $Z,B_1,\dots,B_d\subset g+\frac12S$ of volume at least $c|A|$ such that the following holds. Let $z\in Z$, $b_j\in B_j$, and let $Y\subset K\smallsetminus A^2$ be finite. Then
+\[|\conv(\{z,b_1,\dots,b_d\}\cup Y)|=|\conv(\{b_1,\dots,b_d\}\cup Y)|+|\conv\{z,b_1,\dots,b_d\}| .\]
+If $z$ is uniform in $Z$, the last volume has variance at least $c|A|^2$, for all fixed $b_j\in B_j$.
+\end{lemma}
+\begin{proof}
+All statements are invariant under affine maps, up to the factor by which volumes change. So let $g=0$ and let $\mathbb B\subset S\subset\sqrt d\,\mathbb B$, where $\mathbb B$ is the unit ball. By (F4), $|S|\ge2^{-d}|A|$ and $A\subset dS\subset d^{3/2}\mathbb B$. Let $n$ be the unit vector for which $\ell$ is an increasing function of $\ip n\cdot$, let $p\in K$ minimise $\ip n\cdot$ on $K$, and put $\rho=-\ip np$. Since $\mathbb B\subset K$ and $p\in A$, we have $1\le\rho\le d^{3/2}$, and $\rho\le h$ because $0\in A$. Let $H_0$ be the hyperplane $\ip ny=0$ and let $v_1,\dots,v_d\in H_0$ be the vertices of a regular simplex with $|v_j|=\frac14$. It contains the ball of radius $r=\frac1{4(d-1)}$ in $H_0$. Put
+\[\delta=\frac r{8d^{3/2}},\qquad z_0=\delta p,\qquad Z=z_0+\varepsilon\mathbb B,\qquad B_j=v_j+\varepsilon\mathbb B,\]
+where $\varepsilon=\varepsilon(d)>0$ is small. These sets are pairwise disjoint and lie in $\frac12\mathbb B\subset\frac12S$, since $|z_0|\le\frac r8$.
+
+Let $y\in K\smallsetminus A^2$ and $R=\ip n{y-p}$, so that $R>2h\ge2\rho$. The point $k=p+\frac\rho R(y-p)$ lies in $K\cap H_0\subset A$, so $|k|\le d^{3/2}$. Let $\varphi=\delta\rho/(R-(1-\delta)\rho)\le\delta$. The point $q=z_0+\varphi(y-z_0)$ satisfies $\ip nq=0$, and substituting $y=\frac R\rho k-(\frac R\rho-1)p$ gives
+\[q=\varphi\,\frac R\rho\,k+\Bigl(\delta-\varphi\bigl(\delta+\tfrac R\rho-1\bigr)\Bigr)p=\varphi\,\frac R\rho\,k,\qquad |q|\le\frac{\delta R}{R-(1-\delta)\rho}\,d^{3/2}\le2\delta d^{3/2}=\frac r4 .\]
+Now let $z\in Z$ and $b_j\in B_j$, let $H_b$ be the hyperplane through the $b_j$, and let $\lambda$ be the affine function with gradient of length one which vanishes on $H_b$ and is positive at $z$. The point $\tilde q=z+\varphi(y-z)$ has distance at most $\varepsilon$ from $q$. If $\varepsilon$ is small, then $\lambda(z)\ge\frac\delta2$, since $z_0$ has distance $\delta\rho\ge\delta$ from $H_0$, and $|\lambda(\tilde q)|\le C\varepsilon$. So the line from $z$ to $y$ meets $H_b$ at the parameter $\varphi'=\varphi\lambda(z)/(\lambda(z)-\lambda(\tilde q))\le2\varphi<1$, in a point $q'$ with $|q'-\tilde q|\le C\varepsilon$. If $\varepsilon$ is small, then $q'\in\conv\{b_1,\dots,b_d\}$. We conclude that $\lambda(y)<0$ and that $y-z$ lies in the convex cone generated by the vectors $b_j-z$.
+
+Let $Q=\conv(\{b_1,\dots,b_d\}\cup Y)$. Every $x\in\conv(\{z\}\cup Q)$ lies on a segment $[z,q]$ with $q\in Q$. Here $\lambda(q)\le0$ and $q-z$ lies in the cone, so the segment meets $H_b$ in a point $q'\in\conv\{b_1,\dots,b_d\}\subset Q$. So $x$ lies in $[z,q']\subset\conv\{z,b_1,\dots,b_d\}$ or in $[q',q]\subset Q$. These two bodies meet only in $H_b$, and the volumes add up. Finally, $|\conv\{z,b_1,\dots,b_d\}|$ is $\frac{\lambda(z)}d$ times the $(d-1)$-volume of $\conv\{b_1,\dots,b_d\}$. For $z$ uniform in a ball of radius $\varepsilon$ the variance of $\lambda(z)$ is $\varepsilon^2/(d+2)$.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{lower}]
+Let $A_1,\dots,A_m$ be a net of the caps of volume between $\frac t2$ and $t$, with centroids $g_i$, and take $Z_i,B_{i,1},\dots,B_{i,d}$ from Lemma~\ref{pieces}. Every point of $K(v\le t)$ lies in a cap of volume $t$, hence in some $D_i$, and $|D_i|\le Ct$. So $m\ge c\,|K(v\le t)|/t$. The sets of different indices $i$ are disjoint, because they lie in the disjoint regions $M_K(g_i,\frac12)$.
+
+\emph{If $Z_j$ meets $A_i^2$, then $Z_j\subset A_i^{12}$.} Let $x$ be a common point. Since $M_K(x,\frac12)$ meets $M_K(g_j,\frac12)$, (F1) gives $Z_j\subset M_K(g_j,1)\subset M_K(x,5)$, and $K\cap M_K(x,5)\subset(A_i^2)^6=A_i^{12}$.
+
+Let $\mathcal G$ be the information given by the points of $\Pi$ outside $\bigcup_jZ_j$ and by the number of points in each $Z_j$. Given $\mathcal G$, the points in the sets $Z_j$ are independent, and uniform in their sets. Let $I$ be the set of all $i$ such that $Z_i$ and each $B_{i,q}$ contain exactly one point of $\Pi$, $A_i^2$ contains no other point of $\Pi\smallsetminus\bigcup_jZ_j$, and every $Z_j$ with $j\ne i$ which meets $A_i^2$ is empty. The set $I$ is determined by $\mathcal G$. If $Z_i$ and each $B_{i,q}$ contain exactly one point and $A_i^{12}$ contains no other point, then $i\in I$. All these sets have volume of order $t=1/\eta$, so $\P(i\in I)\ge c$.
+
+Let $i\in I$, let $z_i$ be the point in $Z_i$ and $b_{i,q}$ the points in the $B_{i,q}$. All other points of $\Pi$ lie outside $A_i^2$. We apply Lemma~\ref{pieces} to the indices $i\in I$ one after the other, removing $z_i$ each time. This gives
+\[|\conv\Pi|=\bigl|\conv\bigl(\Pi\smallsetminus\{z_i:i\in I\}\bigr)\bigr|+\sum_{i\in I}|\conv\{z_i,b_{i,1},\dots,b_{i,d}\}| .\]
+Condition on $\mathcal G$ and on the points in all $Z_j$ with $j\notin I$. Then the first term is fixed, and the terms of the sum are independent with variance at least $ct^2$. So $\Var F\ge ct^2\,\E|I|\ge ct^2m\ge ct\,|K(v\le t)|$.
+\end{proof}
+
+\section{Dimension four: pairs of caps}\label{sec4}
+Let $K\subset\R^4$ be a convex body. By affine invariance we assume in this section that $\mathbb B\subset K\subset4\mathbb B$, where $\mathbb B$ is the unit ball, so that $c\le|K|\le C$. Fix $s\le c$ and take the net $A_1,\dots,A_m$ of the caps of volume between $\frac s2$ and $s$, with $D_i$ as in Lemma~\ref{net}. In dimension four Proposition~\ref{overlap} bounds the number of $j$ with $|D_i\cap D_j|\approx s/\lambda$ by $C\lambda$. This is just not summable against $s/\lambda$. We gain a power of $\lambda$ on average over $i$.
+\begin{proposition}\label{pairs}
+There are absolute constants $c,C>0$ such that for every $\lambda\ge1$ the number of pairs $(i,j)$ with $\frac s{2\lambda}<|D_i\cap D_j|\le\frac s\lambda$ is at most $C\,m\,\lambda^{1-c}$.
+\end{proposition}
+We may assume that $\lambda$ is larger than a given constant. Let $\kappa=\lambda^{1/2000}$. If $\kappa^4s>c$, then $m\le C/s\le C\kappa^4$ and the number of pairs is at most $m^2\le C\kappa^4m$. So we also assume that $\kappa^4s$ is smaller than a given constant.
+
+\subsection{A chart}
+Write $x\in\R^4$ with $x_4>0$ as $x=\tau(q,1)$ with $q\in\R^3$, and let $\Phi(x)=(q,1/\tau)$. Let $\mathcal C$ and $\mathcal C^*$ be the cones given by $q\in[-1,1]^3$ and by $q\in Q^*=[-2,2]^3$. The cone $\mathcal C$ and its images under permutations of the coordinates and $x\mapsto-x$ cover $\R^4$. So for each pair in the proposition one of these eight cones contains at least one eighth of the volume of $D_i\cap D_j$. It suffices to count the pairs for which this cone is $\mathcal C$.
+
+Let $f(q)$ be the gauge of $K$ at $(q,1)$. It is convex, with $\frac14\le f\le4$ on $Q^*$, and $\Phi$ maps $K\cap\mathcal C^*$ onto $\{(q,y):q\in Q^*,\,y\ge f(q)\}$. Let
+\[K'=\{(q,y):q\in Q^*,\ f(q)\le y\le10\},\]
+a convex body in $\R^4$. If $x\in D_i$ has gauge $1-\delta$, then $x+\delta\mathbb B\subset K$, and half of this ball lies in $D_i$. So $\delta\le Cs^{1/4}$. In particular $0\notin D_i$, and we can write $D_i=\{x\in K:\ip{w_i}x\ge1\}$. Then
+\[E_i:=\Phi(D_i\cap\mathcal C^*)=\{(q,y):q\in Q^*,\ f(q)\le y\le\ell_i(q)\},\qquad\ell_i(q)=\ip{w_i}{(q,1)},\]
+and $\ell_i\le(1+Cs^{1/4})f$. So $E_i$ is a cap of $K'$, and $\Phi$ changes volumes on $D_i\cap\mathcal C^*$ by bounded factors, since its Jacobian determinant is $y^5$ in absolute value. Let $h_i=\max_{Q^*}(\ell_i-f)$, which is at most $Cs^{1/4}$. For a constant $a\ge1$ the cap $E_i^a$ of $K'$ is $\{y\le\ell_i+(a-1)h_i\}$.
+
+Let $I$ be the set of $i$ with $|D_i\cap\mathcal C^*|\ge c_0s$. If $D_i\cap D_j$ contains a point $x\in\mathcal C$, then $(1-\varsigma)x+\varsigma D_i\subset D_i\cap\mathcal C^*$ for a small constant $\varsigma$, so $i\in I$ if $c_0$ is small, and also $j\in I$. We have $cs\le|E_i|\le Cs$ for $i\in I$. So we have to count the set $\mathcal P$ of pairs $(i,j)\in I\times I$ with $cs/\lambda\le|E_i\cap E_j|\le Cs/\lambda$. For large $\lambda$ neither of the two caps contains the other.
+\begin{lemma}\label{pack}
+{\rm(a)} $\bigl|\bigcup_{j\in J}E_j\bigr|\ge c\,|J|\,s$ for every $J\subset I$.
+
+{\rm(b)} Let $x$ be the centre of a centrally symmetric convex body $B\subset K'$ with $|B|\ge\sigma$. For $j\in J\subset I$ let $F_j\supset E_j$ be a cap of $K'$ which contains $x$, with $|F_j|\le S$, where $S\le c$. Then $|J|\le C\,\frac Ss\,(S/\sigma)^{1/2}$.
+
+{\rm(c)} Let $E$ be a cap of $K'$ with $cs\le|E|\le Cs$, let $\lambda'\ge1$, and let $\mathcal F$ be a set of caps $F\not\subset E$ of $K'$ with $\frac s{2\lambda'}<|E\cap F|\le\frac s{\lambda'}$. There are at most $C\lambda'^{1/2}$ centrally symmetric convex bodies $B\subset E$ with $|B|\ge cs/\lambda'$ such that each $E\cap F$, $F\in\mathcal F$, contains one of them.
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{net} for $K'$ there is $J_0\subset J$ such that the caps $E_i$, $i\in J_0$, have disjoint parts of volume at least $cs$, and every $E_j$, $j\in J$, lies in some $E_i^{26}$ with $i\in J_0$. We show that for given $i$ this holds for at most $C$ indices $j$. Let $x=\tau(q,1)\in D_j\cap\mathcal C^*$. Then $\Phi(x)\in E_i^{26}$, that is, $\ip{w_i}x\ge1-25h_i\tau$. Here $\tau\le1/f(q)\le4$. If $\ell_i-f$ is maximal at $q_0$, then $(q_0,1)/f(q_0)\in K$ shows that $\eta_i:=\max_K\ip{w_i}\cdot-1\ge h_i/4$. So $\ip{w_i}x\ge1-400\eta_i$, and $R:=D_j\cap\mathcal C^*\subset D_i^{401}$. Let $g$ be the centroid of $R$ and $S_R=(R-g)\cap(g-R)$. Since $|D_j|\le C|S_R|$ and $g+S_R\subset D_j$, we have $D_j\subset g+CS_R\subset M_K(g,C)$ (in John position for $S_R$, a point of $D_j$ far from $g$ would make $D_j$ too large). By (F1), $D_j\subset(D_i^{401})^{C+1}$. The caps $A_j\subset D_j$ have disjoint parts of volume at least $cs$, so there are at most $C$ such $j$.
+
+(b) Let $J_{S'}$ be the set of $j\in J$ with $\frac{S'}2\le|F_j|\le S'$, for $S'=2^{-k}S\ge cs$, and take the net of all caps of $K'$ of such volumes. Each $F_j$ lies in one of its sets $D_r$, which then contains $x$. By Proposition~\ref{point} there are at most $C(S'/\sigma)^{1/2}$ such $r$. By (a), each $D_r$ contains at most $CS'/s$ of the sets $E_j$. Summing over $S'$ gives the claim.
+
+(c) This is shown in the proof of Proposition~\ref{overlap}, with $D=E$ and $d=4$.
+\end{proof}
+
+\subsection{Heights and shadows}
+Let $Q_i=\{q\in Q^*:\ell_i(q)\ge f(q)\}$, the shadow of $E_i$. Since $\ell_i-f$ is concave with maximum $h_i$, we have $\frac14h_i|Q_i|\le|E_i|\le h_i|Q_i|$, so
+\begin{equation}\label{shadow}
+c\,s\le h_i|Q_i|\le Cs .
+\end{equation}
+For $(i,j)\in\mathcal P$ let $\theta_{ij}$ be the maximum of $\min(\ell_i,\ell_j)-f$. This is the largest vertical extension of $E_i\cap E_j$, and $\theta_{ij}\le\min(h_i,h_j)$.
+\begin{lemma}\label{heights}
+All but $C\,m\,\lambda\kappa^{-1/2}$ pairs in $\mathcal P$ satisfy $\theta_{ij}\ge\kappa^{-1}\max(h_i,h_j)$.
+\end{lemma}
+\begin{proof}
+By symmetry it suffices to show, for fixed $i$, that $\theta_{ij}<h_j/\kappa$ holds for at most $C\lambda\kappa^{-1/2}$ indices $j$. By Lemma~\ref{pack}(c) each $E_i\cap E_j$ contains one of $C\lambda^{1/2}$ bodies $B$. Fix $B$, with centre $x_B$, and let $b$ be the length of its longest vertical chord. Then $b\le\theta_{ij}<h_j/\kappa$. Let $2^a\le h_j<2^{a+1}$. The body $B+[0,2^{a+1}]e_y$, where $e_y$ is the vertical unit vector, lies in $K'$. It is centrally symmetric about $x_B+2^ae_y$, and its volume is at least $2^{a+1}|B|/b\ge c\,2^a s/(\lambda b)$. Its centre lies in $E_j^2$, and $|E_j^2|\le Cs$. By Lemma~\ref{pack}(b) there are at most $C(\lambda b/2^a)^{1/2}$ such $j$ for given $a$. The sum over all $a$ with $2^{a+1}>\kappa b$ is at most $C(\lambda/\kappa)^{1/2}$.
+\end{proof}
+For the remaining pairs $h_i/h_j\in[\kappa^{-1},\kappa]$. Let $r_{ij}=Q_i\cap Q_j$ and
+\[\rho_{ij}=\{q\in Q_i:\ell_j(q)-\ell_i(q)\ge-2h_i\}.\]
+On $r_{ij}$ we have $\ell_j\ge f\ge\ell_i-h_i$, so $r_{ij}\subset\rho_{ij}$.
+\begin{lemma}\label{fat}
+All but $C\,m\,\lambda\kappa^{-1/2}$ pairs in $\mathcal P$ satisfy the conclusion of Lemma~\ref{heights} and
+\[c\,\lambda^{-1}|Q_i|\le|r_{ij}|\le|\rho_{ij}|\le C\kappa^7\lambda^{-1}|Q_i|,\qquad c\,\lambda^{-1}|Q_j|\le|r_{ij}|\le|\rho_{ji}|\le C\kappa^7\lambda^{-1}|Q_j| .\]
+\end{lemma}
+\begin{proof}
+By symmetry we consider only the first statement, for fixed $i$ and those $j$ which satisfy the conclusion of Lemma~\ref{heights}. The lower bound follows from $h_i|r_{ij}|\ge|E_i\cap E_j|\ge cs/\lambda$ and \eqref{shadow}. Let $E_j^*$ be the cap $\{y\le\ell_j+3h_i\}$ of $K'$. Since $h_i\le\kappa h_j$, it is contained in $E_j^{1+3\kappa}$, and $|E_j^*|\le C\kappa^4s$. The set $\{(q,y):q\in\rho_{ij},\ \ell_i(q)\le y\le\ell_i(q)+h_i\}$ is contained in $E_i^2\cap E_j^*$. So it suffices to show that $|E_i^2\cap E_j^*|>\kappa^7s/\lambda$ for at most $C\lambda/\kappa$ indices $j$. By Lemma~\ref{pack}(a) at most $C$ of the caps $E_j^*$ are contained in $E_i^2$. For the others let $\frac s{2\lambda'}<|E_i^2\cap E_j^*|\le\frac s{\lambda'}$ with $\lambda'\le\lambda\kappa^{-7}$ (or $\lambda'$ of order one). By Lemma~\ref{pack}(c), $E_i^2\cap E^*_j$ contains one of $C\lambda'^{1/2}$ bodies $B$ of volume at least $cs/\lambda'$. By Lemma~\ref{pack}(b) with $S=C\kappa^4s$, each centre lies in at most $C\kappa^4(\kappa^4\lambda')^{1/2}=C\kappa^6\lambda'^{1/2}$ of the caps $E_j^*$. The sum of $C\kappa^6\lambda'$ over the dyadic values of $\lambda'$ is at most $C\lambda/\kappa$.
+\end{proof}
+
+\subsection{There are few elongated caps}
+The set $\rho_{ij}$ is a cap of the three-dimensional body $Q_i$. We show that the number of elongated caps of a given small volume is much smaller than the general bound $C\lambda^{1/2}$ for the number of all caps in a net. (It need not be a small part of the net: for a cube most caps are elongated, but the whole net is small.) Let $\vartheta=\frac1{100}$.
+\begin{lemma}\label{round}
+Let $L\subset\R^3$ be a convex body with $\mathbb B\subset L\subset3\mathbb B$, let $1\le P\le\lambda^{\vartheta}$ and $c\lambda^{-1}\le\tau\le P\lambda^{-1}$. Take the net $\{A_r\}$ of the caps of $L$ of volume between $\frac\tau2$ and $\tau$, with the sets $D_r$ and $B_{r,q}$ of Lemma~\ref{net}. For all but $CP\lambda^{1/2-\vartheta}$ indices $r$, every cap $\rho$ with $B_{r,q}\subset\rho\subset D_r$ for some $q$ contains a ball of radius $c\lambda^{-1/2-\vartheta}$ and has diameter at most $C\lambda^{-1/4+2\vartheta}$.
+\end{lemma}
+\begin{proof}
+Write $g_r$ and $S_r$ for the centroid and the symmetric body of $A_r$ as in the proof of Lemma~\ref{net}. There $B_{r,q}$ is a translate of $\frac1{20}S_r$, and $A_r\subset g_r+3S_r$. Also $D_r=A_r^{21}$ is contained in the homothetic copy of $A_r$ with ratio $21$ about its top point. So up to constants it suffices to bound the number of $r$ for which the inradius of $A_r$ is less than $\lambda^{-1/2-\vartheta}$ or its diameter is larger than $\lambda^{-1/4+2\vartheta}$. Let $\varepsilon_r$ be the height of $A_r$ and $p$ its top point. The ball with centre $(1-u)p$ and radius $u=\varepsilon_r/4$ lies in $\conv(\{p\}\cup\mathbb B)\subset L$, and it lies in $A_r$ because $|p|\le3$. So the inradius of $A_r$ is at least $\varepsilon_r/4$. Let $A_r'=A_r\cap M_L(g_r,\frac12)$. These sets are disjoint and $|A_r'|\ge c\tau$.
+
+(i) \emph{Flat caps.} If $\varepsilon_r\le\varepsilon$, then $A_r$ lies in the set of points of $L$ at distance at most $\varepsilon$ from $\partial L$, whose volume is at most $C\varepsilon$. So there are at most $C\varepsilon/\tau$ such $r$. For $\varepsilon=4\lambda^{-1/2-\vartheta}$ this is at most $C\lambda^{1/2-\vartheta}$.
+
+(ii) \emph{Long caps.} We count the $r$ with $\varepsilon\le\varepsilon_r\le2\varepsilon$ and diameter between $a$ and $2a$, where $\varepsilon\ge\lambda^{-1/2-\vartheta}$ and $a\ge\lambda^{-1/4+2\vartheta}$. Since $A_r$ contains a ball of radius $\varepsilon/4$, we have $\varepsilon^3\le C\tau\le C\lambda^{-1+\vartheta}$, so $\varepsilon/a$ is as small as we like. Let $[x_1,x_2]\subset A_r$ be a segment of length at least $a$, with direction $u$, and let $n$ be the unit normal of the plane which cuts off $A_r$. Then $|\ip nu|\le2\varepsilon/a$. Fix a finite set $\mathcal U$ of unit vectors such that each $u$ satisfies $|\ip ue|\ge\frac12$ for some $e\in\mathcal U$. It suffices to count the $r$ which belong to a fixed $e$. Then the orthogonal projection of $n$ to $e^\perp$ has length at least $\frac14$, because $|\ip ue|\le|\ip nu|+\sqrt{1-\ip ne^2}$.
+
+Let $P_z=\{x:\ip xe=z\}$ and $L_z=L\cap P_z$. The extension of $A_r$ in the direction $e$ is between $\frac a2$ and $2a$. So the sections $A_r\cap P_z$ have area at most $C\tau/a$, and the set $\mathcal Z_r$ of all $z$ for which $A_r'\cap P_z$ has area at least $c\tau/a$ has measure at least $ca$. We claim that each $z$ lies in at most $C\tau/(\varepsilon^2a)$ of the sets $\mathcal Z_r$. Integration over $z\in[-3,3]$ then gives that the number of $r$ is at most $C\tau/(\varepsilon a)^2$. The sum over the dyadic values of $\varepsilon$ and $a$ is at most
+\[CP\lambda^{-1}\,\lambda^{1+2\vartheta}\,\lambda^{\frac12-4\vartheta}=CP\lambda^{1/2-2\vartheta},\]
+as required.
+
+\emph{Proof of the claim.} Let $z\in\mathcal Z_r$ and $C_r=A_r\cap P_z$. This is a cap of the planar convex set $L_z$ whose height $\varepsilon'$ in the plane is at most $8\varepsilon$. Let $w$ be its diameter, attained by a segment $[y_1,y_2]$. The directions of $[y_1,y_2]$ and $[x_1,x_2]$ enclose an angle of at least $30^\circ$. The set $A_r$ contains the parallelogram $\frac12[x_1,x_2]+\frac12[y_1,y_2]$, whose area is at least $\frac18aw$, and a ball of radius $\varepsilon/4$, hence also the arithmetic mean of these two sets. So $\varepsilon aw\le C\tau$. The area of $C_r$ is at most $\varepsilon'w$ and at least $c\tau/a$, so $\varepsilon'\ge c\varepsilon$. The boundary arc of $L_z$ which belongs to $C_r$ turns by an angle of at least $\arctan(\varepsilon'/w)\ge c\varepsilon/w\ge c\varepsilon^2a/\tau$. The total turning is $2\pi$. So at most $C\tau/(\varepsilon^2a)$ of the sets $C_r$ can be pairwise disjoint. Choose a maximal disjoint subfamily. Each $C_r$ meets one of its members, say $C_0$. The disjoint sets $A_r'\cap P_z$ which belong to the same $C_0$ have area at least $c\tau/a$. They lie at distance at most $8\varepsilon$ from the boundary of $L_z$, and in a disc of radius $C\tau/(\varepsilon a)$. The area of this region is at most $C\varepsilon\cdot\tau/(\varepsilon a)=C\tau/a$. So their number is at most $C$.
+\end{proof}
+
+\subsection{End of the proof of Proposition~\ref{pairs}}
+For $i\in I$ let $T_i$ be an affine map of $\R^3$ with $\mathbb B\subset T_iQ_i\subset3\mathbb B$. We consider the pairs which satisfy the conclusions of Lemma~\ref{fat}, and call $(i,j)$ \emph{round} if $T_i\rho_{ij}$ contains a ball of radius $c\lambda^{-1/2-\vartheta}$ and has diameter at most $C\lambda^{-1/4+2\vartheta}$, with the constants of Lemma~\ref{round}.
+
+\emph{Pairs that are not round.} Fix $i$ and apply Lemma~\ref{round} to $L=T_iQ_i$ with $P=C\kappa^7$, for each of the at most $C\kappa$ dyadic values of $\tau$. If $(i,j)$ is not round, then $\rho_{ij}$ contains one of at most $C\kappa\cdot\kappa^7\lambda^{1/2-\vartheta}$ centrally symmetric convex bodies $\beta=T_i^{-1}B_{r,q}$ of volume at least $c\lambda^{-1}|Q_i|$. Let $q_\beta$ be the centre of $\beta$. The set $\{(q,y):q\in\beta,\ \ell_i(q)\le y\le\ell_i(q)+h_i\}$ is contained in $K'$. It is centrally symmetric about $x_\beta=(q_\beta,\ell_i(q_\beta)+\frac12h_i)$, and by \eqref{shadow} its volume is at least $cs/\lambda$. Since $\ell_j(q_\beta)\ge\ell_i(q_\beta)-2h_i$, the point $x_\beta$ lies in the cap $E_j^*$ from the proof of Lemma~\ref{fat}. By Lemma~\ref{pack}(b) there are at most $C\kappa^6\lambda^{1/2}$ such $j$ for each $\beta$. So for each $i$ there are at most $C\kappa^{14}\lambda^{1-\vartheta}$ indices $j$ for which $(i,j)$ is not round.
+
+\emph{Pairs that are round in both orders.} Fix $i$ and let $J$ be the set of $j$ such that $(i,j)$ and $(j,i)$ are round. Let $j\in J$ and $r=r_{ij}$. Then $T_ir\subset T_i\rho_{ij}$ has diameter at most $C\lambda^{-1/4+2\vartheta}$. The convex set $T_jr\subset T_j\rho_{ji}$ has at least the fraction $c\kappa^{-7}$ of the volume of $T_j\rho_{ji}$. A convex subset of volume fraction $\nu$ has at least $c\nu$ times the inradius. So $T_jr$ contains a ball of radius $c\kappa^{-7}\lambda^{-1/2-\vartheta}$. The affine map $T_iT_j^{-1}$ maps $T_jr$ to $T_ir$, so it increases distances at most by the factor
+\[\varrho=C\kappa^7\lambda^{1/4+3\vartheta} .\]
+It maps $T_jQ_j\subset3\mathbb B$ to $T_iQ_j$, and $T_iQ_j$ meets $T_iQ_i\subset3\mathbb B$. So $T_iQ_j\subset C\varrho\,\mathbb B$ for all $j\in J$. Since $h_j\le\kappa h_i$, all caps $E_j$, $j\in J$, lie in
+\[\{(q,y):T_iq\in C\varrho\,\mathbb B,\ f(q)\le y\le f(q)+\kappa h_i\},\]
+a set of volume at most $C\kappa h_i\varrho^3|Q_i|\le C\kappa\varrho^3s$. By Lemma~\ref{pack}(a), $|J|\le C\kappa\varrho^3=C\kappa^{22}\lambda^{3/4+9\vartheta}$.
+
+Altogether the number of pairs is at most
+\[C\,m\bigl(\lambda\kappa^{-1/2}+\kappa^{14}\lambda^{1-\vartheta}+\kappa^{22}\lambda^{3/4+9\vartheta}\bigr),\qquad\vartheta=\tfrac1{100},\ \kappa=\lambda^{1/2000},\]
+and each term is at most $Cm\lambda^{1-1/4000}$. This proves Proposition~\ref{pairs}.\qed
+
+\subsection{Integral bounds in dimension four}
+We return to the notation of Section~3, with $d=4$.
+\begin{lemma}\label{int4}
+Let $d=4$. There is an absolute constant $c>0$ such that for all $u\ge1$
+\[\int a^2d\mu\le Ct^2V,\qquad\int(\mathcal Ba)^2d\mu\le Ct^4V(\log V)^2,\]
+\[\int f^2d\mu\le Ct^4V(\log V)^2,\qquad\int_{\{a>ut\}}a^2d\mu\le Ct^2V\,u^{-c}.\]
+\end{lemma}
+\begin{proof}
+Let $0<\tau\le Cs_j$. As in the proof of Corollary~\ref{sum}, (F3) in dimension four shows that a set $R=D_i^{(j)}\cap D^{(j)}_{i'}$ with $|R|\le2^{-l}s_j$ satisfies $|R\cap K(v\le\tau)|\le C2^{-l}s_j\min\{1,(2^l\tau/s_j)^{2/5}\}$. There are at most $Cm_j$ pairs $(i,i')$ with $|R|>s_j$, and Proposition~\ref{pairs} counts the others. (It was proved for bodies between two balls, but the statement is invariant under affine maps.) So
+\[\int_{K(v\le\tau)}N_j^2\,d\mu=\sum_{i,i'}\mu\bigl(D_i^{(j)}\cap D_{i'}^{(j)}\cap K(v\le\tau)\bigr)\le C2^jm_j\sum_{l\ge0}2^{-cl}\min\{1,(2^l\tau/s_j)^{2/5}\}.\]
+For $\tau=Cs_j$ this is at most $C2^jm_j$, and $\|a\|_{L^2(\mu)}\le\sum_j\theta_j(C2^jm_j)^{1/2}\le CtV^{1/2}$ by \eqref{m}. This is the first bound.
+
+By Proposition~\ref{overlap}, each row of the matrix of $S_j^*S_j$ has at most $C\min\{2^l,m_j\}$ entries between $2^{-l-1}2^j$ and $2^{-l}2^j$. So its row sums are at most $C2^j(1+\log m_j)\le C2^j(1+j)\log V$. The norm of $\mathcal B$ is at most $\sum_j\theta_jC2^j(1+j)\log V\le Ct\log V$. This proves the second bound, and the third follows from \eqref{fB}.
+
+For the last bound we use Proposition~\ref{point} and (F2). They give $N_j(x)\le C(s_j/v(x))^{1/2}$; note that $N_j(x)=0$ if $v(x)>Cs_j$. So $a(x)\le Ct\,(t/v(x))^{1/2}$, and $a(x)>ut$ implies $v(x)\le\tau:=Cu^{-2}t$. We have $\tau/s_j\le Cu^{-2}$. The terms with $2^l\le u$ in the sum above are at most $Cu^{-2/5}2^{-cl}$, and the sum of the others is at most $Cu^{-c}$. So $\int_{K(v\le\tau)}N_j^2d\mu\le C2^jm_ju^{-c}$ if $c\le\frac25$, and the bound follows as for $\|a\|_{L^2(\mu)}$.
+\end{proof}
+
+\section{Proofs of the main results}
+\begin{proof}[Proof of Theorem~\ref{main}, Poisson case]
+Let $\sigma^2=\Var F$. Proposition~\ref{lower} (or \cite{BRv}) gives the lower bound $\sigma^2\ge c\,t\,|K(v\le t)|=ct^2V$. The variable $F$ is bounded and $\E\int(D_xF)^2d\mu\le\int a^2d\mu<\infty$. By the second order Poincar\'e inequality of Last, Peccati and Schulte \cite[Theorem 1.1]{LPS}, the distance is at most $\gamma_1+\gamma_2+\gamma_3$ with
+\begin{align*}
+\gamma_1^2&=\frac{16}{\sigma^4}\int\bigl[\E(D_{x_1}F)^2(D_{x_2}F)^2\bigr]^{\frac12}\bigl[\E(D^2_{x_1,x_3}F)^2(D^2_{x_2,x_3}F)^2\bigr]^{\frac12}d\mu^3\le\frac{16}{\sigma^4}\int(\mathcal Ba)^2d\mu\le\frac CV,\\
+\gamma_2^2&=\frac1{\sigma^4}\int\E(D^2_{x_1,x_3}F)^2(D^2_{x_2,x_3}F)^2d\mu^3\le\frac1{\sigma^4}\int f^2d\mu\le\frac CV,\\
+\gamma_3&=\frac1{\sigma^3}\int\E|D_xF|^3d\mu\le\frac1{\sigma^3}\int a^3d\mu\le\frac{C\log V}{\sqrt V}.\qedhere
+\end{align*}
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main4}, Poisson case]
+Let $G=(F-\E F)/\sigma$ with $\sigma^2=\Var F\ge ct^2V$. We use the same method, but we treat the points with a large value of $a$ separately, as in Lindeberg's condition. Let $h$ be a function with Lipschitz constant one, and let $g$ be the bounded solution of Stein's equation $g'(w)-wg(w)=h(w)-\E h(Z)$. Then $|g'|\le1$ and $|g''|\le2$. Let $L^{-1}$ be the inverse of the Ornstein--Uhlenbeck generator. By integration by parts, $\E Gg(G)=\E\int D_xg(G)\,(-D_xL^{-1}G)\,\mu(dx)$, see \cite{LPS}. Here $D_xg(G)=g'(G)D_xG+\mathcal R_x$ with $|\mathcal R_x|\le\min\{(D_xG)^2,2|D_xG|\}$. So
+\[|\E h(G)-\E h(Z)|\le\E\Bigl|1-\int D_xG\,(-D_xL^{-1}G)\,\mu(dx)\Bigr|+\int\E|\mathcal R_x|\,|D_xL^{-1}G|\,\mu(dx) .\]
+In \cite[proof of Theorem 1.1]{LPS} the first term is bounded by $\gamma_1+\gamma_2$, with the quantities defined above. By Lemma~\ref{int4} it is at most $C(t^4V(\log V)^2)^{1/2}/(t^2V)=CV^{-1/2}\log V$. For the second term we use that $\E|D_xL^{-1}G|^p\le\E|D_xG|^p$ for $p\ge1$ \cite[Lemma 3.4]{LPS}. By H\"older's inequality the integrand is at most $(a(x)/\sigma)^3$, and also at most $2(a(x)/\sigma)^2$. For $u\ge1$ we use the first bound if $a(x)\le ut$ and the second one otherwise. By Lemma~\ref{int4} the second term is at most
+\[\frac{ut}{\sigma^3}\int a^2d\mu+\frac2{\sigma^2}\int_{\{a>ut\}}a^2d\mu\le C\bigl(uV^{-1/2}+u^{-c}\bigr).\]
+The choice $u=V^{1/4}$ proves the claim.
+\end{proof}
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{main4} for $n$ points]
+Let $X_1,X_2,\dots$ be independent and uniform in $K$, let $N$ be an independent Poisson variable with mean $n$, and $\eta=n$. Then $F_N$ has the law of $F^{\rm P}_n$. Put $\Delta_r=F_r-F_{r+1}\ge0$ and let $r<r'$ with $r\ge n/2$. Lemma~\ref{diff} holds for any finite point set in place of $\Pi$, and for $r$ independent points the probabilities of the events $\Omega$ satisfy the same bounds with other constants, since $(1-|B|)^r\le e^{-n|B|/2}$. Adding further points makes the events smaller. Condition on $X_{r+1}=x$ and $X_{r'+1}=z$ and use the Cauchy--Schwarz inequality. By \eqref{first} and by Lemmas~\ref{int} and~\ref{int4},
+\[\E\Delta_r\Delta_{r'}\le\Bigl(\int_Ka\,dx\Bigr)^2\le Ct^4V^2,\qquad\E\Delta_r^2\le\int_Ka^2dx\le Ct^3V .\]
+So $\E(F_n-F_k)^2\le C|n-k|^2t^4V^2+C|n-k|t^3V$ for $k\ge n/2$. Since $\E|N-n|^2=n$ and $\P(N<n/2)\le e^{-cn}$, and $V\le Cn^{(d-1)/(d+1)}$ by (F3),
+\[\E(F_N-F_n)^2\le C(n^{-3}V^2+n^{-5/2}V)\le C\,\delta_n^2\,n^{-2}V,\qquad\delta_n=n^{-1/4}+n^{-1/(d+1)} .\]
+Let $\sigma^2=\Var F_N\ge cn^{-2}V$. Then $\|F_N-F_n\|_{L^2}\le C\delta_n\sigma$. So $\sqrt{\Var F_n}=(1+O(\delta_n))\sigma$, and the standardised variables differ by $O(\delta_n)$ in $L^2$. For $d=3$ we have $\delta_n\le Cn^{-1/4}\le CV^{-1/2}$. For $d=4$ we have $\delta_n\le Cn^{-1/5}\le CV^{-1/3}$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{var}]
+By the Poincar\'e inequality $\Var F^{\rm P}_n\le\E\int(D_xF)^2d\mu\le\int a^2d\mu\le Cn^{-2}V$, and the lower bound is Proposition~\ref{lower}. The proof above shows $\Var F_n/\Var F^{\rm P}_n\to1$ uniformly in $K$.
+\end{proof}
+
+\section{Remarks}
+\textbf{Higher dimensions.} Propositions~\ref{point}, \ref{overlap} and~\ref{lower} hold for all $d\ge3$. By Proposition~\ref{overlap} the row sums in the proof of Lemma~\ref{int4} are at most $C2^j(1+j)V^{\beta+o(1)}$ with $\beta=\frac{d-4}{2d-4}$. This gives $\gamma_1^2+\gamma_2^2\le V^{3\beta-1+o(1)}$, which tends to zero for $d\le7$. What is missing for $5\le d\le7$ is the last bound of Lemma~\ref{int4}, or Proposition~\ref{pairs} in these dimensions. We do not know whether it holds.
+
+\textbf{Numerical checks.} We tested the volume identity of Lemma~\ref{pieces} in $\R^3$ for $300$ random caps per run in random polytopes, some of them flat or inscribed in a sphere: $11985$ random choices of $z,b_j,Y$ in two runs, without a failure. For a circular cone and a cylinder in $\R^3$ we simulated $F_n$ for $n=10^2,10^3,10^4$ (between $3000$ and $500$ samples). The ratio $n\Var F_n/\E F_n$ was between $0.33$ and $0.87$, and the skewness between $0.10$ and $0.29$. This is only a plausibility check. We also tested Corollary~\ref{sum}: for greedy nets of caps cut off by facets of random hulls, with $s$ from $\frac1{50}$ to $\frac1{3200}$, the row sums $\frac1s\sum_j|A_i\cap A_j|$ were between $2.8$ and $4.2$ on average and never above $6.1$, for a ball, a cone, a cube, a cylinder, and the intersection of two balls.
+
+In $\R^4$ we did the same for a circular cone, the product of a cone in $\R^3$ and a segment, and a cube, with $s=\frac1{50},\frac1{200},\frac1{800}$. The average row sums were between $3.8$ and $6.1$ and did not grow as $s$ decreased. This is consistent with Proposition~\ref{pairs}, but the greedy nets need not be complete and the range of $s$ is small. For $n=200$ and $n=2000$ (2500 and 500 samples) the skewness of $F_n$ was between $-0.03$ and $0.06$, with standard errors $0.05$ and $0.11$.
+
+We also tested the two main steps of Section~\ref{sec4}. For caps near the apex of a circular cone in $\R^4$ (up to $14000$ caps, exact overlaps), the largest number of partners with overlap $s/\lambda$ grew like $\lambda$, and the average number like $\lambda^{1/2}$, for $\lambda$ up to about $2^{17}$. For the counting bounds (i) and (ii) in the proof of Lemma~\ref{round} we computed the constants for seven bodies in $\R^3$ and $\lambda=50,200,800,1600$. They were at most $57$ and $29$ and showed no steady growth.
+
+\section*{Disclosure}
+The proof, the simulation and the text were produced by an AI system (Claude, Anthropic) at the author's request. Two auxiliary steps have been checked in the Lean~4 proof assistant: the main case of the second statement of Lemma~\ref{empty}, and the volume identity of Lemma~\ref{pieces} under the assumption that the segments from $z$ to the points of $Y$ meet $\conv\{b_1,\dots,b_d\}$, which is proved in the text. The other parts, in particular Proposition~\ref{pairs} and the theorems, have not been formalised, and nothing here has been refereed. [Author: state here what you checked yourself.]
+
+\begin{thebibliography}{99}\small
+\bibitem{Bsur} I.~B\'ar\'any, \emph{Random polytopes, convex bodies, and approximation}, in: Stochastic Geometry, Lecture Notes in Math. 1892, Springer, 2007, 77--118.
+\bibitem{BL} I.~B\'ar\'any, D.~G.~Larman, \emph{Convex bodies, economic cap coverings, random polytopes}, Mathematika 35 (1988), 274--291.
+\bibitem{BRv} I.~B\'ar\'any, M.~Reitzner, \emph{On the variance of random polytopes}, Adv. Math. 225 (2010), 1986--2001.
+\bibitem{BRp} I.~B\'ar\'any, M.~Reitzner, \emph{Poisson polytopes}, Ann. Probab. 38 (2010), 1507--1531, \href{https://arxiv.org/abs/1010.3582}{arXiv:1010.3582}.
+\bibitem{Gr} H.~Groemer, \emph{On the mean value of the volume of a random polytope in a convex set}, Arch. Math. 25 (1974), 86--90.
+\bibitem{LPS} G.~Last, G.~Peccati, M.~Schulte, \emph{Normal approximation on Poisson spaces: Mehler's formula, second order Poincar\'e inequalities and stabilization}, Probab. Theory Related Fields 165 (2016), 667--723.
+\bibitem{MP} V.~D.~Milman, A.~Pajor, \emph{Entropy and asymptotic geometry of non-symmetric convex bodies}, Adv. Math. 152 (2000), 314--335.
+\bibitem{P1} J.~Pardon, \emph{Central limit theorems for random polygons in an arbitrary convex set}, Ann. Probab. 39 (2011), 881--903.
+\bibitem{P2} J.~Pardon, \emph{Central limit theorems for uniform model random polygons}, J. Theoret. Probab. 25 (2012), 823--833.
+\bibitem{Rei} M.~Reitzner, \emph{Central limit theorems for random polytopes}, Probab. Theory Related Fields 133 (2005), 483--507.
+\bibitem{Th} C.~Th\"ale, \emph{Uniform Berry--Esseen bounds for random polygons}, \href{https://arxiv.org/abs/2612.00369}{arXiv:2612.00369}.
+\bibitem{Vu} V.~Vu, \emph{Central limit theorems for random polytopes in a smooth convex set}, Adv. Math. 207 (2006), 221--243.
+\bibitem{Vuweb} V.~Vu, \emph{Random combinatorial structures}, web page, Yale University, \url{https://campuspress.yale.edu/vanvu/research/probabilistic-combinatorics/random-combinatorial-structures/}.
+\end{thebibliography}
+\end{document}

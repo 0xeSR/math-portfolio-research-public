@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Pp}{\mathbb{P}}
+\title{The limiting cut density of a random double-occurrence necklace}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform open necklace with two beads of each of $t$ types, let $X_t$
+be the minimum number of cuts needed to give one bead of each type to each
+of two recipients. We prove that $X_t/t$ converges in probability to a
+deterministic constant and that its expectation converges to the same constant.
+This answers the explicit limit-existence question in Section 4 of Noga
+Alon's \emph{Fair Partitions} (2022). The value of the constant is not
+identified. The proof uses a deterministic-path background, a finite
+zero-temperature concavity identity, a matching interpolation, and
+transposition concentration. The argument is formalized on the actual
+finite uniform space of balanced words in Lean 4.
+\end{abstract}
+\begin{theorem}\label{main}
+There exists $\ell\in\R$ such that
+\[
+\lim_{t\to\infty}\E[X_t]/t=\ell,\qquad
+\lim_{t\to\infty}\Pp\{|X_t/t-\ell|\ge\varepsilon\}=0
+\quad(\varepsilon>0).
+\]
+\end{theorem}
+The existence assertion in Alon \cite{alon} is distinct from the problem
+of computing the limit. The latter is not claimed here.
+\section{The finite ground state}
+Write $V=[2t]$, and let $P$ be the open path on $V$ with edges between
+consecutive positions. Uniformly pairing the positions gives a uniform
+perfect matching $M$: a balanced word gives one matching, and each matching
+has exactly $t!$ equally numerous labelings. We may orient each matching edge
+independently; every perfect matching has $2^t$ oriented representatives.
+For a spin assignment $s:V\to\{0,1\}$ write $C_H(s)$ for the number of
+edges of $H$ joining opposite spins. Fairness means $C_M(s)=t$.
+The runs of constant spin identify contiguous intervals, so
+$X_t=\min\{C_P(s):C_M(s)=t\}$.
+For any partial matching, set
+\[
+ f_P(M)=\max_s\{3 C_M(s)-C_P(s)\}.
+\]
+Every maximizer cuts all matching edges if the base $P$ has maximum
+degree two: otherwise flipping one endpoint of an uncut matching edge
+gains three units while changing the path cost by at most two, and does not
+change any other matching edge. Thus for full matchings
+$f_P(M)=3t-X_t$. Adding one fresh matching edge increases $f_P$ by a number
+in $[0,3]$.
+\section{An exact concavity identity}
+Fix a base and a partial matching. Write $H(s)=3C_M(s)-C_P(s)$,
+$h=\max_s H(s)$ and $d(s)=h-H(s)\in\mathbb{Z}_{\ge0}$. For any $i,j$,
+including $i=j$, let
+\[
+ D_{ij}=\max_s(H(s)+3\mathbf1_{s_i\ne s_j})-h.
+\]
+Then
+\[
+ D_{ij}=3-\sum_{r=0}^2\mathbf1\{s_i=s_j\text{ for every }s\text{ with }d(s)\le r\}.
+\]
+Indeed, if the smallest gap of an assignment with $s_i\ne s_j$ is
+$d$, the increment is $\max(0,3-d)$, including the convention for the
+empty set. The equality follows by counting the three integer thresholds.
+Each indicator matrix is the Gram matrix of one-hot vectors representing
+equivalence classes of the spin profiles on the indicated near-optimal
+assignments. Consequently for real $z$ with $\sum_i z_i=0$,
+$\sum_{i,j}z_i z_jD_{ij}\le0$ (the constant term cancels). In particular,
+for probability vectors $p,q$,
+\begin{equation}\label{cnd}
+ \tfrac12(p^TDp+q^TDq)\le p^TDq.
+\end{equation}
+The diagonal entries vanish. This is the finite concavity property
+underlying the matching interpolation; compare Salez \cite{salez}, whose
+configuration-model interpolation motivates our deterministic-base variant.
+\section{Profile averages and interpolation}
+Split $V$ into consecutive blocks $A,B$ of sizes $2m,2n$; remove the one
+path edge between blocks. For this fixed split path $P_0$, let $F(a,b,c)$
+denote the uniform average of $f_{P_0}$ over oriented partial matchings
+with $a$ edges inside $A$, $b$ inside $B$, and $c$ crossing. Feasibility is
+exactly $2a+c\le2m$, $2b+c\le2n$.
+A uniform matching followed by a uniform fresh edge of a prescribed type
+produces the uniform augmented profile. This follows by double counting:
+the numbers of possible new oriented edges, respectively,
+$u(u-1),v(v-1),2uv$ for $u=2m-2a-c$ and $v=2n-2b-c$, are constant
+on the source profile; the number of removable edges of the selected type
+is constant on the target profile. Thus each coordinate step increases
+$F$ by at most three. With $x,y$ feasible triples and $x\wedge y$ their
+coordinatewise minimum, we have
+\begin{equation}\label{lip}
+ F(y)-F(x)\le3\sum_{i=1}^3(y_i-\min(x_i,y_i)).
+\end{equation}
+For each matching, apply \eqref{cnd} to the uniform probabilities on the
+free vertices in each block. Sampling two distinct free vertices in one
+block rescales its quadratic average by $u/(u-1)$ or $v/(v-1)$ because
+$D_{ii}=0$. Since $0\le D_{ij}\le3$, if $u,v\ge\delta+1$,
+\begin{equation}\label{loc}
+ \frac{F(a+1,b,c)+F(a,b+1,c)}2
+ \le F(a,b,c+1)+3/\delta.
+\end{equation}
+Here all profiles exist, and averaging the pointwise inequality is justified
+by the exact extension law above.
+\begin{lemma}\label{interp}
+For every $g\le\min(m,n)$ and integer $\delta\ge2$,
+\[
+ F(m,n,0)-F(m-g,n-g,2g)
+ \le6\delta+2g\left(3/\delta+12g/\delta^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Write $Q=F(m,n,0)$. For $g<\delta$, inequality \eqref{lip}
+bounds the difference by $6g$. Otherwise put $T=2g-2\delta$ and, for
+$k,l\ge0$, define $G(k,l)=F(m-g+k,n-g+l,T-k-l)$ on feasible states
+of the grid $k+l\le T$, putting $G=Q$ outside the feasible states.
+At all grid points, $Q-G\le6g$ by \eqref{lip}: the two positive
+within-block deficits are at most $g$ each. At $k+l=T$ the deficits
+sum to $2\delta$ on feasible states, giving $Q-G\le6\delta$.
+For $k+l<T$, $|k-l|<\delta$, apply \eqref{loc} to the base with one
+fewer cross edge. Its free counts are $2\delta+1+l-k$ and
+$2\delta+1+k-l$, at least $\delta+1$; the current and both child
+profiles are feasible. Hence
+$(G(k+1,l)+G(k,l+1))/2\le G(k,l)+3/\delta$.
+Take $C=6\delta$, $K=12g/\delta^2$, $\eta=3/\delta$.
+Backward induction on $r=T-k-l$ gives
+\[
+ Q-G(k,l)\le C+K(k-l)^2+r(\eta+K).
+\]
+On the terminal and exterior boundaries this follows from the bounds above
+(the exterior term $K(k-l)^2\ge12g$). Otherwise average the two child
+bounds and use $( (k-l+1)^2+(k-l-1)^2)/2=(k-l)^2+1$ and the local inequality.
+At $(0,0)$ the bound is $C+T(\eta+K)$. Monotonicity means restoring the
+removed $2\delta$ cross edges can only increase the mean. Since $T\le2g$,
+the lemma follows.
+\end{proof}
+Set $N=m+n\ge1$, $p=N^{3/4}$ and $\delta=\max(2,\lceil p\rceil)$.
+Then $p\le\delta\le2p$, $g/\delta\le N^{1/4}\le p$ and
+$(g/\delta)^2\le N^{1/2}\le p$. Lemma \ref{interp} is at most $42p$.
+Every full matching has an even cross count $2g$ by parity of block sizes,
+and conditional on this count is uniform on its profile. The zero-cross
+profile is exactly a product of independent full matchings on the two
+blocks; the maximum energy is additive on the split path.
+Averaging Lemma \ref{interp} and restoring the single path edge (whose
+cost changes any maximum by at most one) therefore shows that if
+$a_t=\E[f_P(M)]$,
+\begin{equation}\label{super}
+ a_m+a_n\le a_{m+n}+43(m+n)^{3/4}\quad(m,n\ge1).
+\end{equation}
+Also $0\le a_t\le3t$: the all-equal assignment gives zero and the matching
+reward is at most $3t$.
+\section{The limit and concentration}
+Here is a convenient deterministic form of the approximate superadditive
+argument. For a real sequence with $|a_t|\le Bt$ and error
+$C(m+n)^{3/4}$ as in \eqref{super}, let
+$d=(2/3)^{-1/4}>1$, $D=C/(d-1)$ and $b_t=a_t-Dt^{3/4}$.
+When both $m,n$ are between $(m+n)/3$ and $2(m+n)/3$, we have
+$m^{3/4}+n^{3/4}\ge d(m+n)^{3/4}$ by
+$m^{3/4}=m\,m^{-1/4}$ and the two upper bounds. Consequently
+$b_{m+n}\ge b_m+b_n$ for these balanced pairs.
+For each fixed $k\ge1$, split the number of blocks $q\ge2$ into its floor
+and ceiling halves, and induct to get $b_{qk}\ge q b_k$.
+Write $t=qk+r$, $0\le r<k$; apply the original approximate inequality
+once if $r>0$. The linear bound and the sublinear error imply
+$\liminf a_t/t\ge b_k/k=a_k/k-Dk^{-1/4}$. Taking $k$ arbitrarily large
+along the limsup proves convergence. In view of the exact ground state,
+$\E[X_t]/t=3-a_t/t$ has a limit $\ell$.
+ 
+To obtain probabilistic convergence, realize the matching by relabeling a
+fixed perfect matching with a uniform permutation $\sigma$ of its $2t$
+vertices. All matchings are equiprobable, since the action is transitive
+and all fibers have the same cardinality. A transposition of vertices
+changes the ground-state score by at most four: swap the spins at those
+vertices in a maximizing assignment to preserve the matching reward;
+only path edges incident to either vertex change cost, at most four.
+Apply the argument in both directions.
+ 
+For clarity, the finite permutation variance bound used here follows
+by conditioning on a uniform permutation's successively exposed images.
+At a given step, two possible values of the next image are interchanged
+by a transposition that fixes the exposed images. This bijects the
+conditional uniform completions. If the function changes by at most $K$
+under a left transposition, the possible conditional means at one step
+lie in an interval of length $K$. The conditional variance of a martingale
+increment is thus at most $K^2$, and the variance of the final function is
+at most $2tK^2$ by martingale orthogonality. The slightly looser bound
+used in the Lean replay is $2(2t)K^2$, obtained by recursive star
+averaging and the finite Poincar\'e inequality. In particular with $K=4$
+the verified bound is $\operatorname{Var}(X_t)\le64t$.
+Finite Chebyshev gives
+$\Pp\{|X_t/t-\E[X_t]/t|\ge\varepsilon\}\le64/(t\varepsilon^2)$.
+Combining this with the expectation limit proves Theorem \ref{main}.
+ 
+The uniform balanced-word experiment is exactly this law. More explicitly,
+distinguish the two copies of each label. There is a bijection between
+all permutations of the positions and placements of the distinguished
+copies; forgetting copy bits is onto the balanced label words and each
+word has $2^t$ preimages. For every such word, the ground-state
+minimization is precisely its fair interval-cut minimum. The formal
+endpoint uses this balanced-word subtype directly, not an approximate
+random graph model or a conditional implication.
+\section*{Scope and reproducibility}
+The explicit existence question in Section 4 of \cite{alon} is answered
+affirmatively. No numerical evaluation of $\ell$, algorithm for computing
+an optimal solution on a worst-case word, or complexity-class separation
+is claimed. The original problem is also known as the binary paint-shop
+problem. The earlier bound results \cite{neck,paint} do not identify the
+limit; this result is complementary to their work. The finite
+interpolation is inspired by \cite{salez}. The accompanying Lean source
+contains the full uniform-word statement
+\texttt{NecklaceLimit.alon\_fair\_partitions\_limit} and the exact
+optimization semantics \texttt{NecklaceLimit.exact\_wordCuts}.
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, \emph{Fair Partitions}, 2022, Section 4,
+p.\ 16 (second bullet). \url{https://web.math.princeton.edu/~nalon/PDFS/fair1.pdf}.
+\bibitem{neck} N. Alon, D. Elboim, J. Pach and G. Tardos,
+Random Necklaces Require Fewer Cuts, SIAM J. Discrete Math. (2024),
+\href{https://doi.org/10.1137/22M1506699}{doi:10.1137/22M1506699}.
+\bibitem{salez} J. Salez, The interpolation method for random graphs with
+prescribed degrees, Combin. Probab. Comput. (2016),
+\href{https://arxiv.org/abs/1404.6647}{arXiv:1404.6647}.
+\bibitem{paint} Beyond Quantum Advantage: Improved Classical Algorithms
+for the Binary Paint Shop Problem, \href{https://arxiv.org/html/2604.00607v3}{arXiv:2604.00607v3},
+19 August 2026.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

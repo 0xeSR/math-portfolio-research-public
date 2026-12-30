@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\title{A Counterexample to Compact-Extremum Comparison for the Normalized Infinity Laplacian}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A Counterexample to Compact-Extremum Comparison for the Normalized Infinity Laplacian}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct twice continuously differentiable functions on the closed planar unit disk, with a Lipschitz sign-changing right-hand side, that satisfy the normalized infinity-Laplacian sub- and supersolution inequalities and are strictly ordered on the boundary but not in the interior. The subsolution has no strict local maximum even under the stronger compact-set interpretation. This provides a negative answer to Conjecture 7.2 of Armstrong and Smart. The construction uses a logarithmic spiral phase and a positive periodic eigenfunction of the linearized operator; a flux transformation removes derivatives of the phase coefficient, allowing a finite exact rational enclosure of a two-by-two monodromy and its smoothing. The proof is analytic apart from the explicitly reproduced finite rational interval calculation. Exact algebraic formal verification accompanies the written argument; the full real ODE and viscosity realization is not an end-to-end Lean theorem.
+\end{abstract}
+
+\section{The comparison question}
+For a $C^2$ test function $\varphi$ at a noncritical point the normalized infinity Laplacian is
+\[
+ \Delta_\infty\varphi=\frac{D\varphi^T D^2\varphi D\varphi}{|D\varphi|^2}.
+\]
+At a critical point the subsolution test uses the largest Hessian eigenvalue, and the supersolution test uses the smallest. These are the conventions of Armstrong and Smart \cite{AS}. Their Conjecture 7.2 asks whether the comparison principle for a common continuous source holds provided that one function has no strict local maximum or the other has no strict local minimum. In view of their finite-difference compact-set definition, we impose the stronger condition: there is no nonempty compact set inside the domain whose maximum exceeds every value of the function in a sufficiently small exterior neighborhood. Our example has no interior local maxima at noncritical points and a strict minimum at the only critical point. The source changes sign, so the separate one-sign uniqueness question (Open Problem 7.1) is not addressed.
+
+The earlier nonuniqueness constructions for sources of both signs \cite{PSSW} motivate this question but are not used in the proof below.
+
+\section{A counterexample to compact-extremum comparison}
+
+We give a construction in the unit disk that violates the stronger compact-extremum version of Conjecture~7.2. The construction uses a rigorous finite rational interval calculation for a two-by-two matrix monodromy; it does not depend on an angular-grid eigenvector or a numerical solution of a differential equation.
+
+\begin{theorem}[Compact-extremum counterexample]\label{spiralmain}
+There exist $u,v\in C^2(\overline D)$, where $D$ is the open unit disk in $\mathbb R^2$, and $f$ Lipschitz on $\overline D$ such that
+\[
+ -\Delta_\infty u\le f\le-\Delta_\infty v\quad\text{in }D,
+ \qquad u<v\quad\text{on }\partial D,
+ \qquad u(0)>v(0).
+\]
+Moreover $u$ has no strict compact local maximum in $D$, and $f$ takes both signs. In particular this disproves the stronger compact-set interpretation of Armstrong--Smart's Conjecture~7.2, even for $C^2$ sub- and supersolutions.
+\end{theorem}
+
+\begin{proof}
+We use polar coordinates $(r,\vartheta)$ and the phase $s=\vartheta-c\log r$, taken modulo $2\pi$. The parameters will be $c=4$, $k=3$, $m=7/2$, and $S=1+c^2=17$. Let $h$ be a smooth real periodic function of phase, $a=e^h$, and let $q$ be a smooth strictly positive periodic function. The functions of interest before adding constants are
+\[
+ u(r,\vartheta)=r^k a(s),\qquad w(r,\vartheta)=r^m q(s).
+\]
+We will select $h,q$ so that the directional linearization of the normalized infinity Laplacian at $u$ in the direction $w$ is strictly negative at every nonzero point, with a uniform phase margin after rescaling.
+
+\paragraph{The exact scalar identity.}
+Put $p=h'$, $z=q'/q$, and $x=Sp/k-c$. Primes below mean differentiation with respect to phase. In the orthonormal polar basis, the gradient and Hessian of $u$ are $r^{k-1}a U$ and $r^{k-2}a H$, where
+\[
+ U=(k-cp,p),\quad
+ H=\begin{pmatrix}
+ k(k-1)-c(2k-1)p+c^2(p^2+p') &(k-1)p-c(p^2+p')\\
+ (k-1)p-c(p^2+p') &k-cp+p^2+p'
+ \end{pmatrix}.
+\]
+For $w$, the corresponding vector $V$ and matrix $J$ have the same formulas with $(k,p,p')$ replaced by $(m,z,z')$ and are multiplied by $r^{m-1}q$ and $r^{m-2}q$, respectively. These formulas follow by differentiating $s_r=-c/r$, $s_\vartheta=1$, with the usual polar Hessian terms.
+
+Write $\xi=U/|U|$. Differentiating $P^TAP/|P|^2$ in the direction $(V,J)$ gives
+\[
+ \mathcal{R}[q]
+ =\xi^TJ\xi+\frac{2}{|U|} V^T(I-\xi\xi^T)H\xi,
+\]
+where the actual linearization is $r^{m-2}q\mathcal{R}[q]$. The common positive factor $a$ cancels. Introduce
+\[
+ A(x)=\frac{Sx^2}{1+x^2},\qquad
+ B(x)=c+\frac{2mx(1-cx)}{1+x^2},\qquad
+ C(x)=\frac{m^2(1-cx)^2}{S(1+x^2)}.
+\]
+Then the exact identity is
+\begin{equation}\label{spiralriccati}
+ \begin{aligned}
+ \mathcal{R}[q]&=A z'+A_x x'(z-\beta p)+A z^2+Bz+C-m\\
+ &=A z'+A_x x'(z-\beta p)+c z-m+
+ \frac{(Sxz+m(1-cx))^2}{S(1+x^2)}, \quad \beta=m/k.
+ \end{aligned}
+\end{equation}
+
+For completeness, rotate the polar frame to the orthonormal basis $(1,c)/\sqrt S,(-c,1)/\sqrt S$. In this basis $U=(k/\sqrt S)(1,x)$ and
+\[
+ H=\frac{k}{S}\begin{pmatrix}
+ k-1-cx &c+(k-1)x\\
+ c+(k-1)x &1+cx+kx^2
+ \end{pmatrix}+S p'\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+The matrix $J$ has this same expression with $k,x,p'$ replaced by $m,y,z'$, where $y=Sz/m-c$. For the perpendicular unit vector $\nu=(-x,1)/\sqrt{1+x^2}$, multiplication yields
+\[
+ \nu^TH\xi=p+\frac{Sxp'}{1+x^2},
+ \qquad
+ \frac{V^T\nu}{|U|}=\frac{S(z-\beta p)}{k(1+x^2)}.
+\]
+The $z'$ term in $\xi^TJ\xi$ is $A z'$, and its $p'$-independent part together with the product of the first terms in the last display is $A z^2+Bz+C-m$ by expanding the displayed matrices. The remaining $p'$ term is $2S^2xp'(z-\beta p)/(k(1+x^2)^2)=A_x x'(z-\beta p)$, proving \eqref{spiralriccati}.
+
+\paragraph{Removing derivatives of the phase coefficient.}
+We will keep $-100\le x\le-1/10$ so $A>0$. Set
+\[
+ z_*(x)=\frac{m}{S}\left(c+\frac{(1+x^2)\arctan x-x}{x^2}\right).
+\]
+Direct differentiation gives
+\[
+ A z_*=m\left(\frac{cx^2}{1+x^2}+\arctan x-\frac{x}{1+x^2}\right),
+ \qquad \frac{d}{dx}(A z_*)=\frac{m(c+x)}S A_x=\beta p A_x.
+\]
+Consequently
+\[
+ A z'+A_x x'(z-\beta p)=\bigl(A(z-z_*)\bigr)'.
+\]
+Let $j=A(q'-z_*q)$. The equation $\mathcal{R}[q]=-\lambda$, equivalent on $q>0$ to the desired linearized eigenvalue equation, becomes the two-by-two linear system
+\begin{equation}\label{spiralsystem}
+ \frac d{ds}\binom qj=M(x,\lambda)\binom qj,
+ \qquad
+ M(x,\lambda)=
+ \begin{pmatrix}
+ z_* & A^{-1}\\
+ m-\lambda-C-(B+A z_*)z_* &-(B+A z_*)/A
+ \end{pmatrix}.
+\end{equation}
+Indeed $q'=z_*q+j/A$ by definition, and differentiating $j/q=A(z-z_*)$ in \eqref{spiralriccati} cancels the term $A z^2$ against $(j/q)z$, leaving the second row of \eqref{spiralsystem}. In particular $M$ depends on $x$ but not on its phase derivative.
+
+\paragraph{A finite exact monodromy calculation.}
+First use the discontinuous periodic coefficient $x=x_1=-1/10$ on $[0,t_1)$ and $x=x_2=-100$ on $[t_1,2\pi)$, where
+\[
+ t_2=2\pi\frac{-c-x_1}{x_2-x_1},\qquad t_1=2\pi-t_2.
+\]
+Both lengths are positive and the phase average of $x$ is exactly $-c$. This discontinuous coefficient is used only to compute a limit of the linear system \eqref{spiralsystem}; it is not used to define the eventual PDE functions. Write
+\[
+ T_i(\lambda)=\exp(t_i M(x_i,\lambda)),\quad
+ P(\lambda)=T_2(\lambda)T_1(\lambda),\quad
+ H_0(\lambda)=\operatorname{tr}P(\lambda)-1-\det P(\lambda).
+\]
+The accompanying rational certificate \texttt{exact\_monodromy\_lipschitz.py} proves the following strict enclosures:
+\[
+ H_0(2)>6/100,\qquad H_0(21/10)<-3/100,
+\]
+and, uniformly for $2\le\lambda\le21/10$,
+\begin{equation}\label{monodromypositivity}
+ P_{12}(\lambda)>1/3,
+ \qquad
+ \left[T_1(\lambda)\binom{1}{(1-P_{11}(\lambda))/P_{12}(\lambda)}\right]_1>4/5.
+\end{equation}
+Here subscripts are one-based. On this full parameter interval the first constant matrix has strictly positive quadratic discriminant (two distinct real eigenvalues), while the second has a pair of nonreal eigenvalues with imaginary magnitude $\omega$ satisfying $0<\omega t_2<1/10$.
+
+We specify the certificate arithmetic to make the quantitative input reproducible. All endpoints are rational with outward rounding to the dyadic mesh $2^{-112}$ after each ordinary interval operation. The two arctangents and $\pi$ are bounded using the alternating arctangent series and Machin's identity; for the second arctangent use $\arctan(-100)=-\pi/2+\arctan(1/100)$. Square roots use integer square-root bounds on the dyadic grid. Exponentials of magnitude at most two are enclosed by the degree-50 positive exponential series with twice its first omitted term as upper error (negative inputs use reciprocals); exponents at most $-100$ use $0<e^t<2^{-100}$. The first constant-matrix exponential is evaluated through the two real spectral projectors, and the second by the identity
+\[
+ e^{tM}=e^{t\operatorname{tr}(M)/2}
+ \left(\cos(\omega t)I+
+ \frac{\sin(\omega t)}\omega(M-\operatorname{tr}(M)I/2)\right).
+\]
+The sine and cosine cases use alternating Taylor enclosures on $[0,1]$. The determinant of the monodromy is evaluated as $\exp(t_1\operatorname{tr}M_1+t_2\operatorname{tr}M_2)$. The assertions \eqref{monodromypositivity} and the discriminant conditions are verified on a covering of 200 rational intervals of length $1/2000$ in the spectral parameter; no phase discretization or floating-point estimate is used in any assertion. The certificate is a finite exact-arithmetic check of the displayed analytic formulas.
+
+For each $\lambda$ in the bracket, take initial vector $(1,(1-P_{11})/P_{12})^T$. The corresponding limiting solution of the two-piece linear system has $q(0)=q(2\pi)=1$ and $q(t_1)>4/5$. On the first piece the first component is a linear combination of two real exponentials, hence has at most one zero, and any zero is simple unless the function is identically zero. On the second piece it is an exponential times $a_0\cos(\omega t)+b_0\sin(\omega t)$ for some real $a_0,b_0$, so has at most one zero on the interval of length $t_2$ since $\omega t_2<\pi$. Positivity at both endpoints of each piece therefore implies positivity throughout. The dependence on $\lambda$ and phase is continuous on the compact bracket times the phase interval (the state is continuous at the joining point), so this entire family of first components has a common strictly positive minimum.
+
+\paragraph{Smoothing and the actual periodic eigenfunction.}
+Choose smooth periodic mollifications $x_\rho$ of the two-piece phase coefficient, with a nonnegative periodic smoothing kernel of integral one supported in a shrinking phase neighborhood. They retain the bounds $-100\le x_\rho\le-1/10$ and the phase average $-c$, and converge in $L^1$ to the two-piece coefficient. Since $M(x,\lambda)$ is continuous on this compact negative $x$ interval times the spectral bracket, the coefficient matrices converge in $L^1$ in phase, uniformly in $\lambda$, and are uniformly bounded. The integral equation for a fundamental solution and Gronwall's inequality show uniform convergence of fundamental matrices on the whole phase interval, also uniformly in $\lambda$. Thus the smoothed monodromy $P_\rho$ has the same strict endpoint signs of $H_{0,\rho}=\operatorname{tr}P_\rho-1-\det P_\rho$ and a uniformly positive $(1,2)$ entry for sufficiently small $\rho$.
+
+By the intermediate value theorem choose $\lambda_\rho\in(2,21/10)$ with $H_{0,\rho}(\lambda_\rho)=0$. Since $\det(P_\rho-I)=0$ and its first row is nonzero, the initial vector
+\[
+ (q(0),j(0))^T=
+ (1,(1-(P_\rho)_{11})/(P_\rho)_{12})^T
+\]
+satisfies both rows of $(P_\rho-I)(q(0),j(0))^T=0$. The smoothed state is therefore periodic by uniqueness of the linear ODE. Uniform convergence to the positive family established above gives $q>0$ throughout for sufficiently small $\rho$. Freeze such a smoothing. Define $h$ by its derivative $p=k(c+x_\rho)/S$, which has mean zero, so $h$ is smooth periodic. The resulting $h,q$ are smooth, $a=e^h>0$, and \eqref{spiralsystem} implies \eqref{spiralriccati} with $\mathcal{R}[q]=-\lambda_\rho<-2$.
+
+\paragraph{From the strict linearized inequality to the nonlinear counterexample.}
+Define $u,w$ as above for $r>0$ and set $u(0)=w(0)=0$. Their derivatives of orders $j=0,1,2$ are bounded by constants times $r^{k-j}$ and $r^{m-j}$, respectively, so both extend $C^2$ across the origin with gradient and Hessian zero there. The gradient of $u$ is nonzero elsewhere, since
+\[
+ |U|^2=(k-cp)^2+p^2\ge k^2/S>0,
+\]
+and $a$ has a positive minimum. For a small positive scalar $\epsilon$, set $v=u-b+\epsilon w$ with $b=\epsilon\min q/2>0$. Its gradient is nonzero at all nonzero points for sufficiently small $\epsilon$, uniformly for $r\le1$, since $m>k$ and $q,V$ are bounded. After factoring out $r^{k-1}$ and $r^{k-2}$, the nonlinear operator on $u+\epsilon w$ has the form
+\[
+ r^{k-2}
+ \frac{(aU+\tau qV)^T(aH+\tau qJ)(aU+\tau qV)}
+ {|aU+\tau qV|^2},
+ \qquad \tau=\epsilon r^{m-k}.
+\]
+This is smooth in the perturbation parameter around zero, with denominator bounded away from zero and uniform second derivative on the compact phase interval for small $\tau$. Taylor's theorem and the strict linearized identity therefore give
+\[
+ \Delta_\infty v-\Delta_\infty u
+ =\epsilon r^{m-2}\left[-\lambda_\rho q(s)+O(\epsilon r^{m-k})\right]<0
+\]
+at all $0<r\le1$ for sufficiently small $\epsilon$, because $q$ is uniformly positive. Set $f=-\Delta_\infty u$ away from the origin and $f(0)=0$. The Hessian estimate gives continuity of $f$ at zero. Since $k=3$, $f(r,\vartheta)$ is $r$ times a smooth periodic function of the spiral phase. Both radial and unit angular derivatives are bounded uniformly on the punctured disk. Integrating along line segments in the disk (splitting at the origin when necessary, using continuity) proves the Lipschitz bound. It also takes both signs. The rotated Hessian formula gives
+\[
+ \frac{\Delta_\infty u}{r^{k-2}a}
+ =\frac{k}{S}(cx+kx^2+k-1)+\frac{kx' x^2}{1+x^2}.
+\]
+On the interior of the first constant plateau, which survives sufficiently narrow smoothing, $x=-1/10$ and $x'=0$, so this quantity is positive. In the downward transition from $-1/10$ to $-100$, the coefficient crosses the interval $[-10,-1]$ within a phase interval shrinking to zero. The mean-value theorem gives a point with $x$ in this interval and $x'$ arbitrarily negative as the smoothing width tends to zero. The first term is bounded on this interval and $x^2/(1+x^2)\ge1/2$, so the quantity is negative there for sufficiently small smoothing. All preceding strict estimates survive taking the smoothing sufficiently small. Consequently $f$ changes sign. At noncritical points the classical inequalities imply the viscosity ones by ordering the Hessian of a touching test. At the origin both functions have zero gradient and Hessian, so the upper-test maximum-eigenvalue condition and lower-test minimum-eigenvalue condition likewise follow from touching Hessian order with $f(0)=0$.
+
+On $\partial D$, $u-v=b-\epsilon q(s)\le-b<0$, whereas $u(0)-v(0)=b>0$. Finally $u(0)=0$ and $u>0$ away from zero, so the origin is a strict minimum. At every other point its gradient is nonzero. If a compact nonempty interior set $F$ were a strict compact maximum set, a point attaining $\max_Fu$ would either be nonzero, hence possess arbitrarily nearby points of strictly larger value necessarily outside $F$, or $F$ would consist only of the origin, again contradicted by nearby larger values. Therefore no such set exists. This proves the theorem.
+\end{proof}
+
+The finite certificate and the preceding analytic deductions provide a written proof of the counterexample. The transcendental interval calculation is performed by exact rational arithmetic; a complete Lean formalization of the ODE, smoothing, and real viscosity arguments is not asserted.
+
+
+\section{Reproducibility and scope}
+The companion \path{exact_monodromy_lipschitz.py} checks all finite interval inequalities from the exact rational parameters in the proof, using the Python standard library only. Independent execution reproduces the two endpoint sign inequalities, positive intermediate value and positive monodromy entry, and complex-arc angle bound. The supporting Lean 4.33 modules \path{SpiralJet.lean}, \path{SpiralCompact.lean}, \path{SpiralCertificate.lean} and \path{SpiralIntervalIdentity.lean} check exact rational polar jet algebra, the finite directional difference quotient and first variation, the compact coefficient identity, positivity of the certificate denominator, and the implication from a negative certified numerator to the negative linearized margin. \path{SpiralUniversalField.lean} independently proves the principal cross-multiplied identity over an arbitrary abstract field; \path{SpiralScaling.lean} and \path{SpiralFiniteStep.lean} check angular scaling and conditional finite nonlinear comparison using an explicit remainder bound. These algebraic identities passed strict compilation and independent kernel replay. They do not formalize the real ODE, mollification or interval loop itself. The written analytic ingredients include polar differentiation, the compact-set maximum argument, standard linear-ODE stability under mollification, Taylor expansion and ordinary viscosity testing. The full analytic realization and historical publication priority remain independently unconfirmed by external specialists. The theorem concerns Conjecture 7.2, not uniqueness for one-sign source or every signed-source equation.
+
+\paragraph{AI assistance.} I relied on AI to develop and check the mathematical arguments, explore alternative constructions, formalize algebraic identities, and prepare the manuscript. I directed the research and take responsibility for the claims stated here.
+\begin{thebibliography}{9}
+\bibitem{AS} S. N. Armstrong and C. K. Smart, \emph{A finite difference approach to the infinity Laplace equation and tug-of-war games}, Trans. Amer. Math. Soc. 364 (2012), 595--636; \href{https://arxiv.org/abs/0906.2871}{arXiv:0906.2871}, Conjecture 7.2 and Definition 2.6.
+\bibitem{PSSW} Y. Peres, O. Schramm, S. Sheffield, and D. B. Wilson, \emph{Tug-of-war and the infinity Laplacian}, J. Amer. Math. Soc. 22 (2009), 167--210; \href{https://arxiv.org/abs/math/0605002}{arXiv:math/0605002}.
+\end{thebibliography}
+\end{document}

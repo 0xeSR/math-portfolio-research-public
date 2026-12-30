@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Certified Random-Walk Truncations for the Feldman--Smart Hamiltonian}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Hamiltonian of Feldman and Smart's lattice free-boundary problem is expressed by a restricted logarithmic Fourier sum. We give a direct probabilistic expression for this sum and a uniform explicit truncation error in random-walk time. For its inradius the return probability supports a sharper dimension-dependent error of order $N^{-d/2}$. The radius and underlying spanning-tree return series are consequences of prior formulas; the purpose here is a finite, explicit error certificate, not a new closed-form evaluation. The Fourier, probability and infinite-limit interpretations are written proofs.
+\end{abstract}
+
+\section{Problem and prior results}
+Let $d\ge2$ and let $S_k$ be the simple nearest-neighbor random walk on $\Z^d$ starting at zero, with each increment chosen independently and uniformly from $\{\pm e_j:1\le j\le d\}$. Put
+\[
+ \phi(\theta)=\frac1d\sum_{j=1}^d\cos\theta_j,\qquad
+ L(\theta)=\log(1-\phi(\theta)),\qquad
+ \widehat L(q)=\frac1{(2\pi)^d}\int_{[-\pi,\pi]^d}L(\theta)e^{-iq\cdot\theta}\,d\theta.
+\]
+Feldman and Smart \cite[Lemma 2.9 and Theorem 2.14]{FS} establish the sign and summability properties needed for their Hamiltonian,
+\[
+ H(p)^2=2d\,|p|^2
+       \exp\left(\sum_{q\in\Z^d,\ p\cdot q=0}\widehat L(q)\right),
+       \qquad p\ne0.
+ \tag{1}
+\]
+Their Remark 2.16 asks about explicit inradius formulas in dimensions above two. The identification of the inradius with a spanning-tree constant follows directly from their theorem. The corresponding return-count series for that constant is also established in the spanning-tree literature \cite[Section 3, simple-cubic lattice]{GR}; it is not claimed as a new formula here. We present the explicit finite truncation bounds and their elementary proofs.
+
+\section{Uniform directional error}
+
+\begin{theorem}\label{thm:direction}
+For any $p\in\R^d\setminus\{0\}$ and integer $N\ge1$,
+\[
+ -\sum_{q:\ p\cdot q=0}\widehat L(q)=
+ \sum_{k=1}^\infty\frac{\Prob(p\cdot S_k=0)}{k},
+ \quad
+ 0\le \sum_{k>N}\frac{\Prob(p\cdot S_k=0)}k
+       \le 2\sqrt{\frac{2d}{N}}.
+ \tag{2}
+\]
+In particular the finite expression
+\[
+ H_N(p)=\sqrt{2d}\,|p|
+       \exp\left(-\frac12\sum_{k=1}^N\frac{\Prob(p\cdot S_k=0)}k\right)
+\]
+satisfies
+\[
+ 0\le\log H_N(p)-\log H(p)\le\sqrt{\frac{2d}{N}}.
+ \tag{3}
+\]
+The error is independent of the arithmetic type of the nonzero direction $p$.
+\end{theorem}
+
+\begin{lemma}\label{lem:atom}
+For a sum of $n$ independent fair signs, every atom has probability at most $\sqrt{2/(n+1)}$.
+\end{lemma}
+\begin{proof}
+The probabilities are $2^{-n}\binom nj$ for $0\le j\le n$. The coefficient recurrence
+\[
+ (j+1)\binom{n}{j+1}=(n-j)\binom nj
+\]
+shows that the central coefficient is maximal. Put $a_m=2^{-2m}\binom{2m}m$. Then
+\[
+ a_{m+1}=\frac{2m+1}{2m+2}a_m,\qquad
+ (m+2)(2m+1)^2\le4(m+1)^3,
+\]
+the second inequality having difference $3m+2$ between the right and left sides. Induction from $a_0=1$ gives $a_m^2\le1/(m+1)$. The central atom at time $2m+1$ is $(2m+1)/(2m+2)$ times $a_m$, hence also at most $1/\sqrt{m+1}$. For either parity this yields the claimed bound. 
+\end{proof}
+
+\begin{lemma}\label{lem:projection}
+For every $k\ge1$ and every $p\ne0$,
+\[
+ \Prob(p\cdot S_k=0)\le\sqrt{\frac{2d}{k+1}}.
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Fix a coordinate $j$ with $p_j\ne0$. Represent each increment using an independent uniform coordinate choice and a fair sign. Condition on the choices of coordinates at all $k$ times and on the signs at times whose coordinate is not $j$. If $K$ of the choices are $j$, the remaining random part of $p\cdot S_k$ is $p_j$ times the sum of $K$ independent fair signs. The probability of any given atom is bounded by Lemma \ref{lem:atom}. Since $K$ has the binomial law with parameters $(k,1/d)$, Cauchy--Schwarz gives
+\[
+ \Prob(p\cdot S_k=0)^2\le 2\E\frac1{K+1}.
+\]
+For $a=1/d$, the elementary binomial identity is
+\[
+ \begin{aligned}
+ \E\frac1{K+1}
+ &=\sum_{r=0}^k\frac1{r+1}\binom{k}r a^r(1-a)^{k-r}\\
+ &=\frac1{(k+1)a}
+   \sum_{\ell=1}^{k+1}\binom{k+1}{\ell}a^\ell(1-a)^{k+1-\ell}\\
+ &=\frac{1-(1-a)^{k+1}}{(k+1)a}
+ \le\frac d{k+1}.
+ \end{aligned}
+\]
+This proves (4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:direction}]
+For $0<\rho<1$ the power series
+\[
+ -\log(1-\rho\phi(\theta))
+ =\sum_{k=1}^\infty\frac{\rho^k\phi(\theta)^k}k
+\]
+converges uniformly and absolutely in $\theta$. The Fourier coefficient of $\phi^k$ at $q$ is the probability $\Prob(S_k=q)$, by multiplication of the one-step characteristic functions. As $\rho\uparrow1$, $\log(1-\rho\phi)$ converges in $L^1$ to $L$. Indeed, where $\phi\le0$ the logarithm is bounded by $\log2$ in absolute value, and where $\phi>0$ the absolute value is bounded by $-\log(1-\phi)$. Near the unique torus point $\theta=0$ with $\phi=1$, $1-\phi$ is bounded above and below by positive multiples of $|\theta|^2$, so the latter logarithm is locally integrable. Away from this point it is bounded.
+
+The Fourier coefficients thus converge; since the series coefficients on the probabilistic side are nonnegative, monotone convergence in $\rho$ gives
+\[
+ -\widehat L(q)=\sum_{k=1}^\infty\frac{\Prob(S_k=q)}k.
+\]
+Tonelli's theorem over the countable index sets interchanges the sums on the subgroup $\{q:p\cdot q=0\}$, yielding the equality in (2). The tail is finite by (4), with
+\[
+ \sum_{k>N}\frac{\Prob(p\cdot S_k=0)}k
+ \le\sqrt{2d}\sum_{k>N}k^{-3/2}
+ \le\sqrt{2d}\int_N^\infty t^{-3/2}\,dt
+ =2\sqrt{2d/N}.
+\]
+Alternatively the finite summands telescope using
+$k^{-3/2}\le2((k-1)^{-1/2}-k^{-1/2})$ for $k\ge2$.
+Equation (1) now gives (3).
+\end{proof}
+
+\section{Sharper certified inradius series}
+
+Let $r_d$ be the inradius of $\{p:H(p)\le1\}$, defining $H(0)=0$. Since $\widehat L(q)\le0$, the largest value of $H$ on the unit sphere is $\sqrt{2d}\exp(\widehat L(0)/2)$: equality holds in every direction outside the countable union of hyperplanes $\{p:p\cdot q=0\}$ for nonzero integer $q$. These directions are dense. Homogeneity gives the centered inradius. In fact every open ball in the sublevel set must be contained in the closed ball of this radius, by density of the generic directions, so this is also the unrestricted inradius.
+
+\begin{theorem}\label{thm:radius}
+Define
+\[
+ R_N=(2d)^{-1/2}\exp\left(\frac12\sum_{k=1}^N
+                         \frac{\Prob(S_k=0)}k\right).
+\]
+Then $R_N\uparrow r_d$ and, for $N\ge1$,
+\[
+ 0\le\log(r_d/R_N)\le
+ \min\left\{\sqrt{\frac{2d}{N}},\
+              \frac1d\left(\frac{2d}{N}\right)^{d/2}\right\}.
+ \tag{5}
+\]
+The rational coefficients are explicit: odd times have zero return probability, and
+\[
+ \Prob(S_{2n}=0)=\frac{(2n)!}{(2d)^{2n}}
+ \sum_{\substack{n_1,\ldots,n_d\ge0\\ n_1+\cdots+n_d=n}}
+       \frac1{\prod_{j=1}^d(n_j!)^2}.
+ \tag{6}
+\]
+\end{theorem}
+\begin{proof}
+The density argument and the Fourier identity show
+\[
+ r_d=(2d)^{-1/2}\exp\left(\frac12\sum_{k=1}^\infty\frac{\Prob(S_k=0)}k\right).
+ \tag{7}
+\]
+The coefficient formula counts words in the $2d$ signed coordinate increments: for a return after $2n$ steps, the counts of $+e_j$ and $-e_j$ must both equal some $n_j$, with $\sum n_j=n$. The corresponding number of words is $(2n)!/\prod_j(n_j!)^2$, which proves (6). 
+
+For the sharper tail, condition on the full multinomial coordinate counts $K_1,\ldots,K_d$ at time $k$. The sign choices in the $d$ coordinates are conditionally independent. Lemma \ref{lem:atom} and Cauchy--Schwarz yield
+\[
+ \Prob(S_k=0)^2\le 2^d\E\prod_{j=1}^d\frac1{K_j+1}.
+\]
+For the multinomial expectation, change variables $\ell_j=K_j+1$:
+\[
+ \begin{aligned}
+ \E\prod_j\frac1{K_j+1}
+ &=\frac{k!}{d^k}
+ \sum_{\substack{k_j\ge0\\\sum k_j=k}}\frac1{\prod_j(k_j+1)!}\\
+ &=\frac{k!\,d^d}{(k+d)!}
+ \Prob(\text{all }d\text{ coordinates selected in }k+d\text{ choices})\\
+ &\le \frac{d^d}{(k+1)\cdots(k+d)} .
+ \end{aligned}
+\]
+Every probability in this identity refers to independent uniform choices among the $d$ coordinate labels. Consequently
+\[
+ \Prob(S_k=0)\le
+ \frac{(2d)^{d/2}}{\sqrt{(k+1)\cdots(k+d)}}
+ \le (2d)^{d/2} k^{-d/2}.
+\]
+Integrating the bound on the positive tail,
+\[
+ \frac12\sum_{k>N}\frac{\Prob(S_k=0)}k
+ \le \frac12(2d)^{d/2}\int_N^\infty t^{-1-d/2}\,dt
+ =\frac1d(2d/N)^{d/2}.
+\]
+The same bound follows without integration from the finite inequality
+\[
+ d\, k^{-1-d/2}\le 2\bigl((k-1)^{-d/2}-k^{-d/2}\bigr),\qquad k\ge2.
+\]
+Indeed put $a=(k-1)^{-1/2}$ and $b=k^{-1/2}$. The relation $a^2-b^2=a^2b^2$ and $a\ge b>0$ yield $b^3\le2(a-b)$ (multiply both sides by $a+b$). Then $a^d-b^d\ge d\,b^{d-1}(a-b)$ by the geometric-sum identity, giving the inequality. Telescoping over finite times and passing to the limit yields the same constant. Equation (2) gives the other bound in (5), since any return to zero is included in a projection-to-zero event. This proves (5).
+\end{proof}
+
+Equivalently $r_d=\exp(-z_d/2)$ where
+\[
+ z_d=\frac1{(2\pi)^d}\int_{[-\pi,\pi]^d}
+              \log\left(2d-2\sum_j\cos\theta_j\right)\,d\theta
+\]
+is the standard spanning-tree constant of the cubic lattice. This relation is a direct consequence of \cite{FS} and the definition of $z_d$; the series and special-function representations are discussed in \cite{GR}. Theorem \ref{thm:radius} is a deterministic truncation prescription, with a one-sided bound requiring no numerical assumptions. It is not a new evaluation of the spanning-tree constant in elementary or hypergeometric functions.
+
+\section{Formal verification and scope}
+The fresh Lean 4.33.0 files import \texttt{Std} and local dependencies only. \texttt{WalkAtoms.lean} defines actual Pascal coefficients, proves their unimodality and central recurrence, and establishes
+\texttt{atom\_square}, the exact integer inequality
+\[
+ (n+1)\binom nk^2\le2^{2n+1}\quad(n,k\in\mathbb N).
+\]
+\texttt{WalkInverse.lean} proves the denominator-cleared inverse-binomial identity by an actual finite Horner sum, including \texttt{inverse\_exact} and \texttt{weighted\_count\_term}. \texttt{WalkMulti.lean} proves the factorial and multinomial coefficient identities on actual finite tuples, including \texttt{inverse\_multi\_term} for shifting every count by one.
+
+\texttt{WalkTail.lean} works over an explicit ordered-field interface: it verifies finite weighted Jensen using the exact list variance identity, the scalar bound for each time term, the reciprocal-square-root difference estimate, and \texttt{finite\_tail} and \texttt{finite\_radius\_log\_tail} by finite telescoping. It also proves the all-natural-$d$ reciprocal-root power difference \texttt{dimension\_step}, the exact finite dimension-dependent tail \texttt{finite\_dimension\_tail}, and the scaled logarithmic error \texttt{dimension\_log\_radius}. The reciprocal roots are instantiated mathematically with $r(n)=1/\sqrt{n+1}$. The local strict Lean compilation and axiom reports use standard axioms only. The actual random-walk probability interpretation, Fourier and $L^1$ convergence, summation over hyperplanes, the named real square root, real logarithm and exponential, and the instantiation of root and per-time probability bounds for the dimension-dependent estimate, and the infinite-limit transfers are written proofs, not kernel-checked analytic or measure-theoretic statements.
+
+This is a modest quantitative companion to a prior Hamiltonian formula and spanning-tree series, not a claim of historical priority for the inradius or a resolution of the special-function evaluation question.
+
+
+\section*{Formal verification and reproducibility}
+Discrete binomial and multinomial identities and finite tail inequalities have Lean formalizations.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{FS} W. M. Feldman and C. K. Smart, \emph{A free boundary problem with facets}, Arch. Ration. Mech. Anal. 232 (2019), 389--435, arXiv:1711.00965.
+\bibitem{GR} A. J. Guttmann and M. D. Rogers, \emph{Spanning tree generating functions and Mahler measures}, J. Phys. A 45 (2012), 494001, arXiv:1207.2815.
+\end{thebibliography}
+
+\end{document}
+

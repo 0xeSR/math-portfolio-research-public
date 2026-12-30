@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Deciding Rational Realizability of a Paired Subdivision Map},
+pdfsubject={Kenyon research questions, no. 161}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Deciding Rational Realizability\\of a Paired Subdivision Map}\\[0.4em]
+\large Kenyon research questions, no. 161}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The finite cell data of an orientation-preserving subdivision rule with paired edges determine a decision procedure for rational realizability on the sphere. We describe the critical portrait, orbifold split and homology test for the four-point exceptional case.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Bartholdi and Dudko~\cite{BD}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Given an orientation-preserving finite subdivision rule with an edge pairing on the sphere, decide whether its subdivision map is rationally realizable~\cite{QuestionSource}.
+
+Hyperbolic orbifolds use the Bartholdi--Dudko decision procedure. For four order-two cone points the double cover gives an integral matrix, and one must accept scalar matrices in addition to the negative discriminant case. With at most three postcritical points there is no Teichm\"uller parameter to solve for.
+
+\section{From cells to a marked map}
+
+For the subdivision rules of \href{https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf\#page=25}{Question 5.3}, use the source's notion of Thurston equivalence. Here is how to supply the algorithm with a finite input.
+
+Triangulate compatibly and take the cellular representative. The local degrees can be read on the links of vertices. Every critical value lies in the original vertex set, which maps into itself. Trace forward to obtain the postcritical set. The orbifold weights are least common multiples of iterated local degrees. A periodic critical vertex makes its eventual cycle weights infinite. Else repetitions on a path through the finite critical portrait contribute no new factors, so the list terminates.
+
+\textbf{Cases.} With hyperbolic orbifold compute the sphere biset by lifting generating loops through the finite cells. Apply \href{https://arxiv.org/pdf/1512.05948\#page=35}{Bartholdi and Dudko, \S{}V}, which decides rational realization. With at most three postcritical points the Teichmüller space is a point. In the remaining nonhyperbolic case take the torus double cover branched over the four marked points. Compute the induced integral homology matrix. By \href{https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf\#page=7}{the source's Theorem 2.3}, accept exactly scalar matrices or matrices of negative discriminant. Degree one with no critical portrait is immediate.
+
+Lean checks forward closure and the discriminant identity. This gives decidability without a complexity estimate.
+
+
+\section{Implementation of the split}
+Record each critical point and its forward orbit. To see why this suffices for the least common multiples above, any finite orbit segment with nonunit product can be shortened by discarding the prefix before its first critical point. The remaining product is unchanged. Thus it occurs among segments beginning at a recorded point. If a cycle contains a critical point, iteration gives unbounded powers dividing the products on that cycle. Otherwise, after reaching the cycle, one circuit suffices to see all its weights. The orbifold sign follows by subtracting the sum of $1-1/\nu$ over the resulting weights $\nu$ from two, using $1/\infty=0$.
+
+In the four-point case of signature $(2,2,2,2)$, take the cover with monodromy one in $\mathbb Z/2$ around each marked point. It can be constructed by cutting along two disjoint arcs pairing them and cross-gluing copies. A choice of lift determines a matrix $A$ in integral homology. The other choice multiplies $A$ by $-1$. Neither this change nor a change of homology basis alters the scalar test or the sign of
+\[
+              (\operatorname{tr}A)^2-4\det A.
+\]
+A nontrivial repeated-eigenvalue Jordan block must therefore be rejected. The sign test by itself would miss the acceptable scalar cases.
+
+For the hyperbolic test, choose a regular basepoint, join its finitely many preimages to it by paths avoiding the marks, and lift peripheral generators one edge at a time after subdivision. Their endpoint permutations and the closed paths obtained with the chosen connectors are the finite biset data. The termination and correctness of the rational realization step are the external input \cite{BD}. This direction of recognition starts with a subdivision rule and asks for a rational representative. The converse recognition problem for an arbitrary marked map is separate.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ShortConsequences.finiteOrbit} and \texttt{ShortConsequences.pillow} check the finite-orbit implication and discriminant identity. The decision theorem for sphere bisets and the exceptional torus criterion are literature inputs.\par}
+
+The accompanying \texttt{Kenyon161.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S161} James W. Cannon, William J. Floyd, Richard Kenyon, Walter R. Parry, \href{https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf\#page=25}{\emph{Constructing rational maps from subdivision rules}}.
+\bibitem{BD} L.~Bartholdi and D.~Dudko, \emph{Algorithmic aspects of branched coverings}, \href{https://arxiv.org/abs/1512.05948}{arXiv:1512.05948}.
+\bibitem{QuestionSource} James W. Cannon, William J. Floyd, Richard Kenyon, Walter R. Parry, \href{https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf\#page=25}{Constructing rational maps from subdivision rules, \S{}5, Question 5.3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

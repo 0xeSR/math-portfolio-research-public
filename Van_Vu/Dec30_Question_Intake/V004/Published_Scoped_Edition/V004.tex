@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Isolated vertices obstruct a proposed majority-dynamics law},
+pdfsubject={Conjecture 1.13 of Tran and Vu at the connectivity threshold}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Isolated vertices obstruct a proposed majority-dynamics law}\\[0.4em]
+\large Conjecture 1.13 of Tran and Vu at the connectivity threshold}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+At the connectivity threshold, suppose a stable final coloring under balanced synchronous majority dynamics has probability bounded away from zero. Conditional on stability, every fixed minority threshold is then exceeded with probability bounded away from zero. We prove this by planting balanced sets of isolated vertices and controlling the change of graph density under deletion. It contradicts the simultaneous assertions of Conjecture~1.13 of Tran and Vu. The argument does not require an independent estimate of the actual stability probability.
+\end{abstract}
+
+\section{The conflicting predictions}
+
+Start with a fixed balanced red--blue partition of $n$ labelled
+vertices, for $n$ even. Sample a graph once from $G(n,p_n)$ and
+use that same graph on every day. The update is simultaneous
+majority of neighbors with the previous color retained at a tie,
+as in \cite[Definition~1.1]{TV}. Denote by $C_n$ the event of
+eventual stability and by $F_n$ its probability. On $C_n$ write
+$M_n$ for the number of vertices of the minority color at the
+stable coloring. A trajectory that first repeats after two steps
+and eventually stabilizes is already fixed at the repeat, by
+determinism. Thus $M_n$ agrees with the minority statistic at
+the stopping day in the conjecture, on $C_n$.
+
+\begin{theorem}\label{obstruction}
+Fix $s\in\R$ and put $p_n=(\log n+s)/n$ for all sufficiently
+large even $n$. For each fixed integer $k\ge1$ there is a
+constant $c_{k,s}>0$ such that
+\[
+    \Pr(C_n,\ M_n\ge k)\ \ge\
+                c_{k,s} F_{n-2k}^{\,4}
+\]
+for all sufficiently large even $n$. The event on the left
+can be replaced by the smaller event of stability and at least
+$k$ initially red and $k$ initially blue isolated vertices.
+\end{theorem}
+
+At $s=0$ we have $ne^{-np_n}=1$. Conjecture~1.13 of \cite{TV}
+requires both a limiting probability $F_n\to f(1)>0.9$ and
+$\Pr(M_n\le C\mid C_n)\to1$ for a fixed finite $C$.
+Choose an integer $k>C$. The second assertion implies
+$\Pr(C_n,M_n\ge k)\to0$. Theorem~\ref{obstruction} would force
+$F_{n-2k}\to0$ and hence $F_n\to0$, contradicting the first
+assertion. This disproves the conjunction. It does not determine
+the separate limiting probability of stability or the law of a
+nonconstant two-cycle.
+
+\section{Changing the density after deletion}
+
+Let $m=n-2k$ and $N=\binom m2$. Denote by $q_m$ the probability
+of stability on $m$ balanced vertices with edge probability
+$p_n$ rather than $p_m$. Relabelling makes the particular balanced
+partition irrelevant. We first show
+\begin{equation}\label{compare}
+     F_m^2\le q_m B_n,\qquad
+ B_n=\left(1+\frac{(p_m-p_n)^2}{p_n(1-p_n)}\right)^N=1+o(1).
+\end{equation}
+For one Bernoulli observation the likelihood ratio of parameter
+$p_m$ relative to $p_n$ has second moment
+\[
+         \frac{p_m^2}{p_n}+\frac{(1-p_m)^2}{1-p_n}
+         =1+\frac{(p_m-p_n)^2}{p_n(1-p_n)}.
+\]
+Independence multiplies this over the $N$ possible edges.
+Cauchy--Schwarz applied to the likelihood ratio and the
+stability indicator gives the inequality in \eqref{compare}.
+The derivative of $(\log x+s)/x$ is
+$(1-\log x-s)/x^2$. Hence
+$|p_m-p_n|=O_{k,s}(\log n/n^2)$ and
+$0\le\log B_n=O_{k,s}(\log n/n)$. This proves \eqref{compare}
+without assuming any monotonicity of majority dynamics in the
+edge set.
+
+\section{Planting balanced isolates}
+
+Let $X_R$ and $X_B$ count isolated vertices of the two initial
+colors. Put
+\[
+              Y=\binom{X_R}{k}\binom{X_B}{k},
+        \qquad X=X_R+X_B .
+\]
+For fixed choices of $k$ vertices in each color, the event that
+all are isolated requires precisely
+$2kn-\binom{2k+1}{2}$ edges to be absent. Given this event,
+the induced graph on the other vertices has independent edges
+of probability $p_n$. Those $m$ vertices start balanced.
+The selected isolates keep their initial colors forever, and
+the other vertices follow exactly the process on the induced
+graph. In particular the two processes stabilize on exactly
+the same event.
+
+Summing over the balanced selections gives
+\begin{align}
+        \mathbb E[Y\mathbf1_{C_n}]&=A_n q_m,\label{plant}\\
+        A_n=\mathbb EY&=\binom{n/2}{k}^2
+                    (1-p_n)^{2kn-\binom{2k+1}{2}}
+          \longrightarrow \frac{e^{-2ks}}{4^k(k!)^2}.\notag
+\end{align}
+For the limit, $np_n^2=o(1)$ gives
+$\log(1-p_n)=-p_n+O(p_n^2)$ with total error $o(1)$
+after multiplication by the edge count.
+
+There is a finite bound $\mathbb EY^2\le H_{k,s}$ independent
+of sufficiently large $n$. Indeed $Y^2\le X^{4k}$, and for
+each fixed $j\le4k$ the falling factorial satisfies
+\[
+  \mathbb E (X)_j=(n)_j(1-p_n)^{jn-\binom{j+1}{2}}
+           \longrightarrow e^{-js}
+\]
+by the same count. The ordinary moment is a fixed finite
+linear combination of these factorial moments.
+
+Let $E_n=C_n\cap\{Y>0\}$. On $E_n$ both colors have at least
+$k$ permanent vertices. Using \eqref{plant} and then
+Cauchy--Schwarz gives
+\[
+     (A_n q_m)^2=(\mathbb E[Y\mathbf1_{E_n}])^2
+                   \le H_{k,s}\Pr(E_n).
+\]
+Combining with \eqref{compare} yields
+\[
+             \Pr(E_n)\ge
+             \frac{A_n^2}{H_{k,s} B_n^2}F_m^4 .
+\]
+The coefficient stays bounded away from zero, completing the
+proof of Theorem~\ref{obstruction}. In particular the conclusion
+does not follow by simply assuming that isolate counts are
+independent of stability. The balanced planting calculation
+provides the required control of their joint law.
+
+
+
+\section*{Formal verification}
+The module \texttt{BalancedIsolates} formalizes the majority rule with ties, the trajectory and stability identity for isolated extensions, and the product-measure likelihood calculation over an arbitrary finite edge set. The statements \texttt{transfer}, \texttt{planted} and \texttt{combine} verify the probability inequalities, and \texttt{incompatible} proves the limiting contradiction under the displayed limits. The counting of balanced isolate sets and the asymptotic estimates are proved in the text.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{TV} B.~Tran and V.~Vu,
+\href{https://arxiv.org/pdf/2302.05605v2\#page=8}{The power of few phenomenon: the sparse case},
+arXiv:2302.05605v2 (2024), Definition 1.1 and Conjecture 1.13.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

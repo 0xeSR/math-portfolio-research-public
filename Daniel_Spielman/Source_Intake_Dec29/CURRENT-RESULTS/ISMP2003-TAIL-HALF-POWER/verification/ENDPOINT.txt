@@ -1,0 +1,16 @@
+Final declaration, as present in source/LPVerifiedEndpoint.lean:
+
+/-- Closed endpoint: actual boundedness, infinite threshold on the other statuses,
+Borel measurability, and the unconditional Gaussian small-gap tail. -/
+theorem verified_gaussian_source (v:ℝ≥0) (hv:v≠0) (A₀:AMat I J) (b₀:V J) (c₀:V I)
+    {ε:ℝ} (hε:0<ε) :
+    (∀ d:Data I J,feasibleBounded d ↔ ∃ x y,cert d x y) ∧
+    (∀ d:Data I J,¬feasibleBounded d → sourceDelta d=⊤) ∧
+    MeasurableSet (sourceEvent (I:=I) (J:=J) ε) ∧
+    independentLaw (gaussianMatrix v A₀) v b₀ c₀ (sourceEvent ε) ≤
+    (Fintype.card (Index I J):ℝ≥0∞) * densityCap v * ENNReal.ofReal (10*Real.sqrt 2*dimFactor I J) * ENNReal.ofReal (Real.sqrt ε) :=
+  ⟨bounded_iff_cert,fun _=>delta_infinite_outside_source_status,sourceEvent_measurable ε,gaussian_source_half_power v hv A₀ b₀ c₀ hε⟩
+
+Axiom audit:
+'LPLine.sourceEvent_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPLine.verified_gaussian_source' depends on axioms: [propext, Classical.choice, Quot.sound]

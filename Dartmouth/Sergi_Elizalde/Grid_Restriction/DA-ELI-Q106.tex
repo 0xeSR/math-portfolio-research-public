@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xurl,hyperref}
+\geometry{margin=27mm}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{A counterexample to restriction of Schur-positive geometric grid classes}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 10.6 of Sergi Elizalde and Yuval Roichman, *Schur-positive sets of permutations via products of grid classes* (Journal of Algebraic Combinatorics 45, 2017; arXiv:1509.00045), in the negative. A geometric grid with six nonzero cells has a Schur-positive degree-five quasisymmetric enumerator, but its degree-four enumerator is not even symmetric. Both finite enumerations are independently checked and admitted-free Lean certificates are included.
+\end{abstract}
+
+\section{Theorem}\label{theorem}
+
+Let M be the following signed matrix, rows listed top to bottom:
+
+\begin{verbatim}
+ 1  0  0  0  0  0
+ 0  0  0  0  1  0
+ 0  0  0 -1  0  0
+ 0  0 -1  0  0  0
+ 0  1  0  0  0  0
+ 0  0  0  0  0  1
+\end{verbatim}
+
+Then, with the original paper's geometric grid class G(M) and Q
+enumerating ordinary permutation descents, \[
+Q(G_5(M))=s_{(5)}+2s_{(4,1)}+3s_{(3,1,1)}+s_{(2,2,1)}+3s_{(2,1,1,1)}+s_{(1,1,1,1,1)},
+\] whereas Q(G\_4(M)) is not symmetric. In particular, the implication
+asked in Question 10.6 fails.
+
+\section{Proof}\label{proof}
+
+The occupied cells from left to right have bottom-to-top zero-based row
+numbers (5,1,2,3,4,0) and signs (+,+,-,-,+,+). They occupy distinct
+columns and distinct rows. A realization of n points assigns a weak
+composition (a,b,c,d,e,f) of n to these six cells. Points in a column
+form one consecutive segment of the permutation. Points in a row
+correspond to a consecutive interval of values. The slope prescribes the
+increasing or decreasing order within that interval. Conversely every
+such composition is realized by choosing distinct points in the
+interiors of the six respective line segments: for count l choose
+fractions j/(n+1), 1\ensuremath{\leq}j\ensuremath{\leq}l, from left to right, with upward or downward
+orientation as prescribed. Since the cells have distinct rows and
+columns and all chosen fractions are interior, no two points share a
+coordinate. The geometry is therefore exactly a signed inflation, not
+just a monotone-grid relaxation.
+
+Write I(o,l)=(o+1,\ldots,o+l) and D(o,l) for its reverse. The
+permutation read from the six cells is exactly the concatenation \[
+ I(f+b+c+d+e,a), I(f,b), D(f+b,c), D(f+b+c,d), I(f+b+c+d,e), I(0,f).
+\] We take the \textbf{set} of outputs, removing duplicate permutations
+from different compositions, as required by Definition 2.12. The formula
+and all finite counts below are therefore exhaustive.
+
+Let d\_j be the number of permutations whose descent set has binary mask
+j, with descent position i corresponding to bit i-1. The exact vectors
+in ascending mask order are
+
+\begin{verbatim}
+n=4: 1 2 2 3 2 4 3 1
+n=5: 1 2 2 3 2 4 4 3 2 3 4 4 3 4 3 1
+\end{verbatim}
+
+For direct reproducibility, there are binomial(n+5,5) weak compositions,
+giving 126 and 252 candidates for n=4 and 5, respectively. Distinct
+outputs number 18 and 45.
+
+Gessel's fundamental expansion of Schur functions (Proposition 2.9 of
+the original paper) expresses s\_lambda as the generating sum of the
+ordinary descent sets of all standard Young tableaux of shape lambda.
+The six contributing shapes in degree 5 have the following ordinary
+descent-mask distributions, with each row listing masks 0 through 15:
+
+\begin{verbatim}
+(5):         1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+(4,1):       0 1 1 0 1 0 0 0 1 0 0 0 0 0 0 0
+(3,1,1):     0 0 0 1 0 1 1 0 0 1 1 0 1 0 0 0
+(2,2,1):     0 0 0 0 0 1 1 0 0 0 1 1 0 1 0 0
+(2,1,1,1):   0 0 0 0 0 0 0 1 0 0 0 1 0 1 1 0
+(1,1,1,1,1): 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+\end{verbatim}
+
+To compute these counts without assuming a tableau-generating algorithm,
+encode a tableau by the row numbers of entries 1 through 5. The number
+of appearances of each row must be its prescribed length. Every prefix
+row-count vector must be weakly decreasing. Such row words are in
+bijection with all SYT: fill each row left-to-right, then the prefix
+partition condition is exactly column strictness. A descent is an
+increase of the row number at consecutive labels. This supplies a
+finite, direct method for the listed six rows. Their nonnegative linear
+combination with coefficients 1,2,3,1,3,1 equals the degree-five grid
+vector componentwise, proving the Schur expansion.
+
+Finally, the coefficient of the monomial \(x_1x_2^2x_3\) in a
+fundamental \(F_{4,D}\) is 1 if D is contained in the strict cut set
+\{1,3\} and 0 otherwise. Thus the coefficient in \(Q(G_4)\) is
+\(d_0+d_1+d_4+d_5=1+2+2+4=9\). The coefficient of \(x_1^2x_2x_3\) is
+\(d_0+d_2+d_4+d_6=1+2+2+3=8\). A symmetric function would have these
+coefficients equal by interchanging \(x_1\) and \(x_2\). Therefore
+\(Q(G_4)\) is nonsymmetric and hence not Schur-positive. This
+unconditional counterexample answers the original question, including
+its earlier FPSAC 2016 version (Question 6.7). \ensuremath{\square}
+
+\section{Verification scope}\label{verification-scope}
+
+The Lean file checks completeness of weak-composition and row-word
+enumerators, exact deduplicated grid membership, size and descent
+distribution comparison, exact nonsymmetry coefficients, and
+rational-grid realization (integer coordinates with denominator n+1) for
+each weak composition at degrees 4 and 5. The standard mathematical
+interpretation of Gessel's fundamental decomposition of Schur functions
+is cited, not rebuilt in Lean. The elementary geometry-to-inflation
+converse and row-word-to-SYT identification are given in full above.
+Independent code tests all actual permutations against possible
+compositions and checks all literal Ferrers fillings, rather than
+repeating the Lean construction. The mathematical audit is in
+verification/independent-math-audit.md.
+
+\section{Sources and priority scope}\label{sources-and-priority-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  S. Elizalde, Y. Roichman, \emph{Schur-positive sets of permutations
+  via products of grid classes}, J. Algebraic Combin. 45 (2017), DOI
+  10.1007/s10801-016-0710-x; \url{https://arxiv.org/pdf/1509.00045},
+  Definition 2.12, Proposition 2.9 and Question 10.6 (PDF p.36).
+\item
+  Earlier FPSAC 2016 extended abstract, Question 6.7:
+  \url{https://dmtcs.episciences.org/articles/6373/download}.
+\item
+  Sergi Elizalde's Dartmouth faculty affiliation:
+  \url{https://faculty-directory.dartmouth.edu/sergi-elizalde}.
+\end{itemize}
+
+Current targeted literature audit Dec 29, 2026 searched both question
+numbers and precise wording, restriction of Schur-positive grids, signed
+permutation matrix 623451, and recent conjecture-solving collections.
+The searches returned the original question, not a matching answer.
+Related vertical-rotation conjecture 10.2 is proved in
+Bloom--Elizalde--Roichman, arXiv:1908.07920, Corollary 4.12. Conjecture
+10.1 also follows from this result: one-column grid classes are unions
+of inverse descent classes, and after vertical rotation their membership
+depends only on the cyclic orbit of inverse descent sets. Each such
+orbit is a disjoint union of classes \(C_nD^{-1}_{n-1,J}\) by rotating
+to make the last entry of the inverse permutation n.~Neither is claimed
+here. The witness is different from the original paper's known examples
+of non-fine grids; our point is the adjacent-degree reversal for the
+very same grid. This is a bounded search, not an absolute worldwide
+priority guarantee.
+
+\section{AI assistance}\label{ai-assistance}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

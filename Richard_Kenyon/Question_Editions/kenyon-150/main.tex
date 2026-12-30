@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Removing the Denominator Bound for Acute Scalene Lattice Triangles},
+pdfsubject={Kenyon research questions, no. 150}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Removing the Denominator Bound\\for Acute Scalene Lattice Triangles}\\[0.4em]
+\large Kenyon research questions, no. 150}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Schlage-Puchta's joint-coprimality theorem removes the denominator restriction from the Kenyon--Smillie classification. We separate the arithmetic reduction from the geometric elimination and give a finite verified table.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Schlage-Puchta~\cite{S}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Can the denominator restriction be removed from the classification of acute scalene rational lattice triangles?~\cite{QuestionSource}
+
+For a primitive scalene triangle one may assume joint coprimality, even when no individual numerator is a unit. The four exceptional relations of the addendum are incompatible with the strict order and acuteness. The geometric part of the original classification then leaves exactly three cases.
+
+\section{The denominator issue}
+
+Write a primitive acute scalene triple of angles, in units of $\pi$, as $(x,y,z)/n$ with $0<x<y<z<n/2$ and $x+y+z=n$. Joint coprimality means $\gcd(x,y,n)=1$. The \href{https://ems.press/content/serial-article-files/42908\#page=1}{original arithmetic argument} asked for a numerator coprime to $n$. That is a stronger assumption. The primitive acute triple $(7,15,20)/42$ has no unit numerator.
+
+\textbf{Application of the addendum.} Use \href{https://arxiv.org/pdf/2107.14025\#page=1}{Schlage-Puchta's joint-coprimality result} on the two smallest angles. The equalities $x+y=n$, $x+2y=n$, $2x+y=n$ would give $z=0,y,x$ respectively. The other exception, $2(y-x)=n$, contradicts $y<n/2$. This forces $n\le78$.
+
+The \href{https://ems.press/content/serial-article-files/42852?nt=1\#page=31}{geometric elimination} of 22 of the 25 candidates in the angle test below leaves just
+\[
+(2,3,4)/9,\qquad(3,4,5)/12,\qquad(3,5,7)/15.
+\]
+Lean checks the exceptions and verifies a posteriori that every survivor of the arithmetic test has some unit numerator. The denominator theorem and cylinder arguments come from the cited works.
+
+
+\section{The angle test}
+
+For a primitive acute scalene triple as above, the \href{https://ems.press/content/serial-article-files/42852?nt=1\#page=30}{angle condition} requires, at each unit $k$ modulo $n$,
+\[
+n < 2((kx\bmod n)+(ky\bmod n)) < 3n.
+\]
+Once \href{https://arxiv.org/pdf/2107.14025\#page=1}{the addendum} reduces the denominator to $n\le78$, \textbf{it suffices to test positive multipliers through 35}, and this cutoff is sharp.
+
+\textbf{Exhaustion.} Enumerate $1\le x\le\lfloor n/3\rfloor$. The second numerator satisfies
+\[
+\max(x+1,\lfloor n/2\rfloor+1-x)\le y
+ \le\lfloor(n-x-1)/2\rfloor .
+\]
+The lower bound uses $z<n/2$ and the upper one uses $y<z$. Filter for joint coprimality, then the shortened test. Lean verifies the entire resulting list of 25 and checks the full unit test on each member. No coprimality of an individual numerator is imposed.
+
+For sharpness, $(5,36,37)/78$ passes every unit test through 34. At $k=35$ the residues are 19 and 12, with twice their sum only 62. The Lean computation also checks this witness.
+
+
+\section{The complete list}
+The following entries are $(n,x,y,z)$. The finite enumeration in \texttt{AngleTable.lean} tests all admissible denominators and proves equality of the resulting list with the table below. The restriction to scalene triangles avoids the separate isosceles families.
+\[
+ \begin{array}{rrrr@{\qquad}rrrr@{\qquad}rrrr}
+ n&x&y&z&n&x&y&z&n&x&y&z\\\hline
+9&2&3&4&24&5&8&11&42&9&13&20\\
+12&3&4&5&24&6&7&11&42&11&12&19\\
+14&3&5&6&30&3&13&14&42&12&13&17\\
+15&3&5&7&30&5&11&14&60&11&20&29\\
+18&5&6&7&30&7&9&14&60&12&19&29\\
+20&3&8&9&30&7&11&12&60&17&20&23\\
+20&4&7&9&30&8&9&13&78&17&23&38\\
+21&2&9&10&42&5&17&20&&&&\\
+21&5&6&10&42&6&17&19&&&&\\
+\end{array}
+\]
+The final denominator $78$ occurs for $(17,23,38)$. Thus within this angle condition the denominator bound itself is attained.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{AngleTable.primitiveExample}, \texttt{AngleTable.exclude} and \texttt{AngleTable.census} check the coprimality example, exclusion step and candidate enumeration. The unbounded denominator reduction and elimination by cylinders are cited theorems.\par}
+
+The accompanying \texttt{Kenyon150.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S150} Richard Kenyon, John Smillie, \href{https://ems.press/content/serial-article-files/42852?nt=1\#page=3}{\emph{Billiards on rational-angled triangles}}.
+\bibitem{S} J.-C. Schlage-Puchta, \href{https://arxiv.org/abs/2107.14025}{arXiv:2107.14025}, joint-coprimality addendum.
+\bibitem{QuestionSource} Richard Kenyon, John Smillie, \href{https://ems.press/content/serial-article-files/42852?nt=1\#page=3}{Billiards on rational-angled triangles, Printed p. 67 following Theorem 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Cost-Preserving Demand-Repair Reduction with Unit Positive Cycle Deficit}
+\author{Sai Suhas Rangineeni}\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A Cost-Preserving Demand-Repair Reduction with Unit Positive Cycle Deficit}}
+\begin{document}\maketitle
+\begin{abstract}
+We construct an undirected positive integer weighted graph from a directed acyclic graph with forward source--target demands. A directed multicut of any budget exists exactly when the constructed graph admits metric repair of the same budget, either unrestricted or increase-only. Every broken cycle in the original constructed weighted graph has positive deficit exactly one. The proof uses an explicit rank-and-reachability metric and a cost-preserving projection from arbitrary repairs. The finite graph, metric, both budget equivalences, and exact deficit statement have independent Lean replays, including an edge-only repair formulation with exact changed-edge counts and an executable bounded reachability and repair table. Approximation-hardness conclusions and the different parameter counting all signed cycle excesses are not part of the formal claim.
+\end{abstract}
+\section{Statement}
+The starting question is the role of the number of distinct cycle deficits in metric repair, as posed by Fan et al.~\cite[Section 7]{fgrsv}. A weighted graph edge $uv$ is consistent if no alternative walk from $u$ to $v$ is shorter than its edge weight. A broken simple cycle has an edge whose weight exceeds the sum of the other edges; its positive deficit is this difference. Repair means changing positive edge lengths to achieve consistency, with unit cost per changed edge. Increase-only repair only permits lengths to increase.
+
+Consider a simple directed acyclic graph on the vertex set $\{0,\ldots,N-1\}$, oriented by its topological order, so every directed arc goes from a smaller to a larger index. Let its arc set be $A$, $|A|=M$. A list of $P$ demands consists of distinct ordered endpoints $(s_i,t_i)$ with $s_i<t_i$ (demands themselves may repeat). A directed multicut is a subset $F\subseteq A$ for which no demand source reaches its target after deleting $F$.
+\begin{theorem}\label{main}
+For every such input, there is an explicit finite simple undirected graph with $N+(M+1)P$ vertices and $M+2(M+1)P$ edges, all with positive integer weights. For every integer $k\ge0$, it admits a repair of cost at most $k$ if and only if a directed multicut of at most $k$ arcs exists. The same equivalence holds for increase-only repair. Moreover in the constructed graph before repair, whenever a walk connecting the endpoints of an edge is strictly shorter than that edge, the edge weight exceeds the walk length by exactly one. In particular every broken simple cycle has positive deficit one.
+\end{theorem}
+The theorem is about the exact finite reduction. In particular a bound on distinct positive deficits is not a bound on the distinct signed excesses of all cycles.
+
+\section{Construction and the deficit claim}
+For each original vertex $v$ make a base vertex, also denoted $v$. For each demand $i$ add $M+1$ private vertices $z_{i,j}$, $0\le j\le M$. Let
+\[
+ r(v)=v,\qquad r(z_{i,j})=N,\qquad
+ \pi(v)=v,\qquad \pi(z_{i,j})=t_i.
+\]
+For every original arc $u\to v$ add an undirected base edge of weight $v-u$. For each private vertex add a light edge $t_i z_{i,j}$ of weight $N-t_i$ and a heavy edge $s_i z_{i,j}$ of weight $N-s_i+1$. There are no parallel edges or loops because arcs are simple and strictly forward, the demand endpoints are distinct, and private vertices have distinct names, even if demands repeat. Every edge weight is its positive rank gap $|r(u)-r(v)|$, plus one precisely on heavy edges. This gives the size and positivity assertions.
+
+For any finite walk, its cost is at least the sum of the absolute rank differences of its edges, which is at least the absolute rank difference of its endpoints. A light or base edge has weight exactly its rank gap, so cannot have a shorter connecting walk. For a heavy edge of rank gap $d$, the weight is $d+1$. Every shorter walk has integer cost, hence exactly $d$. Equality in both bounds implies that every traversed edge is nonheavy and the walk proceeds monotonically in rank from the lower-ranked endpoint to the higher-ranked one. In particular its deficit is exactly one. More precisely for a heavy edge $s_i z_{i,j}$ such a walk must use only forward base arcs until its final light edge from $t_i$ to $z_{i,j}$. A different private vertex cannot appear before the end, because every private vertex has maximal rank $N$ and every incident edge has positive rank gap. Thus a shorter walk exists exactly when the original demand has a directed path; conversely append the light edge to such a path to get cost $N-s_i$. Every broken simple cycle supplies a shorter walk around its other edges, proving the claimed classification.
+
+\section{Necessity and cost-preserving projection}
+Let a repair have support $S$ (the edges actually changed), of size $q$. If $q>M$, deleting all $M$ original arcs is already a feasible directed multicut of no larger cost, since the demands are nontrivial. Suppose therefore $q\le M$, and let $F$ be the original arcs whose base edges are in $S$. For each demand $i$, its $M+1$ private vertices have pairwise disjoint pairs of heavy and light edges. At least one private vertex $z_{i,j}$ has both edges unchanged, since at most $M$ edges in the entire graph changed.
+
+If there were a directed path from $s_i$ to $t_i$ using only arcs outside $F$, all its base edges would be unchanged. Their lengths telescope to $t_i-s_i$. Appending the unchanged light edge gives a walk from $s_i$ to $z_{i,j}$ of length $N-s_i$, shorter than the unchanged heavy edge of length $N-s_i+1$, contrary to consistency. Thus $F$ is a directed multicut. Its size is at most $q$. This argument applies to arbitrary repaired values, even when they are decreased, and to arbitrary support sizes by the preceding $q>M$ case.
+
+\section{Sufficiency by an explicit metric}
+Fix a directed multicut $F$. Write $u\preceq_F v$ for vertices of the undirected target when
+\[
+ r(u)\le r(v),\quad
+ \pi(u)\text{ reaches }\pi(v)\text{ in the original graph minus }F,\quad
+ r(u)=r(v)\Longrightarrow u=v.
+\]
+Reachability includes the empty path. This relation is reflexive and transitive. For transitivity compose reachability and rank inequalities; if the initial and terminal ranks coincide then both intermediate rank inequalities are equalities and all three vertices coincide.
+
+Define
+\[
+ b_F(u,v)=
+ \begin{cases}
+ 0,&u\preceq_F v\text{ or }v\preceq_F u,\\
+ 1,&\text{otherwise,}
+ \end{cases}
+ \qquad D_F(u,v)=|r(u)-r(v)|+b_F(u,v).
+\]
+This is a metric. Symmetry and zero diagonal are immediate. If distinct vertices have equal rank then neither comparison can hold, giving distance one; different ranks already give positive distance. For the triangle inequality, if the rank gaps have strict triangle inequality the integer slack is at least one, enough for $b_F(u,w)\le1$. If the rank-gap triangle inequality is equality, the intermediate rank lies between the initial and final ranks. The desired inequality is then automatic unless both $b_F(u,v)$ and $b_F(v,w)$ are zero. In that case, orient the three vertices in nondecreasing rank order; comparisons with equal ranks imply equality of vertices, and otherwise their orientations follow the ranks. Transitivity gives zero penalty between the outer vertices. This proves the metric triangle inequality in every case.
+
+Assign each edge its $D_F$ length. Base edges outside $F$ are unchanged, since their forward arcs remain and give a comparison; base edges in $F$ increase by at most one, and never decrease. Light edges are unchanged: the projections of $t_i,z_{i,j}$ coincide, so their forward rank order gives comparison by empty reachability. Heavy edges are unchanged: the multicut excludes reachability from $s_i$ to $t_i$, hence their increasing-rank endpoints are incomparable and the penalty is one. Thus the edge lengths restrict to the metric $D_F$. They give a consistent increase-only repair, with all changes lying among the base edges for $F$, costing at most $|F|$. Together with the projection this proves both equivalences of Theorem~\ref{main}.
+
+\clearpage
+\section{Formal verification and scope}
+The Lean 4.33 development \path{GilbertDemand.lean} independently verified both budget equivalences, cost-preserving projection, shorter-walk deficit and metric triangle inequality. Six fresh modules (45 theorems, 65 named declarations including definitions) also passed strict compilation and separate kernel checking. The combined endpoint \path{R200Principal.manuscript_full} checks the complete duplicate-free vertex and edge lists with the exact graph sizes, simplicity, positive integer original weights, both all-budget equivalences for literal edge-weight functions, and unit positive shorter-walk deficit. Changed-edge support is the actual filtered edge list, and necessity uses walk consistency directly, not an assumed complete metric.
+
+The endpoints \path{reachDec_correct} and \path{executable_repair}, in modules \path{R200ExecutableReach} and \path{R200ExecutableRepair}, respectively, certify bounded-depth reachability and an explicit natural-valued, consistent, increase-only repair table within the cut budget when the Boolean cut test succeeds. Arbitrary repair values use a generic ordered field. The original Lean 4.24 and named real-field instantiation were not freshly replayed. The weights are rank-dependent; no running-time bound, external approximation hardness, signed-excess bound, or broader greedy theorem is claimed. Historical priority remains unconfirmed.
+
+\paragraph{AI assistance.}
+I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\begin{thebibliography}{9}
+\bibitem{fgrsv} C. Fan, A. C. Gilbert, B. Raichel, R. Sonthalia and G. Van Buskirk, \emph{Generalized Metric Repair on Graphs}, SWAT 2020, \href{https://arxiv.org/abs/1908.08411}{arXiv:1908.08411}, Section 7.
+\end{thebibliography}\end{document}
+

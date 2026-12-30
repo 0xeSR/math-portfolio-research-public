@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Unit Specialization of the Inverse Annular Matrix},
+pdfsubject={Kenyon research questions, no. 246}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Unit Specialization of the Inverse Annular Matrix}\\[0.4em]
+\large Kenyon research questions, no. 246}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The later inverse formula gives nonnegative integer coefficients and the proposed degree bound. At one, each row is a single Dyck hook count dividing the prescribed factorial. We describe the two extreme row types.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kenyon and Wilson, and Kim (see the cited sources within the main text). The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Prove the polynomial, positivity, degree and Dyck-tiling assertions for the normalized inverse annular matrix~\cite{QuestionSource}.
+
+The common flat step is a canonical place to cut the cyclic path. Removing it identifies the unit specialization with all cover-inclusive tilings above a fixed ordinary Dyck path. Kim's formula evaluates the resulting row count.
+
+\section{The annular formula at one}
+
+In \href{https://arxiv.org/pdf/1107.3377v2\#page=37}{Kenyon and Wilson, version 2, Theorem A.1}, take $n=2k+2$. The normalized inverse $(1-\zeta)^k A_n^{-1}$ has polynomial entries of degree at most $k$. Formula (A.3) writes each as a sum of monomials weighted by nonnegative cover-inclusive Dyck tiling counts. At $\zeta=1$ the column choice disappears.
+
+\textbf{Divisibility.} Cut the cyclic paths at the common flat step and discard that step. The possible upper paths are precisely the ordinary Dyck paths above the resulting lower path $\lambda$ of semilength $k$. There are no cells across the cut. The sum at one is thus the ordinary fixed-lower-boundary count. \href{https://arxiv.org/pdf/1108.5558\#page=2}{Kim, Theorem 1.1} specialized at one gives
+\[
+B_{\lambda,S}(1)=\frac{k!}{\prod_{c\in\lambda}|c|}.
+\]
+Here a chord length counts the up steps in its closed interval. Since the denominator is an integer and the quotient is a count, each entry at one divides $k!$. This supplies every clause of version 1, Conjecture 6.1.
+
+Lean checks the final divisibility inference. The inverse and hook formulas are cited inputs.
+
+
+\section{Two extreme row types}
+A completely nested path has chord lengths $k,k-1,\ldots,1$ and hence row value one. A concatenation of $k$ single arches has every length equal to one, hence row value $k!$. The hook formula shows that these extremal values are attained without conditioning on the column. More explicitly, the product of hook sizes counts the obstruction to ordering the chords arbitrarily. Interleaving the lists of the child trees gives the recursion for the number of parent-before-child orders, with the root first in each tree. The multinomial factors telescope to $k!/\prod_c |c|$. This also realizes the unit row count as a count of linear extensions.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ShortConsequences.dyck} checks the final factorial divisibility implication. The inverse matrix and hook formulas are used from the cited papers. The cut and order interpretation are in the text.\par}
+
+The accompanying \texttt{Kenyon246.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1107.3377v1\#page=29}{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on $\mathbb{Z}$$^{2}$, Version 1, Conjecture 6.1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

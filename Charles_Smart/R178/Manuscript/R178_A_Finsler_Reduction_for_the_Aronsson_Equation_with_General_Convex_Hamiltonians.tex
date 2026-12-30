@@ -1,0 +1,303 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A Finsler reduction for the general convex Aronsson equation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\title{A Finsler Reduction for the Aronsson Equation with General Convex Hamiltonians}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a reduction of comparison with cones for the Aronsson equation of a finite convex Hamiltonian to the corresponding property for a Finsler norm in one higher dimension. The reduction applies to finite-valued upper semicontinuous viscosity subsolutions for Hamiltonians with bounded zero level set and uses no differentiability of the Hamiltonian. It yields automatic local Lipschitz regularity, without a preassigned local lower bound. The key is a truncated support-function lift and an oblique quadratic test, whose mixed Hessian block is handled by a Schur complement. Morfe's theorem for general, possibly nonsymmetric Finsler norms supplies the PDE comparison input. Combined with the cone characterization of Armstrong, Crandall, Julin and Smart, the written argument yields their converse from viscosity solutions to absolute minimizers under their hypotheses; the same equivalence holds even when the zero level set has interior, but uniqueness need not hold. A generic order-complete-field Lean reconstruction checks the actual quadratic-test, lift, cone-projection, sup-convolution and limiting reduction for every level, with ordinary finite-dimensional compactness and separation and Morfe's comparison theorem exposed as explicit inputs. The named real PDE library realization, the cited comparison theorem and the final measure-theoretic variational transfer are not claimed to have been kernel checked.
+\end{abstract}
+
+\section{Statements and relation to prior work}
+Consider a finite convex function \(H:\R^n\to\R\), where \(n\geq1\), satisfying
+\begin{equation}\label{hyp:H}
+ H(0)=\min H=0,\qquad K_0:=\{p:H(p)=0\}\ \text{is bounded}.
+\end{equation}
+For \(k\geq0\), put \(K_k=\{p:H(p)\leq k\}\) and
+\[
+ C_k(z)=\max_{p\in K_k}p\cdot z.
+\]
+These maxima exist, as proved below. Let \(U\subset\R^n\) be open. A continuous \(u:U\to\R\) is a viscosity subsolution of the Aronsson equation if every \(C^2\) upper test \(\varphi\) at \(x\in U\) satisfies
+\begin{equation}\label{eq:sub}
+ \max_{q\in\partial H(D\varphi(x))}
+ q^{\mathsf T}D^2\varphi(x)q\geq0.
+\end{equation}
+For supersolutions use lower tests, the minimum, and the opposite inequality. These are the conventions in Armstrong, Crandall, Julin and Smart \cite[(1.8) and Appendix A]{acjs}.
+
+\begin{theorem}\label{thm:main}
+Suppose \(H\) satisfies \eqref{hyp:H} and \(u\) is a continuous viscosity subsolution in \(U\). If \(V\) is a nonempty open set with \(\overline V\) a compact subset of \(U\), \(x_0\notin V\), and \(k\geq0\), then
+\begin{equation}\label{eq:cca}
+ \max_{\overline V}\big(u-C_k(\,\cdot-x_0)\big)
+ =\max_{\partial V}\big(u-C_k(\,\cdot-x_0)\big).
+\end{equation}
+\end{theorem}
+\begin{corollary}\label{cor:am}
+Under \eqref{hyp:H}, every continuous viscosity solution of the Aronsson equation for \(H\) is absolutely minimizing for \(H\) in \(U\) in the sense of \cite[(1.3)]{acjs}.
+\end{corollary}
+
+The authors of \cite{acjs} explicitly ask for this converse at the generality of their hypothesis (1.1); the corollary below also allows interior in the zero level set. Their Appendix A proves the forward implication from absolute minimization to the Aronsson equation. The converse was already known for more regular Hamiltonians; Morfe \cite[Theorem 2]{morfe} proves the subsolution and supersolution cone-comparison implications for arbitrary Finsler norms, including nonsymmetric nonsmooth norms. We use Morfe's theorem as an essential prior analytic input, not as a result established here. The contribution of this note is the explicit reduction of a general finite convex \(H\) to that theorem. The mathematical consequence is thus prior-dependent but not just the Finsler special case. We make no historical-priority assertion.
+
+\section{Preliminaries: compact sublevels and quadratic tests}
+A finite convex function on all of \(\R^n\) is continuous and has a nonempty compact subdifferential at every point, by the standard supporting-hyperplane theorem for its epigraph. Subgradients are bounded uniformly on a bounded ball. To see the latter concretely, place the ball in a box of radius \(R\) and let \(M\) bound \(H\) above on the larger box of radius \(R+1\). For \(p\) in the smaller box and \(q\in\partial H(p)\), the subgradient inequalities with \(p+e_i\) and \(p-e_i\) imply \(|q_i|\leq M\), since \(H(p)\geq0\).
+
+Choose \(R_0>0\) so \(K_0\) lies strictly inside the radius-\(R_0\) ball. Compactness of the sphere and continuity give \(\mu=\min_{|p|=R_0}H(p)>0\). For \(|p|>R_0\), convexity and \(H(0)=0\) imply
+\[
+ \mu\leq H(R_0p/|p|)\leq \frac{R_0}{|p|}H(p).
+\]
+Thus \(K_k\) lies in the ball of radius \(R_0+R_0k/\mu\), so it is compact. Its support function \(C_k\) is continuous.
+
+We will use the following equivalent quadratic form of \eqref{eq:sub}. Whenever there is a neighborhood of \(x\) on which
+\begin{equation}\label{eq:quadratic}
+ u(y)\leq u(x)+p\cdot(y-x)+\frac12(y-x)^{\mathsf T}A(y-x),
+\end{equation}
+there is \(q\in\partial H(p)\) with \(q^{\mathsf T}Aq\geq0\). Matrices may be taken symmetric; replacing any matrix by its symmetric part leaves the quadratic form unchanged. The implication from ordinary viscosity tests follows by using the displayed polynomial itself. Conversely, for a \(C^2\) upper test \(\varphi\), Taylor's theorem implies \eqref{eq:quadratic} with \(p=D\varphi(x)\) and \(A=D^2\varphi(x)+\eta I\) for every \(\eta>0\) on some sufficiently small neighborhood. Taking a convergent subsequence of the corresponding \(q_\eta\in\partial H(p)\) proves \eqref{eq:sub}. The same observation applies in one higher dimension to a finite Finsler Hamiltonian.
+
+\section{The support-function lift}
+First suppose \(k>0\) and \(u\) is Lipschitz with constant \(B\) on an open neighborhood \(O\) of \(\overline V\), with \(O\subset U\). A common local Lipschitz bound on \(O\) is sufficient.
+
+Choose \(R>B\) so \(K_k\subset\{|p|<R\}\), and set \(\delta=(R+1)^{-1}\). For \((p,r)\in\R^n\times\R\), define
+\begin{equation}\label{eq:J}
+ J(p,r)=\max\left\{
+ \delta(|p|+|r|),\
+ \sup_{\substack{|a|\leq R\\q\in\partial H(a)}}
+ \big[q\cdot p+r(1+H(a)-q\cdot a)\big]
+ \right\}.
+\end{equation}
+The regularizer \(|p|+|r|\) is a norm on the product space; it is chosen for a simple uniform coercive bound. The support terms are uniformly bounded on bounded \((p,r)\) by the preceding subgradient estimate. Thus \(J\) is finite, convex, positively one-homogeneous, nonnegative, and strictly positive away from zero. It is a possibly nonsymmetric Finsler norm in the definition of \cite{morfe}. Its dual norm is
+\[
+ \varphi(z,s)=\max\{p\cdot z+rs:J(p,r)\leq1\}.
+\]
+The sublevel set in this formula is compact because \(J\geq\delta(|p|+|r|)\); by the standard bipolar identity for a finite convex positive homogeneous function, \(\varphi^*=J\).
+
+\begin{lemma}\label{lem:slice}
+For \(|p|\leq R\),
+\[
+ J(p,1)=1+H(p), \qquad
+ (q,1+H(p)-q\cdot p)\in\partial J(p,1)\quad(q\in\partial H(p)).
+\]
+For every \(p\in\R^n\),
+\[
+ J(p,1)\leq1+k\ \Longleftrightarrow\ H(p)\leq k.
+\]
+\end{lemma}
+\begin{proof}
+For \(r=1\), the support term in \eqref{eq:J} equals \(1+H(a)+q\cdot(p-a)\leq1+H(p)\). Equality holds for \(a=p\) and any \(q\in\partial H(p)\). The regularizer on \(|p|\leq R\) is at most \(1\leq1+H(p)\), establishing the first identity. Each such maximizing linear support is everywhere below \(J\) and equal to it at \((p,1)\), so its slope belongs to the subdifferential of \(J\).
+
+For the sublevel equivalence it remains to exclude \(|p|>R\) and \(J(p,1)\leq1+k\). Because \(J(0,1)=1\) and \(J\) is convex, radial rescaling from \(p\) to \(p'=Rp/|p|\) would give \(J(p',1)\leq1+k\). The first identity would imply \(H(p')\leq k\), contradicting the strict inclusion \(K_k\subset\{|p|<R\}\).
+\end{proof}
+
+\begin{lemma}\label{lem:projection}
+For every \(z\in\R^n\),
+\begin{equation}\label{eq:proj}
+ C_k(z)=\min_{s\in\R}\big((1+k)\varphi(z,s)-s\big).
+\end{equation}
+There is a constant \(c_0>0\), independent of \(z\), such that
+\begin{equation}\label{eq:coerce}
+ (1+k)\varphi(z,s)-s\geq c_0|s|
+ \qquad(z\in\R^n,\ s\in\R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(D=\{(p,r):J(p,r)\leq1+k\}\). Its support function is \((1+k)\varphi\) by homogeneity. For \(p\in K_k\), Lemma~\ref{lem:slice} gives \((p,1)\in D\), whence the expression in \eqref{eq:proj} is at least \(p\cdot z\). Maximizing over \(p\) gives the lower bound \(C_k(z)\).
+
+For the other inequality, on the interval of \(r\)-coordinates in \(D\), define
+\[
+ g(r)=\max\{p\cdot z:(p,r)\in D\}.
+\]
+This is a finite concave function of \(r\). Since \(J(0,1)=1<1+k\) and \(J(0,r)=r\) for positive \(r\), the point \(1\) is interior to that interval. Thus there is a supporting slope \(\beta\) at \(1\) with \(g(r)\leq g(1)+\beta(r-1)\) throughout its domain. At \(s=-\beta\) the expression in \eqref{eq:proj} equals
+\[
+ \max_r\big(g(r)-\beta r\big)+\beta
+ \leq g(1)=C_k(z).
+\]
+This proves existence of a minimizing \(s\) and the identity. Finally choose \(0<c_0<1\) with \(c_0\leq k\). Then \((0,1+c_0),(0,1-c_0)\in D\), giving both lower bounds \(c_0s\) and \(-c_0s\) on the left of \eqref{eq:coerce}. Their maximum is the claimed coercive bound.
+\end{proof}
+
+\section{Actual upper tests of the lifted function}
+Define \(w(x,t)=u(x)+t\) on \(O\times\R\). We prove that \(w\) is a viscosity subsolution of the Finsler infinity Laplacian associated with \(\varphi\):
+\begin{equation}\label{eq:liftpde}
+ \max_{\xi\in\partial J(D\Psi(x,t))}
+ \xi^{\mathsf T}D^2\Psi(x,t)\xi\geq0
+\end{equation}
+for every upper test. By the quadratic-test equivalence above, it suffices to take an actual quadratic upper test at \((x,t)\). Translate the coordinates of the test point to displacements \((h,s)\), and write its gradient \((p,r)\) and Hessian blocks
+\[
+ \begin{pmatrix}A&b\\b^{\mathsf T}&c\end{pmatrix}.
+\]
+The actual contact inequality reads
+\begin{equation}\label{eq:liftcontact}
+ u(x+h)+s
+ \leq u(x)+p\cdot h+rs+
+ \tfrac12\big(h^{\mathsf T}Ah+2s\,b\cdot h+cs^2\big)
+\end{equation}
+for all sufficiently small \(h,s\).
+
+Setting \(h=0\) and taking positive and negative \(s\to0\) shows \(r=1\); then \eqref{eq:liftcontact} at \(h=0\) gives \(c\geq0\). Setting \(s=0\) and taking \(h=\tau v\), \(\tau\downarrow0\), the Lipschitz lower bound \(u(x+\tau v)\geq u(x)-B\tau|v|\) yields
+\[
+ -B|v|\leq p\cdot v.
+\]
+Taking \(v=-p\) shows \(|p|\leq B<R\).
+
+Fix \(\eta>0\). In \eqref{eq:liftcontact} take
+\[
+ s=-\frac{b\cdot h}{c+\eta}.
+\]
+This is an admissible vertical displacement for all sufficiently small \(h\). Add the nonnegative quantity \(\eta s^2/2\) to the right side before substitution. Since \(r=1\), the resulting genuine upper test for \(u\) is
+\[
+ u(x+h)\leq u(x)+p\cdot h+
+ \frac12h^{\mathsf T}\left(A-\frac{bb^{\mathsf T}}{c+\eta}\right)h.
+\]
+The mixed Hessian block is essential. By \eqref{eq:quadratic}, some \(q_\eta\in\partial H(p)\) satisfies
+\[
+ q_\eta^{\mathsf T}Aq_\eta-\frac{(b\cdot q_\eta)^2}{c+\eta}\geq0.
+\]
+Completing the square shows that for every \(a\in\R\),
+\[
+ q_\eta^{\mathsf T}Aq_\eta+
+ 2a\,b\cdot q_\eta+(c+\eta)a^2\geq0 .
+\]
+Choose \(a_\eta=1+H(p)-q_\eta\cdot p\). Lemma~\ref{lem:slice} gives
+\(\xi_\eta=(q_\eta,a_\eta)\in\partial J(p,1)\). Consequently the unregularized quadratic form at \(\xi_\eta\) is at least \(-\eta a_\eta^2\).
+
+The vertical coordinates \(a_\eta\) are uniformly bounded because \(\partial H(p)\) is compact. The maximum of the unregularized form on the nonempty compact set \(\partial J(p,1)\) therefore is at least \(-\eta D^2\) for every \(\eta>0\), for a constant \(D\). It must be nonnegative. This proves \eqref{eq:liftpde} for actual quadratic tests, and hence for the usual smooth tests. In particular \(w\) meets the subsolution hypothesis of \cite[Theorem 2]{morfe}.
+
+\section{Cone comparison in the base and removal of regularity}
+By Morfe's theorem for the Finsler norm \(\varphi\), the function \(w\) satisfies comparison with cones from above. Apply it on \(V_T=V\times(-T,T)\), vertex \((x_0,0)\notin V_T\), and cone coefficient \(1+k>0\):
+\[
+ \max_{\overline V\times[-T,T]}
+ \big[u(x)+t-(1+k)\varphi(x-x_0,t)\big]
+ =
+ \max_{\partial V_T}
+ \big[u(x)+t-(1+k)\varphi(x-x_0,t)\big].
+\]
+By Lemma~\ref{lem:projection}, the maximum over all vertical coordinates for fixed \(x\) equals \(u(x)-C_k(x-x_0)\). By \eqref{eq:coerce}, the displayed bracket is at most \(u(x)-c_0|t|\). Choose \(T\) so large that
+\[
+ \max_{\overline V}u-c_0T
+ <\min_{\overline V}\big(u-C_k(\,\cdot-x_0)\big).
+\]
+Then every vertical maximum over \(t\in\R\) is attained with \(|t|<T\); all values on the top and bottom of the cylinder are smaller than the vertical maxima. The remaining lateral boundary is \(\partial V\times[-T,T]\). The displayed equality projects exactly to \eqref{eq:cca}. This proves the positive-level comparison for Lipschitz subsolutions.
+
+Now let \(u\) be merely continuous. Choose bounded open sets \(A,O\) with
+\[
+ \overline V\subset A,\qquad \overline A\subset O,\qquad
+ D:=\overline O\subset U
+\]
+and the last two inclusions compact. Let
+\[
+ u_\eps(x)=\max_{y\in D}\left(u(y)-\frac{|x-y|^2}{2\eps}\right),
+ \qquad x\in A.
+\]
+The maximum exists by compactness. If \(|u|\leq M\) on \(D\), the candidate \(y=x\) shows \(u_\eps(x)\geq u(x)\); every maximizing \(y\) has \(|x-y|^2\leq4M\eps\). Uniform continuity of \(u\) on \(D\) implies \(u_\eps\to u\) uniformly on \(A\), in particular on \(\overline V\). Since \(\overline A\) is a positive distance from \(D\setminus O\), for all sufficiently small \(\eps\) every maximizing \(y\) lies in \(O\).
+
+On the bounded set \(A\), \(u_\eps\) is Lipschitz with a finite constant depending on \(\eps\): the differences of quadratic penalties at two points of \(A\) are bounded by a common constant times their distance, uniformly over \(y\in D\), and this bound passes to the maxima. In particular \(u_\eps\) is continuous. To verify the viscosity subsolution property, let a quadratic upper test with gradient \(p\) and Hessian \(Q\) touch \(u_\eps\) at \(x\in A\), and let \(y\in O\) be a corresponding maximizer. For small \(h\) with \(y+h\in O\) and \(x+h\in A\), the common penalty satisfies
+\[
+ u(y+h)-\frac{|x-y|^2}{2\eps}\leq u_\eps(x+h).
+\]
+Subtract equality at the contact points and use the quadratic upper test. It follows that
+\[
+ u(y+h)\leq u(y)+p\cdot h+\tfrac12h^{\mathsf T}Qh.
+\]
+Thus the same gradient and Hessian are an actual quadratic upper contact for \(u\) at \(y\). Applying \eqref{eq:quadratic} proves the subsolution property for \(u_\eps\). The previously proved comparison applies to it. Passing to the uniform limit on \(\overline V\) proves \eqref{eq:cca} for every \(k>0\).
+
+Finally, \(C_k\to C_0\) uniformly on bounded \(z\)-sets as \(k\downarrow0\). For clarity, given \(d>0\), the compact set \(K_1\cap\{p:\operatorname{dist}(p,K_0)\geq d\}\), if nonempty, has strictly positive minimum of \(H\). Consequently for sufficiently small positive \(k\), each \(p\in K_k\) is within distance \(d\) of \(K_0\). Since \(K_0\subset K_k\), their support functions satisfy \(0\leq C_k(z)-C_0(z)\leq d|z|\) for such \(k\). This gives the required uniform convergence. Passing to the limit in \eqref{eq:cca} proves the zero-level assertion. Theorem~\ref{thm:main} is proved.
+
+\section{Semicontinuous subsolutions and automatic local Lipschitz regularity}
+The preceding reduction also applies without a preassigned continuity or local lower-bound hypothesis on a finite-valued upper semicontinuous subsolution.
+
+\begin{theorem}\label{thm:usc}
+Under \eqref{hyp:H}, let $u:U\to\R$ be finite-valued and upper semicontinuous, satisfying \eqref{eq:sub} at every upper viscosity test. Then $u$ satisfies \eqref{eq:cca} for all compactly contained $V$ and all $k\ge0$. Moreover $u$ is locally Lipschitz, hence continuous. The corresponding statements for finite-valued lower semicontinuous supersolutions hold with comparison from below, using cones $-C_k(x_0-x)$.
+\end{theorem}
+\begin{proof}
+For every $M>0$ define $u^M=\max(u,-M)$. This remains an upper semicontinuous subsolution: an upper test at a point of contact touches at least one of the two branches from above, because each branch is bounded by the maximum and one agrees at the contact point. The constant branch is a subsolution since its upper test has gradient zero and nonnegative Hessian (in particular $0\in\partial H(0)$). Thus the assertion holds regardless of ties.
+
+Fix nested open sets $A,O$ and a compact $D=\overline O$ as in the proof above. The finite upper semicontinuous function $u^M$ is bounded above on $D$, and bounded below by $-M$. Its sup-convolution
+\[
+ u^M_\eps(x)=\max_{y\in D}\left(u^M(y)-\frac{|x-y|^2}{2\eps}\right),\qquad x\in A,
+\]
+has an attaining maximizer by upper semicontinuity on compact $D$. Since $x\in D$ is an allowable candidate, any maximizer has squared displacement at most $2\eps\,\operatorname{osc}_D u^M$. Thus all maximizers lie in the open $O$ for sufficiently small $\eps$, uniformly over $x\in A$, by the positive separation of $\overline A$ from $D\setminus O$. The supremum of the quadratic-penalty objectives is Lipschitz on the bounded set $A$, by the same uniform penalty-difference estimate as before; continuity of $u^M$ is not needed. At a quadratic upper test of $u^M_\eps$ at $x$, translating both $x$ and an interior maximizer $y$ by the same sufficiently small $h$ leaves the penalty unchanged. Consequently the identical quadratic gradient and Hessian give a true upper contact for $u^M$ at $y$. Its subsolution condition transfers to $u^M_\eps$. We can therefore apply the positive-level Lipschitz comparison already proved.
+
+It remains to pass to $u^M$. For any nonempty compact $P\subset A$ and continuous $f:P\to\R$ we have
+\[
+ \lim_{\eps\downarrow0}\max_{x\in P}(u^M_\eps(x)-f(x))
+ =\max_{x\in P}(u^M(x)-f(x)).
+\tag{*}
+\]
+The right-hand maximum exists by upper semicontinuity. The inequality of lower limits follows from the candidate $y=x$. To bound the upper limit, choose a sequence approaching that upper limit, maximizers $x_\eps\in P$ and corresponding $y_\eps\in D$. After subselection $x_\eps\to x_*$ in $P$, and the displacement estimate gives $y_\eps\to x_*$. Dropping the nonnegative penalty and applying upper semicontinuity bounds the upper limit by $u^M(x_*)-f(x_*)$. Taking $P=\overline V$ and $P=\partial V$ and $f=C_k(\,\cdot-x_0)$ proves \eqref{eq:cca} for $u^M$ and $k>0$. On each of these two compact sets
+\[
+ \max_P(u^M-f)=\max\{\max_P(u-f),-M-\min_P f\}.
+\]
+The first term on the right is finite; hence for large $M$ the first term wins. This proves comparison for $u$ itself. The uniform support-function limit $C_k\to C_0$ on bounded sets established earlier gives the result at $k=0$.
+
+For local regularity fix $x\in U$ and $r>0$ with $\overline B(x,2r)\subset U$. Write $A_0=\max_{\overline B(x,2r)}u$. Since $H$ is finite and continuous, for any finite $L$ there is $k>0$ for which $K_k$ contains the closed ball of radius $L$ (take $k$ at least the maximum of $H$ on that ball). All these sublevels are compact by Section 2. Choose $Lr\ge A_0-u(x)+2$ and such a $k$, and put $B_k=\max_{p\in K_k}|p|>0$. Then
+\[
+ L|z|\le C_k(z)\le B_k|z|.
+\]
+Take $y\ne x$ with $|y-x|<r/2$ and $B_k|y-x|<1$. The open punctured ball $B(y,r)\setminus\{y\}$ has compact closure in $U$, and its boundary consists of the sphere and the removed center. Using comparison with vertex $y$, evaluated at $x$, gives
+\[
+ u(x)-C_k(x-y)\le\max\{u(y), A_0-Lr\}.
+\]
+The left-hand side is greater than $u(x)-1$ and the sphere term at most $u(x)-2$, so $u(y)\ge u(x)-C_k(x-y)$. Similarly comparison on $B(x,r)\setminus\{x\}$ with vertex $x$ gives $u(y)\le u(x)+C_k(y-x)$. Therefore $|u(y)-u(x)|\le B_k|y-x|$ near $x$, proving continuity and a lower bound on a smaller closed ball around $x$.
+
+For a pairwise Lipschitz bound choose $\rho>0$ with $\overline B(x,\rho)\subset U$ on which $m_0\le u\le A_0$ for some finite $m_0$. Choose $k_1$ with $K_{k_1}$ containing a ball of radius $L_1$ where $L_1\rho/2>A_0-m_0$, and let $B_1$ be its maximum radius. For distinct $a,b\in B(x,\rho/4)$ one has $|a-b|<\rho/2$. The punctured ball $B(a,\rho/2)\setminus\{a\}$ is contained with its closure in $B(x,\rho)$. Its sphere values of $u-C_{k_1}(\cdot-a)$ are below $m_0\le u(a)$, so comparison implies $u(b)-u(a)\le B_1|b-a|$. Interchanging $a,b$ gives the opposite bound. This proves local Lipschitzness.
+
+For a lower semicontinuous supersolution $v$, the function $-v$ is upper semicontinuous and satisfies the subsolution inequality for $\widehat H(p)=H(-p)$: lower tests become upper tests with reversed gradient and Hessian, and $\partial\widehat H(p)=-\partial H(-p)$. Its support function is $\widehat C_k(z)=C_k(-z)$. The already proved assertion yields precisely the stated lower comparison and local regularity.
+\end{proof}
+
+\section{The zero-level interior and nonuniqueness}
+The empty-interior assumption on $K_0$ can also be dropped from the \emph{equivalence} between continuous viscosity solutions and absolute minimizers, although it cannot be dropped from the general uniqueness theorem. Armstrong--Crandall--Julin--Smart \cite{acjs} state explicitly in their introduction and before Lemma~5.2 that the empty-interior condition is needed only in their patching argument. Their proof of the cone/variational equivalence in Theorem~4.8 (Propositions~3.1, 3.2, Lemma~4.3 and Proposition~4.7), and Proposition~A.1 in Appendix~A, precede or are independent of patching. The positive-level cone facts they use follow from boundedness of $K_0$ and radial convexity, while the zero-level support is that of $K_0$ itself; positive-level support convergence follows as above. Thus the variational consequence in the next section uses their theorem's proof under bounded $K_0$, with no empty-interior hypothesis. This reliance on the established proof is prior-dependent; we do not claim a new proof of their full equivalence criterion or of Morfe's theorem.
+
+For example, on the unit ball let $H(p)=\max\{|p|-1,0\}$. The two distinct functions $u_0(x)=0$ and $u_1(x)=(1-|x|^2)/4$ have the same zero boundary data. Both have $|Du|<1$ throughout the ball, so every upper or lower test has the same gradient, with subdifferential $\{0\}$, and both are viscosity solutions. They are also absolute minimizers since their energy is zero on every subdomain. This elementary example shows why the enlarged equivalence asserts neither uniqueness nor a new existence theorem for arbitrary boundary data.
+
+\paragraph{Verification scope of the extension.} The finite-valued semicontinuous truncation, compact-maximum passage, automatic Lipschitz estimate, and widened variational equivalence are written mathematical arguments. These new extensions have not themselves been replayed in Lean; the earlier generic integrated cone-reduction theorem retains its original hypotheses.
+
+\section{The variational consequence}
+Under \eqref{hyp:H}, use the cone/variational equivalence from \cite{acjs} with its empty-interior dependence as explained in the preceding section. Theorem~\ref{thm:main} and \cite[Theorem 4.8]{acjs} show that \(u\) is absolutely subminimizing, by localization on relatively compact open neighborhoods where \(u\) is bounded. The function \(-u\) is a viscosity subsolution for \(\widehat H(p)=H(-p)\): indeed \(\partial\widehat H(p)=-\partial H(-p)\), lower tests for \(u\) become upper tests for \(-u\), and their Hessians change sign. The same argument shows absolute superminimization for \(H\).
+
+For completeness, take \(V\Subset U\) and a competitor \(v\in C(\overline V)\) with \(v=u\) on \(\partial V\). As in \cite[(2.3)]{acjs}, declare the energy \(+\infty\) if \(v\) is not locally Lipschitz on \(V\). If its energy is infinite there is nothing to prove. Otherwise \(v\) is locally Lipschitz and has finite energy \(M=\|H(Dv)\|_{L^\infty(V)}\). Absolute sub- and superminimization give \(H(Du)\leq M\) almost everywhere on the open sets \(V_-=\{v<u\}\) and \(V_+=\{v>u\}\), respectively, since on each of their boundaries the two functions agree. The functions are locally Lipschitz by the cone characterization. On the remaining equality set, their gradients agree almost everywhere: apply Rademacher's theorem and the density-point theorem to the zero set of the locally Lipschitz difference. Hence \(H(Du)\leq M\) almost everywhere on all of \(V\). This proves the absolute minimizing inequality and Corollary~\ref{cor:am}. Together with the forward implication in \cite[Appendix A]{acjs}, it gives the written equivalence under \eqref{hyp:H}; the separate uniqueness theorem of \cite{acjs} requires the empty-interior condition.
+
+\section{Formal verification and exact scope}
+The companion source \texttt{SmartAronsson.lean}, using Lean 4.33.0 and the previously checked Std-only modules, provides the integrated \texttt{SmartAronsson.full\_cone\_reduction} theorem. It works over a generic ordered field with least upper bounds. The construction in that source uses actual finite coordinate vectors, sums, dot products, quadratic forms, functions and predicates on coordinates. In particular it does not postulate that a lifted jet or an approximating viscosity subsolution exists.
+
+The main verification steps are:
+\begin{itemize}
+\item \texttt{sublevel\_bounded\_from\_zero}: convex radial growth and a compact sphere minimum imply boundedness of all sublevels from boundedness of the zero set. Supporting hyperplanes give actual subgradients. The source constructs the Finsler lift with the product regularizer \(|p|+|r|\), proves convexity, homogeneity, positivity, the exact slice and the lifted subgradient.
+\item \texttt{lifted\_quad\_contact}, \texttt{build\_finsler\_lift}: the upper-test predicates are literal local quadratic inequalities on coordinate boxes. The proof extracts the actual vertical slope and curvature and the horizontal Lipschitz gradient bound, constructs the oblique test with the exact Schur complement, eliminates \(\eta\) via the attained maximum of the lifted quadratic form, and proves the actual lifted quadratic-test condition. It does not assume smoothness closure of an arbitrary test family.
+\item \texttt{lip\_quadratic\_cone}: constructs the dual support by a compact maximum, proves exact vertical projection using the convex support-slope argument and order completeness, proves vertical coercivity, and projects Morfe's supplied cylinder comparison to the original cone comparison.
+\item The sup-convolution existence, contact and continuity lemmas, together with the positive-level comparison lemma: forms the actual supremum of the quadratic-penalty objectives using a general compact scalar maximum principle, proves objective continuity, maximizer distance and interiority, quantitative uniform approximation, local Lipschitzness and continuity of the approximation, and transfers actual quadratic contacts. This applies the Lipschitz comparison to those constructed approximants and passes to the uniform limit.
+\item \texttt{zero\_level\_approx}, \texttt{full\_cone\_reduction}: proves compact proximity of the positive sublevel to the zero set by minimizing \(H\) on the explicit set bounded away from \(K_0\); obtains uniform support-function proximity and the comparison for every level \(k\geq0\).
+\end{itemize}
+
+The assumptions of the integrated generic theorem are explicit: the ordered-field least-upper-bound property, the Euclidean norm identities (nonnegativity, its squared dot-product formula, symmetry, convexity and positive homogeneity), finite convex epigraph supporting hyperplanes, ordinary extrema of continuous, linear and quadratic functions on nonempty closed bounded finite-dimensional sets, and actual nested open/closed bounded predicates with the positive separation margin and uniform continuity of \(u\) on the compact approximation set. These are standard finite-dimensional real facts, not specialized assertions of the desired conclusion. For actual subsets of \(\R^n\), the nested-domain data are furnished by the choices of \(A,O,D,\overline V,\partial V\) above; coordinate boxes define the ordinary topology. A further explicit assumption \texttt{MorfeInput} is exactly the lifted cone-comparison implication with the actual Finsler support functions and actual lifted quadratic upper tests. It is assumed only for continuous approximants with the stated local Lipschitz bound. The ordinary real realization follows in writing from the quadratic-test equivalence and \cite[Theorem 2]{morfe}; Morfe's PDE theorem itself is not re-proved in Lean.
+
+The printed axiom reports of ten principal declarations, including \texttt{full\_cone\_reduction}, contain only the standard foundational axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Reproduction requires compiling the fourteen companion modules in the dependency order given in the included Lean replay instructions, with the output directory in \texttt{LEAN\_PATH}. The original owner-written proof is retained separately. The fresh verification is an integrated formal reduction, not an end-to-end named Mathlib real PDE theorem. The real compactness/separation instantiation, Morfe's independent theorem, ACJS's variational criterion and the final almost-everywhere gradient interpretation remain explicit written/prior inputs. The earlier formal \texttt{energy\_glue} verifies the corresponding null-set logic under a gradient-coincidence interface; it is not a Rademacher theorem proof.
+
+
+
+
+
+The argument relies essentially on the prior results identified above. The scope of kernel verification is deliberately distinguished from the cited real analysis and PDE inputs. Historical priority and independent specialist review remain open.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{acjs}
+S.~N. Armstrong, M.~G. Crandall, V. Julin, and C.~K. Smart,
+\emph{Convexity criteria and uniqueness of absolutely minimizing functions},
+Archive for Rational Mechanics and Analysis \textbf{200} (2011), 405--443;
+\href{https://arxiv.org/abs/1003.3171}{arXiv:1003.3171}, especially Theorem 4.8 and Appendix A.
+\bibitem{morfe}
+P.~S. Morfe,
+\emph{Comparison Principles for the Finsler Infinity Laplacian with Applications to Minimal Lipschitz Extensions},
+\href{https://arxiv.org/abs/2405.05684v1}{arXiv:2405.05684v1} (2024), especially Theorem 2.
+\end{thebibliography}
+\end{document}
+

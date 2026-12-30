@@ -1,0 +1,270 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Counting double sumsets in odd-characteristic vector spaces},
+  pdfauthor={Sai Suhas Rangineeni},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Counting double sumsets in odd-characteristic vector spaces}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Manuscript, 29 December 2026.} The explicit question is N. Alon
+and O. Zamir, \emph{Sumsets in the Hypercube}, SIAM J. Discrete Math. 39
+(2025), section 8, p.11, https://arxiv.org/pdf/2403.16589v2: count
+double sumsets in F\_p\^{}n for p\textgreater2. Sums here allow
+repetitions.
+
+Let M\_p(n)=\textbar\{A+A:A⊆F\_p\^{}n\}\textbar{} and N=p\^{}n.~For
+every fixed odd prime,
+
+\begin{verbatim}
+lim (log_2 M_p(n))/p^n = c(p) =
+   (p+1)/(3p)     p≡2 (mod 3),
+   1/3            p=3 or p≡1 (mod 3).
+\end{verbatim}
+
+Moreover for p≡2 mod 3, with t=(p+1)/3,
+
+\begin{verbatim}
+M_p(n) ~ [p(p−1)/2] [(p^n−1)/(p−1)] 2^{t p^{n−1}}
+       = p(p^n−1)/2 · 2^{t p^{n−1}}.
+\end{verbatim}
+
+Almost every double sumset in this case contains the inverse image of a
+length-(2t−1) arithmetic progression in a one-dimensional quotient.
+Almost all subsets containing one such inverse image are double sumsets.
+No multiplicative asymptotic for p=3 or p≡1 is asserted.
+
+\subsection{1. Regular quotient, two ways to
+encode}\label{regular-quotient-two-ways-to-encode}
+
+Fix a small η\textgreater0. Green's arithmetic regularity lemma for
+fixed p gives each A a subspace H of bounded codimension, at most
+D(p,η,δ). All but an η-fraction of cosets are δ-Fourier-uniform, where δ
+is chosen sufficiently small relative to η. In Q=G/H let C consist of
+the good fibers of density ≥η. Then A has at most 2ηN elements outside
+the lift of C. Let F=2C=C+C. For each z∈F choose one pair x,y∈C with
+x+y=z. In that fiber the convolution of the two normalized indicators
+has constant term ≥η². Its nonconstant part has mean square ≤δ² by
+Parseval and the uniform Fourier bound. Consequently at most δ²/η⁴ of
+the fiber is missing from A+A. This includes x=y, because repeated
+elements are allowed. Arrange δ²/η⁴≤η. Thus there are at most ηN holes
+in the lift of F.
+
+For a fixed quotient and C, count representations either by input bits
+on the lift of C and the low exceptions, or by output bits outside lift
+F and the holes inside. Each sparse error has at most
+2\^{}\{h(2η)N+o(N)\} possibilities. Subspaces of bounded codimension,
+and subsets of their bounded quotients, supply 2\^{}\{o(N)\}
+possibilities uniformly for fixed accuracy. Therefore the exponent
+contribution is at most
+min(\textbar C\textbar/\textbar Q\textbar,1−\textbar2C\textbar/\textbar Q\textbar)+h(2η)+o(1).
+C empty contributes zero in the minimum.
+
+\subsection{2. Kneser and the integer
+optimization}\label{kneser-and-the-integer-optimization}
+
+For nonempty C, let J be the stabilizer of 2C in Q, let
+q=\textbar Q/J\textbar=p\^{}d, and write a=\textbar(C+J)/J\textbar. The
+image has aperiodic sumset. Kneser's theorem gives
+\textbar2C\textbar/\textbar Q\textbar{} ≥ (2a−1)/q, and
+\textbar C\textbar/\textbar Q\textbar{} ≤ a/q. (If q=1 the output
+exponent is zero.) Since for integer a,
+
+\begin{verbatim}
+min(a,q−2a+1) ≤ floor((q+1)/3),
+\end{verbatim}
+
+prove by splitting a≤floor((q+1)/3) or a≥floor((q+1)/3)+1. For q≡0,1 mod
+3 this is at most q/3. If q≡2, it is (q+1)/3, maximized as a density at
+q=p when p≡2. Therefore sending n→∞ first and η→0 next proves the
+required upper rates. No bound on regularity as η→0 is needed.
+
+\subsection{3. Lower bounds; a recursive construction for
+p≡1}\label{lower-bounds-a-recursive-construction-for-p1}
+
+For p=3 take B arbitrary in a nonzero coset of H=F\_3\^{}\{n−1\} and
+A=B∪\{0\}; the restriction of A+A to that coset is B.
+
+For p=3t−1, take U=H×\{0,\ldots,t−1\}, r=2t−1. For arbitrary B⊆U take
+A=B∪\{(0,r)\}. Since U+U=H×\{0,\ldots,2t−2\}, the cosets with labels
+r,\ldots,p−1 are supplied exactly by B+(0,r); the marker self-sum has
+tag t−1. Hence recover B, giving at least 2\^{}\{t\textbar H\textbar\}
+outputs.
+
+The crucial case p=3k+1 (k≥2) is NOT covered by the maximum sum-free
+density (which is smaller than 1/3). Use recursion. Write G=H×F\_p.~For
+i=0,\ldots,k−1 put arbitrary B\_i⊆H in fiber i. Put any representative
+D⊆H of a chosen double sumset D+D in fiber k. Add the singleton marker
+(0,2k+1). Sums of two ordinary fibers have tags at most 2k; they hit 2k
+only if both tags k. The marker with a fiber i\textless k hits distinct
+tags 2k+1,\ldots,3k, giving exactly B\_i in the respective fibers. The
+marker with fiber k wraps to tag 0, and its self-sum wraps to tag
+k+1\textless2k (k≥2). Thus the output fibers 2k+1,\ldots,3k recover all
+B\_i, while fiber 2k recovers D+D. This proves M\_p(n)≥2\^{}\{k
+p\^{}\{n−1\}\} M\_p(n−1). Since M\_p(0)=2, log\_2
+M\_p(n)≥1+k(1+p+\ldots+p\textsuperscript{\{n−1\})=1+(p}n−1)/3. This
+settles the sharp rate for the final congruence class.
+
+\subsection{4. Type-I prime: exponential gap outside the canonical
+families}\label{type-i-prime-exponential-gap-outside-the-canonical-families}
+
+Assume p=3t−1≥5 fixed. With α=t/p, the integer optimization gives a
+fixed gap from α whenever q≠p: for q≥p² the bound is at most
+(1+1/p²)/3\textless α, and q=1 contributes zero. When q=p, if a≠t then
+the minimum is ≤(t−1)/p.~When a=t but
+\textbar2C\textbar/\textbar Q\textbar\textgreater(2t−1)/p, the image
+sumset has integer size ≥2t and the output exponent is ≤(t−1)/p.~Choose
+η so small that the sparse entropy is much less than all these fixed
+gaps. All such cases contribute ≤2\^{}\{(α−ε)N\} for some
+ε\textgreater0, after the quotient overhead.
+
+The remaining case q=p, a=t,
+\textbar2C\textbar/\textbar Q\textbar=(2t−1)/p.~Let
+V=(C+J)/J⊆F\_p.~Vosper's theorem applies (t≥2 and 2t−1≤p−2), so V is an
+arithmetic progression of length t. Let U be its inverse image in G, a
+union of t cosets of a codimension-one subspace L. A outside U is sparse
+(≤2ηN). Put P=U+U, a union of 2t−1 consecutive L-cosets.
+
+If x∈P is missing from A+A, choose cosets R,S⊆U with R+S=x+L. The
+involution y↦x−y pairs R and S bijectively when R≠S
+(\textbar L\textbar{} disjoint pairs); when R=S it has one fixed point
+and (\textbar L\textbar−1)/2 disjoint pairs, since p is odd. In either
+case there are ≥(\textbar L\textbar−1)/2 disjoint pairs within U, and
+A∩U cannot select both vertices of any such pair. Hence for each x, at
+most
+2\textsuperscript{\{\textbar U\textbar\}(3/4)}\{(\textbar L\textbar−1)/2\}
+choices of A∩U are possible. Multiply by N and sparse exceptions. The
+number of subspaces/quotients/choices is 2\^{}\{o(N)\} as before, and
+choose η smaller if necessary to retain a constant exponential gap.
+Every remaining output contains P. This argument does not require the
+C-fibers to cover nearly all of U, only C⊆U and sparse A outside U.
+
+\subsection{5. Almost all canonical members are
+realized}\label{almost-all-canonical-members-are-realized}
+
+Fix L and normalize the quotient progression V by an affine change of
+input coordinates to \{0,\ldots,t−1\}; the corresponding output change
+is x↦d x+2a. Since p is odd, this mapping reaches any length-(2t−1)
+quotient progression. In a random subset B⊆U, each x∈P has probability
+≤(3/4)\^{}\{(\textbar L\textbar−1)/2\} of not lying in B+B by the same
+disjoint-pair argument. Thus all but o(2\^{}\{t\textbar L\textbar\})
+choices have B+B=P. The singleton marker construction of section 3
+realizes exactly P∪(B+marker). The translation is a bijection from U
+onto G\textbackslash{}P, so almost all 2\^{}\{t\textbar L\textbar\} possible supersets
+of P arise.
+
+The complement W=G\textbackslash{}P is a union of t consecutive cosets in the quotient,
+i.e.~inverse image of a length-t AP. There are p(p−1)/2 different APs of
+length t in F\_p.~Indeed, the nonzero step of a length-t interval is
+uniquely determined up to sign: normalize to {[}0,t−1{]}, and any
+prospective step d gives overlap \textbar V∩(V+d)\textbar≥t−1; since
+2t≤p, that overlap equals max(t−d,0)+max(t−(p−d),0) for 1≤d\textless p,
+forcing d=1 or p−1. Starting labels for a fixed step produce distinct
+intervals, as a nonzero stabilizing shift would span the whole prime
+cyclic group. Each AP is counted exactly twice by orientation. This
+yields p(p−1)/2. There are (p\^{}n−1)/(p−1) hyperplanes. Distinct W for
+one hyperplane intersect in at most (t−1)\textbar L\textbar. For
+different hyperplanes the quotient functionals are independent, so
+intersection size t² N/p² = t\textbar L\textbar−t(p−t)N/p² ≤
+t\textbar L\textbar−N/p². For all pairs the exponential gap is at least
+N/p². Therefore overlap of the associated powerset families is
+negligible by a union bound over O(N²) pairs. Combine the upper/lower
+gap and matching union counts to prove the asserted multiplicative
+formula and typical structure.
+
+\subsection{Prior art and scope}\label{prior-art-and-scope}
+
+Green--Ruzsa, \emph{Counting sumsets and sum-free sets modulo a prime}
+(2004/05), treats the prime order tending to infinity, not fixed p and
+n→∞. Sargsyan, \emph{Counting sumsets and differences in abelian group},
+DOI 10.17377/daio.2015.22.449, Theorem 3 explicitly assumes both group
+size and exponent tend to infinity; this excludes fixed p.~Sargsyan
+2016/17 DOI 10.4213/dm1370 has different hypotheses to audit.
+Alon--Granville--Ubis 2010 counts A+B, not the identical-summand
+problem. The p≡1 recursive construction and type-I canonical family
+stability are the essential new steps; Green regularity, Kneser and
+Vosper are standard cited external facts. See final independent
+originality audit in the verification directory.
+
+Detailed 2016 check: original Russian PDF p.72 theorem 5,
+https://www.mathnet.ru/links/d77912cdc73eb78a910252e1fdea929d/dm1370.pdf,
+assumes ν\textgreater4(k+l)−3 and bounds c 2\^{}\{ν/(2(k+l)−1)\} below
+and 2\^{}\{n/(k+l+1)+(k+l−1)D(G)/(k+l+1)+κ(n)\} above. For two-sums and
+fixed exponent p≥7 the lower bound is constant in n, while even if the
+error κ(n) is interpreted as o(n), the upper leading rate 1/3+1/(3p) is
+not sharp for p≡1. For p≡2 the numerical upper rate agrees; no matching
+fixed-p lower bound or multiplicative count is stated. The singleton
+marker on a prime-order interval appears in Sargsyan's lemma 2 and is
+credited: the recursive lifting lower bound and type-I exact canonical
+enumeration are the distinguishing advances. Targeted searches of recent
+papers from 2025--26 and the ESA 2025 \emph{Testing Sumsets Is Hard}
+(binary only) found no matching results. This is a bounded literature
+review, not a priority guarantee.
+
+\subsection{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

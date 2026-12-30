@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Small windows for joint permutation sums along general score curves},
+pdfsubject={Projected spacing, fine scales and Gaussian decay}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Small windows for joint permutation sums along general score curves}\\[0.4em]
+\large Projected spacing, fine scales and Gaussian decay}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove small-ball bounds for weighted permutation sums in fixed dimension under a separation condition on one-dimensional projections of the scores. The estimates apply to polynomials of arbitrary distinct positive degrees, analytic curves and more general triangular arrays. In the two finer regimes the same argument gives Gaussian decay at the endpoint radius without a logarithmic cutoff on the largest weight difference. We use a spacing estimate on the circle and a random partition that preserves the required weight pairs.
+\end{abstract}
+
+\section{A projection hypothesis}
+
+Consider
+\[
+      S=\sum_{i=1}^n w_i v_{\pi(i)}\in\R^p,\qquad
+      \sum_i w_i=0,\qquad \sum_i w_i^2=1,
+\]
+where $\pi$ is uniform, $p$ is fixed and the $v_i$ are deterministic
+score vectors. The joint estimate in \cite[Thm.~2.10]{D} uses two
+consecutive polynomial degrees. Its authors ask about gaps between
+degrees on p.~9 and about scores beyond polynomials on p.~52.
+We give one criterion covering both questions, including the
+finer scales considered there.
+
+\begin{definition}
+The scores satisfy projected spacing with constants $\delta,b,B>0$
+if for each unit vector $\theta$ one can select at least $\delta n$
+of the numbers $\theta\cdot v_i$ lying in an interval of length
+$B$, with pairwise distances at least $b/n$. The selected indices
+may depend on the direction.
+\end{definition}
+
+Fix $0<\epsilon<1/2$. Use the following hypotheses on the weights.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The diameter of the weights is at most $1/(A\sqrt{\log n})$.
+\item No interval of length $\epsilon/\sqrt n$ contains more than
+$(1-\epsilon)n$ weights.
+\item Condition (ii) holds and there are at least $A n\log n$
+ordered pairs satisfying
+\[
+      n^{-3/2}\le |w_i-w_j|\le n^{-3/2+\epsilon}.
+\]
+\end{enumerate}
+
+\begin{theorem}\label{main}
+Assume projected spacing and any one of (i), (ii), (iii).
+In the corresponding case put
+\[
+ h_* = n^{-1},\qquad n^{-3/2},\qquad n^{-5/2+\epsilon},
+\]
+respectively. For $A$ sufficiently large in terms of the fixed
+constants, for all $h_*\le h\le1$ and $a\in\R^p$,
+\begin{align}
+ \Pr(\|S-a\|_\infty\le h)&\le C h^p.\label{plain}\\
+ \intertext{If also $\max_i\|v_i\|_2\le M$, then}
+ \Pr(\|S-a\|_\infty\le h)&\le C h^p\exp(-c\|a\|_2^2).\label{decay}
+\end{align}
+The constants may depend on the projection parameters, dimension
+and $\epsilon$, and in \eqref{decay} on $M$. Cases (ii) and (iii)
+do not require (i).
+\end{theorem}
+
+\section{The circle estimate}
+
+Write $\|x\|_{\mathbb T}$ for distance to the nearest integer.
+Suppose $m\ge\delta n$ points $y_i$ have spacing at least $b/n$
+in a real interval of length $B$. There are $c_0,c_1>0$ such
+that for $0\le t\le c_0 n$ and any real $z$,
+\begin{equation}\label{circle}
+  \sum_{i=1}^m\|t(y_i-z)\|_{\mathbb T}^2
+         \ \ge\ c_1 n\min(1,t^2).
+\end{equation}
+For $t>0$ set $e=r\min(1,t)$, $0<r\le1/2$. Fewer than $e$
+units of distance to an integer is possible for at most
+\[
+       (Bt+2e+1)\left(1+\frac{2en}{bt}\right)
+             \le Bt+2+\frac{2(B+2)rn}{b}
+\]
+indices. The two factors bound the number of integers met and
+the capacity of each interval by spacing. Choose $r,c_0$ small
+enough for the last expression to be at most $\delta n/2$ for
+large $n$. The other indices give \eqref{circle}. All uses below
+are for large $n$, and a constant adjustment covers the rest.
+
+\section{Fourier bounds including restrictions to blocks}
+
+It is useful to work with a bijection between any two equally
+sized blocks of row and score indices of size $N\asymp n$.
+Retain the original $n$ as reference scale. Assume in the score
+block the same spacing property with possibly smaller positive
+constants. Write $\phi(\xi)$ for the characteristic function
+with convention $e^{2\pi i \xi\cdot S}$ of the permutation sum
+on these blocks. Put $t=\|\xi\|_2$ and $d_{ij}=|w_i-w_j|$.
+For $t>0$, use the direction $\xi/t$.
+
+Roos's permanent bound \cite{R} in the form
+\cite[Cor.~4.2]{D} gives
+\[
+ |\phi(\xi)|\le\exp\left\{-\frac1{2N^3}
+   \sum_{i,j,k,l}\|(w_i-w_j)\xi\cdot(v_k-v_l)\|_{\mathbb T}^2\right\}.
+\]
+For each allowed row pair and each score index $l$, apply
+\eqref{circle} to the selected $k$ with offset
+$\xi\cdot v_l/t$. Hence for any row pairs $\mathcal P$
+such that $td_{ij}\le c_0 n$ throughout,
+\begin{equation}\label{projection}
+    |\phi(\xi)|\le
+    \exp\left\{-\frac c n\sum_{(i,j)\in\mathcal P}
+                              \min(1,t^2d_{ij}^2)\right\}.
+\end{equation}
+There is no requirement on the other pairs.
+
+For case (i), the full sum of squared differences is $2n$
+by normalization. Suppose the block retains at least a fixed
+fraction of this sum. Put $D=1/(A\sqrt{\log n})$. For
+$t\le c' n$ all pairs are allowed and
+\[
+        \min(1,t^2d_{ij}^2)\ge d_{ij}^2\min(t^2,D^{-2}).
+\]
+Thus $|\phi(\xi)|\le\exp\{-c\min(t^2,A^2\log n)\}$.
+
+For case (ii), at least $\epsilon n^2$ ordered pairs have
+$d_{ij}\ge\epsilon/(2\sqrt n)$ by applying (ii) to intervals
+centered at each weight. At most $2n^2/K^2$ have
+$d_{ij}>K/\sqrt n$, by the squared mass identity. Fix $K$
+large, leaving a family of order $n^2$ between these bounds.
+Suppose the block retains a fixed fraction of this family.
+For $t\le c'n^{3/2}$ those pairs are allowed on reducing $c'$,
+and \eqref{projection} yields
+$|\phi(\xi)|\le\exp\{-c\min(t^2,n)\}$.
+
+In case (iii) keep the same estimate up to $c'n^{3/2}$.
+Suppose the block also retains a fixed fraction of the pairs
+specified in (iii). Throughout
+$c'n^{3/2}\le t\le c'' n^{5/2-\epsilon}$ their scaled
+differences lie in $[c',c_0 n]$ after choosing $c''$ small.
+Thus $|\phi(\xi)|\le \exp(-c A\log n)$ there.
+
+In all cases the integral of $|\phi|$ over $\|\xi\|_2\le c_*/h$
+is bounded for some fixed $c_*>0$ and $h\ge h_*$. Indeed the
+Gaussian part is integrable and the volume is $O(n^{5p/2})$,
+so one may choose $A$ after fixing the other constants.
+For completeness, majorize the indicator of the cube by a
+constant times
+\[
+  \prod_{r=1}^p \left(
+  \frac{\sin(\pi\eta (S_r-a_r)/h)}{\pi\eta (S_r-a_r)/h}
+                     \right)^2 .
+\]
+Here $\eta$ is sufficiently small that the Fourier support
+lies in the indicated ball. The Fourier transform of each squared
+sinc is triangular and the product transform is bounded by
+$C h^p$. Fourier inversion proves \eqref{plain} both for the
+full sum and for any block retaining the stated properties.
+Block weights need no additional centering.
+
+\section{Keeping the Gaussian factor}
+
+Assume bounded scores and replace them by $v_i-\bar v$, which
+does not change $S$ or projected spacing. Color each row
+independently red or blue with probability $1/2$ each, independently
+of the permutation. Each score gets the color of its matched row.
+Call a split good if both blocks have size at least $n/3$ and
+retain the required row masses and projected spacing, with fixed
+reductions in the constants. We show that for \emph{every fixed
+permutation} the probability of a good coloring is at least $1/2$
+for large $n$.
+
+For any nonnegative symmetric row weights $b_{ij}$ with zero
+diagonal, let $W=\sum_{i,j}b_{ij}$ and
+$R=\max_i\sum_j b_{ij}$. The red internal mass has expectation
+$W/4$ and variance at most $4RW$, since disjoint pairs have
+independent indicators and each ordered pair meets incident
+weight at most $4R$. The same holds for blue. In (i) take
+$b_{ij}=d_{ij}^2$, so $R\le nD^2=o(W)$. For either required
+pair family in (ii) or (iii), use its indicator. Then $R\le n$
+and $W\gg n\log n$. Chebyshev's inequality gives at least $W/8$
+in both blocks with probability tending to one. Sizes concentrate
+as well.
+
+Choose a Euclidean net on the unit sphere of mesh
+$b/(8(M+1)n)$ with $O(n^p)$ points. For each net point fix one
+admissible set before the coloring. For a fixed permutation the
+score colors are independent fair colors. A binomial tail bound
+and a union bound show that both colors retain at least
+$\delta n/3$ selected scores in every net direction with
+probability tending to one. Moving from the net to an arbitrary
+direction changes any projected difference by at most $b/(2n)$.
+This proves spacing for the blocks with constants
+$\delta/3,b/2,B+b$ and proves the good-split assertion.
+
+Let $E$ denote the target cube event. The pointwise bound on
+coloring probabilities gives
+$\Pr(E)\le2\Pr(E\ \text{and good})$.
+Condition on the row colors and the two sets of matched score
+indices. The good condition is measurable at this stage.
+The remaining two bijections are uniform and independent.
+Write $S=S_1+S_2$ for their contributions. On $E$ at least one
+has norm at least
+$u=(\|a\|_2-\sqrt p\,h)_+/2$. For a good split we may expose
+the first sum and bound the conditional probability that the
+second hits the required cube by $Ch^p$. Interchanging their roles
+and averaging gives
+\[
+ \Pr(E)\le 2Ch^p\left(\Pr(\|S_1\|_2\ge u)+
+                              \Pr(\|S_2\|_2\ge u)\right).
+\]
+The probabilities on the right are unconditional. Given just
+the row colors, each is a full permutation sum with the other
+row weights replaced by zero. Its mean is zero by score centering
+and the centered weight norm is at most one.
+The permutation tail bound \cite[Lemma~4.3]{D} applied coordinate
+by coordinate gives \eqref{decay}. Thus no error probability from
+a bad split needs to be absorbed into the tail.
+
+\section{Curves with gaps between degrees}
+
+Suppose $\#I\ge\delta_0 n$ and on $I$ the scores are
+$V_n(i/n)$, where the components of $V_n$ are real polynomials
+of fixed distinct positive degrees with fixed nonzero leading
+coefficients. Assume their values are uniformly bounded on $I$.
+All coefficients are then bounded. For each degree $d$ choose
+$d+1$ sample points separated by a fixed positive distance, by
+taking spaced quantiles of the sorted subset. Lagrange
+interpolation gives the assertion.
+
+Thus the polynomials $\theta\cdot V_n$ range in a compact
+family after taking closure. Every limit is nonconstant because
+the largest degree with nonzero limiting directional coefficient
+has nonzero leading coefficient. For each limit function its
+derivative has only finitely many zeros on $[0,1]$. Enclose them
+in finitely many intervals of total length less than $\delta_0/4$.
+On the complementary intervals the absolute derivative has a
+positive lower bound, also valid with half its value for all
+sufficiently close functions in $C^1$. The omitted intervals
+contain fewer than $\delta_0 n/2$ grid points for large $n$.
+One complementary interval therefore contains a positive
+fraction of the sample with derivative of one sign bounded
+away from zero. A finite subcover gives uniform constants.
+The mean value theorem supplies projected spacing.
+
+Exactly the same reasoning applies to any fixed analytic curve
+on a neighborhood of $[0,1]$ whose image lies in no affine
+hyperplane. For example one may use distinct positive exponential
+rates or a sine and cosine pair. Values off $I$ may be arbitrary
+for the plain bound. This proves the promised extension of
+\cite[Thms.~2.6, 2.8--2.10 and 6.4]{D}, with the fine-scale
+bounds at their exact radii also in the Gaussian estimate.
+
+\section{A localized version for a short part of the list}
+
+The same circle argument also handles a different normalization
+useful for empirical processes with a short effective sample.
+Suppose $b_1,\ldots,b_n$ are bounded by $M$ in absolute value
+and have empirical variance one. Let $1\le m\le n$, and let
+$u_1,\ldots,u_n\in\R^p$ have projected spacing on scale $m$,
+meaning that the definition uses $\delta m$ selected indices
+and spacing $b/m$ instead of the corresponding quantities
+at size $n$. No bound on the remaining vectors is needed.
+Then for $0<h\le1$,
+\[
+ \sup_z\Pr\left(\left\|m^{-1/2}\sum_i u_i b_{\pi(i)}-z
+                         \right\|_\infty\le h\right)
+          \le C\big((h+m^{-3/2})^p+e^{-cm}\big).
+\]
+Indeed the squared differences of the $b_i$ sum to $2n^2$.
+At least $n^2/(4M^2)$ ordered pairs have absolute difference
+at least one. For each of these and for \emph{every} row anchor
+use \eqref{circle} on the selected rows with $n$ replaced by $m$.
+At frequencies $t\le c' m^{3/2}$ the relevant circle parameter
+is between $t/\sqrt m$ and $2Mt/\sqrt m$. The total exponent
+in the permanent estimate is therefore at least
+$c\min(t^2,m)$, since the pair count times the number of anchors
+is of order $n^3$. The same Fourier majorant at width
+$\max(h,m^{-3/2})$ proves the assertion. The use of all row
+anchors is what keeps the exponent independent of $m/n$.
+
+
+
+\section*{Formal verification}
+The file \texttt{ProjectedGaps} proves the count of nearby integers and the resulting uniform projection bound for arbitrary finite separated lists, arbitrary offsets and arbitrary choices of integer lifts. It also checks the pairwise square mass, saturation estimate and the finite summation inequality for two blocks. The Fourier bounds, random splitting argument and applications to score families are proved here.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} V.~H.~Do, H.~H.~Nguyen, K.~H.~Phan, T.~Tran and V.~H.~Vu,
+\href{https://arxiv.org/pdf/2512.21779v2\#page=52}{The anti-concentration phenomenon with respect to random permutations},
+arXiv:2512.21779v2 (2026), Secs.~2--4 and 12.1.
+\bibitem{R} B.~Roos,
+\href{https://arxiv.org/pdf/1906.06176\#page=4}{New inequalities for permanents and hafnians and some generalizations},
+arXiv:1906.06176, Eq.~(8).
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+OpenAI Codex assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

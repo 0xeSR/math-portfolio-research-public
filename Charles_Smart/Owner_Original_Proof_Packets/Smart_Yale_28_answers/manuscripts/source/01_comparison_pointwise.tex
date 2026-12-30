@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Comparison for the infinity Laplace equation\\ and strict local maxima}
+\author{}
+\date{Draft of 27 December 2026. Not for circulation.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Armstrong and Smart conjectured a comparison principle for $-\Delta_\infty u\le f\le-\Delta_\infty v$ under the hypothesis that $u$ has no strict local maximum or $v$ no strict local minimum. We show that the statement is false if a strict local maximum is a \emph{point} at which the function is strictly larger than at all nearby points. The example is a solid torus in $\R^3$ with a Lipschitz source that changes sign. The example does not concern the version of the conjecture in which compact sets of maximum points are excluded, nor sources of one sign.
+\end{abstract}
+\noindent\emph{Note on methods.} This draft was prepared with substantial help from AI systems. It has not been refereed. Only the last step was checked in Lean~4: a function of $\sqrt{x_1^2+x_2^2}$ and $x_3$ has no strict local extremum off the axis.
+
+\section{The statement}
+Let $\Omega\subset\R^n$ be a bounded domain. For a $C^2$ function $\varphi$ let
+\[
+\Delta_\infty^+\varphi(x)=\begin{cases}\dfrac{D^2\varphi(x)\,D\varphi(x)\cdot D\varphi(x)}{\abs{D\varphi(x)}^2}&\text{if }D\varphi(x)\ne0,\\[2mm] \max_{\abs e=1}D^2\varphi(x)e\cdot e&\text{if }D\varphi(x)=0,\end{cases}
+\]
+and let $\Delta_\infty^-$ be defined with the minimum. An upper semicontinuous function $u$ satisfies $-\Delta_\infty u\le f$ if $-\Delta_\infty^+\varphi(x)\le f(x)$ whenever $\varphi\in C^2$ and $u-\varphi$ has a local maximum at $x$. A lower semicontinuous function $v$ satisfies $-\Delta_\infty v\ge f$ if $-\Delta_\infty^-\varphi(x)\ge f(x)$ whenever $v-\varphi$ has a local minimum at $x$. This is the definition in \cite[Section 2]{AS}.
+
+Armstrong and Smart \cite[Conjecture 7.2]{AS} conjectured: \emph{if $u,-v$ are upper semicontinuous on $\overline\Omega$, $f$ is continuous, $-\Delta_\infty u\le f\le-\Delta_\infty v$ in $\Omega$, and $u$ has no strict local maximum in $\Omega$ or $v$ no strict local minimum, then $\max_{\overline\Omega}(u-v)=\max_{\partial\Omega}(u-v)$.}
+
+\begin{theorem}\label{main}
+There are a bounded domain $\Omega\subset\R^3$ with smooth connected boundary, a Lipschitz function $f$ and continuous functions $u,v$ on $\overline\Omega$ with
+\[
+-\Delta_\infty u=f=-\Delta_\infty v\ \text{ in }\Omega,\qquad u=v=0\ \text{ on }\partial\Omega,\qquad \max_{\overline\Omega}(u-v)>0,
+\]
+such that for every $x\in\Omega$ and every $\rho>0$ there are points $y\ne x$ in $\Omega$ with $\abs{x-y}<\rho$, $u(y)=u(x)$ and $v(y)=v(x)$. In particular neither function has a strict local maximum or a strict local minimum at a point of $\Omega$.
+\end{theorem}
+
+\section{Proof}
+The input is the example of non-uniqueness of Peres, Schramm, Sheffield and Wilson \cite[Section 5.4]{PSSW}: there are a Lipschitz function $g$ on the closed unit disk $\overline D\subset\R^2$, which takes both signs, and two different continuous functions $a,b$ on $\overline D$, zero on $\partial D$, with $\Delta_\infty a=\Delta_\infty b=g$ in $D$. We name them so that $\max(a-b)>0$. In \cite{PSSW} the test functions with $D\varphi(x)=0$ are those with $D^2\varphi(x)$ a multiple of the identity. This is no restriction: if $D\varphi(x)=0$ and $D^2\varphi(x)=X$, then for every $\eta>0$ the function $\varphi(x)+\frac12(\lambda_{\max}(X)+\eta)\abs{y-x}^2$ is larger than $\varphi$ near $x$, and it is an admissible test function from above. Letting $\eta\to0$ gives the inequality with $\lambda_{\max}(X)$. For tests from below one uses $\lambda_{\min}(X)-\eta$. So $a$ and $b$ are solutions of $-\Delta_\infty w=-g$ in the sense above.
+
+Let
+\[
+r(x)=\sqrt{x_1^2+x_2^2},\qquad P(x)=(r(x)-2,\;x_3),\qquad \Omega=\{x\in\R^3:\abs{P(x)}<1\},
+\]
+and $u=a\circ P$, $v=b\circ P$, $f=-g\circ P$. On $\overline\Omega$ we have $1\le r\le3$, so $\Omega$ is a smooth solid torus, and $P$ is smooth and $1$-Lipschitz there. Hence $f$ is Lipschitz.
+
+\begin{lemma} We have $-\Delta_\infty u=f$ and $-\Delta_\infty v=f$ in $\Omega$.\end{lemma}
+\begin{proof}
+Let $\varphi\in C^2$ and let $u-\varphi$ have a local maximum at $x\in\Omega$. The function $u$ is constant on the circle through $x$ around the $x_3$-axis. So $\varphi$ has a local minimum at $x$ on this circle, and $D\varphi(x)$ is orthogonal to the circle. Let $E$ be the plane through $x$ that contains the $x_3$-axis. Then $D\varphi(x)$ is parallel to $E$. Near $x$ the restriction of $P$ to $E$ is an isometry onto an open set of $\R^2$. We use it to identify the two sets. Then $a-\varphi|_E$ has a local maximum at $P(x)$, and so $\Delta_\infty^+(\varphi|_E)(P(x))\ge g(P(x))$.
+
+If $D\varphi(x)\ne0$, then $\Delta_\infty^+\varphi(x)=\Delta_\infty^+(\varphi|_E)$, since the gradient and the second derivative in its direction are the same. If $D\varphi(x)=0$, then the maximum of $D^2\varphi(x)e\cdot e$ over the unit vectors of $\R^3$ is at least the maximum over the unit vectors parallel to $E$. In both cases $\Delta^+_\infty\varphi(x)\ge g(P(x))=-f(x)$. The proof for tests from below is the same, with the minimum in place of the maximum. The function $v$ is treated in the same way.
+\end{proof}
+
+The boundary values are zero since $P(\partial\Omega)=\partial D$. We have $\max_{\overline\Omega}(u-v)=\max_{\overline D}(a-b)>0$. Every point of $\Omega$ lies on a circle of radius $r(x)\ge1$ on which $u$ and $v$ are constant. This proves Theorem \ref{main}.\qed
+
+\section{Scope}
+\begin{remark}
+(1) \emph{What is refuted.} The words ``strict local maximum'' have no further explanation in \cite[Section 7]{AS}. Theorem \ref{main} refutes the statement for the usual pointwise meaning.
+
+(2) \emph{What is not refuted.} For the finite difference equation Armstrong and Smart use a \emph{strict $\eps$-local maximum} \cite[Definition 2.6]{AS}. There a closed set of maximum points is surrounded by smaller values. If the conjecture is read in this way, that is, if $u$ has no compact set of equal values that are strictly larger than all values nearby, then our example does not apply: the inverse image under $P$ of such a set of $a$ is such a set of $u$. This version is open. It would imply uniqueness for sources of one sign, which is \cite[Open Problem 7.1]{AS} and is also open.
+
+(3) So the hypothesis of the conjecture must be formulated with sets and not with points.
+\end{remark}
+
+\footnotesize\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{AS} S. N. Armstrong, C. K. Smart, \emph{A finite difference approach to the infinity Laplace equation and tug-of-war games}, Trans. Amer. Math. Soc. 364 (2012), 595--636; arXiv:0906.2871.
+\bibitem{PSSW} Y. Peres, O. Schramm, S. Sheffield, D. B. Wilson, \emph{Tug-of-war and the infinity Laplacian}, J. Amer. Math. Soc. 22 (2009), 167--210; arXiv:math/0605002.
+\end{thebibliography}
+\end{document}

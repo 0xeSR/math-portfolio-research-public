@@ -1,0 +1,39 @@
+\subsection{Uniform stopping times and missing controls}
+\label{sec:v11-stopping-robustness}
+A positive matrix martingale permits the preceding robustness theorem to hold simultaneously at every classical stopping time within a horizon whose full-record spectral cutoff is known. It also permits withholding a controlled number of continuous Haar gate labels.
+
+\begin{theorem}[Causal stopping and cylindrical record losses]
+Fix $T_*=T_*(L)=o(L)$ in the actual iid monitored Haar circuit, and suppose
+\[
+ r+(2\delta+s+4g)\log_2d<h_\infty ,
+ \qquad r>0,\quad \delta,s,g\geq0 .
+\]
+There is one isometric encoder of $\lfloor2^{rL}\rfloor$ dimensions and a family of decoders indexed by the stopped visible record and terminal erased set, with uniformly vanishing diamond error for all causal classical stopping policies $\tau\leq T_*$, withholding at most $sL$ individual $d$-ary outcomes and at most $gL$ two-site Haar gate labels from the stopped prefix, and erasing at most $\delta L$ sites at the stopped terminal time. The masks, missing-label positions and erased sites are known. Hiding must be cylindrical: the preimage of each visible prefix is the full product cylinder of hidden labels compatible with the retained prefix. The stop uses only the available visible prefix (not future labels or hidden values); the terminal erasure may depend on that stopped visible record. This is a causal stopping theorem, not retrospective selection among different stored circuit outputs.
+\end{theorem}
+\begin{proof}
+Let $q$ be the actual mixed-input record law through $T_*$, $\mathcal F_t$ its full-prefix filtration, and let $H_t=M_t^\dagger M_t/(Dq_t)$ be the normalized prefix input effect for prefix density $q_t$ and Kraus density $M_t$. Summation of future Kraus effects by trace preservation gives $\mathbb E[H_u\mid\mathcal F_t]=H_t$ for $u\geq t$. Choose $r'<h_\infty$ strictly above the rate cost in the theorem, and $\lambda=2^{-r'L}$. Define
+\[
+ A_t=\mathbb E[H_{T_*}1_{H_{T_*}\leq\lambda}\mid\mathcal F_t],
+ \qquad B_t=\mathbb E[H_{T_*}1_{H_{T_*}>\lambda}\mid\mathcal F_t].
+\]
+These are positive matrix martingales with $H_t=A_t+B_t$, $A_t\leq\lambda I$, $\mathbb E\operatorname{Tr}B_t=\epsilon_L=o(1)$ by the full-record cutoff, and $D\mathbb E B_{T_*}\leq I$ since $\mathbb E H_{T_*}=I/D$. Finite-time entrywise optional stopping gives $\mathbb E B_\tau=\mathbb E B_{T_*}$ for every bounded causal stopping time, and $\mathbb E\operatorname{Tr}A_\tau=1-\epsilon_L$.
+
+Write the prefix polar decomposition $M_t=\sqrt{Dq_t}\,V_t\sqrt{H_t}$ with partial isometry $V_t$. On the support of $H_t$ set $C_t=H_t^{-1/2}A_tH_t^{-1/2}\leq I$ and extend by zero; define the physical contraction $Q_t=V_tC_tV_t^\dagger$. Take the good branch $M_t^g=\sqrt{Q_t}M_t$. Its normalized input Gram is $A_t$, so its normalized output covariance is bounded by $\lambda I$. Moreover
+\[
+ \frac{(M_t-M_t^g)^\dagger(M_t-M_t^g)}{Dq_t}
+ =\sqrt{H_t}(I-\sqrt{C_t})^2\sqrt{H_t}
+ \leq B_t
+\]
+by $(1-\sqrt{x})^2\leq1-x$ on $[0,1]$. Thus every stopped prefix policy has integrated bad Gram bounded by the \emph{common} operator $D\mathbb E B_{T_*}$ of trace $D\epsilon_L$, and good ideal mass $1-\epsilon_L$. This uses the mixed-input law only: the operator comparison later holds for every encoded input.
+
+For hidden outcomes or controls, fix first a prefix $t$ and a potential hidden-index pattern $J$. Let $z$ be the coarse retained prefix with mixed density $q_z$. Use the normalized actual coarse Stinespring operator $L_z$, whose environment consists of the hidden histories with their base measure. Its fine-good version $\widehat L_z$ replaces each fine Kraus amplitude $M_t/\sqrt{q_z}$ by $M_t^g/\sqrt{q_z}$. Its physical covariance marginal is a conditional mixture of fine good output covariances, hence bounded by $\lambda I$. There is a projection $\Pi_z$ on the hidden environment of rank at most
+\[
+ m=d^{(4g+s)L}
+\]
+with $L_z=(I\otimes\Pi_z)L_z$: indeed, each integrated two-site Haar gate is the pair replacement channel of Choi rank $d^4$, each missing detector outcome has Kraus rank at most $d$, and retained gates/outcomes have a single Kraus operator. Composition multiplies these rank bounds, and fixed controls, masks and retained outcomes determine the branch. Choose $\Pi_z$ as the support of the environmental coefficient functions of $L_z$ (measurably, e.g.\ by Gram--Schmidt). Set $L_z^g=(I\otimes\Pi_z)\widehat L_z$. Its physical covariance decreases under this environmental projection, since cross terms with the orthogonal complement disappear under environment trace, and remains bounded by $\lambda I$. The actual-good difference equals $(I\otimes\Pi_z)(L_z-\widehat L_z)$, so its Gram is bounded by the conditional fine bad Gram. Also $(I\otimes(I-\Pi_z))\widehat L_z=-(I\otimes(I-\Pi_z))(L_z-\widehat L_z)$. Consequently the total loss in good normalized trace is at most twice the conditional fine bad mass. The good covariance on the physical output and its now finite environment has operator norm at most $m\lambda$ by the positive-operator pinching bound used in the preceding corollary.
+
+Run the Gaussian-and-second-compression proof of terminal robustness with an intermediate rate $r<r_0<r'-(2\delta+s+4g)\log_2d$. Wick's bound is $\sqrt{K_0}d^{|A|}\sqrt{m\lambda}$; the clipping and Gram concentration use covariance bound $m\lambda$. At each hypothetical full fine record of depth $T_*$, enumerate all prefixes $t$, all potential hidden-index patterns in that prefix, and all terminal erased sets. There are at most $(T_*+1)2^{O(LT_*+L)}$ candidates, with logarithmic count polynomial in $L$. The clipped Gaussian maximum estimate and the good-Gram exceptional tails therefore remain vanishing, as does the second Haar compression bound (use $a=(K/K_0)^{1/4}+((LT_*+L+\ln(T_*+1))/K_0)^{1/4}$, up to an absolute constant). These estimates prove the analogous integrated maximum of compressed decoder-error operators over all $(t,J,A)$ is $o(1)$, where the integral uses the actual mixed-input full-horizon law. A single pair of Gaussian and compression matrices is chosen together with the polar and common bad-operator bounds, using $D\mathbb E B_{T_*}$ in place of the earlier common truncation matrix.
+
+A realized cylindrical stopped visible record has exactly its fixed-prefix hidden-label cylinder as preimage within the stopped fine record; continuation to the hypothetical full horizon merely appends all future completions and is trace preserving. Thus its actual coarse Kraus representation is the fixed-$(t,J)$ one above. The mixed-input stopped coarse law is its pushforward of $q$. The integrated squared recovery error for each policy is bounded by the integrated maximum over $(t,J,A)$; the integrated bad difference is bounded by $D\mathbb E B_\tau=D\mathbb E B_{T_*}$. The integrated ideal mass is at least $1-2\epsilon_L$ (and exactly $1-\epsilon_L$ without the extra environment projection), so normalization costs $o(1)$. The same branch-vector Cauchy--Schwarz argument, valid with arbitrary reference, proves the uniform diamond convergence. Randomized causal policies are covered by conditioning independent auxiliary randomness.
+\end{proof}
+This theorem depends on the cutoff at the prescribed upper horizon; it provides no cutoff beyond that horizon and no exponential passive lifetime assertion.

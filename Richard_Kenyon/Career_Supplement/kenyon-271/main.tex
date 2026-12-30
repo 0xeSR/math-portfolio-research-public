@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Minimum added length for disconnected segment networks},
+pdfsubject={Kenyon research questions, no. 271}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Minimum added length for\\disconnected segment networks}\\[0.4em]
+\large Kenyon research questions, no. 271}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For each prescribed stretch $t>1$, the minimum extra length for a finite union of segments is attained in the compact rectifiable category and equals an increasing limit of finite terminal minima. For algebraic input we give a terminating search with any specified relative cost accuracy at exactly the original stretch. The proof uses a countable set of points meeting every nonconstant subarc to obtain strict improvement at arbitrarily small cost.
+
+\end{abstract}
+
+\section{The cost of connecting segments}
+In the second problem of \cite[p.~263]{K} the input can be
+a finite disconnected set of segments, down to a cloud of
+points. We fix the allowed stretch $t>1$. This specifies
+the optimization even on inputs that already have short
+routes. There are two useful costs. Azzam and Schul
+\cite{AS} bound the total length of a quasiconvex superset
+by a constant times the shortest connecting length, with
+stretch depending on dimension. Here we minimize the extra
+length with the stretch specified in advance. The distinction
+is significant for many nearly touching long segments.
+
+Let $F\subset\R^d$ be a finite nonempty union of compact
+segments, possibly degenerate. Let $d_E$ denote intrinsic
+length distance on $E$. Write
+\[
+ \mathcal A_t(F)=\inf_E\mathcal H^1(E\setminus F),\qquad
+ F\subset E,\qquad d_E(p,q)\le t|p-q|\quad(p,q\in F).
+\]
+We use compact connected rectifiable networks, allowing
+countably many additions of finite total length and their
+limits. The input is free and intersections are charged only
+once. All routes may use the original segments.
+
+\begin{theorem}\label{main}
+The infimum is finite and attained. Take any nested finite
+terminal sets $T_j\subset F$ with dense union containing
+every segment endpoint from the start. If $a_j$ is the
+minimum with stretch tested only on $T_j$, then
+\[
+                    \mathcal A_t(F)=\lim_j a_j,\qquad
+                    a_j\le a_{j+1}.
+\]
+For algebraic input and $t$, each finite minimum is computable
+exactly for algebraic terminal sets. For any rational
+$\varepsilon>0$ one can output a network with the required
+stretch $t$ and cost at most $(1+\varepsilon)\mathcal A_t(F)$.
+The output consists of a finite list of segments and finitely
+many geometric families of segments.
+\end{theorem}
+
+The limit assertion constructs an exact minimizer by
+compactness. The effective assertion gives certified
+approximation at the same stretch. It does not posit a
+finite algebraic description of every minimizing continuum.
+
+\section{Pairs near a vertex}
+
+Subdivide at intersections and overlap endpoints, removing
+duplicates. Keep isolated points. Disjoint pieces are a
+positive distance apart. For two distinct arms at a vertex
+$v$ with angle $\alpha$ and radial coordinates $u,w$,
+\[
+ |p-q|^2=(u-w)^2+4uw\sin^2(\alpha/2)
+            \ge \sin^2(\alpha/2)(u+w)^2 .
+\]
+Thus there are computable $R>0,C\ge1$ so that if
+$0<|p-q|\le R$, either the straight chord belongs to $F$
+or both points lie within $C|p-q|$ of one common vertex
+and belong to incident arms. One may take $R$ smaller than
+all disjoint piece distances and $C$ at least the largest
+cosecant above. Empty lists give no restrictions. Shrink
+$R$ so $CR$ is below every positive arm length.
+
+At each vertex and scale $\rho=2^{-j}R$, $j\ge0$, mark on
+each arm up to radius $C\rho$ a grid with spacing at most
+$(t-1)\rho/8$, including endpoints. Join all pairs of marks
+at that vertex by straight segments. The grid pattern is
+obtained from the first by dilation. For a pair with
+$\rho/2\le d=|p-q|\le\rho$, use marks on its two arms
+within $(t-1)\rho/8$ of each endpoint. The route length is
+at most $d+4(t-1)\rho/8\le td$. The number of marks per
+vertex per scale is bounded independently of $R$.
+Consequently the sum of lengths is at most $2BR$ for a
+computable constant $B(F,t)$ obtained by adding $2C$ per
+join at the initial scale. The geometric limit points
+are vertices already in $F$.
+
+For the remaining pairs, a single sufficiently fine
+finite grid on each full segment, with all grid points
+joined pairwise, gives stretch at most $t$ for $d\ge R$
+by the same calculation. This proves finiteness. More
+importantly, the near-vertex construction alone costs as
+little as desired when $R$ is reduced.
+
+\section{Exact finite lower bounds}
+
+We give a size bound for a finite terminal problem. In a
+compact feasible network a shortest curve exists between
+any required pair by compactness of constant-speed paths
+with bounded lengths and lower semicontinuity of length.
+A shortest path between distinct points is simple. We
+can arrange consistency of all the chosen geodesics as
+follows. After minimizing length, successively minimize
+the arclength integrals of a countable dense family of real
+continuous functions on the ambient compact set. On the
+constant-speed shortest paths the integrals are continuous
+and the successive compact minimizer sets are nested.
+The limiting choices have identical arclength measures,
+hence identical images by their supports. The image and
+ordered endpoints determine the simple shortest path.
+
+Any subpath has the same minimizing property for its own
+endpoints. A better choice could be spliced into the whole
+curve, improving length or the first differing integral.
+Consequently two chosen paths meet in an interval on
+each, possibly a point or empty. Reversing orientation does
+not affect the integral tests. Include the original
+segments in the family. They are themselves unique shortest
+paths for their endpoints. Include isolated inputs as
+constant paths.
+
+If the combined list has $p$ paths, mark on each its ends
+and the ends of intersections with all other paths.
+There are at most $2p$ marks on a path. Shared portions
+receive consistent subdivisions because a mark in their
+relative interior is a contact endpoint with a third
+path on both copies. After identifying shared pieces, there
+are at most $2p^2$ subarcs. Leave the free ones alone
+and straighten each other subarc once. This preserves all
+needed connections, can only reduce route lengths, and
+the sum of the charged straight lengths is at most
+$\mathcal H^1(E\setminus F)$ by disjointness of relative
+interiors before straightening.
+
+We may therefore optimize over at most $2p^2$ added
+segments, charging the sum of their individual lengths.
+Every such list in turn costs at most its charged sum
+as a union. This proves equality of the two infima.
+Constrain endpoints to the convex hull of $F$, since
+orthogonal projection onto that hull is nonexpanding
+and fixes $F$. On the finite list of convex pieces,
+a route may be specified by a sequence of pieces and
+switch points in their intersections. Repeated visits
+to one piece can be shortened by a straight chord inside
+it, so there is a bound by the number of pieces on the
+sequence length. Equivalently take a shortest path in
+the finite union. Its intersection with each convex piece
+is an interval. These descriptions use only polynomial
+equalities and inequalities with auxiliary nonnegative
+length variables. Closedness of each fixed finite itinerary
+and compactness give a minimum. Quantifier elimination
+over the real closed field computes it. This includes
+the decision whether $F$ alone gives the stretch on all
+of $F$, by universally quantifying the two endpoints.
+
+For the limit assertion, take the connected networks
+from the finite minima, discarding unused components.
+They lie in a common compact hull and have a Hausdorff
+convergent subsequence. Its limit $E$ is a continuum
+containing $F$. Go\l\k{a}b's lower semicontinuity theorem
+\cite{AO} gives
+\[
+ \mathcal H^1(E\setminus F)
+   =\mathcal H^1(E)-\mathcal H^1(F)\le\lim_j a_j .
+\]
+For each $p,q\in F$ approximate them by terminal pairs on
+the subsequence. Constant-speed paths of length at most $t$
+times their separations have a uniformly converging further
+subsequence with image in $E$. Its length is at most
+$t|p-q|$. This argument may take a different subsequence
+of paths for each pair, since the underlying limit set is
+already fixed. Thus $E$ is feasible and realizes the limit.
+
+\section{Strict improvement at arbitrarily small cost}
+
+The effective upper bound requires care. Merely testing a
+fine grid of pairs permits a small increase of stretch.
+We show how to avoid that increase.
+
+\begin{lemma}\label{bend}
+A unit-speed shortest path of length $L$ with endpoint
+distance strictly smaller than $L$ has, for every $\eta>0$,
+a subarc of length below $\eta$ with a strictly shorter chord.
+\end{lemma}
+\begin{proof}
+Divide the parametrizing interval into $n$ equal parts
+of size $h$ with $2h<\eta$. Otherwise every one-step and
+two-step chord has length $h$ and $2h$, respectively.
+The parallelogram identity gives equality of all consecutive
+displacement vectors, so the full chord has length $L$.
+\end{proof}
+
+\begin{lemma}\label{strict}
+For a compact connected finite-length network $E$ feasible
+for $F$, and any $R,\eta>0$, one can add finitely many
+segments of total length at most $\eta$ so all pairs in $F$
+at separation at least $R$ satisfy the stretch inequality
+strictly.
+\end{lemma}
+\begin{proof}
+There is a countable subset $Q\subset E$ meeting every
+nonconstant subarc of every simple path in $E$ densely.
+For each coordinate choose a countable dense set of levels
+at which the level hyperplane meets $E$ in finitely many
+points, and take the union of these intersections. To
+justify the choice, cover $E$ by sets of diameter tending
+uniformly to zero and bounded total diameter. The integrals
+of the number of projected covering intervals containing
+a level are bounded by that total diameter. At any level,
+any finite list of distinct points in the fiber requires
+that many covering sets once the diameters are small.
+Fatou's lemma thus gives finite fibers almost everywhere.
+On every nonconstant subarc some coordinate varies over
+an interval, proving the assertion.
+
+Enumerate the ordered pairs $a_i,b_i$ in $Q$ whose intrinsic
+distance exceeds their chord. For the $i$th, $i\ge1$, take
+a shortest path and apply Lemma~\ref{bend} with
+$\eta 2^{-i}$. After the single added chord the length of
+this route is $l_i<d_E(a_i,b_i)$. Such paths exist in
+a finite-length continuum, for example by the rectifiable
+parametrization theorem in \cite{AO} and path compactness.
+Consider the sets where the following lengths are strictly
+less than $t|p-q|$,
+\[
+ d_E(p,q),\qquad
+ d_E(p,a_i)+l_i+d_E(b_i,q)\quad (i\ge1).
+\]
+They are relatively open in $F\times F$. Indeed on
+each original segment the intrinsic distance to a fixed
+point is 1-Lipschitz, and finite closed pasting gives
+continuity on $F$. The same argument works in both variables.
+
+They cover the compact set $|p-q|\ge R$ in $F\times F$.
+Only a pair with $d_E(p,q)=t|p-q|$ needs a check. Since
+$t>1$, its chosen geodesic is not straight. Pick two
+ordered points of $Q$ on that geodesic sufficiently close
+in arclength to the ends to retain strict excess over
+their chord. This is possible since shortening by $u,v$
+at the ends loses at most $2(u+v)$ of excess. Subpath
+optimality and the improved middle route now give the
+required strict inequality. Use a finite subcover.
+The sum of the corresponding chord costs is at most
+$\eta$. No common positive amount of improvement over all
+the countably many proposed chords was required.
+\end{proof}
+
+\section{A terminating search}
+
+Fix an arbitrarily small positive allowance $\eta$.
+Use a sufficiently small algebraic $R$ in Section~2 so
+the short-pair families cost at most $\eta$. Apply
+Lemma~\ref{strict} to a minimizer, with that $R$ and an
+additional $\eta$. Now on the compact set of far pairs
+there is a finite set of strict routes that suffice after
+adding only short terminal connectors within the original
+segments. To see this, work on each product of two free
+segments or singleton components. For any qualifying
+$(p,q)$ take a strict path between them. The same path
+with initial and final segment connectors is still strict
+for all sufficiently close pairs in that product. Take a
+finite subcover on each product. Replace the finitely many
+middle paths by consistent shortest paths in the improved
+network, include all the original pieces, and straighten
+as in Section~3. This finite list of segments serves all
+far pairs and has charged sum at most $\mathcal A_t(F)+\eta$.
+Together the two families have charged cost at most
+$\mathcal A_t(F)+2\eta$.
+
+Here is a way to find a certified list without knowing
+the minimizer, its geodesics, or the number of required
+paths in advance.
+\begin{enumerate}[leftmargin=1.5em]
+\item Test the free input alone. If it suffices, return
+the empty augmentation. Otherwise the attained minimum
+is positive. Indeed any point of a connected augmentation
+at distance $d>0$ from $F$ costs at least $d$ by the
+1-Lipschitz distance function.
+\item Use the terminal sequence of dyadic subdivisions of
+the segments, and compute its successive $a_j$. In parallel
+by increasing a single integer bound, try all allowed
+dyadic $R$ and all numbers of finite segments within that
+bound. Use the length bound $2BR$ for the small-scale
+families.
+\item Ask by real quantifier elimination whether the
+finite list serves \emph{all} pairs at separation at least
+$R$ with stretch $t$, and its charged sum plus $2BR$ is
+at most $(1+\varepsilon)a_j$. Use real algebraic sample
+points in a nonempty feasible set. Stop at the first
+success.
+\end{enumerate}
+For some $j$, $(1+\varepsilon)a_j>\mathcal A_t(F)$.
+Take $2\eta$ smaller than this strict margin in the
+existence proof above. The dyadic radii are cofinal at zero
+and the finite list has finite size. The search therefore
+stops, proving Theorem~\ref{main}. The same proof supplies
+absolute error certificates if preferred.
+
+As a simple calibration, take parallel segments of equal
+length $L$, aligned with gap $g>0$. If $L\le(t-1)g$,
+one perpendicular connector between midpoints has length
+$g$ and gives route length at most $L+g\le tg$ between
+opposite segments. Every connection costs at least $g$
+by projection. Thus the minimum added length is exactly
+$g$, even though the original length is $2L$.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{SmallChord.arbitrarilySmall} proves the arbitrarily short improving chord lemma in real inner product spaces. \texttt{ShortcutApprox.anchors}, \texttt{ShortcutApprox.shorten} and \texttt{ShortcutApprox.finiteImprovement} check the saving and compact covering argument. \texttt{ShortcutApprox.portals}, \texttt{ShortcutApprox.shell} and \texttt{ShortcutApprox.stop} check the scale estimates and stopping implication. The continuum extraction, countable choice of test points and real algebraic search are written arguments.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon271.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} C.~Kenyon and R.~Kenyon,
+\href{https://link.springer.com/content/pdf/10.1007/BF02293048.pdf\#page=13}{How to take short cuts}, Discrete Comput.\ Geom.\ 8 (1992), 251--264, pp.~263--264.
+\bibitem{AS} J.~Azzam and R.~Schul,
+\href{https://arxiv.org/abs/0912.1356}{How to take shortcuts in Euclidean space: making a given set into a short quasi-convex set}.
+\bibitem{AO} G.~Alberti and M.~Ottolini,
+\href{https://pagine.dm.unipi.it/alberti/ricerca/2016-18/alberti\%2Bottolini-Golab-revised.pdf\#page=4}{On the structure of continua with finite length and Go\l\k{a}b's semicontinuity theorem}, Theorem~2.9.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

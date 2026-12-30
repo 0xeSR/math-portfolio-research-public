@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The discrete square and logarithm as dual immersions},
+pdfsubject={Kenyon research questions, no. 311}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{The discrete square and\\logarithm as dual immersions}\\[0.4em]
+\large Kenyon research questions, no. 311}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Agafonov and Bobenko proved the immersion property of two endpoint patterns proposed by Schramm and Kenyon. We record the singular normalization in their theorem and show directly when reciprocal edge increments close on an ordinary face.
+
+\end{abstract}
+
+\section{The two endpoints}
+
+The last paragraph before Proposition~6 in
+\cite[p.~185]{AB} credits Oded Schramm and Richard Kenyon with
+the proposed square-grid patterns of the discrete square and
+logarithm. We treat these as one paired problem because the
+second is the reciprocal-radius dual of the first.
+
+A discrete conformal map on the quadrant has cross ratio $-1$
+on ordinary elementary quadrilaterals. The additional
+constraint of \cite[Section 5]{AB} fixes the particular power
+or logarithm. More explicitly write
+\[
+ D_1f=\frac{(f_{n+1,m}-f_{n,m})(f_{n,m}-f_{n-1,m})}
+                {f_{n+1,m}-f_{n-1,m}},
+\]
+with $D_2$ defined in the other direction. The square satisfies
+$nD_1f+mD_2f=f_{n,m}$, the logarithm
+$nD_1f+mD_2f=1$. Terms with zero index are omitted on the axes.
+Use the regularization of the cited definitions at singular
+data. The initial values are
+\[
+\begin{array}{c|rrrrrr}
+ (n,m)&(0,0)&(1,0)&(0,1)&(2,0)&(0,2)&(1,1)\\ \hline
+ Z^2&0&0&0&1&-1&2i/\pi\\
+ \mathrm{Log}&\infty&0&i\pi&1&1+i\pi&i\pi/2
+\end{array}
+\]
+
+\begin{theorem}[Agafonov and Bobenko {\cite[Proposition 6]{AB}}]
+Both of these endpoint maps are immersions. The interiors of
+adjacent elementary quadrilaterals are disjoint in the sense
+of the endpoint construction.
+\end{theorem}
+
+Their proof approaches the square from the immersed powers
+$Z^\gamma$ with $0<\gamma<2$, after rescaling by
+$(2-\gamma)/\gamma$. The radius at the origin vanishes, the
+radius at $1+i$ is one, and the radius at $i$ tends to $2/\pi$.
+Control of the other radii is a substantive part of the endpoint
+argument. Reciprocal radii give the logarithm, with a straight
+line at the singular circle. A local equation on a regular face
+alone would not give immersion.
+
+\section{The regular face calculation}
+
+Use $a,c$ for the lower and upper horizontal increments from
+left to right, and $b,d$ for the right and left vertical
+increments upwards. Suppose all four are nonzero. Closure
+and conformality read
+\[
+               a+b=c+d,\qquad ac+bd=0 .
+\]
+The dual increments are $-1/a,1/b,-1/c,1/d$ in that order.
+
+\begin{proposition}
+The dual increments close and have cross ratio $-1$.
+Conversely, on a closed face with $b\ne d$, closure of the
+reciprocal increments forces conformality.
+\end{proposition}
+\begin{proof}
+The error around the dual face, multiplied by $abcd$, is
+\[
+ abcd\left(-\frac1a+\frac1b+\frac1c-\frac1d\right)
+   =bd(a+b-c-d)-(b-d)(ac+bd).
+\]
+This proves closure and the converse. The dual cross-ratio
+equation is $1/(ac)+1/(bd)=0$, and taking dual increments
+twice returns the originals.
+\end{proof}
+
+The exceptional case is a parallelogram: $b=d$ forces $a=c$.
+Then closure of the dual is automatic, while conformality would
+require $a^2+b^2=0$. On a simply connected patch of regular
+faces, summing the closed increments defines the dual map up to
+translation, since all interior oriented edges cancel on a sum
+of face boundaries. This argument uses no division by a zero
+edge at the distinguished corner.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{DualSquare.dualClosed} and \texttt{DualSquare.horizontal} check the closure of reciprocal increments. \texttt{DualSquare.dualRatio} and \texttt{DualSquare.doubleDual} check preservation of the cross ratio and involutivity. The endpoint existence and immersion theorem is cited, and the exceptional parallelogram case of the converse is explained in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon311.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB} S.~I.~Agafonov and A.~I.~Bobenko,
+\href{https://page.math.tu-berlin.de/~bobenko/papers/2000_Aga_Bob.pdf\#page=19}{Discrete $Z^\gamma$ and Painlevé equations},
+Int.\ Math.\ Res.\ Not.\ (2000), no.~4, 165--193.
+\href{https://page.math.tu-berlin.de/~bobenko/papers/2000_Aga_Bob.pdf\#page=21}{Section 5, Proposition 6 and attribution}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Cycle laws for three-dimensional monotone arrows},
+pdfsubject={Kenyon research questions, no. 74}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Cycle laws for three-dimensional\\monotone arrows}\\[0.4em]
+\large Kenyon research questions, no. 74}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The line-bundle determinant gives weighted cycle laws on rectangular tori. On the uniform cubic torus of side $n$ the expected number of cycles is asymptotic to $\pi\sqrt3\,n/36$. We prove Poisson approximation with the exact mean, a normal limit and an inverse-square law for the rescaled cycle lengths.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Apply line bundles to three-dimensional monotone paths~\cite{QuestionSource}.
+
+A flat twist records winding products, while distinct edge variables distinguish cycle families. For the cubic asymptotics the logarithmic determinant first counts closed words. A transverse difference walk then bounds the error caused by repeated sites and the correlations caused by intersections. We keep the exact centering in the fluctuation theorem.
+
+\section{Local data from one inverse}
+
+For an invertible matrix $M$ with $r$ coordinate states per vertex, modify the outgoing data of $k$ vertices in rank $r$. Let $E$ insert their $kr$ states in the full state space, let $R=E^t$, and let $D$ be the new rows, including any changes to the diagonal. One inverse $G=M^{-1}$ suffices for every replacement. The signed sum of all new state covers equals
+\[
+\det(M+E(D-RM))=\det M\,\det(DGE).
+\]
+Indeed the rectangular determinant lemma gives the factor $\det(I+(D-RM)GE)$, and $RE=I$ cancels its constant part. The smaller determinant has just $kr$ rows. An undirected edge change uses both endpoints.
+
+Mark the entire perturbation by $z$. The ratio becomes $\det(I+z(DGE-I))$, so its degree is at most $kr$, even when the state graph is much larger. The coefficient of $z^j$ groups contributions with exactly $j$ perturbed rows by multilinearity. No commutation of the transport matrices is required. Lean checks the identity over a field for every injective choice of rows. The degree interpretation follows by expanding the smaller determinant.
+
+
+\section{Independent positive-coordinate arrows}
+
+Use the \href{https://arxiv.org/pdf/1001.4028}{monotone path question in Sections 13--14}. On the periodic box of sides $m_i\ge2$, independently choose an outgoing positive coordinate direction with probabilities $p_i$, $\sum p_i=1$. Write $h(C)$ for the winding vector of a cycle and $N$ for their number. With flat seam twists $z_i$, diagonalization and a permutation expansion give
+\[\mathfit{D(z)=\prod_{u_i^{m_i}=z_i}(1-\textstyle\sum_i p_i u_i)
+    =\mathbb E\prod_C(1-z^{h(C)}).}\]
+
+Indeed each nontrivial permutation cycle gives a minus sign, its probability of occurrence and its monodromy. The identity term leaves all other arrows unconstrained. The factors run over all triples of roots. The first nonzero term of $D(e^{-t v})$ for $v_i>0$ thus gives the weighted contribution of single-cycle configurations. Explicitly
+\[\mathfit{\mathbb E[{\bf1}_{N=1}v\cdot h(C_{\rm sole})]
+=\Big(\sum_i p_i v_i/m_i\Big)\prod_{u_i^{m_i}=1,\ u\ne(1,1,1)}(1-\textstyle\sum_i p_i u_i),}\]
+
+where the random variable on the left is set to zero on $N\ne1$.
+
+The flat transform loses information on general cycle laws. Take equal sides at least five and use $X,Y,Z$ for the three seam variables. The uniform mixture of winding multisets $\{Z,X\},\{Z,Y\}$ and the uniform mixture of $\{Z,XY\},\{Z,X,Y\}$ give the same transform, by
+\[
+(1-X)+(1-Y)=(1-XY)+(1-X)(1-Y).
+\]
+They have different loop counts. Each family is realizable. Keep a vertical cycle at $(x,y)=(2,3)$, use an $x$-cycle on $y=z=0$ and a $y$-cycle on $x=0,z=1$ when needed. The $XY$ loop alternates east and north from $(0,0,2)$, avoiding the vertical line. Direct every other vertex along a shortest directed path toward the chosen union. This example concerns injectivity on laws, without claiming two distinct iid models have the same determinant.
+
+\textbf{Recovering the full joint law with nonflat connections.} Assign one variable $t_e$ per directed edge and use $D(t)=\det(I-P(t))$ where the transition along $e$ is weighted by $t_e$. For every disjoint simple cycle family $S$, the coefficient of its edge monomial is $(-1)^{|S|}$ times its inclusion probability. The monomial determines its cycles uniquely. The desired joint generating polynomial in one variable $y_h$ per homology vector is therefore
+\[
+\sum_{S} [t^{E(S)}]D(t)\prod_{C\in S}(1-y_{h(C)}).
+\]
+This follows by expanding $\prod_{C\ {\rm present}}[1+(y_{h(C)}-1)]$. It works for arbitrary independent vertex probabilities as well. In particular this answers the finite distribution question without the two-dimensional common-slope assumption.
+
+
+\section{An exact conditional law}
+Fix a compatible list of vertex-disjoint directed cycles in a finite independent arrow model. Pin their arrows, writing $U$ for the union of their vertices. The probability that these are precisely the cycles is the product of the pinned probabilities times $\det(I-P_{TT})$, where $T$ is the complement of $U$ and $P$ is the transition matrix. Expand the latter determinant by inclusion and exclusion over disjoint possible cycles contained in $T$. An arrow leaving $T$ cannot be on a further cycle since the arrows in $U$ never leave it. This proves the formula even when there are several cyclic components.
+
+Condition the finite arrow model on an exact pattern of cycles of positive probability. On their complement $T$ let $M=I-P_{TT}$ and $G=M^{-1}$. Extend $G$ by zero rows at the cyclic vertices. For distinct $i_a\in T$ and prescribed targets $j_a$, the simultaneous conditional probability of the arrows $i_a\to j_a$ is
+\[
+\det\big[p_{i_a j_a}(G_{i_a i_b}-G_{j_a i_b})\big]_{a,b}.
+\]
+To see this, fix each new arrow before summing the remaining choices. Multilinearity replaces row $i_a$ by $p_{i_a j_a}(e_{i_a}^t-e_{j_a}^t)$, with the second term omitted on exiting $T$. For deterministic arrows the resulting determinant vanishes if a new cycle occurs and equals the arrow weight product otherwise, by ordering the vertices by distance to the old cycles. The originally pinned factors cancel upon division by the pattern weight. Apply the replacement identity above. In particular one conditional marginal requires only two Green entries. Lean checks the block identity and the internal-arrow formula. Exit rows use the same identity with a single nonzero entry.
+
+
+\section{The number of cycles in the uniform cubic model}
+Let $n$ be the common side length of the three-dimensional torus, with each positive direction chosen independently at each vertex with probability $1/3$. Let $W$ be the number of directed cycles and $\mu=\mathbb E W$. Write $\varepsilon_n=(1+\log\log n)^2/\log n$ for $n\ge3$.
+\begin{theorem}
+As $n$ tends to infinity,
+\begin{align*}
+ \mu&=\frac{\pi\sqrt3}{36}\,n+O(n\varepsilon_n),&
+ \operatorname{Var}W&=\mu+O(n\varepsilon_n),\\
+ d_{\rm TV}\big(\mathcal L(W),\operatorname{Poisson}(\mu)\big)
+   &=O(\varepsilon_n),&
+ \frac{W-\mu}{\sqrt\mu}&\Longrightarrow\mathcal N(0,1).
+\end{align*}
+The empirical probability measure of the lengths divided by $3n$, giving equal weight to each cycle in a realization, converges in probability in total variation to the law with masses $6/(\pi^2r^2)$ at the positive integers $r$.
+\end{theorem}
+
+We retain the exact mean in the fluctuation statement. The first-order mean estimate alone is too coarse to substitute its leading term there.
+
+\subsection{From the determinant to return counts}
+Let $P$ be the ordinary transition matrix on the cubic torus and $p_k$ the probability of return at time $k$ for its walk. The logarithm of the damped determinant gives
+\[
+ -\log\det(I-uP)=\sum_{k\ge1}\frac{n^3}{k}p_k u^k,\qquad |u|<1.
+\]
+Only multiples of $n$ contribute, since every step increases the sum of the coordinates by one modulo $n$. For each $k$ the coefficient counts closed words with cyclic rooting removed. More precisely the expected number of simple cycles of length $k$ is exactly this coefficient times the conditional probability that a uniform returning walk has no repeated vertex before its final step. This follows by counting the $k$ distinct roots of each simple cycle. It does not assume that a general closed walk can occur in an arrow configuration.
+
+Let $P_k(x)$ denote the probability of displacement $x$ in the first two coordinates modulo $n$. Uniformly for $k\ge1$,
+\[
+                \sup_x P_k(x)\le C(k^{-1}+n^{-2}).
+\]
+Indeed the Fourier multiplier is $(1+e^{iu}+e^{iv})/3$ at angles $u,v$ on the mesh $2\pi/n$ in $[-\pi,\pi)$. The difference of its squared modulus from one, with sign reversed, is $2(3-\cos u-\cos v-\cos(u-v))/9\ge c(u^2+v^2)$. Sum the resulting Gaussian bound and divide by $n^2$. For $k=an$ the third coordinate of the endpoint is determined by the other two. Since $k\le n^3$ for a cycle, the expected number with $a>A$ is at most
+\[
+            C\sum_{A<a\le n^2}(n/a^2+1/a)
+                              \le C'(n/A+\log n).
+\]
+
+Use $R=\lceil(\log n)^2\rceil$. For $a\le3R$ all returns except those with exactly $an/3$ steps of each kind require a deviation of at least $n/3$ in some count. The probability is $O(\exp(-cn/R))$ by the binomial tail bound, including the case $3\nmid a$ when no balanced return is possible. At $a=3r$, $1\le r\le R$, the balanced probability is
+\[
+        \frac{(3rn)!}{3^{3rn}(rn)!^3}
+        =\frac{\sqrt3}{2\pi rn}\big(1+O((rn)^{-1})\big).
+\]
+Denote the full coefficient $n^3 p_{3rn}/(3rn)$ by $b_r$. In particular $b_r\le Cn/r^2$ and $p_{3rn}\ge c/(rn)$ throughout this range.
+
+\subsection{Range of a transverse difference walk}
+Use two independent walks with projected steps uniform on $(0,0),(1,0),(0,1)$ before reduction modulo $n$. Their difference walk starts at zero. Its expected number of distinct positions in $m$ steps is at most $C(m+1)/\log(m+2)$. Indeed if $u_j$ denotes its return probability at time $j$, then $u_j\ge c/(j+1)$. The single walk puts at least half its mass in a square of radius $C\sqrt{j+1}$ around its mean by the second moment bound. Squaring its point probabilities and summing there gives the claim by Cauchy--Schwarz. If $a_j$ is the probability of no return through steps $1,\ldots,j$, decomposition by the last visit gives
+\[
+             1=\sum_{i=0}^j u_i a_{j-i}\ge a_j\sum_{i=0}^j u_i .
+\]
+By reversing the first $j$ independent increments, $a_j$ is also the probability that the $j$th position is new. Sum the resulting bound, splitting at $\sqrt m$. Reduction modulo $n$ can only decrease the range.
+
+\subsection{A closed word is usually simple at a fixed winding}
+Fix length $3rn$ and condition only on torus return. A proper repetition requires a returning window of length $dn$ with $1\le d<3r$. Uniformly for $r\le R$ the probability of any such repetition is at most
+\[
+                 C\, r\log(2r)/\log n .
+\]
+For a fixed $d$, cover the cyclic starts by $O(r)$ arcs of $h+1$ starts with $h=\lfloor n/8\rfloor$. We may rotate any one such arc to $0,\ldots,h$, since the return condition is invariant under cyclic shifts. Before conditioning, split the word into four independent blocks $A,M,B,D$ of lengths $h,dn-h,h,(3r-d)n-h$ in order. For starts $0\le j\le h$ the first two coordinates of the window sum are
+\[
+              M+A_{\rm tot}-A_{[1,j]}+B_{[1,j]}
+                        \pmod n ,
+\]
+where letters also denote projected displacements. Fix $A,B$. The possible required values of $M$ to make one window return have expected cardinality $O(n/\log n)$ by the range bound. Each specified value of $M$ fixes the required value of $D$ for the whole word to return. The two independent point probabilities are bounded by $C/(nd)$ and $C/(n(3r-d))$ by the Fourier estimate. Divide the averaged product bound by $p_{3rn}\ge c/(nr)$. The conditional bound for one arc is at most
+\[
+             \frac{C}{\log n}\left(\frac1d+\frac1{3r-d}\right).
+\]
+Summing over arcs and separations proves the assertion. In particular the total error made by treating all short returning words of these lengths as simple is at most
+\[
+         \sum_{r\le R} b_r\, C r\log(2r)/\log n
+                    =O\big(n(1+\log R)^2/\log n\big).
+\]
+Combining this with the long tail and the exponentially small off-balance term gives the asserted mean, since $\sum_{r\ge1} r^{-2}=\pi^2/6$.
+\subsection{Intersections and the variance}
+Consider two independent walks with independent uniform starting vertices and lengths $3rn,3sn$, conditioned separately to return. The chance that their traces meet is bounded by
+\[
+                         C\,rs/(n\log n),\qquad r,s\le R.
+\]
+Indeed condition on the difference of the starting coordinate sums modulo $n$. The first two components of the difference of the initial vertices are still jointly uniform and independent of the words. For an intersection the two times must have a prescribed difference modulo $n$. Split each time axis into blocks of $n$ consecutive times, omitting the final repeated position. For each pair of blocks, admissible pairs of times lie on at most two ordinary diagonals. Divide those diagonals into a bounded number of arcs of at most $h$ simultaneous steps each. There are $O(rs)$ arcs in total.
+
+On any one arc the difference of the two projected paths visits an expected $O(n/\log n)$ positions. The initial offset within the words has no effect on this number. In fact the law of any fixed segment of at most $h$ steps of a returning word is dominated by a constant times its original law. For length $3rn$ the remaining increments have maximal point mass $O(1/(rn))$, and the return probability is at least $c/(rn)$. Apply the same argument to the second word and use the range bound. The uniform transverse offset now gives probability $O(1/(n\log n))$ per arc. This proves the intersection estimate.
+
+For each potential simple cycle $C$ let $I_C$ indicate its presence and $p_C=\mathbb E I_C$. Distinct cycles sharing a vertex are mutually exclusive because every vertex has one successor. Disjoint cycles use independent choices. Hence for every family $\mathcal A$ of possible cycles, with count $W_{\mathcal A}$, we have the exact identity
+\[
+ \mathbb E W_{\mathcal A}-\operatorname{Var}W_{\mathcal A}
+  =\sum_{\substack{C,D\in\mathcal A\\C\cap D\ne\varnothing}} p_C p_D ,
+\]
+including the diagonal and both orders of each pair. For $\mathcal A$ consisting of lengths $3rn$ with $r\le R$, the right side is bounded by
+\[
+                \sum_{r,s\le R} b_r b_s\,\frac{Crs}{n\log n}
+                       =O(n(1+\log R)^2/\log n).
+\]
+To see the inequality, restrict the two rooted returning words to be simple and divide their weights by their respective lengths, then drop the simplicity restrictions for the upper bound. This is exactly the counting convention of the trace.
+
+The complementary count has expectation and variance $O(n/R+\log n)$. By Cauchy--Schwarz its covariance with the short count is $O(\sqrt{n(n/R+\log n)})$. This proves $0\le\mu-\operatorname{Var}W=O(n\varepsilon_n)$. For each fixed $r$, the count of length $3rn$ divided by $n$ converges in mean square to $\sqrt3/(6\pi r^2)$ by the same mean estimate and the variance bound by the mean. Since $W\ge1$ and $W/n$ converges in probability to a strictly positive constant, dividing by $W/n$ gives the asserted limiting mass at each $r$. The masses sum to one, so convergence on a finite initial list and then control by the complementary mass give total variation convergence in probability.
+
+\subsection{A Poisson comparison with the exact mean}
+Choose a potential cycle $C$ independently with probability $p_C/\mu$ and overwrite its arrows so that it occurs. Call the new count $W^*$. This produces the size-biased law, since the conditional arrow law given $I_C=1$ leaves the other arrows independent. Thus $\mu\mathbb E g(W^*)=\mathbb E[Wg(W)]$ for every bounded $g$. Any new cycle containing an overwritten site must equal $C$, so $1\le W^*\le W+1$.
+
+Here is a direct version of the Stein--Chen estimate used in this setting. Write $\pi_j=e^{-\mu}\mu^j/j!$. For an event indicator $f$ on the nonnegative integers set $\bar f=\sum_j\pi_j f(j)$ and define
+\[
+    g(0)=0,\qquad
+    g(k)=\frac{\sum_{j<k}\pi_j(f(j)-\bar f)}{\mu\pi_{k-1}}\quad(k\ge1).
+\]
+Then $\mu g(k+1)-k g(k)=f(k)-\bar f$. For $k\ge1$ one has $|\mu(g(k+1)-g(k))|\le2$. Indeed the numerator of $g(k)$ is bounded in absolute value by either Poisson tail cut at $k$. For $k<\mu$ sum the lower tail backwards with successive ratio at most $(k-1)/\mu$. For $k>\mu$ sum the upper tail forwards starting at $\pi_k$ with ratio at most $\mu/k$. In either case $|k-\mu||g(k)|\le1$, and at equality $k=\mu$ the extra term vanishes. The recurrence proves the claimed difference bound. Therefore
+\[
+ |\mathbb E f(W)-\bar f|
+   \le2\mathbb E(W+1-W^*)=2\frac{\mu-\operatorname{Var}W}{\mu}.
+\]
+This is uniform in the event. It gives the total variation estimate and the central limit theorem by the ordinary Poisson normal limit.
+
+\paragraph{Finite checks.}
+The script \texttt{cycles74.py} uses the sum of coordinates modulo $n$ as the layer index. Every cycle returns to layer zero, and one full turn of the layers induces a map of its $n^2$ sites. A cycle of length $k$ in that map corresponds to a cycle of length $kn$ in the original graph. At side two the script verifies both descriptions on all $3^8$ assignments. The counts with one through four cycles are $3504,2664,384,9$. Its larger random samples are finite-size comparisons. For example the sampled mean divided by $n$ at side 256 is about $0.109$, below the limiting $0.151$. The estimate above has a logarithmic error and gives no small relative error at that size.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Paths74.exact\_cycle\_weight} and \texttt{Paths74.distribution} check the exact cycle formulas. \texttt{CubeLoops74.renewal}, \texttt{CubeLoops74.bridge}, \texttt{CubeLoops74.deficit} and \texttt{CubeLoops74.poissonGap} verify the renewal, bridge, variance and coupling estimates from their respective inputs. The walk counts and asymptotic estimates are proved in the text.\par}
+
+The accompanying \texttt{Kenyon074.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028}{\emph{Spanning forests and the vector bundle Laplacian}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028v3\#page=35}{Spanning forests and the vector bundle Laplacian, \S{}14, item 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

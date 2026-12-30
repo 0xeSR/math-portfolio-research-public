@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype,hyperref,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\title{Three examples on the rigidity of disk packings}
+\author{Sai Suhas Rangineeni}\date{December 2026}
+\hypersetup{pdftitle={Three examples on the rigidity of disk packings},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+We answer two questions of Connelly and Zhang and one of Connelly, Gortler and Theran. (1) There is a simple triangulated packing of seven disks, with constraints on five of the radii, that is locally rigid but not second-order rigid. (2) There is a simple triangulated packing with eight boundary disks and radii at most $1$ that is a strict local maximum of the sum of the radii, although only seven disks have radius $1$. (3) If only the equations $|p_i-p_j|=r_i+r_j$ are kept and disks may overlap, generic radii do not bound the number of contacts by $2n-3$: every bipartite graph can be realised for all radii. We also show that each local maximum of the ratio $r_{\min}/r_{\max}$ is a global one for simple triangulated packings with at most two interior disks.
+\end{abstract}
+
+\section{Setting}
+We use the definitions of \cite{CZ}. A packing of a planar graph consists of a disk for each node such that disks of adjacent nodes touch. It is \emph{simple triangulated} if the graph is a triangulated disk, the interior nodes induce a connected graph, and each boundary node has an interior neighbour. Then the radii of the boundary disks can be chosen arbitrarily, and they determine the packing up to congruence. For three mutually tangent disks with radii $a,b,c$, the angle at the centre of the first one is
+\[\theta(a;b,c)=2\arcsin\sqrt{\frac{bc}{(a+b)(a+c)}} .\]
+Positive radii belong to a packing exactly if the angles at each interior disk have the sum $2\pi$. The function $\theta(a;b,c)$ is increasing in $b$ and $c$ and decreasing in $a$.
+
+Constraints are given by a partition of the disks: those in $V^=$ keep their radii, those in $V^+$ may not decrease, those in $V^-$ may not increase, and those in $V^0$ are free. A packing is \emph{locally rigid} if each continuous motion that respects these constraints is a congruence. It is \emph{second-order rigid} if no non-trivial proper first-order motion $p'$ can be extended to a proper second-order motion $(p',p'')$.
+
+\section{Local rigidity does not imply second-order rigidity}
+Question~8.2 of \cite{CZ} asks whether local rigidity implies infinitesimal or second-order rigidity for simple triangulated packings.
+\begin{theorem}
+There is a simple triangulated packing of seven disks with a partition of the disks as above that is locally rigid, but neither infinitesimally rigid nor second-order rigid.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=0.42,every node/.style={font=\small}]
+\begin{scope}\clip (-4.2,-5.6) rectangle (8.6,5.6);
+\draw[fill=green!12] (0,0) circle (1);\draw[fill=red!15] (2.33836,0) circle (1.33836);
+\draw[fill=gray!12] (0.710604,2.914626) circle (2);\draw[fill=gray!12] (0.710604,-2.914626) circle (2);
+\draw[fill=green!12] (-13.821889,0) circle (12.821889);\draw[fill=green!12] (5.294071,2.594624) circle (2.594624);\draw[fill=green!12] (5.294071,-2.594624) circle (2.594624);\end{scope}
+\node at (0,0){$c$};\node at (2.34,0){$e$};\node at (0.71,2.91){$x$};\node at (0.71,-2.91){$y$};\node at (-2.7,0){$q$};\node at (5.29,2.59){$p_1$};\node at (5.29,-2.59){$p_2$};
+\end{tikzpicture}
+
+{\small The packing. $V^=$: $c,q,p_1,p_2$. $V^+$: $e$. $V^0$: $x,y$. The disk $q$ is only partly shown.}
+\end{center}
+\begin{proof}
+The interior disks are $c$ and $e$. The neighbours of $c$ are $e,x,q,y$ and those of $e$ are $c,y,p_2,p_1,x$, in cyclic order. So the boundary is $x,q,y,p_2,p_1$, and the packing is simple. We write $r_c=1$, $r_x=r_y=2$, $r_e=E$, and $r_{p_1}=r_{p_2}=p$. The angle sums at $c$ and $e$ are
+\begin{align}
+\theta(1;r_q,r_x)+\theta(1;r_q,r_y)+\theta(1;r_x,r_e)+\theta(1;r_y,r_e)&=2\pi,\label{c}\\
+\theta(r_e;p,r_x)+\theta(r_e;p,r_y)+\theta(r_e;p,p)+\theta(r_e;r_x,1)+\theta(r_e;r_y,1)&=2\pi.\label{e}
+\end{align}
+For each $E$ in the interval considered below, these equations with $r_x=r_y=2$ determine $r_q$ and $p$. Now fix $r_c$, $r_q$ and $p$, and let $r_x=2+s+d$, $r_y=2+s-d$. By the implicit function theorem (the Jacobian of (\ref{c}), (\ref{e}) with respect to $s$ and $r_e$ is not zero, see below), near $d=0$ the solutions are given by analytic functions $s(d)$, $r_e(d)$. They are even, since $x$ and $y$ can be exchanged. So
+\[r_e(d)=E+a\,d^2+b\,d^4+O(d^6),\qquad a=a(E),\ b=b(E).\]
+The numbers $a$ and $b$ are obtained from (\ref{c}) and (\ref{e}) by solving two systems of two linear equations. We evaluated them in interval arithmetic. On an interval $[E_1,E_2]$ of length less than $2\cdot10^{-11}$ around $1.338355412675$ one has
+\[a(E_1)<0<a(E_2),\qquad -0.0000916<b(E)<-0.0000915\quad\text{for all }E\in[E_1,E_2],\]
+and the Jacobian is not zero. As $a$ is continuous, there is $E^*$ in this interval with $a(E^*)=0$. We take this packing; $r_q\approx12.8219$ and $p\approx2.5946$.
+
+Let $V^=$, $V^+$, $V^0$ be as in the figure. In each proper motion the packing stays on the curve above, up to congruence, and $r_e\ge E^*$. But $r_e(d)=E^*+b\,d^4+O(d^6)$ with $b<0$, so $d=0$ during the motion. Hence the packing is locally rigid. On the other hand, the first two derivatives of the curve at $d=0$ give a non-trivial first-order motion $p'$ with $r_x'=1$, $r_y'=-1$ and $r_e'=0$, and a second-order motion with $r_e''=2a=0$, in which the radii of $c,q,p_1,p_2$ do not change. Both are proper. So $p'$ can be extended, and the packing is not second-order rigid. As second-order rigidity follows from infinitesimal rigidity, it is not infinitesimally rigid either.
+\end{proof}
+
+\section{Local maxima of the sum of the radii}
+A simple triangulated packing with $n$ disks, $m$ contacts and $\beta$ boundary disks has $m=3n-3-\beta$, so $3n-m-3=\beta$. Question~8.3 of \cite{CZ} asks whether a packing that is a local maximum of the sum of the radii, among packings of its graph with all radii at most $1$, always has at least $3n-m-3$ disks of radius $1$.
+\begin{theorem}
+There is a simple triangulated packing with $n=373$ and $3n-m-3=8$ that is a strict local maximum of the sum of the radii among packings with radii at most $1$, and in which exactly seven disks have radius $1$.
+\end{theorem}
+\begin{proof}
+Let $c$ be a disk with eight neighbours $r_1,\dots,r_6,x,y$ in cyclic order. Let $c,r_1,\dots,r_6$ have radius $1$, and let $x$ and $y$ have radius $\xi=5-2\sqrt6\approx0.1010$. Five of the eight angles at $c$ are $60^\circ$, and $2\theta(1;1,\xi)+\theta(1;\xi,\xi)=60^\circ$, so this is a packing. In the gap between $c,x,y$ insert the disk that touches these three, then a disk in each of the three new gaps, and so on, in six rounds. This adds $1+3+\dots+3^5=364$ disks. A disk that touches three mutually tangent disks with radii $a_1,a_2,a_3$ in their gap has the radius
+\begin{equation}\label{soddy}\Big(\tfrac1{a_1}+\tfrac1{a_2}+\tfrac1{a_3}+2\sqrt{\tfrac1{a_1a_2}+\tfrac1{a_2a_3}+\tfrac1{a_3a_1}}\Big)^{-1}.\end{equation}
+All inserted disks have radius less than $0.024$. The boundary disks are $r_1,\dots,r_6,x,y$, and the packing is simple.
+
+The packings near this one are given by the radii $r_1,\dots,r_6,x,y,c$ subject to $\Theta=2\pi$, where $\Theta$ is the angle sum at $c$. By (\ref{soddy}) the sum $T$ of all radii is an explicit function of these nine numbers. We consider the maximum of $T$ under the conditions $\Theta=2\pi$, $r_i\le1$, $c\le1$. By symmetry, $T_x/\Theta_x=T_y/\Theta_y=:\mu$. Let $\Lambda=T-\mu\Theta$. Evaluation in interval arithmetic gives $\mu\approx0.7812$ and
+\begin{align*}
+\Lambda_{r_1}=\Lambda_{r_6}&\approx0.6888, & \Lambda_{r_2}=\dots=\Lambda_{r_5}&\approx0.5490, & \Lambda_c&\approx3.8858, &
+\Lambda_{xx}-2\Lambda_{xy}+\Lambda_{yy}&\approx-1.3606,
+\end{align*}
+with errors less than $10^{-4}$. So the multipliers of the seven active constraints are positive. The directions that are tangent to $\Theta=2\pi$ and keep $r_1,\dots,r_6,c$ fixed are the multiples of the one that increases $x$ and decreases $y$ at the same rate, and the second derivative of $\Lambda$ in this direction is negative. The gradients of $\Theta$ and of the active constraints are linearly independent since $\Theta_x\ne0$. By the second-order sufficient condition, the packing is a strict local maximum of $T$.
+\end{proof}
+\noindent Without the inserted disks, or with five rounds instead of six, the last number is positive. The inserted disks near the contact of $x$ and $y$ shrink when $x$ and $y$ become different. The sum of the radii in a complete filling of the gap diverges, and this allows us to change the sign. We did not try to find the smallest example.
+
+\section{Contacts without the packing condition}
+Theorem~1.5 of \cite{CGT} says that a packing of $n$ disks in the plane with generic radii has at most $2n-3$ contacts, and that it is infinitesimally rigid if there are $2n-3$. Question~5.5 of \cite{CGT} asks whether the results hold in the algebraic setting, where only the equations
+\begin{equation}\label{alg}|p_i-p_j|^2=(r_i+r_j)^2\qquad(ij\in E(G))\end{equation}
+are required.
+\begin{proposition}
+Let $G$ be a bipartite graph with classes $A$ and $B$. For all radii $r$, the points $p_i=(r_i,0)$ for $i\in A$ and $p_j=(-r_j,0)$ for $j\in B$ satisfy \textup{(\ref{alg})}. So the answer to the question is negative: for generic radii,
+\begin{enumerate}\itemsep0pt
+\item[(a)] $K_{4,4}$ has a solution, and it has $16>2\cdot8-3$ edges;
+\item[(b)] $K_{3,3}$ has a solution that is not infinitesimally rigid, and it has $9=2\cdot6-3$ edges.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $i\in A$ and $j\in B$ we have $p_i-p_j=(r_i+r_j,0)$. All points are on a line, so all velocities orthogonal to this line form an infinitesimal flex. For $n\ge3$ some of these are not trivial.
+\end{proof}
+\noindent For generic radii the points are distinct. All disks in $A$ touch each other from the inside at the origin, and so do those in $B$; the packing condition excludes exactly this. The graphs in (a) and (b) are not planar, and we do not know whether there are planar examples. The same points can be used in $\mathbb R^3$, where $K_{7,7}$ has $49>3\cdot14-6$ edges.
+
+\section{Local maxima of the ratio of radii}
+Question~8.1 of \cite{CZ} asks whether a local maximum of $r_{\min}/r_{\max}$ for a given orientation is a global one, and if not, whether this holds for simple triangulated packings. In general the orientation, that is, the cyclic order of the neighbours at each disk, does not determine which face is the outer one, and then the answer is no. For example, start with $K_4$ on $\{0,1,2,3\}$, put a node $4$ into the triangle $013$ and a node $5$ into the triangle $014$. For each choice of an outer triangle, the best packing has three outer disks of radius $1$, by monotonicity. The ratio is about $0.0628$ if the outer triangle is $134$ or $034$, but about $0.0340$ for $012$ and $015$, and $0.0218$ for the other four triangles. So there are local maxima that are not global. The second part of the question is about a fixed outer face. We can answer it only in a special case.
+
+\begin{proposition}\label{two}
+Let $G$ be the graph of a simple triangulated packing with at most two interior disks. Then each packing of $G$ that is a local maximum of $r_{\min}/r_{\max}$ is a global maximum.
+\end{proposition}
+\begin{proof}
+We use the monotonicity (M): the angle sum at an interior disk increases if radii of neighbours increase or its own radius decreases; and if some boundary radii increase and none decreases, then all interior radii increase.
+
+Let $r$ be a local maximum, scaled so that $r_{\max}=1$, and let $m=r_{\min}<1$. Let $A$ and $B$ be the sets of disks with radius $m$ and $1$. First suppose that $B$ contains no interior disk. If not all boundary radii are $1$, we increase those that are not $1$ slightly. By (M) the minimum increases and the maximum does not, a contradiction. So all boundary radii are $1$, and by (M) no packing with radii at most $1$ has a larger minimum. In the same way, if $A$ contains no interior disk, then all boundary radii are $m$, and $r$ is a global maximum. This settles the case of one interior disk.
+
+In the remaining case there are adjacent interior disks $c\in B$ and $e\in A$. They have exactly two common neighbours $x$ and $y$. We call the other neighbours of $c$ the $c$-petals and those of $e$ the $e$-petals. There is at least one $c$-petal, because a disk with only three neighbours is smaller than each of them. For three tangent disks let $\rho(a,b,c)=\sqrt{abc/(a+b+c)}$. Then
+\[\frac{\partial\,\theta(a;b,c)}{\partial\log b}=\frac{\rho(a,b,c)}{a+b}.\]
+Let $k_{ij}=k_{ji}$ be the sum of $\rho/(r_i+r_j)$ over the two triangles at the edge $ij$. The infinitesimal changes $h$ of the logarithms of the radii satisfy $\sum_jk_{ij}(h_j-h_i)=0$ for $i\in\{c,e\}$. Therefore $h_i=\sum_j(\Gamma_{ie}k_{ej}+\Gamma_{ic}k_{cj})h_j$, where $j$ runs over the boundary, $k_{ij}=0$ if $i$ and $j$ are not adjacent, and $\Gamma$ is a positive definite symmetric $2\times2$ matrix with positive entries. As $r$ is a local maximum, there is no $h$ with $\min_Ah>\max_Bh$. By linear programming duality there are probability measures $\mu$ on $A$ and $\nu$ on $B$ with $\sum\mu_ih_i=\sum\nu_ih_i$ for all these $h$. With
+\[P=\mu_e\Gamma_{ee}-\nu_c\Gamma_{ec},\qquad N=\nu_c\Gamma_{cc}-\mu_e\Gamma_{ec},\]
+this means that $D_j:=Pk_{ej}-Nk_{cj}=\nu_j-\mu_j$ for each boundary disk $j$. So $D_j>0$ implies $r_j=1$, and $D_j<0$ implies $r_j=m$. We have $(\mu_e,\nu_c)\ne(0,0)$, since otherwise $\mu=\nu$, although $A\cap B=\emptyset$. As $\Gamma_{ee}\Gamma_{cc}>\Gamma_{ec}^2$, the numbers $P$ and $N$ are not both nonpositive.
+
+(a) Let $P\le0$, so $N>0$. Then all neighbours of $c$ have radius $m$. (b) Let $N\le0$, so $P>0$. Then all neighbours of $e$ have radius $1$. (c) Let $P,N>0$. Then the $e$-petals have radius $1$ and the $c$-petals have radius $m$. We claim that $r_x=r_y$ in this case. Write $x,y$ for the radii and suppose that $x<y$. We have
+\[\frac{k_{ex}}{k_{cx}}=\frac{1+x}{m+x}\cdot\frac{1+s_x}2,\]
+where $s_x=1$ if there are $e$-petals, because then all four triangles involved have the radii $1,m,x$. If there are no $e$-petals, then $s_x=\rho(m,x,y)/\rho(m,x,1)$ and $s_x^2=y(1+m+x)/(m+x+y)$. The first factor is decreasing in $x$, and $s_x\ge s_y$ since $y(1+m+x)-x(1+m+y)=(1+m)(y-x)>0$. So $k_{ex}/k_{cx}>k_{ey}/k_{cy}$. Now $x<1$ gives $D_x\le0$, therefore $D_y<0$ and $y=m\le x$, a contradiction. So in all cases (a), (b), (c) we have $r_x=r_y$.
+
+Suppose that $r$ is not a global maximum. By compactness there is a global maximum $r^*$ with $r^*_{\max}=1$ and $m^*=r^*_{\min}>m$. In case (a) the disk $c$ has radius at most $1$ and larger neighbours in $r^*$ than in $r$, and in case (b) the disk $e$ is larger and its neighbours are not larger. Both contradict (M). So we have case (c) for $r$. Let $t=r_x=r_y$. We apply the first part of the proof to $r^*$.
+
+If all boundary radii in $r^*$ are $1$, then $r_c<r_c^*\le1$ by (M), a contradiction. If all boundary radii in $r^*$ are $m^*$, let $r'=(m/m^*)r^*$. Then $r'\le r$ by (M), so $r'_e=m=r_e$, and by the strict monotonicity $r'=r$, a contradiction. Now let $r^*_c=1$ and $r^*_e=m^*$. In $r^*$ the $c$-petals and $e$ are larger than in $r$, and $r_c=r_c^*$, so by (M) at $c$ the common value of $r^*_x=r^*_y$ is less than $t$. But then at $e$ the radius of $e$ is larger in $r^*$, and no neighbour is larger, a contradiction to (M). Finally, let $r_e^*=1$ and $r_c^*=m^*$. Again $r_x^*=r_y^*$, by the first part with $c$ and $e$ exchanged. At $e$, the disk $e$ is larger in $r^*$, and $c$ and the $e$-petals are not larger, so $r_x^*>t$. At $c$, the disk $c$ is smaller in $r^*$, and $e$ and the $c$-petals are larger, so $r_x^*<t$, a contradiction.
+\end{proof}
+
+\noindent\textbf{Numerical evidence for the general case.} In a search with about $53000$ random simple triangulated packings with $8$ to $41$ disks, and several starting points for each, we found no local maximum that is not global. For about $19000$ graphs we also started at the best packing, dropped one of the active constraints at a time and followed the resulting curve. The ratio never increased again along these curves. So we expect that the answer to the second part of the question is positive. The set of packings with $r_{\min}/r_{\max}\ge q$ is in general not convex in the logarithms of the boundary radii, but in our experiments it is close to being convex.
+
+\section{A remark on generic radii}
+\noindent Questions~5.1 and~5.2 of \cite{CGT}, and similarly Question~8.4 of \cite{CZ}, ask whether each planar Laman graph is the contact graph of a packing with generic radii, and whether such packings are dense among the packings of the graph. By \cite[Proposition~5.3]{CGT} an infinitesimally rigid packing of the graph is enough for the first question. We tested about $56000$ random planar Laman graphs with $5$ to $14$ nodes numerically. For all but about a dozen of them, where the program did not produce a suitable packing, it found one that is infinitesimally rigid. So we expect a positive answer to Question~5.1, but we have no proof.
+
+\section*{Verification and provenance}
+\noindent The first statement of the proposition in Section 4 and the case $K_{4,4}$ are verified in Lean 4 (version 4.37, with Mathlib) in \texttt{DiskContacts.lean}; Sections 2, 3 and 5 are not in Lean. The interval computations were done with the interval arithmetic of mpmath, with $40$ and $50$ digits. The first example was also followed numerically along the curve, and the second was compared with $3000$ random packings near it. Proposition~\ref{two} was compared with the results of the optimisation for $36$ graphs.  
+\noindent The accompanying source package preserves the supplied Lean project and its original reported check results. The project uses Lean 4.37.0 and Mathlib v4.37.0. This preparation of the preprint did not rerun the Lean project.
+
+\begin{thebibliography}{9}\small
+\bibitem{CGT} R.~Connelly, S.~J.~Gortler, L.~Theran, \emph{Rigidity for sticky disks}, Proc. R. Soc. A 475 (2019); \href{https://arxiv.org/abs/1809.02006}{arXiv:1809.02006}.
+\bibitem{CZ} R.~Connelly, Z.~Zhang, \emph{Rigidity of circle packings with flexible radii}, Discrete Comput. Geom. 74 (2025), 585--618; \href{https://arxiv.org/abs/2206.07165}{arXiv:2206.07165}.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

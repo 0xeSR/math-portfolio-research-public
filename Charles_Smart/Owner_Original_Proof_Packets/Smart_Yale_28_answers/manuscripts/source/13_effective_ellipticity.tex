@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\newcommand{\eps}{\varepsilon}\newcommand{\abs}[1]{\lvert #1\rvert}\DeclareMathOperator{\tr}{tr}
+\newcommand{\bF}{\overline F}\newcommand{\cl}[1]{\overline{#1}}
+\title{The exponent in quantitative stochastic homogenization\\ depends only on the effective ellipticity}
+\author{}
+\date{Draft of 27 December 2026. Not for circulation.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Armstrong and Smart proved an algebraic rate for the homogenization of fully nonlinear uniformly elliptic equations with random coefficients of finite range of dependence. The exponent depends on the ellipticity ratio $\Lambda$ of the equation. They asked whether it can be chosen to depend only on the dimension and on the ellipticity ratio of the homogenized equation. We prove this. For linear equations the exponent then depends only on the dimension, apart from the parameter for the tails of the error. The constants in the estimate still depend on $\Lambda$.
+\end{abstract}
+\noindent\emph{Note on methods.} This draft was prepared with substantial help from AI systems. It has not been refereed.
+
+\section{The result}
+We use the setting and the notation of \cite{AS}. Let $F(M,y,\omega)$, for symmetric matrices $M$ and $y\in\R^d$, be a random elliptic operator that is decreasing in $M$, uniformly elliptic with constants $1$ and $\Lambda$, and uniformly continuous in $y$ as in \cite[Section 1]{AS}. Let $\abs{F(0,y)}\le K_0$. The law of $F$ is stationary under $\Z^d$, and $F$ has a range of dependence of at most one. Let $\bF$ be the homogenized operator. Let $U$ be a bounded smooth domain, let $f\in C^{0,1}(\cl U)$ and $g\in C^{0,1}(\partial U)$, and let
+\[
+F(D^2u_\eps,x/\eps)=f\ \text{ in }U,\qquad\bF(D^2u)=f\ \text{ in }U,\qquad u_\eps=u=g\ \text{ on }\partial U .
+\]
+By \cite[Theorem 1.2]{AS} for every $p<d$ there are $\alpha=\alpha(p,d,\Lambda)>0$ and $C$ with
+\begin{equation}\label{rate}
+\P\bigl[\sup_U\abs{u_\eps-u}\ge C\eps^\alpha\bigr]\le C\exp(-\eps^{-p}),
+\end{equation}
+and one can take $\alpha\ge c(d,\Lambda)(d-p)$. Question 7.1 in \cite{AS} asks whether the exponent depends only on $d$ and on the ellipticity of $\bF$.
+
+\begin{theorem}\label{main}
+Let $\bF$ have an ellipticity ratio of at most $L$. Then for every $p\in(0,d)$ the estimate \eqref{rate} holds with an exponent $\alpha\ge c(d,L)\,(d-p)$. The constant $C$ depends on $d,p,\Lambda,K_0,U,f,g$.
+\end{theorem}
+The exponent has to depend on $p$, and it must tend to zero as $p\to d$, see Proposition \ref{pdep}. If $F$ is linear, then so is $\bF$, and by an affine change of variables we may take $L=1$. Then $\alpha\ge c(d)(d-p)$.
+
+\emph{Idea.} The proof in \cite{AS} is an induction over the scales for the measure $\mu$ of the subgradients of supersolutions. The microscopic ratio $\Lambda$ enters there through the Harnack inequality on a cube of unit size, at every scale. We replace this step. For a finite list of shifts of the matrix the induction hypothesis says that supersolutions cannot stay far above a paraboloid that touches them. With this we construct a chain of smaller and smaller cubes in which both of two opposite supersolutions have contact points. The price for the smaller cubes is summable. The Harnack inequality is used only once, in the last cube of the chain. The number of cubes depends on $\Lambda$, but it only changes the scale at which the induction starts.
+
+\section{Preliminaries}
+Let $d\ge2$. The case $d=1$ is treated in Section \ref{one}. Let $Q=(-\frac12,\frac12)^d$. For an open cube $V$ and an elliptic operator $G$ let
+\[
+\mu(V,G)=\frac1{\abs V}\sup\bigl\{\abs{\partial\Gamma_w(V)}:w\in C(\cl V),\ G(D^2w,x)\ge0\text{ in }V\bigr\},
+\]
+where $\Gamma_w$ is the convex envelope of $w$ in $V$ and $\partial\Gamma_w(V)$ is the set of its subgradients at points of $V$. We use the following facts from \cite{AS}.
+\begin{itemize}
+\item[(A1)] \cite[Lemma 2.1]{AS} If $G(D^2w,x)\ge0$ in a cube $V$ of side $s$, then $\inf_{\partial V}w\le\inf_Vw+C(d)s^2\mu(V,G)^{1/d}$.
+\item[(A2)] \cite[Lemmas 2.4--2.7]{AS} Points where $w>\Gamma_w$ contribute a set of measure zero to $\partial\Gamma_w(V)$. We have $\mu(V,G)\le2^d\sup_V(G(0,\cdot))_+^d$. If $V$ is divided into cubes $V_i$ of equal size, then $\mu(V,G)$ is at most the mean of the $\mu(V_i,G)$. So $\E\mu(3^mQ,G)$ and $\E\mu(3^mQ,G)^2$ are not increasing in $m$, for stationary $G$ and integers $m\ge0$.
+\item[(A3)] \cite[Theorem 2.9]{AS} There are $C$ and $\tau<1$, depending on $d$ and $\Lambda$, with $\E\mu(3^mQ,\pm(F(M\pm\cdot,\cdot)-\bF(M)))^2\le C(K_0+\abs M)^{2d}\tau^m$.
+\item[(A4)] \cite[Lemma 4.2]{AS} $\E\mu(3^{m+n}Q,G)^2\le(\E\mu(3^mQ,G))^2+C(d)3^{-nd/2}\E\mu(3^mQ,G)^2$.
+\item[(A5)] \cite[Lemma 3.1]{AS} There are $c,h>0$ depending on $d$ such that for $0<r<1$ and a triadic length $t\le cr$ the following holds. If $w$ is convex on $Q$, $\min w=0$ is attained in the central cube of side $t$, and $\abs{\partial w(V)}\ge\abs V$ for all cubes $V$ of side $t$ in the triadic partition, then $w\ge hr^{2-2/d}$ on $\partial Q$, or there is a unit vector $e$ with $w\ge hr^{2-2/d}$ on $\{x\in Q:\abs{e\cdot x}\ge r\}$.
+\end{itemize}
+We may multiply $\bF$ by a constant and assume that
+\begin{equation}\label{ell}
+\bF(M+X)-\bF(M)\le P(X):=-\tr X_++L\tr X_- .
+\end{equation}
+The function $P$ is decreasing in $X$, subadditive and positively homogeneous.
+
+For $\sigma\in\{1,-1\}$, a matrix $M$, $T>0$ and $\kappa\ge0$ let
+\[
+G^\sigma_{M,T}[\kappa](X,y)=\frac\sigma T\Bigl(F\bigl(M+\sigma T(X-\kappa I),y\bigr)-\bF(M)\Bigr).
+\]
+These operators are elliptic and decreasing in $X$. The operators with $\kappa=0$ are called centred. Since they are monotone in $X$, $\mu(V,G[0])\le\mu(V,G[\kappa])$. If $w$ is a supersolution for $G_{M,T}^\sigma[\kappa]$, then $Tw$ is one for the operator with $T=1$ and the shift $\kappa T$. So
+\begin{equation}\label{scaleT}
+T^d\mu\bigl(V,G^\sigma_{M,T}[\kappa]\bigr)\ \text{ is non-decreasing in }T,\text{ and independent of }T\text{ if }\kappa=0 .
+\end{equation}
+
+\begin{lemma}\label{lower}
+For $0<\kappa<1$, all $M,T,\sigma$ and $j\ge0$ we have $\E\mu(3^jQ,G^\sigma_{M,T}[\kappa])\ge c(d)\kappa^d$.
+\end{lemma}
+\begin{proof}
+By (A2) it suffices to consider $j\to\infty$. We rescale $3^jQ$ to $Q$. The homogenized operator of $G^\sigma_{M,T}[\kappa]$ is $X\mapsto\frac\sigma T(\bF(M+\sigma T(X-\kappa I))-\bF(M))$, and it vanishes for $X=\kappa I$. So by homogenization the solutions $w_j$ of $G^\sigma_{M,T}[\kappa](D^2w_j,3^jx)=0$ in a ball that contains $\cl Q$, with the boundary values $\frac\kappa2\abs x^2$, converge to $\frac\kappa2\abs x^2$ uniformly in probability. If the difference is small, then every slope in a ball of radius $c\kappa$ is attained by a supporting plane at a point of $Q$. The claim follows from Fatou's lemma.
+\end{proof}
+
+\begin{lemma}\label{shift}
+Let $G^\sigma_{M,T}[\kappa](D^2w,x)\ge0$, let $q$ be a quadratic function with $D^2q=H$ and $P(H-\kappa I)\le0$, and let $N=M+\sigma T(H-\kappa I)$. Then $G^\sigma_{N,T}[0](D^2(w-q),x)\ge0$.
+\end{lemma}
+\begin{proof}
+Let $X=H-\kappa I$. For $\sigma=1$, $\bF(N)-\bF(M)\le P(TX)\le0$ by \eqref{ell}. For $\sigma=-1$, $\bF(M)-\bF(N)=\bF(N+TX)-\bF(N)\le P(TX)\le0$. So $\sigma(\bF(M)-\bF(N))\ge0$ in both cases. Since $N+\sigma T\,D^2(w-q)=M+\sigma T(D^2w-\kappa I)$, the claim follows by adding this to the inequality for $w$.
+\end{proof}
+
+\section{Contact points}\label{contact}
+From now on \emph{universal} constants depend only on $d$ and $L$. We work in the rescaled cube $Q$. The sign $\sigma$, $M$, $T$ and $\kappa\in(0,1)$ are fixed, and $w$ is a supersolution for $G^\sigma_{M,T}[\kappa]$ in $Q$. A \emph{contact of aperture $B\ge0$} is a point $z$ with a paraboloid $\pi$, $D^2\pi=-BI$, such that $w\ge\pi$ in $Q$ and $w(z)=\pi(z)$. If $z$ is a contact of aperture $B$, then it is one of every larger aperture, with the same gradient $D\pi(z)$.
+
+\emph{Tests.} Let $\mathcal H$ be a finite set of symmetric matrices, and $b\in(0,1)$, $\eta>0$. For a length $s$ and a number $A\ge\kappa$ we say that the \emph{tests for $(s,A)$} hold in a region if
+\begin{equation}\label{test}
+\mu\bigl(V,G^\sigma_{N_H,T}[0]\bigr)^{1/d}\le\eta A,\qquad N_H=M+\sigma T(AH-\kappa I),\ H\in\mathcal H,
+\end{equation}
+for all cubes $V$ of side $bs$ in this region with centres in the grid $\frac{bs}3\Z^d$.
+
+\begin{lemma}\label{dip}
+For every $D\ge1$ there are universal $C,\eta,b$ and a universal finite set $\mathcal H$ (they also depend on $D$) with the following property. Let $z$ be a contact of $w$ of aperture $B\le A$, with the paraboloid $\pi$, where $A\ge\kappa$. Let $\abs{y-z}\le Ds$ and $B_{(2D+6)s}(y)\subset Q$, and let the tests for $(s,A)$ hold in this ball. Then
+\[
+\min_{\cl{B_s(y)}}(w-\pi)\le CAs^2 .
+\]
+\end{lemma}
+\begin{proof}
+If $\abs{z-y}\le s$ this is trivial. Otherwise let $\psi(x)=C_0(\abs x^{-a}-(D+1)^{-a})$ for $\frac12\le\abs x\le D+2$. The eigenvalues of $D^2\psi$ are $C_0a(a+1)\abs x^{-a-2}$ (once) and $-C_0a\abs x^{-a-2}$. So we can choose $a$ and then $C_0$, depending on $d,L,D$, such that $P(D^2\psi-5I)<0$ for all these $x$. Let $C>\max\psi$, and assume that $w-\pi>CAs^2$ on $\cl{B_s(y)}$. Let $W(x)=w(x)-\pi(x)-As^2\psi((x-y)/s)$. For $\frac12s\le\abs{x-y}\le s$ we have $W>0$. For $\abs{x-y}=(D+2)s$ we have $W>0$, since $w\ge\pi$ and $\psi<0$ there. At $z$ we have $W<0$, since $\psi>0$. So $W$ has a negative minimum over the annulus, at a point $x_*$ with $s<\abs{x_*-y}<(D+1)s$.
+
+Let $H$ be a matrix with $\abs{H-(D^2\psi(\frac{x_*-y}s)-\frac BAI-2I)}\le\frac14$. Since $B\le A$ and $\kappa\le A$, we have $AH-\kappa I\ge A(D^2\psi-5I)$, and so $P(AH-\kappa I)<0$. By compactness finitely many matrices $H$ are enough. They form the set $\mathcal H$. Let $q$ be the quadratic function with $D^2q=AH$ whose value and gradient at $x_*$ are those of $\pi+As^2\psi(\frac{\cdot-y}s)+W(x_*)$. Since $D^2\psi$ is uniformly continuous, there is a universal $b$ such that $w-q\ge\frac A2\abs{x-x_*}^2$ for $\abs{x-x_*}\le2\sqrt d\,bs$. Let $V$ be a cube of the grid of side $bs$ that contains $x_*$ and with $\operatorname{dist}(x_*,\partial V)\ge\frac{bs}3$. Then $w-q=0$ at $x_*$ and $w-q\ge\frac A{18}b^2s^2$ on $\partial V$. By Lemma \ref{shift} $w-q$ is a supersolution for the operator in \eqref{test}. So (A1) gives $\frac A{18}b^2s^2\le C(d)(bs)^2\eta A$. This is false if $\eta$ is small.
+\end{proof}
+We fix $D=200(d+1)$ and the corresponding $C,\eta,b,\mathcal H$.
+
+\begin{lemma}\label{slopes}
+Let $z,z'$ be contacts of aperture $B\le A$ in a cube of side $s$, and let $p,p'$ be the slopes of the planes that touch $w+\frac B2\abs x^2$ from below at $z$ and $z'$. If the tests for $(s,A)$ hold near this cube, then $\abs{p-p'}\le C_1As$ with a universal $C_1$.
+\end{lemma}
+\begin{proof}
+Let $\ell,\ell'$ be the two planes and $\pi=\ell-\frac B2\abs x^2$. Then $w-\pi\ge\ell'-\ell$ and $(\ell'-\ell)(z')\ge0$. So $(w-\pi)(x)\ge(p'-p)\cdot(x-z')$. Let $p\ne p'$, $e=(p'-p)/\abs{p'-p}$ and $y=z'+2se$. On $\cl{B_s(y)}$ we get $w-\pi\ge\abs{p'-p}s$. By Lemma \ref{dip} the left side is at most $CAs^2$ at some point.
+\end{proof}
+
+\begin{lemma}\label{flat}
+There are universal numbers $A_0\ge1$ (it may be chosen as large as we like), $s_0,c_0,t_0>0$ with the following property. Let $w\ge0$ in $Q$, let $w$ have a zero in the central cube of side $t_0$, and let $\abs{\partial\Gamma_w(V)}\ge\frac14\abs V$ for all cubes $V$ of side $t_0$ in the triadic partition of $Q$. If the tests for $(s_0,A_0)$ hold, then $w\ge c_0$ on $\partial(\frac13Q)$. Here $t_0$ can be replaced by any smaller triadic length.
+\end{lemma}
+\begin{proof}
+We apply (A5) in $\frac13Q$ to a multiple of $\Gamma_w$. In the first case we are done. In the second case $w\ge\Gamma_w\ge c\,r^{2-2/d}$ on $\{x\in\frac13Q:\abs{e\cdot x}\ge\frac r3\}$ with $c=c(d)$. This set contains a ball of radius $s=\frac r6$ with the centre $\frac23re$. The zero of $w$ is a contact of aperture $0$. Lemma \ref{dip} gives a point in this ball with $w\le CA_0s^2$. This is impossible if $r$ is so small that $c\,r^{2-2/d}>CA_0r^2$. We fix such an $r$ and then $t_0$.
+\end{proof}
+
+\section{A chain of cubes}\label{chain}
+\begin{lemma}\label{count}
+There are universal $m_1>1$ and $k_0\in\mathbb N$ with the following property. Let $\theta=3^{-n}$, $n\ge1$. Let $V\subset Q$ be a cube of side $l$, not too close to $\partial Q$, divided into cubes of side $\theta l$, which we call atoms. Assume that $w$ has a contact of aperture $A\ge\kappa$ in $\cl V$, and that the tests for $(s,m_1^jA)$ hold for $0\le j\le k_0$ and for the lengths $s=\theta l$ and $s=3^{-i}l/27$, $1\le i\le n$. Then more than three quarters of the closed atoms contain a contact of aperture $m_1^{k_0}A$.
+\end{lemma}
+\begin{proof}
+Let $V'\subset V$ be a triadic cube of side $3t$ with a contact $z\in\cl{V'}$ of aperture $B=m_1^jA$, and let $V''$ be one of its $3^d$ children, with centre $y$ and side $t$. We claim that a universal fraction $\delta>0$ of the atoms in $V''$ contain contacts of aperture $m_1B$, if $m_1$ is large.
+
+Let $\pi$ be the paraboloid at $z$ and $v=w-\pi\ge0$. By Lemma \ref{dip} with $s=\frac t{27}$ there is $z_1$ with $\abs{z_1-y}\le\frac t{27}$ and $v(z_1)\le CBt^2$. For $y'\in\cl{B_{t/27}(y)}$ let $x'$ be a minimum point of $v(x)+\frac{(m_1-1)B}2\abs{x-y'}^2$ over $\cl Q$. The value at $z_1$ is at most $CBt^2+\frac{(m_1-1)B}2(\frac2{27}t)^2$. Outside of $V''$ the value is at least $\frac{(m_1-1)B}2(\frac12-\frac1{27})^2t^2$. For large $m_1$ this is larger. So $x'\in V''$, and $x'$ is a contact of $w$ of aperture $m_1B$. The slope of the plane that touches $w+\frac{m_1B}2\abs x^2$ at $x'$ is $(m_1-1)By'$ plus a vector that does not depend on $y'$. So these slopes fill a ball of radius $(m_1-1)B\frac t{27}$. By Lemma \ref{slopes} the slopes that belong to one atom have a diameter of at most $C_1m_1B\theta l$. Hence at least $c(t/\theta l)^d$ atoms in $V''$ contain such contacts.
+
+Now let $j$ be fixed, and consider the maximal triadic cubes in $V$ without contacts of aperture $m_1^jA$. The cube $V$ itself contains one, and so the parent of each of these maximal cubes contains one. By the claim the fraction of atoms without contacts decreases by a factor of at most $1-\delta$ when $j$ increases by one. We choose $k_0$ with $(1-\delta)^{k_0}<\frac14$.
+\end{proof}
+
+\begin{proposition}\label{contra}
+Let $c_1>0$ be universal. There is a universal $l_0>0$, and a number $J$ that depends on $d,L,\Lambda$ such that the following is impossible: $u_+,u_-\ge0$ are supersolutions for $G^+_{M,T}[\kappa]$ and $G^-_{M,T}[\kappa]$ in $Q$, both have a zero in the closed central cube $\cl{V_0}$ of side $l_0$,
+\begin{equation}\label{sum}
+u_++u_-\ge c_1\quad\text{in }\tfrac13Q,\qquad\kappa\le1,
+\end{equation}
+and all tests listed in the proof hold.
+\end{proposition}
+\begin{proof}
+Let $\theta=3^{-n}$ be so small that $\theta^{-3/4}\ge m_1^{k_0}$. Let $l_j=l_0\theta^j$ and $A_j=l_j^{-3/4}$. So $A_{j+1}\ge m_1^{k_0}A_j$. We require the tests of Lemma \ref{count} for $l=l_j$, $A=A_j$, and the tests for $(l_j,A_{j+1})$, for both signs and $0\le j<J$.
+
+\emph{The chain.} Both functions have contacts of aperture zero, and so of aperture $A_0$, in $\cl{V_0}$. Assume that $V_j$ is a cube of side $l_j$ and both functions have a contact of aperture $A_j$ in $\cl{V_j}$. By Lemma \ref{count} for each of them more than three quarters of the atoms of side $\theta l_j=l_{j+1}$ contain contacts of aperture $A_{j+1}$. So there is a common atom. We call it $V_{j+1}$.
+
+\emph{Bounds along the chain.} Let $w$ be one of the functions, $x_j\in\cl{V_j}$ the contact, and $p_j$ the gradient of the paraboloid at $x_j$; $p_0=0$. The planes that touch $w+\frac{A_{j+1}}2\abs x^2$ at $x_i$ have the slopes $p_i+A_{j+1}x_i$, $i=j,j+1$. By Lemma \ref{slopes} we get $\abs{p_{j+1}-p_j}\le CA_{j+1}l_j=C\theta^{-3/4}l_j^{1/4}$. The paraboloid at $x_{j+1}$ gives $w(x_{j+1})\le w(x_j)+\abs{p_{j+1}}\sqrt dl_j+CA_{j+1}l_j^2$. We sum up the geometric series and get, with universal constants, for all $j$
+\begin{equation}\label{chainb}
+\abs{p_j}\le Cl_0^{1/4},\qquad0\le w(x_j)\le Cl_0^{5/4}.
+\end{equation}
+
+\emph{The last cube.} Let $D_J$ be the cube of side $9l_J$ concentric with $V_J$. We also require
+\begin{equation}\label{last}
+\mu(D_J,G^\pm_{M,T}[0])^{1/d}\le A_J .
+\end{equation}
+Let $x_\pm,p_\pm$ be the contacts and gradients at the last stage, and
+\[
+W_\pm(x)=u_\pm(x)-u_\pm(x_\pm)-p_\pm\cdot(x-x_\pm)-\tfrac\kappa2\abs{x-x_\pm}^2 .
+\]
+These are supersolutions for the centred operators $G^\pm:=G^\pm_{M,T}[0]$. We have $W_\pm(x_\pm)=0$ and $W_\pm\ge-C(A_J+\kappa)l_J^2$ in $D_J$. By \eqref{sum} and \eqref{chainb}, $W_++W_-\ge\frac12c_1$ in $D_J$ if $l_0$ is small. This is the choice of $l_0$.
+
+Let $z_\pm$ and $v_\pm$ be the solutions of $G^\pm(D^2\cdot,x)=0$ in $D_J$ with the boundary values $W_\pm$ and $0$. Since $G^+(-X,y)=-G^-(X,y)$, the function $-z_-$ solves the equation for $G^+$, and $-z_-\le z_+-\frac12c_1$ on $\partial D_J$. So $z_++z_-\ge\frac12c_1$ in $D_J$. For the same reason $v_-=-v_+$, and by (A1) and \eqref{last} $\abs{v_\pm}\le CA_Jl_J^2$. The functions
+\[
+z_\pm-v_\pm+C(A_J+\kappa)l_J^2
+\]
+are non-negative in $D_J$ and satisfy the two inequalities for the extremal operators with the ratio $\Lambda$. By comparison $z_\pm\le W_\pm$. So their values at $x_\pm\in\cl{V_J}$ are at most $C(A_J+\kappa)l_J^2$. By the Harnack inequality their values at the centre of $D_J$ are at most $C(d,\Lambda)(A_J+\kappa)l_J^2$. We add the two and use $v_++v_-=0$ and $\kappa\le A_J$:
+\[
+\tfrac12c_1\le C(d,\Lambda)A_Jl_J^2=C(d,\Lambda)l_J^{5/4}.
+\]
+This is false if $J$ is large.
+\end{proof}
+
+\section{The induction}
+\begin{proposition}\label{ind}
+There are $\kappa\in(0,1)$ and $\gamma\in(0,\frac18]$ that depend only on $d,L$, and $\rho\in(0,1)$, $m_*\le m_0$ that depend also on $\Lambda,K_0$, such that for all matrices $M$, both signs and all $m\ge m_*$
+\begin{equation}\label{hyp}
+\E\mu\bigl(3^mQ,G^\sigma_{M,T_m(M)}[\kappa]\bigr)^2\le1,\qquad T_m(M)=\rho\,(1+\abs M)\,3^{-\gamma(m-m_0)_+}.
+\end{equation}
+\end{proposition}
+
+\subsection*{Order of the choices}
+(1) $\eta,b,\mathcal H,C_1,m_1,k_0,\theta$ have been fixed. We fix $A_0$ in Lemma \ref{flat} with $\eta A_0>10$, and get $s_0,c_0$. (2) We choose $\kappa$ with $\kappa d<\frac12c_0$, and so small that \eqref{kap} below holds. We put $c_1=\frac12c_0$ in Proposition \ref{contra} and choose $l_0$ small enough for this proposition and for the sums in Lemma \ref{prob}. We choose $t_0\le l_0$ for Lemma \ref{flat}. (3) We choose the length $\ell$ of the plateau in Step 1 of the proof below, and then $\gamma$ small. All numbers so far are universal. (4) We choose $J$ as in Proposition \ref{contra}. It depends on $\Lambda$. (5) The matrices $H'=AH-\kappa I$ in all tests up to stage $J$ form a finite set that does not depend on $M$. We choose $\rho$ with $\rho\abs{H'}\le1$ for all of them. (6) Finally we choose $m_*$ and $m_0$, where $m_0-m_*$ is larger than the number of scales that are used in one step.
+
+\subsection*{The start}
+Let $m_*\le m\le m_0$, so that $T=\rho(1+\abs M)$ is a fixed multiple of $1+\abs M$. By (A3), for every fixed $H'$ in the list and every fixed length, the second moment of $\mu$ for the centred operator with the matrix $M+\sigma TH'$ tends to zero as $m\to\infty$, uniformly in $M$. By (A2), $\mu(Q,G^\sigma_{M,T}[\kappa])\le C(d,\Lambda,K_0,\rho)$ for the rescaled cube. We divide $Q$ into triadic cubes of side $r_0$, where $r_0$ is so small that the cubes near $\partial Q$, for which Lemma \ref{slopes} cannot be used, contribute at most $\frac18$ to $\mu$. With a probability that tends to one the tests for $(r_0,\kappa)$ hold. Then for every supersolution $w$ and every other cube $V$ the slopes of $\Gamma_w$ at the contact points in $V$ have a diameter of at most $C_1\kappa r_0$, by Lemma \ref{slopes} with $B=0$ and $A=\kappa$. The other points contribute nothing, by (A2). So these cubes contribute at most
+\begin{equation}\label{kap}
+C(d)C_1^d\kappa^d<\tfrac18 .
+\end{equation}
+Hence $\mu\le\frac14$ with a probability close to one, and $\E\mu^2\le\frac12$ for $m\ge m_*$, if $m_*$ is large.
+
+\subsection*{The probability of the tests}
+\begin{lemma}\label{prob}
+Assume that \eqref{hyp} holds for all indices from $m_*$ to $m-1$, where $m>m_0$. Let $T=T_m(M)$ and $m-\ell\le j\le m$, and rescale $3^jQ$ to $Q$. The probability that one of the tests in Proposition \ref{contra} or in Lemma \ref{flat} fails for one of the signs is less than $\frac14$.
+\end{lemma}
+\begin{proof}
+Consider a test in a cube $V$ of rescaled side $s'=3^{-k}<1$ with the matrix $N=M+\sigma TH'$. By the choice of $\rho$ we have $1+\abs N\le2(1+\abs M)$. By \eqref{scaleT} for the centred operator and \eqref{hyp} for the index $j-k$ and the matrix $N$,
+\begin{equation}\label{mom}
+\E\mu(V,G^\sigma_{N,T}[0])^2\le\Bigl(\frac{T_{j-k}(N)}{T_m(M)}\Bigr)^{2d}\le\bigl(2\cdot3^{\gamma\ell}s'^{-\gamma}\bigr)^{2d}\le(4s'^{-\gamma})^{2d},
+\end{equation}
+if $3^{\gamma\ell}\le2$. (The centres of the cubes are integer points in the original scale if $m_0$ is large.)
+
+\emph{The tests of Proposition \ref{contra}.} At stage $j'$ there are at most $Cl_{j'}^{-d}$ tests. Their lengths are at least $cl_{j'}$, and their thresholds are at least $\eta A_{j'}$. By \eqref{mom} and Markov's inequality the probability that one of them fails is at most
+\[
+Cl_{j'}^{-d}\,l_{j'}^{-2d\gamma}A_{j'}^{-2d}=Cl_{j'}^{-d-2d\gamma+\frac32d}\le Cl_{j'}^{d/4},
+\]
+since $\gamma\le\frac18$. The same estimate holds for \eqref{last}, if we count all possible cubes. The sum over all stages is less than $\frac1{16}$ if $l_0$ is small, whatever $J$ is.
+
+\emph{The tests of Lemma \ref{flat}.} Their number is universal, their length is $s'=bs_0$, and the threshold for $\mu$ is $(\eta A_0)^d>10^d$. We divide $V$ into $3^{dn'}$ equal cubes. By (A2) $\mu(V,\cdot)$ is at most the mean of the values for these cubes, whose second moments are at most $(4(3^{n'}/s')^\gamma)^{2d}$. Cubes that are not neighbours are independent. So the mean has an expectation of at most $6^d$ if $(3^{n'}/s')^\gamma\le\frac32$, and a variance of at most $C3^{-dn'}6^{2d}$. We choose $n'$ large and then $\gamma$ small. By Chebyshev's inequality the probability that one of these tests fails is less than $\frac1{16}$.
+\end{proof}
+
+\subsection*{The step}
+\begin{proof}[Proof of Proposition \ref{ind}]
+Assume that \eqref{hyp} holds for the indices from $m_*$ to $m-1$, $m>m_0$, and fails for $m$, some $M$ and some sign, which we call the bad sign. We fix this $M$ and $T=T_m(M)$, and write $G^\sigma=G^\sigma_{M,T}[\kappa]$.
+
+\emph{Step 1: a plateau.} Let $a_\sigma(j)=(\E\mu(3^jQ,G^\sigma))^2\le b_\sigma(j)=\E\mu(3^jQ,G^\sigma)^2$. By (A2) both are not increasing in $j$. By Lemma \ref{lower} they are at least $c\kappa^{2d}$ for all $j$. For $j=m-\ell$ they are at most $(T_{m-\ell}(M)/T)^{2d}\le2^{2d}$ by \eqref{scaleT} and \eqref{hyp}. For the bad sign $b_\sigma(j)\ge b_\sigma(m)>1$ for $j\le m$.
+
+Let $t_0=3^{-n_0}$, and let $\delta_0>0$ be a small universal number. Let $n_1>n_0$ and $\delta>0$. If $\ell$ is a large universal multiple of $n_1$, then there is $j\in[m-\ell+n_1,m]$ such that the four functions $a_\pm,b_\pm$ change by a factor of at most $1+\delta$ on $[j-n_1,j]$; otherwise the product of the four functions would decrease too much. By (A4)
+\[
+b_\sigma(j-n_0)\le a_\sigma(j-n_1)+C3^{-(n_1-n_0)d/2}b_\sigma(j-n_1)\le(1+\delta)a_\sigma(j)+C3^{-(n_1-n_0)d/2}(1+\delta)b_\sigma(j-n_0).
+\]
+So we can choose $\delta$ and $n_1$ such that $b_\sigma(j-n_0)\le(1+\delta_0)a_\sigma(j)$ for both signs. Then $\ell$ is chosen.
+
+\emph{Step 2: supersolutions with evenly distributed slopes.} We rescale $3^jQ$ to $Q$. Let $a=\sqrt{a_\sigma(j)}$. For a cube $V$ of side $t_0$ in the partition, $\E\mu(V,G^\sigma)\ge a$ and $\E\mu(V,G^\sigma)^2\le(1+\delta_0)a^2$, and so $\E(\mu(V,G^\sigma)-a)^2\le\delta_0a^2$. The same holds for $V=Q$. Let $\eps_1$ be a small universal number with $12\eps_1<t_0^d$. If $\delta_0$ is small, then with a probability of more than $\frac34$ we have for both signs $\mu(Q,G^\sigma)\ge(1-\eps_1)a$ and $\mu(V,G^\sigma)\le(1+\eps_1)a$ for all $V$. By Lemma \ref{prob} there is a realization with this property for which also all tests hold. We fix it.
+
+For each sign let $w_\sigma$ be a supersolution with $\abs{\partial\Gamma_{w_\sigma}(Q)}\ge(1-2\eps_1)a$. For every $V$ the restriction of $w_\sigma$ to $V$ is a supersolution, and its convex envelope in $V$ has at least the subgradients of $\Gamma_{w_\sigma}$ in $V$. So $\abs{\partial\Gamma_{w_\sigma}(V)}\le(1+\eps_1)a\abs V$ for all $V$, and hence
+\[
+\abs{\partial\Gamma_{w_\sigma}(V)}\ge(1-2\eps_1)a-(1-\abs V)(1+\eps_1)a\ge a\abs V-3\eps_1a\ge\tfrac34a\abs V .
+\]
+In particular, by (A2), $w_\sigma$ touches $\Gamma_{w_\sigma}$ in the central cube. We subtract the supporting plane there and get $u_\sigma\ge0$ with a zero in the central cube of side $t_0\le l_0$.
+
+\emph{Step 3: contradiction.} For the bad sign $a^2\ge(1+\delta_0)^{-1}b_\sigma(j-n_0)\ge(1+\delta_0)^{-1}$, and so $\abs{\partial\Gamma_{u_\sigma}(V)}\ge\frac14\abs V$ for all $V$. By Lemma \ref{flat} $u_\sigma\ge c_0$ on $\partial(\frac13Q)$. So $u_++u_-\ge c_0$ on $\partial(\frac13Q)$. The function $u_+-\frac\kappa2\abs x^2$ is a supersolution for $G^+_{M,T}[0]$, and $-(u_--\frac\kappa2\abs x^2)$ is a subsolution for the same operator. By comparison in $\frac13Q$
+\[
+u_++u_-\ge c_0-\kappa d\ge\tfrac12c_0=c_1 .
+\]
+This is \eqref{sum}, and we have a contradiction to Proposition \ref{contra}.
+\end{proof}
+
+\section{From the subgradient measure to the solutions}
+\begin{proof}[Proof of Theorem \ref{main} for $d\ge2$]
+\emph{Step 1: tails.} By \eqref{hyp} and \eqref{scaleT}, for all $m\ge0$, all $M$ and both signs, the random variable $Z_m(M)=(1+\abs M)^{-d}\mu\bigl(3^mQ,\pm(F(M\pm\cdot,\cdot)-\bF(M))\bigr)$ satisfies $\E Z_m(M)\le C3^{-d\gamma m}$. It is bounded by a constant. Constants may now depend on $\Lambda$ and $K_0$. Let $0<q<d$, $a=\frac{d-q}{2d}$ and $\beta=\frac14(d-q)\gamma$. We divide $3^mQ$ into $N=3^{d(m-\lfloor am\rfloor)}$ cubes of side $3^{\lfloor am\rfloor}$. By (A2) $Z_m(M)$ is at most the mean of the variables for these cubes. They can be divided into $2^d$ classes of independent variables. For $0\le Z\le C$ we have $\E e^Z\le1+C'\E Z$. By H\"older's inequality for the classes and the exponential Markov inequality
+\begin{equation}\label{tail}
+\P\bigl[Z_m(M)\ge C3^{-\beta m}\bigr]\le C\exp\bigl(-cN3^{-\beta m}+CN3^{-d\gamma\lfloor am\rfloor}\bigr)\le C\exp(-c3^{qm}).
+\end{equation}
+Indeed $da\gamma=\frac12(d-q)\gamma>\beta$, and $d(1-a)-\beta=\frac{d+q}2-\beta\ge q$, since $\gamma\le\frac18$.
+
+\emph{Step 2: the deterministic estimate.} We use \cite[Proposition 6.2]{AS}: if $u-u_\eps$ has a maximum $E\ge Ch^{\kappa_1}$, then there are a matrix $A_*$ with $\abs{A_*}\le h^{\kappa_1-1}$ in a given fine grid, and a cube $Q_*$ of side $2h$ with a centre in a given grid, such that $\mu(Q_*,F_{A_*}-\bF(A_*))\ge cE^d$, where $F_{A_*}=F(A_*+\cdot,\cdot/\eps)$. The lower bound for $u-u_\eps$ is similar. We claim that $\kappa_1$ can be chosen to depend only on $d$ and $L$. We go through the proof in \cite{AS}.
+
+(a) In its Step 1 the global H\"older estimate for both solutions is used, with an exponent that depends on $\Lambda$. But only the estimate \cite[(6.7)]{AS}
+\[
+\abs{u(x)-u_\eps(y)}\le C\operatorname{dist}(\{x,y\},\partial U)^{\sigma_0}+C\abs{x-y}^{\sigma_0}
+\]
+is needed, and this follows from an estimate at the boundary: let $z\in\partial U$ be next to the one of the points $x,y$ that is closer to the boundary. It suffices that $\abs{u_\eps(x)-g(z)}\le C\abs{x-z}^{1/2}$ for all $x\in U$, $z\in\partial U$, and the same for $u$. Let $B_r(c)$ be a ball outside of $U$ that touches $\partial U$ at $z$ and has half of the maximal radius, so that $\abs{x-c}^2-r^2\ge c'\abs{x-z}^2$ in $\cl U$. For large $a_0=a_0(d,\Lambda)$ the function $b(x)=r^{-a_0}-\abs{x-c}^{-a_0}$ is a strict supersolution for the extremal operator with ratio $\Lambda$, and $c''\abs{x-z}^2\le b(x)\le C\abs{x-z}$. For $0<\delta\le1$ we have $\abs{g(x)-g(z)}\le C(\delta+\abs{x-z}^2/\delta)$. So $g(z)\pm C(\delta+b/\delta)$ are barriers, and $\abs{u_\eps(x)-g(z)}\le C(\delta+\abs{x-z}/\delta)$. We take $\delta$ proportional to $\abs{x-z}^{1/2}$. So we can take $\sigma_0=\frac12$.
+
+(b) In its Step 2, \cite[Lemma 6.1]{AS} depends on $\Lambda$ only through the constant.
+
+(c) In its Step 3 the $W^{2,\sigma}$ and $W^{3,\sigma}$ estimates are used for the solution $u$ of the \emph{homogenized} equation. After division by the smaller ellipticity constant of $\bF$ the exponent $\sigma$ depends only on $d$ and $L$.
+
+(d) In its Step 4 the ellipticity of the heterogeneous equation enters only through constants. The exponent is $\kappa_1=(1+4d/\sigma^2)^{-1}$, or a smaller number, with the minimum of the two exponents from (a) and (c) in the place of $\sigma$.
+
+\emph{Step 3: conclusion.} Let $p<d$, $q=\frac{d+p}2$ and $\delta_1=\frac\beta{4d}$. Let $m$ be the largest integer with $3^{(1+\delta_1)m}\le\eps^{-1}$ and $h=\frac12\eps3^m$. We use Step 2 with this $h$. For the centres of the cubes we use the grid $\eps\Z^d$, so that they are integer points in the microscopic scale; the proof in \cite{AS} allows this, because the contact point stays at a distance of at least $\frac h2$ from the boundary of the cube. The number of possible pairs of matrices and cubes is at most exponential in $m$. By \eqref{tail}, outside of an event of probability $C\exp(-c3^{qm})$ we have for all of them
+\[
+\mu\le C(1+h^{-1})^d3^{-\beta m}\le C3^{-\frac34\beta m},
+\]
+since $h^{-1}\le C3^{\delta_1m}$. So $\sup_U\abs{u_\eps-u}\le C(h^{\kappa_1}+3^{-\frac{3\beta}{4d}m})\le C\eps^\alpha$ with $\alpha\ge c(d,L)(d-p)$. Finally $3^{qm}\ge c\eps^{-q/(1+\delta_1)}$ and $q/(1+\delta_1)>p$. This gives \eqref{rate}.
+\end{proof}
+
+\section{One dimension}\label{one}
+Let $d=1$ and let $U$ be an interval. Let $a(y,t)$ be the solution of $F(a,y)=t$. It is Lipschitz in $t$ with constant one, and bounded for bounded $t$. Then $u_\eps''(x)=a(x/\eps,f(x))$. The homogenized equation is $u''(x)=\bar a(f(x))$ with $\bar a(t)=\int_0^1\E a(y,t)\,dy$. We divide $U$ into intervals of length $\eps$. On each of them we may replace $f$ by a constant with an error of order $\eps$. The integrals of $a(\cdot/\eps,t)-\bar a(t)$ over these intervals are bounded by $C\eps$, have mean zero up to $O(\eps^2)$, and are independent if the intervals are not neighbours. By Hoeffding's inequality all their partial sums are at most $C\eps^{(1-p)/2}$ outside of an event of probability $C\exp(-\eps^{-p})$. We integrate twice and use the boundary values. This gives \eqref{rate} with $\alpha=\frac{1-p}2$.\qed
+
+\section{The dependence on $p$}
+\begin{proposition}\label{pdep}
+Let $F(M,y)=-\tr M-\sum_{z\in\Z^d}\xi_z\psi(y-z)$, where the $\xi_z$ are independent symmetric signs and $\psi\ge0$ is a smooth function that is not zero and has its support in $B_{1/4}$. Then $\bF(M)=-\tr M$, and if \eqref{rate} holds for some $p<d$ with an exponent $\alpha$, then $\alpha\le\frac{d-p}2$.
+\end{proposition}
+\begin{proof}
+Let $U=B_1$, $f=0$, $g=0$. Then $u=0$. Let $\phi\ge0$ be a smooth function with compact support in $B_1$ that is one on $B_{1/2}$. Integration by parts gives
+\[
+\lVert\Delta\phi\rVert_{L^1}\sup\abs{u_\eps}\ge\Bigl|\sum_z\xi_z\int\phi(x)\psi\bigl(\tfrac x\eps-z\bigr)dx\Bigr| .
+\]
+There are $N\ge c\eps^{-d}$ points $z$ whose bumps lie in $B_{1/4}$. They all have the weight $\eps^d\int\psi$. Suppose that $\alpha>\frac{d-p}2$, and let $\frac{d-p}2<\beta<\min(\alpha,\frac d2)$. The probability that the signs of these $N$ points have a sum of at least $N\eps^\beta$ is at least $\exp(-CN\eps^{2\beta})$ for small $\eps$. Independently, the sum over the other points is non-negative with probability at least $\frac12$. So $\sup\abs{u_\eps}\ge c\eps^\beta$ with a probability of at least $\frac12\exp(-C\eps^{-(d-2\beta)})$. Since $d-2\beta<p$ and $\beta<\alpha$, this contradicts \eqref{rate}.
+\end{proof}
+
+\begin{remark}
+The induction uses the result of \cite{AS}, but only to start: (A3) enters at finitely many scales. An explicit value of $c(d,L)$ could be extracted, but it would be very small.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{AS} S. N. Armstrong, C. K. Smart, \emph{Quantitative stochastic homogenization of elliptic equations in nondivergence form}, Arch. Ration. Mech. Anal. 214 (2014), 867--911; arXiv:1306.5340.
+\end{thebibliography}
+\end{document}

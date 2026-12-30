@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pp}{\mathbb P}
+\title{Sharp high-probability Kendall error of ranking by wins}
+\author{Sai Suhas Rangineeni}
+\date{Recovered manuscript, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a planted tournament with independent edge correctness probability
+$1/2+q$, $0\leq q\leq1/4$, the error of sorting by wins is of order
+$n\min(n,\sqrt n/q)$ uniformly, with failure probability $O(1/n)$.
+The proof combines exact finite moment bounds for each score difference
+with an elementary variance bound for functions that read overlapping
+sets of independent coordinates. This answers the sharpening question
+in Section 5.1.3 of Kunisky--Spielman--Wein--Yu. The expected upper
+bound alone is prior work. The reconstruction formally integrates the archived finite arguments
+with the actual global tournament, read constraints and Kendall error.
+\end{abstract}
+\section{Source and statement}
+The precise question follows equation (60) of \cite{source}: can the
+super-$n^{3/2}$ high-probability upper bound for Rank-by-Wins be improved?
+The normalization in Remark 1.15 also requires correction. Condition on any planted permutation and relabel by true rank. Fix the
+planted order $1<\cdots<n$. For $i<j$, let $Y_{ij}$ be independent
+signs, with $\Pp(Y_{ij}=1)=1/2+q$, set $Y_{ji}=-Y_{ij}$ and
+$Y_{ii}=0$. Put $s_i=\sum_jY_{ij}$ and sort in decreasing $s_i$,
+with arbitrary tie-breaking. Let $K$ count inverted unordered
+pairs. Define $R=n$ if $q=0$, and
+$R=\min(n,\sqrt n/q)$ otherwise.
+\begin{theorem}
+For $n\geq 2^{20}$ and every $q\in[0,1/4]$, with probability at
+least $1-1538/n$, every score-compatible ordering satisfies
+\[
+ \frac{nR}{393216}\leq K\leq 2nR.
+\]
+\end{theorem}
+\section{Pairwise moments and lower expectation}
+For $i<j$, write $d=j-i$, $m=n-d-1$, and $r=d-1$.
+The difference $s_i-s_j$ is the sum of $m$ independent differences
+of two edge signs, $r$ independent sums of two edge signs, and twice
+the direct edge sign. Indeed, vertices outside $[i,j]$ contribute
+differences and those strictly between contribute sums. All involved
+edges are distinct. Thus its mean is $4qd$, and its variance is
+$8(1/4-q^2)n$. The archived exact pair law evaluates this sum by
+three nested finite expectations (outside block, centered inside
+block, direct edge). Its outside-block distribution is symmetric,
+with weights $1/4-q^2$, $1/2+2q^2$, $1/4-q^2$ at $-2,0,2$.
+Write $a=1/4-q^2\in[3/16,1/4]$. Let $A$ be the outside
+sum and $B$ the centered inside-plus-direct sum, so that the
+difference is $A+B+4qd$. Independent moments give
+$\E A^2=8am$, $\E A^4\leq3(8am)^2$, and
+$\E B^2=8a(r+2)$. If $m\geq128(r+2)$ and
+$(4qd)^2\leq m/16$, Paley--Zygmund (or finite Cauchy--Schwarz)
+gives $\Pp(A^2\geq4am)\geq1/12$. Symmetry puts at least half
+of this probability on the negative side. Set $H=\sqrt m/4$.
+On that side $A<-3H$, while $4qd\leq H$ and
+$\E B^2\leq H^2/2$. Hence $\Pp(B\leq H)\geq1/2$,
+and independence of the two blocks gives $\Pp(s_i<s_j)\geq1/48$.
+
+Choose $k=\lfloor R/1024\rfloor$. As $R\geq4096$ under the stated
+hypotheses, the following quantitative conditions hold for this integer: $k>0$,
+\[
+512(k+1)\leq n,\qquad512q^2k^2\leq n,\qquad k\geq R/2048
+\]
+For every gap $d\leq k$, these conditions imply the two finite moment conditions above, and $n-d\geq n/2$. Summing the strict reversal probabilities gives, for $X=\sum_{i<j,\ j-i\leq k}\mathbf1_{s_i<s_j}$,
+\[
+\E X\geq nk/96.
+\]
+These are the endpoints \texttt{choose\_close\_range} and
+\texttt{close\_count\_lower}. Strict comparisons are independent of
+tie-breaking. Consequently every score-compatible order has $K\geq X$.
+\section{Variance of sums with bounded coordinate reads}
+\begin{lemma}
+Let $(Z_e)$ be independent Bernoulli coordinates and finite
+functions $f_t$ such that each coordinate appears in the support
+of at most $L$ functions. Then
+\[
+\Var\left(\sum_t f_t\right)\leq L\sum_t\Var(f_t).
+\]
+\end{lemma}
+\begin{proof}
+Induct on the number of coordinates. Condition on the first
+coordinate. The weighted conditional variance terms satisfy the
+claim by induction. For the variance of the conditional mean, let
+$\delta_t$ be the difference of its conditional means when this
+coordinate is respectively one and zero. Only the at most $L$
+functions using the coordinate can have nonzero $\delta_t$.
+Cauchy--Schwarz gives $(\sum_t\delta_t)^2\leq L\sum_t\delta_t^2$.
+Multiplying by the Bernoulli variance and recombining with the
+conditional variances proves the lemma. The zero-coordinate case
+has variance zero.
+\end{proof}
+A fixed tournament edge can affect a comparison only if one of
+its two endpoints belongs to the compared pair. Among pairs at
+gap at most $k$, each endpoint belongs to at most $2k$ pairs.
+Therefore each edge is read at most $4k$ times. Since the variance
+of an indicator is at most its mean,
+$\Var(X)\leq4k\E X$. Chebyshev gives
+\[
+\Pp(X<\E X/2)\leq \frac{16k}{\E X}\leq\frac{1536}{n}.
+\]
+On the complementary event,
+$K\geq X\geq nk/192\geq nR/393216$.
+\section{Upper bound without a logarithmic loss}
+Let $\mu_i=4q(\overline i-i)=2q(n+1-2i)$, where $\overline
+i=(n+1)/2$, $e_i=s_i-\mu_i$, and $F=\sum_i|e_i|$. Because
+the tournament margin is antisymmetric and the center sums to zero,
+$\sum_i e_i=0$. Hence
+\[
+  2n\sum_i e_i^2=\sum_{i,j}(e_i-e_j)^2.
+\]
+The actual pair law above gives $\E(e_i-e_j)^2=8(1/4-q^2)n
+\leq2n$ for $i\ne j$ and zero for equal indices. Taking
+expectations yields $\sum_i\E e_i^2\leq n^2$.
+Cauchy--Schwarz, first in each expectation and then in the vertex
+sum, gives $\E F\leq n\sqrt n$.
+Each edge is read by only two summands, and
+$\Var(|e_i|)\leq\E e_i^2$. The lemma gives
+$\Var(F)\leq2n^2$. Chebyshev yields
+$\Pp(F>2n\sqrt n)\leq2/n$.
+If $q>0$ and $(i,j)$ is inverted, $i<j$, then
+$s_i\leq s_j$ and
+$|e_i|+|e_j|\geq4q(j-i)$. Charge the inversion to
+an endpoint with $|e_i|\geq2q(j-i)$ or
+$|e_j|\geq2q(j-i)$. A vertex $v$ can receive charges
+only from at most $2\lfloor |e_v|/(2q)\rfloor$
+other vertices, so $K\leq F/q$. Also $K\leq n(n-1)/2$
+deterministically. Thus, including the null and saturated regimes,
+$K\leq2nR$ on the complementary event. The union bound proves the
+theorem, simultaneously over all tie-breaks.
+\section{Prior and verification scope}
+The expected upper bound $O(n^{3/2}/q)$ already follows from
+Pananjady et al. \cite{prior}, Theorem 2 (6b), in the complete-graph
+setting. Their general high-probability result loses logarithmic
+factors; the bound here improves the specific algorithm at the
+source question and supplies a matching strict-inversion lower.
+No independent primary work with precisely this full matching
+high-probability result was located in the recorded targeted search;
+priority remains provisional.
+For fixed positive $q$, the lower bound also contradicts the
+exponential decay asserted in Remark 1.15. In Lemma 3.19,
+$g(y)=(1-y)\Phi(-ay-b)$ has
+$g''(y)=2a\phi(ay+b)+(1-y)a^2(ay+b)\phi(ay+b)\geq0$
+in the stated nonnegative regime, reversing the Jensen direction.
+The recovered historical archives provide exact Lean developments
+of the local pair moments, finite expected counts, rate and
+read-count bounds. The recovered bounded-read variance and
+one-sided-tail modules provide the generic concentration argument.
+The new global integration proves injective local-coordinate
+marginals, exact actual pair expectations, reader-set cardinality
+and invariance, actual finite lower-tail bounds, the aggregate
+score-noise second moment and upper tail. The deterministic charging
+proof is formalized by injection into radius-bounded partner sets.
+The final endpoint
+\texttt{rankwins\_actual\_high\_probability}
+bounds the finite-product probability of an existential bad
+score-compatible order by $1538/n$.
+This is a reconstructed full-source proof, not a byte-identical recovery of the lost late packet. The pinned historical replay covered 22 modules. A fresh narrow-library replay uses a nonnegative square root defined by supremum, proved to be the unique square inverse, and elementary finite Cauchy--Schwarz. All 23 modules of this fresh edition compiled on pinned Lean 4.29.0-rc4; independent kernel replay of the final module passed. Exact endpoint types and standard-axiom reports are recorded in the accompanying audit.
+
+\begin{thebibliography}{9}
+\bibitem{source} D. Kunisky, D. A. Spielman, A. S. Wein,
+and V. Yu, \emph{Statistical inference of a ranked community in
+a directed graph}, arXiv:2411.19885v1 (2024), \S5.1.3 and Remark 1.15.
+\url{https://arxiv.org/html/2411.19885v1#S5.SS1.SSS3}.
+\bibitem{prior} A. Pananjady, C. Mao, V. Muthukumar,
+M. J. Wainwright and T. A. Courtade, \emph{Worst-case versus
+average-case design for estimation from partial pairwise
+comparisons}, Ann. Statist. 48 (2020), Theorem 2.
+\url{https://doi.org/10.1214/19-AOS1838}.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

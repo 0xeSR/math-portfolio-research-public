@@ -1,0 +1,9 @@
+# R118 v7 manuscript finalization receipt
+
+- Deliverables R118_Real_Dimer_Marginals_Nonreal_Weights_v7.tex/.pdf, 12 pages. Author Sai Suhas Rangineeni, generic AI disclosure unchanged.
+- Retains v6's complete written gauge/chamber proof and verification scope, replaces the trigonometric/Rolle root argument with a short algebraic logarithmic-derivative proof and direct simplicity identity. The independent Lean scope records actual unit-circle and exact symmetric root classification, and the integrated original target and gauge-equivalence theorem.
+- v6 PDF/TeX copied in v6_prior_reviewed and byte-compared to the v6 originals. Original v5 historical sources remain untouched.
+- Source Master_Deadline_Dec28/formalization_waves/R118_Kenyon_Lean. Root independent replay receipt ALL 13 MODULES PASS. Count 121 theorem/lemma declarations (ten previously verified modules: 94; two unit-circle modules: 26; integrated symmetric gauge classification: one).
+- Exact new endpoints: KenyonUnitCircle.symmetric_root_unit_circle, symmetric_complete_root_spectrum, and KenyonSymmetricGaugeComplete.symmetric_complete_gauge_classification. The latter has exhaustive distinct m-1 roots on the unit circle, actual symmetric target table iff root table, uniqueness/injective root-to-table, real table iff root 1 or -1 for odd m, real/nonreal parity counts, actual gauge iff normalized table equality. Earlier full physical chamber and FTA theorem preserved. Complete ordered K with SupExists and complex coordinates Coords remain the generic interfaces; named Mathlib Real/Complex and usual geometric instantiation not claimed. No SplitAll or trigonometric/Rolle premise.
+- Final two pdflatex passes clean (no warnings or box errors); all twelve final rendered pages individually visually inspected, no clipping or stray artifacts. SHA256SUMS_V7.txt preserves exact v7 and retained v6 copies without overwriting v6 receipt.
+- Staged only, no publication or external delivery.

@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{3pt}
+\title{Fair splitting of necklaces with valued beads:\\ a counterexample for three thieves}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\hypersetup{pdftitle={Fair splitting of necklaces with valued beads: a counterexample for three thieves},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}\maketitle
+\begin{abstract}
+Alon, Grabarz, Grytczuk and Wi\k{e}c{\l}awska conjectured that every necklace with $k$ colours and valued beads can be split among $t$ thieves with at most $(t-1)(k+1)$ cuts such that all get the same number of beads of each colour and the values are envy-free up to one bead (EF1). We disprove this for $t=3$ and every $k\ge2$. The smallest necklace we use has 18 beads and the values $0,0,0,2,7,2,2,5,5\,|\,5,5,2,2,7,2,0,0,0$; the disproof was also verified in Lean. We then show that the conjecture fails only by one: for three thieves $2k+3$ cuts always suffice, and this is optimal for every $k\ge2$. For every prime power $t$ the conjectured number of cuts does suffice for envy-freeness up to $t-1$ beads.
+\end{abstract}
+
+\section{Results}
+We use the notation of \cite{AGGW}. A necklace $x_1\cdots x_n$ has $k\ge1$ colours, colour $c$ occurs $a_c>0$ times, and $t\mid a_c$ for all $c$. Beads have values $v(x)\ge0$. For a set $B$ of beads let $v(B)$ be its value, $M(B)$ its largest bead value, and $\ell(B)=v(B)-M(B)$. A \emph{splitting} assigns every bead to one of $t$ thieves; $B_j$ is the bundle of thief $j$. It is \emph{fair} if every thief gets $a_c/t$ beads of colour $c$, for every $c$. Its number of cuts is the number of $i$ such that $x_i$ and $x_{i+1}$ belong to different thieves. It is \emph{EF1} if $\ell(B_j)\le v(B_i)$ for all $i,j$, and \emph{EF$m$} if for all $i,j$ one can remove at most $m$ beads from $B_j$ so that the rest has value at most $v(B_i)$.
+
+\begin{conjecture}[{\cite[Conjecture 1.2]{AGGW}}]\label{conj}
+There is always a fair EF1 splitting with at most $(t-1)(k+1)$ cuts.
+\end{conjecture}
+
+This is proved in \cite{AGGW} for $t=2$ and for $t=3$, $k=1$, and it is shown there that the number of cuts cannot be lowered for any $t$ and $k$.
+
+\begin{theorem}\label{cx}
+For $t=3$ and every $k\ge2$ there is a necklace in which every fair EF1 splitting has at least $2k+3$ cuts. So Conjecture \ref{conj} is false for $t=3$ and every $k\ge2$.
+\end{theorem}
+\begin{theorem}\label{A}
+For $t=3$ and every $k\ge1$ there is always a fair EF1 splitting with at most $2k+3$ cuts.
+\end{theorem}
+
+So for three thieves the smallest number of cuts that always suffices is $4$ for $k=1$ (by \cite{AGGW}) and exactly $2k+3$ for every $k\ge2$. With $2k+2$ cuts one still gets EF2:
+
+\begin{theorem}\label{B}
+Let $t$ be a prime power and $k\ge1$. There is a fair EF$(t-1)$ splitting with at most $(t-1)(k+1)$ cuts.
+\end{theorem}
+
+For $t=2$ this is the EF1 statement of \cite{AGGW}. The last result makes that statement more precise: the common level can be prescribed.
+
+\begin{theorem}\label{C}
+Let $t=2$, let $V$ be the value of the whole necklace and $M$ its largest bead value. There is a fair splitting $(A,B)$ with at most $k+1$ cuts and
+\[\max\{\ell(A),\ell(B)\}\ \le\ \tfrac12(V-M)\ \le\ \min\{v(A),v(B)\}.\]
+\end{theorem}
+
+\noindent\textbf{Related work and open cases.} Question 6.1 of \cite{AGGW} asks whether $(t-1)(k+1)+C_t$ cuts suffice for EF1, with $C_t$ independent of $k$. By Theorems \ref{cx} and \ref{A} the answer is yes for $t=3$, with $C_3=1$, and $C_3=0$ is not enough. For general $t$, two public repositories contain arguments for such a $C_t$: \cite{Q61} with $C_t=4t^3$ and \cite{SN} with $C_t=2t(t-1)(2t-3)$, which is $36$ for $t=3$. In \cite{SN} it is also shown that $(t-1)(k+1)$ cuts suffice to make all values differ by at most $(t-1)D$, where $D$ is the largest difference of two beads of the same colour (this is close to Theorem \ref{B}), and that Conjecture \ref{conj} holds for $t=3$ if every bead has value 0 or 1. The necklace below uses four different values. For $t\ge4$ we do not know whether Conjecture \ref{conj} holds. For $t=4$ and $k=2$ a local computer search over necklaces with 12 red beads followed by 12 blue beads (more than $10^8$ steps, not exhaustive) found no counterexample. The best sequences still have 6 fair EF1 splittings with at most 9 cuts, up to renaming the thieves, and we never found fewer. This is only numerical evidence.
+
+\section{The counterexample}
+\begin{proof}[Proof of Theorem \ref{cx}]
+Let $k=2$, and let $N$ be the necklace with 9 red beads followed by 9 blue beads and the values
+\[0\;0\;0\;2\;7\;2\;2\;5\;5\;\big|\;5\;5\;2\;2\;7\;2\;0\;0\;0 .\]
+We show that a fair splitting of $N$ with at most 6 cuts is not EF1. Every thief gets three red and three blue beads. We write $s/m$ for three beads with sum $s$ and largest value $m$. The \emph{junction} is the place between the two colours. Each colour has at least two cuts inside. Since $N$ is symmetric under reflection, we may assume that there are at least as many cuts inside blue as inside red. So there are either two cuts inside red, or three cuts inside each colour and no cut at the junction.
+
+\emph{The red triples.} If there are two cuts inside red, the triples are $000$, $272$, $255$. If there are three, one thief has two pieces and the others have one piece each, and there are six possibilities. They give the following triples, where the first one belongs to the thief $J$ who owns the red bead at the junction (one row occurs twice):
+\[\begin{array}{c|c|c}
+\text{cuts}&J&\text{the other two}\\\hline
+2&12/5&11/7,\;0/0\\
+3&12/5&9/7,\;2/2\\
+3&10/5&11/7,\;2/2\\
+3&5/5&9/7,\;9/5\\
+3&12/5&11/7,\;0/0\\
+3&14/7&9/5,\;0/0
+\end{array}\]
+By symmetry the same table holds for the blue triples.
+
+\emph{Three cuts inside each colour.} Then $J$ owns both beads at the junction and gets one of the first entries twice. The total value is 46.
+If none of the two rows is $5/5$, then $v(B_J)\ge20$ and $\ell(B_J)\ge15$, while a poorest thief has at most $13$.
+If both rows are $5/5$, then $v(B_J)=10$, the other two thieves have $18$ each, and one of them holds a bead of value 7 and no larger one, so the value without it is $11>10$.
+Finally let exactly one row be $5/5;\,9/7,9/5$. If the other row is $12/5;\,9/7,2/2$, or $12/5;\,11/7,0/0$, or $14/7;\,9/5,0/0$, then $\ell(B_J)=12$, and some thief has at most $9+2=11$. If the other row is $10/5;\,11/7,2/2$, then the thieves other than $J$ have $20$ and $11$, and the first of them has $20-7=13>11$ without its largest bead.
+So no splitting of this kind is EF1.
+
+\emph{Two cuts inside red.} Let $X,Y,Z$ be the thieves with the red triples $000$, $272$, $255$, and let $b_X,b_Y,b_Z$ be the sums of their blue beads. If the splitting is EF1, then
+\begin{equation}\label{xy}
+b_X\ge 11+b_Y-7=b_Y+4,\qquad b_X\ge 12+b_Z-M(B_Z)\ge b_Z+5 .
+\end{equation}
+Suppose that there are at most three cuts inside blue. By (\ref{xy}) the largest blue sum exceeds the second largest by at least 4, so the row is $14/7;\,9/5,0/0$ and $b_X=14$. If $b_Y=9$, then $v(B_Y)=20$, $\ell(B_Y)=13$ and $v(B_Z)=12$. If $b_Z=9$, then $M(B_Z)=5$ and $\ell(B_Z)=16>14=v(B_X)$. So the splitting is not EF1.
+
+It remains the case of four cuts inside blue and no cut at the junction. Then $Z$ owns the first blue bead, which has value 5. If $Z$ has the blue 7, then $b_Z\ge12$ and $b_X\ge17$, but the remaining blue beads allow at most $5+2+2$. So $M(B_Z)=5$ and $b_X\ge b_Z+7\ge12$. So $X$ has the second blue bead (value 5) and the fifth one (value 7). Let $i$ be the position of the third blue bead of $X$. If $i\in\{3,4\}$, then there are already four cuts between the blue positions 1 and 6, so the last four beads belong to one thief, which is impossible. If $i\ge7$, there are at least five cuts. If $i=6$, the four cuts are $1|2$, $2|3$, $4|5$, $6|7$, so $Z$ has the blue beads $1,3,4$, and $b_X=14<16=b_Z+7$. This contradiction proves the claim for $k=2$.
+
+For $k>2$ add three beads of value 0 of each new colour $3,\dots,k$, as $k-2$ blocks at the end of $N$. In a fair splitting there are two cuts inside each of these blocks. If the splitting is EF1, then its restriction to $N$ is fair and EF1, so it has at least 7 cuts. Together there are at least $7+2(k-2)=2k+3$ cuts.
+\end{proof}
+
+There are 1500 fair splittings of $N$ with at most 6 cuts; that none of them is EF1 was also checked by two independent programs, and the negation of Conjecture \ref{conj} was verified in Lean 4 (see the last section). With 7 cuts there are 462 fair EF1 splittings, for example the one with owners $aaabbbccc\,aaabcbbcc$ and values $12,15,19$. The example is not isolated: with 9 red and 9 blue beads in two blocks we have a list of 2102 such value sequences with values at most 20, of which 17 are not symmetric under reflection. Each of them was checked by a separate brute-force program over the 1500 splittings; the list and the program accompany this note.
+
+\section{Fractional splittings}\label{frac}
+Let $t$ be a prime power, $N=(t-1)(k+1)$ and $W=\{u\in\R^t:\sum u_j=0\}$. Values of beads which occur below are generic: different sets of beads have different values. This is no restriction, because there are finitely many splittings, and the condition EF1 (or EF$m$) for a given splitting is closed in $v$. Then in every fair splitting $B$ there is a unique poorest thief $p(B)$.
+
+Identify the necklace with $[0,n]$ and bead $x_i$ with $[i-1,i]$. Let $X$ be the space of all ways to cut $[0,n]$ into $N+1$ consecutive pieces, possibly empty, and to give each nonempty piece to a thief. So $X$ is the join of $N+1$ copies of the discrete set of thieves, an $N$-dimensional and $(N-1)$-connected complex. Let the group $\Gamma=(\Z_p)^r$, $t=p^r$, act on the thieves regularly. Then it acts freely on $X$. For $x\in X$ let $\alpha_{ij}(x)$ be the length of the part of bead $x_i$ that belongs to thief $j$, and let $G(x)$ be the set of pairs $(i,j)$ with $\alpha_{ij}(x)>0$. We regard $G(x)$ as a disjoint union of bipartite graphs $G_c(x)$, one for each colour, whose vertices are the $a_c$ beads of colour $c$ and a copy of the set of thieves. The number of cuts inside bead $x_i$ is at least $d_i-1$, where $d_i$ is its degree.
+
+\medskip\noindent\textbf{Weights.} Give bead $x_i$ a weight $w_i>0$ and let $f:X\to W^k$ be the equivariant map with coordinates $\sum_{i\in c}w_i\alpha_{ij}-\frac1t\sum_{i\in c}w_i$. Let $Z=f^{-1}(0)$. For a set $G$ of pairs let $P(G)$ be the polytope of all matrices $\alpha\ge0$ which vanish outside $G$, have row sums $1$, and have column sums $a_c/t$ in each colour. We choose the weights such that
+\begin{itemize}
+\item[(W1)] $\sum_{i\in S}w_i\ne\frac st\sum_{i\in c}w_i$ for every colour $c$, every set $S$ of beads of colour $c$ and $1\le s\le t-1$;
+\item[(W2)] $P(G(x))\neq\emptyset$ for all $x\in Z$.
+\end{itemize}
+(W1) excludes finitely many hyperplanes. (W2) holds if all $w_i$ are close enough to $1$: if $P(G)=\emptyset$, then by compactness there is no matrix supported in $G$ with row sums $1$ and equal weighted column sums, for all $w$ in a neighbourhood of $(1,\dots,1)$; and there are finitely many $G$.
+
+For $x\in Z$ write $P(x)=P(G(x))$. It is a product of faces of transportation polytopes, one for each colour. So its vertices are $0/1$ matrices, that is, fair splittings in which every bead goes to a thief who owns a part of it.
+
+\begin{lemma}\label{dim} For $x\in Z$ every $G_c(x)$ is connected. If $g_c$ is the dimension of its cycle space, then $\dim P(x)\le\sum_cg_c\le t-1$.
+\end{lemma}
+\begin{proof}
+If $G_c(x)$ is not connected, there is a set $J$ of $s$ thieves, $1\le s\le t-1$, and a set $S$ of beads of colour $c$ such that $J$ owns exactly the beads of $S$. This contradicts (W1). So $g_c=\sum_{i\in c}(d_i-1)-(t-1)$, and $\sum_cg_c\le N-k(t-1)=t-1$. The matrices supported in $G_c(x)$ with given row and column sums form an affine space of dimension $g_c$.
+\end{proof}
+
+\begin{lemma}\label{cuts} Let $x\in Z$, and let $B$ be a splitting in which all beads go to a thief who owns a part of them in $x$, except for $r$ beads with $d_i\ge2$. Then $B$ has at most $N+r$ cuts.
+\end{lemma}
+\begin{proof}
+Let $L_i,R_i$ be the owners in $x$ of the left and right end of bead $x_i$, let $o_i$ be its owner in $B$, and let $m_i$ be the number of cuts of $x$ inside $x_i$. Between $x_i$ and $x_{i+1}$ we have $[o_i\ne o_{i+1}]\le[o_i\ne R_i]+[R_i\ne L_{i+1}]+[L_{i+1}\neq o_{i+1}]$. So it is enough that $[o_i\ne L_i]+[o_i\ne R_i]\le m_i$ if $o_i$ owns a part of $x_i$, and $\le m_i+1$ if $d_i\ge2$. The second claim is clear since $m_i\ge1$. In the first claim, if $o_i$ is one of $L_i,R_i$ but not both, then $m_i\ge1$; if $o_i$ is neither, then $m_i\ge2$.
+\end{proof}
+
+If $x,y\in Z$ and $y$ is close to $x$, then $G(x)\subseteq G(y)$ and $P(x)$ is a face of $P(y)$. We use the following form of the topological fact behind necklace splitting.
+
+\begin{lemma}\label{top} There is no $\Gamma$-equivariant continuous map $Z\to W\setminus\{0\}$.
+\end{lemma}
+\begin{proof}
+Such a map extends to an equivariant map $\psi:X\to W$ (Tietze's theorem and averaging), and $(f,\psi):X\to W^{k+1}$ has no zero. This gives an equivariant map from $X$ to the unit sphere of $W^{k+1}$, which has dimension $(t-1)(k+1)-1=N-1$ and no point fixed by $\Gamma$. As $X$ is $(N-1)$-connected, this contradicts the theorem of Dold \cite{D} ($t$ prime) and Volovikov \cite{V} ($t$ a prime power).
+\end{proof}
+
+\section{Proof of Theorem \ref{B}}
+Let $e_1,\dots,e_t$ be the vertices of a simplex $\Delta$ with barycentre $0$ in $W$, permuted by $\Gamma$. We claim that there is an $x\in Z$ such that every thief is the poorest one in some vertex of $P(x)$. Suppose not. For each $x\in Z$ choose a vertex $B_x$ of $P(x)$, equivariantly, and a neighbourhood $U_x$ on which $G(y)\supseteq G(x)$. Take an equivariant partition of unity $(\varphi_x)$ subordinate to finitely many of the sets $U_x$, and put $\phi(y)=\sum_x\varphi_x(y)\,e_{p(B_x)}$. If $\varphi_x(y)>0$, then $B_x$ is a vertex of $P(y)$. So $\phi(y)$ is a convex combination of vertices $e_{p(B)}$, where $B$ is a vertex of $P(y)$, and one of the $e_j$ is missing. Hence $\phi(y)\neq0$, contrary to Lemma \ref{top}.
+
+For this $x$ let $L_j$ be the minimum of $v(B_j)$ over the vertices $B$ of $P(x)$, attained at $B^{(j)}$, and let $L_{j^*}$ be the largest $L_j$. Let $B$ be a vertex of $P(x)$ with $p(B)=j^*$. For every $j$ the matrix $B^{(j)}-B$ is a sum of edge-disjoint oriented cycles of $G(x)$. They are linearly independent, so by Lemma \ref{dim} there are at most $t-1$ of them, and each takes at most one bead away from thief $j$. So we can remove at most $t-1$ beads from $B_j$ such that a subset of $B^{(j)}_j$ remains. Its value is at most $L_j\le L_{j^*}\le v(B_{j^*})=\min_iv(B_i)$. So $B$ is EF$(t-1)$, and it has at most $N$ cuts by Lemma \ref{cuts}.\qed
+
+\section{Proof of Theorem \ref{A}}
+\subsection{The block lemma}
+A \emph{block} is a set $Q$ of $q\ge2$ beads of one colour together with numbers $s_j\ge0$, $\sum_js_j=q$. Let $Q_1,\dots,Q_m$ be disjoint blocks and let all other beads be assigned to thieves in a fixed way. The \emph{family} of these blocks consists of all splittings in which thief $j$ gets $s_j$ beads of each block (with the numbers $s_j$ of that block), in addition to the fixed beads.
+
+\begin{lemma}\label{block} Suppose $\sum_i(|Q_i|-1)\le t-1$. If some members of the family together show all $t$ thieves as poorest thieves, then one of these members is EF1.
+\end{lemma}
+\begin{proof}
+Let $\mathrm{Low}_j$ be the bundle that consists of the fixed beads of thief $j$ and the $s_j$ least valuable beads of each block. For a member $B$ let $u_j(B)=|B_j\setminus\mathrm{Low}_j|$. The least valuable bead of a block belongs to $\mathrm{Low}_j$ for the thief $j$ who holds it. So $\sum_ju_j(B)\le\sum_i(|Q_i|-1)\le t-1$. Let $j^*$ maximize $v(\mathrm{Low}_j)$, and let $B$ be one of the given members with $p(B)=j^*$. If $j\ne j^*$ and $u_j(B)=0$, then $B_j=\mathrm{Low}_j$ and $v(B_j)\le v(\mathrm{Low}_{j^*})\le v(B_{j^*})$, a contradiction. So $u_j(B)\ge1$ for all $j\neq j^*$, and therefore $u_j(B)=1$. Remove from $B_j$ the only bead outside $\mathrm{Low}_j$. The value of the rest is at most $v(\mathrm{Low}_j)\le v(\mathrm{Low}_{j^*})\le v(B_{j^*})=\min_iv(B_i)$. So $B$ is EF1.
+\end{proof}
+
+\subsection{The ring lemma}
+Let $t=3$ and let $\Delta$ be the triangle $e_1e_2e_3$ from the last section. For a splitting $B$ with a unique poorest thief $p(B)$ put $\Phi(B)=e_{p(B)}$. If $B,B'$ are two splittings, let $\Phi$ map a segment from $B$ to $B'$ linearly onto the segment from $\Phi(B)$ to $\Phi(B')$. So a closed polygon of splittings gives a loop in $\partial\Delta$. We call the polygon \emph{contractible} if this loop is contractible in $\partial\Delta$. A triangle is contractible unless its corners show all three thieves.
+
+Let the thieves $a,b,c$ hold fixed beads, and let three beads $y_0,y_1,y_2$ of one colour and two other beads $z_0,z_1$ of one colour with $v(z_0)<v(z_1)$ be given. Consider four splittings $P_0,P_1,Q_0,Q_1$. In $P_0,P_1$ the thieves $a,b,c$ get $y_0,y_1,y_2$, and in $Q_0,Q_1$ they get $y_2,y_0,y_1$. In $P_0,Q_0$ thief $a$ gets $z_0$ and $b$ gets $z_1$, and in $P_1,Q_1$ thief $a$ gets $z_1$ and $b$ gets $z_0$.
+
+\begin{lemma}\label{ring} Suppose that none of $P_0,P_1,Q_0,Q_1$ is EF1 and that the rectangle $P_0P_1Q_1Q_0$ is not contractible. Then for $i=0$ and for $i=1$ there is an EF1 splitting $T_i$ which arises from $P_i$ by exchanging the owners of two of the beads $y_0,y_1,y_2$, and also from $Q_i$ by exchanging the owners of two of these beads.
+\end{lemma}
+\begin{proof}
+We write $y_i,z_i$ also for the values of these beads, and $A,B,C$ for the values of the fixed beads of $a,b,c$. If a bundle consists of fixed beads of value $A$ and beads of values $y$ and $z$, then its value without its largest bead is at most $A+\min(y,z)$. If a splitting is not EF1 and its poorest thief has value $m$, then the value without the largest bead is larger than $m$ for one of the other two thieves. We use this all the time.
+
+From state $0$ to state $1$ thief $a$ gets richer, $b$ gets poorer, and $c$ keeps its value. So the poorest thieves in $(P_0,P_1)$, and also in $(Q_0,Q_1)$, are one of the pairs $aa,bb,cc,ab,ac,cb$. The rectangle is not contractible, so all three thieves occur, and exactly one side of the rectangle has equal labels at both ends (four labels without equal neighbours have the form $xyxz$ and give a contractible loop).
+
+\emph{Case 1: the side with equal labels is $P_0Q_0$ or $P_1Q_1$.} According to the list of pairs, the labels are $a,a$ in state $0$ and $b,c$ in state 1, or $b,b$ in state 1 and $a,c$ in state 0. The second case is the first one after exchanging the names of $a$ and $b$ and of the states. So let $a$ be poorest in $P_0$ and $Q_0$, let $b$ be poorest in one of $P_1,Q_1$, say $P_1$, and $c$ in $Q_1$. In this case we do not use how the ring is oriented, so let $a,b,c$ get $p,q,r$ in $P_i$ and $p',q',r'$ in $Q_i$. As $a$ is poorest in $Q_0$, $A+p'+z_0\le C+r'$. As $Q_1$ is not EF1, $A+p'>C+r'$ or $B+z_0>C+r'$, so $B+z_0>C$. As $P_1$ is not EF1, $A+p>B+q+z_0$ or $C>B+q+z_0$, so the former holds, and $A+p>C$. As $P_0$ is not EF1, $B+q>A+p+z_0$ or $C>A+p+z_0$. Both are false.
+
+\emph{Case 2: the side with equal labels is $P_0P_1$ or $Q_0Q_1$, and the label is $a$ or $b$.} Again it is enough to consider $a$. We do not use the orientation of the ring, so we call the other side $P_0P_1$ and use $p,q,r,p',q',r'$ as before. By the list of pairs the labels of $P_0,P_1$ are $c,b$. As $P_1$ is not EF1, $C>B+q+z_0$ or $A+\min(p,z_1)>B+q+z_0$. As $P_0$ is not EF1, $A+z_0>C+r$ or $B+q>C+r$. As $Q_1$ is not EF1, $B+z_0>A+p'+z_1$ or $C>A+p'+z_1$. If $C>B+q+z_0$, then $A+z_0>C$, so $A+z_1>C>B+z_0$, and both statements on $Q_1$ are false. Otherwise $A+z_1>B+q+z_0$, so $C>A+p'+z_1\ge A+z_0$ and $C>B+q$, and both statements on $P_0$ are false.
+
+\emph{Case 3: the side with equal labels is $P_0P_1$ or $Q_0Q_1$, and the label is $c$.} Then the labels on the other side are $a$ in state 0 and $b$ in state 1. We assume that the other side is $P_0P_1$; the remaining case is obtained by exchanging the names of $a$ and $b$, of the states, and of the beads of the ring. We claim that
+\begin{align}
+C&>B+y_1+z_0, & C&>A+y_0+z_0,\label{r1}\\
+B+\min(y_0,z_1)&>C+y_1, & A+z_1&>C+y_1.\label{r2}
+\end{align}
+As $P_1$ is not EF1, $C>B+y_1+z_0$ or $A+y_0>B+y_1+z_0$. As $P_0$ is not EF1, $C>A+y_0+z_0$ or $B+y_1>A+y_0+z_0$. The second alternatives exclude each other, and each of them together with the first alternative of the other line gives (\ref{r1}). As $Q_0$ is not EF1 and $c$ is poorest there with value $C+y_1$, $A+z_0>C+y_1$ or $B+\min(y_0,z_1)>C+y_1$; the former contradicts (\ref{r1}). As $Q_1$ is not EF1, $A+z_1>C+y_1$ or $B+z_0>C+y_1$; the latter contradicts (\ref{r1}).
+
+Let $T_0$ give $y_2,z_0$ to $a$, $y_1,z_1$ to $b$ and $y_0$ to $c$. The three values are at least $C$, since $A+y_2+z_0\ge C+y_1$ ($c$ is poorest in $Q_0$) and $B+z_1>C$ by (\ref{r2}). Without their largest beads the bundles have values at most $A+z_0$, $B+y_1$, $C$, and these numbers are at most $C$ by (\ref{r1}). So $T_0$ is EF1. Let $T_1$ give $y_1,z_1$ to $a$, $y_0,z_0$ to $b$ and $y_2$ to $c$. The three values are at least $C$, since $A+z_1>C$ and $B+y_0+z_0\ge C+y_1$ ($c$ is poorest in $Q_1$). By (\ref{r1}) and (\ref{r2}), $B+y_0>C+y_1>B+2y_1$, so $y_0>y_1$. Without their largest beads the bundles have values at most $A+y_1$, $B+z_0$, $C$, and these are at most $C$ by (\ref{r1}). So $T_1$ is EF1. The statement on exchanges is clear.
+\end{proof}
+
+\subsection{The complex}
+Let $t=3$, so $N=2k+2$ and $\Gamma=\Z_3$. \emph{Suppose that no fair splitting with at most $N+1$ cuts is EF1.} We construct an equivariant map $Z\to\partial\Delta$. This contradicts Lemma \ref{top}.
+
+Let $K$ be the set of all faces of the polytopes $P(x)$, $x\in Z$. Since $P(G)\cap P(G')=P(G\cap G')$ is a common face, $K$ is a finite polyhedral complex, and its dimension is at most $2$ by Lemma \ref{dim}. The group $\Z_3$ acts on $K$ by permuting the thieves. The action is free on points: a fixed matrix has all entries $\frac13$, so $G_c(x)$ is complete bipartite for some $x\in Z$ and $g_c=2a_c-2\ge4$, which is impossible. As in the proof of Theorem \ref{B} there is an equivariant map $h:Z\to|K|$, $h(y)=\sum_x\varphi_x(y)B_x\in P(y)$. So it is enough to construct an equivariant map $\Phi:|K|\to\partial\Delta$. On vertices and edges it was defined above. It remains to show that every 2-cell $P$ of $K$ is a contractible polygon; then $\Phi$ extends to the 2-cells, and we choose the extension on one cell of each orbit.
+
+\medskip\noindent\textbf{Swaps and rings.} The two ends $B,B'$ of an edge of $K$ differ by one simple cycle in some $G_c(x)$. It has two or three thieves. In the first case we call the edge a \emph{swap}: two thieves exchange two beads of the same colour. In the second case we call it a \emph{ring}. Then there are beads $y_1,y_2,y_3$ of one colour which belong to thieves $j_1,j_2,j_3$ in $B$ and to $j_2,j_3,j_1$ in $B'$. Let $\tau$ be a splitting obtained from $B$ by exchanging the owners of two of these three beads. Then $\tau$ and $B'$ also differ by an exchange of two beads. Compared with $x$, at most one bead of $\tau$ goes to a thief who owns no part of it. By Lemma \ref{cuts}, $\tau$ has at most $N+1$ cuts, so it is not EF1. The splittings $B,\tau,B'$ belong to the family of the single block $\{y_1,y_2,y_3\}$ with $s_1=s_2=s_3=1$, and $3-1=t-1$. By Lemma \ref{block} the triangle $B\tau B'$ is contractible. So we may replace the ring $BB'$ by the path $B\tau B'$, for every choice of $\tau$.
+
+\medskip\noindent\textbf{2-cells.} Let $P$ be a 2-cell, a face of $P(x)$ with $x\in Z$. Let $H$ be the graph of all pairs $(i,j)$ for which $\alpha_{ij}$ is not constant on $P$. Its cycle space has dimension $\dim P=2$. $H$ has no bridge, because the row and column sums are integers and the value on a bridge would be an integer. So $H$ is a union of two cycles with at most one common vertex, or it is a \emph{theta graph}: two vertices of degree 3 joined by three paths which have no other common vertices.
+
+\emph{(I) Two cycles.} A common vertex is a thief, because a bead has degree at most 3. So the two cycles contain different beads, and $P$ is a rectangle: its vertices are the four combinations of the two states of each cycle.
+
+(I.1) \emph{Two swaps.} The four vertices form the family of two blocks of two beads, and Lemma \ref{block} applies.
+
+(I.2) \emph{A ring and a swap.} After renaming, the vertices are $P_0,P_1,Q_0,Q_1$ as in Lemma \ref{ring}. If the rectangle were not contractible, the lemma would give an EF1 splitting $T_0$. In $T_0$ at most one bead goes to a thief who owns no part of it in $x$, so $T_0$ has at most $N+1$ cuts by Lemma \ref{cuts}, a contradiction.
+
+(I.3) \emph{Two rings.} Let $(R,S)$ be the vertices, where $R\in\{R_0,R_1\}$ is the state of the first ring and $S\in\{S_0,S_1\}$ that of the second one. Choose $\tau$ for the first ring. Then the boundary of $P$ is composed of the two rectangles with $R\in\{R_0,\tau\}$ and with $R\in\{\tau,R_1\}$. Their corners have at most $N+1$ cuts, so they are not EF1. In the first rectangle $R_0,\tau$ differ by a swap and $S_0,S_1$ by a ring. If it were not contractible, then Lemma \ref{ring} would give an EF1 splitting $(R_0,\tau')$, where $\tau'$ arises from $S_0$ by an exchange of two beads of the second ring. (Here we use that the lemma provides such a splitting for both states of the swap.) At most one bead of $(R_0,\tau')$ goes to a thief who owns no part of it, so it has at most $N+1$ cuts, a contradiction. In the same way the second rectangle is contractible, since otherwise some $(R_1,\tau')$ would be EF1.
+
+\emph{(II) A theta graph.} It lies in one colour. Let $a,b,c$ be the thieves.
+
+(II.1) \emph{Both vertices of degree 3 are thieves $a,b$, and $c$ is not in $H$.} Then there are three beads, each joined to $a$ and $b$. $P$ is a triangle, and its vertices belong to the family of the block of these three beads, where $a$ gets one bead and $b$ two, or conversely. Lemma \ref{block} applies.
+
+(II.2) \emph{Both vertices of degree 3 are thieves $a,b$, and one path goes through $c$.} The beads are $x_1,x_2$ (joined to $a,b$), $y$ (joined to $a,c$) and $z$ (joined to $b,c$). Thief $c$ gets one of $y,z$. By symmetry let $a$ get one bead and $b$ two. The vertices of $P$ are
+\[V_1:\ a\{x_1\},\,b\{x_2,z\},\,c\{y\};\qquad V_2:\ a\{x_2\},\,b\{x_1,z\},\,c\{y\};\qquad V_3:\ a\{y\},\,b\{x_1,x_2\},\,c\{z\}.\]
+The side $V_1V_2$ is a swap, the other two sides are rings. Let $\tau:\ a\{z\},\,b\{x_1,x_2\},\,c\{y\}$. It arises from $V_1$ by exchanging the owners of $x_1$ and $z$, and from $V_2$ by exchanging the owners of $x_2$ and $z$. So it can be used for both rings, and it is enough to show that the triangle $V_1V_2\tau$ is contractible. These three splittings belong to the family of the block $\{x_1,x_2,z\}$ with one bead for $a$ and two for $b$. Lemma \ref{block} applies.
+
+(II.3) \emph{Both vertices of degree 3 are beads.} Then there are only two beads in $H$, each joined to $a$, $b$ and $c$. Each thief gets exactly one bead of $H$, since the sum of its two entries lies strictly between $0$ and $2$. This is impossible.
+
+(II.4) \emph{One vertex of degree 3 is a bead $x$, the other a thief $a$.} The three paths start at $x$ with $a$, $b$ and $c$. So they are $xa$, $xbya$ and $xcza$ with beads $y,z$. Each thief gets one of the beads $x,y,z$. So $P$ is a triangle, and its vertices belong to the family of the block $\{x,y,z\}$ with $s_1=s_2=s_3=1$. Lemma \ref{block} applies.
+
+\medskip This completes the construction of $\Phi$. The map $\Phi\circ h:Z\to\partial\Delta\subset W\setminus\{0\}$ contradicts Lemma \ref{top}, and Theorem \ref{A} is proved.\qed
+
+\begin{remark} A closer look at the proof shows where a counterexample to Conjecture \ref{conj} has to come from. If no splitting with at most $N$ cuts is EF1, then some 2-cell of type (I.2) or (I.3), with a ring in one colour and a swap or a ring in another colour, is not contractible. For $k=1$ there are no such cells. The necklace in Theorem \ref{cx} was found by a computer search guided by this observation. For two colours with six beads each we found no counterexample.
+\end{remark}
+
+\section{Proof of Theorem \ref{C}}
+A \emph{flip} exchanges two beads of the same colour between the two parts. We use the following statement, which is Conjecture 4.13 of \cite{AGGW}. It was proved first in the public repository \cite{W} (8 December 2026). We found the short proof below independently.
+
+\begin{lemma}\label{walk} For $t=2$ there is a sequence of fair splittings with at most $k+1$ cuts, from some $(A,B)$ to $(B,A)$, in which consecutive splittings differ by a flip.
+\end{lemma}
+\begin{proof}
+Take $N=k+1$ and all weights $w_i=1$ in Section \ref{frac}. The space of cuttings can be written as the sphere $S^{k+1}$, and $f:S^{k+1}\to\R^k$ is an odd map. So $Z=f^{-1}(0)$ has a connected component $C$ with $C=-C$: otherwise $Z$ is the disjoint union of closed sets $U$ and $-U$, there is an odd function $g$ on $S^{k+1}$ without zeros on $Z$, and $(f,g):S^{k+1}\to\R^{k+1}$ contradicts the Borsuk--Ulam theorem. For $x\in Z$ let $R(x)$ be the nonempty set of vertices of $P(x)$. Any two members of $R(x)$ are connected by flips inside $R(x)$, and they have at most $k+1$ cuts. If $y\in Z$ is close to $x$ then $R(x)\subseteq R(y)$. So the points $y\in C$, for which $R(y)$ can be reached from $R(x)$ by flips, form an open set, and the same is true for the other points of $C$. As $C$ is connected and contains $x$ and $-x$, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{C}]
+Let $L=\frac12(V-M)$. Call $A$ \emph{high} in $(A,B)$ if $\ell(A)>L$ or $v(B)<L$, and call $B$ high if $\ell(B)>L$ or $v(A)<L$. If neither part is high, we are done. Both cannot be high: $\ell(A)+\ell(B)\le V-M=2L\le V$ excludes $\ell(A),\ell(B)>L$ and $v(A),v(B)<L$, and $\ell\le v$ excludes the other two cases. Suppose exactly one part is high in every splitting of the sequence in Lemma \ref{walk}. The sequence ends with the parts of its first splitting exchanged. So, after reversing it if necessary, some flip changes a splitting $(D+x,E+y)$ with the first part high into $(D+y,E+x)$ with the second part high. We have $\ell(D+x)\le v(D)\le v(D+y)$ and $\ell(E+x)\le v(E)\leq v(E+y)$. So either $\ell(D+x)>L$ and $\ell(E+x)>L$, or $v(E+y)<L$ and $v(D+y)<L$. In the second case $V-M\le V-v(x)\le v(D+y)+v(E+y)<2L$, a contradiction. In the first case
+\[2L<v(D)+v(E)+2v(x)-M(D+x)-M(E+x)=V-\bigl(v(y)+M(D+x)+M(E+x)-v(x)\bigr)\le V-M,\]
+because the largest bead lies in $D$ or $E$, or it is $x$ or $y$, and $v(x)\le M(D+x),M(E+x)$. This is a contradiction, too.
+\end{proof}
+
+\section*{Verification and provenance}
+\sloppy
+\emph{Theorem \ref{cx}.} The file \texttt{lean/Counterexample.lean} contains Conjecture \ref{conj}, stated with the definitions of \cite{AGGW}, and a proof of its negation from the necklace $N$, verified by Lean 4 with Mathlib (only the standard axioms). Independently, \texttt{code/verify\_counterexample.py} goes through all $1680^2$ fair splittings of $N$. The table in the hand proof was checked by \texttt{code/hand\_proof\_table.py}.
+
+\emph{Theorem \ref{A}.} Lemma \ref{block} (for every $t$, from the bound $\sum_ju_j\le t-1$) and the inequalities in the three cases of Lemma \ref{ring} were verified in Lean (\texttt{lean/NecklaceLemmas.lean}, \texttt{lean/RingLemma.lean}). The topological part was not formalized. In a search for a counterexample to this theorem, with $5\cdot10^7$ valuations of three necklaces with two blocks of beads (15, 18 and 21 beads), there were always at least 28 fair EF1 splittings with at most 7 cuts, up to the names of the thieves.
+
+\emph{Theorem \ref{C}.} The flip step was verified in Lean, and the statement was tested on $3\cdot10^7$ small necklaces.
+
+ 
+
+\noindent The accompanying source package preserves the supplied Lean project and its original reported check results. The project uses Lean 4.37.0 and Mathlib v4.37.0. This preparation of the preprint did not rerun the Lean project.
+
+\begin{thebibliography}{9}
+\bibitem{AGGW} N.~Alon, Z.~Grabarz, J.~Grytczuk, M.~Wi\k{e}c{\l}awska, \emph{Fair splitting of necklaces with valued beads}, arXiv:2612.09956 (6 December 2026).
+\bibitem{D} A.~Dold, \emph{Simple proofs of some Borsuk--Ulam results}, Contemp.\ Math.\ 19 (1983), 65--69.
+\bibitem{Q61} User ElonSG, GitHub repository \texttt{the-omega-institute/trureturing}, issue 45771 (19 December 2026).
+\bibitem{SN} User FlareZ123, GitHub repository \texttt{FlareZ123/sniper}, folder \texttt{problems/valued-necklace-fair-splitting} (9--11 December 2026).
+\bibitem{V} A.~Yu.~Volovikov, \emph{On a topological generalization of the Tverberg theorem}, Math.\ Notes 59 (1996), 324--326.
+\bibitem{W} User ElonSG, GitHub repository \texttt{the-omega-institute/trureturing}, pull request 41834 (8 December 2026).
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

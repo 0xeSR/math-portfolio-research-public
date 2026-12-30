@@ -1,0 +1,617 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Real roots and critical points of randomly permuted polynomials},
+pdfsubject={A logarithmic law for sampling without replacement}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Real roots and critical points of randomly permuted polynomials}\\[0.4em]
+\large A logarithmic law for sampling without replacement}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\tau$ be a uniform permutation of $\{1,\ldots,n\}$. For the polynomial $P_n(x)=\sum_{k=1}^n \tau(k)x^k$ we prove that the number of real zeros of its $d$th derivative, divided by $\log n$, converges in every finite $L^p$, $p\ge1$, to $(1+\sqrt{2d+1})/(2\pi)$. In particular the expected number of real zeros of $P_n$ is asymptotic to $(\log n)/\pi$, answering the explicit question of Do, Nguyen, Phan, Tran and Vu. For uniformly bounded lists with variance bounded below we obtain a crossover formula involving the empirical mean. The proof controls local zero counts by simultaneous small-ball estimates and averages the counts on separated logarithmic scales.
+\end{abstract}
+
+\section{A question about random permutations}
+
+Write $N(f)$ for the number of real zeros of a nonzero real
+polynomial, counted with multiplicity. Let $\tau$ be a uniform
+permutation of $[n]=\{1,\ldots,n\}$. In Section~12.1 of
+\cite{D}, Do, Nguyen, Phan, Tran and Vu ask for asymptotics of
+real roots and critical points in the permutation model. They
+single out the list $1,\ldots,n$. We use their convention of
+starting the exponents at one. All logarithms are natural unless
+a base is specified.
+
+\begin{theorem}\label{integers}
+For $P_n(x)=\sum_{k=1}^n\tau(k)x^k$, each fixed nonnegative integer
+$d$ and each $1\le p<\infty$,
+\[
+ \frac{N(P_n^{(d)})}{\log n}\ \longrightarrow\
+ c_d:=\frac{1+\sqrt{2d+1}}{2\pi}\qquad\text{in }L^p .
+\]
+In particular the leading constants in the expectations of
+real roots and real critical points are $1/\pi$ and
+$(1+\sqrt3)/(2\pi)$ respectively.
+\end{theorem}
+
+The deterministic zero at the origin for $d=0$ makes no
+difference. All nonzero real zeros in this example are negative.
+The two terms in $c_d$ arise on opposite sides of $-1$. At the
+inside end differentiation changes the scale of the coefficients
+by a nonconstant power. At the outside end the coefficients in
+a short reversed segment all receive nearly the same multiplier.
+
+S\"oze \cite{S} proved a logarithmic upper bound for nonzero
+real roots under permutation. Do et al.\ \cite[Thm.~3.7]{D}
+give a logarithmic bound for fixed derivatives under a moment
+hypothesis. The leading constants for independent centered
+Kac coefficients are discussed in \cite[Eq.~(15)]{D}. For
+a strong law in the independent case see \cite{Do}. Conditioning
+on the entire multiset of coefficients introduces dependence
+even between the two ends of a polynomial. We retain this
+conditioning throughout.
+
+\subsection{A more general statement}
+
+For each $n$ let $b_1,\ldots,b_n$ be deterministic real numbers
+with empirical mean $\mu=\mu_n$ and
+\begin{equation}\label{hyp}
+       \frac1n\sum_{i=1}^n(b_i-\mu)^2=1,\qquad |b_i|\le B
+\end{equation}
+for a fixed $B$. Rescaling by the empirical standard deviation
+brings any uniformly bounded list of variance bounded below
+into this form. Put
+\[
+ M_n=\begin{cases}
+       n,&\mu=0,\\
+       \min(n,\max(1,|\mu|^{-2})),&\mu\ne0,
+     \end{cases}
+ \qquad Q_n(x)=\sum_{k=1}^n b_{\tau(k)}x^k.
+\]
+Variance one precludes an identically zero fixed derivative
+for large $n$, since a positive proportion of entries have
+absolute value at least $1/2$.
+
+\begin{theorem}\label{general}
+Under \eqref{hyp}, with $d,p$ as in Theorem~\ref{integers},
+\begin{equation}\label{law}
+     N(Q_n^{(d)})=
+        c_d\big(\log n+\log M_n\big)+o_{L^p}(\log n).
+\end{equation}
+The negative and positive half-lines contribute respectively
+$c_d\log n$ and $c_d\log M_n$, each with error
+$o_{L^p}(\log n)$.
+\end{theorem}
+
+For $1,\ldots,n$ the empirical standard deviation is
+$\sqrt{(n^2-1)/12}$. After division by it the mean tends to
+$\sqrt3$, so Theorem~\ref{integers} follows. Balanced signs give
+both contributions in full. More generally, for signs whose
+sum has absolute value $n^{\theta+o(1)}$ with $0\le\theta<1$,
+the coefficient of $\log n$ is
+$c_d(1+\min\{1,2(1-\theta)\})$. Repetitions and zero coefficients
+are allowed in \eqref{hyp}. We do not require a classification
+of arrays lacking that bound.
+
+\section{Charts and scales}\label{charts}
+
+Write $(k)_d=k(k-1)\cdots(k-d+1)$ with $(k)_0=1$, and put
+$k_0=\max(1,d)$. For $s\in\{-1,1\}$ and $1\le m\le n$
+define two entire functions
+\begin{align}
+ F^s_m(z)&=\frac1{\sqrt m}\sum_{k=k_0}^n
+  \frac{(k)_d}{m^d}\,s^k b_{\tau(k)}e^{-zk/m},\label{inner}\\
+ G^s_m(z)&=\frac1{\sqrt m}\sum_{k=k_0}^n
+  \frac{(k)_d}{n^d}\,s^{n-k} b_{\tau(k)}e^{-z(n-k)/m}.\label{outer}
+\end{align}
+For real $t$ these detect the zeros of $Q_n^{(d)}$ at
+$x=s e^{-t/m}$ and $x=s e^{t/m}$, respectively, with the same
+multiplicities. This follows by evaluating $x^d Q_n^{(d)}(x)$
+and in the second chart also dividing by $x^n$. The changes of
+variable have nonzero derivative.
+
+Set $J=\lfloor\log_2 n\rfloor$. Use $m=2^j$, $0\le j<J$,
+and $1\le t<2$ in each chart. The intervals for
+$|\log|x||$ partition $[2^{1-J},2)$. At each sign, the remaining
+points close to $|x|=1$ are covered by $F_n^s$ on $[-4,4]$.
+The far tails have $|x|\le e^{-2}$ or $|x|\ge e^2$. We will
+show that the total number in the omitted regions, including
+zero, is bounded in each fixed $L^p$.
+
+In what follows $H$ denotes either chart, with the sign and
+scale specified when needed. Constants may depend on $B,d$
+and on fixed moment orders or compact sets. They are uniform
+in the empirical list.
+
+\subsection{Analytic size}
+
+On every compact set in $\Re z>0$ the coefficients of $H(z)$
+as a linear form in the sampled $b_i$ have maximum
+$O(m^{-1/2})$, sum of absolute values $O(\sqrt m)$ and sum
+of squared absolute values $O(1)$. For \eqref{inner} use the
+bound $m^{-1/2}(k/m)^d e^{-a k/m}$ for some $a>0$.
+For \eqref{outer} use $m^{-1/2}e^{-a(n-k)/m}$.
+All three bounds hold on arbitrary fixed compact sets for
+$F_n^s$ since $0\le k/n\le1$.
+
+For $s=-1$ the signed coefficient sum is $O(m^{-1/2})$ on
+these same compact sets. Indeed the profiles before multiplying
+by signs and $m^{-1/2}$ have bounded sup norm and total
+variation along their mesh. For the inner chart they are
+$\prod_{h=0}^{d-1}(y-h/m)e^{-zy}$ at $y=k/m$.
+For the outer chart they are
+$\prod_{h=0}^{d-1}(1-(m/n)y-h/n)e^{-zy}$ at $y=(n-k)/m$.
+Their derivatives are bounded by an integrable polynomial
+times $e^{-ay}$ on the positive half-line, or are bounded
+on $[0,1]$ for the central chart. Summation by parts with
+alternating signs proves the claim.
+
+For deterministic complex $u_i$ and $\bar u=n^{-1}\sum u_i$,
+sampling without replacement gives
+\begin{equation}\label{variance}
+ \mathbb E\left|\sum_i u_i (b_{\tau(i)}-\mu)\right|^2
+       =\frac n{n-1}\sum_i |u_i-\bar u|^2.
+\end{equation}
+Indeed distinct draws have covariance $-1/(n-1)$. It follows
+that $\mathbb E\sup_K|H-\mathbb E H|^2\le C_K$ on every
+indicated compact $K$. To see the supremum bound, use the
+submean inequality for the squared modulus on disks of a fixed
+radius about points of $K$ and integrate over one slightly
+larger compact set. In particular
+\begin{equation}\label{sup}
+ \mathbb E\sup_K|H/D_m|^2\le C_K,\qquad
+ D_m=\begin{cases}1,&s=-1,\\1+|\mu|\sqrt m,&s=1.\end{cases}
+\end{equation}
+For $s=1$, on $1\le t\le2$ the sum of coefficients is bounded
+below by $c\sqrt m$ for large $m$, using the indices with
+mesh coordinate between $1/4$ and $1/2$. The same holds for
+$F_n^+$ on any fixed bounded real interval. Hence the
+absolute mean there is at least $c|\mu|\sqrt m$.
+
+\section{Simultaneous anti-concentration at one scale}
+
+The next estimate will be used with arbitrarily many fixed
+evaluation points. Its residual error depends on the scale
+$m$, even when $m$ is much smaller than $n$.
+
+\begin{lemma}\label{window}
+For any fixed distinct positive $t_1,\ldots,t_k$, either chart
+$H$ and $0<h\le1$,
+\[
+ \sup_{z\in\R^k}
+ \Pr\left(\max_{\nu\le k}|H(t_\nu)-z_\nu|\le h\right)
+       \le C_k\{(h+m^{-3/2})^k+e^{-c_km}\}.
+\]
+Constants may depend on the evaluation points.
+\end{lemma}
+\begin{proof}
+Write the vector as $m^{-1/2}\sum_i u_i b_{\tau(i)}$,
+$u_i\in\R^k$, using zero vectors for missing indices.
+For every unit $\theta\in\R^k$, at least $\delta m$
+of the scalar projections $\theta\cdot u_i$ lie in a bounded
+interval of length $B_0$ with spacing at least $b_0/m$ for
+fixed positive $\delta,B_0,b_0$ and large $m$.
+
+To prove this, restrict to even mesh indices in $[1/4,1/2]$,
+where even means $i$ even in the inner chart and $n-i$ even
+in the outer one. Both signs then give the same profiles.
+Along any sequence with $m\to\infty$, pass to a subsequence
+on which $\theta$ converges to a unit vector $\theta_*$ and
+$m/n\to\lambda\in[0,1]$. The projected profiles converge in
+$C^1[1/4,1/2]$ to
+\[
+ y^d\sum_{\nu=1}^k\theta_{*,\nu}e^{-t_\nu y}
+ \quad\text{or}\quad
+ (1-\lambda y)^d\sum_{\nu=1}^k\theta_{*,\nu}e^{-t_\nu y}.
+\]
+Neither is constant on an interval. Analytic continuation and
+decay at positive infinity would force the constant to be zero,
+contradicting independence of the distinct exponentials. This
+independence follows by successively isolating the slowest
+decay. Each limit has derivative of fixed sign and bounded
+away from zero on some subinterval of positive length. These
+bounds persist for nearby profiles. The mean value theorem
+and compactness of the limit family give the asserted uniform
+spacing, even with mesh step $2/m$.
+
+For such a set of projections $y_i$ and any offset $a$, write
+$\|\,\cdot\,\|_{\mathbb T}$ for distance to the nearest integer.
+We have for $0\le u\le c_0m$
+\begin{equation}\label{spacing}
+ \sum_i\|u(y_i-a)\|_{\mathbb T}^2\ge c_1 m\min(1,u^2).
+\end{equation}
+In fact for $u>0$ at most
+$(B_0u+2e+1)(1+2em/(b_0u))$
+points lie within distance $e$ of integers. The first factor
+counts candidate integers and the second bounds occupancy
+by spacing. Put $e=r\min(1,u)$. The count is at most
+$B_0u+2+2(B_0+2)rm/b_0$ for $r\le1/2$. Taking $r,c_0$
+small proves \eqref{spacing}.
+
+Let $\phi(\xi)$ be the characteristic function of the vector
+with $2\pi$ in the exponential. By the permanent bound of
+Roos \cite{R} in the form \cite[Cor.~4.2]{D},
+\[
+ |\phi(\xi)|\le
+ \exp\left\{-\frac1{2n^3}\sum_{i,j,a,b}
+   \left\|\frac{\xi\cdot(u_i-u_j)(b_a-b_b)}{\sqrt m}
+                                            \right\|_{\mathbb T}^2\right\}.
+\]
+At least $n^2/(4B^2)$ ordered pairs satisfy $|b_a-b_b|\ge1$,
+since the squared differences sum to $2n^2$. For each such
+pair and each of the $n$ anchors $j$ apply \eqref{spacing} to
+the selected $i$ in direction $\xi/|\xi|$ at
+$u=|\xi|\,|b_a-b_b|/\sqrt m$. This yields
+\begin{equation}\label{fourier}
+   |\phi(\xi)|\le\exp\{-c\min(|\xi|^2,m)\},
+             \qquad |\xi|\le c' m^{3/2}.
+\end{equation}
+In particular the exponent uses all $n$ anchors, even though
+only order $m$ rows are required to be separated.
+
+Set $h'=\max(h,m^{-3/2})$. For sufficiently small fixed $\eta>0$,
+\[
+             C_k\prod_{\nu=1}^k
+             \left(\frac{\sin(\pi\eta x_\nu/h')}{\pi\eta x_\nu/h'}\right)^2
+\]
+majorizes the indicator of the centered cube of radius $h'$.
+Its Fourier
+transform is bounded by $C_k(h')^k$ and supported in the ball
+$|\xi|\le c'/h'$, by the triangular transform of a squared
+sinc. Translate the majorant and apply Fourier inversion. The
+integral in \eqref{fourier} is bounded by a Gaussian integral
+plus $C(h')^{-k}e^{-cm}$. This proves the lemma, enlarging
+the constants for bounded $m$.
+\end{proof}
+
+\section{Uniform moments of real zero counts}\label{moments}
+
+\subsection{A rough estimate independent of the degree}
+
+We first give a disk estimate that permits zeros and arbitrarily
+small entries in the empirical list. Let $Y_m$ count the real
+zeros of either of the two polynomials
+\[
+    f(x)=\sum_{k=k_0}^n(k)_d b_{\tau(k)}x^{k-k_0},
+    \qquad
+    g(x)=\sum_{k=k_0}^n\frac{(k)_d}{n^d} b_{\tau(k)}x^{n-k}
+\]
+in $|x|\le r=e^{-1/m}$. Each of our ordinary charts on
+$[1,2]$ is bounded by the corresponding $Y_m$. At $m=1$
+these counts also control the far tails and, up to $k_0-d$,
+the zeros at the origin. For every fixed positive integer $p$,
+\begin{equation}\label{rough}
+                \mathbb E Y_m^{2p}\le C_p m^{3p}.
+\end{equation}
+
+To see this, at least $3n/(4B^2)$ entries have $|b_i|\ge1/2$
+because the second raw moment is at least one. Starting at
+the appropriate end of either polynomial, let $L$ be the
+index, starting at zero, of the first such draw. The chance
+that the first $l$ draws all miss this set is at most
+$(1-3/(4B^2))^l$, by sampling without replacement. On the
+event that there is a hit among the first $\lfloor n/3\rfloor$
+draws the coefficient at $L$ has magnitude at least a fixed
+$c_d'>0$ in either polynomial for large $n$. For $g$ use
+$k\ge 2n/3$ at these positions. The complementary event costs
+$O(n^{2p}e^{-cn})$ in the moment estimate.
+
+Write $R=(1+r)/2$. On $|x|=R$ the modulus of either polynomial
+is at most $C_d m^{d+1}$ by summing the absolute values and
+using $1-R\ge1/(4m)$. Divide out a disk factor
+\[
+               B_a(z)=\frac{R(z-a)}{R^2-az}
+\]
+for each real zero $a$ in $[-r,r]$, with multiplicities.
+The quotient is analytic on the closed disk and has the
+same boundary modulus. For $|z|\le1/4$,
+\[
+ 1-|B_a(z)|^2
+   =\frac{(R^2-|z|^2)(R^2-a^2)}{|R^2-az|^2}
+   \ge\frac1{256m}.
+\]
+Indeed $R\ge1/2$, the denominator is at most four and
+$R^2-r^2\ge1/(8m)$, the last by $e^{1/m}\ge1+1/m$.
+The maximum principle and Cauchy's coefficient bound at
+radius $1/4$ now give
+\[
+       c_d'4^{-L}\le C_d m^{d+1}e^{-Y_m/(512m)}.
+\]
+Consequently $Y_m\le C m(1+\log m+L)$ on the hit event.
+The geometric tail of $L$ and $(1+\log m)^2=O(m)$ prove
+\eqref{rough}. For the central chart $F_n^s$ on $[-4,4]$
+the trivial bound $n$ suffices in \eqref{rough} with $m=n$,
+because the real change of variable is injective.
+
+\subsection{From a small ball to a moment bound}
+
+\begin{lemma}\label{uniform}
+The count $N_m$ of real zeros in any one chart on $[1,2]$,
+and in $F_n^s$ on $[-4,4]$ with $m=n$, satisfies
+\[
+                  \sup_{n,m}\mathbb E N_m^p<\infty
+\]
+for each fixed positive integer $p$, with $n$ sufficiently
+large in terms of $d,B$.
+\end{lemma}
+\begin{proof}
+Use $k=2p$ distinct centers $t_\nu$ in $[1.4,1.6]$ for
+ordinary charts. The disks of radius $3/4$ around each center
+contain $[1,2]$, and their concentric unit disks lie in a common
+compact subset of the right half-plane. For the central chart
+use $k$ centers in $[1/4,1/2]$, with radii $5$ and $6$.
+Write $\widetilde H=H/D_m$, and let $U$ be its supremum
+in modulus on the larger closed disks.
+
+Jensen's inequality for zeros on each pair of disks gives,
+for some fixed $c>0$,
+\[
+            |\widetilde H(t_\nu)|\le U e^{-2cN_m}
+                    \qquad (1\le\nu\le k).
+\]
+This also holds if a center is a zero, by direct inspection.
+By \eqref{sup}, $\Pr(U>e^{cj})\le Ce^{-2cj}$. Thus on
+$\{N_m>j\}$ outside this exceptional event, all $k$ original
+values have magnitude at most $D_m e^{-cj}$.
+
+If $D_m\le e^{cj/2}$, Lemma~\ref{window} bounds the probability
+of the latter event by
+$C_p(e^{-c'j}+m^{-3p}+e^{-c'm})$. Otherwise the sign is positive.
+For all sufficiently large $j$ and $m$, the mean at the first
+center has magnitude at least $c_2 D_m$, by the lower bound
+following \eqref{sup}. Being within $D_m e^{-cj}$ of zero
+requires a fluctuation of at least $c_2D_m/2$. The centered
+second moment gives probability $O(D_m^{-2})=O(e^{-cj})$.
+Enlarging constants for bounded $j$ or $m$ yields
+\begin{equation}\label{tail}
+        \Pr(N_m>j)\le C_p(e^{-c_p j}+m^{-3p}).
+\end{equation}
+
+The residual in \eqref{tail} cannot simply be summed up to
+the degree when $m$ is small. Set $T=m^3$. For any integer
+$N\ge0$,
+\[
+  N^p\le\sum_{j=0}^{T-1}\big((j+1)^p-j^p\big){\bf1}_{N>j}
+                           + N^{2p}/T^p .
+\]
+Take expectations and use \eqref{tail} in the sum. The exponential
+part is summable and the residual contributes $O(m^{-3p}T^p)$.
+By \eqref{rough} the last term costs $O(m^{3p}/T^p)$.
+Both costs are bounded, proving the lemma.
+\end{proof}
+
+\section{The Gaussian limit on intermediate scales}
+
+Consider any sequence with $m\to\infty$ and $m/n\to0$.
+For negative sign the chart means tend to zero locally uniformly
+in the right half-plane. This also holds for positive sign if
+$|\mu|\sqrt m\to0$. Call either situation the small-mean case
+for the chart.
+
+\begin{lemma}\label{limit}
+In the small-mean case the charts converge in distribution for
+local uniform convergence on $\Re z>0$ to real Gaussian analytic
+functions. Their covariance kernels on the positive real axis are
+\[
+  K_F(t,u)=\frac{(2d)!}{(t+u)^{2d+1}},
+       \qquad K_G(t,u)=\frac1{t+u}.
+\]
+Two such charts on scales $m_1,m_2$ with $m_1/m_2\to0$
+converge jointly to independent limits.
+\end{lemma}
+\begin{proof}
+Take any fixed real linear combination of evaluations at positive
+real arguments. Write $u_i$ for its deterministic coefficients
+in the form $\sum_i u_i b_{\tau(i)}$. The square of the sum
+of coefficients divided by $n$ is $O(m/n)$ for one scale,
+and $O((m_1+m_2)/n)$ for two. It vanishes. By polarization
+of \eqref{variance}, the covariances are therefore given up
+to $o(1)$ by uncentered row inner products.
+
+For a single chart these are Riemann sums with mesh $1/m$.
+The falling-factorial profiles tend to $y^d$ inside and to one
+outside, where the outside coordinate is $(n-i)/m$. The signs
+cancel in each inner product. Polynomial times exponential
+envelopes bound the discarded tails uniformly. The limits are
+\[
+ \int_0^\infty y^{2d}e^{-(t+u)y}\,dy,\qquad
+ \int_0^\infty e^{-(t+u)y}\,dy,
+\]
+respectively. For two separated scales the absolute inner
+product is $O(\sqrt{m_1/m_2})$ by the sum of absolute coefficients
+at the smaller scale and the maximum coefficient at the larger.
+
+The centered combination is a permutation sum for the array
+$(u_i-\bar u)(b_j-\mu)$. Its row and column sums vanish and
+the maximum absolute entry tends to zero by \eqref{hyp}.
+If its limiting variance is positive, divide by its standard
+deviation and apply the combinatorial central limit theorem
+\cite[Eq.~(1.6)]{CF}. If the variance tends to zero, the
+centered combination goes to zero in $L^2$. This proves
+joint convergence of real finite-dimensional distributions
+by the Cram\'er--Wold device.
+
+The compact supremum bound in \eqref{sup}, with $D_m$ bounded
+in the present cases, implies tightness. Indeed on a countable
+exhaustion choose growing bounds so that the sum of their failure
+probabilities is arbitrarily small. Montel's theorem gives
+relative compactness on the resulting family. All functions
+are real on the positive axis, and values on a countable dense
+subset there determine any analytic limit by the identity
+theorem. These evaluations generate the Borel sigma field on
+the space of analytic functions, since this is a Polish space
+and the evaluation map is a continuous injection into a countable
+product. The real finite-dimensional limits therefore identify
+the law, also for a pair. Zero cross covariance in the joint
+Gaussian limits gives the asserted independence.
+\end{proof}
+
+\subsection{Counting the zeros of the limit}
+
+Let $Z$ be either limit and write the covariance as
+$A(t+u)^{-r}$ with $r=2d+1$ or $r=1$. Its sample functions
+almost surely have no double zero in $[1,2]$. Indeed their
+second derivatives there have finite random supremum by
+analyticity. On the event that this supremum is at most $M$,
+a double zero forces a mesh point of spacing $\eta$ to have
+value of magnitude at most $M\eta^2$. The Gaussian marginal
+densities on the interval are uniformly bounded, so the union
+bound costs $O(M\eta)$. Let $\eta$ tend to zero and then
+$M$ to infinity. Neither endpoint is a zero almost surely.
+
+The number of real zeros on $[1,2)$ is consequently a continuity
+functional at almost every limiting sample, within analytic
+functions real on the real axis. Uniform convergence on a
+neighborhood gives uniform derivative convergence. Each simple
+zero has a monotone neighborhood with opposite endpoint signs,
+and on the compact remainder the limiting function stays away
+from zero. Thus the chart counts converge in law, jointly for
+separated scales. Lemma~\ref{uniform} gives convergence of all
+fixed moments and of the product expectations in the joint
+case, by uniform integrability.
+
+For completeness compute the mean without using a zero-density
+formula. Put $L=2^a$ and observe the signs of $Z$ at
+$2^{j/L}$, $0\le j\le L$. Almost surely none of these values
+vanishes, and the number of sign changes increases weakly to
+the number of zeros as the partitions refine. Two centered
+Gaussian values of correlation $\rho$ have opposite signs with
+probability $\arccos(\rho)/\pi$, by angular symmetry of two
+independent standard normals. Consecutive correlations are
+\[
+   \left(\frac{2\sqrt{tu}}{t+u}\right)^r
+      =\cosh\!\left(\frac{\log 2}{2L}\right)^{-r}.
+\]
+Monotone convergence gives the limiting mean
+\begin{equation}\label{angle}
+     \lim_{L\to\infty}\frac L\pi
+        \arccos\!\left(\cosh\!\left(\frac{\log 2}{2L}\right)^{-r}\right)
+        =\frac{\sqrt r}{2\pi}\log 2 .
+\end{equation}
+Indeed the sine of the angle at argument $v>0$ is
+$\sinh(v)(\sum_{i=0}^{r-1}\cosh(v)^{2i})^{1/2}/\cosh(v)^r$,
+and the angle tends to zero. Division by $v$ gives limit $\sqrt r$.
+
+\section{Averaging the scales}
+
+For positive sign with $|\mu|\sqrt m\to\infty$ the count tends
+to zero in every fixed $L^p$. Indeed a zero on $[1,2]$ forces
+the centered supremum to be at least $c|\mu|\sqrt m$. Its
+second moment is bounded, so the probability of a zero tends
+to zero. Apply Lemma~\ref{uniform} and Cauchy--Schwarz.
+
+Fix one sign and one of the two chart families. Let $X_j$ count
+its zeros on $[1,2)$ for $m=2^j$, $0\le j<J$. Write
+$\kappa=\sqrt r\,\log 2/(2\pi)$ with the appropriate $r$.
+For negative sign put $a_j=\kappa$. For positive sign put
+$a_j=\kappa{\bf1}_{j<\log_2 M_n}$. We prove
+\begin{equation}\label{average}
+          J^{-1}\sum_{j=0}^{J-1}(X_j-a_j)\longrightarrow 0
+                         \qquad\text{in } L^2 .
+\end{equation}
+
+Set $R=\lceil\sqrt J\rceil$. Mark as exceptional the indices
+within distance $R$ of either end of the index interval and,
+for positive sign, those within distance $R$ of $\log_2 M_n$.
+Their set $E$ has size $O(R)$. For every sequence of other
+indices we have $m\to\infty$ and $m/n\to0$. On the positive
+side the indices below the transition satisfy
+$|\mu|\sqrt m\le 2^{-R/2}$, and those above it satisfy
+$|\mu|\sqrt m\ge 2^{R/2}$. These inequalities include the
+clipped cases in the definition of $M_n$, with a vacuous
+side when appropriate.
+
+Let $Y_j=X_j-a_j$. For nonexceptional indices $i,j$ with
+$|i-j|>R$ we have
+\[
+           \sup_{i,j}|\mathbb E(Y_iY_j)|=o(1)
+\]
+where the supremum is over just these pairs. Otherwise choose
+a violating sequence and pass to a subsequence fixing the order
+and the side of the transition for both indices. If either
+has large mean, its centered error $Y_j$ tends to zero in
+$L^2$ by the preceding estimate and its assigned value is zero.
+If both are in the small-mean case, their scale ratio in increasing
+order is at most $2^{-R}$. Lemma~\ref{limit}, the joint moment
+conclusion and \eqref{angle} give independent limits with the
+specified expectations, a contradiction in either case.
+
+All product expectations are bounded in absolute value by
+a fixed $C$ by Lemma~\ref{uniform}. The exceptional or nearby
+ordered pairs number at most $J(2|E|+2R+1)$. Thus the second
+moment in \eqref{average} is bounded by
+\[
+                  o(1)+C(2|E|+2R+1)/J=o(1).
+\]
+Minkowski's inequality and the uniform moments bound the
+averages in all finite $L^q$. Interpolation upgrades
+\eqref{average} to every finite $L^p$, $p\ge1$.
+
+For negative sign the assigned values sum to $\kappa J$.
+For positive sign they sum to $\kappa\log_2 M_n+O(1)$, since
+$M_n\le n<2^{J+1}$. Summing the two chart families gives
+$\kappa_F+\kappa_G=c_d\log 2$. The bounded-moment central
+and outermost remainders in Sections~\ref{charts}
+and~\ref{moments} are negligible after division by $\log n$.
+This proves Theorem~\ref{general} and hence Theorem~\ref{integers}.
+
+
+
+\section*{Formal verification}
+The accompanying Lean project contains four modules. \texttt{ProjectedGaps} proves the finite spacing inequality for arbitrary integer lifts. \texttt{RareCounts} checks the disk factor estimate and the tail-to-moment implication. \texttt{CrossingLimit} verifies the trigonometric limit, its conversion to a logarithmic sign count and the constants for all derivative orders. \texttt{ScaleAverage} checks the finite pair count and the mean-square limit from uniform moment and separated-scale correlation bounds. The probabilistic inputs to these results, the analytic zero arguments and the assembly of the theorem are proved in the manuscript. The separate exact Sturm test checks the chart and multiplicity decomposition on 17,738 positive permutation examples and 6,556 ternary examples, counting derivative orders separately.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} V.~H.~Do, H.~H.~Nguyen, K.~H.~Phan, T.~Tran and V.~H.~Vu,
+\href{https://arxiv.org/pdf/2512.21779v2\#page=52}{The anti-concentration phenomenon with respect to random permutations},
+arXiv:2512.21779v2 (2026), Secs.~2--4 and 12.1.
+\bibitem{R} B.~Roos,
+\href{https://arxiv.org/pdf/1906.06176\#page=4}{New inequalities for permanents and hafnians and some generalizations},
+arXiv:1906.06176, Eq.~(8).
+\bibitem{CF} L.~H.~Y.~Chen and X.~Fang,
+\href{https://arxiv.org/pdf/1111.3159\#page=3}{On the error bound in a combinatorial central limit theorem},
+arXiv:1111.3159, Thm.~1.1 and Eq.~(1.6).
+\bibitem{S} K.~S\"oze,
+\href{https://arxiv.org/abs/1601.04858}{Real zeroes of random polynomials, II. Descartes' rule of signs and anti-concentration on the symmetric group},
+arXiv:1601.04858.
+\bibitem{Do} Y.~Q.~Do,
+\href{https://arxiv.org/abs/2403.06353}{A strong law of large numbers for real roots of random polynomials},
+arXiv:2403.06353.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+OpenAI Codex assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

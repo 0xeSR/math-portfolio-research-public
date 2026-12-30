@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A Counterexample to Generalized Rains Positivity and a Repaired Arbitrary-Fugacity Theorem at $q=1$}
+\author{Sai Suhas Rangineeni}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Generalized Rains positivity Conjecture 4.7 of Cho et al. (arXiv:2606.14241v1) fails under an admissible degenerate zero-one specialization: its uniquely minimal permitted denominator is $1$ and the numerator is the negative constant $-1$. We separately prove fixed-denominator coefficientwise positivity for all mixed moments at $q=1$ and arbitrary symbolic fugacity, and minimal-numerator positivity when the specialized $\alpha\beta$ is nonzero and the authors' admissibility condition holds. The main device is a three-state subtraction-free recurrence for arbitrary consecutive principal continuants of the monic production matrix, followed by total nonnegativity. An independent Std-based Lean reconstruction verifies the exact denominator sign obstruction, arbitrary semiring and ring continuant identities, and the positive expression lift. The determinant and external special-function bridges are written arguments and prior results. The original unspecialized Rains conjecture is not resolved.
+\end{abstract}
+\section{Literal minimum-denominator counterexample}
+We use the definitions and notation of Cho, Kim, Kim, Lee, Liu and Song \cite{cho}. Their generalized Conjecture 4.7 permits zero-one specializations under the condition that permitted factors $\alpha\beta-q^i\gamma\delta$ remain nonconstant, and asks for positivity after minimizing the denominator degree within the allowed factor multiset.
+\begin{theorem}\label{thm:counter}
+Conjecture 4.7 of \cite{cho} is false as stated. For $\lambda=(1)$, $\mu=(0)$ and
+\[
+\alpha=1,\quad\beta=0,\quad\delta=1,\quad\xi=0,\quad q=1,
+\]
+with $\gamma$ indeterminate, the specialized uniquely minimal denominator is $1$ and its numerator is $-1$.
+\end{theorem}
+\begin{proof}
+This specialization satisfies the admissibility condition: every permitted factor becomes $-\gamma$, of degree one. It also satisfies both listed cases $\beta=0$ and $q=1$. The size-one recurrence of \cite[Definition 3.4 and Corollary 3.8]{cho} gives
+\[
+M^Z_{(1),(0)}=\frac{(\alpha+\delta)\xi+\beta+\gamma}{\alpha\beta-\gamma\delta}.
+\]
+Thus the specialized rational function is $\gamma/(-\gamma)=-1$. An independent reading of the two size-one boundary equations gives $\beta\langle E_D\rangle-\delta\langle E_E\rangle=1$ after normalizing the vacuum overlap; at $\beta=0,\delta=1$ it gives $\langle E_E\rangle=-1$, and $\xi=0$ selects this entry. For a list of $k$ allowed factors the denominator is $(-\gamma)^k$, of degree $k$. Hence only the empty list attains degree zero, and its denominator is $1$. The unique minimum numerator is consequently $-1$, with negative constant coefficient.
+\end{proof}
+The alternative nonminimal denominator $-\gamma$ does give numerator $+\gamma$. The counterexample is precisely about the specified minimum-degree normalization. It does not refute the ordinary unspecialized Rains conjecture or a differently normalized conjecture.
+\section{The positive theorem at \texorpdfstring{$q=1$}{q=1}}
+Put $D=\alpha\beta-\gamma\delta$ and introduce
+\[
+X=\xi\alpha+\gamma,\qquad Y=\beta+\xi\delta,\qquad
+U=X(\beta+\delta),\qquad V=Y(\alpha+\gamma).
+\]
+These are polynomials with nonnegative integral coefficients. The scaled monic diagonal and subdiagonal coefficients (the recurrence in \cite[Lemma 2.6 and Corollary 3.8]{cho}) at $q=1$ are the following polynomial identities:
+\begin{equation}\label{eq:matrix}
+b_i=Db_i^Z=X+Y+i(U+V),\qquad
+\ell_i=D^2\lambda_i^Z=i[(i-1)UV+XV+YU].
+\end{equation}
+For $i=0$ set $\ell_0=0$. Equivalently,
+\begin{align*}
+b_i&=\xi\alpha+\beta+\gamma+\xi\delta+i[(1+\xi)(\alpha\beta+\gamma\delta)+2(\beta\gamma+\xi\alpha\delta)],\\
+\ell_i&=i(\xi\alpha+\gamma)(\beta+\xi\delta)[(i-1)(\alpha+\gamma)(\beta+\delta)+\alpha+\beta+\gamma+\delta].
+\end{align*}
+We work first with independent indeterminates $X,Y,U,V$. Let $J$ be the tridiagonal production matrix with diagonal $b_i$, superdiagonal $1$, and subdiagonal $\ell_i$.
+\begin{lemma}\label{lem:continuant}
+Every consecutive principal minor of $J$ is a polynomial in $\mathbb N[X,Y,U,V]$. In fact the corresponding continuant is realized by a uniform subtraction-free three-state recurrence.
+\end{lemma}
+\begin{proof}
+For an interval beginning at $s\ge0$, write $K_n$ for its $n$-row determinant. The standard tridiagonal expansion gives $K_0=1$, $K_1=b_s$, and
+\[
+K_{n+2}=b_{s+n+1}K_{n+1}-\ell_{s+n+1}K_n.
+\]
+Starting with $(A,B,C)=(0,0,1)$, let $T=A+B+C$ and at step $i=s,s+1,\ldots$ update
+\begin{align*}
+A'&=XT+iU(A+C),& B'&=YT+iVB,& C'&=iVC.
+\end{align*}
+All operations have nonnegative coefficients. Direct multiplication gives the two exact semiring identities
+\begin{align*}
+T'+i(UB+VA)&=b_i T,\\
+UB'+VA'&=(iUV+UY+VX)T.
+\end{align*}
+Apply the first identity to the second-step state and substitute the second identity from the previous step. With $T_n$ the total after $n$ steps this gives
+\[
+T_{n+2}+\ell_{s+n+1}T_n=b_{s+n+1}T_{n+1}.
+\]
+As $T_0=1$ and $T_1=b_s$, induction in the integral polynomial ring yields $T_n=K_n$. The semiring expression for $T_n$ is subtraction-free, proving the assertion.
+\end{proof}
+\begin{lemma}\label{lem:allminors}
+A tridiagonal matrix with coefficientwise nonnegative entries and coefficientwise nonnegative consecutive principal determinants is coefficientwise totally nonnegative.
+\end{lemma}
+\begin{proof}
+Induct on the order of a minor with increasing selected row and column indices. If their least indices differ, either the first row or first column is zero, or its only possible nonzero entry is at the first column or first row, respectively. Expanding extracts an offdiagonal factor with positive sign. If least indices agree, take the initial maximal shared consecutive run; if not the entire minor, then at least one of the two cross-blocks between this run and the remaining rows and columns is zero. Indeed a tridiagonal matrix has cross-block nonzeros only when the immediately following row or column index extends the run by one. Both cannot occur unless the shared run was nonmaximal. Thus the determinant factors into this consecutive principal minor and the remainder, so induction applies. All factorizations use no division.
+\end{proof}
+\begin{lemma}\label{lem:output}
+For a row-finite totally nonnegative tridiagonal production matrix $J$, the output matrix $O$ given by $O_{nk}=(J^n)_{0k}$ is totally nonnegative in the coefficientwise order.
+\end{lemma}
+\begin{proof}
+The first row is the row vector $e_0$, and deleting it identifies the succeeding rows with the preceding output matrix multiplied by $J$. For a minor excluding the first row, Cauchy--Binet reduces its nonnegativity to output minors with smaller maximum row index and minors of $J$. For a minor including the first row, either its column set omits zero and the determinant is zero, or expansion at $(0,0)$ reduces to the preceding case with one fewer row. Induct on the maximum row index and the order where necessary. All products are finite because the tridiagonal matrix has finite propagation. This is also the established production-matrix total positivity theorem; see \cite{Sokal}.
+\end{proof}
+\begin{theorem}\label{thm:positive}
+For all partitions $\lambda,\mu$ with $\mu\subseteq\lambda$, the fixed scaled mixed moment at $q=1$ satisfies
+\[
+D^{|\lambda|-|\mu|}M^Z_{\lambda,\mu}(\xi;\alpha,\beta,\gamma,\delta;1)
+\in\mathbb N[\xi,\alpha,\beta,\gamma,\delta].
+\]
+If containment fails, the mixed moment vanishes. In the generic case and under admissible zero-one specializations with $\phi(\alpha\beta)\ne0$, the minimum numerator of \cite{cho} therefore has nonnegative coefficients.
+\end{theorem}
+\begin{proof}
+Lemmas~\ref{lem:continuant} and \ref{lem:allminors} show that $J$ is coefficientwise totally nonnegative. The three-term monic recurrence identifies the scaled mixed-moment output as $O(J)$, which is coefficientwise totally nonnegative by Lemma~\ref{lem:output}. The determinant formula of \cite[Proposition 2.9]{cho} expresses the multivariate scaled mixed moment as the corresponding output minor; reversing both orders does not change its sign. Substitution of the nonnegative polynomials $X,Y,U,V$ preserves coefficients. If containment fails, triangular support makes the minor zero. In the stated generic or admissible nonzero-$\alpha\beta$ specialization, \cite[Lemma 4.8]{cho} identifies the positivity of the scaled numerator with that of the allowed minimum numerator. Theorem~\ref{thm:counter} explains why this conclusion cannot be extended unchanged to all degeneracies.
+\end{proof}
+\section{Formal verification and reproducibility}
+The original upload contains three Lean 4.19.0/Mathlib modules and historical logs with nineteen reported audit endpoints, not asserted here to be distinct fresh checks. Mathlib was pinned at \path{c44e0c8ee63ca166450922a373c7409c5d26b00b}. The supplied reproducible exact arithmetic script was rerun successfully at intake; original archive bytes and the exact replay log are preserved. No current compatible Mathlib cache is available, so the original modules have not been freshly kernel replayed.
+
+The independent reconstruction using official Lean 4.33.0 Std contains 26 named declarations in three modules; strict warnings-as-errors compilation and independent kernel replay accepted every module. In particular \path{RainsDegenerate.minimal_numerator_negative} proves the exact negative coefficient for the minimum-degree denominator over all lists of specialized monomial factors; \path{RainsDegenerate.specialized_value} verifies exact rational arithmetic for every nonzero rational $\gamma$. The symbolic cross-multiplication identity and general rational-function interpretation are as in the written proof. \path{RainsCore.total_eq_continuant} verifies the arbitrary-length recurrence over every commutative ring; \path{RainsCore.continuant_has_semiring_lift} verifies the general semiring-to-ring lift with explicit homomorphism laws. \path{RainsCore.positive_expression_continuant} constructs an actual finite expression over five variables using only natural constants, addition and multiplication and checks that its evaluation equals the continuant for every commutative ring. The literal parameter identities are separately kernel checked. Evaluation of the positive expression as a polynomial has nonnegative coefficients by construction. The determinant factorization, Cauchy--Binet, source recurrence and mixed-moment/minimal-denominator identifications are written or cited mathematical bridges, not claimed as end-to-end formalizations. No custom axioms or admitted proof are used; no numerical tests substitute for the proof.
+\section{Relation to prior work}
+The target is the generalized conjecture in \cite{cho}, not its unspecialized Conjecture 4.4. The supplied literature audit identifies already proved cases $(\xi,q)=(1,0),(1,1)$, as well as the one-column result in \cite{onecol} and other Koornwinder formulas in \cite{other}. The production-matrix method is standard and credited to \cite{Sokal}. The specific degenerate sign-normalization obstruction and the general-fugacity three-state $q=1$ recurrence are the claimed advances; external priority and mathematical review remain pending. The theorem does not claim original-general-$q$ positivity under a repaired conjecture.
+\begin{thebibliography}{9}
+\bibitem{cho} Cho, Kim, Kim, Lee, Liu, and Song, An explicit formula for Koornwinder moments and Rains' positivity conjecture, arXiv:2606.14241v1, 2026.
+\bibitem{Sokal} A. D. Sokal, Total positivity of some polynomial matrices that enumerate labeled trees and forests I, \emph{Monatshefte f\"ur Mathematik}, DOI:10.1007/s00605-022-01687-0.
+\bibitem{onecol} Askey--Wilson polynomials with ASEP parameters, arXiv:2609.24091v1.
+\bibitem{other} Formulas for Koornwinder polynomials, arXiv:2608.02810v1.
+\end{thebibliography}
+\section*{AI disclosure}
+AI assistance was used for mathematical development, proof review, computation, formal proof construction and replay, drafting and manuscript preparation. The current independent kernel-checked scope and original supplied verification records are distinguished from the complete written arguments and cited prior results. External specialist review remains pending.
+\end{document}

@@ -1,0 +1,311 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX},
+  pdfauthor={Sai Suhas Rangineeni},
+  pdftitle={An exact algorithm for maximal visibility cliques of parallel regular polygons}}
+
+\title{An exact algorithm for maximal visibility cliques of parallel regular polygons}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+Conjecture 3 of Babilon, Nyklová, Pangrác and Vondrák asks for an
+algorithm determining the largest visibility clique of congruent aligned
+regular even-sided polygons, under the additional condition that every
+pairwise intersection is again a polygon with the original number of
+sides. We provide an exact terminating algorithm valid for every regular
+\(k\)-gon, even or odd. The algorithm constructs a finite Boolean
+combination of strict linear inequalities that captures visibility and
+preservation of every intersection side, decides it by Fourier--Motzkin
+elimination over a real algebraic number field, and uses a finite
+combinatorial upper bound. We formally verify the elimination, the
+geometric encoding, its equivalence to closed-polygon visibility, the
+size bound, the search, and the coefficient-field invariance in Lean. A
+reference exact-arithmetic implementation uses rational polynomials
+modulo the real cyclotomic polynomial.
+
+\end{abstract}
+\section*{1. Geometry}\label{geometry}
+
+Fix \(k\ge3\), and scale the regular polygon to have inradius one. For
+\(a=0,\ldots,k-1\), put
+
+\[
+u_a=(\cos(2\pi a/k),\sin(2\pi a/k)).
+\]
+
+The polygon translated by \(c_i\in\mathbb R^2\) is the intersection of
+closed halfplanes
+
+\[
+P_i=\{x:u_a\cdot x\le 1+u_a\cdot c_i\text{ for all }a\}.
+\]
+
+The triangles or polygons are placed at distinct heights
+\(0,\ldots,n-1\); visibility of \(i<j\) means a point of \(P_i\cap P_j\)
+lies outside every \(P_z\) with \(i<z<j\). This is exactly the existence
+of an unobstructed vertical segment.
+
+Write \(U_{ij,a}=\min(1+u_a\cdot c_i,1+u_a\cdot c_j)\). The intersection
+\(P_i\cap P_j\) has \(k\) sides precisely when it has interior and all
+\(k\) supporting directions are active with side segments of positive
+length. For the latter condition, each \(a\) must have a point \(p\)
+with \(u_a\cdot p=U_{ij,a}\) and \(u_b\cdot p<U_{ij,b}\) for every
+\(b\ne a\). Indeed, a point strict on every other direction admits a
+sufficiently short segment in both tangent directions of the side.
+Conversely a relative-interior point of an intersection side is strict
+on all other directions. The regular polygon has distinct outward unit
+normals, and opposite directions (when present) support distinct lines
+if the intersection has interior.
+
+\section*{2. Avoid equality and vertex-coverage
+shortcuts}\label{avoid-equality-and-vertex-coverage-shortcuts}
+
+We first express every condition with strict inequalities only.
+
+For each pair \(i<j\), introduce a visibility point \(w_{ij}\). Require
+
+\[
+u_a\cdot (w_{ij}-c_i)<1,\qquad u_a\cdot(w_{ij}-c_j)<1
+\quad(0\le a<k),
+\]
+
+and for every intervening \(z\), require
+
+\[
+\bigvee_{a=0}^{k-1} [u_a\cdot(w_{ij}-c_z)>1].
+\]
+
+For the closed-polygon interpretation the strict endpoint inequalities
+are without loss. The intersection has interior by the full-side
+hypothesis. If a closed-intersection point sees the pair, select any
+point in its interior and move the visibility point an arbitrarily small
+positive fraction towards it. Every endpoint inequality becomes strict,
+while the finitely many strict obstacle exclusions persist by
+continuity. This argument also applies over any linearly ordered field,
+selecting a sufficiently small positive parameter from finitely many
+positive margins.
+
+For each pair \(i<j\) and each axis \(a\), introduce an irredundancy
+point \(v_{ij,a}\). Require \(u_b\cdot v_{ij,a}<U_{ij,b}\) for all
+\(b\ne a\) (two strict linear inequalities each), and require
+
+\[
+u_a\cdot v_{ij,a}>1+u_a\cdot c_i
+\quad\text{or}\quad
+u_a\cdot v_{ij,a}>1+u_a\cdot c_j.
+\]
+
+This last disjunction says precisely that the point violates the
+combined \(a\)-constraint.
+
+\textbf{Lemma.} Given an interior point of the intersection, the
+irredundancy-point criterion for an axis is equivalent to the
+relative-interior side criterion above.
+
+If the irredundancy test holds, join the interior point to the
+irredundancy point. Along the affine segment the \(a\)-coordinate
+strictly crosses its bound; the other coordinates remain strict. At the
+crossing one obtains the requisite relative-interior side point.
+Conversely, given that side point, move a sufficiently small positive
+distance along \(u_a\). The \(a\)-coordinate increases strictly (the
+normal is nonzero), and the other strict inequalities persist. This
+proves both directions.
+
+These encodings give finitely many conjunctions of disjunctions of
+strict affine inequalities in the translation and witness coordinates.
+Unlike a test based on visibility of intersection vertices alone, this
+approach also considers visibility points in the interior of an
+intersection. The formalization defines both the closed geometric
+criterion and the strict Boolean linear condition and proves their
+equivalence.
+
+\section*{3. A finite universal bound}\label{a-finite-universal-bound}
+
+For a pair \(i<j\), associate the bit vector
+
+\[
+c(i,j)_a=1\quad\Longleftrightarrow\quad u_a\cdot c_i\le u_a\cdot c_j.
+\]
+
+There are at most \(2^k\) possible colors. If \(h<i<j\) and
+\(c(h,i)=c(i,j)\), then in each direction the middle coordinate lies
+between the endpoint coordinates (also allowing equal coordinates).
+Every point in \(P_h\cap P_j\) then belongs to \(P_i\), contradicting
+visibility.
+
+Assign to each index \(i\) its set of incoming colors
+\(S_i=\{c(h,i):h<i\}\). For \(i<j\), the color \(c(i,j)\) belongs to
+\(S_j\) but not \(S_i\); membership in \(S_i\) would contradict the
+preceding observation. Thus the \(S_i\)'s are distinct subsets of a set
+of size at most \(2^k\), and
+
+\[
+n\le 2^{2^k}.
+\]
+
+This is the classical iterated monotone-subsequence bound of the
+original paper {[}1{]}, here given in a short direct form and machine
+checked. Sharper bounds are known {[}2,3{]}, but none is needed for
+termination.
+
+\section*{4. Exact decision and
+search}\label{exact-decision-and-search}
+
+For a candidate size \(n\), enumerate one chosen alternative in each
+disjunction of the inequalities in Section 2. For each resulting strict
+linear system, use Fourier--Motzkin elimination. To eliminate a scalar
+variable \(t\), write its inequalities as a finite list of strict lower
+bounds \(t>\ell\), strict upper bounds \(t<v\), and inequalities
+independent of \(t\). Keep the latter, and for every lower-upper pair
+insert \(\ell<v\). This is equivalent: given values of the remaining
+variables, the finite bounds are compatible exactly when every lower
+bound is strictly smaller than every upper bound; select a midpoint
+between maximum lower and minimum upper, or a value beyond the finitely
+many bounds if only one side is present. Iterate to zero variables, when
+every inequality is a direct comparison of field elements.
+
+For each candidate \(n\), feasibility of at least one branch is
+necessary and sufficient by the geometric equivalences. Test the
+finitely many \(n\le2^{2^k}\) and return the largest feasible one.
+Alternatively start at zero and stop at the first infeasible size, as
+restricting a visibility clique to a height-prefix retains all
+conditions. The entire search is finite and is formally proved correct.
+
+No floating-point geometrical test is needed. Let \(M=4k\),
+\(\zeta=\exp(2\pi i/M)\), and
+\(\alpha=\zeta+\zeta^{-1}=2\cos(\pi/(2k))\). Define
+\(C_0(X)=2,C_1(X)=X,C_{m+2}(X)=XC_{m+1}(X)-C_m(X)\). Then
+\(C_m(2\cos\theta)=2\cos(m\theta)\), so the exact normal components are
+\(C_{4a}(\alpha)/2\) and \(C_{5k-4a}(\alpha)/2\). The generator is
+algebraic: \(C_{4k}(\alpha)-2=0\) and the polynomial is nonzero. The
+recurrence identity, normal-coordinate formulas, and explicit
+algebraicity certificate are formally verified.
+
+The coefficient field \(F=\mathbb Q(\alpha)\) suffices. Fourier--Motzkin
+depends only on field arithmetic and sign comparisons, and its
+correctness is preserved by an order-preserving field embedding. In
+particular feasibility over \(F\) is identical to real feasibility, not
+merely a restriction to configurations with rational or algebraic
+shifts. This transfer theorem is formally verified as well.
+
+For completeness, an explicit effective representation of \(F\) is
+obtained from the reciprocal cyclotomic polynomial
+\(\Phi_M(Z)=\sum_{j=0}^{2s}d_jZ^j\), where \(2s=\varphi(M)\). Dividing
+by \(Z^s\) and setting \(X=Z+Z^{-1}\) gives the polynomial
+
+\[
+R_M(X)=d_s+\sum_{h=1}^sd_{s+h}C_h(X).
+\]
+
+It is monic of degree \(s\), has root \(\alpha\), and is irreducible:
+\(\zeta\) is a root of the quadratic \(Z^2-\alpha Z+1\) over
+\(\mathbb Q(\alpha)\), and the cyclotomic degree is \(2s\); hence the
+degree of \(\alpha\) is at least \(s\), and \(R_M\) shows that it is at
+most \(s\). The desired root is the largest real root because the
+conjugates are \(2\cos(2\pi r/M)\) for primitive residues \(r\),
+maximized at \(r=\pm1\). Thus represent field elements by rational
+polynomials modulo \(R_M\). Standard Euclidean field operations are
+exact and comparison is decidable: reduce the polynomial first to test
+zero algebraically, and if nonzero, use Sturm isolation and rational
+interval evaluation around the largest root, refining until the sign is
+determined. The sign test terminates because a nonzero reduced
+polynomial has no common root with the irreducible \(R_M\). The
+reference Python program implements these established exact-number
+operations with SymPy rational polynomials and root isolation, not
+floating-point scores.
+
+The Lean proofs verify the general field-parametric algorithm, including
+strict/open boundary equivalence, precise finite bound, actual search
+result, real-extension transfer, and exact recurrence for the regular
+normals and a nonzero rational polynomial for their generator. The
+accompanying implementation uses the standard effective algebraic field
+representation described above; the SymPy library's root-isolation
+implementation itself is not a new Lean proof. The main correctness and
+maximality theorem is unconditional in Lean.
+
+\section*{5. Scope}\label{scope}
+
+This answers Conjecture 3 of {[}1{]} affirmatively, with an algorithm
+valid also for odd \(k\ge3\). The original neighboring paragraph
+sketches enumeration using intersection vertices, whose sufficiency is
+not established by that paragraph. Our algorithm avoids reliance on that
+proposed shortcut, solves the continuous feasibility problem exactly,
+and is not intended to be efficient. No claim is made here to have run
+the full search to determine numerical maxima for particular large
+\(k\), or to settle the monotonicity conjectures or the exact \(f(3)\)
+problem.
+
+\section*{References}\label{references}
+
+{[}1{]} R. Babilon, H. Nyklová, O. Pangrác and J. Vondrák,
+\emph{Visibility Representations of Complete Graphs}, Graph Drawing GD
+1999, LNCS 1731, pp.~333--341, Conjecture 3 p.337.
+\url{https://theory.stanford.edu/~jvondrak/data/visrep.pdf}
+
+{[}2{]} J. Štola, \emph{3D Visibility Representations by Regular
+Polygons}, GD 2009, LNCS 5849, pp.323--333,
+\url{https://doi.org/10.1007/978-3-642-11805-0_31}.
+
+{[}3{]} R. Fulek and R. Radoičić, \emph{Vertical Visibility among
+Parallel Polygons in Three Dimensions}, GD 2015, LNCS 9411, pp.373--379,
+\url{https://doi.org/10.1007/978-3-319-27261-0_31}.
+
+Fourier--Motzkin elimination, cyclotomic polynomial irreducibility, and
+Sturm root isolation are standard prior mathematical tools, not claimed
+as new results.
+
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

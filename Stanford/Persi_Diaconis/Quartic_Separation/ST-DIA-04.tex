@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A quartic separation counterexample to Diaconis's 1997 conjecture}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each sufficiently large odd $n=2d+1$, we consider the uniform random
+walk on the symmetric group $S_n$ driven by the identity, a rotation,
+its inverse, and the transposition $(0,d)$. We prove that its
+quarter-total-variation mixing time and total separation are both
+$\Omega(n^4)$. This gives a counterexample to the universal
+$O(n^3\log n)$ total-separation bound attributed to Persi Diaconis in
+Igor Pak's 1997 thesis, Conjecture 2.7.8. The proof constructs a
+two-card phase observable with nonvanishing stationary variance and
+one-step variation of order $n^{-2}$. A separate finite-sum argument
+for an explicit infinite subfamily verifies the precise separation
+counterexample in Lean 4.19.0. The precise mixing asymptotic and
+cutoff behavior of this shuffle are not determined.
+\end{abstract}
+
+\section{The conjecture and the counterexample}
+Pak's thesis~\cite[Conjecture 2.7.8, p.~34]{Pak} records a conjecture
+of Diaconis (personal communication) that for any fixed number
+$k>1$ and every sequence of equally weighted $k$-element generating
+sets of $S_n$, total separation is $O(n^3\log n)$.
+In Pak's convention~\cite[Definitions 2.2.1 and 2.2.7]{Pak}, for
+a random walk starting at identity with time-$t$ law $\mu_t$,
+separation and total separation are
+\[
+ \operatorname{sep}(t)=\max_{g\in S_n}\bigl(1-n!\mu_t(g)\bigr),
+ \qquad s_{\rm tot}=1+\sum_{t=1}^\infty\operatorname{sep}(t).
+\]
+For $n>1$, the initial contribution is $\operatorname{sep}(0)=1$.
+For $n=2d+1$, identify positions with the cyclic group
+$\mathbb Z/n\mathbb Z$ and put
+\[
+ \rho(x)=x+1,\qquad \tau=(0,d),\qquad
+ S^{(n)}=\{\mathrm{id},\rho,\rho^{-1},\tau\}.
+\]
+All four moves receive probability $1/4$.
+
+\begin{theorem}\label{main}
+For sufficiently large odd $n$, the walk with generating set $S^{(n)}$
+is irreducible, aperiodic and reversible, and its quarter-total-variation
+mixing time is $\Omega(n^4)$. In particular,
+$s_{\rm tot}=\Omega(n^4)$.
+\end{theorem}
+\begin{corollary}
+Diaconis's conjecture as formulated in Pak's Conjecture 2.7.8 is false.
+\end{corollary}
+For even $n$ one can specify any four distinct generating moves, for
+example the same long cycle and inverse together with identity and an
+adjacent transposition when $n\ge4$; the odd subsequence alone contradicts
+a bound valid for every sufficiently large $n$.
+
+\section{A slowly varying two-card phase}
+The conjugates $\rho^j\tau\rho^{-j}$ supply the edge transpositions
+$(j,j+d)$. Since $\gcd(d,2d+1)=1$, these edges connect the cyclic
+vertex set. Edge transpositions of a connected graph generate the full
+symmetric group: a transposition of any two vertices can be written as
+a product of edge transpositions along a path. Thus $S^{(n)}$ generates
+$S_n$. Its four moves are distinct for $n\ge3$, inverse-closed,
+and contain identity, proving the stated Markov-chain properties.
+
+Put $s=d(d+1)$ and $L=ns$. On integer representatives $0\le x\le n$,
+define a correction
+\[
+ a(x)=\begin{cases}
+ -(d+1)x,&0\le x\le d,\\
+ -d(n-x),&d\le x\le n.
+ \end{cases}
+\]
+The two expressions agree at $d$, and $a(0)=a(n)=0$.
+Define the integer phase $t(x)=-2sx+a(x)$ modulo $L$. Because
+$t(d)=-2sd-s=-L=t(0)-L$, the transposition $\tau$ preserves the
+phase of each position. Also $t(n)=-2L$, which agrees with $t(0)$
+modulo $L$, so the phase increments across a cyclic rotation are
+represented by $-2s-(d+1)$ or $-2s+d$, including the wraparound.
+Consequently simultaneous rotation of two positions changes their
+phase difference, modulo $L$, by a displacement of absolute value
+at most $n$. The same holds for the inverse rotation.
+
+For integer $z$, let
+\[
+ D_L(z)=\min\{r,L-r\},\qquad r\in\{0,\ldots,L-1\},\quad r\equiv z\pmod L.
+\]
+It is the distance from $z$ to $L\mathbb Z$, hence periodic and
+one-Lipschitz. If $x,y$ denote the positions of two fixed distinct cards
+in permutation $\sigma$, define
+\[
+ F(\sigma)=L^{-1} D_L(t(x)-t(y)).
+\]
+Then $0\le F\le1/2$. The identity and $\tau$ do not change it; each
+of $\rho$ and $\rho^{-1}$ changes it by at most $n/L=1/s$.
+
+\section{Variance and the quartic obstruction}
+The uncorrected observable
+$F_0(\sigma)=L^{-1}D_L(-2s(x-y))$ satisfies
+$|F-F_0|\le s/L=1/n$ since $a$ takes values in $[-s,0]$.
+Under a uniform permutation, $(x,y)$ is a uniform ordered distinct
+pair, so $x-y$ is uniform over the nonzero cyclic residues. As $n$ is
+odd, multiplication by $-2$ permutes these residues. Thus $F_0$ has
+the law of the distance to zero of a uniform nonzero $n$-grid point
+on the unit circle. Its first and second moments tend respectively
+to $1/4$ and $1/12$ by Riemann sums. Its variance tends to $1/48$;
+the uniform $1/n$ error implies $\operatorname{Var}_\pi F$ also
+tends to $1/48$, where $\pi$ is uniform stationarity.
+
+Let $P$ denote the discrete-time transition operator. The reversible
+Dirichlet form under stationarity is
+\[
+ \mathcal E(F,F)=\frac12\mathbb E_\pi[(F(X_1)-F(X_0))^2]
+ \le\frac1{4s^2}.
+\]
+Only the two rotations can contribute. The reversible variational
+principle gives, for the spectral gap $\gamma=1-\lambda_2$,
+\[
+ \gamma\le\frac{\mathcal E(F,F)}{\operatorname{Var}_\pi F}
+ \le Cn^{-4}
+\]
+for an absolute constant $C$ and sufficiently large odd $n$.
+For a real eigenfunction of $\lambda_2$, normalized to supremum
+absolute value one, its stationary mean is zero, and from a maximizing
+initial state its time-$t$ expectation has absolute value $\lambda_2^t$.
+Since the absolute expectation difference of a function bounded by
+one is at most twice total variation, the worst-case distance is at
+least $\lambda_2^t/2$. Translation invariance makes it identical
+from every starting permutation. For $0\le t\le c n^4$ with
+small enough absolute $c>0$, Bernoulli's inequality gives
+$\lambda_2^t\ge1-t\gamma\ge3/4$, so the total-variation distance
+exceeds $1/4$. Separation dominates total variation, and summing
+these terms proves Theorem~\ref{main} and the corollary.
+
+\section{An exact finite-sum certificate}
+We give the finite quantitative argument corresponding to the formal
+source. For integers $k\ge4$, take $n=8k+1$, $d=4k$, with $s,L$
+as before. On the set of ordered distinct pairs, of cardinality
+$M=n(n-1)$, use the unnormalized observable $U=D_L(t(x)-t(y))$.
+For any real $m$, put $f=U-m$ and use the unnormalized counting
+inner product and norm.
+
+The two residue families $\{1,\ldots,k\}$ and
+$\{3k,\ldots,4k-1\}$ for $-2(x-y)\bmod n$ each contain exactly
+$nk$ ordered pairs. On the first family the uncorrected distance
+is at most $sk$ and on the second it is at least $3sk$; the correction
+changes each distance by at most $s$. Their actual observable
+ranges are therefore separated by at least $2s(k-1)$. Pair the
+families bijectively and use
+$(A-m)^2+(B-m)^2\ge(A-B)^2/2$. This gives the conservative bound
+\[
+ \|f\|^2\ge nk s^2(k-1)^2\ge M(sk)^2/36,
+\]
+using $M\le9nk$ and $k-1\ge k/2$.
+Let $P_2$ be the four-move average on ordered pairs. It is
+self-adjoint and contractive. Its unnormalized energy is
+$E(f)=\langle f,(I-P_2)f\rangle\le Mn^2/4$ by the
+unnormalized phase increment bound.
+
+Writing $g=P_2^j f$, the identity
+$\|g\|^2-\|P_2g\|^2=2E(g)-\|(I-P_2)g\|^2$ and the
+inequality $E(P_2g)\le E(g)$ imply
+\[
+ \|f\|^2-\|P_2^t f\|^2\le2t E(f).
+\]
+For the energy inequality, subtract the two expressions and use
+$\langle (I-P_2)g,(I+P_2)(I-P_2)g\rangle\ge0$ by
+self-adjoint contraction. Thus for integer $0\le t\le s^2/4096$,
+\[
+ \|P_2^t f\|^2\ge M(sk)^2
+ \left(\frac1{36}-\frac{81}{8192}\right)>M(sk)^2/256,
+\]
+using $n\le9k$. For some pair $p$, consequently
+$|(P_2^tf)(p)|>sk/16$.
+
+Choose $m$ as the uniform mean of the lifted observable on $S_n$.
+The ordered pair walk is the projection of the permutation walk:
+applying a move to all card positions acts on the pair by the same
+move. Every ordered pair of distinct positions is realized by some
+permutation. Since $0\le U\le ns/2$, the absolute expectation
+difference of this observable under two permutation laws is at most
+$ns$ times their total-variation distance. It follows that the
+actual walk has distance greater than $k/(16n)\ge1/144$ at every
+integer time $t\le s^2/4096$, including from identity by group
+translation. Separation at these times is at least the same.
+
+Now put $k=16l$ for positive integers $l$, so $n=128l+1$ and
+$s\ge64l^2$. For all integers $0\le t<l^4$ the separation
+exceeds $1/144$, and hence
+\[
+ s_{\rm tot}\ge \sum_{t=0}^{l^4-1}\operatorname{sep}(t)
+ \ge l^4/144 .
+\]
+Since $l^4/((128l+1)^3\log(128l+1))\to\infty$, the exact
+historical cubic-log assertion is contradicted even on this explicit
+subfamily. The formal argument uses $l=m^2$ and the elementary
+logarithmic bound $\log(128m^2+1)\le24m$ for $m\ge1$ to establish
+the unbounded ratio directly, without spectral theory.
+
+\newpage
+\section{Formal certificate and literature}
+The accompanying original source package contains twelve Lean modules
+and pinned replay instructions for Lean 4.19.0, Mathlib commit
+\texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}.
+The principal declarations are:\par\smallskip
+\noindent\texttt{SlowCycle.diaconis\_1997\_false}\\
+\texttt{SlowCycle.quartic\_separation\_sum}\\
+\texttt{SlowCycle.generates\_symmetric}\\
+\texttt{SlowCycle.four\_distinct\_generators}.\par\smallskip
+The first endpoint rules out a positive constant bounding the finite
+separation sums for every $l$, under precisely the nonnegative
+pointwise separation upper-envelope conditions of the actual walk.
+The source also proves its actual total-variation lower bound $>1/144$.
+The supplied two trust-zero source-replay reports record successful
+completion of all twelve modules with standard axioms only; the
+source checksums and recorded results have been independently checked.
+The pinned toolchain was not available for a fresh replay during this
+packaging audit. The separate quarter-total-variation bound in Section
+3 is a written spectral proof, not an endpoint asserted to be
+formalized in this package.
+
+Diaconis--Saloff-Coste~\cite{DSC} analyze the corresponding shuffle
+with the adjacent transposition $(1,2)$, which is not the distant
+transposition studied here. Wilson~\cite{Wilson} treats the Rudvalis
+shuffle and its adjacent-swap variants. In the 2026 Stanford course
+notes~\cite[Remark 67, Problem 75]{Lin}, the worst-case cubic-log
+mixing claim and cutoff are distinct issues, and the arbitrary
+transposition-position walk is asked about separately. This paper
+refutes the stated worst-case bound and the historical total
+separation conjecture; it neither refutes cutoff nor determines
+the full asymptotic for arbitrary transposition position. Targeted
+prior-work searches did not locate a matching quartic construction;
+historical priority is not asserted.
+
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{Pak} I. Pak, \emph{Random Walks on Groups: Strong Uniform Time Approach},
+Ph.D. thesis, Harvard University, 1997, Conjecture 2.7.8 and Definitions
+2.2.1, 2.2.7. \url{https://www.math.ucla.edu/~pak/papers/time57.pdf}.
+\bibitem{DSC} P. Diaconis and L. Saloff-Coste, Comparison techniques for
+random walk on finite groups, \emph{Ann. Probab.} 21 (1993), 2131--2156.
+\url{https://pi.math.cornell.edu/~lsc/papers/comp-fg.pdf}.
+\bibitem{Wilson} D. B. Wilson, Mixing time of the Rudvalis shuffle,
+\emph{Electron. Commun. Probab.} 8 (2003), 77--85.
+\url{https://arxiv.org/abs/math/0210469}.
+\bibitem{Lin} P. Diaconis, \emph{Stanford Math 235}, Spring 2026,
+course notes by A. Lin, Remark 67 (p.~41), Problem 75 (p.~45).
+\url{https://web.stanford.edu/~lindrew/math235-2.pdf}.
+\end{thebibliography}
+\end{document}

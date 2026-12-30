@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={All higher area moments from marked loop-erased paths},
+pdfsubject={Kenyon research questions, no. 82}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{All higher area moments\\from marked loop-erased paths}\\[0.4em]
+\large Kenyon research questions, no. 82}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We express every constant $C_k$ of the square-grid unicycle theorem as a Green integral with $k-2$ additional marks. A finite recursive continuum construction gives the integrand. We also obtain an explicit approximation to the area-biased distribution from its moments.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Higher-moment constants in Theorem 8~\cite{QuestionSource}.
+
+The two initial marks absorb exactly the square of the enclosed area. The remaining marks are sampled with replacement and require one successive harmonic hitting probability each. The factor eight comes from the tree-to-unicycle normalization in \cite{S82}. This computes the constants by integrals and does not assume a formula for the unknown limiting loop shape.
+
+Use the positive Dirichlet Green kernel $g_D$ of $-\Delta$, with singularity $-(2\pi)^{-1}\log|u-v|$. Integration is by ordinary area, with no normalization by $|D|$. The inputs are \href{https://arxiv.org/pdf/1203.4858}{Kassel, Kenyon and Wu, Theorems 3, 6 and 8}, \href{https://arxiv.org/pdf/1211.6974}{Kassel and Kenyon, Sections 4 and 6} and \href{https://arxiv.org/pdf/0809.2230}{Zhan, Sections 1, 6.1 and 6.5}. Here LERW means loop-erased random walk or its indicated continuum law.
+
+\section{The unit disk}
+
+For $u\ne v$ sample a continuous interior LERW $\gamma:u\to v$ in the disk $D$. Given its image, let $b_D(x,\gamma)$ be the harmonic function on $D\setminus\gamma$ with values 1 on the slit and 0 on the circle. Equivalently it is the probability that Brownian motion from $x$ hits $\gamma$ before the outer boundary. Extend by 1 on the slit. Then the requested function for the area-squared law is
+\[\mathfit{P(x)=\frac{8}{\pi}\int_{D^2}
+ \frac{1}{2\pi}\log\left|\frac{1-u\bar v}{u-v}\right|
+ \mathbb E_{u\to v}\big[b_D(x,\gamma)\big]\,du\,dv .}\]
+
+This involves one path between two ordinary points and one Dirichlet problem. The path is specified without the unknown loop law by the whole-plane Loewner equation with Brownian variance 2 and the Green-function drift in Zhan (1.1)--(1.2). The formula is rotation invariant, extends by zero on the boundary, and is continuous by dominated convergence. The normalization is $\int_D g_D(u,v)\,dv=(1-|u|^2)/4$ by solving the Poisson equation. Its integral in $u$ is $\pi/8$.
+
+The flat convention matters. The curvature of the literal Levi-Civita connection of the Euclidean disk vanishes. We use the unit area flux that gives the $A^2$ weights of the area application following Conjecture 21. For bounded signed flux density $k$ put $k(u)k(v)$ inside the integral and replace $\pi/8$ by $\int_{D^2}k(u)g_D(u,v)k(v)\,du\,dv$ when positive, assuming convergence of the corresponding law.
+
+\section{All higher moments on the square}
+
+Write $Q=(0,1)^2$. For $k=2+r$ define $H_0=1$. To compute $H_r(u,v,z_1,\ldots,z_r)$, start with the same interior LERW in $Q$, calling its image $K$. For each successive $z_j$ do the following.
+
+\medskip\noindent\textbf{1.}\quad Multiply the weight by $b_Q(z_j,K)$.
+\medskip\noindent\textbf{2.}\quad If there are marks left, sample the continuous LERW in $Q\setminus K$ from $z_j$ targeted at the \textbf{whole inner boundary component}. Add its image to $K$.
+
+Take the expectation of the product. On a branch the drift uses harmonic measure of the entire inner component in place of the point Green function. Each tree formed is compact inside $Q$ and is a finite union of simple arcs meeting at their attachment points. Starting points on the tree can be skipped. For the integrated marks this occurs with probability zero by local absolute continuity to SLE$_{2}$. Then
+\[\mathfit{\boxed{C_{2+r}=8\int_{Q^{2+r}}g_Q(u,v)\,H_r(u,v,z_1,\ldots,z_r)\,du\,dv\,dz_1\cdots dz_r.}}\]
+
+This is an integral representation by independent Brownian driving functions and ordinary Dirichlet problems for every order. It removes the unknown area moment from the earlier expression. An elementary closed form for the higher integrals is not asserted.
+
+One bounded sampling representation uses $u$ uniform in $Q$, a uniform angle, and radius $2\sqrt{UV}$ for independent uniform $(0,1)$ variables $U,V$. The resulting proposal density for $v$ is $q_u(v)=(2\pi)^{-1}\log(2/|v-u|)$ on the radius-2 disk. Return zero outside $Q$. Inside, multiply the random product above by $8g_Q(u,v)/q_u(v)$. Domain monotonicity bounds the output in $[0,8]$. For $M$ independent exact trials the variance of the mean is at most $16/M$. This bound covers sampling error only. Numerical errors when approximating the SDE or Dirichlet problem require separate control.
+
+For $r=0$ the normalized sine eigenfunctions give
+\[\mathfit{C_2=\frac{512}{\pi^6}
+\sum_{m,n\ {\rm odd},\,m,n>0}\frac1{m^2 n^2(m^2+n^2)}
+\in (0.281154029907,0.281154029918).}\]
+
+The tail beyond the square of side $N$ is at most $4/(3N^3)$ before the prefactor, since $\sum_{n\ge1}1/n^2<2$. moments82.py uses directed integer rounding and the alternating Machin formula for $\pi$. As separate checks it sums the discrete Green eigenvalues with their projection weights and compares exact two-forest enumeration with recursive simple-path counts on grids of up to nine cells. All enclosure counts and moments through order six agree, including the 175,264 two-forests on the largest grid.
+
+\section{Finite proof}
+
+Use the dual with the exterior wired. For each connected spanning unicycle $w$ let $I_{wi}$ indicate enclosure of face $i$ and $p_w=1/\tau$ with $\tau$ the tree count. By duality $I$ describes the floating component of a two-forest. Its Green kernel is $G_{ij}=\sum_w p_w I_{wi}I_{wj}$. For any statistic $f$ and weights $a_i$, expand
+\[\mathfit{\sum_w p_w (\sum_i a_i I_{wi})^2 f(w)
+=\sum_{i,j}a_i a_j G_{ij}\mathbb E[f\mid i,j\text{ floating}].}\]
+
+Wire $j$ to the exterior and retain which of these two roots each path reached. Wilson's algorithm, as used in the proof of KKW Theorem 3, first runs from $i$ conditioned to hit $j$ before exiting. The resulting branch is exactly the interior LERW. Conditional on this branch, run the next walk to the branch or exterior. Success has probability equal to the discrete harmonic measure of the branch. Its conditional loop erasure enlarges the tree. Repeat until no marks remain. Loops in a branch disappear before the next walk starts.
+
+For the disk take $f=I_{\cdot x}$ and divide by the same expression at $f=1$. For the square take $a_i=1/n^2$ and $f=(A/n^2)^r$. Expanding the latter over ordered marks \textbf{with replacement} gives the recursion above, including all diagonal terms at finite mesh. For $\lambda$ unicycles the normalization is
+\[\mathfit{\frac{\mathbb E_{\rm unif}A^{r+2}}{n^{2r+2}}
+=\frac{\sum_w p_w(A/n^2)^{r+2}}{\lambda/(\tau n^2)}.}\]
+
+The denominator tends to $1/8$ by the square-lattice tree and two-forest ratio in KKW. Equivalently use the square-lattice unicycle constant of \href{https://arxiv.org/abs/1106.2226}{Levine and Peres}. Counting $n-1$ cells across an $n$-vertex grid has the same leading scale.
+
+\section{Passage to the limit}
+
+Realize the sums as integrals of step functions, extended by zero outside retained cells. For the first pair one can use cells for $u$ and for the displacement $v-u$, taking $i$ nearest $u$ and $j-i$ nearest $v-u$. Every pair box still has volume $n^{-4}$. Integrate on a fixed containing box. This choice keeps the starting point at the origin after translation and uses the nearest target required by Zhan Theorem 6.1.
+
+For distinct interior $u,v$, translating by the moving start perturbs the domain by $O(1/n)$. Put a common smaller translated grid disk or square inside both domains, with a larger one containing both, at boundary offsets $O(1/n)$. The raw mass of walks to the target before exit is $G(i,j)/G(j,j)$. By the potential kernel estimate and off-diagonal Green convergence these masses in the smaller and larger domains have ratio tending to one. Indeed $G(j,j)=(2\pi)^{-1}\log n+O(1)$ and both off-diagonal kernels tend to the same positive value. The conditioned walks therefore agree in total variation up to $o(1)$ by restricting to the common smaller domain. Erasure preserves the bound. This justifies using the fixed-domain interior theorem on the initial branch.
+
+For later branches use the whole-side extension in Zhan Section 6.5. Here are details about moving targets. Couple converging trees $K_n\to K$ in Hausdorff distance and translate the next start to zero. Compare the ordinary stopped walk in the moving slit domain with the same lattice walk stopped when crossing the fixed continuum tree or outer boundary. The two stopping sets are within $o(1)$, each component has positive diameter and the components are positively separated. Once either walk stops, the other is within $o(1)$ of the corresponding component. The planar \href{https://www.math.uchicago.edu/~lawler/srwbook.pdf}{Beurling estimate} implies it hits that component before going distance $r$ with probability tending to one for every fixed small $r$. For the continuum slit on a grid, use the lattice edges crossed by the connected slit. A walk crossing the slit stops, so the same annulus estimate follows by forcing a surrounding walk circuit at each scale.
+
+The short terminal addition cannot typically erase a large previous excursion. From the first entrance to the $3r$ neighborhood of either component, both walks stay within distance $R$ of that entrance until stopped except with probability tending to zero as $r/R\to0$. The extra tail stays within $2r$ of the component, so cannot meet vertices visited before that entrance. Prefix erasures caused by the common walk before the first stop are identical. Thus the two erased traces differ only inside the $R$ neighborhood on this event. Take $n\to\infty$, then $r\downarrow0$, then $R\downarrow0$. The exit labels agree with high probability and the inner exit probability converges to harmonic measure by the invariance principle with the same stopping estimate. Conditioning on success is valid for each fixed nondegenerate configuration since this probability is positive. Iteration uses the conditional kernels in this argument, or a Skorokhod coupling at each of finitely many stages. For the disk question only the first branch and harmonic measure are needed. A fixed $x$ on the limiting slit would give hitting probability tending to one by the same estimate.
+
+Finally the discrete potential kernel bound gives
+$0\le G_{ij}\le C(1+\log^+(1/|u-v|))$
+on pair boxes off the null diagonal, including boxes with $i=j$. This follows from subtracting the potential at $i-j$ from its mean at the exit displacement, and $|u-v|\le (|i-j|+2)/n$. The bound is integrable and all the conditional factors lie in $[0,1]$. Dominated convergence applies. Enclosure of a fixed interior point is a continuity event for the limiting disk loop by the local absolute continuity to SLE$_{2}$ in Kassel and Kenyon Section 4, point avoidance of SLE$_{2}$ and the no-collapse estimate. Winding is locally constant off the trace. A nearest cell center moving to $x$ gives the same event limit.
+
+\section{From finite moments to the area law}
+
+Let $X$ be the fraction of the unit square enclosed under the area-squared law. The higher moment identity gives $s_j=C_{j+2}/C_2=\mathbb E X^j$. Alternatively this moment law follows by compactness from the area-squared finite laws, since polynomials determine a probability measure on the unit interval. Set $(Ds)_j=s_j-s_{j+1}$. For $N\ge1$ form the discrete law on the mesh $k/N$ with masses
+\[
+b_k=\binom Nk(D^{N-k}s)_k,\qquad 0\le k\le N.
+\]
+Every mass is nonnegative and the total is one. This gives an explicit consistency check on the constants as well as a reconstruction using only $C_2,\ldots,C_{N+2}$.
+
+\textbf{Error bound.} Each difference inserts a factor $1-X$, so $b_k$ is the probability of $k$ successes in $N$ conditionally independent trials with parameter $X$. Couple the mesh point $Y$ to $X$ by these trials. Then $\mathbb E[(X-Y)^2\mid X]=X(1-X)/N\le1/(4N)$. The quadratic Wasserstein error is at most $1/(2\sqrt N)$. The same error bounds the discrepancy on any 1-Lipschitz test. This bound assumes exact constants. Alternating differences can amplify input errors. Lean checks the finite difference and binomial identities for finite laws and the conditional variance bound at every parameter.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{MarkedLoops.marked} and \texttt{MarkedLoops.constants} verify expansion and the limit implication. \texttt{AreaRecovery.mass} and \texttt{AreaRecovery.error} check the reconstruction. The walk convergence and moving-slit arguments are mathematical inputs detailed here.\par}
+
+The accompanying \texttt{Kenyon082.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KK} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974}{\emph{Random curves on surfaces induced from the Laplacian determinant}}.
+\bibitem{S82} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858}{\emph{Random two-component spanning forests}}.
+\bibitem{Z} D. Zhan, \emph{Continuous LERW started from interior points}, \href{https://arxiv.org/abs/0809.2230}{arXiv:0809.2230}.
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v2\#page=9}{Random two-component spanning forests, Closing questions, item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

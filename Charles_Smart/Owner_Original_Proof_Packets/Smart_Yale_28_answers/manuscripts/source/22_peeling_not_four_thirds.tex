@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\newcommand{\eps}{\varepsilon}\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{A finite criterion for the speed of convex hull peeling\\ in the plane, and the value $4/3$}
+\author{}
+\date{Draft of 26 December 2026. Not for circulation.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Calder and Smart proved that the number of convex layers of a random point set has a deterministic limit shape, with a constant $\alpha$ that is not known. In the plane, simulations suggested $\alpha=\frac43$. We prove rules that turn a statement about one finite random experiment into a lower bound for $1/\alpha$, with all constants explicit. With the data of a computer simulation they give $\alpha<1.33146$, and so $\alpha\neq\frac43$, with an error probability of at most $10^{-6}$. This is a rigorous confidence statement and not a proof in the usual sense. We also prove, without simulation, that the rules determine $\alpha$ with any accuracy by a finite computation, which is however not practical. We do not know a closed formula for $\alpha$. Our best numerical value is $1.32595$.
+\end{abstract}
+\noindent\emph{Note on methods.} This draft was prepared with substantial help from AI systems. It has not been refereed.
+
+\section{Results}
+Let $q(x)=\frac12x^2$, and let $\Pi$ be a Poisson process of intensity $1$ in $\R^2$. We peel the points above $q$: let $h_0=q$, and let $h_j$ be the lower boundary of the convex hull of the points of $\Pi$ that lie strictly above $h_{j-1}$. In \cite{CS} the number of layers below the point $(0,r)$ is denoted by $s_X(re_2)$. So $s_X(re_2)=\max\{j:h_j(0)<r\}$. By \cite[Theorem 2.12]{CS} it is $\alpha r(1+o(1))$ in probability, with the same constant $\alpha=\alpha_2$ as in the limit shape theorem \cite[Theorem 1.2]{CS}. Equivalently,
+\begin{equation}\label{speed}
+h_j(0)/j\to 1/\alpha\quad\text{in probability}\qquad(j\to\infty).
+\end{equation}
+Calder and Smart ask for the value of $\alpha$, and note that simulations suggest $\alpha=\frac43$ in the plane \cite[Problem 1.4]{CS}.
+
+For $0\le\eps<1$ and a function $f$ let
+\[
+m_\eps(f)=\inf_{x\in\R}\bigl(f(x)-(1-\eps)q(x)\bigr).
+\]
+We have $h_j\ge q$, so $m_\eps(h_j)\ge0$. For $\theta>0$ and $\psi\ge0$ we write
+\[
+\mathcal C(J,\eps,\theta,\psi):\qquad \E\exp(-\theta\,m_\eps(h_J))\le e^{-\theta\psi}.
+\]
+Section \ref{rules} contains four rules. They derive new statements of this kind from old ones, without unknown constants. The last rule gives a lower bound for $1/\alpha$ from a single statement $\mathcal C(J,\eps,\theta,\psi)$. The quantity $\psi/J$ can be made as close to $1/\alpha$ as we like in practice, and the loss is explicit. So the question whether $1/\alpha>\frac34$ is reduced to the estimate of the expectation of a bounded function of a finite random experiment. We estimate this expectation by simulation, with a rigorous bound for the statistical error, as Balister, Bollob\'as and Walters \cite{BBW} and Riordan and Walters \cite{RW} did for percolation thresholds.
+
+\begin{theorem}[computer experiment with rigorous error probability]\label{main}
+In the plane $1/\alpha>0.75106$, and so $\alpha<1.33146<\frac43$. The probability that the simulation leads to a false statement of this kind is at most $10^{-6}$.
+\end{theorem}
+The precise meaning of the second sentence is explained in the remark at the end.
+
+In Section \ref{sharp} we show that the rules lose nothing in the limit: they give lower bounds that converge to $1/\alpha$. Together with simple upper bounds this determines $\alpha$ with any accuracy by a finite computation (Theorem \ref{comp}). This part has a proof in the usual sense, but the computation is not practical.
+
+\section{Four rules}\label{rules}
+For a convex function $f$ let $T_\Pi f$ be the lower boundary of the convex hull of the points of $\Pi$ strictly above $f$. So $h_j=T_\Pi^jq$. We use the following facts.
+\begin{enumerate}
+\item[(a)] \emph{Monotonicity.} If $f\le g$, then $T_\Pi^jf\le T_\Pi^jg$, since more points are above $f$. If points are added to $\Pi$, then $T_\Pi^jf$ does not increase. Both follow by induction on $j$.
+\item[(b)] \emph{Symmetries.} For $z\in\R$ the map $(x,y)\mapsto(x-z,\,y-zx+\frac12z^2)$ is affine, preserves area, vertical lines and their orientation, and maps the graph of $q$ to itself. So the random function $x\mapsto h_j(x+z)-zx-\frac12z^2$ has the same law as $h_j$.
+\item[(c)] \emph{Scaling.} Let $0<\lambda\le1$. The map $(x,y)\mapsto(\lambda^{-1/3}x,\lambda^{1/3}y)$ preserves area and maps $q$ to $\lambda q$. So $T_\Pi^j(\lambda q)$ has the same law as $x\mapsto\lambda^{1/3}h_j(\lambda^{1/3}x)$.
+\item[(d)] \emph{Markov property.} Given $h_1,\dots,h_j$, the points of $\Pi$ strictly above $h_j$ are a Poisson process of intensity $1$ in this region.
+\end{enumerate}
+
+\begin{proposition}[Rule 1: time]\label{time}
+Let $\lambda=1-\eps$. If $\mathcal C(J,\eps,\theta,\psi)$ is true, then for $k\ge1$ also
+\[
+\mathcal C\Bigl(kJ,\ 1-\lambda^k,\ \theta,\ \psi\sum_{i=0}^{k-1}\lambda^{i/3}\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $M_j(\lambda)=m_{1-\lambda}(h_j)=\inf(h_j-\lambda q)$. We show that for $j,k\ge1$ and $\lambda,\lambda'\in(0,1]$ there are independent random variables $A$, $B$ with the laws of $M_j(\lambda)$ and $M_k(\lambda')$ such that $A+\lambda^{1/3}B$ is stochastically smaller than $M_{j+k}(\lambda\lambda')$. Let $A=M_j(\lambda)$, so $f:=\lambda q+A\le h_j$. We replace the points of $\Pi$ on and below $h_j$ by the points of an independent Poisson process there. By (d) the new process $\Pi'$ is a Poisson process that is independent of $h_j$. The points above $h_j$ are the same, so by (a)
+\[
+h_{j+k}=T_{\Pi'}^kh_j\ge T_{\Pi'}^kf=A+H,
+\]
+where $H$ is independent of $A$ and has the law of $T^k_\Pi(\lambda q)$, because $\Pi'$ shifted by $(0,-A)$ is again a Poisson process that is independent of $A$. By (c), with $x=\lambda^{-1/3}u$,
+\[
+\inf_x\bigl(H(x)-\lambda\lambda'q(x)\bigr)\ \text{ has the law of }\ \inf_u\bigl(\lambda^{1/3}h_k(u)-\lambda^{1/3}\lambda'q(u)\bigr)=\lambda^{1/3}M_k(\lambda').
+\]
+This proves the claim. By induction $M_{kJ}(\lambda^k)$ is stochastically larger than $\sum_{i<k}\lambda^{i/3}X_i$ with independent copies $X_i$ of $M_J(\lambda)$. For $0<c\le1$ we have $\E e^{-\theta cX}\le(\E e^{-\theta X})^c\le e^{-\theta c\psi}$ by Jensen's inequality. The product over $i$ gives the result.
+\end{proof}
+
+\begin{proposition}[Rule 2: curvature]\label{curv}
+If $\mathcal C(J,\eps,\theta,\psi)$ is true and $0<\eps'<\eps$, then $\mathcal C(J,\eps',\theta,\psi')$ is true for every $\Delta>0$ with
+\[
+\psi'=\psi-\frac{\eps\Delta^2}8-\frac1\theta\log\Bigl(2+\frac1\Delta\sqrt{\frac{2\pi}{\theta\eps'}}\Bigr).
+\]
+If $\eps'\ge\eps$, then $\mathcal C(J,\eps',\theta,\psi)$ is true.
+\end{proposition}
+\begin{proof}
+The last statement is clear, since $m_{\eps}(f)$ is non-decreasing in $\eps$. Let $r=h_J-q$ and $m^z=\inf_x(r(x)+\frac\eps2(x-z)^2)$. By (b) all $m^z$ have the law of $m_\eps(h_J)$. For $x\in I_i:=[(i-\frac12)\Delta,(i+\frac12)\Delta]$, $i\in\mathbb Z$, we have $r(x)\ge m^{i\Delta}-\frac{\eps\Delta^2}8$. Let $d_i$ be the distance of $0$ and $I_i$, so $d_0=0$ and $d_i=(\abs i-\frac12)\Delta$ for $i\ne0$. Then
+\[
+m_{\eps'}(h_J)=\inf_x\bigl(r(x)+\tfrac{\eps'}2x^2\bigr)\ge\inf_i\bigl(m^{i\Delta}+\tfrac{\eps'}2d_i^2\bigr)-\tfrac{\eps\Delta^2}8 .
+\]
+So $\E e^{-\theta m_{\eps'}(h_J)}\le e^{\theta\eps\Delta^2/8}e^{-\theta\psi}\sum_ig(d_i/\Delta)$ with $g(t)=\exp(-\frac{\theta\eps'\Delta^2}2t^2)$. Since $g$ is decreasing on $[0,\infty)$ with $g\le1$, we have $g(\frac12)\le\frac12+\int_0^{1/2}g$ and $\sum_{l\ge1}g(l+\frac12)\le\int_{1/2}^\infty g$. Hence $\sum_ig(d_i/\Delta)\le1+2\bigl(\frac12+\int_0^\infty g\bigr)=2+\frac1\Delta\sqrt{\frac{2\pi}{\theta\eps'}}$.
+\end{proof}
+
+\begin{proposition}[Rule 3: simulation]\label{sim}
+Let $R>0$, and let $X\ge0$ be a random variable that is defined on the same probability space as $\Pi$ such that $X\le\inf_{\abs x\le R}(h_J(x)-q(x)+\frac\eps2x^2)$. Suppose that $\mathcal C(J,\eps_s,\theta_s,\psi_s)$ is true with $\eps_s\le\eps$ and $\theta_s\ge\theta$. Let $a\ge0$ and
+\[
+\hat X=\max\Bigl\{a,\ \min\bigl\{X,\ a+\tfrac12(\eps-\eps_s)R^2\bigr\}\Bigr\}.
+\]
+Then
+\[
+\E e^{-\theta m_\eps(h_J)}\le\E e^{-\theta\hat X}+e^{-\theta_s\psi_s+(\theta_s-\theta)a} .
+\]
+Without any assumption, $\E e^{-\theta m_\eps(h_J)}\le\E\exp(-\theta\min\{X,\frac12\eps R^2\})$.
+\end{proposition}
+\begin{proof}
+Let $m=m_\eps(h_J)$, $m_s=m_{\eps_s}(h_J)\le m$ and $r=h_J-q$. For $\abs x>R$ we have $r(x)+\frac\eps2x^2\ge m_s+\frac12(\eps-\eps_s)R^2$. So if $m_s\ge a$, then $m\ge\hat X$. If $m_s<a$, then
+$e^{-\theta m}\le e^{-\theta m_s}=e^{-\theta_sm_s+(\theta_s-\theta)m_s}\le e^{-\theta_sm_s+(\theta_s-\theta)a}$. We take expectations. The last claim follows from $r\ge0$.
+\end{proof}
+
+\begin{proposition}[Rule 4: limit]\label{lim}
+Let $\mathcal C(J,\eps,\theta,\psi)$ be true, and let $k\ge2$ be an integer. Then
+\[
+\frac1\alpha\ \ge\ \frac\psi J\Bigl(1-\frac{k-1}6\cdot\frac{\eps}{1-\eps}\cdot\frac{4k}{4k-1}\Bigr)-\frac{1+\log(2+k\sqrt\pi)}{\theta J(k-1)} .
+\]
+\end{proposition}
+\begin{proof}
+Let $J_n=k^nJ$ and $\eps_n=(4k)^{-n}\eps$. We apply Rule 1 with $k$ and then Rule 2 with $\eps'=\eps_{n+1}$ and $\Delta^2=8/(\theta k\eps_n)$. This gives statements $\mathcal C(J_n,\eps_n,\theta,\psi_n)$ with $\psi_0=\psi$. The new value of $\eps$ after Rule 1 is $1-(1-\eps_n)^k\le k\eps_n$. So the second term in Rule 2 is at most $\frac1\theta$, and
+\[
+\frac1\Delta\sqrt{\frac{2\pi}{\theta\eps_{n+1}}}=\sqrt{\frac{\theta k\eps_n}8\cdot\frac{2\pi\cdot4k}{\theta\eps_n}}=k\sqrt\pi .
+\]
+Since $(1-\eps_n)^{i/3}\ge1-\frac i3\cdot\frac{\eps_n}{1-\eps_n}$, we get
+\[
+\frac{\psi_{n+1}}{J_{n+1}}\ge\frac{\psi_n}{J_n}\Bigl(1-\frac{k-1}6\cdot\frac{\eps_n}{1-\eps}\Bigr)-\frac{1+\log(2+k\sqrt\pi)}{\theta k^{n+1}J} .
+\]
+(If $\psi_n$ is negative for some $n$, the claim is trivial.) With $\prod(1-t_n)\ge1-\sum t_n$ and the sums of the geometric series, $b:=\liminf\psi_n/J_n$ is at least the right side of the claim. By Markov's inequality $\P(h_{J_n}(0)\le b'J_n)\le\P(m_{\eps_n}(h_{J_n})\le b'J_n)\le e^{\theta(b'J_n-\psi_n)}\to0$ for $b'<b$. By \eqref{speed}, $1/\alpha\ge b$.
+\end{proof}
+\section{The simulation}\label{simulation}
+\emph{A finite experiment.} Let $W>R$, and let $C_W$ be the union of the two arcs $\{(x,q(x)):\abs x\ge W\}$. Let $\hat h_0=q$, and let $\hat h_j$ be the lower boundary of the convex hull of $C_W$ and all points of $\Pi$ strictly above $\hat h_{j-1}$ with $\abs x<W$.
+
+\begin{lemma}\label{pins}
+We have $\hat h_j\le h_j$. For $\abs x\le W$ the function $\hat h_j$ is the lower convex hull of the two points $(\pm W,q(W))$ and the points of $\Pi$ strictly above $\hat h_{j-1}$ with $\abs x<W$.
+\end{lemma}
+\begin{proof}
+By induction, all points of $\Pi$ above $h_{j-1}$ with $\abs x<W$ are above $\hat h_{j-1}$, and the points of $\Pi$ above $q$ with $\abs x\ge W$ lie in the convex hull of $C_W$ almost surely. So the set in the definition of $\hat h_j$ has the larger convex hull. For the second claim, let $L$ be the lower convex hull of the points in the claim. All points are on or above $q$. So the last edge of $L$, from $(x,y)$ to $(W,q(W))$, has a slope of at most $\frac{q(W)-q(x)}{W-x}<W=q'(W)$. The same is true at $-W$. So $L$ together with $C_W$ is the graph of a convex function.
+\end{proof}
+
+Let $X=\min_{\abs x\le R}(\hat h_J(x)-q(x)+\frac\eps2x^2)$. It depends on finitely many points, and it satisfies the assumption of Proposition \ref{sim}. The function $\hat h_J-(1-\eps)q$ is concave between two neighbouring vertices of $\hat h_J$. So the minimum is attained at a vertex or at $\pm R$. In the files the values of $X$ are rounded down (to multiples of $0.01$ for $J=32$ and $J=320$).
+
+\medskip
+\emph{Statistical error.} We use the following simple bound. It remains valid if the number of samples depends on the data.
+\begin{lemma}\label{ville}
+Let $Z_1,Z_2,\dots$ be independent copies of a random variable $Z\in[0,1]$, and let $0<\delta<1$. With probability at least $1-\delta$ we have $\E Z\ge(\delta Z_1Z_2\cdots Z_n)^{1/n}$ for all $n\ge1$.
+\end{lemma}
+\begin{proof}
+We may assume $\E Z>0$. The products $\prod_{i\le n}Z_i/\E Z$ form a non-negative martingale with mean $1$. By Ville's inequality the probability that one of them is larger than $1/\delta$ is at most $\delta$.
+\end{proof}
+We apply it to $Z=1-e^{-\theta(\hat X-a)}$ and get an upper bound for $\E e^{-\theta\hat X}$.
+
+\medskip
+\emph{Three levels.} A sample with an extremely small $X$ would have a large influence on $\E e^{-\theta X}$ if $\theta J$ is large. We cannot exclude such samples by simulation alone. So we use Rule 3 with three values of $J$. The result for small $J$ gives, by Rules 1 and 2, the statement $\mathcal C(J,\eps_s,\theta_s,\psi_s)$ that controls these samples for the next $J$. The parameters are in Table \ref{t1}. We take $a=cJ$, $\eps_s=\frac\eps3$ and $\delta=\frac13\cdot10^{-6}$ on each level. On the first level $a=0$, and no assumption is needed. The samples of the third level come from two independent streams of random numbers, which we merge alternately. All parameters and the seeds were fixed before the simulation. They were chosen with the help of test runs with other seeds, which are not part of the data.
+\begin{table}[ht]\centering
+\begin{tabular}{rllrrllrll}
+\toprule
+$J$&$\eps$&$\theta$&$R$&$W$&$c$&samples&mean of $X/J$&$\psi_s/J$&$\psi/J$\\\midrule
+32 & $8.5\cdot10^{-3}$ & 0.55 & 76 & 89 & 0 & 14\,400\,000 & 0.6867 & -- & 0.6711\\
+320 & $3.3\cdot10^{-4}$ & 0.0945 & 801 & 829 & 0.545 & 50\,000 & 0.7375 & 0.6394 & 0.7340\\
+8000 & $1.08\cdot10^{-5}$ & 0.0041 & 9683 & 9797 & 0.715 & 2\,000 & 0.7524 & 0.7270 & 0.7518\\
+\bottomrule
+\end{tabular}
+\caption{Parameters and results. Here $\psi_s/J$ is the bound that comes from the level before, and $\psi/J$ is the result of Rule 3. Lower bounds are rounded down.}\label{t1}
+\end{table}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+With probability at least $1-10^{-6}$ the bound of Lemma \ref{ville} holds on all three levels. In this case all statements in Table \ref{t1} are true. The bounds $\psi_s$ come from Rule 1 with $k=10$ and $k=25$ steps, followed by Rule 2 with $\eps'=\eps_s$. On the levels $2$ and $3$ the second term in Proposition \ref{sim} is $1.8\cdot10^{-5}$ and $3.8\cdot10^{-4}$ times the first one. We apply Rules 1 and 2 with 265 steps to the last statement and with $\eps'=3\,\eps$, and then Rule 4 with $k=8$. The result is $1/\alpha\ge0.75106$.
+\end{proof}
+
+\section{The rules determine the constant}\label{sharp}
+The results of this section do not use any simulation. Let $e_j=\E h_j(0)$.
+\begin{theorem}\label{comp}
+\begin{enumerate}
+\item[(i)] For $0<\eps<1$ and $A\ge1$ we have $\lim_{J\to\infty}-\frac1A\log\E\exp\bigl(-\frac AJm_\eps(h_J)\bigr)=\frac1\alpha$. So the lower bounds in Proposition \ref{lim} come arbitrarily close to $1/\alpha$.
+\item[(ii)] We have $\frac1\alpha\le\frac{e_j}j$ for all $j\ge1$, and $\frac{e_j}j\to\frac1\alpha$.
+\item[(iii)] There is an algorithm that computes $\alpha$ with any given accuracy.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $v=1/\alpha$ and $f_J(z)=h_J(z\sqrt J)/J$. By (b) and \eqref{speed} we have $f_J(z)\to q(z)+v$ in probability for every $z$. The functions $f_J$ are convex, and so the convergence is uniform on compact sets, in probability. Let $B$ be so large that $\frac\eps2B^2\ge v$. For $\abs z\ge B$ we have $f_J(z)-(1-\eps)q(z)\ge\frac\eps2z^2\ge v$, since $h_J\ge q$. Hence $\frac1Jm_\eps(h_J)=\inf_z(f_J(z)-(1-\eps)q(z))$ has a lower limit of at least $v$ in probability. It is at most $f_J(0)\to v$. By bounded convergence $\E\exp(-\frac AJm_\eps(h_J))\to e^{-Av}$. Now we use Proposition \ref{lim} with $k=2$ and $\theta=A/J$. For $J\to\infty$ the bound tends to
+\[
+v\Bigl(1-\frac16\cdot\frac\eps{1-\eps}\cdot\frac87\Bigr)-\frac{1+\log(2+2\sqrt\pi)}A .
+\]
+This is close to $v$ if $\eps$ is small and $A$ is large.
+
+(ii) By \cite[Lemma 2.3]{CS} there is $c>0$ with $\P(h_j(0)\ge r)\le\P(s_X(re_2)\le j)\le e^{-cr}$ for $r\ge\max\{1,j/c\}$. So $e_j<\infty$, and the variables $h_j(0)/j$ are uniformly integrable. By \eqref{speed}, $e_j/j\to1/\alpha$. It remains to show $e_{j+k}\le e_j+e_k$, since then $\lim e_j/j=\inf e_j/j$.
+
+Let $\Pi_1,\Pi_2,\dots$ be independent Poisson processes of intensity $1$ in $\R\times(0,\infty)$. For a convex function $f$ let $S_if$ be the lower boundary of the convex hull of the points $(x,f(x)+s)$ with $(x,s)\in\Pi_i$. The map $(x,s)\mapsto(x,f(x)+s)$ preserves area. So by (d) the sequence $S_j\cdots S_1q$ has the law of $h_j$, and we may assume that they are equal. For fixed $\Pi_i$ the value $S_if(x)$ is the infimum of all sums $\sum_l\lambda_l(f(x_l)+s_l)$ with $(x_l,s_l)\in\Pi_i$, $\lambda_l\ge0$, $\sum\lambda_l=1$ and $\sum\lambda_lx_l=x$. Hence $F(f):=(S_{j+k}\cdots S_{j+1}f)(0)$ is an infimum of functions of the form $f\mapsto\sum_l\mu_lf(y_l)+b$ with finitely many terms, $\mu_l\ge0$ and $\sum\mu_l=1$. The function $h_j$ is independent of $\Pi_{j+1},\dots,\Pi_{j+k}$, and $\E h_j(x)=q(x)+e_j$ by (b). The expectation of an infimum is at most the infimum of the expectations. So for fixed $\Pi_{j+1},\dots,\Pi_{j+k}$ the expectation of $F(h_j)$ over $h_j$ is at most $F(q+e_j)=F(q)+e_j$. We take the expectation over these processes and get $e_{j+k}\le e_k+e_j$.
+
+(iii) We use the process $\hat h_j$ of Section \ref{simulation}. First we show that almost surely, for every $j$ and every $R$, we have $\hat h_j=h_j$ on $[-R,R]$ if $W$ is large. This is clear for $j=0$. Assume it for $j-1$. Since $h_j\ge q$, the function $h_j$ has vertices to the left of $-R$ and to the right of $R$. Let $\ell_1,\dots,\ell_n$ be the lines through the edges of $h_j$ that meet $[-R,R]\times\R$. There is $K>R$ such that all $\ell_i$ are below $q$ for $\abs x\ge K$, and such that these edges lie in $\abs x<K$. If $W>K$ is so large that $\hat h_{j-1}=h_{j-1}$ on $[-K,K]$, then all points in the definition of $\hat h_j$ are on or above all $\ell_i$: the points with $\abs x\le K$ belong to the definition of $h_j$, and the other points are on or above $q$. The end points of the edges are among these points. So $\hat h_j=h_j$ on $[-R,R]$.
+
+Let $X_{R,W}$ be the variable $X$ of Section \ref{simulation}. It follows that $\min\{X_{R,W},\frac12\eps R^2\}\to m_\eps(h_J)$ almost surely if first $W\to\infty$ and then $R\to\infty$, because $h_J-(1-\eps)q\ge\frac12\eps R^2$ for $\abs x\ge R$. So the upper bounds
+\[
+\E\exp\bigl(-\theta\min\{X_{R,W},\tfrac12\eps R^2\}\bigr)\ \ge\ \E e^{-\theta m_\eps(h_J)}
+\]
+in Proposition \ref{sim} converge to the right side. For given $J,R,W$ we generate only the points with $\abs x<W$ and $y<q(x)+D$. If the $J$ polygons computed from them stay below $q+D$, then they are the correct ones. Otherwise we use the bound $1$ for the exponential. This gives upper bounds that converge for $D\to\infty$. Each of them is a series of integrals over products of bounded sets, one for each number of points, with an explicit bound for the tail. The integrands are bounded, and they are continuous outside a set of measure zero that is given by finitely many polynomial equations. So the integrals can be computed with any accuracy by subdivision. By (i) we get lower bounds for $1/\alpha$ that converge to $1/\alpha$. 
+
+For upper bounds for $1/\alpha$ we use the layers $h'_j$ of the points with $\abs x<W$ alone, without the arcs $C_W$. We put $h'_j(0)=\infty$ if $0$ is not between two of the remaining points. By (a) we have $h'_j\ge h_j$, and the argument above shows that $h'_j(0)=h_j(0)$ if $W$ is large. Let $c$ be a rational number for which the bound in (ii) is true. For $T\ge\max\{1,j/c\}$
+\[
+e_j\le\E\min\{h'_j(0),T\}+\int_T^\infty e^{-cr}\,dr .
+\]
+The first term can be computed as before, and the right side tends to $e_j$ if first $W\to\infty$ and then $T\to\infty$. By (ii) we get upper bounds that converge to $1/\alpha$. We compute upper and lower bounds in turn until they are close enough.
+\end{proof}
+
+\section{Checks}
+The program \texttt{win3.c} generates the points in a band above the present polygon. The band is enlarged whenever the new polygon is not below its upper end. Heights are stored relative to $q$. The following checks were made.
+\begin{itemize}
+\item For 400 small clouds the points were written to a file, and an independent program computed the layers with exact rational arithmetic. All values of $X$ and $\hat h_J(0)$ agree.
+\item For $J=1$ we have $\P(m_\eps(h_1)>t)=\exp(-\frac43t\sqrt{2t/\eps})$. For $\eps=0.1$ the mean is $0.274534$. The simulation with $4\cdot10^6$ samples gives $0.274636\pm0.000093$, and a $\chi^2$ test with 100 cells gives $91.7$.
+\item An older program with a different method (fresh points in every step, periodic boundary) gives $1/\alpha\approx0.754178$ \cite{B}. The means of $\hat h_J(0)/J$ in our data are consistent with this value.
+\item The first samples of both streams on the third level were computed again, with identical results.
+\item A second program for the evaluation, written only from the formulas in this text and with exact rational data, gives the same conclusion.
+\item The recursion with the rules was evaluated with ball arithmetic \cite{F}. The parameters of the rules (numbers of steps, values of $\eps'$ and $\Delta$) were found by a search. Any choice gives a valid bound.
+\end{itemize}
+
+\begin{remark}
+(1) \emph{What is and what is not proved.} The rules and the two lemmas are theorems. The numerical result has the form of a confidence statement: if the inequality $1/\alpha>\frac34$ were false, then data as good as ours would have a probability of at most $10^{-6}$. It also relies on the pseudo-random numbers (generator xoshiro256**), on the program, and on double precision arithmetic in the comparison of slopes. It is not a proof in the usual sense, but the probability of a statistical error is bounded.
+
+(2) \emph{The exact value.} Simulations give $\alpha=1.32595$ with an error of about $2\cdot10^{-5}$ \cite{B}. We do not know a closed formula.
+
+(3) \emph{No simulation.} Theorem \ref{comp} does not use a simulation. In principle the algorithm would also turn $\alpha<\frac43$ into a proof in the usual sense. But the integrals have thousands of variables, so this is not practical.
+
+(4) \emph{Higher dimensions.} The same rules work for the paraboloid in $\R^d$, with $\lambda^{(d-1)/(d+1)}$ instead of $\lambda^{1/3}$ and cubes instead of intervals in Rule 2.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BBW} P. Balister, B. Bollob\'as, M. Walters, \emph{Continuum percolation with steps in the square or the disc}, Random Structures Algorithms 26 (2005), 392--403.
+\bibitem{CS} J. Calder, C. K. Smart, \emph{The limit shape of convex hull peeling}, Duke Math. J. 169 (2020), 2079--2124; arXiv:1805.08278.
+\bibitem{F} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, \url{https://flintlib.org}.
+\bibitem{RW} O. Riordan, M. Walters, \emph{Rigorous confidence intervals for critical probabilities}, Phys. Rev. E 76 (2007), 011110.
+\bibitem{B} \emph{The constant in planar convex hull peeling: numerical evidence against $4/3$}, draft of 26 December 2026, this project (\texttt{peeling\_constant.pdf}).
+\end{thebibliography}
+
+\end{document}

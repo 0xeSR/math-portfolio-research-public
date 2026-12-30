@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Four-Wire Interval Outside Type A Bruhat Order},
+pdfsubject={Kenyon research questions, no. 201}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A Four-Wire Interval Outside\\Type A Bruhat Order}\\[0.4em]
+\large Kenyon research questions, no. 201}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A rank-four interval of the uncrossing poset has eight coatoms. A type A Bruhat interval of that rank has at most six, as does its dual. This obstruction persists after adding arbitrarily many untouched wires.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Is every interval in the uncrossing poset isomorphic to a Bruhat interval of type A?~\cite{QuestionSource}
+
+Eight explicit chains from the same upper wiring to the same lower wiring give the distinct coatoms. On the Bruhat side, the component partition along a maximal chain limits the number of edges in the triangle-free coatom graph. Neither endpoint of the example uses the adjoined minimum.
+
+\section{The two endpoints}
+Following \cite{HK}, place $2n$ points on a circle and pair them by wires. A pair of wires crosses if their endpoints alternate. A downward cover replaces crossing edges $(a,c),(b,d)$, $a<b<c<d$, by either $(a,b),(c,d)$ or $(a,d),(b,c)$, provided the total number of crossing pairs drops by exactly one. The order in \cite{HK} also has an adjoined minimum below all noncrossing diagrams. Our construction uses only wire diagrams.
+
+\begin{theorem}
+The closed interval with endpoints
+\[
+           u=(12)(34)(56)(78),\qquad v=(14)(27)(36)(58)
+\]
+is not isomorphic to any interval of the strong Bruhat order of a symmetric group, nor to the dual of any such interval.
+\end{theorem}
+
+The top has four crossings. Its pairs of crossing wires are $14$ with $27$ and $36$, and $58$ with $27$ and $36$. The bottom has none. To check that all eight uncrossings are coatoms in this particular interval, the following table gives all the needed witnesses. Concatenate the sorted pairs in order of first endpoint. Thus $v$ has code $14273658$. For each row, prepend $v$ and append $u$.
+\[
+\begin{array}{ccc}
+\toprule
+3\text{ crossings} & 2\text{ crossings} & 1\text{ crossing}\\
+\midrule
+12364758&12374658&12354678\\
+13274658&13254678&13245678\\
+14253678&15243678&15263478\\
+14273568&12354768&12345768\\
+14273856&17243856&17283456\\
+14283657&12364857&12374856\\
+16273458&17263458&15263478\\
+17243658&17243856&13245678\\
+\bottomrule
+\end{array}
+\]
+Adjacent codes along a row differ by exactly one of the allowed pair replacements. Checking alternation gives the indicated crossing counts. For instance the first step of the first row replaces $14,27$ by $12,47$. The first column has no repetitions, giving eight distinct coatoms. Since there are at most two choices per crossing this exhausts them.
+
+\section{The interval bound}
+\begin{lemma}
+In any type A Bruhat interval of rank $r\ge1$, the number of coatoms and the number of atoms are each at most $\lfloor(r+1)^2/4\rfloor$.
+\end{lemma}
+\begin{proof}
+In an interval $[x,y]\subset S_N$, label each edge of a fixed maximal chain by its right transposition. Regard the $r$ transpositions as edges of a graph on the $N$ positions. Write $a_1+1,\dots,a_s+1$ for the sizes of its nonsingleton components. Each component needs at least its size minus one edges, so $\sum a_i\le r$.
+
+The graph formed by the transpositions immediately below $y$ in this interval has the same component partition by \cite[Proposition~4.10]{TW}. The same holds for the graph of transpositions immediately above $x$. Both graphs are simple and triangle-free \cite[Lemma~4.13]{TW}. For example if all three swaps among positions $i<j<k$ were downward covers, the values there would have to be strictly decreasing. The middle value would then preclude the long swap from being a cover.
+
+In a triangle-free component with $b$ vertices and $e$ edges, the degree sum across each edge is at most $b$. Consequently $4e^2\le b\sum_v d_v^2\le b^2 e$. Each component contributes at most $(a_i+1)^2/4$ edges. For positive integers $a,b$,
+\[
+     (a+b+1)^2-(a+1)^2-(b+1)^2=2ab-1>0.
+\]
+Merging the $a_i$ one pair at a time gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+At rank four the lemma gives $\lfloor25/4\rfloor=6$. The eight coatoms found above violate the bound in either order convention.
+\end{proof}
+
+Adjoining unused, consecutive, noncrossing pairs outside the original eight endpoints preserves the interval. Hence the same obstruction occurs at every $n\ge4$. If one allows the adjoined minimum there is also a direct example in the opposite direction. On $4k$ consecutive points use $k$ disjoint four-point blocks with a crossing in each. The interval from the adjoined minimum has rank $k+1$ and $2^k$ atoms, already violating the bound at $k=3$. These examples leave the positive result in \cite{HK} for intervals preserving the start set intact.
+
+\section{Finite verification}
+The Lean file \texttt{WireInterval} checks the endpoints, matching validity, every downward step of the eight chains and distinctness as sets of wires by kernel reduction. The file \texttt{UncrossCube} checks the component bounds from their inequalities and the independent three-block example. The general rank estimate uses the transposition graph theorem cited above. An independent proof for rank four follows.
+
+\section{An independent rank-four obstruction}
+
+We strengthen the conclusion for the displayed example.
+No map of these chains into a symmetric group can send all
+steps to downward strong Bruhat covers while keeping the
+eight elements of the first column distinct. The same holds
+if all steps are sent to upward covers. We give a proof
+using just the permutation definition, to make the finite
+obstruction independent of the structural input in the
+general-rank bound.
+
+Write $p,q$ for fixed top and bottom permutations. A downward
+step swaps positions $i<j$ with $p(i)>p(j)$ such that no
+intermediate position has a value strictly between the two.
+Let $E$ be any set of distinct first swaps of four-step
+chains from $p$ to $q$. This graph is triangle-free since
+the two shorter swaps of a triangle would put the middle
+value strictly between the other two.
+
+\textbf{Every endpoint is necessary.} For a fixed position
+$z$ and fixed value $a$ consider
+\[
+ B_{z,a}(w)=\#\{k\le z:w(k)\ge a\}+
+            \#\{k<z:w(k)>a\}.
+\]
+It is nonincreasing in each downward step since the larger
+value moves to the right. For $a=p(z)$ it strictly
+decreases in a first swap using $z$, by the first count
+for a left endpoint and the second for a right endpoint.
+In a chain never touching $z$ it stays constant. Indeed a
+decrease would require a swap passing over $z$ with the
+two values strictly bracketing $p(z)$, forbidden for a
+cover. Thus every chain touches every vertex of $E$.
+
+\textbf{Few positions.} If any such chain uses at most
+five positions, write $b$ for their number, and take a
+vertex of maximum degree $d$. Its neighbors are independent.
+Every edge has an end outside the neighborhood, so
+$|E|\le d(b-d)\le b^2/4$, giving $|E|\le6$.
+
+\textbf{Many positions.} Otherwise every four-step chain
+uses at least six positions. Fix a chain, and color the
+positions by any two colors constant on each of its
+connected components. Carry the initial colors with the
+permutation entries. At the end every position has its
+own color. This endpoint condition holds along any other
+chain from $p$ to $q$.
+
+Suppose the first swap of another chain exchanges different
+colors at $i,j$. Both must occur again. Consequently every
+position used by this chain is touched in the last three
+swaps, which have only six endpoint slots. Those slots are
+therefore all distinct. A subsequent swap touching $i$
+must pair it with $j$. Any other partner has its original
+color before this swap, needs that color after it, and
+cannot both keep its color and restore the color at $i$.
+But swapping $i,j$ back without any intervening change
+at either position is an upward step. This contradiction
+proves that every edge of $E$ lies within a component of
+the fixed chain graph.
+
+If a component uses $a$ distinct edges of the chain, it
+contains at most $a+1$ positions. The preceding
+maximum-degree estimate in each component and the
+merging inequality give $4|E|\le(4+1)^2$. For a direct
+component construction start with one point. Adding the
+other endpoint of any outgoing edge increases the number
+of internal edges by at least one, so the claimed bound
+persists until there is no such edge. Repeat on the
+complement. This is the argument checked by
+\texttt{WireRank} and \texttt{SwapRank}.
+
+Different images of the eight first steps require eight
+different first swaps, contradicting the bound. Reversing
+the order of values sends every upward cover to a downward
+one, proving the other case. The Lean theorems use
+the actual wire codes of the table and quantify over all
+permutation sizes.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{WireInterval.chains} and \texttt{WireInterval.distinct} check the matching chains and distinctness. \texttt{UncrossCube.triangleBound} and \texttt{UncrossCube.excluded} check the counting obstruction. The transposition graph citation is only needed for the additional general-rank estimate. \texttt{SwapRank.six} and \texttt{WireRank.ranked} prove the rank-four bound directly for permutation swaps. \texttt{TypeAInterval.impossible} and \texttt{TypeAInterval.impossibleDual} exclude a cover-preserving map in either direction that separates the eight displayed coatoms.\par}
+
+The accompanying \texttt{Kenyon201.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{HK} P. Hersh and R. Kenyon, \emph{Shellability of face posets of electrical networks and the CW poset property}, \href{https://arxiv.org/abs/1803.06217v3}{arXiv:1803.06217v3}, Section~1.1.
+\bibitem{TW} E. Tsukerman and L. Williams, \emph{Bruhat interval polytopes}, \href{https://arxiv.org/abs/1406.5202}{arXiv:1406.5202}, Proposition~4.10 and Lemma~4.13.
+\bibitem{QuestionSource} Patricia Hersh, Richard Kenyon, \href{https://arxiv.org/pdf/1803.06217v3\#page=4}{Shellability of face posets of electrical networks and the CW poset property, After Theorem 1.3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

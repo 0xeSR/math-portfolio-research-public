@@ -1,0 +1,8 @@
+# R200 manuscript update receipt
+
+- Deliverables R200_Unit_Deficit_Demand_Repair_v2.tex/.pdf, four pages. Original theorem and proof retained, abstract and verification section updated. Author Sai Suhas Rangineeni, generic AI disclosure unchanged.
+- Prior PDF/TeX copied into prior_reviewed and byte-compared to Yale_Professor_Master_Staging/Manuscripts_and_Verification/R200 originals; historical package untouched.
+- Source R200_Actual_Edge_Repair_Dec28/README.md and Master_Deadline_Dec28/formalization_waves/R200_Gilbert_Lean. Root independent replay receipt ends ALL 6 MODULES PASS, agent original receipt has exact per-module verification. Fresh six modules contain 45 theorems, 65 named declarations including definitions; three old dependencies excluded.
+- Exact scope: R200Principal.manuscript_full includes literal complete vertex/edge lists, nodup, graph simplicity, exact finite counts, all-budget unrestricted and increase-only edge-only consistency equivalences, exact integer positive short-walk deficit. Actual support filtered edge list and direct projection from arbitrary positive repaired edge lengths. R200ExecutableReach.reachDec_correct and R200ExecutableRepair.executable_repair provide executable bounded reachability/cut test and natural-valued repair table with correctness and cost bound. Generic ordered field, no named Real replay, running time, external approximation hardness or broader greedy/signed-excess result.
+- Final two clean pdflatex passes; all four rendered final pages individually inspected; no overflow, clipping or stray artifacts. Verification section on separate page.
+- Staged only; no external delivery or publication.

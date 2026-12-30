@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Prediction errors in the triangular holonomy matrix},
+pdfsubject={Kenyon research questions, no. 91}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Prediction errors in the\\triangular holonomy matrix}\\[0.4em]
+\large Kenyon research questions, no. 91}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The diagonal of the triangular change of basis is the reciprocal root-mean-square prediction error. The other entries are the optimal prediction coefficients multiplied by the negative diagonal. A residual covariance determines the effect of adding one more observable.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Probabilistic interpretation of the triangular matrix~\cite{QuestionSource}.
+
+Use the holonomy distribution and Gram--Schmidt order of Section~4.5.3 in \cite{KK}. For every independent finite prefix the residual is orthogonal to all predictors. Squaring its normalization gives the minimum loss. All moments are uncentered unless a constant predictor is included.
+
+\section{Prediction in the holonomy variables}
+
+Fix a row of the matrix in \href{https://arxiv.org/pdf/1211.6974}{Kassel--Kenyon, \S{}4.5.3}. Draw a holonomy from the paper's measure. Let $Y$ be this row's lamination observable and $T$ the preceding observables. For $P=dY+\sum a_i T_i$ with positive $d$, unit norm and orthogonality to the preceding observables, Predict91.lean proves
+\[
+E(Y-\sum b_i T_i)^2 = d^{-2} + E(\sum(-a_i/d-b_i)T_i)^2 .
+\]
+Consequently the diagonal is the reciprocal root-mean-square prediction error and the off-diagonal entries are minus that diagonal times the optimal prediction coefficients. This is a signed statistical interpretation. The entries need not be probabilities. The theorem uses precisely the orthonormalization and independence hypotheses.
+
+
+In the triangular prediction interpretation, let $R$ be the residual for the target after projection onto the old prefix. Residualize the new observable against that same prefix, obtaining $Z$. Write $u=\mathbb E R^2=d^{-2}$, $v=\mathbb E Z^2>0$ and $c=\mathbb E RZ$. Refit the old coefficients after adding the new observable. The new coefficient on it is exactly $c/v$, and the new minimum error is $u-c^2/v$.
+
+Indeed the orthogonal decomposition separates the old prefix from $Z$. At coefficient $t$ on the new observable the best remaining error is
+\[
+u-2tc+t^2v=u-c^2/v+v(t-c/v)^2 .
+\]
+Undoing residualization subtracts $c/v$ times the old-prefix projection coefficients of the new observable from the original fit. When $c^2<uv$, the new positive triangular diagonal is $d/\sqrt{1-c^2/(uv)}$. Equality $c^2=uv$ instead produces an exact linear dependence and ends this independent step.
+
+Thus zero residual covariance is exactly the condition for no change in risk or fitted predictor. All these are uncentered second moments unless a constant is included in the prefix. Lean checks the square completion, uniqueness and squared diagonal update. The identification of residuals uses the preceding projection theorem.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Predict91.decomposition} and \texttt{Predict91.recover} check the projection identity and coefficient recovery. \texttt{PredictionUpdate.improvement} and \texttt{PredictionUpdate.update} verify the one-variable refinement.\par}
+
+The accompanying \texttt{Kenyon091.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KK} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974}{\emph{Random curves on surfaces induced from the Laplacian determinant}}.
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028}{\emph{Spanning forests and the vector bundle Laplacian}}.
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974v2\#page=32}{Random curves on surfaces induced from the Laplacian determinant, \S{}6, item 6}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

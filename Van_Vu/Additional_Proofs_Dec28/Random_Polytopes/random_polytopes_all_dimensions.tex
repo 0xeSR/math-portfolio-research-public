@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\conv}{\operatorname{conv}}
+\title{A central limit theorem for the volume of random polytopes in arbitrary convex bodies}
+\author{Private research manuscript}
+\date{25 December 2026 \quad$\cdot$\quad Unrefereed proof candidate}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof of a uniform central limit theorem for the
+volume of the convex hull of independent uniform points in a convex body
+in each fixed dimension $d\ge2$. We treat both fixed and Poisson sample
+sizes and obtain two-sided variance bounds in terms of the wet part.
+The main geometric estimate controls a weighted second moment of the
+multiplicity of enlarged caps. We prove it by slicing. Repeated sections
+are controlled by lifting a symmetric body from a slice, and their cost
+is summable after integration over the heights. A finite-intensity
+Poisson covariance identity turns the resulting moment strictly above
+two into a quantitative normal approximation.
+\end{abstract}
+
+\section{Statement and strategy}
+Let $K\subset\R^d$ be a compact convex set with interior and Lebesgue
+volume $|K|=1$. A cap is its intersection with a closed half-space.
+For $x\in K$ put
+\[
+ v_K(x)=\min\{|A|: A\text{ a cap of }K,\ x\in A\},\quad
+ K(t)=\{x\in K:v_K(x)\le t\},\quad V_K(n)=n|K(1/n)|.
+\]
+The minimum exists by compactness of the directions and continuity of
+the volumes cut by planes through $x$. Write $F_n$ for the missed
+volume $1-|\conv\{X_1,\ldots,X_n\}|$ for independent uniform points,
+and $F_n^{\rm P}$ for the analogous variable with an independent
+Poisson count of mean $n$. An empty hull has volume zero.
+Write $d_W$ for the supremum of expectation differences in absolute
+value over all real $1$-Lipschitz tests, and $Z$ for a standard normal.
+\begin{theorem}\label{main}
+For each integer $d\ge2$, put
+\[
+ p_d=2+4^{-d},\qquad c_d=\tfrac12-1/p_d .
+\]
+There are constants depending only on $d$ such that, for every $K$
+as above and every sufficiently large integer $n$, both
+$F=F_n$ and $F=F_n^{\rm P}$ satisfy, with $V=V_K(n)$,
+\[
+ \Var F\asymp_d n^{-2}V,\qquad
+ d_W\left(\frac{F-\E F}{\sqrt{\Var F}},Z\right)\le C_d V^{-c_d}.
+\]
+In particular the standardized hull volume converges in distribution
+to $Z$, uniformly over the bodies in each fixed dimension.
+\end{theorem}
+Reflection preserves the distance to $Z$. An affine change of scale
+gives the corresponding statement for arbitrary positive volume.
+The dimension restriction is essential. On the unit interval,
+the probability that the two end gaps exceed $a/n,b/n$ is
+$(1-(a+b)/n)^n$ in the fixed model for large $n$, tending to
+$e^{-a-b}$. The rescaled sum thus has a gamma limit, with moment
+convergence by the exponential gap tails.
+
+The volume question asks whether the normal limit persists when
+one removes all boundary regularity assumptions from the setting of
+Vu's theorem \cite{Vu}. For related results see B\'ar\'any and Reitzner on polytopes
+\cite{BRp} and Pardon on planar bodies \cite{Pardon}. The variance
+lower bound has precedent in \cite{BRv}. We use the cap covering
+ideas of \cite{BL,BRp} and the difference-operator approach to normal
+approximation of \cite{LPS}. We make no claim of priority here.
+
+The geometric issue is that many caps of comparable volume can pass
+through the same point. Theorem~\ref{weight} bounds the integral of the
+square of this multiplicity with an additional weight near the boundary.
+A transverse slice can contain many nearly coincident sections.
+Lemma~\ref{lift} bounds their number through the original ambient
+geometry. The same lemma transfers the weight to the lower dimension.
+The analytic argument needs only the resulting $L^{p_d}$ estimate,
+even when $p_d$ is very close to two.
+
+\section{Convex bodies and cap nets}
+In geometric arguments the volume of a body need not be one.
+All measures of sections are Lebesgue measures relative to their
+affine spaces. In $\lesssim,\gtrsim,\asymp$ and in $c,C$ the constants
+may change and depend only on dimension. Write $\B$ for a Euclidean
+unit ball. We use the affine normalization
+$\B\subset TL\subset d\B$ for a convex body $L$ by John's ellipsoid
+theorem. One could use any dimensional outer radius throughout with
+the corresponding change to the enlargement factor below.
+
+For a body $L$, define $M_L(x)=L\cap(2x-L)=x+S_x$,
+$M_L(x,\lambda)=x+\lambda S_x$, and $w_L(x)=|M_L(x)|$.
+Thus $w_L(x)\le2v_L(x)$ by symmetry. These volumes are measurable
+by integration of indicators, also on parallel sections. Negative powers
+are used only in the interior, up to null sets.
+Write a cap $A$ as $\{y\in L:H(y)\le h\}$ with $H$ affine,
+nonnegative on $L$ and attaining zero. For $\lambda\ge1$ define
+$A^\lambda$ by replacing $h$ with $\lambda h$, allowing the entire
+body. For $p\in L$ with $H(p)=0$,
+\begin{equation}\label{cap}
+ A^\lambda\subset p+\lambda(A-p),\quad
+ |A^\lambda|\le\lambda^d|A|,\quad
+ x\in A\ \Longrightarrow\ M_L(x)\subset A^2.
+\end{equation}
+The first inclusion follows by interpolation, and the last by
+$H(y)+H(2x-y)=2H(x)$. More generally
+$L\cap M_L(x,\lambda)\subset A^{1+\lambda}$.
+
+Two elementary volume facts will be useful. If $B$ is symmetric
+about zero and $|\conv(B\cup\{y\})|\le R|B|$, then $y\in C R B$.
+Indeed normalize $B$ between dimensional balls and take the cone from
+$y$ to the central unit disk perpendicular to $y$, using length in
+dimension one. Also, for $B^\circ=\{u:u\cdot y\le1\ (y\in B)\}$
+one has $|B^\circ|\asymp1/|B|$ by the same normalization and inverse
+transpose transformation.
+
+We need only the following bounds on wet volume, for $d\ge2$:
+\begin{equation}\label{wet}
+ |L(t)|\lesssim |L|(t/|L|)^{1/d},\qquad
+ |K(t)|\gtrsim t(\log(1/t))^{d-1}\quad (|K|=1,\ t\text{ small}).
+\end{equation}
+For the first, normalize $L$ between the unit ball and $d\B$ and
+rescale $t$ accordingly. Each point of $(1-u)L$, $0<u<1$, is the
+center of a ball of radius $u$ in $L$. Every cap through such a point
+contains half this ball. The boundary layer left over has relative
+volume at most $du$, proving the estimate by choosing $u$ a sufficiently
+large multiple of the normalized $t^{1/d}$, with the trivial bound for
+larger $t$. The second inequality is the classical wet-part lower
+bound \cite[Theorem 4.1]{Survey}. This is the only use of that lower
+bound, to ensure uniform divergence of $V$. In particular
+\begin{equation}\label{growth}
+ (\log n)^{d-1}\lesssim V\lesssim n^{1-1/d}.
+\end{equation}
+
+For each cap $A$ of positive volume choose the center $g$ of a John
+ellipsoid of $A$. Then $A\subset g+dS_g$ and $|S_g|\asymp |A|$,
+since the centered ellipsoid lies in $M_L(g)$ and at least half of
+$M_L(g)$ lies in $A$. For a family of caps of volumes in $[s/2,s]$,
+a net is a maximal subfamily $A_i$ whose $M_L(g_i,1/2)$ are disjoint.
+Such a family can be chosen by successive additions since each selected
+region has volume at least $cs$. Put $D_i=A_i^{5d+6}$.
+A subfamily retains the separation property even if maximality is lost.
+
+\begin{lemma}\label{net}
+The $A_i$ contain disjoint parts of volume at least $cs$, and
+$|D_i|\asymp s$. Each $i$ admits a list of at most $C$ symmetric
+bodies $B_{i,q}\subset L$ of volumes at least $cs$ such that every
+input cap $A$ satisfies $B_{i,q}\subset A\subset D_i$ for some $i,q$.
+\end{lemma}
+\begin{proof}
+Intersect the disjoint half regions with their caps, retaining at
+least half by symmetry. The volume estimate follows from \eqref{cap}.
+Choose $i$ whose half region meets that for $A$ at a point $z$.
+For every affine functional nonnegative on $L$ its value at $z$ is
+between one half and three halves of its value at either center.
+Thus its values at the centers are within a factor three. Using
+the supporting half-spaces of $L$ gives $S_g\subset3S_{g_i}$
+and conversely, since the defining inequalities on $u\in S_g$ are
+$|\nabla H\cdot u|\le H(g)$ for supporting heights $H$.
+Also $g-g_i\in2S_{g_i}$ by the common point.
+Consequently $A\subset g_i+(2+3d)S_{g_i}$ and $A\subset D_i$.
+
+Write $A$ using $H$ as above and choose $p\in S_g$ maximizing
+$\nabla H\cdot p$. Then $g-p/2+S_g/2\subset A$.
+This contains a translate of $S_{g_i}/6$ centered in
+$g_i+4S_{g_i}$. Cover this last set by boundedly many translates
+of $S_{g_i}/12$ using a grid after linear normalization.
+The translates contained in $L$ form the test list: one center is
+within $S_{g_i}/12$ of $g-p/2$ and its translate lies in $A$.
+\end{proof}
+
+\section{Multiplicity through a point}
+Hereafter in the geometric argument $K$ can have arbitrary volume.
+Let $N(x)=\sum_{i=1}^m\one_{D_i}(x)$ for any separated family as in
+Lemma~\ref{net}, including subfamilies. The following exponent is
+deliberately weak. Only a strict saving over one is required.
+
+\begin{lemma}\label{point}
+For $d\ge2$ and $w_K(x)>0$,
+\[
+ N(x)\lesssim (s/w_K(x))^{\alpha_d},\qquad \alpha_d=1-1/d .
+\]
+\end{lemma}
+\begin{proof}
+If $s\ge c_d'|K|$ for a fixed small dimensional constant, disjoint
+parts suffice. Otherwise no $D_i$ fills $K$. Translate $x$ to zero
+and consider only indices through zero. Write
+$D_i=\{y\in K:n_i\cdot y\le a_i\}$ for unit $n_i$, with height
+$h_i$ and $0\le a_i\le h_i$. Put
+\[
+ u_i=\frac{n_i}{a_i+h_i},\quad
+ D_i^*=\{y\in K:u_i\cdot y\le3\},\quad
+ P=\{p:p\cdot y\ge-2\ \text{for all }y\in K\},
+\]
+\[
+ E_i=\{p:|(p-u_i)\cdot y|\le1/4\ \text{for all }y\in D_i^*\}.
+\]
+Then $u_i\cdot y\ge-1$ on $K$, $D_i^2=\{y\in K:u_i\cdot y\le1\}$,
+and $D_i^*\subset D_i^6$. In particular $|D_i^*|\lesssim s$.
+We have $P\subset 2M_K(0)^\circ$ and $|P|\lesssim1/w_K(0)$.
+The set $E_i-u_i$ is one quarter of the polar of
+$\conv(D_i^*\cup(-D_i^*))$. This hull lies in $D_i^*-D_i^*$
+since $0\in D_i^*$, and the latter has volume $O(s)$ by affine
+normalization of $D_i^*$. Hence $|E_i|\gtrsim1/s$.
+
+If $p\in E_i$, then $p\cdot y\ge-5/4$ on $D_i^*$ and $p\cdot y>0$
+elsewhere in $K$ by scaling $y$ toward zero to level $u_i\cdot y=3$.
+Thus $E_i\subset P$. If $p\in E_i\cap E_j$ and $y\in D_j$, then
+$p\cdot y\le5/4$. Were $u_i\cdot y>2$, scaling down to level two
+would give a value of the same functional at least $7/4$, impossible.
+Hence $D_j\subset D_i^*$ and the $E_i$ have bounded multiplicity
+by the disjoint parts of Lemma~\ref{net}.
+
+Let $b_i+B_i$ be the John ellipsoid of $D_i^2$, centered at $b_i$.
+Then $E_i$ lies in the cap of $P$ given by $p\cdot b_i\le2$.
+For each $p$ in that cap, $p\cdot(y-b_i)\ge-4$ on $D_i^2$,
+so $p\in4B_i^\circ$. Its cap volume is therefore $O(1/s)$.
+Use \eqref{wet} in $P$ to get
+\[
+ N(0)/s\lesssim|\bigcup_i E_i|
+ \lesssim |P|^{1-1/d}s^{-1/d}
+ \lesssim w_K(0)^{-(1-1/d)}s^{-1/d}.
+\]
+\end{proof}
+\section{Lifting a symmetric section}
+\begin{lemma}\label{lift}
+In dimension $d\ge2$ let $D$ be a cap of $K$ and let $H$ be a horizontal plane of codimension
+one strictly between its extreme heights. Write $h$ for the distance to
+the nearer extreme, $S=D\cap H$ and $a=|S|_{d-1}$. At $x\in S$ put
+$b=w_{K\cap H}(x)$ in dimension $d-1$. Then
+\[
+ w_K(x)\ \ge\ c\,h\, b^2/a .
+\]
+\end{lemma}
+\begin{proof}
+Assume $b>0$, translate $x$ to zero, and put $B=M_{K\cap H}(0)$.
+The set $\conv(S\cup B)$ has volume at most $C_d a$ in the plane:
+$S$ is a cap in $K\cap H$ through zero, so $B\subset S^2$ by \eqref{cap}.
+The same statement holds when $S=K\cap H$. Normalize $B$ by a linear
+map to contain the unit ball and lie in a dimensional ball.
+A cone from any $w\in S$ to a unit equatorial disk perpendicular to
+$w$ has volume at least $c|w|$ in these coordinates. Thus
+$S\subset (C_d a/b)B$ back in the original plane, also in plane
+dimension one by length. Choose $r=c b/a\le1$ so $-rS\subset B$.
+
+Choose $u,v\in D$ at levels $h,-h$. Then $w=(u+v)/2\in S$ and
+$z=-rw\in B$. The two points
+\[
+ p=\frac{ru+z}{1+r},\qquad -p=\frac{rv+z}{1+r}
+\]
+belong to $K$. Hence the convex symmetric body $\conv(B\cup\{p,-p\})$
+lies in $M_K(0)$. Its two cones have total volume
+$2bhr/(d(1+r))$, as required. No common transverse direction for
+different caps is assumed.
+\end{proof}
+
+\section{Weighted induction}
+\begin{theorem}\label{weight}
+With $\epsilon_d=4^{-d}$, in every dimension $d\ge1$,
+\[
+ \int_K N(x)^2 (s/w_K(x))^{\epsilon_d}\,dx\le C_d ms .
+\]
+\end{theorem}
+\begin{proof}
+For an interval, caps are end intervals or the whole body.
+There are boundedly many by disjoint parts inside the two end intervals
+of length $O(s)$. Integrate the inverse power of twice the distance
+to the nearer endpoint.
+
+Suppose $d\ge2$ and the result holds for $d-1$. First restrict to caps
+$D_i$ whose vertical widths $W_i$ belong to $[W,2W)$, using $m$ for
+their number temporarily. We prove the stronger estimate in this
+group with $e=2\epsilon_d$ in place of $\epsilon_d$.
+Use half-open bins throughout. At height $z$ ignore extremal slices
+and write $H_z$ for the plane,
+$K_z=K\cap H_z$, $S_i=D_i\cap H_z$ for nonempty sections.
+Let $h_i$ be the distance to the nearer extreme of $D_i$.
+Classify the sections by dyadic $\delta,r$ such that
+\[
+ \delta W/2<h_i\le\delta W,\qquad a/2<|S_i|_{d-1}\le a,\qquad a=r s/W .
+\]
+Here $\delta,r\lesssim 1$: a pair of cones to the extreme levels
+gives $|D_i|\ge W_i|S_i|_{d-1}/d$.
+Write $n_z$ for the number in a fixed class. For fixed $\delta,r$,
+\begin{equation}\label{time}
+ \int n_z\,dz\lesssim m\delta W
+\end{equation}
+since each index can occur only in two end intervals of this length.
+
+At a fixed height each $S_i$ is a cap of $K_z$, possibly the whole
+section. Take a net of the $S_i$ of this class in $K_z$, retaining
+the labels of repeated inputs. The net and its enlargements use
+dimension $d-1$.
+Assign each input section to a covering enlarged net cap, and within
+it to a test body by Lemma~\ref{net}. For a given test body its center
+$x$ belongs to all assigned sections and $w_{K_z}(x)\gtrsim a$.
+Lemma~\ref{lift}, applied to just one assigned cap, gives
+$w_K(x)\gtrsim\delta W a$. Thus Lemma~\ref{point} bounds the number
+assigned to any one enlarged net cap by
+\begin{equation}\label{repeat}
+ B_0\lesssim(\delta r)^{-\alpha_d},
+\end{equation}
+including the bounded number of test bodies. Use $B_0$ for the integer
+maximum load. The strict saving over one will pay for the weight in the next step.
+
+Put $b(x)=w_{K_z}(x)$ and $N_z=\sum_i\one_{S_i}$ in this class.
+For each $x$ with $N_z(x)>0$ apply Lemma~\ref{lift} to a section
+containing $x$. Since $2e=\epsilon_{d-1}$,
+\begin{equation}\label{transfer}
+ (s/w_K(x))^e\lesssim(\delta r)^{-e}(a/b(x))^{\epsilon_{d-1}} .
+\end{equation}
+Number the assigned sections at each net cap consecutively from one.
+For layer $j\le B_0$ let $F_j$ be the sum of indicators of enlarged net caps having
+a $j$th assignment, and $m_j$ be their number. Then
+$N_z\le\sum_j F_j$ pointwise and $\sum_j m_j=n_z$. Each layer is a subfamily
+of the same net, so Cauchy--Schwarz, \eqref{transfer} and induction give
+\[
+ \int_{K_z}N_z^2(s/w_K)^e
+ \lesssim(\delta r)^{-e} B_0\sum_j\int_{K_z}F_j^2(a/b)^{\epsilon_{d-1}}
+ \lesssim(\delta r)^{-e-\alpha_d} a n_z .
+\]
+Only this numeric bound is integrated in $z$, so a measurable selection
+of nets is unnecessary. By \eqref{time} the integral for the class is
+$\lesssim ms(\delta r)^{1-\alpha_d-e}$.
+The exponent $1/d-2\cdot4^{-d}$ is strictly positive.
+Minkowski in weighted $L^2$ sums the square roots over both dyadic
+indices, proving the group estimate. Take finite partial sums
+first and use monotone convergence for the square. Section volumes
+are measurable by Fubini and the height restrictions are intervals.
+
+Finally write $N_W$ for the count in each dyadic width group.
+For any $x\in D_i$ let $w=w_K(x)>0$ and $L$ be the vertical width
+of $M_K(x)$. The body $\conv(M_K(x)\cup D_i)$ lies in $D_i^2$
+and has volume $O(s)$ by \eqref{cap}. Applying the cone comparison of
+Lemma~\ref{lift} in full dimension gives $W_i\lesssim(s/w)L$.
+Conversely, use $M_K(x)\subset D_i^2$ and the homothety from
+a top point giving $D_i^2\subset p+2(D_i-p)$. Thus $L\le2W_i$.
+There are at most $C\log(2+Cs/w)$ active groups at $x$.
+Since $s/w\gtrsim1$ wherever $N>0$, pointwise Cauchy--Schwarz gives
+\[
+ N^2(s/w)^{\epsilon_d}\lesssim
+ \sum_W N_W^2(s/w)^{2\epsilon_d}.
+\]
+Summing the group estimates proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{moment}
+For $p=p_d$ and $q\in\{2,p\}$ we have
+\[
+ \int_K N^q\,dx\lesssim ms,\qquad
+ \max_i\sum_k |D_i\cap D_k|\lesssim s m^{1/p}.
+\]
+\end{corollary}
+\begin{proof}
+On the support, $s/w_K\gtrsim1$ by symmetry and the volume of $D_i$.
+Use Lemma~\ref{point} to bound $N^{p-2}$ by
+$C(s/w_K)^{\epsilon_d}$ and apply Theorem~\ref{weight}.
+The row sum is $\int_{D_i}N$, at most $|D_i|^{1-1/p}\|N\|_p$.
+\end{proof}
+
+\section{A finite Poisson normal approximation bound}
+We include a derivation in order to specify exactly which moments are
+used. This is a finite-measure version of the thinning and Stein
+approach in \cite{LP,LPS}. Write $\Pi$ for a Poisson process of finite
+diffuse intensity $\mu$ on $K$. For bounded measurable functionals set
+\[
+ D_xG(\xi)=G(\xi+\delta_x)-G(\xi),\quad D^2_{x,z}G=D_zD_xG.
+\]
+Write $P_u H(\xi)$ for the mean of $H$ after independently retaining
+each point of $\xi$ with probability $u$ and adding an independent
+Poisson process of intensity $(1-u)\mu$. This preserves the Poisson
+law and contracts every $L^q$, $q\ge1$, by Jensen. Put
+$T_xG=\int_0^1 P_u D_xG\,du$.
+
+\begin{lemma}\label{cov}
+For bounded measurable $G,H$,
+\[
+ \Cov(G,H)=\E\int D_xH\,T_xG\,d\mu(x),\qquad
+ \int(\E D_xG)^2d\mu(x)\le\Var G\le\int\E(D_xG)^2d\mu(x).
+\]
+\end{lemma}
+\begin{proof}
+Let $A,B,C$ be independent processes of intensities
+$u\mu,(1-u)\mu,(1-u)\mu$. Differentiate
+$\E[H(A+B)G(A+C)]$ in $u$. The derivative of a bounded Poisson
+expectation in an intensity multiplier is the integral of the expected
+add-one difference, by termwise differentiation of the absolutely
+convergent Poisson series (uniform also for the derivative on bounded
+intervals). The three contributions cancel the individual first
+differences and leave
+$\int\E[D_xH(A+B)D_xG(A+C)]d\mu(x)$.
+Condition on $A+B$ and integrate from zero to one for the identity.
+Taking $H=G$, contraction gives the upper bound. Conditioning instead
+on $A$ gives the integral of a conditional mean squared, which by
+Jensen gives the lower bound.
+\end{proof}
+
+\begin{lemma}\label{stein}
+Suppose $G$ is bounded, centered and has variance one. Let
+$\|D_xG\|_4\le A(x)$ and $\|D^2_{x,z}G\|_4\le B(x,z)\le A(x)$.
+For $2<p\le3$,
+\[
+ d_W(G,Z)\lesssim
+ \left\|\int A(x)B(x,\cdot)\,d\mu(x)\right\|_{L^2(\mu)}
+ +\int A(x)^p\,d\mu(x).
+\]
+\end{lemma}
+\begin{proof}
+For a smooth $1$-Lipschitz test $h$ write $H=h-\E h(Z)$.
+The solution of $g'(w)-wg(w)=H(w)$ given by
+$g(w)=-\int_0^\infty H(w+t)e^{-wt-t^2/2}\,dt$
+has $|g|,|g'|,|g''|\le C$ uniformly. Here are details.
+For $w\ge0$ use $|H(w)|\le w+\E|Z|$ to bound $g$.
+For $w\ge1$ write
+\[
+ g'(w)=H(w)\int_0^\infty t e^{-wt-t^2/2}dt
+ -w\int_0^\infty (H(w+t)-H(w)) e^{-wt-t^2/2}dt .
+\]
+This is $O(1/w)$, and $g''=g+wg'+h'$ is bounded.
+Use the equation on $[0,1]$ and reflection on the negative axis,
+using the zero Gaussian integral of $H$. Smooth tests suffice by
+convolution.
+
+Put $U=\int D_xG\,T_xG\,d\mu(x)$. Lemma~\ref{cov} gives $\E U=1$.
+Apply its covariance identity to $G,g(G)$. The Taylor remainder
+in $D_xg(G)$ after the linear term is bounded by
+$C\min(|D_xG|^2,|D_xG|)$. Since $\|T_xG\|_q\le\|D_xG\|_q$,
+H\"older bounds its contribution after multiplication by $T_xG$
+and integration by $C\int\min(A^3,A^2)\,d\mu\le C\int A^p\,d\mu$.
+The other error is at most $C\sqrt{\Var U}$.
+An extra point is retained with probability $u$, so
+$D_zT_xG=\int_0^1u P_u D^2_{x,z}G\,du$ has fourth norm at most $B(x,z)$.
+The product difference has three terms. Minkowski and H\"older give
+\[
+ \|D_zU\|_2\le\int (2A(x)B(x,z)+B(x,z)^2)\,d\mu(x).
+\]
+The upper bound of Lemma~\ref{cov} for $U$ proves the claim.
+\end{proof}
+
+\section{Differences of the missed volume}
+Return to $|K|=1$. Set $t=1/n$, $\mu=n\,dx$ on $K$, $V=|K(t)|/t$,
+and $F(\xi)=1-|\conv\xi|$ for finite point configurations in $K$.
+Call a cap empty if it contains no point of $\xi$.
+\begin{lemma}\label{empty}
+For $x,y,z\in K$, if $y\in\conv(\xi\cup\{x\})\smallsetminus\conv\xi$, then some empty cap contains $x$ and $y$. If the second difference in $x,z$ of the function $\xi\mapsto\one[y\notin\conv\xi]$ is not zero, then some empty cap contains $x$, $y$ and $z$.
+\end{lemma}
+\begin{proof}
+By strict separation from a compact convex set, a point $y$ is outside $\conv\xi$ if and only if some empty cap contains $y$. In the first claim any empty cap containing $y$ contains $x$. In the second, let $\alpha,\alpha_x,\alpha_z,\alpha_{xz}$ be the values of the function at $\xi$, $\xi\cup\{x\}$, $\xi\cup\{z\}$, $\xi\cup\{x,z\}$. If $\alpha=0$ or $\alpha_{xz}=1$ the second difference vanishes. So $\alpha=1$, $\alpha_{xz}=0$ and $\alpha_x=\alpha_z$. If $\alpha_x=\alpha_z=0$, every empty cap containing $y$ contains $x$ and $z$. If $\alpha_x=\alpha_z=1$, there are affine functions $\ell_0,\ell_1$, negative on $\xi$ and non-negative at $y$, with $\ell_0(x)<0$ and $\ell_1(z)<0$. Let $\ell_\theta=(1-\theta)\ell_0+\theta\ell_1$. It is negative on $\xi$ and non-negative at $y$, so $\max\{\ell_\theta(x),\ell_\theta(z)\}\ge0$ for every $\theta$ because $\alpha_{xz}=0$. In particular $\ell_0(z)\ge0$ and $\ell_1(x)\ge0$. Let $\theta$ be the largest number with $\ell_\theta(z)\ge0$. Then $\theta<1$ and $\ell_{\theta'}(x)\ge0$ for $\theta'>\theta$, so $\ell_\theta(x)\ge0$.
+\end{proof}
+
+If $\xi$ is empty the whole body is an empty cap, covering any
+degenerate case in the separation argument.
+
+For $s_j=2^jt$, $0\le j\le J$ with $J$ largest such that $s_J\le1/2$,
+take a net of all caps of volume in $[s_j/2,s_j]$. Write
+$D_{ji}, B_{jiq},m_j,N_j$ for the enlarged caps, test bodies, size
+and multiplicity. We have
+\begin{equation}\label{netsize}
+ m_0\asymp V,\qquad m_j\lesssim 2^j V .
+\end{equation}
+Indeed $K(t)$ is covered by the $D_{0i}$ by enlarging any smaller
+cap to volume $t$, so $V\lesssim m_0$. Each $D_{ji}$ contains a cap
+of volume at least $t/2$ and at most $t$, hence
+\[
+ m_j t/2\le\int_{K(t)} N_j\,dx
+ \le |K(t)|^{1/2}(C m_j s_j)^{1/2}
+\]
+by Corollary~\ref{moment}. This proves \eqref{netsize}.
+
+For $j\ge1$ let $\Omega_{ji}$ mean that some test body for $ji$
+is empty. Let $\Omega_{0i}$ be sure, and $\Omega_\infty$ the union
+of the events at the top level $J$ (take $n$ large).
+For the Poisson process, and also for any independent uniform sample
+of size at least $n/2$, we have
+\[
+ \PP(\Omega_{ji})\lesssim e^{-c2^j},\qquad
+ \PP(\Omega_\infty)\lesssim e^{-cn}.
+\]
+This follows from the test volumes, bounded list size and
+$m_J=O(1)$ by disjoint parts. Any empty cap larger than $s_J$
+contains an empty cap of volume $s_J$. For the other sizes use
+Lemma~\ref{net}, enlarging caps below $t/2$ to volume $t$
+without requiring the enlargement to be empty. Integrating
+Lemma~\ref{empty} over $y$ now gives the deterministic bounds
+\[
+ \begin{split}
+ |D_xF|&\le\one_{\Omega_\infty}+
+    \sum_{j,i}|D_{ji}|\one_{\Omega_{ji}}\one_{D_{ji}}(x),\\
+ |D^2_{x,z}F|&\le\one_{\Omega_\infty}+
+    \sum_{j,i}|D_{ji}|\one_{\Omega_{ji}}\one_{D_{ji}}(x)\one_{D_{ji}}(z).
+ \end{split}
+\]
+The second difference of the indicator has absolute value at most
+one by monotonicity.
+
+By Minkowski the fourth norms of these differences are at most,
+respectively,
+\[
+ a(x)=\varepsilon+\sum_j\theta_j N_j(x),\qquad
+ b(x,z)=\varepsilon+\sum_{j,i}\theta_j\one_{D_{ji}}(x)\one_{D_{ji}}(z),
+\]
+where $\theta_j=Ct2^j\exp(-c2^j)$ and $\varepsilon=C\exp(-cn)$.
+In particular $b(x,z)\le a(x)$. Let $\mathcal B$ be the integral
+operator of $b$ in $L^2(\mu)$. Then for $p=p_d$,
+\begin{equation}\label{analytic}
+ \|a\|_{L^q(\mu)}\lesssim tV^{1/q}\quad(q=1,2,p),\qquad
+ \|\mathcal B\|_{2\to2}\lesssim tV^{1/p}.
+\end{equation}
+Indeed $\int N_j^q\,d\mu\lesssim 2^j m_j$ by Corollary~\ref{moment}
+or direct integration. Sum $\theta_j(C2^jm_j)^{1/q}$ using
+\eqref{netsize}. For the operator let $S_j$ map the coordinate
+vectors of $\ell^2_{m_j}$ to the indicators $\one_{D_{ji}}$.
+The scale contribution is $\theta_j S_j S_j^*$.
+The norm of $S_j S_j^*$ equals that of the Gram matrix $S_j^* S_j$,
+bounded by its maximum row sum $C2^j m_j^{1/p}$ by
+Corollary~\ref{moment}. Sum as before. The constant kernel contributes
+only $n\varepsilon$.
+
+\section{Variance and the two sampling models}
+\begin{lemma}\label{lower}
+For the Poisson process, $\Var F(\Pi)\gtrsim t^2 V$.
+\end{lemma}
+\begin{proof}
+We give a direct first-difference proof. Take one of the $m_0$ original
+net caps $A$. In affine coordinates let its John ellipsoid be the unit
+ball, the center zero, and its cutting half-space $\{y_d\le a\}$,
+where $a\ge1$. The volume conversion from these coordinates back to
+the original ones is comparable to $t$. Take a small ball $U$ about
+$-e_d/4$ and small balls $U_1,\ldots,U_d$ about the vertices of a
+regular $(d-1)$-simplex of circumradius $1/4$ in $\{y_d=0\}$ centered
+at zero. All balls may be chosen disjoint, inside $\B/2$, with radii
+depending only on $d$ and less than $1/32$.
+
+For every $x\in U$ and $b_i\in U_i$ the simplex with these vertices
+has volume bounded below in the new coordinates, by continuity at
+the reference simplex. Its copy scaled by $1/4$ about $x$ lies
+strictly below $y_d=-1/8$, by the bounds on the radii.
+Consider the event that there is exactly one point in each $U_i$
+and no other point in $A$. Its probability is
+$e^{-n|A|}\prod_i n|U_i|\gtrsim1$ in original volumes.
+The old hull lies above $y_d=-1/8$, while adding $x$ puts the entire
+scaled simplex into the hull. Thus $-\E D_xF\gtrsim t$ on $U$
+by monotonicity. The sets $U$ from different original caps are disjoint,
+being in their half Macbeath regions. Each has $\mu$-measure bounded
+below. Lemma~\ref{cov} and \eqref{netsize} give the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $\sigma^2=\Var F(\Pi)$. The upper variance bound follows from
+Lemma~\ref{cov} and \eqref{analytic}, and Lemma~\ref{lower} gives
+$\sigma^2\asymp t^2V$. Apply Lemma~\ref{stein} to the standardized
+variable with $A=a/\sigma$, $B=b/\sigma$. We get
+\[
+ d_W\left(\frac{F(\Pi)-\E F(\Pi)}{\sigma},Z\right)
+ \lesssim\frac{\|\mathcal B\|_{2\to2}\|a\|_2}{\sigma^2}
+          +\frac{\|a\|_p^p}{\sigma^p}
+ \lesssim V^{1/p-1/2}+V^{1-p/2}.
+\]
+
+For fixed sample size, couple $F_n$ with $F_J$ on the same independent
+uniform sequence, where now $J$ is an independent Poisson count of
+mean $n$. Put $\Delta_r=F_r-F_{r+1}\ge0$. For $n/2\le r<r'$,
+\[
+ \E\Delta_r^2\le\int_K a^2\,dx\lesssim t^3V,\qquad
+ \E\Delta_r\Delta_{r'}\le\left(\int_K a\,dx\right)^2
+ \lesssim t^4 V^2.
+\]
+For the second inequality condition on $X_{r+1}=x,X_{r'+1}=z$.
+Both add-one bounds can use the empty-test events of the first $r$
+points, because subsequent additions only shrink those events.
+Apply Cauchy--Schwarz conditionally and integrate the two sites.
+Summing the increments, using $\E(J-n)^2=n$ and the exponential
+lower tail of $J$, gives
+\[
+ \E(F_J-F_n)^2\lesssim n^{-5/2}V+n^{-3}V^2,\qquad
+ \frac{\|F_J-F_n\|_2}{\sigma}
+ \lesssim n^{-1/4}+\sqrt{V/n}\lesssim n^{-1/4}+n^{-1/(2d)}
+\]
+by \eqref{growth}. Centering is an $L^2$ contraction, so the
+standard deviations differ by at most $\|F_J-F_n\|_2$. This proves
+the fixed-size variance assertion. The standardized variables differ
+in $L^2$ by at most $2\|F_J-F_n\|_2/\sigma$, by inserting the centered
+fixed-size variable divided by $\sigma$. This also bounds their
+Wasserstein distance. Since $V\le n$ and $c_d\le1/(2d)$,
+the rate follows. The lower bound of \eqref{growth} completes the
+convergence assertion.
+\end{proof}
+
+\section*{Scope and verification}
+The proof treats the volume functional only. It uses no smoothness,
+strict convexity or polyhedral assumption. For example the exponents
+$c_6$ and $c_7$ are $1/16386$ and $1/65538$. No optimization is intended.
+
+This private draft was generated with AI assistance (Claude and Codex).
+The slicing argument and this integrated proof were developed in the
+Codex work session. Selected coordinate identities, conditional
+inequalities and exponent calculations have been checked with Lean
+4.37. The measure-theoretic and probabilistic arguments and the main
+theorem have not been verified end to end in Lean or independently
+refereed.
+
+\begin{thebibliography}{9}\small
+\bibitem{Survey} I.~B\'ar\'any, \href{https://www.renyi.hu/~barany/cikkek/105.pdf}{Random polytopes, convex bodies, and approximation}, in \emph{Stochastic Geometry}, Lecture Notes in Mathematics 1892, Springer, 2007, 77--118.
+\bibitem{BL} I.~B\'ar\'any and D.~G.~Larman, Convex bodies, economic cap coverings, random polytopes, \emph{Mathematika} 35 (1988), 274--291.
+\bibitem{BRv} I.~B\'ar\'any and M.~Reitzner, \href{https://www.renyi.hu/~barany/cikkek/121.pdf}{On the variance of random polytopes}, \emph{Adv. Math.} 225 (2010), 1986--2001.
+\bibitem{BRp} I.~B\'ar\'any and M.~Reitzner, \href{https://arxiv.org/abs/1010.3582}{Poisson polytopes}, \emph{Ann. Probab.} 38 (2010), 1507--1531.
+\bibitem{LP} G.~Last and M.~Penrose, \href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Lectures on the Poisson Process}, Cambridge University Press, 2017, Chapter 20.
+\bibitem{LPS} G.~Last, G.~Peccati and M.~Schulte, \href{https://arxiv.org/abs/1401.7568}{Normal approximation on Poisson spaces: Mehler's formula, second order Poincar\'e inequalities and stabilization}, \emph{Probab. Theory Related Fields} 165 (2016), 667--723.
+\bibitem{Pardon} J.~Pardon, \href{https://arxiv.org/abs/1003.4209}{Central limit theorems for random polygons in an arbitrary convex set}, \emph{Ann. Probab.} 39 (2011), 881--903, and \href{https://arxiv.org/abs/1110.5656}{Central limit theorems for uniform model random polygons}, \emph{J. Theoret. Probab.} 25 (2012), 823--833.
+\bibitem{Vu} V.~Vu, \href{https://arxiv.org/abs/math/0503559}{Central limit theorems for random polytopes in a smooth convex set}, \emph{Adv. Math.} 207 (2006), 221--243.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Boundary Recurrences for the Dual Diamond and Two Triangles},
+pdfsubject={Kenyon research questions, no. 158}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Boundary Recurrences for the Dual\\Diamond and Two Triangles}\\[0.4em]
+\large Kenyon research questions, no. 158}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Polynomial extension matrices and square residual systems give the full eigenspaces of the three dual graphs in Figures~14--16. Repeated eigenvalues are allowed. We give explicit small examples for which a common cyclotomic field cannot supply an eigenbasis.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Find eigenvector formulas for the second diamond and the two triangular examples in panel (b)~\cite{QuestionSource}.
+
+The boundary data determine the remaining coordinates by unit pivots. The unused equations therefore encode the characteristic polynomial without a division by the spectral parameter. A maximal nonsingular submatrix gives basis vectors even at multiple roots.
+
+\section{Coordinates and statement}
+In Sections 6.6--6.8 of \cite{KPW} the eigenvectors of the wired primal graph give a tree product. The authors also ask how to obtain the eigenvectors of the dual graph in panel (b). We treat these latter graphs, allowing both the full and grounded convention when one end is extended. We use the positive Laplacian, with diagonal the degree and edge entries $-1$.
+
+Here are vertex lists read in the coordinates of those figures. All sizes are positive integers.
+\begin{itemize}
+\item Figure 14 has $0\le i\le 2\ell$, $0\le j\le 2m$, $i+j$ even, and adjacency by a change of one in both coordinates, with independent signs. These are coordinates along the two diagonals of the ordinary lattice.
+\item Figure 16 has $0\le j\le i<m$ with ordinary horizontal and vertical grid edges.
+\item Figure 15 adds to the last graph one vertex $*$ joined to each $(m-1,j)$. For the grounded matrix delete the row and column of $*$ while keeping every original degree.
+\end{itemize}
+\begin{theorem}
+For each of these graphs the expressions below give polynomial matrices $T(t)$ and $R(t)$ with integral coefficients. The residual matrix $R$ is square of order $\ell+m+1$ for Figure 14, $m+1$ for Figure 15 and $m$ for Figure 16 or the grounded Figure 15. Then
+\[
+       \det R(t)=\pm\det(L-tI),\qquad
+       \ker(L-tI)=T(t)\ker R(t).
+\]
+The extension $T(t)$ is injective for every $t$.
+\end{theorem}
+
+\section{Triangular regions}
+Use unknowns $u_i=z_{i,0}$ for $0\le i<m$ and in the free extended case $a=z_*$. Otherwise set $a=0$. In increasing order of $j$ and for each $j<i<m$ put
+\[
+ z_{i,j+1}=(d_{ij}-t)z_{ij}-z_{i-1,j}-z_{i+1,j}-z_{i,j-1}.
+\]
+Here $d_{ij}$ is the actual vertex degree, a missing bottom neighbor has value zero and $z_{m,j}=a$. Use this also with $a=0$ in Figure 16, where the right edge is absent and does not increase the degree. Save the $m$ diagonal equations
+\[
+        (d_{jj}-t)z_{jj}-z_{j+1,j}-z_{j,j-1}=0.
+\]
+In the free extended case add $(m-t)a-\sum_{j<m}z_{m-1,j}=0$. The linear maps from the unknowns to the entire array and to the saved left sides are $T$ and $R$.
+
+\section{The diamond}
+Write $a_{ij}=z_{2i,2j}$ for $0\le i\le\ell,\ 0\le j\le m$ and $b_{ij}=z_{2i+1,2j+1}$ for $0\le i<\ell,\ 0\le j<m$. For $s\ge1$ let $d_s(i)$ equal 1 at $0,s$ and 2 otherwise. The degree at $a_{ij}$ is $d_\ell(i)d_m(j)$ and at $b_{ij}$ it is 4. Begin with the unknowns
+\[
+                   a_{0,0},\ldots,a_{0,m},\quad a_{1,0},\ldots,a_{\ell,0}.
+\]
+Off-grid $b$ values are zero. For each $0\le i<\ell$, write
+\[
+ r_{ij}=(d_\ell(i)d_m(j)-t)a_{ij}-b_{i-1,j-1}-b_{i-1,j}.
+\]
+The equations $b_{i,j-1}+b_{ij}=r_{ij}$ have the explicit solution
+\[
+             b_{ij}=\sum_{k=0}^j(-1)^{j-k}r_{ik}\quad(0\le j<m)
+\]
+with one saved equation $r_{i,m}-b_{i,m-1}=0$. Next define $s_{ij}=(4-t)b_{ij}-a_{ij}-a_{i,j+1}$. The entire following column is
+\[
+ a_{i+1,j}=(-1)^j a_{i+1,0}+\sum_{k<j}(-1)^{j-1-k}s_{ik}
+                \quad(1\le j\le m).
+\]
+At $i=\ell$ save all $m+1$ remaining equations $r_{\ell,j}=0$. This defines $T,R$ in the same manner as for the triangles.
+
+\section{All modes, including repeated eigenvalues}
+\begin{proof}[Proof of the theorem]
+Each extension step uses exactly one previously unused equation of $L-tI$ and solves for one new variable with coefficient $-1$. For the diamond use adjacent-sum equations successively in increasing $j$ to obtain the two alternating sums. Permute the solved variables into the order of construction, and the corresponding rows into the same order. Their submatrix is triangular with diagonal $-1$. Its Schur complement on the remaining variables is exactly $R(t)$. This proves the determinant assertion, and substitution proves the kernel equality. The extension restricts to the identity on the initial coordinates.
+\end{proof}
+
+This yields a coordinate formula using only polynomials and real algebraic roots. At each root $t$ choose a largest nonsingular submatrix $D=R_{I,J}(t)$, possibly empty. For each $k\notin J$ form a vector $q$ with $q_k=\det D$, values $-\operatorname{adj}(D)R_{I,k}$ on $J$, and zero elsewhere, using $\det\varnothing=1$. In the empty case omit the second assignment. The vectors $T(t)q$ form a basis of the eigenspace since the selected rows span the row space and the free coordinates are independent. This recipe also applies at $t=0$ and $t=4$.
+
+\section{An obstruction to trigonometric formulas}
+A basis in any common cyclotomic field would place every eigenvalue in that field, by taking a nonzero coordinate of each eigenvector in the eigenvalue equation. The following data show why the primal sine-product answer does not carry over in that form. Each row lists a monic factor of the full characteristic polynomial by descending coefficients, a prime $p$ giving irreducible reduction, and a prime $q$ giving the indicated degrees of distinct factors.
+\begin{center}\small
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Figure and size & Coefficients & $p$ & $q$ & Degrees at $q$\\
+\midrule
+14, $(2,2)$ & $1,-7,11,-4$ &3 &2 & $1,2$\\
+15, $3$ & $1,-12,48,-72,29$ &5 &3 & $1,1,2$\\
+15 grounded, $3$ & $1,-15,85,-229,301,-173,29$ &3 &5 & $1,5$\\
+16, $4$ & $1,-10,27,-16$ &5 &3 & $1,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are finite determinant and division computations. For example in the first row the factor reduces to $t(t^2+t+1)$ modulo two and has no root modulo three. The accompanying script checks each row. By Dedekind's theorem \cite{C}, each transitive Galois action has a nonidentity element fixing a root. A transitive abelian permutation group cannot have such an element, since it would fix the entire orbit. A cyclotomic field is abelian and normal over the rationals, so cannot contain even one root of the corresponding factor. This excludes formulas throughout any one family using only field operations and sines and cosines of rational multiples of $\pi$.
+
+\section{Checks}
+At the displayed sizes the full matrices have orders $32,22,21$ in the order of the figures and the residual orders are $8,7,6$. Computing a cofactor gives respectively $2280570880,28793575,411840$ spanning trees. These also follow from the primal products of \cite{KPW}. The script \texttt{panel\_modes.py} builds the original Laplacians directly from edge lists and compares all coefficients in the determinant and extension identities in 52 examples. The tests include 18 instances of a repeated rational mode. The Lean file \texttt{BoundaryEigen} checks the adjacent-sum inversion, the triangular row equation, propagation with residuals and the fixed-orbit argument. The graph identifications and the general determinant and field arguments are given here.
+
+\section{Growing a pivot minor without a rank search}
+
+The maximal minor in the eigenspace formula can be
+found by successive single borders. At a fixed
+spectral value permute the current residual matrix
+into blocks
+\[
+                    \begin{pmatrix}A&B\\ C&D\end{pmatrix}
+\]
+with $A$ the current invertible minor. Start with
+the empty one. For each unused row $i$ and column
+$j$, its bordered determinant is
+\[
+           \det A\,(D-CA^{-1}B)_{ij}.
+\]
+If one is nonzero incorporate that row and column,
+retaining the previous ones. Otherwise the whole
+Schur complement vanishes. In this case every
+kernel vector is uniquely of the form
+\[
+             \big(-\operatorname{adj}(A)B y,\ 
+                         \det(A)y\big).
+\]
+Indeed the first block equation determines the first
+coordinate block from the second, and the second
+equation is then automatic. Multiplication by the
+nonzero determinant simply changes the free coordinates.
+This also proves that the current minor has the full
+rank. Taking the standard unit vectors as $y$, undoing
+the column permutation and applying $T(t)$ gives a
+basis without a simplicity assumption on the root.
+For a residual matrix of order $r$ the number of
+candidate borders inspected is at most
+$\sum_{j=1}^r j^2=r(r+1)(2r+1)/6$, counting one
+bordered determinant as one test.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{BoundaryEigen.diamondEven}, \texttt{BoundaryEigen.diamondOdd} and \texttt{BoundaryEigen.tri} check the propagation identities. \texttt{BoundaryEigen.fixedOrbit} verifies the group obstruction. The assignment of the three panels to block coordinates is explained in the text. The exact comparison script uses SymPy. \texttt{BoundaryModes.unitPivots}, \texttt{BoundaryModes.kernel} and \texttt{BoundaryModes.injective} prove the determinant identity and the one-to-one extension. \texttt{BoundaryModes.bordered} and \texttt{BoundaryModes.allModes} prove the cofactor parametrization under the vanishing of the single borders.\par}
+
+The accompanying \texttt{Kenyon158.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KPW} R. Kenyon, J. Propp and D. Wilson, \emph{Trees and matchings}, \href{https://arxiv.org/abs/math/9903025v2}{arXiv:math/9903025v2}, Sections 6.6--6.8.
+\bibitem{C} K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf}{\emph{Galois groups over $\mathbb Q$ and factorizations mod $p$}}.
+\bibitem{QuestionSource} Richard W. Kenyon, James G. Propp, David B. Wilson, \href{https://arxiv.org/pdf/math/9903025v2\#page=25}{Trees and Matchings, \S{}\S{}6.6--6.8, pp. 25--27, Figures 14--16}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Prescribed Negative Exponents in Semicontiguous Minor Formulas},
+pdfsubject={Kenyon research questions, no. 102}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Prescribed Negative Exponents\\in Semicontiguous Minor Formulas}\\[0.4em]
+\large Kenyon research questions, no. 102}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Lai's two tiling identities give the requested Laurent formula for semicontiguous minors. We compute the coefficient obtained by forcing any set of interior lattice variables to occur with negative exponent before periodic specialization.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Lai~\cite{L}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Domino formulas for semicontiguous minors~\cite{QuestionSource}.
+
+The general tiling theorem is due to Tri Lai. The additional coefficient rule replaces each component of the prescribed set by a forced strip or an isolated choice, with an explicit obstruction from diagonal neighbors.
+
+\section{The tiling rule}
+Let the row and column lists be disjoint and in opposite cyclic orders. The semicontiguous case has a single cyclic interval on at least one side. Lai groups the other side into consecutive runs and records the intervening gaps. His Theorem~2.2 treats the case of a contiguous row list and Theorem~2.3 supplies the companion case, with the roles of the sides exchanged~\cite{L}. The reference and the covering factor are essential since the coordinates are those of the matrix, rather than an independent choice of weights for each domino.
+ 
+For the resulting region use the product of the vertex variables in its covering monomial and weight a domino by the reciprocal of the two variables at the endpoints of its internal edge. Lai's identities equate the product of the covering monomial and the weighted tiling sum with the required minor. Central variables are then substituted at the prescribed lattice positions. This proves the assertion in the question, as also recorded in the note following the conjecture~\cite{S104}. The next calculation describes whole classes of terms of that sum before the variables are identified.
+
+\section{Joint negative exponents for the one-sided rule}
+
+Use \href{https://arxiv.org/pdf/1507.02611\#page=4}{Tri Lai's tiling polynomial} for a nonempty region $R$, keeping distinct lattice variables formal before any periodic identification or specialization. Write $F$ for the covering monomial and $W$ for the domino partition sum. The following coefficient rule holds for any finite square-lattice region with this weight convention.
+
+At an interior lattice point $v$ the exponent is $1-m_v$, where $m_v$ counts dominoes with a long-side midpoint at $v$. The bound $m_v\le2$ follows from the four incident squares. The exponent is $-1$ exactly when the surrounding $2$-by-$2$ block is tiled internally by a parallel pair. Boundary points have no negative exponent, since two such dominoes need four squares and a convex corner has no incident midpoint.
+
+\textbf{Prescribe a set $S$ of interior points with exponent $-1$}, leaving other exponents unrestricted. A pair differing by one in both coordinates is impossible because their blocks share a single square. With no such pairs, every component under horizontal and vertical adjacency is a straight run. Two adjacent centers force the common pair of squares to be one domino. A horizontal run of length $k\ge2$ therefore forces a $2$-by-$(k+1)$ strip of vertical dominoes. The vertical case is reversed. Isolated points have both orientations available.
+
+Remove the union of the prescribed blocks to get $R'$. Outside the diagonal obstruction, the coefficient of $\prod_{v\in S}v^{-1}$ is
+\[\mathfit{\frac{F(R)}{\prod_{v\in S}v}\,W(R')\,
+\prod_{\text{runs of length at least two}}\frac{1}{ab}
+\prod_{\text{isolated points}}\left(\frac{1}{NS}+\frac{1}{EW}\right).}\]
+
+In the run product $a,b$ are the two lattice variables immediately beyond its ends along the run. In the last product $N,S,E,W$ denote the four neighbors of that isolated point. Indeed each long strip contributes two midpoint factors at each prescribed center and one at each end. Distinct components use disjoint squares and the remainder cannot touch a prescribed center. With positive weights this coefficient is nonzero exactly when the residual region is tileable. Requiring \textbf{exactly} the negative set can be handled by inclusion--exclusion on additional negative points in the full weighted sum.
+
+Lean checks the capacity arguments, shared and diagonal cases, and the local strip factors. The weighted enumeration checks all 74,386 prescribed sets in nine rectangles using rational arithmetic.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{DominoStrips.choices}, \texttt{DominoStrips.adjacent} and \texttt{DominoStrips.diagonal} check the local capacity and intersection restrictions. The two tiling theorems are invoked from Lai. The exact weighted tests are independent of the formal statements.\par}
+
+The accompanying \texttt{Kenyon102.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S104} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425}{\emph{The space of circular planar electrical networks}}.
+\bibitem{L} T.~Lai, \emph{Proof of a conjecture of Kenyon and Wilson on semicontiguous minors}, \href{https://arxiv.org/abs/1507.02611}{arXiv:1507.02611}.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425v3\#page=24}{The space of circular planar electrical networks, Conjecture 3 and subsequent note crediting Lai}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

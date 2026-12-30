@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Exact uniform unicycle sampling with fewer tree draws},
+pdfsubject={Kenyon research questions, no. 242}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Exact uniform unicycle\\sampling with fewer tree draws}\\[0.4em]
+\large Kenyon research questions, no. 242}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We give exact samplers for spanning unicycles. On a rectangular grid a rule based on the dual tree uses at most $7/4$ uniform tree draws in expectation. A local resampling algorithm needs $1+o(1)$ full-grid draws as both dimensions grow. When Wilson walks are available, we can defer completion until the cycle has been accepted, with at most $9(n-1)/2$ expected walk steps before acceptance on an $n$-vertex rectangle.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Find an efficient exact sampler for uniform cycle-rooted spanning trees~\cite{QuestionSource}.
+
+Each accepted unicycle has exactly $g$ possible marked proposals. A shortest cycle shows optimality among rules that only accept or reject these proposals. In the plane, a dual two-forest identity and a current inequality give the finite bound.
+
+\section{Uniform sampling}
+
+For a finite connected simple graph containing a cycle, fix an edge order and let $g$ be the girth. Sample a uniform spanning tree and a uniform missing edge. Add the edge and \textbf{accept if its rank among the cycle edges is at most $g$}. Otherwise repeat. Equivalently accept a proposed cycle of length $L$ with probability $g/L$.
+
+\textbf{Proof.} Each spanning unicycle has $L$ equally likely proposals, one per deleted cycle edge. Exactly $g$ survive. Therefore the output is uniform, with expected number $\mathbb E_{\rm unif}L/g$ of proposals. This improves the \href{https://arxiv.org/pdf/1203.4858v1\#page=31}{first-edge rule} by a factor of $g$. Some spanning unicycle uses a shortest cycle, since one may attach all remaining vertices by tree edges. No rule retaining the proposed unicycle can accept more equal mass per output under these independent proposals.
+
+
+The edge order can be chosen arbitrarily once for the graph. On acceptance, the cycle edge that produced the output is unnecessary. Girth can be computed by testing shortest paths after single-edge deletions. Tree sampling can use loop-erased walks. The bound $L\le |V|$ gives a polynomial expected number of proposals even without planarity. For a finite unweighted connected graph the walks also have polynomial expected cost by the commute-time identity.
+\section{A finite bound from the dual}
+Let $G$ be a finite connected plane graph containing a cycle, $F$ its number of bounded faces, and $g$ its girth. Write $\tau$ for the number of spanning trees and $U$ for the number of spanning unicycles. The mean number of trials of the sampler just proved is
+\[
+                 \mathcal T=\frac{F\tau}{gU},
+\]
+since Euler's formula gives exactly $F$ missing edges at each spanning tree.
+
+\begin{theorem}
+Suppose all bounded faces have degree $g$, counting edge incidences. Let $s_i$ count edges of face $i$ adjacent to the outer face and put $B=\sum_i s_i$. Then
+\[
+   \mathcal T\le \frac{F}{g\sum_{i=1}^F(2g-s_i)^{-1}}
+                 \le 2-\frac{B}{gF}<2 .
+\]
+In particular for a grid with $x$ by $y$ square faces the mean is at most
+$2-1/(2x)-1/(2y)$. The constant two in the uniform bound is optimal on growing squares.
+\end{theorem}
+\begin{proof}
+Take the dual multigraph with outer vertex $o$ and keep edge labels. Ignore loops, which are absent from spanning forests. By planar duality a spanning tree has complementary edges forming a dual spanning tree, and a spanning unicycle has complement a spanning forest with two components. Indeed removing an edge of the unicycle's cycle leaves a tree, and deleting the corresponding dual tree edge splits it into two trees. Conversely any spanning two-forest can be completed to a tree by an edge between its components. Thus $\tau,U$ also count dual spanning trees and spanning two-forests.
+
+Let $L$ be the dual Laplacian grounded at $o$, $H=L^{-1}$, extended by zero on row and column $o$. The rooted forest version of the matrix-tree theorem and complementary minors give
+\begin{equation}\label{two}
+ \frac U\tau=\sum_{i\ne o}H_{ii}
+                 -\sum_{ij}\big(H_{ii}H_{jj}-H_{ij}^2\big),
+\end{equation}
+where edges are counted once with multiplicity. To verify this, adding a site $i$ to the list of roots gives the normalized count $H_{ii}$ of two-forests separating it from $o$. Each forest contributes the size of its nonroot tree. Its edges in that tree should then each be subtracted once. Deleting a specified such edge $ij$ leaves a three-forest separating $o,i,j$, counted by the corresponding principal minor. This gives \eqref{two} including singletons.
+
+For each directed edge write $A_{ij}=H_{ii}-H_{ij}$. The matrix identity $LH=I$ gives $\sum_{j\sim i}A_{ij}=1$ at each nonroot vertex. Multiply these identities by $H_{ii}$, add, and subtract the minors in \eqref{two}. The net contribution of an edge is
+\[
+       A_{ij}^2+A_{ji}^2-A_{ij}A_{ji}
+       =\tfrac12(A_{ij}^2+A_{ji}^2)+\tfrac12(A_{ij}-A_{ji})^2.
+\]
+For a root edge this is $A_{io}^2$. For an interior edge retain at least half the square at each endpoint. At each vertex $i$ the resulting contribution is bounded below by
+\[
+       \tfrac12\sum_{j\sim i,\ j\ne o} A_{ij}^2
+                  +\sum_{j\sim i,\ j=o} A_{ij}^2
+             \ \ge\ (2g-s_i)^{-1}
+\]
+by weighted Cauchy--Schwarz, since the nonloop degree is at most $g$. Summing and using Cauchy--Schwarz a second time gives $U/\tau\ge F^2/(2gF-B)$. At least one bounded face meets the outer face along an edge by dual connectivity. For the rectangle $F=xy$ and $B=2(x+y)$. The limiting mean in the next section proves optimality.
+\end{proof}
+
+\paragraph{Computational checks.}
+The script \texttt{gridmean.py} compares the Green formula and its current expansion in exact rational arithmetic on 43 rectangles. Nine are also tested by enumerating all trees and all distinct unicycles, including a three-by-three face array with 100,352 trees and 175,264 unicycles. \texttt{WiredFaces.lean} verifies the local algebra, supporting inequalities and the conversion to proposal bounds. The duality and forest-counting step are written arguments.
+
+\section{Three regular lattices}
+
+\href{https://arxiv.org/pdf/1203.4858v2\#page=7}{Kassel, Kenyon and Wu, Table 1 and \S{}5} extend their square-grid computations to triangular and hexagonal lattices. To keep the primal and dual conventions explicit, take the unicycle on the lattice of vertex degree $d$ with faces of length $f$.
+
+\href{https://arxiv.org/pdf/1402.4169\#page=10}{Kassel and Wilson} express the mean length of nontrivial loops by $(1-2(\rho-\tau))/\tau$, with $\rho$ the looping rate and $\tau$ the rate excluding length-two loops. For these unweighted regular lattices symmetry gives $\rho-\tau=1/d$ and $\tau=1/f^2$. Hence the limiting mean cycle length is
+\[
+(1-2/d)f^2=2f,
+\]
+since $df=2(d+f)$. Thus the unicycle means are 6 on the triangular lattice, 8 on the square and 12 on the honeycomb. A two-forest calculation on the dual interchanges the roles of the two nonsquare lattices.
+
+By the acceptance rule above the sampler using girth $f$ has limiting mean two proposals on all three standard free exhaustions with the cited mean limits. Lean checks the degree identities and simplification.
+
+
+
+
+\section{Fewer complete tree draws on rectangles}
+
+The optimality assertion for the girth rule assumed a
+\emph{uniform} missing edge. We now drop that restriction.
+Let the rectangle have $x$ by $y$ square faces. Set
+$F=xy$, $B=2(x+y)$, and let $D$ count bounded faces
+incident with the outer one, with each bounded face
+counted only once. In particular $D\le\min(B,F)$.
+
+\begin{theorem}
+There is an exact sampler using
+\[
+       \frac{(4F+D)\tau}{20U}
+          \ \le\ \frac{(4F+D)(8F-B)}{20F^2}
+          \ \le\ \frac74
+\]
+expected full uniform tree draws. Its expectation tends
+to $8/5$ when both dimensions tend to infinity. Beyond
+tree generation each trial takes linear work.
+\end{theorem}
+
+\begin{proof}
+Draw a uniform tree and root the complementary dual tree
+at the outer face. A missing primal edge corresponds to
+the parent edge of one bounded face. If this face has $k$
+children give that choice $5-k$ tickets. The number of
+tickets is $4F+d_o$, where $d_o$ is the root degree:
+the nonroot vertices have $F-d_o$ children in total.
+Since $d_o\le D$, add $D-d_o$ blanks, and take one of
+the $4F+D$ tickets uniformly. Restart on a blank.
+
+For an actual edge let $L$ be the length of the new primal
+cycle. Accept the resulting unicycle with probability
+\[
+                         \frac{20}{(5-k)L}.
+\]
+To check this is at most one, delete the dual parent edge.
+The finite component away from the root is a connected
+set of squares whose boundary is the primal cycle, by
+tree and cotree duality. If its bounding box has width
+$w$ and height $h$, its perimeter is at least $2(w+h)$.
+Each occupied row contributes at least two vertical
+sides, and similarly for columns. The parent-side cut
+leaves the chosen square with $k$ distinct grid neighbors
+in that component. These $k$ neighbors alone give
+$w+h\ge2+k$, since each uses one different signed direction.
+Thus $L\ge4,6,8,10$ for $k=0,1,2,3$ respectively.
+
+For every marked proposal the probability after acceptance
+is $20/(\tau(4F+D)L)$. Summing over its $L$ possible
+deletions makes all outputs equiprobable. The first bound
+now follows from the two-forest inequality. For the second
+put $s=B/F$. For $s\le1$ use
+$(4+s)(8-s)=35-(1-s)(3-s)$; otherwise use
+$5(8-s)\le35$. The limit follows from the square-lattice
+mean cycle length eight, since $F\tau/U$ is that mean
+and $D/F\to0$. Rooting the dual tree, counting the
+children, selecting a ticket and finding the one tree
+path all take linear work.
+\end{proof}
+
+\section{Decide before completing the tree}
+
+There is also a sampler which completes a tree only once.
+Write $n,m$ for the numbers of vertices and edges of an
+arbitrary finite connected simple graph with at least
+one cycle.
+
+\begin{enumerate}
+\item Draw a uniformly oriented edge $e=(v,w)$, giving
+each orientation of each edge mass $1/(2m)$. Run simple
+random walk from $v$ to $w$ and erase its loops
+chronologically, giving a simple path $P$.
+\item Restart if $P$ is the single edge $e$. Otherwise
+put $L=1+|E(P)|$ and restart unless a coin of probability
+$g/L$ succeeds.
+\item Keep the accepted path, complete the tree by Wilson
+walks to the growing set, and add $e$.
+\end{enumerate}
+
+\begin{proposition}
+The output is uniform. The mean number of raw random-walk
+steps up to acceptance, including the successful trial and
+all erased loops, is
+\[
+            (n-1)\frac{m\tau}{gU}.
+\]
+On a square-grid rectangle it is at most $9(n-1)/2$.
+The subsequent completion costs in expectation at most
+one ordinary Wilson generation at its worst choice of root.
+\end{proposition}
+
+\begin{proof}
+Use \href{https://sites.math.rutgers.edu/~zeilberg/akherim/WilsonSpanningTree.pdf}
+{Wilson's tree algorithm} with $w$ as root and $v$
+as the first vertex. The decision uses precisely the
+path in the prospective uniform tree. The single-edge
+outcome means $e$ is already in the tree. Deferring
+the remaining independent walks leaves the accepted law
+unchanged. Each unicycle has $2L$ generating oriented
+proposals, and each contributes $g/(2m\tau L)$.
+The success probability is $gU/(m\tau)$.
+
+Given $w$, the start is a uniform neighbor of $w$. Adding
+one initial step out of $w$ therefore gives the first return
+walk there. Its mean length is $2m/\deg w$ by the return
+time identity for the stationary mass $\deg w/(2m)$.
+Averaging the length minus one over that mass gives
+$n-1$. Sum over trials, observing that reaching a given
+trial is independent of its own length. No independence
+between length and success within a trial is used.
+For the rectangle $m=2F+B/2$ and $g=4$, so the expected
+trial count is at most
+\[
+       (2+s/2)(8-s)/4=9/2-(s-2)^2/8,\qquad s=B/F.
+\]
+
+For the final assertion, condition on the accepted path.
+Run the remaining walks from fresh independent arrow
+stacks with every vertex of $P$ absorbing. In the
+cycle-popping formulation, every cycle popped in these
+stacks is also legal in a run starting with just $w$
+absorbing. The latter can first perform all these pops
+and then complete. Order independence of cycle popping
+shows the number of used arrows for the larger absorbing
+set is no greater, since one counts the discarded arrows
+and the final arrow at each nonabsorbing vertex. This
+proves the expectation comparison.
+\end{proof}
+
+\subsection*{Implementations}
+
+Run \texttt{python3 fast242.py} for the ticket version
+or add \texttt{--first} for deferred completion. Width
+and height count square faces. The code uses integer
+random choices for all acceptance decisions. The
+\texttt{--check} option sums both accepted masses exactly
+for each output on six small rectangles and checks
+connectivity and edge count on 500 further samples.
+For a $3$ by $3$ array of faces there are $903{,}168$
+tree and missing-edge pairs. The two mean counts, measuring
+full draws for the first rule and path trials for the
+second, are $34496/27385$ and $18816/5477$.
+
+\section{Local resampling with a uniform tree generator}
+
+The previous path-first method uses the internal walks
+of Wilson's algorithm. Suppose instead that a full-grid
+uniform tree generator is supplied as a single operation.
+One can reduce the expected number of calls to $1+o(1)$
+using only small additional tree problems. The construction
+here is for rectangular grids.
+
+\begin{theorem}
+For every integer $r\ge3$ there is an exact sampler using
+at most $F\tau/(4U)$ expected calls to the full tree
+generator. If $r\to\infty$ and $r=o(\min(x,y))$, this
+mean tends to one. With logarithmic $r$ the expected
+additional work is linear in the number of vertices plus
+a polynomial in $\log n$, counting the large grid scans
+in the adjacency-list model. The bound counts the local
+operations separately from full tree generation.
+\end{theorem}
+
+\begin{proof}
+For a tree $T$ and grid edge $e$, write $d$ for the length
+of its endpoint path in $T$. The desired proposal mass,
+apart from a constant, is
+\[
+    c(T,e)=\begin{cases}
+      0 & d=1,\\
+      1/(d+1)&d>1 .
+    \end{cases}
+\]
+Summing over all trees and edges gives $U$. Put
+$\alpha=1/(r+2)$, $h=1/4-\alpha$. Use the following
+upper weight, retaining the exact short paths:
+\[
+    c^+(T,e)=\alpha\mathbf1_{\{e\notin T\}}+
+       \sum_{P\subset T} x_P,\qquad
+     x_P=\frac1{|P|+1}-\alpha.
+\]
+The sum is over simple paths between the endpoints with
+$2\le |P|\le r$. They have length at least three and
+at most one occurs in any tree. All of them lie in the
+induced ball $I_e$ of graph radius $r$ about a fixed
+endpoint. Let $p_e(P)$ denote the probability that the
+uniform tree of this free ball contains $P$. Define
+\[
+   B_r=\alpha F+\sum_e\sum_P x_P p_e(P),\qquad
+   M=\alpha F+mh .
+\]
+Only $M$ is needed to run the algorithm.
+
+\textbf{Local selection.} With probability $\alpha F/M$
+select the base choice. Otherwise sample a uniform grid edge
+$e$ and the uniform tree of $I_e$. If its endpoint path
+$P$ is short as above, select this edge and path with
+probability $x_P/h$. On any unsuccessful choice repeat
+the local selection alone. The resulting probabilities
+are $\alpha F/B_r$ for the base choice and
+$x_P p_e(P)/B_r$ for each edge and path.
+
+\textbf{One global call.} Draw an independent uniform
+tree of the full grid. On the base choice take a uniform
+missing edge in this tree. Otherwise retain all tree
+edges outside the edge set of $I_e$, calling this exterior
+forest $J$. Its components wire together some vertices
+of $I_e$. Conditional on $J$, the inside is a uniform
+tree of the contracted ball; keep parallel edges labeled.
+Every component of $J$ meets the ball since the original
+tree was connected. There is a bijection between these
+contracted trees and completions of $J$.
+
+Let $p_{e,J}(P)$ be the chance of containing $P$ in this
+conditional tree. It is at most $p_e(P)$. Indeed a forest
+inclusion probability factors, in any fixed order, into
+successive edge-inclusion probabilities after contracting
+the earlier edges. For unit conductances each such
+probability is the effective resistance across that labeled
+edge by the matrix-tree theorem, or by differentiating
+the grounded determinant in its conductance. Additional
+vertex identifications only decrease resistance by the
+Dirichlet principle. If $P$ acquires a cycle under the
+identifications the probability is zero.
+
+Restart from local selection unless a coin of probability
+$p_{e,J}(P)/p_e(P)$ succeeds. On success sample a new
+inside tree conditional on $P$, by contracting $P$ as
+well and then restoring its edges. Both probabilities
+are exact determinant ratios. This correction needs
+only the actual wiring, and one does not enumerate
+possible paths in advance.
+
+\textbf{Last coin.} With the resulting $T,e$ accept
+with probability $c(T,e)/c^+(T,e)$, otherwise start
+afresh. On acceptance output $T\cup\{e\}$.
+A zero denominator is never sampled. If the path is short
+the coin always succeeds. If long it has probability
+$(r+2)/(d+1)$.
+
+For the mass computation the base term contributes
+$\alpha/(B_r\tau)$ to each missing-edge pair. For a
+fixed exterior with $N$ completions and $k$ including
+$P$, the short-path contribution to a specified compatible
+completion is
+\[
+     \frac{x_Pp_e(P)}{B_r}\frac{N}{\tau}
+             \frac{k/N}{p_e(P)}\frac1k
+                  =\frac{x_P}{B_r\tau}.
+\]
+There is no contribution when $k=0$. Thus before the
+last coin each pair has mass $c^+(T,e)/(B_r\tau)$.
+After it each unicycle has mass $1/(B_r\tau)$,
+giving the expected number $B_r\tau/U$ of global calls.
+
+\textbf{Bounds.} Since $\sum_Pp_e(P)$ is at most the
+free-ball probability of missing $e$, it is at most the
+full-grid probability of missing $e$, by the same resistance
+inequality. The latter probabilities sum to $F$.
+Consequently $B_r\le(\alpha+h)F=F/4$.
+For the limit compare the free-ball and full-grid
+endpoint paths by Wilson walks started at one endpoint
+and stopped on hitting the other. For a ball away from
+the grid boundary, these walks can be taken identical
+until reaching distance $r$ or the target, whichever
+comes first. The chance of the former before the latter
+is at most $p_r$, tending to zero by recurrence of simple
+random walk on $\mathbb Z^2$. On the event of agreement
+the short-path contributions agree exactly. The fraction
+of edges in the boundary strip is $O(r/x+r/y)$.
+Comparing $B_r$ with the full-grid sum of expected
+$c^+$, and then of $c$, gives
+\[
+ 0\le\frac{B_r}{m}-\frac{U}{m\tau}
+           \le \alpha+\tfrac14p_r+O(r/x+r/y).
+\]
+The dual bound gives $U/(m\tau)\ge F/(8m)$, bounded away
+from zero. This proves the limit independently of the
+infinite-volume cycle-length formula.
+
+Finally the expected number of local selections is
+$M\tau/U=O(1)$ by the same lower bound. The ball has
+$O(r^2)$ vertices. The exterior identifications can be
+computed by a linear scan of its tree components. In a
+local connected graph, crude commute-time bounds give
+polynomial expected work for Wilson walks. Integer
+Laplacian determinants have polynomial bit length in
+the local graph size by the determinant expansion, and
+fraction-free elimination has polynomial cost there.
+Exact rational coins use uniform integers, for example
+by rejection of excess binary strings. One full-tree
+path search costs linear work. These bounds give the
+stated complexity and explain the tradeoff with a
+direct draw using dual tickets.
+\end{proof}
+
+The accompanying \texttt{patch242.py} implements this
+method. Its \texttt{--check} option compares free and
+wired determinant ratios to direct counts, sums the
+resulting masses, and checks that every output has the
+same mass in each of five cases. For the $2$ by $3$
+rectangle at radius three it gives mean full draws
+$47260987/42193120$. The count excludes the small local
+trees. The additional computations can dominate on small
+grids, and the theorem makes no wall-clock speed claim.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{UnicycleSampler.kept\_per\_cycle} and \texttt{UnicycleSampler.optimal\_per\_cycle} check retention and optimality. \texttt{WiredFaces.rectangle} checks the grid bound. The dual forest argument is proved in the text, with exact grid computations in the accompanying scripts. \texttt{DeletionLaw.fiber}, \texttt{DeletionLaw.balanced}, \texttt{DeletionLaw.equalMass} and \texttt{DeletionLaw.weightedMass} count the actual edge-set preimages and their mass. \texttt{TreeWork.tickets}, \texttt{TreeWork.efficiency} and \texttt{TreeWork.precheck} check the improved cost bounds. \texttt{PatchProposal.path}, \texttt{PatchProposal.finalCoin} and \texttt{PatchProposal.limitDraws} prove the conditioning and limiting algebra.\par}
+
+The accompanying \texttt{Kenyon242.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v1\#page=31}{On the uniform cycle-rooted spanning tree in $\mathbb{Z}$$^{2}$, Version 1, \S{}8, item 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

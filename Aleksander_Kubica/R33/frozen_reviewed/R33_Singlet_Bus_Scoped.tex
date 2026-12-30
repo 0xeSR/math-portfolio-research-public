@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbf 1}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Exponential thermal suppression of a simulated singlet-bus spectral band}}
+\title{Exponential thermal suppression of a simulated singlet-bus spectral band}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A simulator which faithfully encodes low-energy target states need not preserve their thermal probability at a fixed physical temperature. We isolate a quantitative obstruction for a singlet-bus construction: if the unperturbed mediators independently contain an energy-zero singlet and an energy-one triplet, and the full simulator obeys a two-sided relative quadratic-form comparison, then the Gibbs probability of its simulated band is at most
+\[
+ e^{2\beta u}\bigl(1+3e^{-(1+u)\beta}\bigr)^{-L},
+\]
+where $L$ is the number of mediators and $u$ is the stated comparison error. For fixed inverse temperature $\beta>0$ and uniformly bounded small $u$, the upper bound is exponentially small in $L$. The exact finite spectral-counting and weighted-ratio argument is checked in Lean~4. The bus Hamiltonian realization and the spectral min--max bridge are stated explicitly as written or external inputs. This is an obstruction for the specified simulator only, not a general no-go theorem for fixed-temperature Hamiltonian simulation.
+\end{abstract}
+
+\section{Setting}
+The low-energy simulator in the supplied research manuscript \cite{Original} associates a target Hamiltonian to a family of physical exchange-coupled spin systems. Its effective interaction scale can decrease as the mediators become larger. The issue here is different from low-energy spectral accuracy: the number of mediator excitations can make the simulated band's probability under the full physical Gibbs state extremely small.
+
+Low-energy simulation and the reproduction of equilibrium partition functions have been treated together in the broader Hamiltonian-simulation literature, notably Cubitt, Montanaro and Piddock \cite{CMP}. Thus the distinction between low-energy spectral simulation and faithful finite-temperature simulation is not new. We prove only the particular explicit bound in Proposition 5.1 of \cite{Original} and its finite spectral formulation.
+
+Let the data Hilbert space have finite dimension $d\ge1$, and let $L\ge1$ independent mediator spaces each have a finite-dimensional nonnegative Hermitian Hamiltonian $B_j$. Assume each $B_j$ has at least one eigenstate of energy $0$ and three orthogonal eigenstates of energy $1$. Other eigenstates may exist. The unperturbed Hamiltonian, with tensor identities implicit, is
+\[
+ H_0=I_{\rm data}\otimes\sum_{j=1}^L B_j .
+\]
+Let $A$ be a Hermitian simulator Hamiltonian on the same finite-dimensional Hilbert space. For $0\le u\le 1$ suppose
+\begin{equation}\label{form}
+ (1-u)H_0-uI\preceq A\preceq(1+u)H_0+uI .
+\end{equation}
+Let $P$ be a rank-$d$ projection commuting with $A$; in the application it is the actual simulated low-energy spectral-band projector. Write
+\[
+ \rho_\beta=\frac{e^{-\beta A}}{Z_A(\beta)},\qquad
+ Z_A(\beta)=\Tr(e^{-\beta A}).
+\]
+
+\begin{theorem}[Thermal band bound]\label{main}
+Under the stated hypotheses, for every $\beta\ge0$,
+\begin{equation}\label{bound}
+ \Tr(P\rho_\beta)
+ \le \frac{e^{2\beta u}}{(1+3e^{-(1+u)\beta})^L}.
+\end{equation}
+No assumption about the multiplicities of higher mediator excitations is needed.
+\end{theorem}
+
+\begin{proof}
+First, $H_0\succeq0$ and $1-u\ge0$, so the lower comparison gives $A\succeq-uI$. Every eigenvalue $a_i$ of $A$ is at least $-u$. Because $P$ commutes with $A$, its range has a common eigenbasis with $A$ and contains $d$ eigenvalues counted with multiplicity. Hence
+\begin{equation}\label{num}
+ \Tr(P e^{-\beta A})\le d e^{\beta u}.
+\end{equation}
+
+For the denominator, order the eigenvalues $a_i$ of $A$ and $h_i$ of $H_0$ in increasing order. The upper quadratic-form inequality and the eigenvalue min--max principle give
+\[
+ a_i\le(1+u)h_i+u
+\]
+for each $i$. Since $\beta\ge0$,
+\[
+ Z_A(\beta)=\sum_i e^{-\beta a_i}
+ \ge e^{-\beta u}\sum_i e^{-(1+u)\beta h_i}
+ =e^{-\beta u}Z_{H_0}((1+u)\beta).
+\]
+This uses scalar monotonicity after eigenvalue comparison; it makes no claim that the operator exponential is order preserving.
+
+For any $t\ge0$, choose the four specified orthogonal mediator eigenvectors in each factor, one at energy zero and three at energy one. The tensor products of these vectors, together with an orthonormal basis of the data factor, give $d\,4^L$ orthogonal eigenvectors of $H_0$. Their energies are the sums of the chosen one-mediator energies. Their total Gibbs weight is exactly
+\[
+ d\sum_{k=0}^L\binom{L}{k}3^k e^{-tk}
+ =d(1+3e^{-t})^L .
+\]
+All omitted weights are positive, and therefore
+\begin{equation}\label{den}
+ Z_A(\beta)\ge d e^{-\beta u}(1+3e^{-(1+u)\beta})^L.
+\end{equation}
+Divide \eqref{num} by \eqref{den}. Both sides use the full simulator spectrum, and the factor $d$ cancels.
+\end{proof}
+
+\section{Application to the stated exchange singlet bus}
+The singlet-bus notation of \cite[Proposition 5.1]{Original} has $d=2^n$, where $n$ is the number of data qubits. Subtracting the stated common scalar energy does not change the normalized Gibbs state. Each independent mediator has the specified energy-zero singlet and energy-one triplet. The required bus resolvent estimate in that manuscript gives \eqref{form} for
+\[
+ u=\frac{20L}{\sqrt p}\le\frac1{50}
+\]
+in the regime $p\ge10^6L^2$ (here $p$ is the mediator size parameter, not a probability). The spectral band in the original construction has rank $2^n$. In this application the quadratic-form estimate and identification of that rank-$2^n$ band are inputs from the supplied simulator construction, not separately established here.
+
+\begin{corollary}[Uniform fixed-temperature decay]
+If the preceding bus inputs hold, then for fixed $\beta>0$ and every $p\ge10^6L^2$,
+\[
+ \Tr(P_{\rm low}\rho_\beta)
+ \le e^{\beta/25}\left(1+3e^{-51\beta/50}\right)^{-L}.
+\]
+In particular the simulated band has exponentially vanishing equilibrium weight as $L\to\infty$, uniformly in this range of $p$.
+\end{corollary}
+\begin{proof}
+Since $u\le1/50$, the numerator in \eqref{bound} is at most $e^{\beta/25}$ and its denominator is at least $(1+3e^{-51\beta/50})^L$. For every fixed finite $\beta>0$ this base is strictly greater than one.
+\end{proof}
+
+This is a statement about the probability of a measurement of the simulated-band projector in the physical equilibrium state. It does not bound the trace distance of the decoded data marginal from a particular target Gibbs state. In particular it does not exclude other simulation architectures with different excitation gaps, entropic suppression, active initialization, or an energy scale growing with the system. It also does not contradict low-energy simulation under a specified spectral input, and makes no claim about the full ground-state compiler, preparation complexity or memory lifetime.
+
+\section{Exact finite formal verification}
+In the previously archived Mathlib supplement, the statement \texttt{ThermalWitness.low\_band\_ratio} in \texttt{GibbsBand.lean} checks the final ratio implication of bounds \eqref{num} and \eqref{den}; this was part of the shared twelve-declaration thermal-witness replay. The fresh generic Std reconstruction implements the finite spectrum calculation itself:
+\begin{center}
+\small\texttt{SingletBusBand.simulated\_band\_bound}.
+\end{center}
+
+In the formal model, the spectrum of the chosen four states per mediator is a literal recursively constructed list. Starting with the list $[0]$, one new mediator replaces a list $W$ by
+\[
+ W\,\Vert\,(W+1)\,\Vert\,(W+1)\,\Vert\,(W+1),
+\]
+where $\Vert$ denotes concatenation and $W+1$ is the list with one added to every energy. Repeating the list $d$ times accounts for the data multiplicity. The declaration \texttt{spectrum\_partition} proves its exact Gibbs weight $(1+3\exp(-t))^L$ for arbitrary $L$. The finite sum is defined in the source, not assumed from an abstract product formula.
+
+The full actual spectral list and the band list are elements of a generic linearly ordered field; the band is a sublist of the full spectrum of length $d$, so repeated eigenvalues are counted with their true multiplicities. The hypothesis that a selected sublist is aligned with the preceding tensor spectrum means literally that each selected perturbed eigenvalue is bounded above by $(1+u)h_i+u$ for its corresponding unperturbed energy. This alignment follows in the written physical application by choosing the appropriate indices after sorting both spectra and then reordering the lists together. There are no assumptions about precomputed partition functions. The declaration \texttt{aligned\_partition\_lower} proves the weighted denominator bound, \texttt{band\_partition\_upper} proves the numerator bound from the actual lower bound $-u$ on each full eigenvalue, and \texttt{simulated\_band\_bound} proves the exact quotient inequality.
+
+The source \texttt{SingletBusBand.lean} uses Lean 4.33.0 (Std), with explicit scalar exponential positivity, monotonicity, additivity and value at zero. Its principal axiom reports contain only standard \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The named real exponential, finite-dimensional complex spectral theorem, min--max comparison from Hermitian operator inequalities, actual mediator spin decomposition, and original bus resolvent construction remain written standard mathematics or specified model inputs. Thus this is a checked finite spectral theorem and a conditional written physical application, not a full kernel verification of the original version~14 thermal quantum-complexity manuscript. Historical novelty requires independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Original} S.~S. Rangineeni, \emph{Thermal Quantum Complexity in Unit Heisenberg Models}, supplied research manuscript, version 14, December 2026, Proposition 5.1.
+\bibitem{CMP} T.~S. Cubitt, A. Montanaro and S. Piddock, Universal quantum Hamiltonians, \emph{Proc. Natl. Acad. Sci. USA} 115 (2018), 9497--9502. arXiv:1701.05182.
+\end{thebibliography}
+\section*{AI disclosure}
+AI assisted with mathematical development, theoretical modeling, formal verification and manuscript preparation under the author's direction. This manuscript has not been peer reviewed.
+\end{document}
+

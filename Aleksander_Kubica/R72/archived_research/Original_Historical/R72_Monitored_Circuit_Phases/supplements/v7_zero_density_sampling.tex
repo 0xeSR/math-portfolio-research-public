@@ -1,0 +1,143 @@
+
+\subsection{An actual Born-trajectory sampler at zero entropy density}
+\label{sec:v7-subexp-sampler}
+We return to the ordinary one-dimensional periodic Haar brickwork with even length \(L\), initially a product pure state and fixed \(d\), with unital site projective monitoring. Entropies in this subsection are in bits. The same argument permits independent fresh exact local unitary \(1\)-design gate ensembles and efficient unital averaged single-site instruments, provided their outcomes can be sampled and their Kraus updates implemented at bounded local cost. We give an ideal real-arithmetic approximate sampling theorem, using arithmetic, square roots, comparisons and an oracle for the genuine continuous Haar-control draws (not an exact SVD oracle). No polynomial-time, worst-case-circuit, finite-precision Haar-label total variation, or unconditional classical complexity separation is asserted.
+
+\begin{lemma}[Pure-trajectory Schmidt tails uniformly in time]\label{lem:v7-pure-schmidt-tail}
+For each \(\epsilon>0\), there are \(b_0,C_\epsilon,c_\epsilon>0\) such that for any interval of \(n\le L/2\) sites with \(n\) sufficiently large, and any full-layer time \(t\ge b_0+1\),
+\[
+ \mathbb E_{\mathrm{Born}}
+ \sum_{\lambda<2^{-n(h_\infty+\epsilon)}}\lambda
+ \le C_\epsilon e^{-c_\epsilon n},
+ \tag{16}\label{eq:v7-pure-tail}
+\]
+where \(\lambda\) are the squared Schmidt coefficients across the interval cut in the actual normalized pure branch. Constants are uniform in \(L,t\) and the cut (finite parity changes only affect the bounded remainder in the construction).
+\end{lemma}
+\begin{proof}
+Use the fixed recent-window proof of the first inequality of Lemma~\ref{lem:v7-D-stationary}, choosing its window \(b_0\) and block side \(\ell\) at fixed \(\epsilon\). The first fully averaged Haar matching replaces the arbitrary input by the exact product maximally mixed state (the same is true for an exact \(1\)-design on each pair); all subsequent averaged layers preserve it. Thus, after ignoring all records earlier than the last \(b_0\) layers, the unconditional input to that fixed window is precisely the maximally mixed product. The selected separated recent-window coarse block records and their local quantum marginals have the same joint law as in the stationary construction, by disjoint backwards cones. There is a projector measurable in their coarse labels, rank at most \(2^{n(h_\infty+3\epsilon/4)}\), with expected mass \(1-e^{-\Omega(n)}\). Its expected mass under the actual local pure-trajectory marginal is the same by conditional expectation. Ky Fan's principle and the rank times spectral threshold argument in Lemma~\ref{lem:v7-D-stationary} give \eqref{eq:v7-pure-tail}. All blocks and buffers are kept within the interval and avoid its two ends; since \(n\le L/2\) and \(L\) is sufficiently large, their backwards cones also have the ordinary line geometry. Thus all estimates are uniform in the total earlier depth.
+\end{proof}
+
+As a structural consequence, for each fixed \(\epsilon>0\), pure states at all times through a sufficiently small exponential horizon, simultaneously with probability \(1-e^{-\Omega_\epsilon(L)}\) under the actual record, have matrix-product approximants of bond dimension \(\lceil2^{(h_\infty+\epsilon)L/2}\rceil\) and exponentially small norm error. To see this, apply \eqref{eq:v7-pure-tail} to the smaller of the two intervals of every linear-order cut. Very short cuts have exact rank below the bound; all remaining interval lengths are at least a fixed fraction of \(L\), so Markov and the union bound over \(O(L)\) cuts and sufficiently few exponential times give simultaneous exponentially small discarded weights. The first \(b_0\) times have rank at most \(d^{4b_0}\) across each cut, since at most two nearest-neighbor gates cross a periodic interval boundary per layer and measurements cannot increase branch Schmidt rank. Successive left-to-right tensor SVD gives an approximate MPS with squared approximation error bounded by the sum of the exact unfolding tails: at each cut the previously accumulated left isometry acts contractively on a rank-bound optimal approximation of the original unfolding, and the successive discarded components are orthogonal. Normalization costs at most a factor two in norm error.
+
+This existence statement alone would not establish a stable evolving MPS sampler, because truncating an already approximate state can amplify earlier errors. We next prove a quantitative remedy by reserving extra bond dimension.
+
+\begin{lemma}[Oversized-rank SVD stability]\label{lem:v7-svd-overrank}
+Let \(A,B\) be arbitrary complex matrices of the same shape and \(\operatorname{rank} B\le k\). For \(m\ge k\), write \(A_m\) for any top-\(m\) singular-value truncation (identity if the dimension is smaller). Set
+\(\kappa=4\sqrt{k/(m-k+1)}\).
+Then
+\[
+ \|A_m-B\|_{\rm F}^2\le(1+\kappa)\|A-B\|_{\rm F}^2.
+ \tag{17}\label{eq:v7-stableSVD}
+\]
+For a general target \(B\), with distance \(\delta\) from its best rank-\(k\) approximation, it follows that
+\[
+ \|A_m-B\|_{\rm F}
+ \le (1+\kappa)\|A-B\|_{\rm F}+(2+\kappa)\delta .
+ \tag{18}\label{eq:v7-SVD-approx}
+\]
+\end{lemma}
+\begin{proof}
+Let \(E=A-A_m\), \(e=\|A-B\|_{\rm F}\), and assume otherwise that the truncation is nontrivial. By optimality, \(\|E\|_{\rm F}\le e\), and the \((m+1)\)-st singular value obeys \(\|E\|_\infty\le e/\sqrt{m-k+1}\): the squared rank-\(k\) residual of \(A\) is at most \(e^2\) and includes singular values \(k+1,\ldots,m+1\). Project \(B\) onto the left and right residual singular subspaces of \(E\), obtaining \(B_\perp\) of rank at most \(k\) with \(\|B_\perp\|_{\rm F}\le \|P_\perp(B-A)Q_\perp\|_{\rm F}+\|E\|_{\rm F}\le2e\). Hence \( |\langle E,B\rangle|=|\langle E,B_\perp\rangle|\le\|E\|_\infty\sqrt{k}\|B_\perp\|_{\rm F}\le2\sqrt{k/(m-k+1)}e^2\).
+Orthogonality of \(E\) and \(A_m\) now gives
+\[
+ \|A_m-B\|_{\rm F}^2=e^2-\|E\|_{\rm F}^2+2\operatorname{Re}\langle E,B\rangle
+ \le(1+\kappa)e^2 .
+\]
+For a general \(B\), apply this bound relative to its rank-\(k\) approximation, then the triangle inequality and \(\sqrt{1+\kappa}\le1+\kappa\).
+\end{proof}
+
+
+\paragraph{Finite arithmetic realization of the stable truncation.}
+No exact singular-value-decomposition oracle is needed in the algorithm. For a small normalized MPS center matrix \(A\), \(\|A\|_{\rm F}=1\), set \(H=AA^\dagger\), of size \(N_c\). Perform largest-off-diagonal complex Hermitian Jacobi rotations: at each step diagonalize the selected \(2\times2\) Hermitian principal block by a unitary rotation, using arithmetic and square roots, and update the similarity. The off-diagonal squared Frobenius norm decreases by twice that selected entry's modulus squared, at least \(2/[N_c(N_c-1)]\) times the current off-diagonal squared norm. Since \(\|H\|_{\rm F}\le1\), \(O(N_c^2\log(1/\varepsilon_0))\) rotations suffice to obtain a unitary \(U\) with
+\[
+ \|U^\dagger H U-\operatorname{diag}(U^\dagger H U)\|_{\rm F}\le\varepsilon_0.
+\]
+The diagonalization of a \(2\times2\) block needs no division by an unresolved spectral gap: if its off-diagonal is zero no rotation is needed; otherwise use the positive square-root formula for the two distinct eigenvalues and normalize an eigenvector. All of these are finite ideal-arithmetic operations. Let \(P\) be the \emph{exact orthogonal} projector onto the \(m\) columns of \(U\) with largest associated diagonal entries (deterministic ties); retain \(PA\). Put \(\widetilde H=U\operatorname{diag}(U^\dagger HU)U^\dagger\), so \(\|H-\widetilde H\|_\infty\le\varepsilon_0\).
+
+For any rank-\(k\) target \(B\), \(e=\|A-B\|_{\rm F}\), set \(E=(I-P)A\), \(\beta=\sqrt{2m\varepsilon_0}\), \(\gamma=\sqrt{2\varepsilon_0}\). Comparing the top-\(m\) projector of \(H\) and \(P\) by their traces against \(\widetilde H\) gives
+\(\|E\|_{\rm F}^2\le e^2+2m\varepsilon_0\), hence \(\|E\|_{\rm F}\le e+\beta\). Weyl's inequality further gives
+\[
+ \|E\|_\infty^2
+ =\|(I-P)H(I-P)\|_\infty
+ \le\lambda_{m+1}(H)+2\varepsilon_0
+ \le e^2/(m-k+1)+2\varepsilon_0 .
+\]
+The projector and the covariance approximant are lifted through the exact canonical left isometry to the full physical unfolding (zero covariance off its support). Thus the comparisons apply to any physical target \(B\), without assuming that its row or column spaces lie in the simulated center's spaces. \(P\) is still a top-\(m\) projector of \(\widetilde H\) even in the full space, with possible zero eigenvalues outside the support. The inequalities are trivial if \(m\) already spans the center. Thus \(\|E\|_\infty\le e/\sqrt{m-k+1}+\gamma\). The residual projection \((I-P)B\) has rank at most \(k\) and Frobenius norm at most \(2e+\beta\). As \(PA\perp E\), the same difference-of-squares computation as in Lemma~\ref{lem:v7-svd-overrank} gives
+\[
+ \|PA-B\|_{\rm F}^2
+ \le (1+\kappa)e^2+6\sqrt{k}\beta e+2\sqrt{k}\beta^2
+ \le\big((1+\kappa)e+4\sqrt{k}\beta\big)^2 .
+\]
+For a general target add \((2+\kappa)\delta\) to this norm bound, with \(\delta\) its optimal rank-\(k\) residual. On an unnormalized branch perform the Jacobi construction after dividing its center by its Frobenius norm, then apply the same projector before rescaling to the original branch. The additive error \(4\sqrt{k}\beta\) is thereby multiplied by the incoming branch norm, so the integrated additive error is at most \(4\sqrt{2km\varepsilon_0}\) when the integrated squared branch norms are at most one. Zero branches stay zero. All center contractions and canonical isometries may be constructed by finite ideal-arithmetic Gram--Schmidt/QR operations, and the new \(m\)-dimensional left isometry is given by the selected columns of \(U\); retaining \(PA\) needs no SVD. We take \(\varepsilon_0=2^{-L^2}\), giving only a polynomial factor in \(L\) in the rotation count and a superexponentially small additive error. The truncation is still an exact orthogonal projection, so the abort probability remains the exact discarded squared norm in this arithmetic model.
+
+\begin{theorem}[Zero-density subexponential arithmetic sampling]\label{thm:v7-zero-density-sampling}
+Assume \(h_\infty=0\) in the model of Lemma~\ref{lem:v7-pure-schmidt-tail}. For every sufficiently small fixed \(\eta>0\), there are \(c_\eta,C_\eta>0,L_\eta\) such that for all \(L\ge L_\eta\) and \(T\le e^{c_\eta L}\), a sequential MPS sampler of bond dimension at most \(\lceil2^{\eta L}\rceil\) samples the complete actual Born record, up to total variation error \(C_\eta e^{-c_\eta L}\), in arithmetic time \(\operatorname{poly}(L,T,d,2^{\eta L})\). The output also specifies an approximate conditional pure-state MPS on a successful sample, with integrated branch error tending to zero. Consequently for every desired positive runtime exponent and every polynomial horizon the arithmetic runtime exponent in \(L\) can be made smaller than that exponent, without choosing a new physical trajectory unraveling. For any prescribed subexponential horizon, diagonal choices of the bond exponent give a subexponential arithmetic-time family with vanishing error; no effective universal rate of those diagonal choices is asserted.
+\end{theorem}
+\begin{proof}
+Fix \(\eta>0\) small, use Lemma~\ref{lem:v7-pure-schmidt-tail} with, for example, \(\epsilon=\eta/2\), and take
+\[
+ k_0=\left\lceil2^{\eta L/3}\right\rceil,\qquad
+ k=d^4 k_0,\qquad m=\left\lceil2^{\eta L}\right\rceil .
+\]
+For any linear-order cut, either its smaller side has at most \(\log_d k_0\) sites, so the exact Schmidt rank is at most \(k_0\), or that side has size at least a fixed positive fraction of \(L\). In the second case the number of eigenvalues at or above \(2^{-\eta n/2}\) is at most \(2^{\eta n/2}\le2^{\eta L/4}\le k_0\); the squared tail beyond \(k_0\) is therefore bounded in mean by \(C e^{-cL}\). Early depths below \(b_0+1\) have exact rank bounded by \(d^{4(b_0+1)}\), so this uniform actual mean-tail estimate holds after every completed layer.
+
+It also holds with rank \(k=d^4k_0\) at any intermediate physical step within a layer (some disjoint gates and masks/outcomes performed). For a fixed cut choose a rank-\(k_0\) approximation of the true unnormalized branch at that layer's beginning by Schmidt truncation. Apply the identical subsequent physical branches to it. Only the at-most-two gates crossing this cut can increase Schmidt rank, each by at most \(d^2\) by operator Schmidt rank; every local instrument branch acts on its own side and cannot increase the rank. Thus the resulting candidate has rank at most \(k\). Integrated squared vector error is preserved under each physical instrument (sum of \(K^\dagger K\) is identity, including control priors). The expected optimal rank-\(k\) squared truncation error of the true intermediate branches is no larger than this candidate error. This argument is uniform over cuts and intermediate steps; it does not require that a single rank-\(k\) tensor approximation work for all cuts at once.
+
+The sampler maintains an MPS in the fixed linear site order, with maximum bond rank \(m\). It samples actual independent controls and masks and applies the physical gates. A two-site gate is an MPO of bond dimension at most \(d^2\), including the periodic wrap gate, so the temporary MPS rank is at most \(d^2m\). Canonical tensor factorizations and the just-described single-cut orthogonal projections reduce every bond to \(m\), using a polynomial number of arithmetic and square-root operations in \(L,d,m\) (with \(\log(1/\varepsilon_0)=O(L^2)\)). Measure each prescribed site by the actual outcome instrument using Born probabilities of the current simulated normalized vector; local Kraus maps do not increase bond rank. A truncation is treated as an additional abort test: its squared retained norm gives the acceptance probability for the current normalized vector, and on acceptance normalize the retained vector. This rule is essential only to ensure a probability-law interpretation of unnormalized errors.
+
+For analysis let \(\psi_z\) and \(\phi_z\) be the exact and the truncated unnormalized branch vectors on all possible physical prefix records \(z\), defined relative to the same measure of controls and countable outcomes. The truncated vector is obtained by the deterministic homogeneous Jacobi-projector truncation on this branch (choose deterministic tie rules). Zero branches remain zero. On nonabort records the algorithm's probability density is exactly \(\|\phi_z\|^2\): the normalization factors of successive physical and truncation tests telescope. Moreover \(\int\|\psi_z\|^2\,dz=1\), while \(\int\|\phi_z\|^2\,dz\le1\).
+
+Use the integrated vector error \(e_j=(\int\|\phi_z-\psi_z\|^2dz)^{1/2}\). Each physical instrument preserves it, since the branch Kraus sum is trace preserving on each prior record. For an \(m\)-dimensional Jacobi projection at a particular cut, view the branch vector as its corresponding unfolding, represented on the canonical small center. The finite-arithmetic stability inequality proved above, followed by Minkowski across labels, yields
+\[
+ e_{j+1}\le (1+\kappa)e_j+(2+\kappa)\Delta_j+\zeta_L,\qquad
+ \Delta_j^2=\int\operatorname{dist}_{k}(\psi_z)^2\,dz\le C e^{-cL},\quad
+ \zeta_L=4\sqrt{2km\,2^{-L^2}}.
+ \tag{19}\label{eq:v7-sampler-recurrence}
+\]
+Here \(\operatorname{dist}_{k}\) is distance to the rank-\(k\) matrices for this cut. The preceding partial-layer estimate gives the bound on \(\Delta_j\), and it applies also to successive numerical cut truncations between the same physical steps, since the exact target does not change at those truncations. With our \(k,m\), \(\kappa=4\sqrt{k/(m-k+1)}\le C'e^{-c'L}\). Starting from an exact product MPS, \(e_0=0\). There are at most \(N_{\rm tr}=O(L^2T)\) cut truncations, even if each gate is followed by a complete sweep over bonds. Iterating \eqref{eq:v7-sampler-recurrence} gives
+\[
+ e_{\rm end}\le N_{\rm tr}\big((2+\kappa)\max_j\Delta_j+\zeta_L\big)\,
+ e^{\kappa N_{\rm tr}} .
+\]
+Choose \(c_\eta>0\) sufficiently small compared with \(c,c'\). For \(T\le e^{c_\eta L}\), this is at most \(C_\eta' e^{-c_\eta L}\), adjusting constants to absorb powers of \(L\).
+
+Finally,
+\[
+ \int\big|\|\psi_z\|^2-\|\phi_z\|^2\big|\,dz
+ \le \left(\int\|\psi_z-\phi_z\|^2dz\right)^{1/2}
+       \left[\left(\int\|\psi_z\|^2dz\right)^{1/2}
+          +\left(\int\|\phi_z\|^2dz\right)^{1/2}\right]
+ \le2 e_{\rm end}.
+\]
+The abort probability is \(1-\int\|\phi_z\|^2dz\le2e_{\rm end}\), so the total variation to the actual law with zero abort weight is at most \(2e_{\rm end}\). On accepted records the output MPS is the corresponding normalized \(\phi_z\); the integrated unnormalized-vector error proved above controls the joint output cq state as well, since rank-one matrices formed from two vectors differ in trace norm by at most their sum of norms times their vector distance. This proves the approximation assertion. The ideal-arithmetic runtime, counting each arithmetic, comparison and square-root operation and ideal Haar draw as an operation, is polynomial in \(L,T,d,m\) by construction. For fixed \(\eta\) the bound is exponential with arbitrarily small prescribed exponent as \(\eta\) decreases; on any prescribed \(T(L)=e^{o(L)}\), a diagonal choice of \(\eta\downarrow0\) gives the claimed family.
+\end{proof}
+
+\begin{remark}
+Related MPS and sequential sampling work long predates this argument, e.g. Napp et al., \emph{Efficient Classical Simulation of Random Shallow 2D Quantum Circuits}, Phys.\ Rev.\ X 12, 021021 (2022), and monitored unraveling schemes. The present sufficient condition is the zero thermodynamic-first purification entropy density; it controls the exact true Born ensemble rather than a measured discarded-weight assumption on an already truncated trajectory. The oversized-rank stability estimate is included explicitly to handle propagation of approximation errors without an exponential-in-number-of-truncations loss. This is an unconditional subexponential arithmetic-model implication, not an assertion of polynomial sampling, not a worst-case result for chosen gates or masks, and not a proof that a positive entropy density makes sampling computationally hard. The continuous Haar-control reference is held common to simulated and actual records, using an ideal Haar draw oracle. Exact SVD is not an arithmetic primitive of the algorithm; the finite Jacobi rotations above give the stated accuracy. Finite-precision implementation and its control-law metric require separate specifications. Historical priority is not exhaustively established.
+\end{remark}
+
+
+\begin{corollary}[Uniform adaptive sampler with expected subexponential time]
+\label{cor:v7-adaptive-sampling}
+Under the zero-density hypothesis of Theorem~\ref{thm:v7-zero-density-sampling}, there is a \emph{single adaptive} ideal-arithmetic sampling algorithm, not requiring knowledge of convergence constants or a diagonal choice of bond exponents. For any supplied positive-integer horizon \(T(L)=\exp(o(L))\), its joint actual-record total variation error tends to zero and its expected arithmetic time is \(\exp(o(L))\). The algorithm can also be run in any phase; its accuracy certificate still holds, but the expected-time assertion is conditional on \(h_\infty=0\). We do not claim a subexponential worst-case runtime bound or finite bit complexity.
+\end{corollary}
+\begin{proof}
+For any fixed bond rank, let \(N_{\rm tr}\) be a deterministic upper bound on the number of truncations, for example \(C_1L^2T\) for the complete-sweep implementation. Let
+\(\ell_j=\int(\|\phi_z^-\|^2-\|\phi_z^+\|^2)\,dz\)
+be the integrated squared norm loss at its \(j\)-th exact orthogonal projection, where the approximate unnormalized branch vectors before/after are \(\phi_z^-,\phi_z^+\). This equals \(\int\|\phi_z^--\phi_z^+\|^2dz\). Physical instrumental steps preserve the integrated squared norms and the integrated squared exact-versus-approximate error. The triangle inequality and Cauchy--Schwarz now give the independent, observable-loss certificate
+\[
+ e_{\rm end}\le\sum_{j=1}^{N_{\rm tr}}\sqrt{\ell_j}
+ \le\sqrt{N_{\rm tr}\sum_j\ell_j}
+ =\sqrt{N_{\rm tr}P_{\rm abort}}.
+ \tag{24}\label{eq:v7-abort-certificate}
+\]
+The last equality is the telescope of approximate norm losses, equivalently the sampler's probability of aborting. It is valid without an assumption on the actual Schmidt tails. As before the joint output variation distance, including an abort marker, is at most \(2e_{\rm end}\).
+
+Choose accuracy \(\epsilon_L=L^{-1}\), confidence \(\delta_L=L^{-1}\), and threshold \(u=\epsilon_L^2/(4N_{\rm tr})\). Test bond ranks \(1,2,4,\ldots\) up to the physical exact rank \(\lceil d^{L/2}\rceil\) (a final rank may be added to the list). Let \(M=O(L)\) be the number of candidates and
+\[
+ J=4N_{\rm tr}L^3M\ \ge\ u^{-1}\ln(M/\delta_L).
+\]
+At each candidate perform a batch of \(J\) independent validation trajectories with the abort tests of Theorem~\ref{thm:v7-zero-density-sampling}. Accept the candidate if none abort; otherwise proceed to the next, with independent fresh validations. At the final physical-rank candidate use exact state-vector evolution (or exact rank-revealing factorizations without truncation), which has no abort and costs a polynomial in that maximal bond dimension, so validation accepts with certainty. For any candidate with \(P_{\rm abort}>u\), the probability of false acceptance is at most \((1-u)^J\le\delta_L/M\); union bounding all candidates yields probability at most \(\delta_L\) of selecting such a candidate. Generate a fresh independent output sample at the accepted rank. Conditional on any accepted good candidate, \eqref{eq:v7-abort-certificate} gives total variation at most \(\epsilon_L\); for the rare false acceptance bound it by one. Mixture convexity gives unconditional variation at most \(\epsilon_L+\delta_L\). An abort in the final sample can be reported as a marker or replaced by any fixed output, with the same bound.
+
+For expected runtime, suppose \(h_\infty=0\). Fix any arbitrarily small \(\eta>0\). The proof of Theorem~\ref{thm:v7-zero-density-sampling} gives \(P_{\rm abort}\le e^{-c_\eta L}\) for all sufficiently large \(L\), uniformly at every candidate bond \(m\ge2^{\eta L}\) up to the exact rank, along \(T=\exp(o(L))\). Indeed its true cutoff \(k\) and tail exponent are fixed by \(\eta\), the stability coefficient \(4\sqrt{k/(m-k+1)}\) decreases with \(m\), and the Jacobi additive error remains superexponentially small even using the largest physical \(m\le d^{L/2}\). These estimates give the branch error bound uniformly, which bounds abort probability. Since \(J=\exp(o(L))\), any such candidate is rejected by validation with probability at most \(J e^{-c_\eta L}\le e^{-c_\eta L/2}\). Let \(j_0\) be the first candidate rank at least \(2^{\eta L}\); its rank is at most \(2^{\eta L+1}\). Independent validation batches imply that the probability of reaching the \(k\)-th subsequent candidate is at most \(e^{-kc_\eta L/2}\). Per-candidate cost is at most \(\operatorname{poly}(L,T,J)m^a\) for some fixed \(a\); it increases at most geometrically in this upper bound with factor \(2^a\) per doubling. Hence the expected summed cost at and after \(j_0\) is at most a constant times that upper bound at \(j_0\) by a convergent geometric series. The preceding costs are at most \(O(L)\) times the same bound. Including the one output trajectory gives \(\limsup L^{-1}\log_2\mathbb E[\mathrm{time}]\le a\eta\). Since \(\eta>0\) was arbitrary, this proves expected subexponential time for the single specified algorithm, without knowing any \(c_\eta\) or choosing a vanishing bond exponent in advance. This is in the same ideal-arithmetic/Haar-oracle model, not a bit-model complexity claim.
+\end{proof}

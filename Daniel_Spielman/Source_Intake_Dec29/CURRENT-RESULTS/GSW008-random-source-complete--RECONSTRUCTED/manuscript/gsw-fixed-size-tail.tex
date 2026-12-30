@@ -1,0 +1,159 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\textbf{Subgaussian Concentration for the Exact Fixed-Size Gram--Schmidt Walk}}
+\author{Sai Suhas Rangineeni}
+\date{28 December 2026 (reconstructed manuscript)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Harshaw, Sävje, Spielman and Zhang propose a fixed-size modification of the Gram--Schmidt walk and observe that the original orthogonality analysis does not directly apply. We obtain a finite-sample subgaussian guarantee for the actual constrained direction minimization and maximal-step update, using orthogonal innovations within each pivot phase. The variance proxy is expressed in the span of column differences and specializes to the source's augmented design with an unpenalized intercept. We also machine-verify a proof of the published scalar monotonicity lemma, discharging the analytic prerequisite in the new concentration bound. No central limit theorem is asserted.
+\end{abstract}
+
+\section{Actual fixed-size design}
+Let $b_1,\ldots,b_n$ belong to a finite-dimensional real inner-product space $E$, and write $Bu=\sum_i u_i b_i$. For $z\in[-1,1]^n$, the alive indices are
+$A(z)=\{i:|z_i|<1\}$. Fix a priority order for pivots. At a nonterminal state, choose the first alive pivot $p$ and let $u$ minimize $\|Bu\|$ subject to $u_p=1$, $u_i=0$ off $A(z)$, and $\sum_i u_i=0$.
+The two maximal feasible step lengths are used with probabilities giving mean step zero. At least one alive coordinate freezes at each step. If $\sum_i(1+z_i)/2$ is integer, a singleton alive set is impossible: all other contributions to this sum are integers. Thus the pivot direction is feasible until assignment is complete. Write $w$ for the final state. The sum constraint preserves $\sum_iw_i=\sum_iz_i$, ensuring exact treatment count.
+
+For $A\subseteq[n]$, put
+\[
+ D_A=\operatorname{span}\{b_i-b_j:i,j\in A\},\qquad
+ \mathcal E(W,v)=\|\operatorname{Proj}_{W}v\|^2.
+\]
+The source \cite{gsw}, Section 11 and Supplement S8.4, proposes the exact fixed-size walk, but the original unconstrained orthogonality analysis is no longer directly applicable.
+
+\begin{theorem}\label{thm:main}
+Suppose $\|b_i-b_j\|^2\le K$ for all distinct indices, $K\ge0$, and $z$ is a valid initial state with integer expected treatment count. For any $v\in E$, the actual fixed-size Gram--Schmidt walk satisfies
+\begin{equation}\label{eq:mgf}
+ \mathbb E\exp\langle B(w-z),v\rangle
+ \le \exp\bigl(K\mathcal E(D_{A(z)},v)/2\bigr)
+ \le \exp(K\|v\|^2/2).
+\end{equation}
+The bound holds conditional on every fixed priority order.
+\end{theorem}
+
+\section{Constrained direction innovations}
+At a state with pivot $p$, set $W=D_{A\setminus\{p\}}$ and $d=Bu$. The feasible image is an affine subspace parallel to $W$, so the norm-minimizer is orthogonal to $W$. Moreover $d\in D_A$ and $\|d\|^2\le K$ by comparing with $u=e_p-e_q$ for any other alive $q$.
+
+While the pivot stays alive, let the next alive set be $A'\subseteq A$ and use primes for the new direction and space. Feasible directions differ by a zero-sum vector with pivot coordinate zero supported in $A\setminus\{p\}$. Hence
+\[
+ d'-d\in W,\qquad d'-d\perp W',\qquad d\perp(d'-d).
+\]
+In particular
+\[
+ \|d'\|^2=\|d\|^2+\|d'-d\|^2.
+\]
+Projection onto the orthogonal difference between the nested subspaces gives
+\begin{equation}\label{eq:innov}
+ \langle d'-d,v\rangle^2\le
+ \|d'-d\|^2\bigl(\mathcal E(W,v)-\mathcal E(W',v)\bigr).
+\end{equation}
+These are orthogonality relations of increments, not of the individual constrained directions. They do not require a common choice of the other alive index $q$.
+
+\section{Scalar monotonicity, with internal verification}
+For $x\in[-1,1]$ define
+\begin{align*}
+ M_x(t)&=\tfrac{1+x}{2}e^{(1-x)t}
+       +\tfrac{1-x}{2}e^{(-1-x)t},\\
+ F_x(t,A,B)&=M_x(t)e^{-AB/2}.
+\end{align*}
+The published Lemma S2.5 of \cite{gsw} is the monotonicity of $F_x$ with respect to the positive-semidefinite order on its associated $2\times2$ matrix. We recall and verify a direct proof.
+
+\begin{lemma}\label{lem:scalar}
+If $A,B\ge0$, $t^2\le AB$, and $C,D\ge0$, $\delta^2\le CD$, then
+\[
+ F_x(t+\delta,A+C,B+D)\le F_x(t,A,B).
+\]
+\end{lemma}
+\begin{proof}
+Write $a_x(t)=(1+x)e^t/2$, $b_x(t)=(1-x)e^{-t}/2$, and
+$m_x(t)=(a_x(t)-b_x(t))/(a_x(t)+b_x(t))$. The denominator is positive, $|m_x(t)|\le1$, and differentiation gives
+$m_x'(t)=1-m_x(t)^2\in[0,1]$.
+As $m_x(0)=x$, the mean-value theorem yields $|m_x(t)-x|\le|t|$. Also
+$M_x(t)=e^{-xt}(a_x(t)+b_x(t))$ and
+$M_x'(t)=M_x(t)(m_x(t)-x)$.
+
+For $s\in[0,1]$ let $A_s=A+sC$, $B_s=B+sD$, $t_s=t+s\delta$. The PSD constraints imply
+$2|t\delta|\le AD+BC$, by squaring and using $(AD-BC)^2\ge0$. Expanding verifies $t_s^2\le A_sB_s$; the same cross inequality then gives $2|t_s\delta|\le A_sD+B_sC$. Therefore
+\[
+ \frac{d}{ds}F_x(t_s,A_s,B_s)
+ =F_x(t_s,A_s,B_s)
+ \left[(m_x(t_s)-x)\delta-\frac{A_sD+B_sC}{2}\right]\le0.
+\]
+This proves the assertion.
+\end{proof}
+The monotonicity implies $F_x(t,A,B)\le F_x(0,0,0)=1$ whenever its matrix is PSD. All calculus, absolute-value and PSD inequalities of this proof are independently Lean-verified in the supplemental module, removing the previous explicit scalar premise.
+
+\section{The phase potential and proof of concentration}
+Fix $v$ and the start-of-phase space $V=D_{A_0}$. At a current state with pivot $p$, define
+\[
+ E_0=\mathcal E(V,v),\quad a=\|d\|^2,\quad
+ b=E_0-\mathcal E(W,v),\quad t=\langle d,v\rangle.
+\]
+The state potential is
+\[
+ \Psi=e^{K E_0/2}F_{z_p}(t,a,b).
+\]
+At a terminal state use $\Psi=1$. By the projection inequality, $(a,b,t)$ represents a PSD matrix. If a step retains the pivot, the update in $(a,b,t)$ has PSD increment by \eqref{eq:innov}. Lemma~\ref{lem:scalar} bounds the child potential by the original geometric parameters evaluated at the child's pivot value. If a step freezes the pivot, the new phase space lies in $W$ and the child potential is at most
+\[
+ e^{K\mathcal E(W,v)/2}
+ \le e^{K E_0/2-ab/2},
+\]
+because $a\le K$ and $b\ge0$. For a frozen pivot $x=\pm1$ one has $M_x(t)=1$, so this is the same child-potential comparison.
+
+Let the random step be $\Delta\in\{a_+,-a_-\}$ with probabilities $\alpha,1-\alpha$, and $\mathbb E\Delta=0$. The exact identity
+\[
+ \mathbb E\left[e^{\Delta t}M_{x+\Delta}(t)\right]=M_x(t)
+\]
+follows by cancelling exponential factors and using the linearity of the two coefficients in $x+\Delta$. Combining this identity with the two child comparisons gives a one-step supermartingale for the exponential of the accumulated observed discrepancy, multiplied by $\Psi$. Induction on the remaining alive-count bound proves Theorem~\ref{thm:main}, since the terminal potential is one and the initial $F_x$ is at most one. This argument uses the actual two-endpoint probability and maximal feasible update, not an artificial independent sign model. All fixed priorities are equivalent by relabeling, and arbitrary independent mixtures inherit the common bound and mean.
+
+\section{The source augmented columns}
+For covariate rows $X_i$ bounded by $\|X_i\|\le\xi$, $\xi>0$, and $0<\phi<1$, the source augmented columns are
+$b_i=(\sqrt\phi e_i,\sqrt{1-\phi}X_i/\xi)$.
+Their squared diameter is at most $4-2\phi$. The fixed count identity $\sum_i(w_i-z_i)=0$ permits an unpenalized intercept $a$ in any outcome contrast. With arbitrary slope vector $\beta$, Theorem~\ref{thm:main} gives the actual bound
+\begin{align*}
+ &\mathbb E\exp\left(\sum_i\mu_i(w_i-z_i)\right)\\
+ &\quad\le\exp\left\{\tfrac{4-2\phi}{2}
+ \left[\frac{\sum_i(\mu_i-a-X_i\beta)^2}{\phi}
+       +\frac{\xi^2\|\beta\|^2}{1-\phi}\right]\right\}.
+\end{align*}
+Apply the same statement with a scaled contrast and optimize the exponential Markov inequality for two-sided tails. The covariance analysis and unconstrained concentration in \cite{gsw} are credited; the new direction is the finite exact-count constrained concentration, not a central limit or variance-estimator guarantee.
+
+
+\section{Actual random priority and nonuniform Horvitz--Thompson tails}
+The random source design chooses a priority uniformly and uses the highest-priority alive pivot until it freezes. Choosing in advance a uniform permutation gives the same conditional pivot rule: before a different pivot is required, the previous pivots and their endpoint draws disclose no relative order of the remaining unused priorities. Conditional on every fixed permutation $p$, simply run the constrained law on relabelled rows $X_{p(i)}$ and initial signs $z_{p(i)}$, and unpermute the final signs. Thus averaging the per-permutation moment inequality proves it for the actual randomized priority law. The same argument allows arbitrary independent permutation weights. It preserves normalization, coordinate means and probability-one fixed count.
+
+For nonuniform $0<\pi_i<1$ satisfying $\sum_i\pi_i=k\in\mathbb Z$, initialize $z_i=2\pi_i-1$. Let treatment/control potential outcomes be $y_{i1},y_{i0}$ and define
+\[
+\mu_i=\frac{y_{i1}}{2\pi_i}+\frac{y_{i0}}{2(1-\pi_i)}.
+\]
+The actual estimator, with final treatment indicator $(w_i+1)/2$, satisfies the exact identity
+\[
+ n(\widehat\tau_{\rm HT}-\tau)=\sum_i \mu_i(w_i-z_i).
+\]
+For arbitrary $a,\beta$, put
+\[
+ V=(4-2\phi)\left[\frac{\sum_i(\mu_i-a-X_i\beta)^2}{\phi}
+                +\frac{\xi^2\|\beta\|^2}{1-\phi}\right].
+\]
+Scaling $\mu,a,\beta$ by any $t\in\mathbb R$ gives
+$\mathbb E e^{tn(\widehat\tau_{\rm HT}-\tau)}\le e^{t^2 V/2}$.
+For $V>0$ and $r>0$, the pointwise two-sided exponential Markov inequality with $t=r/V$ gives
+\[
+ \Pr(n|\widehat\tau_{\rm HT}-\tau|\ge r)\le 2e^{-r^2/(2V)}.
+\]
+When $V=0$, using arbitrarily large positive $t$ gives probability zero for every $r>0$. This covers the stated fixed-size finite law, not a conjectured central limit or a finite-sample variance estimator.
+
+\section{Verification and priority}
+The twenty historical dependency files were recovered byte-for-byte from the user-supplied archive, and the randomized priority and actual-source HT bridges were reconstructed following an environment reset. Fresh pinned replay receipts identify the current proof tree and its theorem axioms. The historical archive hashes are not asserted for this reconstructed extension. Published scalar monotonicity Lemma S2.5, exact group-size balance, and the original unconstrained tail theorem are explicitly credited; constrained finite-sample concentration is the contribution. The source Harshaw et al. supplement S8.4 notes the orthogonality issue. The priority search found no same actual constrained-walk concentration theorem, but priority remains provisional.
+
+\medskip\noindent\textbf{AI assistance.} I directed the research project and relied heavily on OpenAI systems for mathematical exploration, drafting, Lean formalization and verification, literature checks and artifact recovery. Independent review remains necessary.
+\begin{thebibliography}{9}
+\bibitem{gsw} C. Harshaw, F. Sävje, D. A. Spielman and P. Zhang. Balancing covariates in randomized experiments with the Gram--Schmidt Walk design. \href{https://arxiv.org/html/1911.03071v7}{Section 11, Supplement S8.4 and Lemma S2.5}.
+\end{thebibliography}
+\end{document}

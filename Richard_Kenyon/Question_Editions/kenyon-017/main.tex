@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A symmetry-invariant probability law on embedded reduced webs},
+pdfsubject={Kenyon research questions, no. 17}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A symmetry-invariant probability\\law on embedded reduced webs}\\[0.4em]
+\large Kenyon research questions, no. 17}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A uniform choice of a reducible face followed by a trace-weighted resolution gives a canonical probability measure on embedded reduced webs. The law of its trace-basis label is independent of the rule for selecting the face.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Canonical reduction law for 3-multiwebs~\cite{QuestionSource}.
+
+The object requested is a probability measure. Uniform selection of the eligible faces makes the rule equivariant under automorphisms of the embedded weighted graph. It need not choose a single representative deterministically, and the distribution over representatives need not be the same for every scheduler.
+
+\section{Reading coefficients off the Kasteleyn determinant}\label{sec:peel}
+\subsection{The questions}
+Let $G$ be a bipartite graph embedded in a disc with $g\ge2$ holes, $n\in\{2,3\}$, $\Phi$ a flat $\SL_n(\C)$ connection, and $\K(\Phi)$ the Kasteleyn matrix. By \cite{DKS},
+\begin{equation}\label{eq:sum}
+\pm\det\K(\Phi)=\sum_{\lambda}C_\lambda\Tr(\phi_\lambda),\qquad C_\lambda\in\Z_{\ge0},
+\end{equation}
+where $\lambda$ runs over simple laminations ($n=2$) or isotopy classes of reduced webs ($n=3$). Only finitely many $C_\lambda$ are non-zero. The traces are linearly independent \cite{FG,SW},
+so the $C_\lambda$ are determined by the function $\Phi\mapsto\det\K(\Phi)$. Problems 5 and 6 of \cite{K} ask how to extract them. For $n=3$ and $g=2$ this is the open problem of \cite[Section 6.2]{DKS}, solved there when two boundary components lie in adjacent faces of $G$.
+\subsection{A canonical random reduction}
+Kenyon also asks in Problem 6 whether the reduction can be made canonical, so that a random $3$-multiweb leads to a well-defined probability measure on reduced $3$-multiwebs, not only on isotopy classes. This is possible if the reduction itself is allowed to be random.
+
+Let $m:E\to\{0,1,2,3\}$ be a $3$-multiweb in $G$. Call a cycle $c$ of $G$ \emph{reducible} for $m$ if it bounds a contractible face of a component of $m$ with $0$, $2$ or $4$ trivalent vertices on it. Let $\chi_c$ be a function equal to $+1$ and $-1$ alternately along $c$ and $0$ elsewhere. If $c$ is a loop, choose the sign so that $\chi_c=1$ on the edges of multiplicity $1$. Write $\Tr_\Phi(m)$ for the trace, and $\Tr_1(m)>0$ for its value at the identity connection.
+
+\begin{proposition}\label{local}
+Let $\Phi$ be flat. If $c$ has $2$ or $4$ trivalent vertices, then $m\pm\chi_c$ are $3$-multiwebs and
+\[\Tr_\Phi(m)=\Tr_\Phi(m+\chi_c)+\Tr_\Phi(m-\chi_c).\]
+If $c$ has no trivalent vertex, then $m-\chi_c$ is a $3$-multiweb and $\Tr_\Phi(m)=3\Tr_\Phi(m-\chi_c)$.
+\end{proposition}
+\begin{proof}
+Between consecutive trivalent vertices the multiplicities along $c$ are $1,2,1,\dots,1$. Adding $\pm\chi_c$ turns them into $2,1,2,\dots,2$ on every second such chain and into $0,3,0,\dots,0$ on the others. With two trivalent vertices, each of $m\pm\chi_c$ is therefore $m$ with the bigon replaced by a single edge, and has half the trace. With four, $m\pm\chi_c$ are the two resolutions of the square. For a loop, $m-\chi_c$ has multiplicities $0,3,0,3,\dots$ on $c$, and the loop is removed. Other components do not matter, since the trace is multiplicative.
+\end{proof}
+
+Given $m$ which is not reduced, choose a reducible cycle $c$ uniformly at random. If $c$ is a loop, replace $m$ by $m-\chi_c$. Otherwise replace $m$ by $m+\chi_c$ or $m-\chi_c$ with probabilities proportional to $\Tr_1(m+\chi_c)$ and $\Tr_1(m-\chi_c)$. Repeat until $m$ is reduced. This stops, because the number of trivalent vertices decreases, or it stays the same and the number of loops decreases.
+
+\begin{theorem}\label{canon}
+Start from the measure on $3$-multiwebs with $\Pr(m)=\Tr_1(m)\prod_ec_e^{m(e)}/Z^3$. The random reduction gives a probability measure $\nu$ on reduced $3$-multiwebs in $G$ which depends only on $G$, its embedding and its edge weights $c_e$, and is invariant under their symmetries. The isotopy class of a $\nu$-random web is $\lambda$ with probability $C_\lambda\Tr_1(\lambda)/Z^3$, where $C_\lambda$ is the weighted coefficient in \eqref{eq:sum}.
+\end{theorem}
+\begin{proof}
+The first statement holds because no choice depends on anything else. By Proposition~\ref{local}, for every flat $\Phi$ the quantity $\Tr_\Phi(m)/\Tr_1(m)$ is a martingale under the reduction. Taking expectations and multiplying by $Z^3$ gives
+\[\pm\det\K(\Phi)=Z^3\sum_\lambda\nu(\lambda)\,\frac{\Tr_\Phi(\lambda)}{\Tr_1(\lambda)},\]
+and the claim follows from the linear independence of the traces.
+\end{proof}
+
+\section{Robustness of randomized web reduction under imperfect branching}
+Under the terminating reduction rules of Proposition~\ref{local}, let the cycle scheduler use the entire previous history. Suppose every branch probability differs from its exact trace ratio by at most $\varepsilon\in[0,1]$. If at most $L$ binary choices occur on a path, the terminal isotopy-class law is within
+\[
+1-(1-\varepsilon)^L\le L\varepsilon
+\]
+
+in total variation of the exact class law. The same estimate holds for the law of the actual embedded output when comparing with the exact run using the \textbf{same scheduler}. For distinct schedulers no such equality of embedded outputs is presumed.
+
+\textbf{Proof.} Couple the scheduler randomness until the histories differ. At a binary choice use the same uniform random number for the exact and approximate thresholds. While the histories agree, the conditional mismatch probability is at most $\varepsilon$. Deterministic loop steps cost nothing. Padding shorter runs with identical no-ops proves the product estimate, hence the variation bound. Finiteness of the state space and strict descent give a finite worst-case length. With adaptive per-step error bounds $\varepsilon_j$ uniform over all matched histories at that step, the corresponding bound is $1-\prod_j(1-\varepsilon_j)$.
+
+The exact isotopy-class law is scheduler independent because the normalized trace is a martingale for every cycle choice, and the terminal trace functions are independent in the stated basis. Exact embedded symmetry continues to require an equivariant scheduler.
+
+
+\section{Finite reduction matrix}
+
+Here is a direct implementation by powers of a stochastic matrix.
+Let $W$ be the finite set of embedded states, $A_x$ the
+reducible faces in state $x$, and $d(x)=\Tr_1(x)$.
+A reduced state has a single dummy move to itself. At a face
+$a$ write $m(x,a,y)$ for the coefficient of an embedded successor
+$y$ in the local identity. It is three for the single loop
+removal, one on each of the two branches for a bigon or square,
+and one for a dummy move. If two descriptions produce the same
+successor add their coefficients. Set unused entries to zero.
+With these conventions the matrix is
+\[
+ P_{xy}=\frac{\sum_{a\in A_x}m(x,a,y)d(y)}
+                          {|A_x|d(x)}.
+\]
+The trace identity at the trivial connection gives row sum one.
+The positive values $d$ count compatible colorings in the
+planar normalization. Existence follows also by splitting edges
+according to their multiplicity: the cubic bipartite multigraph
+decomposes into three perfect matchings by Hall's theorem.
+
+A nonterminal state with $t$ trivalent vertices and $l$ loop
+components has level $1+(|E|+1)t+l$, and a terminal state has
+level zero. The local moves strictly decrease this integer
+until absorption because $l\le |E|$. Choose $N$ at least the
+maximum level. From any initial row distribution $\mu$ the
+answer on embedded representatives is $\mu P^N$. Relabeling
+the state and face sets by a graph symmetry preserves every
+entry of the transition matrix in the corresponding indices
+and hence preserves this output for symmetric input.
+
+For a basis label $\lambda$, let $f(x)$ be the $\lambda$
+coefficient of the trace of $x$ times $\Tr_1(\lambda)$.
+Linearity and the local identities give
+$f(x)=\sum_y m(x,a,y)f(y)$ for every eligible $a$.
+On terminal states $f(y)/d(y)$ is the label indicator. Thus
+the probability of this label after reduction from $x$ is
+$f(x)/d(x)$, by applying the matrix to that column $N$ times.
+This also proves scheduler independence for the label. Given
+any history, the conditional expectation of the next normalized
+column equals its current value separately for each admissible
+face. Averaging over a history-dependent choice cannot change
+this equality.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TraceReduction.canonicalLaw} proves the terminal probability and symmetry assertions for finite reduction tables. \texttt{TraceReduction.terminalMass} proves the normalized label identity. The local trace identities and the rank decrease are verified geometrically in the manuscript. \texttt{DimerTransfers.schedule} gives the perturbation estimate.\par}
+
+The accompanying \texttt{Kenyon017.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{DKS} D.~C.~Douglas, R.~Kenyon, H.~Shi, \emph{Dimers, webs, and local systems}, \href{https://arxiv.org/abs/2205.05139}{arXiv:2205.05139}.
+\bibitem{FG} V.~Fock, A.~Goncharov, \emph{Moduli spaces of local systems and higher Teichm\"uller theory}, Publ. Math. Inst. Hautes \'Etudes Sci. 103 (2006), 1--211.
+\bibitem{K} R.~Kenyon, \emph{Some combinatorial problems arising in the dimer model}, \href{https://arxiv.org/abs/2401.01876}{arXiv:2401.01876}.
+\bibitem{SW} A.~S.~Sikora, B.~W.~Westbury, \emph{Confluence theory for graphs}, Algebr. Geom. Topol. 7 (2007), 439--478.
+\par
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2401.01876v1\#page=11}{Some combinatorial problems arising in the dimer model, Question immediately after Problem 6 on reduced 3-multiwebs}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

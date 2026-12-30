@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Recovering a wired continuum tree from winding observations},
+pdfsubject={Kenyon research questions, no. 29}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Recovering a wired continuum\\tree from winding observations}\\[0.4em]
+\large Kenyon research questions, no. 29}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In a simply connected marked domain the continuum tree is almost surely determined by its winding field. We deduce stable finite-threshold recovery of every finite-valued measurable tree observation.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Berestycki, Laslier and Ray~\cite{BLR}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Can the limiting spanning tree be recovered almost surely from the winding field?~\cite{QuestionSource}
+
+Theorem C.6 of Berestycki, Laslier and Ray \cite{BLR} gives the inverse in the joint scaling-limit coupling. The domain, root and normalization matter. The result reconstructs the tree from a random distribution. It does not require assigning a finite height to each point.
+
+\section{The inverse map in the continuum coupling}
+Let $D$ be the simply connected domain and $x$ its marked wired root. Retain the intrinsic winding boundary data. In the normalization of Berestycki, Laslier and Ray, the continuum field $h$ on $(D,x)$ is the Gaussian free field with these boundary data. The continuum spanning tree is its tree of flow lines of angle $\pi/2$~\cite[Theorem C.6]{BLR}. The theorem states both directions of almost sure determination.
+
+To express the inverse as an operation on data, restore the deterministic harmonic term and fixed multiplicative normalization if the input is centered and rescaled. Choose a deterministic dense sequence of interior starting points. Take the countably many field-measurable flow lines from these points in this coupling and reconstruct the closed tree of branches. Simultaneous agreement follows by taking the intersection of the countably many full-probability events of agreement. The measurable inverse is defined only up to a null set of fields. Evaluating the limiting distribution at single points is unnecessary. This is exactly where the joint coupling, beyond a computation of the marginal law of the field, enters the argument.
+
+\section{Noisy measurements of a marked continuum tree}
+
+In the marked-domain normalization of \href{https://arxiv.org/pdf/1603.09740\#page=18}{Berestycki--Laslier--Ray, Remark 3.2}, let $Y$ be any finite-valued measurable observation of the continuum tree. Given $\varepsilon>0$, some classifier using finitely many threshold comparisons of standardized linear field observations recovers $Y$ with error at most $\varepsilon$. If it uses $J$ thresholds, the error under \textbf{any} perturbations of those coordinates bounded by $\delta$ is at most
+\[
+\varepsilon+J\sqrt{2/\pi}\,\delta .
+\]
+The adversary may see the field before choosing the perturbations.
+
+\textbf{Proof.} Use a countable family of linear tests generating the field sigma-algebra. Center and standardize the nonconstant Gaussian coordinates. Since the tree is measurable from the field, each outcome event of $Y$ can be approximated in probability by the algebra of finite rational threshold tests. This follows by the monotone class theorem, or directly since events approximable in symmetric-difference measure form a sigma-algebra. Take the sum of the approximation errors below $\varepsilon$, break ties in a fixed order and assign a default output. A wrong classification requires at least one event error. A changed classification after perturbation requires some coordinate within $\delta$ of a threshold. The standard normal density is at most $1/\sqrt{2\pi}$ and a union bound suffices.
+
+For countably many finite observations, recover the first $n$ jointly at error $2^{-n}$ and choose $\delta_n>0$ so the added bound is at most $2^{-n}$. Borel--Cantelli then gives eventual simultaneous accuracy almost surely for every admissible sequence of perturbations. This is an existence result with a bound in terms of the classifier size. It supplies no computable complexity bound on $J$ or fixed positive noise floor.
+
+Lean checks threshold stability and the finite probability union bound. The coupling, measurable approximation, density estimate and almost-sure conclusion are in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{LocalTests.stable} and \texttt{LocalTests.band} prove the perturbation criterion and the finite union estimate. The inverse theorem is external. The approximation by cylinder events is proved here.\par}
+
+The accompanying \texttt{Kenyon029.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BLR} N. Berestycki, B. Laslier and G. Ray, \emph{Dimers and imaginary geometry}, \href{https://arxiv.org/abs/1603.09740}{arXiv:1603.09740}, Remark 3.2.
+\bibitem{QuestionSource} R. Kenyon, \href{https://arxiv.org/pdf/math-ph/0002027v1\#page=3}{Dominos and the Gaussian free field, Introductory remark 4}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

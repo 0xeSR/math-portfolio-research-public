@@ -1,0 +1,757 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Exact area probabilities and sharp length tails for a spanning unicycle},
+pdfsubject={Kenyon research questions, no. 239}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Exact area probabilities and sharp\\length tails for a spanning unicycle}\\[0.4em]
+\large Kenyon research questions, no. 239}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In the infinite-volume shape law of the uniform square-grid spanning unicycle the area probability at every integer $k$ is asymptotic to $2/(\pi k^2)$. Conditional on that area, the cycle length divided by $k^{5/8}$ has a uniform upper tail bounded by $C\exp(-c x^{8/3})$ at threshold $x$. No higher power works uniformly. We combine a two-mark forest law, resampling at the Fourier scale and a moment bound for cycle visits to arbitrary sets of edges. We also identify a positive limiting law of the scaled length and convergence of all its positive moments.
+
+\end{abstract}
+
+\section*{Question and result}
+
+In a uniform square-grid spanning unicycle, is the mass at area $k$ of order $k^{-2}$, and how should one understand the proposed length bound $O(k^{5/8})$?~\cite{QuestionSource}
+
+Take the box limit before the area limit. The predicted length bound holds in conditional mean and with the stronger tail bound of Theorem~\ref{cond-tail}. The same assertion interpreted as a deterministic upper bound is false, already for thin rectangles. Theorem~\ref{mink239} identifies the limiting conditional length distribution by a continuum area window.
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\section{The question and the limit convention}
+Take a connected spanning subgraph with a unique cycle, uniformly among such subgraphs of the square grid in a box. Let $A$ count the enclosed unit faces and $L$ the edges of the cycle. The questions are from the introduction of Kassel, Kenyon and Wu \cite{KKW}. The length prediction calls for a probabilistic interpretation. Indeed a rectangle of width one and length $k$ has perimeter $2k+2$ and occurs with positive limiting probability for each fixed $k$.
+
+\begin{theorem}\label{main}
+In the limiting shape distribution, as the integer $k$ tends to infinity,
+\[
+       \PP(A=k)\sim\frac{2}{\pi k^2},
+       \qquad \E[L\mid A=k]\le C k^{5/8}.
+\]
+In particular $L/k^{5/8}$ is tight under this conditioning.
+\end{theorem}
+The limit in the theorem takes the box size to infinity before $k$. A regime with $k$ comparable to the area of the entire box would need boundary information.
+
+\paragraph{Measure convention.}
+On a simply connected lattice region $V$ of full squares let $\mu_V$ give each spanning unicycle mass $1/\tau_V$ with $\tau_V$ the tree count. Use the same notation for its image on cycles. For any prescribed simple lattice polygon $C$ and edge $e$ of $C$,
+\begin{equation}\label{del}
+ \mu_V(C)=\PP_V(C\setminus\{e\}\subset T),
+\end{equation}
+where $T$ is a uniform spanning tree. Adding $e$ gives the inverse bijection. The infinite lattice tree thus defines a measure $\mu$ on all positioned polygons. We write $\chi_x$ for the indicator that the dual site $x$ lies inside. Throughout, 0 is a fixed face center. Define $\nu=\chi_0\mu$. Below we use $\nu_V=\chi_0\mu_V$ as well.
+
+By the square lattice unicycle to tree ratio \cite{LP,KKW}, the limiting probability of a translation class is $8\mu(C)$. Indeed the number of positions per unit volume tends to one and the local tree probabilities converge uniformly away from the boundary. There is no loss of mass since the mean length tends to eight \cite{KKW}. Each fixed area permits only finitely many shapes by $L\le 4A$. The number of translations enclosing 0 is $A$, so
+\begin{equation}\label{root}
+  \nu(A=k)=\tfrac18 k\PP(A=k),\qquad
+  \nu(L\,\ind_{A=k})=\tfrac18 k\E[L\,\ind_{A=k}].
+\end{equation}
+
+\paragraph{Plan.}
+We first bound the cost of changing the outside graph. Two descriptions of an area-biased measure will then give a geometric estimate and a resampling estimate. The proof uses the scaling theorem of Kassel and Kenyon \cite{KK}, Schramm's trunk theorem \cite{S}, the annular crossing estimate of \cite{ABNW}, and a planar escape estimate of Lawler and Viklund \cite{LV}. The annular comparison and resampling at the Fourier scale adapt arguments developed for square-grid double-dimer loops. We include those arguments here and use no scaling theorem for double dimers.
+
+\section{Local estimates for trees}
+Write $B(x,r)$ for a square of radius $r$ in the supremum norm, and $B(r)=B(0,r)$. Rounding radii, or allowing a fixed number of extra lattice layers in a buffer, will be implicit. Constants in the estimates may change from line to line.
+
+\begin{lemma}\label{mix}
+Let a finite graph agree with the grid throughout $B(x,\lambda r)$, $\lambda\ge 8$, $r\ge 1$. For its uniform tree the probability of any event on edges in $B(x,r)$ changes by a factor between $b_\lambda^{-1}$ and $b_\lambda$ on changing the exterior graph or conditioning on the exterior edges, provided the conditioning has positive probability. One can take $b_\lambda=1+C\lambda^{-\alpha}$ for some $\alpha>0$. Comparison to the infinite lattice is allowed.
+\end{lemma}
+\begin{proof}
+Fix all edges inside and outside a square annulus, leaving the annulus edges free. We can assign the boundary edges to either adjacent part, keeping a connected middle network. A possible inside forest has every component attached at the inner rim, and gives a partition of that rim. The outside forest gives a partition of the outer rim. The completion count is the tree count of the annulus with these identifications. Conversely any two such forests admit a completion. The matrix tree theorem and elimination of interior vertices express the count as a common factor times a determinant of the energy $Q$ of harmonic extension, restricted to boundary data constant on partition classes, modulo constants.
+
+Take the equilibrium measures on the two rims, obtained by normalizing the two signed fluxes of the harmonic function with values one and zero. Coordinates modulo constants consist of a difference of the two means and two functions $f,g$ on the respective rims with their equilibrium means zero. The difference direction is $Q$-orthogonal to these functions. The coordinate Jacobian factors by rim since within-rim differences use only their own data and the coefficient of the mean difference in one cross-rim difference is one. Therefore the dependence of the count on the two forests is a product of one factor per forest times
+\[
+                  \det(I-K^*K),
+\]
+where $K$ is the cross pairing between the two admissible zero-mean spaces, using $Q$ on each space for its norm. Its singular values are bounded individually by those $s_j$ for the full zero-mean spaces. It suffices to bound $\prod(1-s_j^2)$ below by a positive constant tending to one at a power rate, since the resulting comparison survives summation and normalization.
+
+Here are energy details for that bound. Write $u,v$ for harmonic extensions from opposite rims with zero values on the other rim. Each has zero total flux across every separating square. On an intermediate annulus $W$ of radii $\rho,2\rho$ separated from both rims by at least a constant times $\rho$, the cross pairing can be evaluated by the discrete Green identity on any separating square. It is the signed sum across the cut of
+$u_i v_j-u_j v_i$. Arbitrary constants can be subtracted from the two functions by zero flux. Subtract the two respective means on $W$, average over the middle third of its radii and use Cauchy--Schwarz and the annulus Poincar\'e inequality. The pairing factors through the two gradients in $W$ by a bilinear form of bounded norm. Indeed the coefficient from averaging is $O(1/\rho)$ and the two centered value norms are bounded by $C\rho$ times their gradient norms. The Poincar\'e estimate follows also by covering the annulus with a bounded chain of overlapping rectangles of comparable sides.
+
+For either extension $u$ and each edge in $W$, the interior harmonic estimate gives
+\[
+                  |\nabla_e u|^2\le C\rho^{-2}\mathcal E_{W^+}(u),
+\]
+where $\mathcal E$ is the sum of squared differences and $W^+$ slightly enlarges $W$. This follows by applying the interior mean value bound to the harmonic first differences. Thus the restriction of gradients as an operator from the boundary energy space has bounded Hilbert--Schmidt norm, by summing the squared norms of its coordinate functionals. The trace norm of the pairing is bounded. Moreover for unit energy extensions take $w=u-v$ and a cutoff $h$ between the two rims with gradient $O(1/\rho)$ supported in $W$. Then
+\[
+         1\le \mathcal E(h(w-\bar w_W))\le C\mathcal E(w).
+\]
+For the first inequality keep the rim of $u$ and zero out the other. A constant shift there cannot lower the minimizing energy by orthogonality. The upper bound uses Poincar\'e again. This proves $s_1\le 1-c$, including the opposite sign by changing $v$.
+
+For large $\lambda$ choose $\rho=\sqrt\lambda r$. The energy on $W^+$ is at most $C\lambda^{-\alpha}$ of the total for either extension. In fact on the side toward its zero rim, the energy up to a separating annulus is bounded by a constant times the energy in that annulus. Test the harmonic equation against a cutoff times the function minus its annulus mean, keeping the zero rim with cutoff one. The boundary term vanishes by zero total flux and the terms in the transition are bounded as above. Thus removing a dyadic annulus contracts the remaining energy by a uniform factor. Iterate from the data rim toward $W^+$ for each extension. The two Hilbert--Schmidt estimates now give trace norm $O(\lambda^{-\alpha})$ after adjusting $\alpha$. This proves the product bound and the lemma, first in finite volume and then by exhaustion.
+\end{proof}
+
+\begin{lemma}\label{length}
+For polygons contained in $B(D)$ and a graph containing $B(16D)$,
+\[
+                 \mu_V(L^2\,\ind_{C\subset B(D)})\le C_1 D^{5/2}.
+\]
+This also holds in the plane.
+\end{lemma}
+\begin{proof}
+For a tree, the probability that neighboring vertices near the center fail to be connected within a box of radius $r$ is at most $C r^{-3/4}$, in the plane and uniformly with a sufficiently large buffer. For an upper bound wire the boundary at radius $r$. Indeed conditional exterior identifications are less wired, hence stochastically increase the inside tree edges. This follows from subspace domination \cite[Theorem 6.2]{Lyons} applied to gradients of potentials constant on identified classes. The event tested is absence of a path using the edges strictly inside. In the wired tree start Wilson's algorithm at the first vertex, then at the second. Disconnection requires escape by the second walk before hitting the first branch. Up to the first exit of a disk of radius $r/4$ the escape bound of \cite[Proposition 6.15]{LV} applies to the first branch, averaging its exit edge. The average over the four choices of neighbor bounds any choice up to a factor four. We may round down the test radius to handle the rim.
+
+The probability that a specified edge lies on a tree path with two arms reaching distance $r$ on either side is also at most $C r^{-3/4}$. In the full plane the neighboring dual sites cannot connect in the dual tree inside radius $r/2$. A short dual connection closed by the dual of the specified edge would separate its endpoints with one arm trapped. Use plane duality and the preceding estimate, and Lemma~\ref{mix} to transfer the local event.
+
+For edges $e,f$ at distance $h\gg1$ count cycles through both by removing $e$. The tree path joining its ends visits $f$. The ends of $e$ are disconnected in their local box of radius $h/40$, and $f$ has two arms to radius $h/40$. Lemma~\ref{mix} bounds the joint probability by $C h^{-3/2}$. Sum over the $O(D^2)$ possibilities for $e$ and $O(h^2)$ choices for $f$ in each dyadic shell. Nearby pairs have bounded mass by (\ref{del}).
+\end{proof}
+
+\section{Two descriptions of the same measure}
+Put the root $\partial$ at the outer dual face. Complementation turns a primal unicycle into a dual forest $F$ with two components. The component away from $\partial$ is the set of enclosed faces. With $G$ the inverse grounded dual Laplacian, the all-minors theorem gives
+\begin{equation}\label{green}
+        \mu_V(\chi_x\chi_y)=G(x,y).
+\end{equation}
+For regions contained in $B(M)$ the measure
+\[
+                 \sigma_V=M^{-4} A^2\mu_V
+\]
+has bounded total mass. Indeed each row sum of $G$ is a quarter of the expected walk exit time and is at most $C M^2$.
+
+\begin{lemma}\label{tilt}
+Under normalized $\sigma_V$ the primal unicycle can be coupled to contain an ordinary primal uniform tree with just one edge added. Alternatively, one may mark an ordered pair $x,y$ of inside faces, uniformly with replacement given the unicycle. Given the marks, the forest has Wilson's law with roots $\partial,x$ conditioned on $y$ reaching $x$.
+\end{lemma}
+\begin{proof}
+Let $B$ be the dual edge by site incidence matrix, with the root column removed. Restrict the gradient space $\operatorname{im}B$ to the images of zero-sum potentials on nonroot sites. A basis matrix is formed by subtracting the last column from each of the others. Its row minor on a set of one fewer edges than a tree is, up to sign, the determinant of the corresponding rows of $B$ augmented by a final row of ones. A cycle gives zero. On a two-forest, expansion in the last row gives absolute value $A$. Indeed the vector of signed cofactors is in the nullspace of the edge rows and is the indicator of the floating component up to sign by the tree minors. Squared minors therefore give the projection process of the claimed law. This subspace has codimension one in the ordinary tree space. Subspace domination \cite{Lyons} and complementation give the coupling. For the other assertion the marked measure has constant mass on each admissible triple. Wiring the two roots and using Wilson's algorithm gives exactly its conditional forest law.
+\end{proof}
+
+\paragraph{Consequences of marking.}
+For any collection of pairwise separated square blocks, expose the paths in the dual forest from all vertices outside their interiors and from the marks to their respective roots. Call this union the skeleton. In the marked description we start with the walk from $y$ to $x$ conditioned to succeed, with the trivial path allowed. We may also expose the path from 0 and retain only $\chi_0=1$. The remaining forests in distinct blocks are independent, each generated with its exposed vertices absorbing. The two colors on the skeleton give the boundary labels. The area is a constant plus a sum of independent random volumes, one per block. The length is a constant plus a sum of nonnegative functions of the individual blocks, since it counts edges between unlike labels and the blocks are separated by at least two lattice layers. This construction avoids a logarithmically growing normalization from marking just one fixed site.
+
+\section{Where the two colors are visible}
+Use cells of side $s$ with centers on a translated $s\Z^2$. A cell is visited if the polygon meets it. Lattice adjacency of cells includes corner contact. Use a block of radius $6s$ around a cell when resampling it.
+
+\begin{lemma}\label{geometry}
+Given $\eta>0$ there are $b>0$ and $s_0$ and a bad event at each cell depending only on tree edges in radius $12s$, with plane probability at most $\eta$ for $s\ge s_0$, with the following property. Couple a unicycle to a tree as in Lemma~\ref{tilt}. Suppose a visited cell is good, the extra edge is outside radius $12s$, and the polygon goes outside that radius. In the block there is a disk at distance at least $bs$ from the block boundary, containing two disks of radius $bs$ of opposite labels. The larger disk avoids every path segment of the dual tree with both arms going from the segment to the block boundary. Consequently it is free of skeleton vertices whenever the block is used and the marks, roots and 0 are outside the block.
+\end{lemma}
+\begin{proof}
+An $a$-trunk point of a tree has two arms of a simple path going distance $a$ from it. Work in coordinates divided by $s$ about the cell center. By Schramm's disjointness theorem \cite[Theorem 10.7]{S}, for any fixed $a>0$ the primal and dual $a$-trunks in the square of radius 4 are separated by a positive distance except for arbitrarily small probability, uniformly at sufficiently fine mesh. Indeed take a subsequential joint Hausdorff limit of trunks on the sphere and use disjointness, reducing $a$ by a fixed factor for the change of metric. These tests use only the two arms up to first reaching the required distance. Use $a=2^{-j-4}$ for $j\ge0$, assigning exceptional probabilities summing to less than $\eta$. Impose the first $J(s)$ tests, with $J(s)\to\infty$ sufficiently slowly. The separation distances $d_j>0$ are fixed for each $j$. All tests are local because membership of a dual edge is determined by the crossing primal edge.
+
+Here is a deterministic consequence. Let $p$ be a primal vertex of the through path in radius 2, and $z$ another nearby vertex on the polygon. Both directions on the polygon from $p$ run to the outside of radius 6 before encountering the extra edge. For each fixed $j$ under test and sufficiently fine mesh, if $|p-z|<d_j/4$ (reducing $d_j$ if needed), the tree subpath from $p$ to $z$ stays within $4a$ of $p$. Otherwise close the tree path by a short lattice path near $p$. A tree edge at distance about $3a$ occurs just once in the resulting closed walk. Its two adjacent dual sites have different winding numbers. The dual path between them must cross the short closing path as it cannot cross a tree edge. This puts a dual $a$-trunk point close to $p$ in contradiction with separation.
+
+For clarity we give the compactness step. Choose a visited vertex $p$ in the central cell up to one mesh and take the subarc to first exits on both sides from a disk of radius $1/2$ about $p$. Every point of this arc has both long arms in the tree. The preceding implication, with an arbitrarily small mesh error on edge interiors, says that endpoints sufficiently close force the intervening subarc to have arbitrarily small diameter. Thus along any sequence of finer good meshes these arcs are precompact up to monotone parametrization. Indeed for each fixed small $\epsilon$, successive first displacements of size $\epsilon$ have pairwise separated starting points by that implication, so their number is bounded by packing. One may give a total time weight $2^{-m}$ equally divided among the pieces of the subdivision at $\epsilon=2^{-m}$, linearly in arclength on each piece, and add the weights over $m$. A sufficiently short time interval then meets at most two consecutive pieces of that scale in their interiors. This yields equicontinuity along the sequence. Any double point of a uniform limit bounds a constant interval by the same implication. Collapsing constant intervals gives an embedded arc with the limit of $p$ in its interior.
+
+A fixed small disk around $p$ avoids the rest of the polygon, by the implication at $j=0$ applied to $p$ and any putative return after one of the first exits. It avoids dual paths with two arms to the block boundary by the same separation test. In the limit, inside a smaller such disk take two closed balls on opposite local sides of the embedded arc. They can be chosen with positive radii, by straightening a planar arc locally. For all sufficiently fine meshes they avoid the polygon and have opposite labels. To see the latter, join their centers by a test arc crossing the limiting arc once in the straightened coordinates. The mod-two crossing number is preserved under uniform perturbation of the polygonal subarc, since its endpoints stay away from the test arc and it stays away from the two centers. No other part of the polygon meets the test arc. This subsequence argument gives a uniform positive $b$ by contradiction. A skeleton vertex there would have a dual path through it going out of the block on both sides, since all starting points and roots are outside. The dual forest lies in the dual tree.
+\end{proof}
+
+\paragraph{Connected sets of visited cells.}
+For sufficiently small $\eta$ the following estimate holds. In a square of radius $D$ with a buffer of radius $1000s$ in the graph, the probability under the ordinary tree law of a connected set of $n$ cells with at least $n/2$ bad is at most
+\begin{equation}\label{animals}
+                   C(1+D/s)^2e^{-c n}.
+\end{equation}
+There are at most $C(1+D/s)^2 C_0^n$ candidate sets by tracing a spanning tree. From $n/2$ bad cells one can pick at least $c_0 n$ with centers separated by $300s$. Each such choice costs at most $(C\eta)^{c_0 n}$ by Lemma~\ref{mix}, including the comparison to the plane. There are at most $2^n$ choices within the set. Choose $\eta$ after these absolute constants. The same estimate holds in the coupling of Lemma~\ref{tilt} for the tree in that coupling. The disks conclusion then applies at all the good visited cells except a bounded number around the added edge, provided the polygon diameter exceeds $30s$.
+
+\begin{lemma}\label{thin}
+Let $R\ge R_0$, $D\ge 32R$, and use a finite comparison box $V$ of radius $32D$. Let $m(C)$ be the maximum supremum distance of its enclosed face centers from 0. On
+\[
+        E_D=\{\chi_0=1,\ D/2<m(C)\le D\},\qquad
+        W_R=\{R^2/4\le A\le4R^2\},
+\]
+one has
+\[
+            \mu_V(E_D\cap W_R)+\mu(E_D\cap W_R)\le C e^{-cD/R}.
+\]
+\end{lemma}
+\begin{proof}
+Take $s=\lfloor R/100\rfloor$. The visited set is connected with at least $cD/s$ members. Except on the event in (\ref{animals}) summed over such sizes, at least a fixed fraction supply disks of enclosed area at least $c_1 s^2$, discarding a bounded number and using $D/R$ sufficiently large. The disks have bounded overlap since they lie within the corresponding blocks. This forces $A\ge c_2 D s$, incompatible with $W_R$ for sufficiently large $D/R$. Moving from the normalized tilted law to $\mu_V$ on $W_R$ costs at most $C(D/R)^4$. This also handles bounded ratios by increasing $C$. Transfer the estimate by (\ref{del}) and Lemma~\ref{mix}. The polygon lies in $B(D+1)$.
+\end{proof}
+
+\section{The continuum area window}
+We prove the vague convergence on $(0,\infty)$
+\begin{equation}\label{vague}
+                     \nu(A/R^2\in dx)\ \longrightarrow\ \frac{dx}{4\pi x}.
+\end{equation}
+
+\paragraph{Small target estimate.}
+For the normalized tilted law in a region with a fixed large buffer, the probability that $C$ comes within $r$ of a specified site and also reaches distance $D\gg r$ from it is bounded by $C(r/D)^\beta$ for $r\ge1$, $\beta>0$. In the coupling remove the one added edge. On annuli separating the two squares the path then has two disjoint traversals, except possibly on one of a family of separated annuli. For the plane tree \cite[Corollary 6.3]{ABNW} gives probability as small as desired for two disjoint traversals of a path across an annulus of sufficiently large fixed ratio, for inner radius above a fixed threshold. To apply this as an edge event, we need only two disjoint crossings in the tree, as in the disjoint traversal estimate of \cite[Section 6]{ABNW}. Here is a reduction to the single-path estimate. More explicitly, take the unique connector between the two disjoint paths. In a subdivision into four concentric subannuli of equal ratio, if both attachment points are beyond the outer rim of the innermost subannulus, use the two inner tips. If both lie closer to the center than the outermost subannulus's inner rim, use the outer tips. In the remaining case one attachment lies near the inside and the other near the outside. Join the outer tip of the first path to the inner tip of the second. This path crosses the middle subannuli at least twice. Here a tip is the corresponding endpoint on the original inner or outer rim. Single-path traversal in the plane has the estimate of \cite{ABNW}. Thus the local test of two disjoint crossings has arbitrarily small probability for a large fixed ratio. Take annuli with buffers separating each from the next by a factor of at least 16. Lemma~\ref{mix} allows multiplication with a bounded cost per annulus. There are at least $c\log(D/r)-C$ such annuli. Summing over the possible exceptional annulus gives the bound with a reduced exponent.
+
+\paragraph{Existence of the limit.}
+The mass of $W_R$ under $\nu$ is bounded uniformly by Lemma~\ref{thin} and a central comparison box with the squared-area tilt. Test first with a continuous function of $A/R^2$ supported in $[1/4,4]$. We can insert a continuous cutoff on $m(C)/R$ equal to one up to $B$ and zero past $2B$, $B\ge32$, with error $O(e^{-cB})$. Replace $\mu$ by $\mu_V$ in a grid disk of radius $\lambda B R$ at cost $O(\lambda^{-\alpha})$ by (\ref{del}) and Lemma~\ref{mix}. Here and below $\lambda$ can be arbitrarily large.
+
+For fixed $B,\lambda$ the cut integral in this disk has a limit. We give details of the scaling input. In unit disk coordinates use the smooth conformal metric $e^{2h}|dz|^2$, $h=-|z|^2/4$. Its curvature form is $-\Delta h\,dx\,dy=dx\,dy$. Retain the full grid squares inside a disk with collar of width three meshes. Replace each edge by a short geodesic, which changes its position by $O(\delta^2)$ for mesh $\delta=(\lambda B R)^{-1}$, preserving the embedding for small mesh by the uniform tangent estimate $O(\delta)$. The graph with unit conductances is the conformal approximation of \cite[Section 4.1]{KK}. Each face has curvature integral $\delta^2(1+O(\delta))$, uniformly. Thus the normalized $A^2$ law is within $O(\delta)$ in total variation of the curvature-squared law of \cite[Theorems 14 and 20]{KK}, which converges on simple curves augmented by constants. The mass of $\sigma_V$ for $M=\lambda BR$ converges by (\ref{green}) and the disk exit time formula, or \cite{KKW}. For example $|X_n|^2-n$ for the dual walk is a martingale in lattice units, and exit radii differ from $M$ by $O(1)$.
+
+On the support of the spatial cutoff a nonconstant limiting curve almost surely misses 0 and has zero planar area. Indeed apply the small target estimate at a fixed interior point, first restricting to curves of diameter at least a fixed positive number in disk units, and then let the target radius decrease to zero. The open-set inequality applies to the events of entering a small open ball and going outside a larger closed one. Integrate over points and then take a countable exhaustion in diameter. At such curves enclosure of 0 and area are continuous under uniform convergence up to reparametrization by winding number and dominated convergence. The maximum radius equals the maximum over the boundary up to one mesh. At a constant limit the test vanishes by the area cutoff. Finally to undo the squared weight multiply by $M^4/A^2$, a bounded continuous factor on this window in scaled coordinates. This proves convergence of the cut integral.
+
+The two cutoff errors are arbitrarily small. By dilation the same proof covers all compactly supported continuous tests on the positive half-line. Replacing $R$ by any fixed positive multiple shows that the limiting locally finite measure is invariant under multiplication, hence equals $c_* dx/x$.
+
+\paragraph{Normalization.}
+For a dual vertex $z$ at distance $r$ we have
+\begin{equation}\label{res}
+      \mu((\chi_0-\chi_z)^2)=R_{\rm eff}(0,z)
+                       =\pi^{-1}\log r+O(1).
+\end{equation}
+The first equality in finite volume is (\ref{green}). For fixed $z$ each separating polygon hits a fixed path of $O(r)$ dual edges. By (\ref{del}) and the neighbor disconnection estimate in Lemma~\ref{length}, the mass of those of diameter above $N\gg r$ is at most $C rN^{-3/4}$ for sufficiently large finite volume. Thus the identity passes to the plane. The last estimate is the square lattice potential kernel divided by two \cite{LL}.
+
+We detail why half the left side equals $\nu(A\le r^2)+O(1)$. Symmetry makes that half $\nu(\chi_z=0)$. For $A\le r^2$ with both sites enclosed, sum Lemma~\ref{thin} over dyadic area scales $R^2$ and radii $D\gtrsim r$, using the bounded window mass for scales comparable with $r$. Bounded areas have bounded diameter. For $A>r^2$ with $\chi_z=0$, the polygon comes within $r+1$ of 0. On a window $W_R$ for $R\ge 8r$ it reaches distance at least $cR$. In a radius shell of order $D\ge cR$, compare to the tilted measure in a box of radius $32D$. This costs $C(D/R)^4$ and gives the small target bound $C(D/R)^4(r/R)^\beta$. Take the geometric mean with Lemma~\ref{thin} for $D\ge32R$. Summing first in $D$ and then in $R$ gives a bounded error. This proves the assertion. Vague convergence on each dyadic interval and Ces\`aro averaging give $\nu(A\le r^2)=2c_*\log r+o(\log r)$. Equation (\ref{res}) yields $c_*=1/(4\pi)$.
+
+\section{Resampling and Fourier decay}
+We now work with $R=\sqrt k$, $k$ an integer. In addition to the shells $E_D$ for $D\ge32R$, allow the central event $E=\{\chi_0=1,m(C)\le D\}$ with $D\ge32R$. The comparison volume is a box of radius $M\ge32D$. Write $E$ for either event. The marked law will use only blocks inside $B(8R)$, so $E$ is measurable from the skeleton when 0 has been exposed.
+
+\begin{lemma}\label{coin}
+There are constants $a,c>0$ with the following property for $s_0\le s\le aR$. Use random separated blocks of radius $6s$ in $B(8R)$, chosen independently of the forest before exploration, omitting blocks containing marks, roots or 0. Under normalized $\sigma_V$ the probability of $E\cap W_R$ and fewer than $cR/s$ blocks with conditional volume variance at least $c s^4$ is at most $C\exp(-cR/s)$. For $s=s_0$ the qualifying blocks also have two consecutive volume values each of conditional probability at least $c$.
+\end{lemma}
+\begin{proof}
+On $\chi_0=1$ and $W_R$, some point of the polygon is within $2R$ of 0 as otherwise the enclosed area is too large. The diameter is at least $R/2$. Following the polygon to its first displacement of $R/8$ from this point gives a connected visited set within $B(4R)$ with size $n\ge c_1R/s$. We can ensure $\diam C>30s$ by the choice of $a$. By (\ref{animals}) except for probability $Ce^{-cR/s}$ a fixed positive fraction of these cells have the disk conclusion of Lemma~\ref{geometry}. The prefactor here is only $C(1+R/s)^2$ before absorption. The coupling can be extended to include the two uniform marks given the cycle.
+
+Independently put a Bernoulli variable of fixed parameter $p\in(0,1)$ on each potential center, keeping a success if all other centers within $15s$ fail. Within any set of good visited cells of size at least $n/3$ one can choose $c_2 n$ centers with disjoint decision neighborhoods. Conditional on the tree and polygon the chance of retaining fewer than $c_3 n$ is at most $Ce^{-c n}$ by the binomial bound. Here we apply this to one specified visited set, selected before these Bernoulli variables. Omission for the marked sites and 0 costs at most a constant.
+
+We explain why the two visible colors produce conditional variation, even though the geometric event depends on the completed forest. In each block take a deterministic net of at most $N=N(b)$ sites, sufficiently fine that the two disks yield a pair of opposite labels in the same vacant disk, with distance from its boundary at least $bs/2$. Enlarge $s_0$ if needed. Let $H(v)$ be the conditional probability of label one given the skeleton. It solves the discrete Dirichlet problem there by Wilson's algorithm. For a proposed pair, at the first site either $H$ is in $[\theta,1-\theta]$, or the conditional probability of opposite labels is at most $C(b)\theta$. Indeed for the latter case apply Harnack along the vacant disk to $H$ or $1-H$ and use a union bound. It is enough to consider pairs for which such a disk exists, a skeleton-measurable requirement.
+
+Suppose the first site has intermediate probability. The interior gradient estimate gives a ball of radius $b' s$ about it where $\theta/2\le H\le 1-\theta/2$. For two sites $u,v$ in a sufficiently small concentric subball start Wilson at $u$ with final label $X$, then run from $v$. Given the first path $\gamma$, write $q_z$ for the probability to hit it first at $z$ before the old skeleton. Harmonic stopping gives
+\[
+       \E[\chi_v\mid\gamma]-H(v)
+                 =\sum_{z\in\gamma}q_z(X-H(z)).
+\]
+After multiplication by $X-H(u)$ every term is nonnegative, since $X$ is zero or one. On hitting $\gamma$ inside the ball the product without $q_z$ is at least $\theta^2/4$. The probability of this hit is bounded below uniformly by the planar Beurling estimate \cite{LL} since the path connects $u$ to the outside. Choose the subball small relative to $b's$ and take $s_0$ sufficiently large. Thus the covariance is bounded below for this set of pairs and is nonnegative for every other pair. Summing yields variance at least $c s^4$.
+
+For the order of choices one can use a net fixed from the geometry, then the thinning constants, then $\theta$, then a final increase of $s_0$. Conditional on the skeleton the events of opposite labels at some eligible net pair in blocks without an intermediate pair are independent across the retained blocks, and each has probability at most $N^2 C(b)\theta$. Here an intermediate pair means an eligible geometric pair with intermediate $H$ at the first site, irrespective of its eventual labels. For any connected set of $n$ cells the conditional cost of $c_4 n$ such exceptional blocks is at most
+\[
+                        2^n\big(N^2 C(b)\theta\big)^{c_4 n}.
+\]
+Choose $c_4<c_3/2$ and then $\theta$ so that this beats the connected-set count. Sum over all sets inside $B(4R)$ and $n\ge c_1R/s$. This last union bound permits a set chosen from the final polygon. We used the tree coupling to bound a marginal probability and conditioned only on skeleton and marks for this union bound. Conditioning on the coupled tree here would invalidate independence.
+
+At fixed $s_0$ an intermediate site can reach both labels. Take a simple path with endpoints on the two colors and interior through unexposed vertices in that component. Cut the path just before or just after an internal vertex $v$. All remaining vertices can attach to the old skeleton or the other path vertices without using $v$. Indeed each can go toward the block boundary avoiding $v$, stopping the first time it sees the absorbing set or another path vertex. Choose a fixed forest doing this by decreasing distance. The two completions differ in volume by exactly one. Each has probability bounded below by a constant depending only on $s_0$ since there are at most $4^{(12s_0+3)^2}$ directed assignments of parents.
+\end{proof}
+
+\begin{lemma}\label{fourier}
+Fix $f\in C_c^\infty((1/4,4))$ equal to one near 1. Let $Y$ be either $1$ or $L/R^{5/4}$. Put
+\[
+        F_{V,E,Y}(u)=\mu_V\left(\ind_E Y f(A/k)e^{iu A/k}\right).
+\]
+For $|u|\le\pi k$ and $R$ sufficiently large,
+\begin{equation}\label{decay}
+       |F_{V,E,Y}(u)|\le C (M/R)^{q}(1+|u|)^{-4}
+\end{equation}
+for an absolute $q$. In a shell $E_D$ with $M=32D$ the polynomial can be replaced by $C e^{-cD/R}$, reducing the exponent of Fourier decay to 2.
+\end{lemma}
+\begin{proof}
+With $\sigma_V$ as base measure, replace $f(x)$ by $g(x)=x^{-2}f(x)$, and multiply by $(M/R)^4$. This measure has bounded mass, and
+\[
+          \sigma_V(Y^2\ind_E)\le C(1+D/R)^{5/2}
+\]
+by Lemma~\ref{length} since $A^2/M^4$ is bounded. This proves the required polynomial bound in space for bounded $|u|$.
+
+It suffices to take $u$ large positive. Put $t=u/k$ and $t_0=1/(10^4s_0^2)$. For $t\le t_0$ take $s=\lfloor 1/(100\sqrt t)\rfloor$, so
+\[
+                     1/40000\le ts^2\le1/10000.
+\]
+For $t>t_0$ take $s=s_0$. In both cases $R/s\ge c\sqrt u$ and $s\le aR$ for sufficiently large $u$. Use Lemma~\ref{coin}. The part of the integral on skeletons with too few qualifying blocks is exponentially small in $\sqrt u$ up to the polynomial in space, by Cauchy--Schwarz on the support of $g$.
+
+On the remaining skeletons expand $g(x)=\int \widehat g(v)e^{ivx}\,dv$. For $|v|\le u/2$, put $w=t+v/k$. For each qualifying block let $X$ be its volume and $X'$ an independent copy conditionally on the skeleton. In the first case above $|w(X-X')|\le\pi$ since the range is at most $(12s+3)^2$. Then
+\[
+  1-|\E e^{iwX}|^2=\E[1-\cos(w(X-X'))]
+                  \ge \frac4{\pi^2}w^2\Var X\ge c .
+\]
+In the second case the pair of consecutive values gives the same conclusion because $t_0/2\le w\le 3\pi/2$. All expectations in this calculation are conditional. For $Y=1$ multiply the bounds. For $Y=L/R^{5/4}$ expand the nonnegative sum over blocks and the fixed part. Each summand loses at most one Fourier factor and is bounded by its own conditional expectation times the remaining product. The event $E$ stays fixed. This gives exponential decay in $\sqrt u$. For $|v|>u/2$ use rapid decay of $\widehat g$ and the first moment bound. This proves (\ref{decay}), also with any fixed larger power.
+
+On the shell, Lemmas~\ref{thin} and~\ref{length} and Cauchy--Schwarz give the bound $C e^{-cD/R}$ at all frequencies without Fourier decay. Taking the geometric mean with (\ref{decay}) proves the last assertion.
+\end{proof}
+
+\section{From windows to individual integers}
+For integer $j$ with $j/k$ in a fixed small neighborhood of one, Fourier inversion gives
+\[
+        k\mu_V(Y\ind_E\ind_{A=j})
+           =\frac{1}{2\pi}\int_{-\pi k}^{\pi k} F_{V,E,Y}(u)e^{-iuj/k}\,du.
+\]
+First take a central box cutoff $D=32R$, $M=32D$ and then double $D$ on successive shells. Lemma~\ref{fourier} and the comparison (\ref{del}) give
+\begin{equation}\label{tail}
+   k\nu(Y\ind_{A=j})\le C,\qquad
+   k\nu(Y\ind_{A=j}\ind_{m(C)>BR})\le C e^{-cB},\quad B\ge32 .
+\end{equation}
+In transferring each positive mass to the plane we have used Lemma~\ref{mix} separately on the event for each polygon. No comparison of a signed Fourier integral is involved.
+
+Now use a central cutoff $D=BR$ and $M=\lambda BR$ with $\lambda\ge32$. Replacing $k\nu(A=j)$ by its central finite-box counterpart costs at most $C(e^{-cB}+\lambda^{-\alpha})$ by (\ref{tail}) and Lemma~\ref{mix}. The latter counterpart changes by at most $C_{B,\lambda}|j-k|/k$ from $j$ to $k$, by the first absolute frequency moment in (\ref{decay}). Average over $k\le j\le (1+\epsilon)k$. The average of $k\nu(A=j)$ tends by (\ref{vague}) to
+\[
+                           \frac{\log(1+\epsilon)}{4\pi\epsilon}.
+\]
+The error in using $k\nu(A=k)$ is bounded in the limit by
+$C(e^{-cB}+\lambda^{-\alpha})+C_{B,\lambda}\epsilon$.
+Fix $B,\lambda$ arbitrarily large before sending $\epsilon$ to zero. We conclude $k\nu(A=k)\to1/(4\pi)$. The length estimate follows from (\ref{tail}) with $Y=L/R^{5/4}$ by division. Equation (\ref{root}) proves Theorem~\ref{main}.
+
+\section{A sharp upper-tail exponent for the conditional length}
+
+The preceding result can be strengthened from one conditional moment
+to the following tail bound. Constants in this section are independent
+of the moment order.
+
+\begin{theorem}\label{cond-tail}
+For absolute constants $c,C>0$, all integers $k\ge1$ and all $x\ge0$,
+\[
+          \PP\{L\ge x k^{5/8}\mid A=k\}
+                     \le C\exp(-c x^{8/3}).
+\]
+No larger power of $x$ works uniformly with fixed positive constants.
+\end{theorem}
+
+\subsection{A moment bound on an arbitrary edge set}
+
+Let $S$ be any set of $H\ge1$ edges in $B(D+1)$, in the comparison
+volume of Section~\ref{mom-transfer} below or in the plane, with the
+same large buffer as before. For a cycle write $L_S$ for the number
+of its edges in $S$. We claim for integers $p\ge2$ that
+\begin{equation}\label{edge-moment}
+              \mu_V(L_S^p)\le (C p^{3/8} H^{5/8})^p .
+\end{equation}
+In particular the bound involves the size of the set alone.
+
+For a tuple $e_1,\ldots,e_p$ in $S$, with repetitions allowed, put
+$d_i=\min_{j\ne i}\operatorname{dist}(e_i,e_j)$, using distances between midpoints.
+Its simultaneous cycle inclusion mass is bounded by
+\begin{equation}\label{near-edges}
+                     C^p\prod_i(1+d_i)^{-3/4}.
+\end{equation}
+Indeed delete $e_1$. At any other distinct edge isolated from its
+neighbors the resulting tree path has two arms reaching distance
+$d_i/100$. At $e_1$, if isolated, its endpoints cannot be connected
+inside that radius since the tree path between them visits another
+specified edge. For bounded $d_i$ use the trivial estimate, including
+for every repeated edge. The local tests at all remaining sites have
+disjoint buffered boxes. Condition on the preceding tests successively,
+using Lemma~\ref{mix} and the bounds in the proof of
+Lemma~\ref{length}. This proves \eqref{near-edges}.
+
+If $H\le p$ the trivial bound $H^p$ suffices. Otherwise put
+$t=\sqrt{H/p}\ge1$, and sample $p$ sites independently and uniformly
+from $S$. For two sampled edges let
+\[
+       Q_{ij}=\left(\frac{t}{1+\operatorname{dist}(e_i,e_j)}\right)^{3/4}
+                     \ind_{\{1+\operatorname{dist}(e_i,e_j)\le t\}} .
+\]
+With one site fixed, averaging either $Q_{ij}$ or $Q_{ij}^2$ over
+the other costs at most $C t^2/H=C/p$. This is shell summation in
+two dimensions, using $3/2<2$, including the coincident case.
+Each factor in \eqref{near-edges} is bounded by
+$t^{-3/4}(1+\sum_{j\ne i}Q_{ij})$.
+
+Expand the product in this bound. A term is a directed graph on $p$
+indices with outdegree at most one and no self-loops. If it has $l$
+arrows and $h$ directed cycles, its expected product is bounded by
+$(C/p)^{l-h}$. Remove vertices of indegree zero with an outgoing
+arrow, integrating their positions. In a remaining directed cycle
+remove one vertex at cost $C/p$ by Cauchy--Schwarz on its two factors,
+including a two-cycle. The remaining path is integrated as before,
+giving one fewer paid factor than the cycle length.
+
+The number of these graphs at given $l,h$ is at most
+$C^p p^{l-h}$. Delete one prescribed arrow per cycle, for example the
+one out of its least index. Specify the vertices retaining an outgoing
+arrow and their targets, in at most $2^p p^{l-h}$ ways, and mark
+the roots that need a deleted arrow restored, in at most $2^p$ ways.
+Each such root can point only within its own remaining tree. The
+product of these tree sizes is at most $2^p$ since their sum is at
+most $p$. Thus the expanded expectation is at most $C^p$, including
+the sum over $l,h$. Multiplying by $H^p t^{-3p/4}$ proves
+\eqref{edge-moment}.
+
+\subsection{Confining the moment to a small area}\label{mom-transfer}
+
+Use $E,V,\sigma_V,M,D$ as in Lemma~\ref{fourier}, with
+$R=\sqrt k$. For each fixed $K>4$ and every integer $p\ge2$ we have
+\begin{equation}\label{area-moment}
+    \sigma_V\left((L/R^{5/4})^p\ind_E\ind_{\{A\le K R^2\}}\right)
+                         \le (C_K p^{3/8})^p .
+\end{equation}
+For $R/\sqrt p$ below a fixed large constant this follows from
+$L\le4A$ and bounded total mass. Otherwise take cell size
+$s=\lfloor R/\sqrt p\rfloor$ in the geometry lemma. Increase the
+fixed threshold if needed for the buffer and the minimum size of the
+tests. We may take the failure probability $\eta$ in that lemma as
+small as needed before choosing this threshold.
+
+There is a visited cell within $C_K R$ of 0 by enclosure and the
+area bound. A connected set of $n$ visited cells thus has at most
+$C_K p C_0^n$ possibilities when we use the entire visited set, by
+counting from such an anchor. For a fixed candidate use the edges
+meeting those cells, intersected with $B(D+1)$, as $S$. There are
+at most $C n s^2$ of them. On this event $L=L_S$.
+Since $A^2/M^4$ is bounded on the entire finite volume, \eqref{edge-moment}
+gives
+\[
+       \left(\sigma_V((L_S/R^{5/4})^{2p})\right)^{1/2}
+                    \le \big(C p^{3/8}(n/p)^{5/8}\big)^p.
+\]
+For $n\le C_1 p$ sum this bound by Cauchy--Schwarz with the bounded
+mass. The number of candidates contributes at most an exponential
+in $p$.
+
+For $n>C_1p$, with $C_1$ sufficiently large, the diameter exceeds
+$30s$ by packing. At least half the cells must be bad in the tree
+coupling. Otherwise the enclosed disks in the good blocks, discarding
+a bounded number near the added edge, would have total area at least
+$c n s^2$ even after bounded overlap, contradicting $A\le K R^2$.
+For a \emph{fixed} candidate the probability of this many bad cells
+is at most $2^n(C\eta)^{c_0 n}$ as in the proof of \eqref{animals}.
+Choose $\eta$ so that its square root times $C_0^n$ is at most
+$e^{-2n}$, and choose $C_1$ after fixing the resulting disk constants.
+Cauchy--Schwarz in the joint coupling now leaves a convergent sum,
+since $(n/p)^{5p/8}e^{-n}\le C^p$. This proves \eqref{area-moment}.
+
+\subsection{Keeping the moment in Fourier inversion}
+
+Set $Y_p=(L/R^{5/4})^p$. We show that the bound of
+Lemma~\ref{fourier} for $Y_p$ costs only an extra factor
+$(C p^{3/8})^p$ uniformly in $p$, with a fixed spatial power.
+In changing to $\sigma_V$ restrict first to skeletons admitting at least
+one completion in $E\cap W_R$. This restriction is skeleton measurable,
+and it removes no nonzero term. All completions of any retained skeleton
+have $A\le K R^2$ for one absolute $K$, since the changes are confined
+to $B(8R)$. This observation is needed after Fourier expansion removes
+the cutoff from each conditional characteristic function.
+
+For small frequencies use \eqref{area-moment} directly. For large
+frequencies work with the same blocks as in Lemma~\ref{fourier}.
+On the exceptional skeletons with too few qualifying blocks, before
+expanding the cutoff, use Cauchy--Schwarz with exponent $2p$
+in \eqref{area-moment} and the exponential probability of that
+exception on $E\cap W_R$. On the remaining skeletons, in the range
+$|v|\le |u|/2$, expand the $p$th power of the nonnegative sum of
+block lengths and the fixed length. Every monomial depends on at most
+$p$ blocks. If the single-block Fourier modulus bound is $\rho<1$,
+each monomial costs at most $\rho^{-p}$ times its own conditional
+expectation and the common factor $\rho^{c R/s}$. Summing the
+monomials restores the conditional $p$th moment without a combinatorial
+loss. The complementary range of $v$ uses the rapid Fourier decay of
+the cutoff and \eqref{area-moment} on all retained completions. Since
+$R/s\gtrsim\sqrt{|u|}$ this gives
+\[
+          |F_{V,E,Y_p}(u)|\le
+          (C p^{3/8})^p (M/R)^4(1+|u|)^{-4}.
+\]
+On a shell with $M=32D$, Lemma~\ref{thin} and Cauchy--Schwarz
+with \eqref{area-moment} also give a bound
+$(C p^{3/8})^p e^{-cD/R}$ without frequency decay, absorbing the
+fixed spatial power into the exponential. Take the geometric mean
+and integrate as in \eqref{tail}. Summation of shells and positive
+mass comparison yield
+\[
+                  k\nu(Y_p\ind_{\{A=k\}})\le(C p^{3/8})^p .
+\]
+Divide by $k\nu(A=k)$, bounded below for large $k$ by the local
+limit already proved. The finitely many small $k$ are covered by
+enlarging the constant. Thus the conditional $L^p$ norm of the
+normalized length is at most $C p^{3/8}$. For large $x$ take
+$p=\lfloor(x/(2C))^{8/3}\rfloor$ in Markov's inequality to obtain
+the asserted upper tail.
+
+Finally a rectangle of sides one and $k$ has limiting mass at least
+$8\cdot 4^{-(2k+1)}$ for its translation class. Indeed after deleting
+one edge, prescribe the path edges successively in a uniform tree.
+Conditional on the preceding edges their contraction leaves a fresh
+endpoint of degree at most four. The next edge has inclusion probability
+at least $1/4$ by the resistance formula, since a unit flow at that
+endpoint costs at least $1/4$ in energy. Apply \eqref{del} and take
+the volume limit. Conditioning on its area only increases this lower
+bound. Its length divided by $k^{5/8}$ is at least $2 k^{3/8}$.
+An upper tail with any exponent strictly larger than $8/3$ would
+therefore contradict the lower bound as $k\to\infty$. This proves
+Theorem~\ref{cond-tail}.
+
+
+\section*{Verification and scope}
+The Lean files \texttt{WilsonArea.lean}, \texttt{ForestFourier.lean} and \texttt{UnicycleWindow.lean} check the conditional covariance inequalities, the finite Fourier bounds, and the averaging and normalization steps under their stated hypotheses. The script \texttt{forest\_area.py} checks the squared-area normalizer by summing over all two-forests in five small rectangles, including 175264 forests for three by three faces. It also checks positive pair correlations and the unit step for all 1338 mixed boundary assignments in three small blocks. \texttt{ForestLength.lean} checks the length-moment scaling, the graph cost cancellation and the tail reduction. The script \texttt{cyclecoding239.py} reconstructs every directed diagram in the moment bound through seven indices.
+
+\section{A conditional law for the natural length}
+
+We can sharpen the length statement from bounds to a
+limit. The normalization below uses the edge count itself,
+without the lattice constant for Minkowski content.
+
+\begin{theorem}\label{mink239}
+There is a probability law $\rho$ on $(0,\infty)$ such
+that
+\[
+          \mathcal L(L/k^{5/8}\mid A=k)\ \longrightarrow\ \rho
+\]
+weakly and in every positive moment. In particular for
+$m_1=\int x\,\rho(dx)$ one has
+$\E[L\mid A=k]\sim m_1 k^{5/8}$ with $0<m_1<\infty$.
+The law can equivalently be obtained by restricting the
+continuum limit of $\nu$ to any fixed nontrivial area
+window and normalizing as below.
+\end{theorem}
+
+\subsection{Identifying length on interior loops}
+
+Consider the disk calculation in the proof of
+\eqref{vague}, rescaled to a fixed disk, and use mesh
+$\delta$. Give the cycle length measure $\delta^{5/4}$
+per edge at its midpoint. We only need loops restricted
+to a fixed interior square with a sufficiently large
+buffer, areas bounded away from zero in scaled units.
+Use continuous spatial and area cutoffs as in that proof.
+The assertion is joint convergence of the loop and its
+length measure in these integrals.
+
+Tilt by squared area and use Lemma~\ref{tilt}, obtaining
+a tree and one added edge. Mark the latter. Restricted
+to the indicated square the tree can be extended to a
+whole-plane tree with law bounded by a fixed multiple
+of the whole-plane uniform tree law. Indeed retain a
+slightly larger square of edges, and sample the remaining
+edges from the conditional plane law. The marginal on the
+retained square has this bounded density by Lemma~\ref{mix}.
+The extension contains the exact path along the cycle
+minus the marked edge on the event under consideration.
+Bounded test weights are harmless throughout. In
+particular we do not require a tree sampled conditionally
+on a specific polygon to have the ordinary tree law.
+
+We specify the tree inputs.
+\begin{itemize}
+\item For every sufficiently small $\epsilon>0$ choose
+a finite deterministic spherical net as in
+\href{https://arxiv.org/pdf/math/9904022\#page=43}
+{Schramm, Theorem 10.2}. Its nearest lattice sites span
+a subtree containing the $\epsilon$-trunk with probability
+at least $1-\epsilon$ as the mesh becomes small, taking
+a strictly finer net if necessary. The trunk keeps the
+parts of paths after trimming the two end portions of
+spherical radius $\epsilon$. Net points can all be taken
+in the finite plane. We use $\epsilon$ decreasing along
+a summable sequence.
+\item For each fixed finite list of sites the connecting
+branches have their whole-plane scaling limits. The rays
+from these sites to infinity converge in natural time,
+with one edge taking $\check c\,\delta^{5/4}$ units, where
+$\check c$ is the square-lattice constant. We use
+\href{https://arxiv.org/pdf/1610.05272\#page=14}{Holden
+and Sun, Section 3, in particular the finite-skeleton
+and parametrized-branch conclusions in the proof of
+Proposition 3.6} and their Theorem 3.1. On a compact
+subarc the time of a limiting ray is $5/4$-dimensional
+Minkowski content, with no atoms and positive on every
+nonconstant subarc. The merge points for a fixed pair
+are finite and converge jointly with the connecting
+skeleton as in their Proposition 3.2. For bounding
+the times to the merge, one can also use their Lemma 3.4:
+on bounded spatial windows, tree paths of bounded
+diameter have tight rescaled lengths, simultaneously.
+In applying that estimate, first take a large fixed
+window containing the finitely many joining paths with
+high probability by their convergence to compact
+connecting paths, then increase the length cutoff.
+\end{itemize}
+Thus convergence of the ray parametrizations on bounded
+time intervals suffices. These inputs concern finitely
+many deterministic vertices at each depth. They do not
+assert natural-time convergence at a vertex selected
+after inspecting the tree.
+
+The local moment bound \eqref{edge-moment} gives tight
+mass for the length measure on the square. It also rules
+out an atom even at the random marked point. In fact
+for a ball of scaled radius $a\ge\delta$ in that square
+the fourth moment of the scaled length there is at most
+$C a^5$ under the normalized area-squared law.
+Use $O((a/\delta)^2)$ edges in \eqref{edge-moment} and
+the bounded tilt; the normalizing mass stays bounded
+away from zero by the disk calculation. The union bound
+over $O(a^{-2})$ enlarged mesh balls is at most
+$C a^3/t^4$ for any ball having mass over $t>0$.
+One can take open balls and pass this estimate to a
+weak limit by lower semicontinuity of the mass of an
+open set. Now take $a\downarrow0$. This proves
+non-atomicity. Higher moments give uniform integrability
+of every fixed power of the total length on our cutoffs.
+
+Take any subsequence and a joint converging further one
+of the curve, marked point, length measure, finite
+skeletons and the success indicators for the nets. The
+bounded density transfers the probability estimates and
+the almost-sure limit properties of the skeletons. More
+explicitly the joint marginals of the augmented trees
+are dominated by the same constant times the ordinary
+tree marginals. This inequality passes to every weak
+limit using nonnegative continuous tests. Include natural
+times to the finitely many joining points, tight by the
+preceding bound, and pass to all levels by a diagonal
+extraction. Realize convergence almost surely. The
+limiting loop on the support of the cutoff is simple
+and nonconstant by the disk convergence used above.
+By summability all sufficiently fine limiting net tests
+succeed. For each such fixed level the indicators are
+therefore eventually one in the coupling.
+
+Take a closed proper subarc avoiding the limiting marked
+point. Use uniform convergence modulo reparametrization
+to take corresponding subpaths with vertex endpoints,
+trimming within a mesh if necessary. The arc has positive
+spherical distance from the mark. For a sufficiently fine
+fixed successful net the subpath lies entirely in the
+trunk, taking the tree path between the two ends of the
+marked edge. It therefore lies on the path between two
+net vertices: a path in a finite subtree spanned by marked
+vertices extends at either end to such vertices. Pass to a
+further subsequence fixing this pair and the order. The
+subpath is the union of at most two portions of the
+corresponding rays, split at the merge if necessary.
+Their natural-time endpoints range over bounded intervals.
+After extraction the nonconstant portions are precisely
+one or two simple subarcs of the limiting loop, with
+disjoint relative interiors. Indeed convergence of the
+loop in order prevents reversal along an overlapping
+segment, and uniform convergence of the parametrized
+rays makes a portion converging to a point have vanishing
+time by injectivity. Hence the limiting mass of the
+arc is the sum of its natural times divided by $\check c$.
+To identify it with the restriction of the limiting
+measure, first take a slightly larger and a slightly
+smaller arc. The interior away from their endpoints is
+separated from the complementary portion by compactness
+and simplicity. Squeeze the masses and use non-atomicity
+at the endpoints.
+
+For clarity, this determines the mass from the unmarked
+curve even if the extra edge has different limits in
+different couplings. Condition on the same limiting loop
+in two such limits. Off their two marks, cut any compact
+subarc at both of the possible ray joins. On each
+remaining piece both descriptions give the Minkowski
+content of that same simple arc divided by $\check c$.
+The two measures therefore agree there and hence everywhere
+by non-atomicity. This is a pathwise comparison, with
+the full-measure properties of all the countably many
+skeleton rays, on which the natural parametrization applies
+simultaneously on all subintervals. Thus the two conditional
+laws are almost surely the same point mass. The measure
+is positive on each nonconstant open arc. This proves
+the required joint convergence without assuming a
+Minkowski-content formula at the closing point.
+
+\subsection{A product law and removal of the area window}
+
+Return to $R=\sqrt k$, and put $Z=L/A^{5/8}$. The
+preceding convergence shows that on each compact area
+window in $(0,\infty)$ the measures
+\[
+              \nu\{(A/R^2,Z)\in dx\,dz\}
+\]
+have a limit. Indeed insert the same central cutoff,
+pass to a finite disk with buffer $\lambda$, and use the
+same two comparison errors as for \eqref{vague} for
+any bounded continuous joint test. In coordinates
+of the disk the ratio $Z$ is unchanged by rescaling.
+The polynomial moment bounds and the exponential radius
+tails extend this passage to every fixed power of $Z$.
+For instance \eqref{tail} with powers, as proved in
+the last part of the conditional tail argument, can be
+summed over $j$ in a fixed window after dividing by
+$k$. Use an extra moment for truncation. There is no
+mass at $Z=0$: with a fixed central cutoff compare
+the nonnegative test of a shrinking neighborhood of
+zero to the corresponding finite-disk test with a fixed
+sufficiently large buffer. Its limiting integral tends
+to zero by the positive length just proved. Then remove
+the central cutoff.
+
+Changing $R$ by a fixed multiple changes the first
+coordinate by a dilation and leaves $Z$ fixed. The
+uniqueness of translation-invariant measure on the log
+axis and \eqref{vague} give the product
+\[
+                    \frac{dx}{4\pi x}\,\rho(dz)
+\]
+with $\rho$ a probability law on $(0,\infty)$.
+This describes $\rho$ independently of the area window.
+
+Let $p$ be a nonnegative integer and put $m_p=\int z^p
+\,\rho(dz)$. With $Y_p=(L/R^{5/4})^p$, the already
+proved Fourier estimate in a fixed central box has finite
+first absolute frequency moment uniformly in $k$ for
+fixed $p,B,\lambda$. Its positive shell errors are as
+in \eqref{tail}, with constants depending on $p$.
+As in the proof of Theorem~\ref{main}, replace
+$k\nu(Y_p\ind_{A=k})$ by the average for
+$k\le j\le(1+\epsilon)k$ with $Y_p$ still in the original
+units. The error in the limit superior is at most
+\[
+       C_p(e^{-c_p B}+\lambda^{-\alpha})+
+                                C_{p,B,\lambda}\epsilon .
+\]
+The average tends to
+\[
+       \frac{m_p}{4\pi\epsilon}
+              \int_1^{1+\epsilon} x^{5p/8-1}\,dx .
+\]
+First take $B,\lambda$ large and then $\epsilon$ small.
+It follows that $k\nu(Y_p\ind_{A=k})\to m_p/(4\pi)$.
+The conditioning under $\nu$ at a fixed area gives the
+same length distribution as under the unrooted shape
+law, since the number of positions enclosing the origin
+is exactly the area. Dividing by the result for $p=0$
+gives convergence of all the indicated moments. The
+bound of Theorem~\ref{cond-tail} gives tightness and
+uniform integrability of every power. It also ensures
+moment determinacy, since the limiting moments satisfy
+$m_p^{1/p}\le C p^{3/8}$ and hence the exponential
+series has infinite radius of convergence. This proves
+Theorem~\ref{mink239}, including all positive real moments.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{WilsonArea.hit\_covariance}, \texttt{ForestFourier.damping} and \texttt{ForestFourier.adjacent} treat the resampling bounds. \texttt{UnicycleWindow.local\_limit} and \texttt{UnicycleWindow.deroot} check the averaging and normalization steps. \texttt{ForestLength.scale}, \texttt{ForestLength.graph\_cost} and \texttt{ForestLength.markov} check components of the sharp upper tail. Tree geometry, scaling and the full high-moment estimate are proved in the text. The identification of the length measure uses the tree scaling results and the compactness argument in the final section.\par}
+
+The accompanying \texttt{Kenyon239.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KKW} A. Kassel, R. Kenyon and W. Wu, On the uniform cycle-rooted spanning tree in $\mathbb Z^2$, \href{https://arxiv.org/pdf/1203.4858v1}{arXiv:1203.4858v1}, p.~3.
+\bibitem{LP} L. Levine and Y. Peres, The looping constant of $\mathbb Z^d$, \href{https://arxiv.org/abs/1106.2226}{arXiv:1106.2226}.
+\bibitem{KK} A. Kassel and R. Kenyon, Random curves on surfaces induced from the Laplacian determinant, \href{https://arxiv.org/abs/1211.6974}{arXiv:1211.6974}.
+\bibitem{S} O. Schramm, Scaling limits of loop-erased random walks and uniform spanning trees, \href{https://arxiv.org/abs/math/9904022}{arXiv:math/9904022}.
+\bibitem{ABNW} M. Aizenman, A. Burchard, C. M. Newman and D. B. Wilson, Scaling limits for minimal and random spanning trees in two dimensions, \href{https://arxiv.org/abs/math/9809145}{arXiv:math/9809145}.
+\bibitem{LV} G. F. Lawler and F. Viklund, Convergence of loop-erased random walk in the natural parametrization, \href{https://arxiv.org/abs/1603.05203}{arXiv:1603.05203}.
+\bibitem{Lyons} R. Lyons, Determinantal probability measures, \href{https://arxiv.org/abs/math/0204325}{arXiv:math/0204325}.
+\bibitem{LL} G. F. Lawler and V. Limic, \emph{Random Walk: A Modern Introduction}, Cambridge University Press, 2010.
+\par
+\par
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip
+  \pagebreak[4]
+\fi
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v1\#page=3}{On the uniform cycle-rooted spanning tree in $\mathbb{Z}$$^{2}$, Version 1, introduction, long-tail paragraph}.
+\end{thebibliography}
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

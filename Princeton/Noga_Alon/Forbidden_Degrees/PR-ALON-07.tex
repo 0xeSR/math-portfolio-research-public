@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A monotone polynomial-time algorithm for Alon's forbidden-degree problem}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic polynomial-time algorithm for an algorithmic question posed by Noga Alon: in a bipartite graph with a perfect matching, choose a subset of one vertex class so that every vertex of the other class avoids its prescribed integer degree into the subset. A perfect matching identifies a distinct positive diagonal entry in each row. Starting with the empty subset, a monotone threshold update adds at most one vertex for each matched pair. Its correctness is elementary and its post-matching work can be implemented in linear time in the size of the graph. We provide a verified bounded algorithm in Lean.
+\end{abstract}
+
+\section{Problem and algorithm}
+Alon's 2016 lecture \emph{Combinatorial Nullstellensatz and its Algorithmic Aspects} \cite[slide 11]{alon} asks for an efficient algorithm with the following input and output. The same question was reported from his January 2022 UCI colloquium in \cite{eppstein}.
+
+\begin{theorem}
+Let $G=(A,B,E)$ be a finite simple bipartite graph with a perfect matching and $B=\{b_1,\ldots,b_n\}$. Given arbitrary integers $d_1,\ldots,d_n$, one can deterministically find in polynomial time a subset $X\subseteq A$ satisfying
+\[
+ |N(b_i)\cap X|\ne d_i\qquad (i=1,\ldots,n).
+\]
+If a perfect matching is already supplied, the remaining work takes $O(n+|E|)$ adjacency-list operations on the usual word-RAM model.
+\end{theorem}
+
+\begin{proof}
+First compute a perfect matching by any standard polynomial-time bipartite matching algorithm. Write $a_i$ for the partner of $b_i$, so that $a_1,\ldots,a_n$ are precisely the vertices of $A$, and $a_i\in N(b_i)$.
+
+Start with $X=\varnothing$. While there is an index $i$ such that
+\[
+ a_i\notin X,\qquad |N(b_i)\cap X|\ge d_i,
+\]
+add $a_i$ to $X$. Use the least eligible index if a fixed tie-breaking rule is desired.
+
+Every step adds a new vertex, so at most $n$ steps are possible. If $a_i$ was added, then immediately after its addition the degree of $b_i$ into $X$ exceeds $d_i$ strictly, because $a_i$ is a neighbor. All degree counts can only increase in later steps. Consequently every selected matched vertex has a partner whose degree into the final $X$ is strictly greater than its forbidden value. Each unselected matched vertex has a partner whose degree is strictly less than its forbidden value, by the termination condition. These two cases include all $i$ and prove the assertion.
+
+For a concrete polynomial-time implementation, keep an adjacency matrix and make at most $n$ passes, each of which considers all $n$ indices and recomputes the current degree using at most $n$ entries. One may instead apply all currently eligible additions simultaneously in each pass. Every newly added partner then gains at least its own matched neighbor, preserving the same strict inequality. After at most $n$ parallel passes the set is stable: if a further new addition were possible, all earlier passes would have been non-stationary and would already have added at least $n$ vertices. Thus the parallel version uses $O(n^3)$ elementary operations after matching and works also when $n=0$.
+
+For the faster implementation, keep all row-degree counters, initially zero, and a queue of indices whose forbidden value is at most zero. On adding $a_i$, increment the counters of the vertices in $N(a_i)$ and enqueue any not yet selected index whose counter reaches its threshold. Ignore redundant queue entries. Each column is added at most once; each incident edge is processed at most once. There are $O(n+|E|)$ increments and queue operations. Thresholds outside $[0,n]$ can be compared to the endpoints once and dealt with separately; arbitrary binary-encoded integers cause no difficulty. Standard augmenting-path matching uses $O(n(n+|E|))$ adjacency-list operations. All indices and counters require polynomially many bits, and the resulting algorithm is polynomial time on an ordinary deterministic Turing machine.
+\end{proof}
+
+\section{Scope and verification}
+The theorem answers the graph corollary's algorithmic question on slide 11. It is \emph{not} an algorithm for the permanent lemma over arbitrary fields on slide 8. The proof can be viewed as a monotone threshold iteration, which is closely related to the elementary finite-lattice fixed-point principle: the matched neighbor provides a positive self-increment, and monotonicity keeps that row clear thereafter. No permanent computation is needed.
+
+The accompanying Lean source defines the actual Boolean adjacency matrix, integer forbidden vector, finite-set degree counts, parallel threshold step, executable $n$-step loop, and mapping from matched labels back to original vertices. The endpoints \texttt{loop\_stable}, \texttt{solve\_correct}, \texttt{matchingSolver\_correct}, and \texttt{forbidden\_degrees} certify termination at the stated bound and correctness for every perfectly matchable graph. Computing the initial matching uses the classical augmenting-path algorithm; the new threshold procedure is formalized. An independent executable Python version includes matching and queue processing, with exhaustive small and randomized larger test cases. The complexity analysis above is a conventional mathematical operation-count proof, not a formal Turing-machine encoding.
+
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, \emph{Combinatorial Nullstellensatz and its Algorithmic Aspects}, Hebrew University, December 2016, slide 11.
+\href{https://gilkalai.wordpress.com/wp-content/uploads/2016/12/cn.pdf}{Author's lecture slides}.
+\bibitem{eppstein} D. Eppstein, \emph{Open algorithmic problems from a talk by Alon}, January 27, 2022.
+\href{https://11011110.github.io/blog/2022/01/27/open-algorithmic-problems.html}{Firsthand colloquium report}.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

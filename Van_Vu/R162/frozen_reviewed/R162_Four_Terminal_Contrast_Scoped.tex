@@ -1,0 +1,230 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\cav}{\mathfrak q}
+\title{Exact four-terminal determinant contrasts and rational cavity-response jets}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\hypersetup{pdftitle={Exact four-terminal determinant contrasts and rational cavity-response jets},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A two-edge switching of a graph gives a four-terminal resolvent compression. Comparing its ordinary reconnection with the same reconnection having one new edge negated yields an exact determinant contrast. We prove an explicit quartic numerator, a quadratic denominator, an exact factorization at zero cross-block entries, and the resulting rational transfer of a new-edge cavity numerator. At a symmetric reference compression satisfying a scalar cavity identity, this response has an explicit second-order directional jet with an exact cubic residual. The local finite algebraic identities have fresh Std-only Lean verification. The ambient graph realization is written linear algebra; global random-regular-graph transport and determinant-sign or log-magnitude probability limits are not claimed as independently verified here.
+\end{abstract}
+
+\section{Four-terminal compressions}
+Work initially over a commutative ring. For ten scalar coordinates define
+\[
+ K=\begin{pmatrix}
+ a&p&x&r\\ p&b&t&y\\ x&t&c&q\\ r&y&q&d
+ \end{pmatrix},\qquad
+ C(k)=\begin{pmatrix}
+ 0&-1&0&k\\-1&0&1&0\\0&1&0&-1\\k&0&-1&0
+ \end{pmatrix}.
+\]
+The terminals are indexed by \(0,1,2,3\). The old bonds are \(01,23\), and the ordinary new bonds are \(03,12\). Parameter \(k=-1\) negates the first new bond in the modified matrix; it does not give a second ordinary simple graph. Put
+\[
+ U_k=I+KC(k),\qquad \cav(a,b,p)=(1-p)p+ab.
+\]
+The latter scalar is the old-bond cavity numerator. The cross block of \(K\) between the two old bonds has entries \(x,r,t,y\).
+
+Define
+\begin{equation}\label{den}
+ D=(1-p-q+r+t)^2-(a+c-2x)(b+d-2y),
+\end{equation}
+and
+\begin{equation}\label{num}
+\begin{aligned}
+ Q={}&-\cav(a,b,p)\cav(c,d,q)\\
+ &+(bq-dp+d)x+(-aq+a+cp)y\\
+ &+(-bc+pq-p-q+1)r+(ad-pq)t\\
+ &+bdx^2+(2pq-p-q-1)xy-b(2q-1)xr-d(2p-1)xt\\
+ &+acy^2-c(2p-1)yr-a(2q-1)yt+bcr^2\\
+ &+(2pq-p-q+2)rt+adt^2\\
+ &+(r-t)(xy-rt)-(xy-rt)^2 .
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Exact compressed determinant contrast]\label{contrast}
+For all ten coordinates in a commutative ring,
+\begin{equation}\label{contrast_pair}
+ \det U_1=D,\qquad \det U_1-\det U_{-1}=4Q. 
+\end{equation}
+At zero cross block,
+\begin{equation}\label{cross_zero}
+ Q(a,b,p,c,d,q,0,0,0,0)=-\cav(a,b,p)\cav(c,d,q). 
+\end{equation}
+\end{theorem}
+\begin{proof}
+The ordinary update factors as \(C(1)=uv^{\mathsf T}+vu^{\mathsf T}\) with
+\(u=e_0-e_2\), \(v=e_3-e_1\). The classical rectangular determinant identity gives
+\[
+ \det U_1=\det\begin{pmatrix}
+ 1+v^{\mathsf T}Ku&v^{\mathsf T}Kv\\
+ u^{\mathsf T}Ku&1+u^{\mathsf T}Kv
+ \end{pmatrix},
+\]
+which is exactly \eqref{den}. A direct four-row determinant expansion, rather than an appeal to the rectangular identity, is also checked in the formal source.
+
+For the signed contrast, explicit multiplication gives
+\[
+ U_k=\begin{pmatrix}
+ 1-p+kr&-a+x&p-r&ka-x\\
+ -b+ky&1-p+t&b-y&kp-t\\
+ -t+kq&-x+c&1+t-q&kx-c\\
+ -y+kd&-r+q&y-d&1+kr-q
+ \end{pmatrix}.
+\]
+Only columns zero and three depend on \(k\). Expand the determinant along the first row, then each \(3\times3\) minor along its first row. In \(\det U_1-\det U_{-1}\) the even terms in \(k\) cancel. Collecting the remaining terms by cross-block degree gives \(4\) times \eqref{num}, with the cross-free part factoring as its first term. Both complete determinant expansions are independently checked in Lean using the literal four-row Laplace determinant. No approximation of the cross block is needed. Setting \(x=y=r=t=0\) proves \eqref{cross_zero}.
+\end{proof}
+
+\section{Exact transfer of the new-edge response}
+\begin{theorem}[Local resolvent transfer]\label{transfer}
+Let \(L\) be a \(4\times4\) matrix satisfying
+\begin{equation}\label{transfer_h}
+ U_1L=K,\qquad L_{30}=L_{03}. 
+\end{equation}
+Over a commutative ring,
+\[
+ 4Q=4D\cav(L_{00},L_{33},L_{03}).
+\]
+Over a field of characteristic different from two, if \(D\ne0\) this gives
+\begin{equation}\label{transfer_eq}
+ \cav(L_{00},L_{33},L_{03})=Q/D. 
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write \(U=U_1\), and
+\(S=C(-1)-C(1)=-2(e_0e_3^{\mathsf T}+e_3e_0^{\mathsf T})\).
+Equation \eqref{transfer_h} implies \(U_{-1}=U+KS=U+ULS\).
+Only columns zero and three change. By bilinearity and alternation of the determinant in these two columns,
+\begin{equation}\label{patch_eq}
+ \det(U+ULS)=\det U\big[(1-2L_{03})(1-2L_{30})
+                            -4L_{00}L_{33}\big].
+\end{equation}
+Indeed the modified columns are \(U_{\cdot0}-2(UL)_{\cdot3}\) and
+\(U_{\cdot3}-2(UL)_{\cdot0}\). Components along columns one or two give repeated columns and vanish. The surviving two-by-two determinant gives the factor in \eqref{patch_eq}. Since \(L_{30}=L_{03}\), that factor is \(1-4\cav(L_{00},L_{33},L_{03})\). Substitute \(\det U=D\) and subtract from \(\det U\); equation \eqref{contrast_pair} gives the cleared identity and division gives \eqref{transfer_eq}. The finite formal proof of \eqref{patch_eq} directly checks the two modified-column determinant expansion, with no general matrix inverse or determinant-multiplicativity premise.
+\end{proof}
+
+\paragraph{Written ambient graph interpretation.}
+Let \(A\) be the adjacency matrix of a finite undirected graph. Let \(P\) embed four distinct terminal coordinate vectors into the full vertex space. Suppose that deleting \(01,23\) and adding \(03,12\) is admissible (the deleted bonds are present and the added ones absent). For \(\eta>0\), set
+\[
+ M=A-\mathrm i\eta I,\quad R=M^{-1},\quad
+ M_+=M+PC(1)P^{\mathsf T},\quad R_+=M_+^{-1}.
+\]
+Both inverses exist, because the two adjacency matrices are real symmetric. The matrices \(K=P^{\mathsf T}RP\), \(L=P^{\mathsf T}R_+P\) are complex symmetric. The resolvent identity
+\[
+ R_+=R-RPC(1)P^{\mathsf T}R_+
+\]
+compresses to \(U_1L=K\). The ordinary determinant-ratio identity gives
+\[
+ \frac{\det M_+}{\det M}=\det(I+KC(1))=D\ne0.
+\]
+Similarly \(M_-=M+PC(-1)P^{\mathsf T}\) is a signed-edge matrix, not an ordinary second graph, and its determinant ratio equals \(\det U_{-1}\). Equations \eqref{contrast_pair} and \eqref{transfer_eq} therefore identify the signed-edge contrast as four times the switched new-edge cavity numerator times the ordinary determinant ratio. The ambient model-to-compression and arbitrary-size determinant-ratio identities are written linear algebra here; the fresh formal result is the complete four-terminal calculation.
+
+\section{Exact global directional jet}
+Consider a symmetric reference point with old diagonal coordinates all \(m\), both old within-bond coordinates \(p\), and cross-block coordinates zero. Impose
+\begin{equation}\label{cavity_condition}
+ \cav(m,m,p)=(1-p)p+m^2=0. 
+\end{equation}
+For a scalar direction \(w=(w_0,\ldots,w_9)\), evaluate the polynomials at
+\[
+ (m+\theta w_0,m+\theta w_1,p+\theta w_2,
+  m+\theta w_3,m+\theta w_4,p+\theta w_5,
+  \theta w_6,\theta w_7,\theta w_8,\theta w_9).
+\]
+Denote their values by \(Q_\theta,D_\theta\). Define
+\(\ell(A,B,J)=m(A+B)+(1-2p)J\). The first and second numerator coefficients are
+\begin{align*}
+ N_1={}&m(w_6+w_7)+(-m^2+p^2-2p+1)w_8
+                   +(m^2-p^2)w_9,\\
+ N_2={}&-\ell(w_0,w_1,w_2)\ell(w_3,w_4,w_5)\\
+ &+[pw_1+(1-p)w_4+m(w_5-w_2)]w_6\\
+ &+[(1-p)w_0+pw_3+m(w_2-w_5)]w_7\\
+ &+[-m(w_1+w_3)+(p-1)(w_2+w_5)]w_8\\
+ &+[m(w_0+w_4)-p(w_2+w_5)]w_9\\
+ &+m^2(w_6^2+w_7^2+w_8^2+w_9^2)\\
+ &+(2p^2-2p-1)w_6w_7+(2p^2-2p+2)w_8w_9\\
+ &-m(2p-1)(w_6w_8+w_6w_9+w_7w_8+w_7w_9).
+\end{align*}
+Set
+\begin{align*}
+ D_1={}&2(1-2p)(-w_2-w_5+w_8+w_9)
+         -2m(w_0+w_3+w_1+w_4-2w_6-2w_7),\\
+ D_2={}&(-w_2-w_5+w_8+w_9)^2
+              -(w_0+w_3-2w_6)(w_1+w_4-2w_7).
+\end{align*}
+
+\begin{theorem}[Exact second-order response with cubic residue]\label{jet}
+Under \eqref{cavity_condition}, over any commutative ring,
+\(D_\theta=1+\theta D_1+\theta^2D_2\).
+Set \(F_\theta=Q_\theta-\theta N_1-\theta^2N_2\). Then
+\begin{equation}\label{interp}
+ 2F_\theta=\theta^3[(1+\theta)F_1+(\theta-1)F_{-1}].
+\end{equation}
+Define
+\[
+ J_\theta=\theta N_1+\theta^2(N_2-D_1N_1)
+\]
+and
+\begin{align*}
+ R_2(\theta)={}&(1+\theta)F_1+(\theta-1)F_{-1}\\
+ &-2D_1(N_2-D_1N_1)-2D_2N_1
+              -2\theta D_2(N_2-D_1N_1).
+\end{align*}
+Then
+\begin{equation}\label{cleared}
+ 2(Q_\theta-D_\theta J_\theta)=\theta^3R_2(\theta).
+\end{equation}
+In a field of characteristic different from two with \(D_\theta\ne0\),
+\begin{equation}\label{rational_jet}
+ \frac{Q_\theta}{D_\theta}
+    =J_\theta+\frac{\theta^3R_2(\theta)}{2D_\theta}. 
+\end{equation}
+No smallness assumption on the direction or interpolation parameter is needed for these identities.
+\end{theorem}
+\begin{proof}
+Substitution in the cavity numerator gives
+\[
+ \cav(m+\theta A,m+\theta B,p+\theta J)
+   =\theta\ell(A,B,J)+\theta^2(AB-J^2)
+\]
+by \eqref{cavity_condition}. Thus the old-cavity product in \eqref{num} has no constant or linear term. Substituting the ten coordinates in \eqref{num}, its first two coefficients are exactly \(N_1,N_2\) above. The remaining polynomial has degree at most four, so \(F_\theta=\theta^3f_3+\theta^4f_4\). The evaluations \(F_1=f_3+f_4\), \(F_{-1}=-f_3+f_4\) give \eqref{interp}, without requiring division in the ring.
+
+For the denominator, direct substitution in \eqref{den} gives the displayed linear and quadratic terms, and constant \((1-2p)^2-4m^2=1\) by \eqref{cavity_condition}. Multiplication by \(J_\theta\) yields
+\[
+ \begin{aligned}
+ D_\theta J_\theta={}&\theta N_1+\theta^2N_2\\
+ &+\theta^3[D_1(N_2-D_1N_1)+D_2N_1]
+       +\theta^4D_2(N_2-D_1N_1).
+ \end{aligned}
+\]
+Subtract this expression from \(Q_\theta\) and use \eqref{interp}; this is precisely \eqref{cleared}. The rational version follows by division. All polynomial relations are checked in Lean, without differentiating analytic functions or interchanging infinite expansions with expectations.
+\end{proof}
+
+\section{Prior work and exact formal scope}
+Determinant-ratio and resolvent identities are classical, and exchangeable-pair switchings are established techniques in random regular graphs \cite{Johnson}. The above calculation specializes those identities to a particular signed-edge contrast, its fully explicit rational response and exact cubic residue. We claim neither a new general matrix determinant lemma nor a new switching operation.
+
+The motivating question is Vu's Question 6.7 \cite{Vu} about estimating the determinant and finding its limiting law for fixed-degree random regular graphs. The original broader private proof packet studies a centered logarithmic magnitude and a fair independent determinant sign. Recent bulk-universality results \cite{HHW}, mesoscopic smooth-statistic results \cite{Lee}, and singularity estimates \cite{Lei} concern related but different observables. Local microscopic universality alone cannot determine parity of the global negative-eigenvalue count or its joint transform with the log magnitude. This note establishes neither that parity cancellation nor the full graph-law characteristic transport or any determinant limiting law. In particular the negative sign in \(C(-1)\) concerns one modified edge, not the determinant-sign random variable.
+
+The archived source of the quartic and jet formulas is the earlier private fixed-degree determinant packet, in \path{DefectActualAlternateNumerator.lean}, \path{DefectAlternateNumeratorPolynomial.lean}, \path{DefectActualAlternateRational.lean} and \path{DefectAlternateNumeratorJet.lean}. Its full Lean 4.19.0 development, pinned Mathlib and upstream formal source snapshot are preserved separately, including the \href{https://github.com/jiaoyang/regular-graph-bulk-universality/tree/d9609dc2264370d7fd8fc4e15e9ab5726e192d82}{regular-graph-bulk-universality repository snapshot}. The exact pinned commit is\newline\texttt{d9609dc2264370d7fd8fc4e15e9ab5726e192d82}. Historical full-build and trust-zero receipts are retained. The original complete pinned project has not been independently replayed during this fresh finalization.
+
+The new standalone Std-only Lean 4.33.0 source \path{VuLocalContrast.lean} contains literal \(4\times4\) arrays, matrix multiplication, identity and signed-change matrices, and an explicit four-row Laplace determinant. \path{exact_contrast}, \path{exact_denominator}, and \path{zero_cross} prove \eqref{contrast_pair}--\eqref{cross_zero} over commutative rings. \path{det_signPatched} proves \eqref{patch_eq} directly, and \path{local_transfer_cleared} and \path{local_transfer} prove the exact new-edge response \eqref{transfer_eq} under the stated local product and symmetry assumptions. \path{q_expand}, \path{den_expand}, \path{cubic_interp}, \path{exact_residue_cleared} and \path{exact_rational_jet} prove the scalar and rational statements of Theorem \ref{jet}. Strict Lean 4.33 compilation and independent kernel checking passed, with all ten printed endpoint axiom reports containing only propositional extensionality, classical choice and quotient soundness. The generic ring and field formulation is a direct reconstruction of the original finite coordinates, not a fresh named Mathlib complex-matrix or arbitrary-size graph realization.
+
+The ambient graph interpretation remains written; the stochastic moment estimates, characteristic transport, microscopic gap control, correlated phase cancellation, and full signed log-determinant weak limit remain outside this fresh formal scope. The broader candidate manuscript and independent-replay HOLD status are preserved. Historical priority of the specialized local polynomial calculation is unconfirmed.
+
+\paragraph{AI assistance.} I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. Historical priority and external mathematical review remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{Vu} V.~H.~Vu, \emph{Recent progress in combinatorial random matrix theory}, Probability Surveys 18 (2021), Question 6.7; arXiv:2005.02797.
+\bibitem{Johnson} T.~Johnson, \emph{Exchangeable pairs, switchings, and random regular graphs}, arXiv:1112.0704v5.
+\bibitem{HHW} Y.~He, J.~Huang and X.~Wang, \emph{Bulk universality of random regular graphs}, arXiv:2610.08127v2.
+\bibitem{Lee} J.~Lee, \emph{Mesoscopic eigenvalue statistics for random regular graphs: a case study}, arXiv:2611.09215v1.
+\bibitem{Lei} Y.~Lei, \emph{Singularity of random regular graphs}, arXiv:2612.20674.
+\end{thebibliography}
+\end{document}
+

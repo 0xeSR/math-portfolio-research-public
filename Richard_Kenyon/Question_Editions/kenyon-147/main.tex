@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The Brownian threshold for weighted bipolar maps},
+pdfsubject={Kenyon research questions, no. 147}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{The Brownian threshold\\for weighted bipolar maps}\\[0.4em]
+\large Kenyon research questions, no. 147}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For nonnegative face weights and fixed boundary lengths, Brownian excursion scaling of the encoding walk holds precisely at a critical tilt with finite step variance. In all other cases the position at an interior time escapes every bounded set on the square-root scale. We identify empirical word frequencies and the fraction of face degree that escapes. In the Brownian regime we compute the limiting total variation distance for a macroscopic interior block. As its relative length tends to zero the leading order changes from a square root to a linear term at the midpoint.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Which weighted bipolar maps retain the Brownian limit when the drift or moment hypotheses of Theorem~6 are relaxed? In particular, does $\sum k^3 a_k\lambda^k<\infty$ suffice in place of $\sum k^4 a_k\lambda^k<\infty$?~\cite{QuestionSource}
+
+The replacement by the third-power face-weight sum is valid. Counting the surviving splits of a large upward step saves the extra power. In the converse direction, couplings of uniform bounded compositions move the split point into many disjoint bands. We distinguish escape on the prescribed scale from the question of finding a finer limit law for each individual heavy tail.
+
+\section{Statement}
+Fix nonnegative finite weights $a_k$, $k\ge2$, with some $a_k>0$ for $k\ge3$. The walks in the bijection of Kenyon, Miller, Sheffield and Wilson \cite[walk bijection, Theorem~6 and Remark~1]{KMSW} have steps
+\[
+ e=(1,-1)\quad\hbox{of weight }1,\qquad
+ (-i,j)\quad\hbox{of weight }a_{i+j+2},\qquad i,j\in\mathbb Z_{\ge0}.
+\]
+We call $r=i+j$ the width of the latter step. Its face has degree $r+2$. Take $N=\ell-1$ steps from $x=(0,m)$ to $y=(n,0)$ in $Q=\mathbb Z_{\ge0}^2$, corresponding to $\ell$ edges and boundary lengths $m+1,n+1$. The integers $m,n$ are fixed. Paths have probability proportional to the product of their step weights. Let $S_j$ denote the position after $j$ steps. We use linear interpolation for functional convergence.
+
+Write $R$ for the radius of $\sum_{k\ge2}a_k z^k$ and
+\[
+ B(z)=\sum_{k\ge2}\binom{k-1}{2}a_k z^k,\qquad
+ C(z)=z^{-2}+\sum_{k\ge2}(k-1)a_k z^{k-2}.
+\]
+Call the weights \emph{critical} if $R>0$ and $B(\lambda)=1$ for some finite $0<\lambda\le R$. This solution is unique. Infinite sums at the radius use their increasing limits on the positive real axis.
+
+\begin{theorem}\label{thm:threshold}
+Suppose there are arbitrarily large admissible sizes. Along those sizes the following dichotomy holds.
+\begin{enumerate}
+\item If the weights are critical and $\sum_k k^3 a_k\lambda^k<\infty$, the path $S_{\lfloor Nt\rfloor}/\sqrt N$ converges in law, uniformly in time, to the unit Brownian excursion in the quadrant with covariance
+\[
+ \gamma\begin{pmatrix}2&-1\\-1&2\end{pmatrix},
+ \qquad
+ \gamma=\sum_{r\ge0}\binom{r+2}{3}q_r,\qquad
+ p=\frac{\lambda^{-2}}{C(\lambda)},\quad
+ q_r=\frac{a_{r+2}\lambda^r}{C(\lambda)} .
+\]
+For every $0<\epsilon<1/2$ there is a $\delta>0$ such that, for all sufficiently large admissible $N$, any block of $\lfloor\delta N\rfloor$ steps avoiding the first and last $\epsilon N$ steps is within total variation $\epsilon$ of independent steps with probabilities $p$ for $e$ and $q_r$ for each split of width $r$.
+\item In all other cases, for every $b>0$ and $0<\eta<1/2$,
+\[
+ \sup_{\eta N\le j\le(1-\eta)N}
+ \mathbb P\{\|S_j\|_\infty\le b\sqrt N\}\longrightarrow0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The first assertion addresses replacement of the fourth-power face-weight sum in \cite[Remark~1]{KMSW} by the third-power sum. The second gives a classification at the scale asked about, including zero radius of convergence. It makes no assertion of a common alternative scaling limit in the exceptional cases. We prove a separate description of empirical frequencies in Section~\ref{sec:frequency}.
+
+\paragraph{Sizes and the lattice.}
+Put $g=\gcd\{k:a_k>0\}$. Each step changes the difference of the coordinates by $2$ or $2-k$. Thus
+\begin{equation}\label{eq:period}
+ 2N\equiv m+n\pmod g,\qquad
+ \sum_{\rm faces} k=2N-m-n .
+\end{equation}
+The congruence is sufficient for all large sizes, as proved below. The difference lattice of the step support has index $g$. Indeed two splits of one positive width differ by $(1,1)$ up to sign, and subtraction of the edge step gives the other generator $(0,g)$ modulo $(1,1)$. In particular the appropriate factor in the local limit theorem is $g$. This is the index $\iota$ of \cite[Section~3.1.2]{BFR}. The period in time can instead be $g/2$. Using that smaller period as the modulus of $2N$ can admit impossible sizes in the congruence as displayed in the arXiv version of \cite[Theorem~6]{KMSW}. For example, with only quadrangles and $m=n=0$, the equality $2N=4\#\{\text{faces}\}$ forces $N$ even.
+
+\paragraph{Tilt.}
+At any $z>0$ with $C(z)<\infty$, the probabilities obtained by replacing $\lambda$ by $z$ in $p,q_r$ sum to one. Write $P_N^+(x,y)$ for the killed transition probability of this free walk, with killing at the first exit time $\tau$ from $Q$. For the original partition function $Z_N$,
+\begin{equation}\label{eq:tilt}
+ Z_N=z^{m+n} C(z)^N P_N^+(x,y).
+\end{equation}
+Indeed the total exponent of $z$ from the steps is $-(m+n)$. In particular the conditioned walk law is unchanged. At criticality $p=\sum_r r(r+1)q_r/2$, so the drift vanishes. Summing the squares and cross products over the $r+1$ splits gives the stated covariance. Its finiteness is exactly the third-power sum condition.
+
+\section{A harmonic function from renewal coefficients}
+Until Section~\ref{sec:frequency} assume the first regime of Theorem~\ref{thm:threshold}. In this part $x,y$ may also be any two fixed points of $Q$, with the analogous displacement congruence. We use the generating function from \cite[Proposition~8.2]{BFR} for bounded widths. We give a direct derivation valid with just the second moment. Put
+\[
+ d_i=\sum_{r\ge i}q_r,\qquad
+ e_i=\sum_{r\ge i}(r-i)q_r,\qquad
+ f_i=\sum_{r\ge i}\binom{r-i+1}{2}q_r.
+\]
+Use $D,E,F$ for the respective generating series in $z$. Then $f_0=p$, and for $i\ge1$ put $c_i=f_{i-1}-f_i=d_i+e_i$. We have
+\[
+ \sum_{i\ge1}c_i=p,\qquad
+ \sum_{i\ge1}i c_i=F(1)=\gamma,\qquad c_1>0 .
+\]
+The middle equality follows by summing the triangular numbers, or summing the nonnegative terms in the opposite order. Define
+\[
+ u(z)=\frac{1}{p-\sum_{i\ge1} c_i z^i}
+     =\frac1{(1-z)F(z)},\quad
+ U(z)=\frac{u(z)}{1-z},\quad V(z)=\frac{U(z)}{1-z}.
+\]
+Denote the coefficients by $u_a,U_a,V_a$. The sequence $p u_a$ is the renewal mass function of the positive integer distribution $c_i/p$. It has span one and finite mean $\gamma/p$. The arithmetic renewal theorem \cite[Theorem~1]{Lalley} gives $u_a\to1/\gamma$. All $u_a$ are strictly positive, since $c_1>0$. Thus they are bounded above and bounded away from zero.
+
+\begin{lemma}\label{lem:h}
+The function
+\[
+ h(a,b)=(b+1)\big(V_a+bU_a/2\big)
+\]
+on $Q$, extended by zero off $Q$, is harmonic for the killed walk. With $A=a+1$, $B=b+1$,
+\[
+ h(a,b)\asymp AB(A+B),\qquad
+ N^{-3/2}h(a,b)\longrightarrow H(s,t)=\frac{st(s+t)}{2\gamma}
+\]
+when $(a,b)/\sqrt N\to(s,t)$ in the closed quadrant. The convergence is uniform on rescaled compact sets.
+\end{lemma}
+\begin{proof}
+The identities
+\[
+ 1-D-E=(1-z)F,\qquad p-z+zD=(1-z)^2 F
+\]
+follow by differencing coefficients, using $p+\sum_r(r+1)q_r=1$. Since $U_0=V_0=1/p$, substitution gives
+\begin{align*}
+ U&=(pU-1)/z+DU,\\
+ V&=(D+E)V+FU,\\
+ 0&=V-(pV-1)/z-DV+(pU-1)/z-EU .
+\end{align*}
+Take coefficients of $z^a$. The contribution of the face steps to the harmonicity equation is the coefficient of
+\[
+ (b+1)DV+EV+\tfrac12 b(b+1)DU+bEU+FU .
+\]
+Adding $p b(V_{a+1}+(b-1)U_{a+1}/2)$ gives $h(a,b)$ by the three identities. This calculation includes $b=0$ and the exclusion of terms $i>a$. All sums are finite or convergent by the moment assumption.
+
+For the estimates, $U_a=\sum_{j=0}^a u_j$ and $V_a=\sum_{j=0}^a(a+1-j)u_j$. Thus $U_a\asymp A$, $V_a\asymp A^2$, with $U_a/A\to1/\gamma$ and $V_a/A^2\to1/(2\gamma)$. The bounds handle either limiting coordinate zero. Sequential convergence gives the compact uniform assertion.
+\end{proof}
+
+The adjoint walk has harmonic function $h^*(a,b)=h(b,a)$, since negating the increment and swapping coordinates preserves its distribution.
+
+\section{Survival and control at the initial endpoint}
+Constants in the following estimates may depend on the step distribution. A subscript $x$ allows dependence on a fixed starting point.
+
+\begin{lemma}\label{lem:surv}
+Uniformly in $x,y\in Q$ and $k\ge1$,
+\begin{align*}
+ \mathbb P_x(\tau>k)&\lesssim h(x) k^{-3/2},\\
+ P_k^+(x,y)&\lesssim h(x)k^{-5/2},\\
+ P_k^+(x,y)&\lesssim h(x)h^*(y) k^{-4}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Free transition probabilities are bounded by $C_0/k$ by the lattice local central limit theorem. It applies after subtracting a fixed support step and using a basis of the full difference lattice, since the covariance is nonsingular and finite. We use the same argument for the adjoint walk. The sublevel set $\{h\le L\}$ has at most $C_1 L^{2/3}$ sites. Indeed for $AB(A+B)\le s^3$ there are at most $s^2$ sites with $A,B\le s$. Those with $A>s$ have $B\le s^3/A^2$, giving another $O(s^2)$ sites by summation. Interchange the coordinates for the rest.
+
+The harmonic identity gives $\mathbb E_x[h(S_k)\mathbf1_{\{\tau>k\}}]=h(x)$. Split at level $\alpha k^{3/2}$ with $\alpha>0$. Above it use the identity. Below it apply the Markov property at $j=\lfloor k/2\rfloor$, the free bound and the sublevel count. This gives, for $k\ge2$,
+\[
+ \mathbb P_x(\tau>k)\le \frac{h(x)}{\alpha k^{3/2}}
+     +C_2\alpha^{2/3}\mathbb P_x(\tau>j).
+\]
+Choose $\alpha$ so that $3^{3/2} C_2\alpha^{2/3}<1/2$ and induct, using $k/j\le3$. This proves the first bound. Splitting into two parts and using the free bound on the second proves the next. Splitting into thirds, using survival at both ends and the free bound in between, proves the last.
+\end{proof}
+
+Write $\mathbb P^h_x$ for the Doob transform, obtained by multiplying the law up to time $k$ by $\mathbf1_{\{\tau>k\}}h(S_k)/h(x)$. Write $A_j,B_j$ for the shifted coordinates at time $j$. We need tightness uniformly down to time zero. Large upward steps make a direct third-moment estimate unsuitable.
+
+\begin{lemma}\label{lem:drift}
+At any state with shifted coordinates $A,B$, under the transformed law,
+\[
+ \mathbb E^h[A_1^2-A^2]\le C_3,\qquad
+ \mathbb E^h[B_1-B]\le C_3/B .
+\]
+\end{lemma}
+\begin{proof}
+Let $R'$ be the ratio of the new $h$ to the old, set to zero upon killing. From the sums defining $U,V$, $h$ is increasing in both coordinates and an increment by one in $a$ increases $h$ by at most $C B(A+B)$. For the southeast step this yields $R'\le1+C/A$. For a face with $i<A$, monotonicity in $b$ and telescoping in $a$ give $R'\ge1-Ci/A$. Consequently, for horizontal increment $X$,
+\[
+ ((A+X)^2-A^2)R'\le 2AX+C_4 X^2.
+\]
+Indeed for $X=1$ use the upper bound. For $X=-i$ with $i<A$ the coefficient $i^2-2Ai$ is nonpositive, so use the lower bound. For $i\ge A$ the right side is nonnegative if $C_4\ge2$. Averaging and centering $X$ proves the first assertion.
+
+For the vertical increment $Y$, the southeast step contributes at most $C/B$ to $Y(R'-1)$. This follows by decreasing $b$ by one at fixed $a$ in the formula for $h$ and also holds when $B=1$. A killed face gives a nonpositive term. For $i<A$ we may drop the decrease in $a$. Increasing $b$ by $j$ raises $h$ by $jV_a+j(2b+1+j)U_a/2$, hence
+\[
+ j(R'-1)\le\frac{C}{B}\left(j^2+\frac{j^3}{A+B}\right).
+\]
+For width $r\ge1$ there are at most $\min(A,r+1)$ surviving splits. Their sum of the parentheses is at most $3r^3$. Indeed the first term costs at most $(r+1)r^2$ and the second at most $Ar^3/(A+B)$. Thus the expectation is bounded by $C/B$ times a finite constant since $\sum r^3q_r<\infty$. The centering of $Y$ proves the second assertion. Counting the surviving splits saves one power of $r$.
+\end{proof}
+
+\begin{lemma}\label{lem:max}
+For each fixed starting point $x$,
+\[
+ \mathbb E^h_x[1/B_k]\lesssim_x (k+1)^{-1/2},\qquad
+ \mathbb P^h_x\!\left(\max_{0\le j\le k}\max(A_j,B_j)\ge L\right)
+ \lesssim_x \frac{k+1}{L^2}+\frac{\sqrt{k+1}}{L}.
+\]
+\end{lemma}
+\begin{proof}
+Let $M_k=\mathbb E_x[A_k^4\mathbf1_{\{\tau>k\}}]$ under the original killed law. It is finite because horizontal increments are bounded above by one. For $A\ge1$ and $X\le1$,
+\[
+ (A+X)_+^4\le A^4+4A^3X+11A^2X^2.
+\]
+For $X\ge-A$ expand and use $|X|\le A$. For $X<-A$ the right side is nonnegative by completing the square. Dropping vertical killing for an upper bound, then using centering, Cauchy--Schwarz and Lemma~\ref{lem:surv}, gives
+\[
+ M_{k+1}\le M_k+C\,\mathbb E_x[A_k^2\mathbf1_{\{\tau>k\}}]
+          \le M_k+C_x\sqrt{M_k}(k+1)^{-3/4}.
+\]
+Taking square roots and summing gives $\sqrt{M_k}\lesssim_x(k+1)^{1/4}$. In particular $\mathbb E_x[A_k^2\mathbf1_{\{\tau>k\}}]\lesssim_x(k+1)^{-1/2}$.
+
+Under the transform, $1/B_k$ costs at most $(k+1)^{-1/2}$ when $B_k\ge\sqrt{k+1}$. On the complement use
+$h(S_k)/B_k\le C A_k(A_k+B_k)\le C'(A_k^2+k+1)$.
+The killed second moment and survival bound prove the first assertion. Stop at the first time either shifted coordinate reaches $L$, capped at $k$. Summing the conditional bounds of Lemma~\ref{lem:drift} up to this bounded stopping time yields stopped expectations at most $A_0^2+Ck$ for the horizontal square and $B_0+C_x\sqrt{k+1}$ for the vertical coordinate. Markov's inequality gives the claim.
+\end{proof}
+
+\section{Entrance, bridges and interior blocks}
+Let $\mathcal Q=(0,\infty)^2$. Denote by $q_t^+(z,w)$ the killed Brownian transition density on $\mathcal Q$ with the covariance in Theorem~\ref{thm:threshold}. We use the Brownian entrance kernel
+\begin{equation}\label{eq:entrance}
+ e_t(w)=\lim_{z\to0}\frac{q_t^+(z,w)}{H(z)}
+       =\frac{H(w)}{\pi\sqrt3\,\gamma^2t^4}
+          \exp\!\left(-\frac{|v(w)|^2}{2\gamma t}\right),
+\end{equation}
+where $v(w)=(2w_1+w_2,-w_1+w_2,-w_1-2w_2)/3$.
+The limit is through interior points, including tangential approaches. For clarity we justify its normalization. Take consecutive gaps of three independent Brownian motions of variance rate $\gamma$. Their ordered chamber is the quadrant in gap coordinates. The reflection determinant for the chamber \cite{Grabiner}, after integrating out the independent center, gives
+\[
+ q_t^+(z,w)=
+ \frac{e^{-(|v(z)|^2+|v(w)|^2)/(2\gamma t)}}{2\pi\sqrt3\,\gamma t}
+ \det\big[\exp(v_i(z)v_j(w)/(\gamma t))\big]_{i,j=1}^3.
+\]
+The determinant is alternating in the three starting coordinates. Dividing by their Vandermonde gives an analytic function across coincidences. Its value at the origin is the terminal Vandermonde divided by $2(\gamma t)^3$, using the first three Taylor coefficients. The product of the consecutive and extreme gaps is $2\gamma H$. These identities give \eqref{eq:entrance}. For $t$ in a compact positive interval and bounded $z$, the divided determinant is bounded by a polynomial in $|w|$ times $\exp(C|w|)$. Indeed replace the rows successively by Newton divided differences of orders zero, one and two and apply the derivative bounds for real divided differences. The terminal Gaussian then gives an integrable majorant, even after multiplication by $H(w)$.
+
+The polynomial $H$ is harmonic for the Brownian generator and vanishes on the axes. Stopping and Gaussian moment bounds give $\int q_t^+(z,w)H(w)\,dw=H(z)$. Thus the Brownian $H$-transform, whose transitions are $q_t^+(z,w)H(w)/H(z)$, has entrance law $e_t(w)H(w)\,dw$ from the origin. The density converges in $L^1$ as the starting point tends to zero, also for times tending to any positive time. The entrance identity $\int e_s(z)q_t^+(z,w)\,dz=e_{s+t}(w)$ follows by the semigroup property.
+
+\begin{lemma}\label{lem:entrance}
+From fixed $x$, the scaled $h$-transformed walk converges on bounded time intervals to the Brownian $H$-transform from its entrance at the origin. For $k/N\to t>0$ the finite measures
+\[
+ \mu_{N,k}=\frac{N^{3/2}}{h(x)}
+   \sum_{z\in Q}P_k^+(x,z)\,\delta_{z/\sqrt N}
+\]
+converge weakly on the closed quadrant to $e_t(w)\,dw$.
+\end{lemma}
+\begin{proof}
+From any starting sequence tending after rescaling to an interior point, Donsker's theorem applies to the free path. The terminal weight for the $h$-transform converges jointly with that path by Lemma~\ref{lem:h}. Staying in the quadrant is a continuity event for a Brownian path started in the interior, as the minimum in each coordinate has no atom at zero. The nonnegative weights have expectation one, as does their limit by Brownian harmonicity. They are therefore uniformly integrable. This proves the path limit for arbitrary such starting sequences, uniformly for initial scaled positions in compact interior sets in the sequential sense.
+
+For a fixed positive time $t$ and fixed unscaled start, Lemma~\ref{lem:max} gives tightness of the scaled positions. Moreover, for $k/N\to t$,
+\[
+ \mathbb P_x^h\{h(S_k)\le b N^{3/2}\}\le C_t b
+\]
+by Lemma~\ref{lem:surv}. Together with compact convergence of $N^{-3/2}h$, this puts every limit at that time in the interior. The Markov property at any positive time and the interior path result give tightness on each interval away from zero and identify the transitions there. Lemma~\ref{lem:max} gives
+\[
+ \lim_{\delta\downarrow0}\limsup_N\mathbb P_x^h
+  \left\{\max_{j\le\delta N}|S_j|>\epsilon\sqrt N\right\}=0
+\]
+for every $\epsilon>0$. Thus the full interpolated paths are tight with continuous limits starting at zero. For a subsequential limit, propagate its position at time $s>0$ to time $t>s$ by the identified transitions. Let $s\downarrow0$ and use the entrance continuity proved above. This identifies the time-$t$ law and all joint distributions.
+
+For the second conclusion, on compact interior sets divide the transformed position law by $N^{-3/2}h(z)$ at the lattice sites. The omitted mass at sites with $h(z)\le bN^{3/2}$ is $O_t(b^{2/3})$ by the second bound of Lemma~\ref{lem:surv} and the sublevel count. On the remaining sites division multiplies by at most $1/b$, so tightness and the absence of boundary mass follow from the transformed convergence. Let $b$ decrease to zero. This proves convergence of the finite measures.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+For $k/N\to t>0$ and endpoints in the appropriate lattice coset, the following limits hold. Letters $x,y$ denote fixed points, and $z_N/\sqrt N\to z$, $w_N/\sqrt N\to w$ with $z,w\in\mathcal Q$:
+\begin{align}
+ (N/g)P_k^+(z_N,w_N)&\longrightarrow q_t^+(z,w),\label{eq:interior}\\
+ \frac{N^{5/2}}{g h^*(y)}P_k^+(z_N,y)&\longrightarrow e_t(z),\label{eq:oneend}\\
+ \frac{N^4}{g h(x)h^*(y)}P_k^+(x,y)&\longrightarrow
+ c_t=\frac{1}{\pi\sqrt3\,\gamma^2t^4}.\label{eq:twoends}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:interior} the free lattice local limit theorem gives the unrestricted Brownian density with factor $g/N$. Conditional on the endpoint, the free interpolated walk converges to the Brownian bridge. To see this directly, on any initial fraction ending strictly before the terminal time the density relative to the free path is the remaining free transition probability divided by the total free transition probability. This ratio is bounded by the local limit bound and converges on compact sets to the Gaussian ratio. The residual lattice class is automatic after any admissible prefix. Donsker's theorem gives the bridge on the initial fraction. Reversal gives tightness at the other end. A Brownian bridge between interior points has no atom at zero for either coordinate minimum. Multiplying by the limiting survival probability proves \eqref{eq:interior}.
+
+For \eqref{eq:oneend}, split at $j=\lfloor k/2\rfloor$ and sum over the intermediate site. Apply the adjoint version of Lemma~\ref{lem:entrance} to the last $k-j$ steps. On its lattice support the first $j$ steps have compatible endpoints. Their kernel multiplied by $N/g$ is uniformly bounded by the free bound. On compact interior sets it converges uniformly by \eqref{eq:interior}, since that limit holds along every convergent sequence. The result is $\int q_{t/2}^+(z,w)e_{t/2}(w)\,dw=e_t(z)$ by symmetry and the entrance identity.
+
+For \eqref{eq:twoends}, split again at $j$. The first kernel gives $\mu_{N,j}$ and the second, with the factor in \eqref{eq:oneend}, is uniformly bounded by the adjoint survival and free bounds. Thus the limit is $\int e_{t/2}(z)^2\,dz=c_t$. For the last equality divide the entrance identity by $H(w)$ and let $w\to0$ using \eqref{eq:entrance} and its Gaussian majorant. In particular this constant is positive, proving eventual admissibility in the indicated coset for finite-variance critical weights.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}, part 1]
+For $j/N\to u\in(0,1)$ the conditioned law up to step $j$ has density relative to $\mathbb P_x^h$ given by
+\[
+ \frac{h(x)P_{N-j}^+(S_j,y)}{h(S_j)P_N^+(x,y)} .
+\]
+It is uniformly bounded by Lemma~\ref{lem:surv} and \eqref{eq:twoends}. For $S_j/\sqrt N\to z$ in the interior its limit is $e_{1-u}(z)/(c_1 H(z))$. Lemma~\ref{lem:entrance} identifies the initial segment of the limit. In particular the joint density at $0<t_1<\cdots<t_s<1$ is
+\[
+ c_1^{-1} e_{t_1}(z_1)
+  \left(\prod_{i=1}^{s-1}q_{t_{i+1}-t_i}^+(z_i,z_{i+1})\right)
+ e_{1-t_s}(z_s).
+\]
+This is the Brownian quadrant excursion, equivalently the limit of interior killed Brownian bridges as the endpoints tend to the origin by \eqref{eq:entrance}. The adjoint argument controls the final segment. These overlapping restrictions give tightness on the whole interval and determine the limit. Uniform convergence in law of the linearly interpolated paths to a continuous process also makes the maximal rescaled jump tend to zero in probability, giving the same assertion for the step paths.
+
+For the block assertion, first take any sequence of starting indices $j$ in the stated interior and any $d=o(N)$ consecutive steps. Conditional on $S_j=z$, their law has density with respect to the independent steps, whose partial sums are $W_i$, equal to
+\[
+ L=\mathbf1_{\{z+W_i\in Q,\ 0\le i\le d\}}
+       \frac{P_{N-j-d}^+(z+W_d,y)}{P_{N-j}^+(z,y)}.
+\]
+Consider any subsequence along which $j/N$ converges and $z/\sqrt N$ tends to an interior point. The maximal free displacement is $o_{\mathbb P}(\sqrt N)$ by the second-moment maximal inequality. The indicator tends to one, and \eqref{eq:oneend}, with the same residual coset at both times, makes the ratio tend to one in probability. The limiting denominator after normalization is strictly positive. Since $L$ has mean one, total variation is $\mathbb E(1-L)_+$ and tends to zero. This is uniform over compact interior sets by the sequential argument. The excursion convergence puts the rescaled initial site in such sets with arbitrarily high probability, also when $j/N$ varies in the prescribed compact time interval. Mixing the conditional bounds proves total variation convergence for every such $d=o(N)$. If the stated positive-fraction assertion failed for some $\epsilon$, taking fractions $1/r\downarrow0$ and successively larger bad sizes would contradict this conclusion.
+\end{proof}
+
+\section{The limiting block distance}\label{blockprofile}
+
+In the finite-variance critical regime one can compute the asymptotic
+total variation distance even for blocks of positive relative length.
+Write $\Sigma$ for the covariance in Theorem~\ref{thm:threshold}.
+Take starting index $j$ and block length $d$ with $j/N\to u>0$,
+$d/N\to s>0$ and $u+s<1$. Let $W$ be Brownian motion with this
+covariance starting at zero. Put
+\[
+ \mathcal L_{u,s}(W)=\frac1{c_1}\int_{\mathcal Q}
+   e_u(z)\,\mathbf1_{\{z+W[0,s]\subset\mathcal Q\}}\,
+        e_{1-u-s}(z+W_s)\,dz ,
+\]
+where $c_1$ is the time-one constant of \eqref{eq:twoends}.
+A vanishing indicator gives a zero integrand.
+
+\begin{theorem}\label{tvblock}
+The distance of the block of moves from the free product law tends to
+\[
+         T(u,s)=\tfrac12\mathbb E|\mathcal L_{u,s}(W)-1|
+                     \quad\text{with}\quad 0<T(u,s)<1 .
+\]
+For fixed $u\ne1/2$ this is asymptotic to a positive constant times
+$\sqrt s$ as $s\downarrow0$. At $u=1/2$ it is asymptotic to a positive
+constant times $s$.
+\end{theorem}
+\begin{proof}
+Let $w$ denote the partial sums of a free block, starting at zero.
+Sum the conditional likelihood in the preceding block argument over
+the initial position. The density of the block alone is
+\[
+   L_N(w)=\frac{\sum_z P_j^+(x,z)\,
+      \mathbf1_{\{z+w_{0:d}\subset Q\}}\,
+                  P_{N-j-d}^+(z+w_d,y)}
+                    {P_N^+(x,y)} .
+\]
+Use Lemma~\ref{lem:entrance} for the first factor as a measure and
+\eqref{eq:oneend} for the last factor, whose residual lattice class is
+automatic. The normalizations divide out by \eqref{eq:twoends}. The
+last factor after its scaling is bounded uniformly in its initial
+state by the free and adjoint survival bounds. The scaled measures
+for the first factor have bounded mass and tight tails. Thus $L_N$ is
+bounded uniformly over all the blocks for the indicated time fractions.
+
+For any uniformly convergent sequence of scaled interpolated free
+blocks, linearly matching their time intervals to $[0,s]$, the survival
+test on the rescaled $z$ changes only at the two coordinate minima
+of the limiting path, with signs reversed. Those two lines have zero
+entrance measure. Outside arbitrarily small neighborhoods of the lines,
+on a compact set the survival decision stabilizes and every surviving
+terminal point is in a compact interior set. This proves convergence
+to the integral in the theorem by weak convergence and the local
+limits, first cutting off the tails. Donsker's theorem and boundedness
+therefore yield convergence of the mean and absolute deviation of the
+density. The limiting mean is one. The density is positive for every
+continuous path, by choosing both coordinates of $z$ sufficiently
+large. It is bounded by $C\exp(-c|W_s|^2)$, by Gaussian convolution
+with the polynomial factors absorbed into weaker Gaussians. This gives
+both strict inequalities.
+
+For the small-$s$ assertions use $Z=W_s/\sqrt s$ and define
+\[
+  q=\frac1{c_1}\int_{\mathcal Q}e_u\nabla e_{1-u},\qquad
+  J=\frac1{c_1}\int_{\mathcal Q}e_u \nabla^2 e_{1-u}.
+\]
+Expanding the integrand gives, in $L^1$,
+\[
+ \mathcal L_{u,s}
+   =1+\sqrt s\,q\cdot Z+
+       \frac{s}{2}\big(Z^{\mathsf T}JZ-\operatorname{tr}(\Sigma J)\big)
+       +O_{L^1}(s^{3/2}).
+\]
+Here are the boundary and time details. Extend the polynomial times
+Gaussian expression for each $e_t$ smoothly to the whole plane.
+If $D=\sup_{v\le s}|W_v|\le1$, omitting the survival constraint
+changes the integral only in two strips of width $D$. Both the initial
+and translated terminal factors vanish linearly at the corresponding
+axis, so in each strip their product is bounded by $C D^2$ times an
+integrable Gaussian in the other coordinate. This error is $O(D^3)$.
+The unconstrained integral is uniformly bounded even for $D>1$.
+Gaussian maximal estimates give mean error $O(s^{3/2})$. Taylor
+expansion is now valid with uniformly bounded derivatives for times
+near $1-u>0$. Use $\partial_t e_t=\frac12\Sigma:\nabla^2 e_t$ for the
+time term and the entrance convolution for the constant.
+
+Under density $e_u e_{1-u}/c_1$, denote the mean position by $\mu_u$.
+Integration by parts in the product of the two densities, using their
+linear vanishing, gives
+\[
+      q=\frac{1-2u}{2u(1-u)}\,\Sigma^{-1}\mu_u .
+\]
+Indeed each logarithmic gradient is $\nabla\log H-\Sigma^{-1}z/t$
+and the mean of their sum is zero. Thus for $u\ne1/2$ the coefficient
+of $\sqrt s$ in $T$ is $\mathbb E|q\cdot Z|/2>0$.
+At the midpoint $q=0$ and
+$J=-c_1^{-1}\int(\nabla e_{1/2})(\nabla e_{1/2})^{\mathsf T}$
+is negative definite. A vanishing directional derivative would make
+the analytic Gaussian times polynomial constant along parallel lines,
+which is impossible. Hence the coefficient of $s$ is
+$\mathbb E|Z^{\mathsf T}JZ-\operatorname{tr}(\Sigma J)|/4>0$.
+\end{proof}
+
+
+\section{Step frequencies for all weight sequences}\label{sec:frequency}
+The congruence \eqref{eq:period} suffices for all large $N$ for any of our weights. Choose finitely many positive face degrees with the same gcd, including some degree above two, and discard the rest. Their polynomial has a critical tilt with finite variance, so Lemma~\ref{lem:local} gives positive weight on all sufficiently large sizes in the coset. The full model contains those paths.
+
+\begin{theorem}\label{thm:freq}
+When $R>0$, take $\lambda$ equal to the critical solution if it exists and otherwise take $\lambda=R$. Define $p,q_r$ as before. Then $Z_N^{1/N}\to C(\lambda)$. The empirical frequency of each fixed word in any interval of at least $\eta N$ steps converges in probability to its product probability with these step probabilities, uniformly over the intervals for every fixed $\eta>0$. The step drift is $(d,-d)$, where
+\[
+ d=p-\sum_{r\ge0}\binom{r+1}{2}q_r\ge0 .
+\]
+The total of the degrees of faces with degree above $K$, divided by $N$, tends in the successive limits $N\to\infty$, $K\to\infty$ to $2d$ in probability.
+
+If $R=0$, then $Z_N^{1/N}\to\infty$. The same empirical assertion holds with the point mass on the southeast step, and the limiting escaped degree per step is two.
+\end{theorem}
+\begin{proof}
+For $R>0$ with no critical solution, $R$ must be finite and $B(R)<1$ by monotonicity and continuity from below. Thus $C(\lambda)<\infty$ and the first moment is finite in either case. Truncate to degrees at most $K$ for $K$ large enough to preserve the gcd, and denote the corresponding functions by $C_K,B_K$. Write $\lambda_K$ for the positive root of $B_K=1$. This is the global minimum point of $C_K$, by differentiation. The roots decrease to $\lambda$ when $R>0$. Indeed they are at least $\lambda$, and for every $z>\lambda$ the partial sums $B_K(z)$ eventually exceed one, including when $z>R$. For a fixed earlier truncation $J$,
+\[
+ C_J(\lambda_K)\le C_K(\lambda_K)\le C_K(\lambda)\le C(\lambda).
+\]
+Let $K$ and then $J$ tend to infinity. The same root argument when $R=0$ gives $\lambda_K\downarrow0$ and $C_K(\lambda_K)\ge\lambda_K^{-2}\to\infty$. The finite truncations have growth rate $C_K(\lambda_K)$ by \eqref{eq:tilt} and \eqref{eq:twoends}. Monotonicity of partition functions, and \eqref{eq:tilt} for the upper bound when $R>0$, prove both growth assertions.
+
+For $R>0$ the conditioning event under the tilt at $\lambda$ has probability $\exp(-o(N))$ by \eqref{eq:tilt}. Under the free law, deviations of any fixed word frequency by a fixed positive amount in an interval of length at least $\eta N$ have exponentially small probability. Separate starting positions by their residues modulo the word length, apply the bounded independent sum inequality in each residue and take a union bound over the $O(N^2)$ intervals. The conclusion survives conditioning. Using \eqref{eq:period} and summing the finitely many degree frequencies up to $K$ gives the escaped degree
+\[
+ 2-\sum_{r\ge0}(r+2)(r+1)q_r
+ =2\left(p-\sum_{r\ge0}\binom{r+1}{2}q_r\right).
+\]
+This is zero exactly at criticality.
+
+For $R=0$ we give a replacement argument. First note an exact feasibility criterion for a multiset of face widths and a count $L$ of southeast steps. In addition to the prescribed total number of steps, one needs
+\begin{equation}\label{eq:feas}
+ L\ge \max(m,n),\qquad \sum r=2L-m-n,\qquad \max r\le L,
+\end{equation}
+where the last condition is void for an empty multiset. Necessity follows because a face $(-i,j)$ needs at least $i$ earlier southeast steps and at least $j$ later ones. For sufficiency allocate the total $L-m$ of vertical shares greedily along the widths, giving each its whole width until the total is exhausted. The remaining shares are horizontal and total $L-n$. If a face has both shares positive, say $i,j$, perform the vertical-only faces first, then $L-j$ southeast steps, then the mixed face, then $j$ southeast steps, then the horizontal-only faces. The mixed face can be paid for since $i+j\le L$. With no mixed face put all southeast steps between the two types. This constructs a valid path.
+
+Fix a supported degree $k$ and a fraction $\xi>0$. Suppose at least $\xi N$ faces have degree $k$. Choose a supported $K>k$ with $(\log a_K)/K$ arbitrarily large, possible since $R=0$. In groups of $K$ such faces replace each group by $k$ faces of degree $K$ and $K-k$ southeast steps. This keeps total degree and total length and increases $L$. For fixed $K$ and large $N$ the new $L$ exceeds $K$, so \eqref{eq:feas} gives a valid path after reordering and resplitting. The affected number of old faces is at least $\xi N/2$, and the gain in log weight per affected face is
+\[
+                  \frac{k}{K}\log a_K-\log a_k .
+\]
+There are at most $32^N$ possible paths. Choose the southeast positions, then bound the number of nonnegative horizontal and vertical shares by the number of lists of $2N$ nonnegative integers summing to at most $2N$, namely $\binom{4N}{2N}$. Taking the gain large enough shows that the probability of the displayed excess is exponentially small, by comparison with the total partition function separately for each path. No injectivity of the replacements is needed. Every fixed degree thus has vanishing frequency. Degrees above $K$ account for at most $2N/K$ faces by \eqref{eq:period}. The total face count is $o_{\mathbb P}(N)$, proving both remaining assertions.
+\end{proof}
+
+\section{Uniform splits of prescribed widths}
+For a list of widths $r_1,\ldots,r_b$, let
+\[
+ F(s)=[z^s]\prod_{i=1}^b(1+z+\cdots+z^{r_i}),\qquad R_0=\sum_i r_i .
+\]
+A slice is the uniform distribution on lists of integer horizontal shares $0\le u_i\le r_i$ with $\sum_i u_i=s$. We need two elementary facts. We give their proofs because the estimates must allow arbitrarily irregular lists.
+
+\begin{lemma}\label{lem:slices}
+For $0\le s<s'\le R_0$ the two slices can be coupled with every coordinate for $s'$ at least the corresponding coordinate for $s$. Moreover, for every integer $L\ge1$,
+\[
+ \sum_i r_i^2>492 L^2
+ \quad\Longrightarrow\quad
+ F(s)\ge\tfrac12\max_j F(j)\quad
+ \text{for integral }s\text{ with } |s-R_0/2|\le L .
+\]
+\end{lemma}
+\begin{proof}
+The sequence $F$ is symmetric and log concave with interval support. One proof of log concavity uses the Toeplitz matrices $(f(j-i))_{i,j\in\mathbb Z}$. For the indicator of an integer interval all ordered two-by-two minors are nonnegative. Their product corresponds to convolution and retains this property by Cauchy--Binet. All relevant inner sums have finite support. The adjacent minors give log concavity.
+
+For the coupling it suffices to pass from $s$ to $s+1$, then iterate. Induct on the list length. The last share $U_s$ has weights proportional to $F_0(s-u)$ for $0\le u\le r_b$, where $F_0$ omits the last factor. For $u<v$,
+\[
+ F_0(s+1-u)F_0(s-v)\le F_0(s-u)F_0(s+1-v).
+\]
+Summing over $u$ below a threshold and $v$ above it shows that $U_{s+1}$ is stochastically larger. On the other hand the sum of the other shares has weights $F_0$ restricted to $[s-r_b,s]$. Moving the interval right by one makes that sum stochastically larger as well, since it only removes low or adds high values. Consequently $U_{s+1}$ is stochastically bounded above by $U_s+1$. The common quantile coupling gives $U_s\le U_{s+1}\le U_s+1$ pointwise. The remaining sums agree or differ by one, so the induction applies to their conditional uniform slices. A one-coordinate list starts the induction.
+
+For the second assertion, take $m_0=\lceil R_0/2\rceil$ and $f(j)=F(m_0+j)$ for $j\ge0$, extending by zero. If $f(L)\le f(0)/2$, log concavity gives $f(j+L)\le f(j)/2$ for all $j\ge0$. Put $D_0=\sum_{j\ge0}j^2 f(j)$ and $S_0=\sum_{j\ge0}f(j)$. Splitting at $L$ and using $(j+L)^2\le 3j^2/2+3L^2$ gives
+\[
+ D_0\le L^2 S_0+\tfrac34 D_0+\tfrac32 L^2S_0,
+ \qquad D_0\le10 L^2S_0 .
+\]
+By reflection and $(j+1/2)^2\le2j^2+1/2$, the variance under the normalized $F$ is at most $41L^2$. But this is the sum of the variances of independent uniform integers, $\sum_i r_i(r_i+2)/12$. This contradicts the hypothesis. Symmetry and monotonicity away from the center give the conclusion.
+\end{proof}
+
+\section{Escape outside the finite-variance critical regime}
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}, part 2]
+Fix $b,\eta$ as in the theorem. Split the walk at an arbitrary index $j\in[\eta N,(1-\eta)N]$. Write $E_N$ for the event that both coordinates at the split are at most $b\sqrt N$. We first show that on this event the sum of squared face widths in \emph{each} piece is larger than any fixed multiple of $N$ except for an event of probability tending to zero, uniformly in $j$. More precisely for each $M<\infty$,
+\begin{equation}\label{eq:squares}
+ \mathbb P\left(E_N\ \cap\
+      \left\{\min_{\rm pieces}\sum r^2\le MN\right\}\right)=o(1).
+\end{equation}
+
+If the tilt is critical of infinite variance, apply Theorem~\ref{thm:freq} to the finitely many splits through width $K$. The truncated second moment $\sum_{r\le K}(r+1)q_r r^2$ tends to infinity. If $d>0$ or $R=0$, use the convention $p=d=1$ for zero radius. On a piece of length $l$ with $L$ southeast steps, $\sum r=2L-\Delta(S^{(1)}-S^{(2)})$. On $E_N$ its last term is $O_b(\sqrt N+1)$ since the external endpoints are fixed. Uniform empirical convergence gives $L/l\to p$ and the truncated mean width per step at most $2(p-d)+o_{\mathbb P}(1)$. Thus the widths above $K$ carry at least $dl$ total width on $E_N$ apart from an exceptional set of probability $o(1)$, for every fixed $K$. Their squares contribute at least $Kdl$. This proves \eqref{eq:squares}.
+
+Now retain the positions of the southeast steps and all ordered face widths. Leave only the splits of the widths variable. All valid realizations of these data have the same weight. If a piece has total width $R_i$ and horizontal share sum $s_i$, then
+\[
+ \Delta(S^{(1)}+S^{(2)})=R_i-2s_i .
+\]
+On $E_N$ each $s_i$ is within $b\sqrt N+O(1)$ of $R_i/2$.
+
+Fix an arbitrary positive integer $J$. Put $a_N=\lfloor b\sqrt N\rfloor+1$. For each $d'=a_N,2a_N,\ldots,J a_N$, replace $(s_1,s_2)$ by $(s_1-d',s_2+d')$. All old and new sums lie within $L_N=\lceil (J+2)(b+1)\sqrt N+m+n+2\rceil$ of their respective centers. By \eqref{eq:squares}, we may restrict the source event to lists for which both squared-width sums exceed $492L_N^2$, losing probability $o(1)$ for fixed $J$. Lemma~\ref{lem:slices} gives each target pair of slices at least one quarter the cardinality of its source pair.
+
+To compare the numbers that remain valid, start with the product of the two uniform slices, before imposing the quadrant condition. Couple to the product of the target slices by decreasing every horizontal share weakly in the first piece and increasing every one weakly in the second. Decreasing a horizontal share by $u$ raises both walk coordinates by $u$ from then onward. The common upward displacement is nondecreasing from zero to $d'$ in the first piece and nonincreasing back to zero in the second. Thus each valid source realization is coupled to a valid target realization. This proves that the valid proportion cannot decrease. It is a comparison of counts through a coupling and does not require a deterministic injection.
+
+For fixed $d'$, different ordered data or source sums give different target data or target sums. For different $d'$ the target sets are disjoint, since either coordinate at the split lies in $[d',d'+b\sqrt N]$. All the weights are unchanged. Hence
+\[
+ 1\ge \frac{J}{4}\big(\mathbb P(E_N)-o(1)\big).
+\]
+Let $N$ tend to infinity and then $J$ tend to infinity. This proves escape, uniformly in the split time.
+\end{proof}
+
+\section{Examples and verification}
+For $a_k=c k^{-\alpha}$, $k\ge3$, take $a_2=0$ and choose $c$ to make $B(1)=1$ when $\alpha>3$. The new finite-variance range includes $4<\alpha\le5$, where the fourth-power sum diverges. For $3<\alpha\le4$ the walk escapes at each interior time on the square-root scale. Decreasing $c$ from its critical value gives positive drift under the boundary tilt and again gives escape. Weights $a_k=k!$ illustrate the zero-radius case.
+
+\paragraph{Verification scope.}
+The companion Lean modules check selected statements as follows.
+\begin{itemize}
+\item \texttt{TandemRenewal} verifies the coefficient algebra, harmonic recurrence and moment sums.
+\item \texttt{TandemHorns}, \texttt{TandemDrift} and \texttt{TandemEntrance} verify the sublevel count estimates, step inequalities, surviving split count bound and the one-sided fourth-moment calculation.
+\item \texttt{TandemSlices}, \texttt{TandemSplits} and \texttt{TandemLimits} verify two-by-two product positivity, the conditional mass comparison, the half-width estimate, feasibility arithmetic, disjoint shifted bands and the final limiting implication. They also check scalar likelihood and total variation estimates.
+\item \texttt{TandemWindow} verifies the block likelihood cancellation, total variation identity and first two coefficient reductions.
+\end{itemize}
+The independent integer program \texttt{tandem\_checks.py} tests 87,846 harmonicity instances, 170,743 conditional cumulative comparisons and 5,893 shifts of nonempty walk slices through eight steps. The probabilistic couplings, limit arguments and map bijection are given in the text and references.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TandemRenewal.harmonic}, \texttt{TandemHorns.volume}, \texttt{TandemDrift.tails} and \texttt{TandemEntrance.oneSidedFourth} check the discrete harmonic and moment calculations. \texttt{TandemSlices.halfWidth}, \texttt{TandemSplits.manyBands} and \texttt{TandemLimits.escape} verify steps of the escape argument. \texttt{TandemWindow.compose}, \texttt{TandemWindow.gradient} and \texttt{TandemWindow.heat} check the likelihood and expansion algebra. The invariance principles and uniform convergence arguments are written proofs.\par}
+
+The accompanying \texttt{Kenyon147.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KMSW} R.~Kenyon, J.~Miller, S.~Sheffield and D.~B.~Wilson, \emph{Bipolar orientations on planar maps and $\mathrm{SLE}_{12}$}, \href{https://arxiv.org/abs/1511.04068}{arXiv:1511.04068}.
+\bibitem{BFR} M.~Bousquet-M\'elou, \'E.~Fusy and K.~Raschel, \emph{Plane bipolar orientations and quadrant walks}, \href{https://arxiv.org/abs/1905.04256}{arXiv:1905.04256}.
+\bibitem{Lalley} S.~P.~Lalley, \emph{Renewal theory}, \href{https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf}{lecture notes}, Theorem~1.
+\bibitem{Grabiner} D.~J.~Grabiner, \emph{Brownian motion in a Weyl chamber, non-colliding particles, and random matrices}, \href{https://arxiv.org/abs/math/9708207}{arXiv:math/9708207}.
+\bibitem{QuestionSource} Richard Kenyon, Jason Miller, Scott Sheffield, David B. Wilson, \href{https://arxiv.org/pdf/1511.04068v2\#page=14}{Bipolar orientations on planar maps and SLE$_{1}$$_{2}$, Remark 1 after Theorem 6, pp. 13--14}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Orthogonal score bounds for pointwise convex-peeling variance}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform point cloud in the unit ball, we obtain a combined count and
+projective-score lower bound on the variance of convex peeling at actual
+fixed-radius queries. The argument first establishes a dyadic-intensity
+and radial-average bound, then uses continuity and Baire category to obtain
+a pointwise limsup bound on a residual set of radii. This improves the
+count-only lower bound at these fixed locations and does not presume
+mesoscopic spatial increment convergence. It is a necessary constraint,
+not an identification of the intrinsic fluctuation law.
+\end{abstract}
+
+\section{Statement}
+Let $P$ denote uniform probability measure on the unit ball in
+$\mathbb R^d$, $d\ge2$, and fix a unit direction $a$. Let $D_m(r)$ be
+the convex peeling depth at $ra$, under either $m$ independent points or
+a Poisson sample of mean $m$.
+Let $\beta=2/(d+1)$, $\xi=(d-1)/(d+1)$, and let $H(r)$ be the
+Calder--Smart continuum depth \cite{CS} for the uniform probability
+density; thus $H'(r)=-\alpha_d |B_1|^{-\beta}r^\xi$ and
+$H(r)>0$ for $0<r<1$. Define
+\[
+ V_m(r)=m^{1-2\beta}\operatorname{Var}D_m(r).
+\]
+For fixed $0<r_0<1$, put $q=1-r_0^d$,
+$\gamma=1-r_0^{d+2}$, and
+\[
+ F_{r_0}(r)=\beta^2 H(r)^2
+ \begin{cases}(1-q)/q,&\text{fixed size},\\1/q,&\text{Poisson}\end{cases}
+ +\frac{d+2}{(d+1)^2\gamma}(1-r^2)^2 H'(r)^2.
+\tag{1}
+\]
+In the fixed-size setting write $\mathcal A_n g=n^{-1}\sum_{m=n+1}^{2n}g(m)$.
+In the Poisson setting use $\mathcal A_n g=n^{-1}\int_n^{2n}g(m)\,dm$.
+
+\begin{theorem}
+For every nonnegative smooth function $\varphi$ compactly supported in
+$(r_0,1)$,
+\[
+ \liminf_{n\to\infty}\mathcal A_n
+ \left(\int_{r_0}^1 \varphi(r)V_m(r)\,dr\right)
+ \ \ge\ \int_{r_0}^1\varphi(r)F_{r_0}(r)\,dr.
+\tag{2}
+\]
+There is a residual set $\mathcal R\subset(0,1)$ such that, simultaneously
+for both sampling conventions and every fixed $r\in\mathcal R$,
+\[
+ \limsup_{m\to\infty}V_m(r)
+ \ \ge\ \beta^2 H(r)^2
+ \begin{cases}r^d/(1-r^d),&\text{fixed size},\\
+ 1/(1-r^d),&\text{Poisson}\end{cases}
+ +\frac{d+2}{(d+1)^2(1-r^{d+2})}(1-r^2)^2 H'(r)^2.
+\tag{3}
+\]
+In the Poisson case the limsup is over real intensities. The additional
+positive term in (3) follows from direction-score variation, independently
+of the count score.
+\end{theorem}
+
+\section{Exact pointwise derivative under projective equivariance}
+Write $\mu_m(r)=\mathbb E D_m(r)$. For finite samples in affine general
+position, a fixed interior evaluation point lies on none of the finitely
+many hull facets with probability one: each candidate affine hyperplane
+through $d$ sample points has zero probability of containing that fixed
+point. Thus depth is almost surely locally constant at each deterministic
+evaluation point, and dominated convergence gives continuity of all
+fixed-order moments and of expectation against bounded sample scores
+(or scores bounded by the sample count). This applies as well under
+Poisson sampling, by its finite count moments.
+
+Consider the ball-preserving fractional-linear map
+\[
+ T_\tau(z)=\frac{z+[(\cosh\tau-1)(a\cdot z)+\sinh\tau]a}
+ {\cosh\tau+\sinh\tau(a\cdot z)}.
+\]
+It preserves convex hulls and their interiors: images of convex
+combinations have positive reweighted coefficients, and the inverse is
+$T_{-\tau}$. Induction therefore gives
+$h_{T_\tau X}(z)=h_X(T_{-\tau}z)$.
+The pushforward density relative to $P$ is
+$(\cosh\tau-\sinh\tau(a\cdot z))^{-(d+1)}$,
+by the Jacobian determinant.
+At zero its likelihood score per observation is $(d+1)a\cdot z$.
+On the radial ray, $T_{-\tau}(ra)$ has radial coordinate
+$(r\cosh\tau-\sinh\tau)/(\cosh\tau-r\sinh\tau)$, with derivative
+$-(1-r^2)$ at zero. Differentiating likelihood at zero is valid by finite
+count moments, uniform smoothness of each density factor near zero,
+and the depth bound by count. The ray map is locally invertible, so
+this proves differentiability of $\mu_m$ at $r$ and the exact identity
+\[
+ (d+1)\operatorname{Cov}\left(D_m(r),\sum_{z\in X}a\cdot z\right)
+ =-(1-r^2)\mu_m'(r).
+\tag{4}
+\]
+The continuity just established for score expectations implies $\mu_m$
+is continuously differentiable on $(0,1)$. No pointwise convergence
+of these derivatives is assumed.
+
+\section{Exact interior deletion and two orthogonal scores}
+Fix an annulus $r\in[r_1,r_2]\subset(r_0,1)$.
+Let $R=\{z\in B_1:|z|>r_0\}$, and write $D_m^R(r)$ for the depth after
+discarding the inner points. The continuum function is strictly decreasing
+in radius. Choose a fixed positive tolerance smaller than one third of
+$H(r_0)-H(r_1)$. On the uniform continuum-convergence event, all discarded
+sample points have higher depth than any of the annular queries.
+Consequently none can be an extreme point of the hull at any stage
+relevant to those queries; inductively their deletion leaves all those
+hulls unchanged. Calder--Smart's stretched-exponential failure
+probability and the count bound imply, uniformly on this annulus,
+$\|D_m-D_m^R\|_{L^2}=o(m^{-L})$ for every fixed $L$.
+Likewise $\mu_m(r)/m^\beta$ and $\mu_m^R(r)/m^\beta$ converge uniformly
+to $H(r)$, where $\mu_m^R=\mathbb E D_m^R$.
+
+Let $M=|X\cap R|$ and $S=\sum_{z\in X\cap R}a\cdot z$.
+Conditional on $M$, the outer points are iid uniform on $R$, hence
+$\mathbb E(S\mid M)=0$. In both models
+$\operatorname{Var}S=m\gamma/(d+2)$,
+where the radial integral gives $\gamma=1-r_0^{d+2}$.
+The standardized scores $Z_S=S\sqrt{(d+2)/(m\gamma)}$ and
+$Z_M=(M-mq)/\sqrt{\operatorname{Var}M}$ have covariance zero and unit
+variance. Here $\operatorname{Var}M=mq(1-q)$ or $mq$, respectively.
+The inner directional score has conditional mean zero given all retained
+points, under either count convention. Hence its covariance with
+$D_m^R$ vanishes. By the negligible deletion error and (4), the covariance
+of $m^{1/2-\beta}D_m(r)$ with $Z_S$ is
+\[
+ P_m(r)+o(1),\qquad
+ P_m(r)=-\frac{\sqrt{d+2}}{(d+1)\sqrt\gamma}
+ (1-r^2)m^{-\beta}\mu_m'(r),
+\tag{5}
+\]
+with the error uniform on the annulus; no bound on $P_m$ is required.
+
+Conditional on $M$, write $G_j(r)$ for the expected depth of $j$
+independent outer points. The binomial count identity
+$\mathbb E[M G_M]=mq\,\mathbb E G_{M'+1}$ with
+$M'\sim\operatorname{Bin}(m-1,q)$,
+together with
+$\mu_m^R=(1-q)\mathbb E G_{M'}+q\mathbb E G_{M'+1}$, yields
+$\operatorname{Cov}(D_m^R,M)=m(1-q)(\mu_m^R-\mu_{m-1}^R)$.
+For the Poisson model, differentiation of the absolutely convergent
+count series gives
+$\operatorname{Cov}(D_m^R,M)=m\partial_m\mu_m^R$.
+Thus the covariance of $m^{1/2-\beta}D_m(r)$ with $Z_M$ is
+$C_m(r)+o(1)$ uniformly, where
+\[
+ C_m(r)=m^{1-\beta}
+ \begin{cases}
+ \sqrt{(1-q)/q}(\mu_m^R-\mu_{m-1}^R),&\text{fixed size},\\
+ q^{-1/2}\partial_m\mu_m^R,&\text{Poisson}.
+ \end{cases}
+\tag{6}
+\]
+Bessel's inequality for these two centered orthogonal unit scores gives
+a pointwise inequality on the actual variance $V_m$ as the sum of the
+squares of these two covariances.
+
+\section{Averaging without a derivative-rate assumption}
+Define $A=\sqrt{(1-q)/q}$ or $q^{-1/2}$ according to the convention, and
+$B=\sqrt{d+2}/((d+1)\sqrt\gamma)$.
+By discrete summation by parts (or integration by parts for Poisson),
+\[
+ \mathcal A_n C_m(r)\longrightarrow A\beta H(r)
+\tag{7}
+\]
+uniformly on the annulus. Indeed the boundary terms divided by $n$
+converge to $A H(r)$, since $m^{1-\beta}\mu_m^R(r)\sim mH(r)$
+uniformly. The remaining divided sum or integral converges to
+$A(1-\beta)H(r)$ because the derivative or discrete difference of
+$m^{1-\beta}$ is asymptotic to $(1-\beta)m^{-\beta}$ uniformly for
+$m\in[n,2n]$.
+On the other hand for every smooth test $\psi$ compactly supported
+in the annulus, integration by parts in $r$ and the uniform mean limit
+give
+\[
+ \int\psi(r)\mathcal A_n P_m(r)\,dr
+ \longrightarrow -B\int\psi(r)(1-r^2)H'(r)\,dr.
+\tag{8}
+\]
+
+To avoid controlling squared errors involving possibly large score
+covariances, apply the elementary inequality $u^2\ge2uv-v^2$ to
+each of the two exact covariances, with deterministic test values
+$v_C=A\beta H(r)$ and $v_P=-B(1-r^2)H'(r)$.
+These values are smooth and bounded on the support of $\varphi$.
+Multiply by $\varphi$, average, and use (5)--(8).
+The uniform $o(1)$ errors now multiply bounded fixed tests only.
+The resulting lower bound is precisely
+$\int\varphi(v_C^2+v_P^2)=\int\varphi F_{r_0}$, proving (2).
+
+\section{From radial averages to actual fixed radii}
+For fixed rational $r_0\in(0,1)$, integer $N\ge1$ and
+$\epsilon>0$, define the open set
+\[
+ U_{N,\epsilon,r_0}
+ =\bigcup_{m\ge N}\{r\in(r_0,1):V_m(r)>F_{r_0}(r)-\epsilon\}.
+\]
+Here the union uses the relevant count convention.
+Continuity of finite-sample second moments proves openness.
+If this set were not dense in $(r_0,1)$, some nonempty open subinterval
+would satisfy $V_m\le F_{r_0}-\epsilon$ for all $m\ge N$.
+A nonzero nonnegative smooth test supported there contradicts (2).
+Therefore it is dense. Extend these sets to open dense subsets of
+$(0,1)$ by adjoining $(0,r_0)$. Intersect over both conventions,
+rational $r_0$, integer $N$, and $\epsilon=1/j$ for positive integers
+$j$. Baire's theorem gives a residual set $\mathcal R$.
+At any $r$ in this set the limsup variance is at least $F_{r_0}(r)$
+for every rational $r_0<r$. Taking $r_0\uparrow r$ yields (3).
+\hfill$\square$
+
+\section{A complementary bound at every fixed query}
+Even without applying the projective derivative, identity (6), Jensen and
+(7) give a stronger count-only statement than an isolated limsup:
+for every fixed noncentral radius $r$,
+\[
+ \liminf_{n\to\infty}\mathcal A_n
+ m^{1-2\beta}\operatorname{Var}D_m(r)
+ \ge \beta^2H(r)^2
+ \begin{cases}
+ r^d/(1-r^d),&\text{fixed size},\\
+ 1/(1-r^d),&\text{Poisson}.
+ \end{cases}
+\tag{9}
+\]
+This follows by taking the count-score dual test alone and then letting
+$r_0\uparrow r$. In the Poisson model the unrestricted total-count score
+also gives (9) at the center with $r=0$.
+
+There is a complementary exact-constant averaged upper bound. The earlier
+R190 one-point interlacing argument gives
+$\operatorname{Var}D_m\le m(\mu_m-\mu_{m-1})$ for fixed-size sampling
+and $\operatorname{Var}D_m\le m\partial_m\mu_m$ for Poisson sampling,
+by Efron--Stein or the equivalent Poisson add-one inequality.
+Applying the same summation or integration by parts as (7), now to
+the full mean $\mu_m$, yields for every fixed query of positive depth
+\[
+ \limsup_{n\to\infty}\mathcal A_n
+ m^{-\beta}\operatorname{Var}D_m(r)\le \beta H(r).
+\tag{10}
+\]
+Neither constant is asserted to be the actual leading variance coefficient.
+The bounds have different powers, since $2\beta-1<\beta$ for $d\ge2$.
+They sharpen the earlier order-only averaged upper and isolated-limsup
+count lower estimates while leaving the intrinsic exponent between them.
+
+\section{Scope and verification}
+The result is at real fixed locations in the uniform ball and includes
+both sampling conventions. The radial average bound holds for every
+fixed annulus. The pointwise bound is a limsup on a residual set of
+radii, not an all-size bound or almost-everywhere assertion.
+It sharpens the earlier count-score lower bound there, but still has
+only the root-sample-size exponent. Neither a matching intrinsic
+variance exponent nor a fluctuation distribution is obtained.
+The accompanying Lean file verifies the scalar two-score projection
+and dual square inequalities, with fresh strict replay. The geometric,
+likelihood and limiting arguments are written, not fully Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{CS} J. Calder and C. K. Smart, \emph{The limit shape of convex hull peeling},
+arXiv:1805.08278, Theorem 1.2, Corollary 1.3, and Problem 1.5.
+\end{thebibliography}
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

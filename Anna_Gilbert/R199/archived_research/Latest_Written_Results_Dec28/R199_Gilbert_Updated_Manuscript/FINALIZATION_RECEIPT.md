@@ -1,0 +1,7 @@
+# R199 reviewed manuscript verification update
+
+Prior reviewed scoped TeX and PDF are byte-identical copies in prior_reviewed/ from Yale_Professor_Master_Staging/Manuscripts_and_Verification/R199/. Historical source and staged prior files unchanged. Mathematical statement and proof retained; updated abstract, size-verification qualification and formal scope.
+
+Seven fresh Std-only Lean 4.33 modules and reused GilbertCliqueCut dependency passed strict compilation and separate official kernel replay per root clean audit. Source: Master_Deadline_Dec28/formalization_waves/R199_Gilbert_Lean. New scope includes actual finite physical simple graph enumerations and distinct unordered endpoints, exactly the two original weights, duplicate-free exact repair support, polynomial finite size/budget arithmetic, scalar addition/order embedding interface, and actual nonnegative rational and bounded rational increase-only iff endpoints. Named Mathlib Real instance and W[1]/machine-encoding/reduction library not replayed; source hardness is cited and general real scalar interpretation remains written.
+
+Two successful final warning-free pdflatex passes, 7 letter-size pages, author Sai Suhas Rangineeni and generic AI disclosure preserved. All seven final pages rendered at 100 dpi and individually visually inspected; no clipping, overlap, or missing content. Private staged draft only; no submission, publication, outreach or delivery.

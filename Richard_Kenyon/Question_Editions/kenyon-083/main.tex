@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Computable mean lengths of spanning unicycles on integer lattices},
+pdfsubject={Kenyon research questions, no. 83}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Computable mean lengths of spanning\\unicycles on integer lattices}\\[0.4em]
+\large Kenyon research questions, no. 83}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A marked-edge identity and transfer-current minors give convergent two-sided bounds for the limiting mean in every dimension $d\ge2$. In dimension three we use a positive polynomial filter and signed-axis symmetries to obtain explicit enclosures.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Mean unicycle length in higher dimensions~\cite{QuestionSource}.
+
+The marked-edge law biases a unicycle by its length. The reciprocal score removes this bias. An unobserved long detour has small reciprocal weight even when the limiting spanning forest need not be connected. The finite-cutoff error and the rational matrix error are controlled separately.
+
+\section{A marked-edge expansion}
+Kassel, Kenyon and Wu \cite[Section~6]{KKW} ask for the mean cycle length in higher dimensions. First we work on the simple cubic lattice. Let $L$ be the limiting expected cycle length in the box exhaustion of \cite[Theorem~1]{LP}. A simple detour is a self-avoiding path from the origin to a specified neighbor avoiding their common edge. Write $\ell(P)$ for one plus the number of edges of such a path. Use the infinite-lattice transfer-current matrix $K_P$ on the edges of the path, in path orientation. Its determinant is the probability that all those edges occur in the uniform spanning forest \cite{BP}. Define
+\[
+ q=2/3,\qquad
+ b_\ell=\sum_{\ell(P)=\ell}\det K_P,\qquad
+ A_M=\sum_{\ell\le M} b_\ell/\ell,\qquad B_M=\sum_{\ell\le M}b_\ell.
+\]
+\begin{theorem}\label{thm:interval}
+For even $M\ge4$,
+\[
+ \frac{q}{A_M+(q-B_M)/(M+2)}\ \le L\le\ \frac q{A_M}.
+\]
+\end{theorem}
+\begin{proof}
+In a finite connected graph choose a uniform spanning tree and an independent uniform edge. If the edge is absent, add it to make a unicycle. Each unicycle is counted once for each possible marked cycle edge. Thus the expected reciprocal cycle length, scored as zero for an edge already present, is the missing-edge probability divided by the mean uniform unicycle length. On boxes the missing-edge probability tends to $q$ by edge counting. For each bounded length the event is local. Averaging over edges yields the indicated determinant sum, by local convergence and the vanishing proportion of boundary edges. For fixed $M$, cycles of length $M+1$ are excluded in the bipartite interior. In a wired exhaustion the exceptional short cycles near the wired boundary have vanishing contribution. The remaining reciprocal scores are at most $1/(M+2)$ on the unused mass. This gives the result after passing to the limit. A square detour has positive probability, so inversion is valid.
+\end{proof}
+No hypothesis about the connectivity of the infinite forest is needed.
+
+\section{A positive polynomial approximation}
+Let $P$ now denote the simple random walk transition operator, with Fourier symbol $t=(\cos \xi_1+\cos \xi_2+\cos \xi_3)/3$. Thus the combinatorial Laplacian is $6(I-P)$. For $m\ge2$ put
+\[
+ F_m(t)=m+2\sum_{j=1}^{m-1}(m-j)T_j(t),\qquad
+ R_m(t)=F_m(t)^2/m^4,\qquad
+ g_m(t)=\frac{1-R_m(t)}{6(1-t)}.
+\]
+Here $T_j(\cos\theta)=\cos(j\theta)$. The geometric sum identity gives $F_m(\cos\theta)=|\sum_{j=0}^{m-1}e^{ij\theta}|^2$. Consequently $0\le R_m\le1$ and $R_m(1)=1$. The quotient defining $g_m$ is a polynomial of degree at most $2m-3$. For $|t|\le1$ with $t<1$ the residual tends to zero.
+
+Write $D_0$ for the signed endpoint differences of a $k$-edge path, arranged in columns. Let $K=D_0^*\Delta^{-1}D_0$ and $K_m=D_0^*g_m(P)D_0$. Fourier transformation gives
+\[
+ 0\preceq 3(K-K_m)\preceq k\,\rho_m I,\qquad
+ \rho_m=(R_m(P))_{00}.
+\]
+Indeed the transfer matrix on the full edge space is the projection onto the gradient direction at each nonzero frequency. Its error is that projection times the nonnegative multiplier $R_m$. Summing the diagonal errors over the three edge directions at a site gives $\rho_m$. Symmetry gives each edge exactly one third, and the trace bounds the norm of the positive error restricted to the path.
+
+For example the residual is computable from the polynomial Green values by
+\[
+ \rho_m=1-6\bigl(g_m(P)_{00}-g_m(P)_{0e_1}\bigr).
+\]
+The coefficients of $g_m$ are obtained by the Chebyshev recurrence and polynomial division using integers. In one dimension the number of $j$-step walks to displacement $x$ is $\binom{j}{(j+x)/2}$ when the parity and range permit. Combining coordinate counts by binomial convolution supplies the three-dimensional walk counts. Division by $6^j$ gives the entries of $P^j$. The computation uses a common denominator $m^4 6^{2m-2}$.
+
+\section{Counting polygons}
+The following details specify how one determinant is used for many detours. Write the directions of a closed simple polygon as a word. Normalize signed coordinate permutations by assigning axes in order of first use, and making the first use of each axis positive. Use the letter order $+1,-1,+2,-2,+3,-3$. Start the normalized word at the origin. A normalized word gives four detours for a fixed initial positive edge if exactly two axes occur, and eight if three occur. These counts are the choices of transverse axes and their signs. Reversing the remaining path puts it in the specified detour orientation.
+
+Keep the least normalized word among all $\ell$ starting edges and both traversals. If $e$ of the $2\ell$ changes produce that same normalized word, the number of different normalized words in the orbit is $2\ell/e$. This is orbit--stabilizer on words modulo signed permutations, which commute with re-rooting and reversal. Hence the multiplicity is $2\ell/e$ times four or eight. The transfer-current determinant is independent of the edge deleted from the polygon. The oriented endpoint differences sum to zero, so deleting a different column is a unimodular basis change. Signed permutations and translations preserve the infinite-lattice kernel.
+
+The program performs depth-first enumeration. It rejects repeated vertices, paths too far from the origin to close by the cutoff, and prefixes containing a contiguous subword whose normalization in either direction is lexicographically smaller than the initial segment of that length. Such a subword would also disqualify any completion. At closure all shifts and both traversals are tested in full. Prefix tests of lengths two, five and eleven accelerate this final check.
+
+\section{Integer enclosures}
+Take $S=2^{31}$. Round the values $3Sg_m(P)_{uv}$ down to integers. Combining four terms in each current entry incurs absolute error at most two grid units, since two have each sign. Let $A$ be the resulting symmetric integer matrix and $E=\lceil S\rho_m\rceil$. Use the two starting matrices
+\[
+ A-hI,\qquad A+(h+kE)I,\qquad
+ h=2k+\frac{k(k-1)}2 .
+\]
+Eliminate in path order. At a positive pivot $p$ replace each trailing entry $v$ with
+$v-\operatorname{trunc}(ab/p)$, where $a,b$ are the corresponding entries of the pivot row. Each rounding perturbs the exact Schur complement by less than one per entry. This is also an additive perturbation in the trailing block before elimination, with the pivot row unchanged. Inductively all such errors embed in the original matrix on their respective trailing blocks. Their operator norms sum to at most $1+\cdots+(k-1)$. The initial current error has norm at most $2k$. Hence the perturbed lower matrix is bounded above by $3SK$ and the upper matrix bounds $3SK$ from above. All pivots are checked strictly positive, proving positivity of both perturbed matrices. Determinant monotonicity on positive matrices now applies.
+
+To bound the product of the pivots divided by $S^k$, start at $S$ and multiply by $p/S$ at each step, rounding down for the lower value and up for the upper. Divide the final integer by $S3^k$ to bound the original minor. Every pivot, factor, updated entry and intermediate scaled product is range checked. The product of two operands bounded by $4S/3$ plus one rounding unit of size $S$ is below $2^{63}$. Nonnegative sums are accumulated in unsigned 128-bit integers. For the allowed cutoffs up to 24, even $6^{24}$ times the largest possible final value is below $2^{128}$.
+
+Let $b_\ell^-,b_\ell^+$ be the resulting bounds on $b_\ell$. Use the lower values for $A_M$ in the upper bound for $L$ and for the subtracted mass $B_M$ in the lower bound. Use the upper values in $A_M$ for the lower bound on $L$. More explicitly, the lower endpoint is
+\[
+ q\left(\sum_{\ell\le M}\frac{b_\ell^+}{\ell}+
+         \frac{q-\sum_{\ell\le M} b_\ell^-}{M+2}\right)^{-1},
+\]
+and the upper endpoint is $q/\sum_{\ell\le M}(b_\ell^-/\ell)$.
+
+\section{Computed bounds}
+The following table uses $m=240$. Counts in each row are for the specified length only. The interval uses all lengths through that row, with endpoints rounded outwards.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Length & Detours & Classes & Lower bound & Upper bound\\
+\midrule
+4 & 4 & 1 & 5.641285141 & 31.452914450\\
+6 & 44 & 3 & 6.939145099 & 22.398523376\\
+8 & 552 & 11 & 7.969071482 & 19.613534228\\
+10 & 8,040 & 73 & 8.795550124 & 18.269301314\\
+12 & 127,016 & 755 & 9.467624657 & 17.483262335\\
+14 & 2,112,320 & 9,760 & 10.021477415 & 16.971507288\\
+16 & 36,484,128 & 143,997 & 10.483666056 & 16.613750216\\
+18 & 648,529,392 & 2,257,481 & 10.873820523 & 16.350664460\\
+20 & 11,790,401,800 & 36,871,825 & 11.206617332 & 16.149733292\\
+22 & 218,273,957,968 & 620,203,891 & 11.493171777 & 15.991687479\\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent signed-axis implementation, with arbitrary-precision fraction-free determinant evaluation, gives matching counts and enclosed polynomial-minor sums through length twelve at $m=12$. A second check uses the larger filter at small cutoffs. These controls test the enumeration and arithmetic independently of the analytic truncation bound.
+
+\section*{Verification scope}
+The companion programs \texttt{cubic\_mean.py} and \texttt{polygon\_currents.c} produce the table. The C calculation requires assertions enabled. The Lean module \texttt{CurrentFilter} checks the multiplier bound, triangular weights, rounding budget, scalar perturbation identity and inversion inequalities. Earlier modules check the marked incidence and limiting inequalities under the corresponding convergence hypotheses. The analytic transfer-current argument, orbit counting and integer programs have not been formally verified.
+\section{All higher dimensions}
+For $\mathbb Z^d$, $d\ge2$, replace $2/3$ by $1-1/d$ by the same finite edge count. Every part of the detour identity and the even-cutoff interval is unchanged. The following procedure evaluates the required fixed-length probabilities.
+\section{Rational transfer-current enclosures}
+
+Let $D$ have the signed endpoint differences of $P$ as columns, $\Delta$ be the positive lattice Laplacian and $Q=I-\Delta/(4d)$ the lazy walk. Set
+\[
+G_N=(4d)^{-1}\sum_{j=0}^{N-1}Q^j,\qquad K_N=D^*G_N D.
+\]
+
+Fourier transformation writes the transfer operator as the projection onto the gradient direction at each nonzero frequency. The finite geometric sum multiplies that projection by $1-\widehat Q^N$. Hence $K_P-K_N$ is positive semidefinite. On a single edge its diagonal is $Q^N(0,0)/d$ by symmetry and trace one of the projection. Equivalently, sum the $d$ diagonal terms at the origin and use $\Delta G_N=I-Q^N$. For $k=l(P)-1$, the remaining eigenvalues are at most their sum $kQ^N(0,0)/d$. This gives determinant bounds
+\[
+\det K_N \le \det K_P\le\det(K_N+(k Q^N(0,0)/d) I).
+\]
+
+The return probability tends to zero by dominated convergence in frequency. Increase $N$ until the finite upper and lower sums agree to the chosen tolerance, and increase $M$ to control the tail. Use the lower estimate for $B_M$ when upper-bounding the uncounted mass.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Unicycle83.undo} and \texttt{Unicycle83.interval} verify the incidence and interval implications. \texttt{CurrentFilter.roundingMargin} and \texttt{CurrentFilter.markBound} check rounding and inversion. The transfer-current convergence and the integer enumeration are separate from the formal deductions.\par}
+
+The accompanying \texttt{Kenyon083.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KKW} A.~Kassel, R.~Kenyon and W.~Wu, \emph{Random two-component spanning forests}, \href{https://arxiv.org/abs/1203.4858}{arXiv:1203.4858}.
+\bibitem{LP} L.~Levine and Y.~Peres, \emph{The looping constant of $\mathbb Z^d$}, \href{https://arxiv.org/abs/1106.2226}{arXiv:1106.2226}.
+\bibitem{BP} R.~Burton and R.~Pemantle, \emph{Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances}, \href{https://arxiv.org/abs/math/0404048}{arXiv:math/0404048}.
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v2\#page=9}{Random two-component spanning forests, Closing questions, item 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

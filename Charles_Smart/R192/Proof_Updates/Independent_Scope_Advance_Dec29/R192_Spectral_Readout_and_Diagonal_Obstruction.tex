@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Spectral concentration and diagonal obstructions at weak disorder:\\Audit supplement to R192}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit the dependence of the proposed all-dimensional Anderson--Bernoulli dimension transfer on Hokanson's three-dimensional theorem. We give unconditional auxiliary results: a uniform deterministic local spectral mass bound of order the disorder strength plus interval radius, an explicit arbitrarily small diagonal perturbation with a bulk eigenvalue in every dimension, and a proof that any prescribed deterministic energy is almost surely not an eigenvalue in any translation-stationary nearest-neighbor lattice potential. These results distinguish ordinary fixed-energy or norm-perturbation arguments from the simultaneous-in-energy stochastic certificate required by Ding--Smart Problem 1.3. We verify the deterministic spectral conclusion of that certificate but do not certify its entire higher-dimensional stochastic construction, so the original weak IID Bernoulli existence assertion remains unresolved by this supplement.
+\end{abstract}
+
+\section{The exact source question and upstream dependency}
+Ding and Smart~\cite{DS}, Problem 1.3, ask whether for every $D\ge3$ and small $\epsilon>0$ there is a positive disorder threshold for which the operator $-\Delta+\delta V$ on $\ell^2(\mathbb Z^D)$ with independent fair $0,1$ site values almost surely has no eigenvalues on $[\epsilon,4D-\epsilon]$. Writing $X=2V-1$ and $\sigma=\delta/2$, this operator equals $(2D+\sigma)I+H_\sigma$, where $H_\sigma=-\operatorname{Adj}+\sigma X$. Thus pure absolute continuity on every prescribed compact interval strictly inside $(-2D,2D)$ at sufficiently small fixed $\sigma$ would imply the source conclusion. It is sufficient to fix the disorder first; a common probability-one event for every uncountable disorder parameter is not required.
+
+Hokanson~\cite{H} states the stronger pure absolute continuity result in dimension three for independent equiprobable signs and any compact interval strictly inside $(-6,6)$. The author's tagged Lean source at
+\url{https://github.com/shok-ing/anderson-3d-lean/tree/v1}
+was retrieved independently at commit
+\texttt{94f1e30da53f2666f80596a6bbfefcaeaba2068c}.
+All 589 entries in the public spectrum-package checksum list verified. The principal theorem \texttt{Anderson3D.anderson\_main} has only the endpoint hypotheses $-6<a\le b<6$. Its source-level conclusion asserts, for an open interval containing $[a,b]$ and each fixed sufficiently small positive $\sigma$, almost sure inclusion in the spectrum, absolute continuity of the spectral projection, and nonzero projection of every open subinterval. The separate \texttt{Restate.lean} uses Mathlib's actual $\ell^2$ space, product law of signs, the exact six-neighbor operator and compactly supported spectral measures characterized by their moments. It also proves a nonvacuous witness statement, though it is not included in the package's default build. The source tree contains no detected custom axiom, sorry or admit declarations (comment mentions excluded). This is a source/statement audit, not an independent kernel check. The package requires Lean 4.35.0-rc3 and Mathlib commit \texttt{5e0c4e5239cb0a2d86d68a884bf52cfd963fce22}; there are 558 main modules and five auxiliary modules. No public workflow/check run at the tag or compiled release was found, and the required toolchain/dependency closure did not fit the available replay environment. The upstream theorem is therefore not treated here as independently kernel-verified.
+
+The existing R192 dimension transfer describes extensions of Hokanson's Fourier initialization, finite multiscale inverse estimates, trial and clearing martingales, numerical continuation, and common-energy histories. The crucial remaining dependency is a fully checked higher-dimensional local-induction and continuation theorem giving the \emph{joint} finite damping and path-cover certificate stated in Section~\ref{sec:certificate}. No theorem stated only for $D=3$ yields that certificate in arbitrary dimension by direct implication. The original proof's auxiliary arithmetic checks and internal reviews of the sensitive estimates remain useful evidence. We found no fatal contradiction in the spectral readout, but this supplement does not independently verify all legal-prestate estimates, all resetting/clearing operations, and their complete common-energy assembly in general $D$.
+
+The recent OpenAI preprint~\cite{OA} treats uniform site potentials, and its energy-range theorem concerns an open interval near the lower edge. Passing to the two-atom Bernoulli distribution and all interior compact intervals is a separate task.
+
+\section{A deterministic uniform spectral mass bound}
+Let $H_0=-\operatorname{Adj}$ on $\ell^2(\mathbb Z^D)$, $D\ge3$, and let $H=H_0+W$ for any bounded self-adjoint $W$ with $\|W\|\le\sigma$. Denote the scalar spectral measure of the unit site vector $\delta_x$ by $\mu_x^H$.
+
+\begin{theorem}
+There is a constant $C_D$ such that, for every $x\in\mathbb Z^D$, $E\in\mathbb R$, $\eta\ge0$ and $\sigma\ge0$,
+\[
+ \mu_x^H([E-\eta,E+\eta])\le\min\{1,C_D(\eta+\sigma)\}.
+\]
+In particular, the mass of any atom is at most $C_D\sigma$, uniformly even for an energy chosen from the potential.
+\end{theorem}
+\begin{proof}
+The free diagonal unitary evolution is the product of $D$ identical one-dimensional oscillatory integrals:
+\[
+ \langle\delta_x,e^{-isH_0}\delta_x\rangle
+ =\left(\frac1{2\pi}\int_{-\pi}^{\pi}e^{2is\cos\theta}\,d\theta\right)^D .
+\]
+Each factor is at most $C(1+|s|)^{-1/2}$ in absolute value. For $|s|\ge1$, this follows by bounding intervals of total length $O(|s|^{-1/2})$ around the stationary points of $\cos\theta$ trivially and integrating by parts on their complement. The boundary terms cost $O(|s|^{-1/2})$; the integral of $|\cos\theta|/|\sin\theta|^2$ there is $O(|s|^{1/2})$, times the integration-by-parts factor $|s|^{-1}$. For $D\ge3$ the product bound is integrable in $s$. The resolvent Laplace formula therefore gives, uniformly for $t>0$,
+\[
+ \Im\langle\delta_x,(H_0-E-it)^{-1}\delta_x\rangle\le C_D',
+ \qquad
+ \|(H_0-E-it)^{-1}\delta_x\|^2\le C_D'/t .
+\]
+The same norm bound holds at negative imaginary part by the self-adjoint spectral theorem.
+
+For any unit vector $\psi$ in the range of $P=\mathbf 1_{[E-\eta,E+\eta]}(H)$, we have $\|(H_0-E)\psi\|\le \eta+\sigma$. Self-adjointness cancels the real cross term in $\|(H_0-E-it)\psi\|^2$, giving a bound $(\eta+\sigma)^2+t^2$. Duality and Cauchy--Schwarz imply
+\[
+ |\psi(x)|^2\le\frac{C_D'}{t}\big((\eta+\sigma)^2+t^2\big).
+\]
+If $\eta+\sigma>0$, choose $t=\eta+\sigma$; otherwise send $t$ to zero. The supremum of $|\psi(x)|^2$ over unit vectors of the range of $P$ is $\|P\delta_x\|^2=\mu_x^H([E-\eta,E+\eta])$, taking zero if the range is trivial. This proves the estimate.
+\end{proof}
+
+The estimate is uniform even across sample-dependent energies but saturates at order $\sigma$ for fixed positive disorder. It cannot by itself rule out atoms. The scale of the bound is also unavoidable for unrestricted self-adjoint perturbations: a spectral rounding function $f$ with step size at most $\sigma$ gives $W=f(H_0)-H_0$, $\|W\|\le\sigma$, and $f(H_0)$ has finite pure-point spectrum. The next construction shows a direct obstruction even for diagonal perturbations.
+
+\section{An explicit arbitrarily weak diagonal bulk eigenvalue}
+\begin{theorem}
+For every integer $D\ge1$ and every $\sigma>0$, there is a real diagonal perturbation $W$ with $\|W\|<\sigma$ for which $-\operatorname{Adj}+W$ on $\ell^2(\mathbb Z^D)$ has a nonzero eigenvector and an eigenvalue in the interior of the free band. The eigenvalue can be chosen arbitrarily close to zero.
+\end{theorem}
+\begin{proof}
+Choose $a\in(0,\min\{1,\sigma/D\})$ and define a symmetric one-dimensional domain wall
+\[
+ v_n=\begin{cases}a(-1)^n,& n\ge0,\\-a(-1)^n,&n<0.\end{cases}
+\]
+It is invariant under $n\mapsto-1-n$. Put $s=\sqrt{1+a^2}$, $r=a-s$ and $e=s-1$. Then $-1<r<0$, $0<e<a$ and
+\[
+ a-1-r=e,\qquad 1+(a+s)r=0.
+\]
+Set $\phi_{2k}=r^k$, $\phi_{2k+1}=r^{k+1}$ for $k\ge0$ and $\phi_{-1-n}=\phi_n$. Its squared norm is
+\[
+ \|\phi\|^2=2(1+r^2)\sum_{k=0}^\infty r^{2k}
+ =\frac{2(1+r^2)}{1-r^2}<\infty.
+\]
+At an even nonnegative site the neighbor values are $r^k$ and $r^{k+1}$, including the reflected neighbor at zero. Thus $-(\phi_{2k-1}+\phi_{2k+1})+a\phi_{2k}=e\phi_{2k}$, using the first identity and the reflection at zero. At an odd site the values are again $r^k,r^{k+1}$, so the second identity gives $-(\phi_{2k}+\phi_{2k+2})-a\phi_{2k+1}=e\phi_{2k+1}$. Reflection proves all negative-site equations. Hence $(-\operatorname{Adj}+v)\phi=e\phi$ on $\mathbb Z$.
+
+On $\mathbb Z^D$, let $W(x)=\sum_{j=1}^D v_{x_j}$ and $\Psi(x)=\prod_{j=1}^D\phi_{x_j}$. This is a nonzero square-summable tensor product with $\|W\|\le Da<\sigma$. Summing the coordinate equations gives $(-\operatorname{Adj}+W)\Psi=De\Psi$. Since $e<a<1$, this is an eigenvalue in $(-2D,2D)$, and $De\to0$ as $a\downarrow0$.
+\end{proof}
+The constructed potential is deterministic and, for $D>1$, takes multiple values rather than a single independent binary law. It is not a counterexample to Ding--Smart. It proves that replacing the stochastic argument by arbitrary small diagonal-operator perturbation, including a layer decoupling followed only by a norm-small coupling argument, is insufficient.
+
+\section{Prescribed energies versus sample-dependent eigenvalues}
+\begin{theorem}
+For a translation-stationary law of bounded real diagonal lattice potentials and the nearest-neighbor hopping operator on $\mathbb Z^D$, every prescribed deterministic real energy is almost surely not an eigenvalue.
+\end{theorem}
+\begin{proof}
+First, no nonzero eigenfunction can have finite support for any such potential. If its support is finite, choose a site $x$ in the support of maximal first coordinate and examine the eigenvalue equation at $x+e_1$. Its own value is zero, and every neighbor other than $x$ is outside the support by maximality. It follows that the value at $x$ is zero, a contradiction.
+
+Fix $E$ and let $P_E=\mathbf 1_{\{E\}}(H)$ be the corresponding projection. Let $Q_N=[-N,N]^D\cap\mathbb Z^D$, and let $S_N$ be its two outer lattice boundary layers. The restrictions to $Q_N$ of all eigenvectors at $E$ form a finite-dimensional complex vector space. Restricting further to $S_N$ is injective on this space: if an eigenvector vanishes on the two layers, its truncation to $Q_N$ satisfies the same eigenvalue equation throughout the lattice. Interior equations are unchanged, outer-layer equations only see zero values in the two layers, and outside equations see only zero boundary values. A nonzero restriction would give a prohibited finite-support eigenvector. Consequently the restriction space has dimension at most $|S_N|$.
+
+The compressed positive contraction $P_{Q_N}P_EP_{Q_N}$ on the finite site space has range in this restriction space, and hence trace at most $|S_N|$. By stationarity, the expected diagonal entry $\rho_E=\mathbb E\|P_E\delta_x\|^2$ is independent of the site. Thus $|Q_N|\rho_E\le|S_N|$. Sending $N\to\infty$ gives $\rho_E=0$. Nonnegativity and countability of the sites imply $P_E=0$ almost surely.
+\end{proof}
+
+This can be made simultaneous on any prescribed countable set of energies, not across the uncountable set of sample-dependent eigenvalues. It is consistent with pure-point localization for appropriate disorder/energy regimes, where the random eigenvalues usually do not equal any prescribed value. Thus it does not replace the required simultaneous-in-energy argument. It does, however, justify excluding a countable deterministic set of exceptional energies if seeking only absence of eigenvalues.
+
+\section{The conditional damping certificate and its exact readout}\label{sec:certificate}
+The dimension-transfer manuscript requires, for clocks $t_m\downarrow0$ and tori of side $L_m\ge t_m^{-20}$, one common experiment with fair signs. Except on a discard event of probability $o(1)$, for almost every energy $E$ in the prescribed open interval $I$, there must be a subset $A$ and a diagonal perturbation $V'$ supported on $A$ such that $\|V'\|\le Ct$, $\Im V'|_A\ge ct$, and $U=(H-E-V')^{-1}$ exists with $\sup_{i\in A}\Im U_{ii}\le C$. Furthermore for each length $n$ there must be an energy-independent covering event $Y_{m,n}(x)$ at every site, outside of which every $n$-step forward path from $x$ hits $A$, with
+\[
+ \lim_{n\to\infty}\limsup_{m\to\infty}\max_x\Pr(Y_{m,n}(x))=0 .
+\]
+The paths use steps $e_1,2e_1,e_1\pm e_j$ for $2\le j\le D$.
+
+Here is an independent check of the deterministic readout. Let $G_j$ be the sites whose every $j$-step path hits $A$, and set $G=G_n$, $B=G^c$. Ward's identity on $A$ bounds $\|U_{A,i}\|\le C/\sqrt t$ for $i\in A$. For $x\in G_{j+1}\setminus A$, all the indicated successors lie in $G_j$. Solve the column equation at $x+e_1$ for the unknown at $x$; its other neighbors and its diagonal term are exactly successors. Summing squares over $x$, translation injectivity gives a constant-factor norm recurrence including at most a unit-source contribution. Iterate, then use transpose symmetry to get the bound for $U_{G,i}$, and repeat in the other coordinate variable, now with vector rows to obtain $\sup_{i\in G}\|U_{G,i}\|\le C_1^n/\sqrt t$.
+
+Put $R=(H-E-it)^{-1}$, $Z=(H-E-itP_G)^{-1}$, $q_i=\Im R_{ii}=t\|R\delta_i\|^2$. If the latter partially damped inverse had a kernel vector, its imaginary form would force it to vanish on $G$, hence on $A$, giving a kernel vector for $U^{-1}$. So $Z$ exists. Its compressed operator satisfies $\|Z_{G,G}\|\le1/t$ by its imaginary form and Cauchy--Schwarz on inputs supported on $G$. The resolvent identity connecting $U$ and $Z$ therefore gives $\sqrt t\|Z_{G,i}\|\le C_2^n$ for $i\in G$. When $q_i>K^n$ for a large enough constant $K$, the bound on the partially damped vector implies
+\[
+ q_i/2\le t\|R_{B,i}\|^2+2t\|(R-Z)_{G,i}\|^2.
+\]
+By the Woodbury formula, the compressed difference is $-itR_{G,B}(I_B+itR_{B,B})^{-1}R_{B,G}$. Split the middle inverse by singular values of $I_B+itR_{B,B}$ at $1/2$. The inverse on the good singular directions has norm at most 2, making its contribution have Hilbert--Schmidt norm at most $2\|R_{B,G}\|_{\rm HS}$ since $t\|R\|\le1$. The difference contribution on the bad directions has norm at most $4/t$ by subtracting the good contribution from the total compressed difference (which has norm at most $2/t$). Its rank is at most $4t^2\|R_{B,B}\|_{\rm HS}^2$: on an orthonormal basis of the bad right-singular subspace, $t\|R_{B,B}v\|\ge1/2$. Thus summing the preceding inequality and using symmetry yields
+\[
+ \sum_{i:q_i>K^n}q_i\le C\sum_{i\in B}q_i.
+\]
+Replace $B$ by the energy-independent covering sites. Integrate in energy using $\int_{\mathbb R}q_i(E)dE=\pi$. Upon expectation, translation invariance and normalization by the torus volume, the origin's expected spectral Poisson tail is at most $C\pi\max_i\Pr(Y_{m,n}(i))$. The transfer from the torus Poisson diagonal to the infinite one at height $t_m$ uses the standard bounded-hopping exponential resolvent estimate at imaginary height $t_m$ and $t_mL_m\to\infty$ at a polynomial rate. This gives a vanishing double-limit expectation of its integrated tails. Vague convergence to the scalar spectral measure, Fatou, and outer regularity then show absolute continuity without restricting to deterministic null sets: for each fixed sample with tail lower limits $Z_n\downarrow0$, every relatively compact open $O\subset I$ satisfies $\pi\mu_x(O)\le 2K^n|O|+Z_n$. Cover any sample-dependent compact null subset with such open sets of arbitrarily small lengths, then send $n\to\infty$. Countably many sites establish the operator conclusion.
+
+The argument shows exactly what must be verified by the stochastic induction. Neither the fixed-energy theorem nor the small-disorder norm bound above supplies this simultaneous certificate. The source audits strengthen the evidence for it, but the remaining full-dimensional proof/replay boundary is real.
+
+\section{Formal verification and scope}
+The companion \texttt{R192DomainWall.lean} proves $-1<r<0$, $0<e<a$ from $s>0$, $s^2=1+a^2$, the exact recurrence at every natural-number half-line site with reflection, and the scalar optimization identity $(C/t)(t^2+t^2)=2Ct$ for $t>0$. Strict Lean 4.29.0-rc4 compilation passed with the standard axioms only. The infinite tensor-product, free Fourier/resolvent, rank and spectral-measure arguments are supplied as written mathematical proofs, not kernel-checked operator statements. The upstream three-dimensional package and the proposed all-dimensional stochastic induction have not been independently recompiled. The original Q25 remains partial. The unconditional deterministic and fixed-energy bounds here do not claim historical priority, and the explicit non-IID potential is not a probabilistic Bernoulli counterexample.
+
+\begin{thebibliography}{9}
+\bibitem{DS} J. Ding, C. K. Smart, Localization near the edge for the Anderson Bernoulli model on the two dimensional lattice, arXiv:1809.09041, Problem 1.3. \url{https://arxiv.org/pdf/1809.09041}.
+\bibitem{H} S. Hokanson, Purely absolutely continuous spectrum for weak Bernoulli disorder in three dimensions, Hexagon 2612.05938v1, 22 December 2026. \url{https://hexagonmath.org/2612.05938v1}. Formal code v1: \url{https://github.com/shok-ing/anderson-3d-lean/tree/v1}.
+\bibitem{OA} OpenAI, Absolutely continuous spectrum for weak-disorder Anderson models in dimensions at least three, 23 September 2026. \href{https://github.com/openai/math/tree/main/preprints/Absolutely-Continuous-Spectrum-for-Weak-Disorder-Anderson-Models-in-Dimensions-at-Least-Three-September-23-2026}{Online preprint}.
+\end{thebibliography}
+
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}

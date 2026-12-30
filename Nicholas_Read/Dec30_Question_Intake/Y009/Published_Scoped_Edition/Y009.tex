@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Transition values and flexibility in one-dimensional Gaussian spin glasses},
+pdfsubject={A block estimate for the densities of constrained energy differences}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Transition values and flexibility in one-dimensional Gaussian spin glasses}\\[0.4em]
+\large A block estimate for the densities of constrained energy differences}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the standard deviations of independent Gaussian bonds on a line or a ring be comparable to $r^{-\sigma}$ at distance $r$. We prove that for $1/2<\sigma\le1$, the transition value and flexibility have widths $r^{o(1)}$, as predicted by Read below one. For every $\epsilon>0$ their laws assign any interval $I$ mass at most $C_\epsilon r^\epsilon |I|$, uniformly in the system size. Their second moments are bounded, and the bond--spin correlation is $r^{-2\sigma+o(1)}$. The proof bounds the Gaussian variation of constrained maxima by an auxiliary hierarchy and finds a block with many changed products. A winding-triangle argument gives a related estimate for periodic versus antiperiodic ground energies.
+\end{abstract}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gcl}{\mathcal H}
+\newcommand{\ellog}{\ell}
+\section{Two exponents}
+
+The transition value of a bond is the interaction at which the favored product of its two spins changes sign. Its flexibility is the energy required to reverse that product after reoptimizing all other degrees of freedom. Read \cite[Sec.~IV.B, pp.~12--13]{Read} predicts that the two associated width exponents $\theta'$ and $\theta''$ are zero for $1/2<\sigma<1$. An upper bound alone permits widths that vanish as powers of the distance. We give a lower bound on every fixed interquantile width and on the standard deviation.
+
+Consider a finite interval of integers or an $n$-cycle. Use the ordinary distance or the shorter cyclic distance. For independent standard normal variables $g_{ij}$ write
+\begin{equation}\label{eq:law}
+ J_{ij}=w_{ij} g_{ij},\qquad c_0 d(i,j)^{-\sigma}\le w_{ij}\le C_0 d(i,j)^{-\sigma},
+ \qquad \sigma>1/2.
+\end{equation}
+The constants $c_0,C_0$ are positive. Maximize $H(s)=\sum_{i<j}J_{ij}s_i s_j$ over Ising spins. Fix $e=\{a,b\}$ at distance $r\ge3$. Put
+\[
+ M_\pm=\max_{s_as_b=\pm1}\{H(s)-J_{ab}s_as_b\},
+ \quad K=\tfrac12(M_--M_+),\quad
+ D=M_++J_{ab}-(M_--J_{ab}).
+\]
+Then $D=2(J_{ab}-K)$, $K$ is independent of $J_{ab}$, and $F=|D|$ is precisely the flexibility of \cite[(28)--(29)]{Read}. With probability one the unconstrained maximizing product is $\operatorname{sgn}D$.
+
+\begin{theorem}\label{th:main}
+For every $\epsilon>0$, every interval $I\subset\R$, and $X=K,D$ or $F$,
+\begin{equation}\label{eq:density}
+ \Prob(X\in I)\le C_\epsilon |I| r^{(\sigma-1)_++\epsilon},
+ \qquad \E X^2\le C.
+\end{equation}
+The constants are independent of the system size and the endpoints of the bond. In particular when $1/2<\sigma\le1$,
+\[
+ \theta'=\lim_{r\to\infty}\frac{\log\sd K}{\log r}=0,\qquad
+ \theta''=\lim_{r\to\infty}\frac{\log\sd F}{\log r}=0 .
+\]
+The same exponents hold for any two distinct fixed interior quantiles using their difference as the width. The bounds apply to the joint disorder and excitation laws obtained by weak limits or limiting volume averages.
+\end{theorem}
+
+\begin{corollary}\label{cor:cov}
+For a ground configuration $s$, when $1/2<\sigma\le1$,
+\[
+ c r^{-2\sigma}\le \E[J_{ab}s_a s_b]\le C_\epsilon r^{-2\sigma+\epsilon}.
+\]
+Thus the exponent in \cite[(44)]{Read} in this range follows from estimates on the actual law, without a scaling ansatz for that law.
+\end{corollary}
+
+The main point is to localize a Gaussian integration-by-parts estimate. A difference of two maxima has a derivative whose support records their changed spin products. The two constrained optimizers disagree in relative orientation at $a$ and $b$, so a block on one of logarithmically many scales has a positive fraction of changed products. To control the corresponding second derivatives we need a uniform estimate for optimizing a weak flat Gaussian field on top of shorter-range fields. We include the details, adapting the block comparison in the companion paper \cite{Pair} to the different range of powers here.
+
+\section{Cost of optimizing a Gaussian layer}
+
+In a dyadic block $U$ of $L$ ordered sites let
+\[
+ X_U(s)= L^{-\sigma}\sum_{\{i,j\}\subset U}g^U_{ij}s_i s_j .
+\]
+Use one independent such family at each node of the binary tree of successive halvings, setting the singleton field to zero. Write $\gcl_U$ for the sum on the whole tree and $X_U$ for its top. Define $G(L)$ as the supremum of $\E X_U(s_*)$ over arbitrary deterministic preferences $f$ when $s_*$ maximizes $f+\gcl_U$. The preference may forbid any proper subset of patterns. This also follows by replacing the value $-\infty$ by a penalty tending to infinity, using domination by $\max_s|X_U(s)|$. Selections use a fixed order. Ties in different product patterns have probability zero.
+
+\begin{lemma}\label{lem:top}
+With $p=\max(1-\sigma,2-2\sigma)$, for every $\eta>0$,
+\begin{equation}\label{eq:gp}
+ G(N)\le C_\eta N^{p+\eta}\qquad(N\text{ dyadic}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $a=N^{1-\sigma}$, $\ellog(N)=1+\log N$ and $Z=X_U$ at size $N$. Let $f_0$ denote the preference plus the strict sublevels and write $B(s)=\max f_0-f_0(s)$ on allowed patterns. If $s_0$ maximizes $f_0$ and $s_*$ maximizes $f_0+Z$, then $B(s_*)\le Z(s_*)-Z(s_0)$. Hence
+\begin{equation}\label{eq:gain}
+ \E Z(s_*)\le 2\E\max_s(Z(s)-B(s)/2).
+\end{equation}
+
+Partition the block into $b\ge2$ dyadic descendants of length $L=N/b$. On these blocks use fresh independent top fields and set $Y=\sum_{|V|=L}X'_V$. For a subset $A$ of allowed patterns write $w_Y(A)=\E\max_A Y$ and use the analogous notation for $Z$. The canonical distance is the standard deviation of the difference. Put $\kappa=b^{1/2-\sigma}$. We claim
+\begin{equation}\label{eq:width}
+ w_Z(A)\le C a\sqrt b+C'\ellog(N)\kappa w_Y(A).
+\end{equation}
+
+In each block $V$ the smaller Hamming distance after aligning signs is $h_V\le L/2$. The squared $Y$-distance is
+$4L^{-2\sigma}\sum_V h_V(L-h_V)\ge2L^{1-2\sigma}\sum_V h_V$.
+The squared $Z$-distance to the aligned pattern is at most $4N^{1-2\sigma}\sum_V h_V$. Every ball of radius $r$ in a $Y$-cover therefore gives at most $2^b$ balls of radius $\sqrt{2}\kappa r$ for $Z$. Recentering each nonempty ball on a point of $A$ doubles the radius. If $\mathcal N_Z(A,t)$ denotes the covering number with centers in $A$, Sudakov's minoration \cite[Thm.~11.12]{Tropp} gives
+\[
+ \sqrt{\log\mathcal N_Z(A,t)}
+ \le C\sqrt b+C\kappa w_Y(A)/t .
+\]
+For completeness, take nets at $t_j=2a\,2^{-j}$ for $0\le j\le\lceil\log_2 N\rceil$, starting at one point. A label's consecutive approximations are at distance at most $3t_j$, and there are at most $\mathcal N_Z(A,t_j)^2$ possible such pairs. The expected maximum of centered Gaussian increments of standard deviation at most $v$ over $m$ choices is bounded by $v\sqrt{2\log m}$. Sum these estimates, adding a final step to the at most $2^N$ exact patterns of cost $O(a/\sqrt N)$. This proves \eqref{eq:width}.
+
+Condition on $f_0$. Set $\theta=16 C'\ellog(N)\kappa$ and $W=\E_Y\max_s(\theta Y(s)-B(s))$. On $A_j=\{B\le(j+1)a\}$ we have $\theta w_Y(A_j)\le W+(j+1)a$. By \eqref{eq:width} the maximum of $Z$ on this set has mean at most $Ca\sqrt b+(W+(j+1)a)/16$. It is $a$-Lipschitz in standard Gaussian coordinates. For an $a$-Lipschitz finite maximum $P$ of linear forms, two independent standard vectors $g,h$ and $g(t)=g\cos t+h\sin t$, Jensen's inequality gives
+\[
+ \E e^{v(P-\E P)}\le \E e^{v(P(h)-P(g))}
+ \le\frac2\pi\int_0^{\pi/2}\E e^{(v\pi/2)\nabla P(g(t))\cdot g'(t)}\,dt
+ \le e^{v^2\pi^2 a^2/8}.
+\]
+The last step uses the independence of $g(t)$ and $g'(t)$. The chain rule holds almost everywhere along the absolutely continuous path. The resulting Gaussian tail bound and the penalty $ja/2$ on $ja\le B<(j+1)a$ bound the upper tail of $\max_s(Z-B/2)$ above $Ca\sqrt b+W/16+a/16+ta$ by $\sum_{j\ge0}\exp(-c(t+j/4)^2)$ for $t\ge0$. Integration gives
+\[
+ \E \max_s(Z-B/2)\le Ca\sqrt b+\E W/16 .
+\]
+
+If $S$ maximizes $f_0+\theta Y$, then $W\le\E_Y \theta Y(S)$. On averaging, for each $V$,
+\[
+ \E \theta X'_V(S)=\theta^2\E X_V(S)\le\theta^2 G(L).
+\]
+For the equality, the fresh and old top fields enter only as $X_V+\theta X'_V$. The orthogonal field $X'_V-\theta X_V$ is independent of this sum and of the other ingredients, giving the equality at the selected pattern. For the inequality condition instead on all fresh fields and the original ingredients outside the subtree of $V$. Maximizing over the spins outside $V$ leaves an arbitrary preference independent of that subtree. This proves the bound, including when some patterns are forbidden.
+
+From \eqref{eq:gain} we obtain
+\[
+ G(N)\le C N^{1-\sigma}\sqrt b+
+ C\ellog(N)^2 b^{2-2\sigma}G(N/b).
+\]
+Take $b$ a dyadic number between $N^\delta$ and $2N^\delta$ with $0<\delta<\min(1,2\eta)$. For large $N$ this gives a proper partition. After division by $N^{p+\eta}$ the first term is bounded and the coefficient of the normalized smaller-scale quantity is at most $C\ellog(N)^2 b^{-\eta}\le1/2$. Induction proves \eqref{eq:gp}.
+\end{proof}
+
+
+\section{A local variation estimate}
+
+Let $U$ consist of $L$ consecutive sites, $L$ dyadic, on an interval or along a cycle. The bond law inside $U$ admits the independent component $\lambda\gcl_U$ with $\lambda>0$ depending only on \eqref{eq:law}. Indeed, in a node of size $l$ the represented pairs have distance at most $l$. At distance $d$ the required variance is bounded by $\lambda^2\sum_{l\ge d,\,l\text{ dyadic}} l^{-2\sigma}\le \lambda^2d^{-2\sigma}/(1-2^{-2\sigma})$. We can thus add independent centered Gaussian residuals to obtain the exact prescribed variances. We use one block at a time, so different choices of $U$ need no common decomposition.
+
+Consider two maxima $A_1,A_2$ of interaction sums, allowing separate fixed constraints on the patterns and separate fixed signs on the bonds. Terms outside $U$ and connecting it to the exterior can be arbitrary functions of the spins independent of the entire hierarchy. They can be shared by the objectives. Each bond inside $U$ contributes its full random interaction, possibly multiplied by the objective's fixed sign. Let $T=A_1-A_2$. Only the independent standard normal coordinates $g$ of the top field of $U$ are differentiated below.
+
+\begin{lemma}\label{lem:variation}
+For any interval $I$,
+\begin{equation}\label{eq:trace}
+ \E\big[\ind_{\{T\in I\}}\|\nabla_g T\|^2\big]
+ \le C |I|\big(G(L)+L^{1-\sigma}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conditioning on all other coordinates makes each $A_i$ a finite maximum of affine functions. Its gradient almost everywhere is the slope of a maximizing form. Write $R_i=g\cdot\nabla_g A_i$. Averaging over the other coordinates as well gives
+\[
+ \E R_i\le\lambda G(L).
+\]
+For this, absorb the fixed signs in all hierarchy levels by Gaussian symmetry, and optimize spins outside $U$ at each restriction to $U$ to obtain an independent preference. Divide by $\lambda$ and use the definition of $G$. If the maximizing pattern is selected without the top field and its top term is $R_i^0$, then $R_i\ge R_i^0$ pointwise by comparing the two objectives. Since $R_i^0$ is conditionally centered Gaussian with standard deviation at most $\lambda L^{1-\sigma}$,
+\begin{equation}\label{eq:radial}
+ \E |R_i|\le \E R_i+2\E |R_i^0|\le \lambda G(L)+2\lambda L^{1-\sigma}.
+\end{equation}
+
+Take a bounded smooth $\phi$ with $0\le\phi'\le1$, $\phi'=1$ on the bounded interval $I$ and $\|\phi\|_\infty\le |I|+\varepsilon$ for arbitrary $\varepsilon>0$. Along a coordinate line $x=g_j$, the functions $A_i$ are piecewise affine and convex. At a kink write $[A_i']$ for the nonnegative right-minus-left jump. On each affine piece, with $\varphi$ the standard normal density,
+\[
+ (\phi(T)T'\varphi)'=\big(\phi'(T)(T')^2-x\phi(T)T'\big)\varphi .
+\]
+Integration, including the jumps at the finitely many breaks, gives
+\[
+ \int\phi'(T)(T')^2\varphi\,dx
+ =\int x\phi(T)T'\varphi\,dx
+   -\sum_y \phi(T(y))[T']_y\varphi(y).
+\]
+The boundary terms at infinity vanish. Also
+$\sum_y[A_i']_y\varphi(y)=\int x A_i'\varphi\,dx$ by the same piecewise integration.
+
+Average over the remaining coordinates and sum over $j$. In the first term form the radial derivative \emph{before} bounding its absolute value. In the jump term use $|[T']|\le[A_1']+[A_2']$. All these integrals are finite since the slopes are bounded and the total jump of each convex derivative is bounded. The resulting bound is
+\[
+ \E[\phi'(T)\|\nabla_g T\|^2]
+ \le \|\phi\|_\infty
+       \big(\E|R_1|+\E|R_2|+\E R_1+\E R_2\big).
+\]
+Use \eqref{eq:radial} and let $\varepsilon\downarrow0$.
+\end{proof}
+
+\section{A witness between the endpoints}
+
+Take a shortest path from $a$ to $b$ of $r+1$ sites. Let $L$ be the largest dyadic integer at most $(r+1)/2$, so $L\ge2$ and $L>(r+1)/4$. Form a chain of blocks starting at the singleton $\{a\}$ and doubling the length of a prefix until length $L$. Slide a block of this length to the opposite end of the path in steps of at most $L/2$, using full steps except possibly the last. Then halve the suffix down to $\{b\}$. The chain contains $O(1+\log r)$ blocks. Consecutive blocks overlap in at least half of each, and no block contains both endpoints.
+
+Take $T=D$ or $T=M_+-M_-=-2K$. In either case take the two constrained maximizing configurations $s,t$. They have opposite products at the endpoints, so $s_i t_i$ takes opposite signs at $a,b$. This remains true after any global orientation. In some block $U$ in the chain each sign occupies at least $|U|/8$ sites. Otherwise each block would have a strict majority exceeding $7/8$. Opposite such majorities in consecutive blocks are impossible, since their two minority counts sum to less than the size of the overlap. This contradicts the singleton endpoints.
+
+With probability one the required product patterns are unique up to global sign. For $K$ the direct edge was removed, but the remaining complete graph minus that edge is connected. For a fixed block $U$ of size $l$, let $h_U$ count the sites with $s_i t_i=-1$. The gradient on the independent top field of this block satisfies
+\[
+ \|\nabla_g T\|^2=4\lambda^2 l^{-2\sigma} h_U(l-h_U).
+\]
+Indeed exactly the pairs joining opposite relative signs have unequal products. This quantity is determined by the actual configurations, even when the independent representation is chosen separately for each block. Because the direct bond never occurs within a block, the representation applies to both choices of $T$. On a witnessing block the displayed quantity is at least $\lambda^2 l^{2-2\sigma}/16$.
+
+Apply Lemma~\ref{lem:variation} separately to each block and use the union bound. Lemma~\ref{lem:top} gives
+\begin{align*}
+ \Prob(T\in I)
+ &\le C |I|\sum_U
+  \frac{G(|U|)+|U|^{1-\sigma}}{|U|^{2-2\sigma}}\\
+ &\le C_\eta |I|(1+\log r)r^{(\sigma-1)_++\eta}.
+\end{align*}
+Choosing $0<\eta<\epsilon$ proves the interval estimates of \eqref{eq:density}, with the factor two for $K$ and the union of the two reflected intervals for $F$ absorbed in the constant.
+
+\section{Width and correlation}
+
+Fix all bonds away from $a$. In the standard normal vector $g$ of bonds incident on $a$, each signed difference $T$ above is odd by flipping the spin at $a$. Its Lipschitz constant is at most $2(\sum_{j\ne a} w_{aj}^2)^{1/2}\le C$ since $2\sigma>1$. We record two consequences with a common argument. For an independent standard normal vector $h$ write $g(t)=g\cos t+h\sin t$. At fixed $t$, $g(t)$ and $g'(t)$ are independent standard normal vectors. Along $0\le t\le\pi$ the endpoints give opposite values of $T$. The path is absolutely continuous, and at almost every parameter the derivative is $\nabla T(g(t))\cdot g'(t)$ almost surely. Thus Cauchy--Schwarz gives
+\[
+ 4\E T^2\le \pi\int_0^\pi \E(\nabla T(g(t))\cdot g'(t))^2\,dt
+ \le C^2\pi^2 .
+\]
+Applying the same path argument in absolute value to $T$ clipped to $[-u,u]$ gives for $p_u=\Prob(|T|\le u)$,
+\[
+ 2u(1-p_u)\le2\E\min(|T|,u)\le \pi C p_u .
+\]
+These estimates hold after averaging the other bonds as well. The second one gives $p_u\ge c u$ for $0<u\le1$.
+
+For $X=K,D,F$, write $A=C_\epsilon r^{(\sigma-1)_++\epsilon}$ for an interval density bound. An interval of radius $1/(4A)$ around $\E X$ has mass at most $1/2$. Therefore $\sd X\ge1/(4\sqrt2 A)$. Quantiles at levels $0<p<q<1$ have separation at least $(q-p)/A$ and are bounded by the second moment estimate. This proves the exponent claims of Theorem~\ref{th:main}. The estimates are uniform over finite volumes containing the given path. The interval bound passes through mixtures and weak limits by first using open intervals and then enlarging the endpoints. The second moment bound passes by lower semicontinuity. In particular the averaging and joint limits in the excitation-metastate construction of \cite[Secs.~II.D, IV.C]{Read} preserve the claims for the joint laws. We make no assertion of a density after conditioning on all the disorder.
+
+Finally, $D=2(J_{ab}-K)$ has a continuous density $f_D$ by independence. The two-sided interval bounds at zero give $c\le f_D(0)\le C_\epsilon r^{(\sigma-1)_++\epsilon}$. With $w=w_{ab}$, elementary integration conditional on $K$ gives
+\[
+ \E[J_{ab}\operatorname{sgn}D]=2w\E\varphi(K/w)
+       =4w^2 f_D(0).
+\]
+This proves Corollary~\ref{cor:cov}. In a joint limit one can pass the covariance itself by uniform integrability, since the absolute integrand is bounded by $|J_{ab}|$.
+
+
+\section{A boundary-condition consequence}
+
+On a cycle of odd size $n$ let $T_n$ be the difference of the periodic and antiperiodic maximal interaction sums. Following \cite[Appendix~A]{Read}, the twist negates precisely the interactions whose shorter arc crosses the seam between $n-1$ and $0$.
+
+\begin{proposition}\label{prop:twist}
+For every $\epsilon>0$,
+\[
+ \Prob(T_n\in I)\le C_\epsilon |I|\min\{n,n^{(\sigma-1)_++\epsilon}\},
+ \qquad
+ \sd T_n\le C\left(\sum_{r=1}^{(n-1)/2}r^{1-2\sigma}\right)^{1/2}.
+\]
+In particular the stiffness exponent $\lim_{n\to\infty}\log(\sd T_n)/\log n$ at $\sigma=1$ equals zero. For $1<\sigma<2$ we obtain the lower bound $c_\epsilon n^{1-\sigma-\epsilon}$ on $\sd T_n$.
+\end{proposition}
+\begin{proof}
+The upper estimate is the standard cut bound of \cite{Read}. The signed difference is odd in the vector of crossing normals. There are $r$ crossing edges of length $r$, so the preceding rotation estimate with Lipschitz constant at most twice the square root of the total crossing variance applies. For the first interval estimate with factor $n$, at least one nearest-neighbor product must differ after inclusion of the twist signs. Indeed the products around the cycle multiply to opposite signs. Apply Lemma~\ref{lem:variation} to the $n$ two-site blocks and sum.
+
+For $n\ge 33$ choose $m$ to be the largest dyadic integer at most $n/16$. Form a dyadic block $U$ of $L=4m$ sites by concatenating four strings of $m$ consecutive sites starting at
+\[
+ 0,\qquad\lfloor n/6\rfloor,\qquad\lfloor n/3\rfloor,\qquad
+ \lfloor 2n/3\rfloor .
+\]
+The variance construction of Lemma~\ref{lem:variation} works here after a constant reduction of $\lambda$. In a node of length $l\le m$ every distance is at most $l$. For $l\ge2m$ it is at most $n/2\le8l$. Thus the required sum of dyadic variances starts no earlier than $l\ge d/8$.
+
+Take one site from each of the first, third and fourth strings. Exactly one edge of the resulting triangle crosses the seam along its shorter arc. For any two spin patterns, the product of the three signed bond products has opposite signs in the two objectives. Hence at least one bond differs in each of $m^3$ triangles. Each bond serves at most $m$ triangles, so the squared gradient of $T_n$ in the top field is at least $4\lambda^2 L^{-2\sigma}m^2$. Lemmas~\ref{lem:variation} and \ref{lem:top} give the second interval estimate. Bounded sizes are covered by enlarging the constant. The lower bound on the width follows as in Theorem~\ref{th:main}. At $\sigma=1$ the upper bound is $O(\sqrt{1+\log n})$, which yields the stated exponent.
+\end{proof}
+
+The two local exponents and the boundary-condition exponent refer to different constraints. In particular the proposition leaves the matching upper estimate for $1<\sigma<2$ open.
+
+
+
+\section*{Formal verification}
+\texttt{DiscrepancyPath} verifies the witness for a chain of overlapping blocks, the size of the split, the relative-product test and the odd triangle. \texttt{GaussianPieces.intervalPiece} proves the Gaussian integral identity on each affine piece by differentiation and the fundamental theorem of calculus. The module also verifies the jump inequality, the radial bound and the probability-to-width implication. \texttt{WidthScale} checks the normalization, induction, exponent arithmetic and finite union estimate. The Gaussian comparison, averaging, construction of the blocks in the model and passage to limiting laws are proved in the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Read} N.~Read,
+\href{https://doi.org/10.1103/PhysRevE.97.012134}{Triviality of the ground-state metastate in long-range Ising spin glasses in one dimension}, Phys.\ Rev.\ E \textbf{97}, 012134 (2018), \href{https://arxiv.org/abs/1709.05270}{arXiv:1709.05270v3}.
+\bibitem{Pair} S.~S.~Rangineeni, \emph{Uniqueness of the ground-state pair in a one-dimensional Gaussian spin glass}, companion manuscript, Y008, 2026.
+\bibitem{Tropp} J.~A.~Tropp, \href{https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf}{Probability in High Dimensions}, Caltech ACM 217, Winter 2023, Theorem~11.12.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ave}{\Psi^{\mathrm{ave}}}\newcommand{\worst}{\Psi^{\mathrm{worst}}}\newcommand{\eps}{\varepsilon}\newcommand{\len}{\operatorname{len}}
+\title{The exponent in the stretch--length tradeoff\\ for geometric networks}
+\author{[Author name]}
+\date{Draft, 25 December 2026. Not for circulation.}
+\begin{document}\maketitle
+\begin{abstract}
+Aldous and Lando asked how the length of a planar road network must grow when every route may be at most $s$ times longer than the straight line, as $s\downarrow1$. We show that the minimal length per unit area is of order $(s-1)^{-3/4}$, both for random cities and for the worst configuration of cities of the same density. This proves that the exponent they asked for exists and equals $\frac34$ in both cases, when roads may meet at any point.
+\end{abstract}
+
+\section{Result}
+A \emph{network} on a finite set $Z$ of points (cities) in the plane is a connected finite union $N$ of line segments which contains $Z$. Roads may meet anywhere, not only at cities. The \emph{stretch} of $N$ is the maximum over $x\ne y$ in $Z$ of the length of the shortest route from $x$ to $y$ in $N$ divided by $|x-y|$. For $n$ cities in a square of area $n$ let $\psi_n(Z,s)$ be the infimum of $\len(N)/n$ over the networks on $Z$ with stretch at most $s$. Aldous and Lando \cite{AL} study
+\[\worst(s)=\lim_n\sup_Z\psi_n(Z,s),\qquad\ave(s)=\lim_n\mathbb E\,\psi_n(Z_n,s),\]
+where $Z_n$ consists of $n$ independent uniform points of the square, and prove that the limits exist and are finite for $s>1$. They ask whether there is an exponent $\alpha$ with $\Psi(s)\asymp(s-1)^{-\alpha}$ as $s\downarrow1$, and show that it would satisfy $\frac38\le\alpha\le\frac34$ for $\ave$ and $\frac38\le\alpha\le\frac54$ for $\worst$. The question is also on Aldous's list of open problems \cite{OP}.
+
+\begin{theorem}\label{main}
+There are constants $0<c<C$ such that for all sufficiently small $\eps>0$
+\[c\,\eps^{-3/4}\le\ave(1+\eps)\le\worst(1+\eps)\le C\,\eps^{-3/4}.\]
+\end{theorem}
+The inequality in the middle is clear. The bound $\ave(1+\eps)=O(\eps^{-3/4})$ is Corollary~6.5 of \cite{AL}; it also follows from the last inequality. The other two bounds are proved in Sections~\ref{lower} and~\ref{upper}.
+
+After rescaling, the proofs give the following statement for Euclidean Steiner spanners. T\'oth \cite[Section~7]{T} leaves the Steiner case for points in the unit cube, in every dimension, to future work; the corollary settles the plane.
+\begin{corollary}\label{cor}
+Let $w(n,\eps)$ be the maximum over all sets of $n$ points in the unit square of the infimum of the lengths of their Steiner $(1+\eps)$-spanners. For small $\eps$ and $n\ge16\eps^{-1/2}$ we have $w(n,\eps)\asymp\eps^{-3/4}\sqrt n$.
+\end{corollary}
+\begin{remark}
+Aldous and Lando speculate that $\alpha$ might not depend on the details of the model, including the choice between the networks above and \emph{graph networks}, whose edges join two cities and do not interact where they cross. For graph networks T\'oth \cite{T} proved that the worst case for $n$ points in the unit square is of order $\eps^{-3/2}\sqrt n$. So the worst-case exponent is $\frac32$ there, and in this respect the two models differ. Theorem~\ref{lowerthm} below also holds for graph networks, because it holds for all networks.
+\end{remark}
+
+\section{The lower bound for random cities}\label{lower}
+\begin{theorem}\label{lowerthm}
+Let $0<\eps\le\frac1{100}$, let $n\ge16\eps^{-1/2}$, and let $Z$ consist of $n$ independent uniform points of a square $S_0$ of area $n$. The expectation of the infimum of $\len(N)$ over the networks on $Z$ with stretch at most $1+\eps$ is at least $c\,(n-1)\,\eps^{-3/4}$, with an absolute constant $c>0$.
+\end{theorem}
+\begin{proof}
+Put $R=\eps^{-1/4}$, so that $R^2\sqrt\eps=1$. We consider pairs of cities at distance between $R$ and $2R$.
+
+\emph{Routes are narrow and straight.} Let $|x-y|=D\in[R,2R]$ and let $\gamma$ be a shortest route from $x$ to $y$, so $\len(\gamma)\le(1+\eps)D$. Every $z\in\gamma$ satisfies $|z-x|+|z-y|\le(1+\eps)D$. Hence $|z-x|\le3R$, and the distance of $z$ from the line $xy$ is at most
+\[\tfrac D2\sqrt{(1+\eps)^2-1}\le D\sqrt\eps\le2R\sqrt\eps .\]
+Let $\varphi\in[0,\frac\pi2]$ be the angle between $\gamma$ and the line $xy$ at a point of $\gamma$. Projecting to the line gives $\int_\gamma\cos\varphi\,d\ell\ge D$, so $\int_\gamma(1-\cos\varphi)\,d\ell\le\eps D$. Since $1-\cos\varphi=2\sin^2\frac\varphi2\ge2\varphi^2/\pi^2$, the part of $\gamma$ with $\varphi>\pi\sqrt\eps$ has length at most $D/2$. So the part $\gamma'$ with $\varphi\le\pi\sqrt\eps$ has length at least $D/2$.
+
+\emph{Good pairs.} Let $T(x,y)$ be the set of all $w$ with $|w-x|\le9R$ whose distance from the line $xy$ is at most $43R\sqrt\eps$. Its area is at most $18R\cdot86R\sqrt\eps=1548$. Call $\{x,y\}$ \emph{good} if $R\le|x-y|\le2R$ and $T(x,y)$ contains at most $K:=3098$ cities. Given $x$ and $y$, the expected number of other cities in $T(x,y)$ is at most $1548$. By Markov's inequality a pair with $R\le|x-y|\le2R$ is good with conditional probability at least $\frac12$. The side of $S_0$ is at least $4R$, so for every $x\in S_0$ a quarter of the annulus $R\le|y-x|\le2R$ lies in $S_0$. Its area is $\frac{3\pi}4R^2$. Therefore
+\[\mathbb E\,\#\{\text{good pairs}\}\ \ge\ \tfrac12\cdot\tfrac{n(n-1)}2\cdot\tfrac{3\pi R^2}{4n}\ \ge\ \tfrac12(n-1)R^2 .\]
+
+\emph{A piece of road serves few good pairs.} Let $N$ be a network with stretch at most $1+\eps$. Choose a shortest route for every good pair. Shortest routes are simple, and at all but finitely many points $z\in N$ the network has a direction $u$. Let $m(z)$ be the number of good pairs $\{x,y\}$ with $z\in\gamma'_{xy}$. Let $S$ be the rectangle with centre $z$, half-length $3R$ in the direction $u$ and half-width $12R\sqrt\eps$. If $\{x,y\}$ is counted by $m(z)$, then $x$ and $y$ lie in $S$: the distance of $x$ from the line through $z$ in the direction $u$ is at most $2R\sqrt\eps+3R\sin(\pi\sqrt\eps)\le12R\sqrt\eps$, and the same holds for $y$. Conversely $S\subset T(x,y)$. Indeed, for $w\in S$ the vector $w-x$ has component at most $6R$ along $u$ and at most $24R\sqrt\eps$ across $u$. So $|w-x|\le9R$, and the distance of $w$ from the line $xy$ is at most $6R\sin(\pi\sqrt\eps)+24R\sqrt\eps\le43R\sqrt\eps$. So if $m(z)>0$, then $S$ contains at most $K$ cities, and $m(z)\le K^2/2$.
+
+\emph{Conclusion.} Summing the lengths of the parts $\gamma'$ over the good pairs,
+\[\tfrac R2\,\#\{\text{good pairs}\}\le\int_Nm(z)\,d\ell(z)\le\tfrac{K^2}2\len(N).\]
+Take the infimum over $N$ and then expectations: $\mathbb E\inf\len(N)\ge(n-1)R^3/(2K^2)$, and $R^3=\eps^{-3/4}$.
+\end{proof}
+
+\section{The upper bound for all configurations}\label{upper}
+\begin{theorem}\label{upperthm}
+Let $0<\eps\le2^{-12}$. Every set $Z$ of $n$ points in a square $S_0$ of area $n$ has a network with stretch at most $1+512\,\eps$ and length at most $C\,n\,\eps^{-3/4}$, with an absolute constant $C$.
+\end{theorem}
+The upper bound in Theorem~\ref{main} follows on replacing $\eps$ by $\eps/512$. In the proof $C$ denotes absolute constants which may change from line to line.
+
+\subsection*{Construction}
+Let $\ell=\sqrt n$ be the side of $S_0$. For each $r\in\{\ell,\ell/2,\ell/4,\dots\}$ divide $S_0$ into half-open cells of side $r$. For a cell $Q$ of side $r$ let $Q^*$ be the square of side $7r$ with the same centre; it contains every point within distance $3r$ of $Q$. Let $m_Q=|Z\cap Q^*|$. The cell $Q$ is \emph{heavy} if $m_Q\ge\eps^{-1/2}$ and \emph{light} otherwise. If $Q'\subset Q$ has side $r/2$, then $Q'^*\subset Q^*$. So a cell that contains a heavy cell is heavy.
+
+Let $k=\lceil\eps^{-1/2}\rceil$ and $M=32$. For $0\le j<k$ use coordinates $(u,v)$ along and across the direction $\theta_j=j\pi/k$. Let $\Lambda_{r,j}$ be the set of all lines $v=\sqrt\eps\,r\,a$, $a\in\mathbb Z$. Then $\Lambda_{2r,j}\subset\Lambda_{r,j}$, and a line of $\Lambda_{r,j}$ not in $\Lambda_{2r,j}$ has both its neighbours in $\Lambda_{2r,j}$. From each point of a line of $\Lambda_{r,j}$ with $u\in\frac rM\mathbb Z$ draw the \emph{ramps}, the four segments to the points of the two neighbouring lines whose coordinate $u$ differs by $\frac rM$. Their slope with respect to $\theta_j$ is $\pm M\sqrt\eps$. The network consists of the following roads.
+\begin{enumerate}
+\item[(G)] For every heavy cell $Q$ of side $r$ and every $j$, the part in $Q^*$ of the lines of $\Lambda_{r,j}$ and of their ramps.
+\item[(F)] For every $x\in Z$ which lies in a heavy cell, let $r_x$ be the side of the smallest heavy cell containing it. (It exists, since for small $r$ the square $Q^*$ contains only one city.) For every $j$ draw two segments from $x$ to a line of $\Lambda_{r_x,j}$ nearest to $x$, to the points whose coordinate $u$ differs from that of $x$ by $\pm r_x/M$.
+\item[(D)] For $x\ne y$ in $Z$ let $r$ be the side with $r<|x-y|\le2r$; it exists because $|x-y|\le\sqrt2\,\ell$. If the cell of side $r$ containing $x$ or the one containing $y$ is light, draw the segment $xy$.
+\end{enumerate}
+
+\subsection*{Stretch}
+Let $x\ne y$, $D=|x-y|$, and let $r$ be as in (D). We may assume that the cells of side $r$ containing $x$ and $y$ are heavy. Then $r_x,r_y\le r$, and for every side $r'$ with $r_x\le r'\le r$ the cell of side $r'$ containing $x$ is heavy; similarly for $y$.
+
+Choose $j$ such that the line $xy$ makes an angle at most $\frac\pi{2k}\le\frac\pi2\sqrt\eps$ with $\theta_j$, and orient $u$ from $x$ to $y$. Let $U$ and $V$ be the differences of the coordinates of $y$ and $x$. Then $0.9\,r<U\le D$ and $|V|\le\frac\pi2\sqrt\eps\,D\le\pi\sqrt\eps\,r$.
+
+Start at $x$, going in the direction of increasing $u$. Take the road (F) to a line of $\Lambda_{r_x,j}$. When we are on a line of $\Lambda_{r',j}$ with $r'<r$: if it belongs to $\Lambda_{2r',j}$, do nothing; otherwise go along it to the next point with $u\in\frac{r'}M\mathbb Z$ and take a ramp to a line of $\Lambda_{2r',j}$. This changes $u$ by at most $2r'/M$ and $v$ by $\sqrt\eps\,r'$. We arrive at a line $L_x$ of $\Lambda_{r,j}$. In total $u$ has increased by at most $\frac{r_x}M+\sum_{r'=r_x}^{r/2}\frac{2r'}M\le\frac{2r}M$, and $v$ has changed by at most $\sqrt\eps\,r_x+\sum_{r'=r_x}^{r/2}\sqrt\eps\,r'\le\sqrt\eps\,r$. In the same way a path from $y$ with decreasing $u$ leads to a line $L_y$ of $\Lambda_{r,j}$.
+
+The distance between $L_x$ and $L_y$ is at most $(\pi+2)\sqrt\eps\,r<6\sqrt\eps\,r$, so there are at most $5$ steps between neighbouring lines from $L_x$ to $L_y$. Take the corresponding ramps one after the other. This increases $u$ by at most $\frac{6r}M$. Up to now the two paths together have used an amount at most $\frac{10r}M<0.9\,r<U$ of the coordinate $u$. So they can be joined along $L_y$, and we obtain a route from $x$ to $y$ on which $u$ is increasing.
+
+Every piece of this route has slope at most $M\sqrt\eps$ with respect to $\theta_j$. Hence its length is at most $U\sqrt{1+M^2\eps}\le(1+\tfrac12M^2\eps)D=(1+512\,\eps)D$.
+
+The roads used belong to the network. For $r'<r$ the roads of scale $r'$ on the path from $x$ are within distance $r'$ of $x$, because $u$ and $v$ have changed by at most $4r'/M$ and $2\sqrt\eps\,r'$. So they lie in $Q'^*$ for the heavy cell $Q'$ of side $r'$ containing $x$; the same holds for $y$. The roads of scale $r$ are at points whose coordinates $u$ lie between those of $x$ and $y$ and whose coordinates $v$ differ from that of $x$ by at most $(\pi+1)\sqrt\eps\,r$. Their distance from $x$ is less than $3r$, so they lie in $Q^*$ for the heavy cell $Q$ of side $r$ containing $x$.
+
+\subsection*{Length}
+\emph{Roads (G) and (D).} Let $Q$ be a heavy cell of side $r$. For fixed $j$ the square $Q^*$ meets at most $C\eps^{-1/2}$ lines of $\Lambda_{r,j}$, each in a segment of length at most $10r$, and the ramps have total length at most $C\eps^{-1/2}r$, since $M\sqrt\eps\le\frac12$. There are $k\le2\eps^{-1/2}$ directions, so the roads (G) for $Q$ have length at most $C\eps^{-1}r$. If $Q$ is light, the roads (D) drawn because of $Q$ join two cities in $Q^*$ and have length at most $2r$, so their total length is at most $2r\,m_Q^2$, and there are none if $m_Q\le1$. In both cases the length charged to $Q$ is at most
+\[C\,r\min(\eps^{-1},m_Q^2).\]
+Let $R=\eps^{-1/4}$. There are $n/r^2$ cells of side $r$. So the cells of side $r\ge R$ contribute at most
+\[\sum_{r\ge R}\frac n{r^2}\cdot\frac{Cr}\eps\le\frac{C\,n}{R\,\eps}=C\,n\,\eps^{-3/4}.\]
+Every city lies in $Q^*$ for at most $49$ cells $Q$ of side $r$, so $\sum_Qm_Q\le49n$. Since $\min(\eps^{-1},m^2)\le\eps^{-1/2}m$, the cells of side $r<R$ contribute at most
+\[\sum_{r<R}C\,r\,\eps^{-1/2}\cdot49\,n\le C\,R\,n\,\eps^{-1/2}=C\,n\,\eps^{-3/4}.\]
+
+\emph{Roads (F).} The roads (F) at $x$ have length at most $C\eps^{-1/2}r_x$. The cities with $r_x\le R$ contribute at most $C\eps^{-1/2}Rn=Cn\eps^{-3/4}$. If $r_x=r>R$, the cell of side $r/2$ containing $x$ is light, so it contains fewer than $\eps^{-1/2}$ cities. There are $4n/r^2$ such cells. So the cities with $r_x=r$ contribute at most $C\eps^{-1/2}r\cdot4n\eps^{-1/2}/r^2=Cn/(\eps r)$, and the sum over $r>R$ is at most $Cn/(\eps R)=Cn\eps^{-3/4}$.
+
+The three estimates prove Theorem~\ref{upperthm}. The network is connected if $n\ge2$ after deleting the components without cities, because any two cities are joined by a route. If the roads are required to stay in $S_0$, apply the nearest point projection of the plane onto $S_0$ to the network. It fixes the cities, maps segments to polygonal paths, and does not increase lengths. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+Scale the unit square by $\sqrt n$. Theorem~\ref{upperthm} holds for all $n$ and gives the upper bound. Theorem~\ref{lowerthm} gives sets for which every network with stretch at most $1+\eps$ has length at least $c(n-1)\eps^{-3/4}$ before scaling back.
+\end{proof}
+\begin{remark}
+The scale $\eps^{-1/4}$ in both proofs is the one at which an ellipse with foci at distance $R$ and excess $\eps R$ has area of order $1$. At this scale a straight road is needed for almost every pair, and beyond it roads can be shared.
+\end{remark}
+
+\section*{Computer checks}
+A program (\texttt{code/check\_construction.py}) builds the routes of Section~\ref{upper} for uniform, clustered, two-row, lattice and single-cluster configurations with up to $1600$ cities and $\eps$ between $2^{-4}$ and $2^{-13}$. For $37500$ pairs it checked that the route uses only roads of the network and that $u$ is monotone. The largest observed value of $(\text{stretch}-1)/\eps$ was $51.4$; the proof gives $512$. A second program (\texttt{code/check\_lower\_bound.py}) tested the geometric inclusions of Section~\ref{lower} on $200000$ random configurations and found no violation. These are tests and not part of the proofs.
+
+\section*{Disclosure}
+The results, proofs, program and text were produced by an AI system (Claude, Anthropic) at the author's request. Nothing here has been refereed or checked in a proof assistant. A literature search on 25 December 2026 (arXiv, Zenodo and general web searches) found no earlier determination of the exponent. [Author: state here what you checked yourself.]
+
+\begin{thebibliography}{9}
+\bibitem{AL} D.~Aldous, T.~Lando, \emph{The stretch--length tradeoff in geometric networks: average case and worst case study}, Math. Proc. Cambridge Philos. Soc. 159 (2015), 125--151, \href{https://arxiv.org/abs/1404.2653}{arXiv:1404.2653}.
+\bibitem{OP} D.~Aldous, \emph{Open problems: the stretch--length tradeoff in spatial networks}, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/stretch.html}.
+\bibitem{T} C.~D.~T\'oth, \emph{Minimum weight Euclidean $(1+\varepsilon)$-spanners}, European J. Combin. 118 (2024), 103927, \href{https://arxiv.org/abs/2206.14911}{arXiv:2206.14911}.
+\end{thebibliography}
+\end{document}

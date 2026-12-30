@@ -1,0 +1,93 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=22mm}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Sharp exponential worst-case expected LU growth of fixed-$p$ normal pivoting}
+\author{Sai Suhas Rangineeni}
+\date{28 December 2026 (reconstructed manuscript)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the fixed-parameter worst-case expected infinity-row-norm growth of the randomized $p$-normal pivot rule in the first two clauses of Spielman and Teng's Open Question 5. For every $0<p<2$ the supremum is already infinite in dimension two. For each fixed real $p\ge2$, the supremum is finite at every dimension and grows exponentially with the dimension, with constants depending on $p$. The lower construction uses a bidiagonal carrier family and a strictly amplifying renewal block; the upper bound follows from weighted cancellation in the active Schur $p$-energy. Exact elimination-path reconstruction, scaling and nonsingular probability normalization connect these estimates to the original $PA=LU$ source growth. Gaussian-smoothed joint dimension--noise behavior is not asserted.
+\end{abstract}
+\section{Source and main result}
+Given a nonsingular real $n\times n$ matrix $A$, choose the pivot row in every active column $v$ with probabilities $|v_i|^p/\sum_j|v_j|^p$, $p>0$. This is the source $p$-normal rule, with nonnegative magnitude weights for real $p$. Elimination produces $PA=LU$ with unit lower triangular $L$ and upper triangular $U$. The source growth is
+\[
+ \rho(A,P)=\frac{\|L\|_\infty\|U\|_\infty}{\|A\|_\infty},
+ \qquad \|M\|_\infty=\max_i\sum_j |M_{ij}|.
+\]
+Write $G_p(n)=\sup_{\det A\ne0}\mathbb E\rho(A,P)$.
+\begin{theorem}
+For $0<p<2$, $G_p(2)=\infty$. For each fixed $p\ge2$, there exist $c_p,C_p>0$ and $n_p$ such that
+\[
+ e^{c_p n}\le G_p(n)\le e^{C_p n}\qquad(n\ge n_p).
+\]
+An explicit uniform upper bound for every $n\ge1$ is
+$G_p(n)\le n(2n+n^2+n^3 2^{pn})$.
+\end{theorem}
+This addresses the deterministic worst-case expected growth and no-fixed-$p$ polynomial clauses of the source \cite[Open Question 5, p.53]{st}. It does not answer the third, Gaussian-smoothed clause. The qualitative polynomial impossibility is also prior in the related entry-growth setting \cite{su}; our stated quantitative distinction is the sharp fixed-parameter expected exponential order for the source row-norm product.
+\section{Unbounded dimension-two growth}
+Let $A_\epsilon=\left[\begin{smallmatrix}\epsilon&1\\1&0\end{smallmatrix}\right]$ for $0<\epsilon\le1$. Its determinant is $-1$. Pivoting first on $\epsilon$ occurs with probability $\epsilon^p/(1+\epsilon^p)\ge\epsilon^p/2$ and gives
+\[
+ L=\begin{pmatrix}1&0\\1/\epsilon&1\end{pmatrix},\qquad
+ U=\begin{pmatrix}\epsilon&1\\0&-1/\epsilon\end{pmatrix}.
+\]
+The input row norm is at most two and the growth at least $1/(2\epsilon^2)$. The other branch has nonnegative growth. Thus $\mathbb E\rho\ge\epsilon^{p-2}/4$, diverging for $p<2$.
+\section{Sparse carrier and renewal lower bound}
+Fix $u>0$, $z=e^{-u}$. In dimension $n$, take the first $n-1$ columns to be lower bidiagonal with diagonal $z$ and subdiagonal $1$, and the last column equal to $e_0$. This matrix is nonsingular by expansion along its last column; the remaining minor is triangular with diagonal $1$. Its row norm is at most two; for $n=1$ take $[1]$.
+
+In any current active block, order the single carrier row first, with current leading pivot coefficient $v$ and current last-column coefficient $y$. Fresh rows follow and have last-column value zero. Only the carrier and first fresh row have nonzero first-column entries, $v$ and $1$. Exact Schur elimination on the carrier leaves a fresh carrier with coefficient $z$ and last value $-y/v$; elimination on the fresh row leaves the old carrier with coefficient $-vz$ and last value $y$. All other pivot probabilities vanish. Write $|v|=e^{-u\ell}$ with lag $\ell\ge1$. Carrier selection has probability
+\[
+ q_\ell=\frac{e^{-pu\ell}}{1+e^{-pu\ell}},
+\]
+resets lag to one and multiplies $|y|$ by $e^{u\ell}$. Fresh selection increments the lag and leaves $|y|$ unchanged. The process starts at lag one and $|y|=1$. The expected terminal magnitude is exactly the finite recurrence
+\[
+ F(m+1,\ell)=q_\ell e^{u\ell}F(m,1)+(1-q_\ell)F(m,\ell+1),\quad F(0,\ell)=1.
+\]
+Fix $p>0$ and choose a large integer $N$ with $u=1/(pN)\le1$ and $(3/4)^N<u/2$. For $\ell\le N$ we have $q_\ell\ge1/4$. There is probability at least $1-(3/4)^N$ of a reset during the first $N$ moves from lag one. The first reset multiplies magnitude at least $e^u$ and leaves at least $m$ further moves when starting with $m+N$. Subsequent factors are at least one, so monotonicity in horizon gives
+\[
+ F(m+N,1)\ge W F(m,1),\qquad W=e^u(1-(3/4)^N)>1.
+\]
+Here $e^u\ge1+u$ and $(1+u)(1-u/2)\ge1$ for $u\le1$, with strict inequality from the choice of $N$. Thus $F(m,1)\ge W^{\lfloor m/N\rfloor}$. The terminal pivot is an actual diagonal of $U$; $\|U\|_\infty$ is at least its magnitude and $\|L\|_\infty\ge1$. Dividing by the input norm yields
+\[
+ G_p(n)\ge \tfrac12 W^{\lfloor(n-1)/N\rfloor}.
+\]
+This lower bound is a fixed-$p$ expected-growth statement, not a claim of high-probability exponential growth.
+\section{Actual pivot law and upper bound}
+Let $R,C$ be active rows and columns, $j\in C$ the next pivot column, and $E=\sum_{r\in R,k\in C}|A_{rk}|^p$. For $T=\sum_{i\in R}|A_{ij}|^p>0$ use $w_i=|A_{ij}|^p/T$. Nonzero pivots preserve nonsingularity of the smaller Schur submatrix. One way to see this is to extend any nonzero Schur-kernel vector to the old columns by choosing the omitted coordinate to cancel the old pivot row; the other row equations then vanish as well, a contradiction. Thus the finite pivot-path law has total mass one on nonsingular inputs and all positive-mass paths use nonzero pivots.
+ 
+For $p\ge2$ convexity gives $|x-y|^p\le2^{p-1}(|x|^p+|y|^p)$. The updated active entries after pivot $i$ are
+\[
+ A'_{rk}=A_{rk}-(A_{rj}/A_{ij})A_{ik}.
+\]
+The weighted multiplier cancellation
+\[
+ w_i\sum_{r\in R\setminus\{i\}}|A_{rj}/A_{ij}|^p\le1
+\]
+implies that the averaged Schur energy is at most $2^p E$. The averaged newly saved multiplier $p$-energy is at most $|R|$, and the averaged saved pivot-row energy is at most $E$. Iterate these exact conditional inequalities over the finite path.
+
+The row-indexed factor reconstruction is explicit: on each pivot $(i,j)$, save $A_{rj}/A_{ij}$ in the $j$-th multiplier column for all live rows, including the unit diagonal at $i$, set later multiplier columns zero on row $i$, save the live pivot row of $U$ at position $j$, and set later pivot rows zero in column $j$. Recursing on the Schur block gives $A_{rc}=\sum_{k\in C} L_{rk}U_{kc}$, which follows by splitting off the pivot-column product. Chronologically ordering rows by their pivots gives precisely $PA=LU$. The energy of final $L$ is its $n$ unit diagonals plus all saved multiplier energies; the energy of $U$ is exactly all saved pivot-row energies. These are identities for the actual reconstructed path factors.
+
+For $p\ge2$, $|x|^2\le1+|x|^p$ implies $|xy|\le1+|x|^p+|y|^p$. Expanding the product of two largest row sums gives
+\[
+ \|L\|_\infty\|U\|_\infty\le n\bigl(n+E(L)+E(U)\bigr).
+\]
+Positive uniform input scaling leaves pivot weights and multipliers invariant and scales $U$ exactly as $A$. Hence normalize $\|A\|_\infty=1$ and $E(A)\le n^2$. The recursive energy bound is
+\[
+ \mathbb E\rho\le n\bigl(2n+n^2+n^3 (2^p)^n\bigr).
+\]
+Together with the lower bound this proves the exponential order. The constant base and sharp prefactor are not determined.
+\section{Priority and verification}
+The primary question is Spielman--Teng's survey \cite{st}, Section 1.3.3 and Open Question 5. Shah--Urschel \cite{su}, Theorem 5.2, study entry growth and obtain near-exponential high-probability growth for randomized partial pivoting. The carrier mechanism is closely related and credited; the fixed-parameter expected-order amplification and actual row-norm upper bound are the stated quantitative distinction. Literature screening is provisional, not independent proof of priority.
+
+The reconstructed Lean tree checks the two-dimensional exact LU branches, sparse Schur formulas and renewal amplification, actual finite-law weighted energy recurrence, general $PA=LU$ reconstruction and triangularity, accumulated-factor energy identities, exact normalization under scaling, nonsingular path-law mass, and the terminal-pivot connection. Current verification receipts distinguish the historical source files and newly reconstructed modules and identify the checked final endpoints. This is a historical proof recovery and refinement, not an additional numbered source question.
+
+\medskip\noindent\textbf{AI disclosure.} OpenAI assistance was used for mathematical derivation, formalization, verification, literature screening, drafting and artifact recovery. Independent review remains necessary. No external submission is claimed.
+\begin{thebibliography}{9}
+\bibitem{st} D. A. Spielman and S.-H. Teng. \emph{Smoothed Analysis of Algorithms and Heuristics}. \url{https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf}.
+\bibitem{su} Shah and Urschel. \emph{Entry Growth in Gaussian Elimination}. arXiv:2608.19189 (2026). \url{https://arxiv.org/abs/2608.19189}.
+\end{thebibliography}
+\end{document}

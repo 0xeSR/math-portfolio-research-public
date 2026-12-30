@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Hess}{Hess}\DeclareMathOperator{\Imm}{Im}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{One coupling law that synchronizes every network:\\ circles, rotation groups, unitary groups,\\ and a barrier in dimension four}
+\author{[Author name]\\ \small [School]}
+\date{Draft of December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Identical oscillators coupled through a connected network can get stuck in patterns that are stable but not
+synchronized. Ring networks do this for the Kuramoto model, and the same happens for networks of rotations.
+We ask when a single pairwise coupling law excludes such patterns on \emph{every} finite connected network with
+positive weights. (1) On the circle we give a complete answer: a continuous even potential $\varphi$ has this property if and
+only if it is strictly concave between $0$ and a full turn. In particular a universal coupling must have a kink at zero, and no
+smooth coupling is universal. (2) The same concave laws, applied to the eigenangles of $x^*y$, are universal on the unitary
+groups $U(n)$, the rotation groups $SO(n)$, and the real and complex Grassmannians. For example, ``turn towards each neighbour with speed
+$1-\theta/\pi$, where $\theta$ is the relative rotation angle'' has no stable state on $SO(3)$ except consensus, for every
+connected network; the proof for $SO(3)$ takes one page and uses no calculus. Equivalently, noiseless rotation averaging with the loss $\theta^p$, $0<p<1$, has no spurious local minima
+on any connected graph. (3) Every closed Riemannian manifold of dimension at most three has a universal coupling that depends only on the
+distance. Three is sharp: on the flat torus $\T^n$ with $n\ge4$ there is none. On $\T^4$, one explicit network with $81$ nodes
+defeats every power law $d^{\,p}$, $p>0$. (4) On the circle with unequal natural frequencies, a universal coupling has an exact locking threshold given by cuts of
+the network. The circle classification and the theorem on rotations in space are verified in Lean~4.
+\end{abstract}
+
+\section{The question}
+
+Let $M$ be a space of phases (a circle, a sphere, a rotation group). Let $G=(V,E)$ be a finite connected graph with weights
+$w_{ij}>0$, and let $U:M\times M\to\R$ be a continuous symmetric function with $U(x,x)=0$. The network moves downhill in the energy
+\begin{equation}\label{energy}
+ \mathcal E(x)=\sum_{\{i,j\}\in E}w_{ij}\,U(x_i,x_j),\qquad x\in M^V .
+\end{equation}
+\emph{Consensus} means that all $x_i$ are equal. We call $U$ \emph{universal} on $M$ if, for every finite connected graph and all positive weights,
+every local minimum of $\mathcal E$ is a consensus state. So for a universal $U$ the network has no stable pattern other than synchrony, whatever the
+network is.
+
+The Kuramoto potential $U=1-\cos(x-y)$ is not universal on the circle: a ring of five or more oscillators has stable twisted states
+\cite{WSG}. Much recent work asks how dense a network must be to exclude such states for this fixed coupling
+\cite{TSS,LXB,kassabov,crit}. For rotations in every dimension with the standard coupling and exact measurements the critical density is the same number $0.6929\dots$ (O'Keeffe \cite{OK}). We fix no density and ask instead for the coupling. Sarlette and Sepulchre \cite{SS09} and Mallada and Tang
+\cite{MT} designed couplings on the circle that work for all graphs up to a given size; Tron, Afsari and Vidal \cite{TAV} did the same on
+$SO(3)$, with a smooth reshaping function whose parameter must be ``sufficiently large'', depending on the diameter of the graph. On $SO(3)$ there are also laws that work for all connected graphs but use the attitude of each agent relative to a common world frame \cite{WZ}. The laws in this note use only relative rotations. Markdahl, Thunberg and Gon\c{c}alves \cite{MTG}
+proved that the standard coupling is already universal on the spheres $S^n$, $n\ge2$. On the other hand, Markdahl \cite{M21} proved that
+for squared geodesic or chordal distance, any closed manifold that is not simply connected has stable non-consensus states on long rings. This covers the circle, $SO(n)$
+and $U(n)$. We show that the obstruction disappears once the potential is allowed a kink at zero, and we determine how far this goes.
+
+\medskip\noindent\textbf{Conventions.} ``Kink'' means that the slope of the potential at distance $0^+$ is positive, possibly infinite. The results below are about local minima of
+$\mathcal E$, that is, about which states can be stable. We do not analyse rates of convergence.
+
+\section{The circle: a complete answer}
+
+Measure phases in full turns, so the circle is $\R/\Z$, and let $U(x,y)=\varphi(x-y)$ with $\varphi:\R\to\R$ continuous, even and $1$-periodic.
+
+\begin{theorem}\label{circle}
+$\varphi$ is universal on the circle if and only if $\varphi$ is strictly concave on $(0,1)$. Moreover, if $\varphi$ is not strictly
+concave on $(0,1)$, then some ring $C_n$ with all weights equal to $1$ has a local minimum that is not consensus.
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency.} Let $\theta$ be a local minimum that is not consensus. Pick a node $b$ and let $S$ be the set of nodes with the same
+phase as $b$. Then $S\ne V$. Move all of $S$ by $\pm\varepsilon$. Edges inside $S$ or outside $S$ do not change. An edge between $S$ and its complement has phase
+difference $u\in(0,1)$ modulo $1$, and strict concavity gives $\varphi(u+\varepsilon)+\varphi(u-\varepsilon)<2\varphi(u)$ for small
+$\varepsilon>0$. There is at least one such edge because $G$ is connected. So the two moved states have average energy below $\mathcal E(\theta)$, a contradiction.
+
+\emph{Necessity.} Suppose $\varphi$ is not strictly concave on $(0,1)$. Then one of the following holds.
+(a) $\varphi$ is affine on some interval $[a,b]\subset(0,1)$ with $a<b$. (b) There are $[a,b]\subset(0,1)$ and $c\in\R$ such that $u(x)=\varphi(x)-cx$ has a minimum over $[a,b]$ at an interior point $x_0$, and
+$u(x_0)<\min(u(a),u(b))$. (If $\varphi$ is concave but not strictly, (a) holds; if it is not concave, some chord lies above
+the graph at a point, and tilting by the slope of that chord gives (b).)
+
+In case (a) choose a rational $q/n\in(a,b)$ with $n\ge3$ and let $\theta_i=iq/n$ on $C_n$. For all nearby states the $n$ consecutive differences
+stay in $(a,b)$ and still sum to $q$, so the energy is constant near this state. It is a local minimum and not consensus.
+
+In case (b) choose, by Dirichlet's theorem, $n\ge3$ arbitrarily large and $q$ with $|nx_0-q|\le1/n$. Minimize $\sum_i\varphi(x_i)$ over the compact set
+$\{x\in[a,b]^n:\sum x_i=q\}$. On this set $\sum\varphi(x_i)=\sum u(x_i)+cq$. The point with $n-1$ coordinates $x_0$ and one coordinate $q-(n-1)x_0=x_0+O(1/n)$ has
+$\sum u=n\,u(x_0)+o(1)$. Any point with a coordinate equal to $a$ or $b$ has $\sum u\ge n\,u(x_0)+\delta$, where
+$\delta=\min(u(a),u(b))-u(x_0)>0$. So for large $n$ the minimizer lies in $(a,b)^n$. Let $\theta$ be the partial sums of its coordinates. Nearby states of the ring have
+consecutive differences in $(a,b)$ with the same sum $q$, so $\theta$ is a local minimum. It is not consensus because $a>0$ and $b<1$.
+\end{proof}
+
+\begin{corollary}
+If $\varphi$ is universal on the circle, then the one-sided slope $\kappa=\varphi'(0^+)$ lies in $(0,\infty]$. So the coupling force $-\varphi'$ jumps at zero phase difference, and no
+potential that is differentiable at $0$ is universal.
+\end{corollary}
+
+Theorem~\ref{circle} is checked in Lean~4 with Mathlib, in exactly this generality, with no additional axioms (Section~\ref{checks}).
+
+\begin{theorem}[Unequal frequencies]\label{freq}
+Let $\varphi$ be strictly concave on $(0,1)$, let $\omega\in\R^V$ with $\sum_i\omega_i=0$, and consider
+$\mathcal E_\omega(\theta)=\mathcal E(\theta)-\sum_i\omega_i\theta_i$ on $\R^V$. Its local minima are the stable phase-locked states of the network with natural
+frequencies $\omega$. Every local minimum is consensus (equal phases modulo $1$). Consensus is a local minimum if and only if
+\begin{equation}\label{cut}
+ \Bigl|\sum_{i\in S}\omega_i\Bigr|<\kappa\sum_{i\in S,\,j\notin S}w_{ij}\qquad\text{for every } \emptyset\ne S\subsetneq V .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first claim is the sufficiency proof above: the linear term cancels in $\mathcal E_\omega(+)+\mathcal E_\omega(-)$. Write $\omega(S)$ and $w(\partial S)$ for the two sums in
+\eqref{cut}. Assume \eqref{cut}. There are finitely many $S$, so \eqref{cut} still holds for some $\kappa'<\kappa$, and $\varphi(u)-\varphi(0)\ge\kappa'|u|$ for
+small $u$. For small $h\in\R^V$, writing $S_s=\{i:h_i>s\}$,
+\[
+ \mathcal E_\omega(h)-\mathcal E_\omega(0)\ \ge\ \kappa'\!\!\sum_{\{i,j\}\in E}\!w_{ij}|h_i-h_j|-\sum_i\omega_ih_i
+ =\int_{\min h}^{\max h}\bigl(\kappa'w(\partial S_s)-\omega(S_s)\bigr)\,ds\ \ge0 .
+\]
+Conversely, if $\kappa<\infty$ and $|\omega(S)|\ge\kappa w(\partial S)$, move $S$ by $\varepsilon$ in the direction of the sign of $\omega(S)$. Strict concavity gives
+$\varphi(\varepsilon)-\varphi(0)<\kappa\varepsilon$, so the energy changes by less than $\varepsilon(\kappa w(\partial S)-|\omega(S)|)\le0$.
+\end{proof}
+So if all weights are multiplied by $K$, there is one exact threshold
+$K_c=\max_S|\omega(S)|/(\kappa\,w(\partial S))$. Above it, perfect synchrony is the only stable locked state, even though the frequencies differ. At or below it there is no stable locked state.
+
+\section{Rotations in space: a proof without calculus}
+
+We start with $SO(3)$, where there is a short proof. For nonzero vectors let $\angle(x,y)\in[0,\pi]$ be the angle between them, and for lines through the origin let $\angle(\ell,\ell')\in[0,\frac\pi2]$ be the
+angle between them. The proof uses one identity.
+
+\begin{lemma}[Mean angle]\label{crofton}
+Let $T$ be an invertible $m\times m$ matrix and $x,y\in\R^m$ nonzero. If $k$ is a uniformly random element of $O(m)$, then $\E\,\angle(Tkx,Tky)=\angle(x,y)$.
+\end{lemma}
+\begin{proof}
+If $v$ is a uniformly random unit vector, then $\ip vx$ and $\ip vy$ have opposite signs with probability $\angle(x,y)/\pi$ (project $v$ to the plane of $x$ and $y$). Let $v$ be such a vector, independent of $k$. Then
+$\E\,\angle(Tkx,Tky)/\pi$ is the probability that $\ip v{Tkx}=\ip{k^\top T^\top v}x$ and $\ip v{Tky}=\ip{k^\top T^\top v}y$ have opposite signs. For each fixed $v$ the direction of $k^\top T^\top v$ is uniformly random. So this
+probability is again $\angle(x,y)/\pi$.
+\end{proof}
+
+\begin{theorem}\label{lines}
+Let $m\ge2$, and let $\varphi:[0,\frac\pi2]\to\R$ be continuous, nondecreasing and strictly concave. Then $U(\ell,\ell')=\varphi(\angle(\ell,\ell'))$ is universal on the space of lines in $\R^m$. In particular, every
+continuous, nondecreasing, strictly concave function of the relative rotation angle $\theta\in[0,\pi]$ is universal on $SO(3)$.
+\end{theorem}
+\begin{proof}
+Let $\ell=(\ell_i)$ be a local minimum that is not consensus. Let $T=\operatorname{diag}(1+\varepsilon,1,\dots,1)$ with $\varepsilon>0$ small, and $k\in O(m)$. The matrix $k^{-1}Tk$ is as close to the identity as $T$ is, so the state $k^{-1}Tk\ell$ is close to $\ell$, for all $k$. Angles do not
+change under $k^{-1}$, so
+\[ \mathcal E(\ell)\le\mathcal E(k^{-1}Tk\ell)=\mathcal E(Tk\ell)\qquad\text{for all }k\in O(m). \]
+Average over $k$. Consider an edge whose lines make an angle $\alpha\in(0,\frac\pi2]$, and choose vectors $x,y$ on them with $\angle(x,y)=\alpha$. The lines through $Tkx$ and $Tky$ make an angle $\beta_k\le\angle(Tkx,Tky)$, so Jensen's inequality and Lemma~\ref{crofton} give
+$\E\,\varphi(\beta_k)\le\varphi(\E\beta_k)\le\varphi(\alpha)$. The first inequality is strict, because $\varphi$ is strictly concave and $\beta_k$ depends continuously on $k$ and is not constant: it is $\alpha$ if $\alpha=\frac\pi2$ and $kx,ky$ are the first two axes, and it is smaller than $\alpha$ if the first axis bisects $kx$ and $ky$. (If
+$\alpha<\frac\pi2$, it is larger than $\alpha$ if the second axis bisects them, with the first axis in their plane.) Edges with $\alpha=0$ keep $\alpha=0$. Since $G$ is connected, some edge has $\alpha>0$, so $\E\,\mathcal E(Tk\ell)<\mathcal E(\ell)$, a contradiction.
+
+A unit quaternion $q$ and its negative define the same rotation. So $SO(3)$ is the space of lines in $\R^4$, and the relative rotation angle is twice the angle between the lines.
+\end{proof}
+For $m=2$ this is again the sufficiency part of Theorem~\ref{circle}. The same idea, with a random direction of motion in place of the exact average, works for all unitary groups. We turn to this now.
+
+\section{Rotation groups, unitary groups, Grassmannians}
+
+In this section angles are in radians. Let
+\begin{equation}\label{phi}
+\varphi:[0,2\pi]\to\R\ \text{ be continuous and strictly concave},\quad \varphi(0)=0,\quad \varphi(2\pi-\theta)=\varphi(\theta),
+\end{equation}
+and assume $\varphi$ is $C^2$ with $\varphi''<0$ on $(0,2\pi)\setminus\{\pi\}$. (A concave corner at $\pi$ is allowed.) Examples are $\varphi=\theta(2\pi-\theta)/(2\pi)$, and $\varphi=\theta^p$ on $[0,\pi]$ with
+$0<p<1$, extended by symmetry. For $x,y\in U(n)$ let $e^{i\theta_1},\dots,e^{i\theta_n}$ be the eigenvalues of $x^*y$, with $\theta_j\in[0,2\pi)$, and define
+\begin{equation}\label{U}
+ U_\varphi(x,y)=\sum_{j=1}^n\varphi(\theta_j).
+\end{equation}
+This is continuous, symmetric, invariant under left and right multiplication, and zero only for $x=y$. On $SO(3)$ it equals $2\varphi(\theta)$, where $\theta\in[0,\pi]$ is the relative rotation angle. We embed the Grassmannian
+$\mathrm{Gr}_k(\C^n)$ in $U(n)$ by sending a subspace with orthogonal projection $P$ to $x=2P-I$. Then the $\theta_j$ are $\pm2\alpha$ for the principal angles $\alpha$, together with zeros.
+
+\begin{theorem}\label{groups}
+For every $n$, $U_\varphi$ is universal on $U(n)$, on $SO(n)$, and on the Grassmannians $\mathrm{Gr}_k(\C^n)$ and $\mathrm{Gr}_k(\R^n)$ (including the real and complex projective spaces).
+Conversely, if $\varphi\in C^2(0,2\pi)$ is even about $\pi$ and is not strictly concave, then $U_\varphi$ is not universal on $U(n)$.
+\end{theorem}
+
+The proof uses random directions. For $A\in M_n(\C)$ consider on $U(n)$ the differential equation
+\begin{equation}\label{flow}
+ \dot x=\tfrac12\,(A-xA^*x).
+\end{equation}
+
+\begin{lemma}\label{rank}
+The flow \eqref{flow} preserves $U(n)$. It preserves $SO(n)$ if $A$ is real, and it preserves $\{x=x^*\}$ if $A=A^*$. For two solutions $x,y$ driven by the same $A$, the dimension of the eigenspace of $x^*y$ for the eigenvalue $1$ does not change.
+\end{lemma}
+\begin{proof}
+If $x^*x=I$ then $2\frac{d}{dt}(x^*x)=(A^*-x^*Ax^*)x+x^*(A-xA^*x)=0$. The next two claims are clear (for $SO(n)$ by connectedness). The eigenspace is $\ker(x-y)$, and $z=x-y$ satisfies the linear equation
+$\dot z=-\frac12(xA^*x-yA^*y)=-\frac12z(A^*x)-\frac12(yA^*)z$, so $z(t)=L(t)z(0)R(t)$ with $L,R$ invertible.
+\end{proof}
+The last claim is the reason for using \eqref{flow}. The potential has kinks where an eigenvalue of $x^*y$ equals $1$, and moving along \eqref{flow} never touches them.
+
+Choose $A$ at random with mean zero and Gaussian entries as follows. For $U(n)$: independent standard complex entries. For $SO(n)$: independent standard real entries. For
+$\mathrm{Gr}_k(\C^n)$: Hermitian with $\E A_{pq}A_{rs}=\delta_{ps}\delta_{qr}$. For $\mathrm{Gr}_k(\R^n)$: real symmetric with $\E A_{pq}A_{rs}=\frac12(\delta_{pr}\delta_{qs}+\delta_{ps}\delta_{qr})$.
+
+\begin{lemma}\label{average}
+Let $x\ne y$ be in one of these spaces (in the same component), let $\theta_1,\dots,\theta_n$ be the eigenangles of $x^*y$, and suppose the $\theta_j$ that are not $0$ are distinct. Let $x(t),y(t)$ solve \eqref{flow} from $x,y$ with the same $A$, and let
+$\theta_j(t)$ be the corresponding angles. For $\theta_j\ne0$,
+\begin{equation}\label{moments}
+ \E\,\dot\theta_j(0)^2=1-\cos\theta_j,\qquad
+ \E\,\ddot\theta_j(0)=\sum_{k\ne j}c_{jk}\,\frac{2\sin(\theta_j/2)\sin(\theta_k/2)}{\sin((\theta_j-\theta_k)/2)},
+\end{equation}
+with symmetric constants $c_{jk}\ge0$: $c_{jk}=1$ for $U(n)$ and $\mathrm{Gr}_k(\C^n)$; $c_{jk}=1$ for $SO(n)$ and $\frac12$ for $\mathrm{Gr}_k(\R^n)$, except that $c_{jk}=0$ in these two real cases when $\theta_j+\theta_k=2\pi$.
+\end{lemma}
+\begin{proof}
+Write $\dot x=x\xi$, $\dot y=y\eta$ with $\xi,\eta$ skew-Hermitian, and work in an orthonormal eigenbasis $v_1,\dots,v_n$ of $g=x^*y$, with $\lambda_j=e^{i\theta_j}$. With $a=x^*A$ we have
+$\xi_{jk}=\frac12(a_{jk}-\bar a_{kj})$ and $\eta_{jk}=\frac12(\bar\lambda_ja_{jk}-\lambda_k\bar a_{kj})$.
+
+\emph{Second-order perturbation.} Along geodesics $xe^{t\xi},ye^{t\eta}$ the matrix $x^*y$ becomes $e^{-t\xi}ge^{t\eta}$, which is similar to
+$g\exp(itH+it^2K+O(t^3))$ with $iH=\eta-\xi$ and $iK=-\frac12[\eta,\xi]$. Standard perturbation theory for the eigenvalues of $ge^{itH}$ gives
+$\dot\theta_j=H_{jj}$ and
+\begin{equation}\label{pert}
+ \ddot\theta_j=\sum_{k\ne j}\Bigl(|H_{jk}|^2\cot\tfrac{\theta_j-\theta_k}2-2\Imm(\xi_{jk}\bar\eta_{jk})\Bigr),
+\end{equation}
+where the last term is $2K_{jj}$. The solutions of \eqref{flow} are not geodesics, but their acceleration does not matter on average: $\ddot x=-\frac12(\dot xA^*x+xA^*\dot x)$, and in the four cases
+$\E\,x^*\ddot x$ equals $-\frac n2I$, $-\frac{n-1}2I$, $-\frac12(nI-\tr(x)x)$ and $-\frac14(nI-\tr(x)x)$. These are Hermitian, so the average tangential acceleration is zero, and \eqref{pert} holds on average for \eqref{flow}.
+
+\emph{Second moments.} On $SO(n)$ and on the Grassmannians the eigenvalue $-1$ of $g$ has even multiplicity, so it does not occur here. For $j\neq k$ with $\theta_j\ne0$ one finds $\E|a_{jk}|^2=\E|a_{kj}|^2=v$ and $\E a_{jk}a_{kj}=\rho_{jk}$, where $v=1,\rho=0$ for $U(n)$ and $\mathrm{Gr}_k(\C^n)$; $v=1$ for $SO(n)$ and $v=\frac12$ for $\mathrm{Gr}_k(\R^n)$, with
+$\rho_{jk}=v$ if $\lambda_k=\bar\lambda_j$ and $\rho_{jk}=0$ otherwise; and $\E|a_{jj}|^2=1$, $\E a_{jj}^2=0$. In the real cases this uses that $\bar v_j$ is an eigenvector for $\bar\lambda_j$. In the
+Grassmannian cases it uses that $g=xy$ with $x=x^*$, so $xv_j$ is an eigenvector for $\bar\lambda_j$ and $v_j^*xv_j=0$ when $\lambda_j\ne\pm1$.
+
+If $\rho_{jk}=v$, then $\bar a_{kj}=a_{jk}$ almost surely. So $\xi_{jk}=0$, and $\eta_{jk}=\frac12(\bar\lambda_j-\lambda_k)a_{jk}=0$, and the pair contributes nothing. If $\rho_{jk}=0$, then
+$\E|H_{jk}|^2=v\bigl(1-\tfrac12(\cos\theta_j+\cos\theta_k)\bigr)$ and $2\E\Imm(\xi_{jk}\bar\eta_{jk})=\frac v2(\sin\theta_j-\sin\theta_k)$. With $\alpha=\theta_j/2$, $\beta=\theta_k/2$ the pair
+contributes $v/\sin(\alpha-\beta)$ times
+\[
+ (1-\cos(\alpha+\beta)\cos(\alpha-\beta))\cos(\alpha-\beta)-\cos(\alpha+\beta)\sin^2(\alpha-\beta)=\cos(\alpha-\beta)-\cos(\alpha+\beta)=2\sin\alpha\sin\beta .
+\]
+Finally $H_{jj}=\Imm((\bar\lambda_j-1)a_{jj})$, so $\E H_{jj}^2=\frac12|\lambda_j-1|^2=1-\cos\theta_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{groups}]
+Let $x\in M^V$ be a local minimum of $\mathcal E$ that is not consensus. Let every node follow \eqref{flow} with the same random $A$. This stays in $M^V$. By Lemma~\ref{rank}, for every edge the eigenvalue $1$
+of $x_i^*x_j$ keeps its multiplicity and contributes $\varphi(0)=0$ for all $t$. The other angles stay in $(0,2\pi)$, where $\varphi$ is $C^2$. (If some angle equals $\pi$ and $\varphi$ has a corner there, replace $\varphi$ near $\pi$ by $\varphi(\pi)-C(\theta-\pi)^2$ with $C>0$. This is $\ge\varphi$ near $\pi$ with
+equality at $\pi$, so the modified energy still has a local minimum at $t=0$.) So $t\mapsto\mathcal E(x(t))$ is $C^2$ with a local minimum at $t=0$, for every $A$, and hence
+$\E\,\frac{d^2}{dt^2}\mathcal E(x(t))|_{t=0}\ge0$. On the other hand, by Lemma~\ref{average} each edge contributes $w_{ij}$ times
+\begin{equation}\label{final}
+ \sum_{\theta_j\ne0}\varphi''(\theta_j)(1-\cos\theta_j)+\sum_{j<k}c_{jk}\bigl(\varphi'(\theta_j)-\varphi'(\theta_k)\bigr)\frac{2\sin(\theta_j/2)\sin(\theta_k/2)}{\sin((\theta_j-\theta_k)/2)} ,
+\end{equation}
+where pairs containing an angle $0$ contribute $0$. The first sum is negative as soon as $x_i\ne x_j$. In the second sum all sines of half-angles are nonnegative, and $\varphi'(\theta_j)-\varphi'(\theta_k)$ and
+$\sin((\theta_j-\theta_k)/2)$ have opposite signs because $\varphi'$ is decreasing. So \eqref{final} is negative. If nonzero angles are repeated, approximate $(x_i,x_j)$ by pairs with the same multiplicity of the eigenvalue $1$ and
+distinct other angles. The sum of a $C^2$ function over the other eigenangles is a $C^2$ function on this set of pairs, so the averaged second derivative is continuous there and
+is still at most $\sum\varphi''(\theta_j)(1-\cos\theta_j)<0$. Since $G$ is connected and $x$ is not consensus, some edge has $x_i\ne x_j$. This is a contradiction.
+
+\emph{Converse.} If $\varphi\in C^2(0,2\pi)$ is not strictly concave, there is an interval $J\subset(0,2\pi)$ on which $\varphi$ is convex. Choose $2\pi q/N$ in the interior of $J$ with $N\ge3$, and on the ring $C_N$ let
+$x_m=e^{2\pi iqm/N}I$. For nearby states all $nN$ eigenangles of the matrices $x_m^*x_{m+1}$ lie in $J$. Their sum is a multiple of $2\pi$, because the product of the determinants is $1$, so by continuity it stays $2\pi qn$.
+By convexity the energy is smallest when all angles equal $2\pi q/N$. So this state is a local minimum, and it is not consensus.
+\end{proof}
+
+\begin{corollary}[Rotation averaging without noise]\label{averaging}
+Let $G$ be any connected graph, let $\hat x_i\in SO(n)$ be unknown rotations, and suppose the exact relative rotations $r_{ij}=\hat x_i\hat x_j^{\top}$ are given on the edges. Then every local minimum of
+$\sum w_{ij}\sum_k\varphi(\theta_k(x_i^\top r_{ij}x_j))$ is the true solution up to one common rotation, $x_i=\hat x_iy$. For $n=3$ this also holds, by Theorem~\ref{lines}, for every continuous, nondecreasing, strictly concave loss in the geodesic angle $\theta$. For example it holds for the loss $\theta^p$ with
+$0<p<1$. It fails for $\theta^p$ with $p\geq 1$.
+\end{corollary}
+\begin{proof}
+Put $y_i=\hat x_i^\top x_i$. Then $x_i^\top r_{ij}x_j=y_i^\top y_j$, and Theorem~\ref{groups} applies to $y$. For $p\ge1$ take the ring $C_N$, $N\geq 3$, with $\hat x_i=I$ and let $x_m$ be the rotation by $2\pi m/N$ about a fixed axis. In a neighbourhood the
+closed geodesic polygon through the $x_m$ stays non-contractible in $SO(3)$, so its length $\sum_m\theta_m$ is at least $2\pi$, the length of the shortest non-contractible loop. Since $\theta^p$ is
+increasing and convex, $\sum\theta_m^p\ge N(2\pi/N)^p$. So this state is a local minimum.
+\end{proof}
+Wilson, Snavely and Bindel \cite{WSB,WB} studied why rotation averaging is hard. McRae and Boumal \cite{MB} proved that for the usual quadratic loss, spurious minima disappear on every connected graph if the unknowns are relaxed to a larger Stiefel
+manifold. Corollary~\ref{averaging} says that no relaxation is needed in the noiseless case if the loss is strictly concave. We make no claim about noisy data.
+
+\section{Couplings that depend only on distance: dimension three is the limit}
+
+\begin{theorem}\label{dim3}
+Let $M$ be a closed connected Riemannian manifold of dimension $n\le3$ with distance $d$. There is a continuous, increasing, strictly concave function $\varphi$ on $[0,\operatorname{diam}M]$ with $\varphi(0)=0$ such that
+$U=\varphi(d)$ is universal on $M$.
+\end{theorem}
+\begin{proof}
+Embed $M$ isometrically in some $\R^Q$ (Nash). Let $\omega\in\R^Q$ be a Gaussian vector with independent coordinates of variance $\lambda^2$. For given $\omega$ consider the two vector fields $\delta=\nabla\psi$ on $M$, with $\psi(x)=\cos\ip\omega x$ and
+$\psi(x)=\sin\ip\omega x$. Below, $\E$ means the average over $\omega$ of the sum over these two fields. Equivalently, use the complex field
+$\delta(x)=ie^{i\ip\omega x}\omega^{\top}$, where $\omega^\top$ is the projection of $\omega$ to $T_xM$, and squared moduli.
+
+For $x\ne y$ let $\gamma$ be a minimizing unit speed geodesic from $x$ to $y$ of length $r$. Let $a=\delta(x)$ and $b=\delta(y)$, and compare them by parallel transport along $\gamma$; write $\parallel$ and $\perp$ for the components along and orthogonal to $\gamma$. Move $x$ and $y$ along the geodesics with
+initial velocities $a,b$, and move $\gamma(s)$ along the geodesic with initial velocity $V(s)$, the linear interpolation of $a$ and $b$ in a parallel frame. The curves obtained have length $L(t)\ge d(x(t),y(t))$ with equality at $t=0$. The first and second variation formulas give
+\begin{equation}\label{var}
+ L'(0)=b_\parallel-a_\parallel,\qquad L''(0)\le\frac{|b_\perp-a_\perp|^2}r+C_0r(|a|^2+|b|^2),
+\end{equation}
+where $C_0$ bounds the absolute sectional curvature. Let $P=\E(b_\parallel-a_\parallel)^2$ and $R=\E\bigl[|b_\perp-a_\perp|^2+C_0r^2(|a|^2+|b|^2)\bigr]$. These depend on $\gamma$.
+
+\emph{Claim 1: $P>0$.} With $u=\dot\gamma(0)$, $v=\dot\gamma(r)$ viewed as vectors in $\R^Q$, $P=\E|\ip\omega ve^{i\ip\omega{y-x}}-\ip\omega u|^2$. If $P=0$, then $\ip\omega ve^{i\ip\omega{y-x}}=\ip\omega u$ for all $\omega$. Letting $\omega\to0$ along rays gives $u=v$.
+Then $e^{i\ip\omega{y-x}}=1$ for all $\omega$ with $\ip\omega u\neq0$, so $y=x$, a contradiction.
+
+\emph{Claim 2: for $\lambda$ large, $\limsup R/P<1$ as $r\to0$, uniformly.} As $r\to0$, $(b-a)/r\to\nabla_u\delta=\Hess\psi(u,\cdot)$, whose component along a unit vector $m\in T_xM$ is $-\ip\omega u\ip\omega m+i\ip\omega{\mathrm{II}(u,m)}$ times a phase, where $\mathrm{II}$ is the second fundamental form. So
+$P/r^2\to\E\ip\omega u^4+\E\ip\omega{\mathrm{II}(u,u)}^2\ge3\lambda^4$, and $R/r^2$ tends to a limit that is at most $(n-1)\lambda^4+C_1\lambda^2$. The ratio is at most $\frac{n-1}3+\frac{C_1}{3\lambda^2}$, which is less than $1$ for large $\lambda$ since $n\le3$.
+
+Fix such a $\lambda$. By compactness there is a continuous $m:[0,\operatorname{diam}M]\to(0,\infty)$ with $m(0)<1$ and $R<m(r)P$ for all $\gamma$ of length $r>0$. Define $\varphi$ by $\varphi(0)=0$ and $\varphi'(r)=\exp\int_r^{\operatorname{diam}M}m(s)\frac{ds}s$. This is integrable at $0$ because $m(0)<1$. It is positive, and $r\varphi''=-m\varphi'$. (Extend $m$ and $\varphi$ by the same formula slightly beyond $\operatorname{diam}M$.)
+
+Let $x\in M^V$ be a local minimum of $\mathcal E$ that is not consensus. Move every node along the geodesic with initial velocity $\delta(x_i)$. Nodes at the same point stay together. For the other edges choose minimizing geodesics $\gamma_{ij}$ and lengths $L_{ij}(t)$ as above. Then $\sum w_{ij}\varphi(L_{ij}(t))\ge\mathcal E(x(t))\geq \mathcal E(x)$ for small $t$, with equality at $t=0$. So its second derivative at $0$ is nonnegative for each field. But the average is
+\[
+ \sum w_{ij}\,\E\bigl[\varphi''L'^2+\varphi'L''\bigr]\le\sum w_{ij}\frac{\varphi'(r_{ij})}{r_{ij}}\bigl(-m(r_{ij})P_{ij}+R_{ij}\bigr)<0 .\qedhere
+\]
+\end{proof}
+
+Now let $\T^n=\R^n/\Z^n$ with the flat distance $d$. The next lemma is the reason why four is special.
+
+\begin{lemma}\label{cusa}
+Let $\sigma$ be the uniform probability measure on the unit sphere of $\R^4$. For all $k,u\in\R^4$ with $|u|=1$,
+\[
+ \int(1-\cos\ip ke)\,(1-2\ip ue^2)\,d\sigma(e)\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+Let $k\neq0$ and $\tau=|k|$. By symmetry the matrix $\int(1-\cos\ip ke)ee^\top d\sigma$ has $k/\tau$ as an eigenvector and is a multiple of the identity on its complement, so it suffices to take $u=k/\tau$ or $u\perp k$. With $c=\ip{k/\tau}e$, which has density proportional to $(1-c^2)^{1/2}$ on $[-1,1]$,
+the average of $1-2\ip ue^2$ given $c$ is $1-2c^2$ or $1-\frac23(1-c^2)>0$. The second case is clear. For the first we need
+\[ G(\tau)=\int_{-1}^1(1-\cos\tau c)(1-2c^2)(1-c^2)^{1/2}\,dc\ \ge0 . \]
+Use $1-\cos\tau c=c^2\int_0^\tau(\tau-t)\cos(tc)\,dt$ and $\frac d{dc}\bigl[c^3(1-c^2)^{3/2}\bigr]=3c^2(1-2c^2)(1-c^2)^{1/2}$. Integrating by parts in $c$,
+\[
+ 3G(\tau)=\int_{-1}^1(1-c^2)^{3/2}\,h(\tau c)\,dc,\qquad h(s)=\int_0^s(s-t)\,t\sin t\,dt=2-2\cos s-s\sin s .
+\]
+Let $H(s)=\int_0^sh=2s-3\sin s+s\cos s$. For $s>0$, $H(s)\ge0$ is the classical Cusa--Huygens inequality $\frac{\sin s}s\le\frac{2+\cos s}3$. Since $h$ is even, one more integration by parts gives
+$3G(\tau)=\frac6\tau\int_0^1H(\tau c)\,c\,(1-c^2)^{1/2}dc\ge0$.
+\end{proof}
+
+\begin{theorem}\label{barrier}
+Let $n\ge4$, and let $\varphi$ be continuous on $[0,\frac{\sqrt n}2]$ and $C^2$ away from $0$. Then $\varphi(d)$ is not universal on $\T^n$.
+\end{theorem}
+\begin{proof}
+Suppose it is universal.
+
+\emph{Step 1: $\varphi'(r_0)>0$ for some $r_0<\frac12$.} Otherwise $\varphi(0)\ge\varphi(\frac12)$, so $\varphi$ attains its minimum at some $r>0$. Two nodes joined by one edge at distance $r$ are then a global minimum that is not consensus.
+
+\emph{Step 2: if $0<r<\frac12$ and $\varphi'(r)>0$, then $r\varphi''(r)\le-\varphi'(r)$.} Suppose $r\varphi''(r)>-\varphi'(r)>-\infty$. There are constants $\alpha>0$, $\beta>-\alpha$ such that $\varphi'(s)/s\ge\alpha$ and $\varphi''(s)\ge\beta$ for $s$ in a neighbourhood $I\subset(0,\frac12)$ of $r$. Let $w\geq 0$ be a smooth function supported in $I$, not identically zero.
+For large $N$ place the nodes $i\in(\Z/N)^4$ at the points $i/N$ of $\T^4\subset\T^n$, and join $i$ to $i+Ne$ with weight $w(|e|)$, for all $e\in\frac1N\Z^4$ with $w(|e|)>0$. This network is symmetric under $e\mapsto-e$, so the state is critical. All edges are shorter than $\frac12$, so the energy is $C^2$ near this state. Up to a positive constant its Hessian is
+\[
+ \sum_i\sum_ew(|e|)\Bigl[\varphi''(|e|)\ip{\hat e}{\delta_{i+Ne}-\delta_i}^2+\tfrac{\varphi'(|e|)}{|e|}\bigl(|\delta_{i+Ne}-\delta_i|^2-\ip{\hat e}{\delta_{i+Ne}-\delta_i}^2\bigr)\Bigr],\qquad\hat e=e/|e| .
+\]
+On displacements $\delta$ orthogonal to $\T^4$ only the coefficient $\varphi'/|e|>0$ appears. For displacements in $\T^4$ we bound the coefficients below by $\beta$ and $\alpha$ and use the discrete Fourier transform. It is enough that, for every $k\in\Z^4\setminus N\Z^4$, the matrix
+\[
+ H_N(k)=N^{-4}\sum_{e\in N^{-1}\Z^4}(1-\cos2\pi\ip ke)\,g(e),\qquad g(e)=w(|e|)\bigl(\alpha(I-\hat e\hat e^\top)+\beta\hat e\hat e^\top\bigr),
+\]
+is positive definite. Let $H_\infty(k)=\int(1-\cos2\pi\ip ke)g(e)\,de$. Write $\beta=-q\alpha$ with $q<1$. If $q\leq 0$ then $H_\infty(k)$ is clearly positive definite for $k\neq0$. If $0<q<1$, then
+$1-(1+q)\ip u{\hat e}^2=\frac{1+q}2(1-2\ip u{\hat e}^2)+\frac{1-q}2$, and by Lemma~\ref{cusa} on each sphere, $\ip u{H_\infty(k)u}\ge\frac{1-q}2\alpha\int(1-\cos2\pi\ip ke)w(|e|)\,de>0$ for $|u|=1$ and $k\ne0$. As $|k|\to\infty$, $H_\infty(k)\to\int g=\frac{3\alpha+\beta}4\int w\cdot I$, which is positive definite. So $H_\infty(k)\ge2cI$ for some $c>0$ and
+all $k\in\Z^4\setminus\{0\}$. Since $g$ is smooth with compact support, $|\hat g(\zeta)|\le C(1+|\zeta|)^{-5}$. Take the representative $k\in[-\frac N2,\frac N2]^4$. Poisson summation gives $|H_N(k)-H_\infty(k)|\le\sum_{m\ne0}(|\hat g(Nm)|+|\hat g(k+Nm)|)=O(N^{-5})$. So $H_N(k)\ge cI$ for large $N$ and all $k\notin N\Z^4$.
+
+Hence the Hessian is positive definite except on common translations, under which the energy is constant. In particular the graph is connected, and the state is a local minimum that is not consensus. This contradicts universality.
+
+\emph{Step 3.} By Step 2, $(r\varphi')'\le0$ wherever $\varphi'>0$ on $(0,\frac12)$. Going down from $r_0$, the function $r\varphi'(r)$ increases as $r$ decreases, so $\varphi'(r)\ge r_0\varphi'(r_0)/r$ on $(0,r_0]$. Then $\varphi(r_0)-\varphi(r)\to\infty$ as $r\to0$, which contradicts continuity at $0$.
+\end{proof}
+
+\begin{proposition}\label{81}
+Place $81$ nodes $i\in(\Z/3)^4$ at the points $i/3$ of $\T^4$, and join $i$ to $i+e$ for the $24$ vectors $e$ with two entries $\pm1$ and two entries $0$, all weights $1$. If $\varphi$ is $C^2$ near $r=\sqrt2/3$, with $\varphi'(r)>0$ and
+$r\varphi''(r)>-\varphi'(r)$, this state is a local minimum. This holds for $\varphi(d)=d^{\,p}$, for every $p>0$.
+\end{proposition}
+\begin{proof}
+As in Step 2, for $k\in(\Z/3)^4\setminus\{0\}$ let $S_k=\{e:\ip ke\not\equiv0\bmod3\}$. Then $1-\cos(2\pi\ip ke/3)$ is $\frac32$ on $S_k$ and $0$ elsewhere. It is enough that $S_k\ne\emptyset$ and that the integer matrix $|S_k|I-\sum_{e\in S_k}ee^\top$ is positive semidefinite. Both are checked for the $80$ values of $k$ in exact integer arithmetic by
+the program \texttt{check\_81\_nodes\_exact.py}.
+\end{proof}
+
+\begin{remark}
+Universal couplings do exist on $\T^n$ for every $n$ if they need not depend only on distance: $\sum_i\varphi(x_i-y_i)$ with $\varphi$ from Theorem~\ref{circle} works, coordinate by coordinate. Round spheres of every dimension have distance couplings by \cite{MTG}. So the barrier in
+Theorem~\ref{barrier} is about distance couplings on flat space, not about dimension alone.
+\end{remark}
+
+\begin{remark}[Where the number four comes from]
+Let all points of $\R^n$ be moved by the same random gradient field, renewed at each instant. This is an isotropic Brownian flow, studied by Le Jan \cite{LeJan} and Baxendale and Harris \cite{BH}. For gradient fields the top Lyapunov exponent has the sign of $n-4$, so nearby points are driven together exactly when $n<4$.
+The proof of Theorem~\ref{dim3} uses such a flow, and Theorem~\ref{barrier} shows that when it stops contracting there is no distance coupling at all. Similarly \eqref{flow} generates a flow that contracts $U(n)$.
+In short, a coupling that synchronizes every network comes from a random motion that pulls every pair of points together.
+\end{remark}
+
+\section{Checks}\label{checks}
+\begin{itemize}
+\item \textbf{Lean.} The file \texttt{lean/UniversalSync.lean} proves Theorem~\ref{circle} (as \texttt{classification} and \texttt{classification\_rings}) and the first claim of Theorem~\ref{freq}, under the name\\ \texttt{consensus\_of\_strictConcave\_freq}. The file \texttt{lean/RotationSync.lean} proves Theorem~\ref{lines} for twice differentiable $\varphi$ with $\varphi'\ge0>\varphi''$ on $(0,\frac\pi2]$: for lines in $\R^m$ (\texttt{lines\_consensus}) and for rotation matrices
+in $SO(3)$ (\texttt{rotations\_consensus}). It also proves Corollary~\ref{averaging} for $n=3$ and the loss $\theta^p$, $0<p<1$ (\texttt{rotation\_averaging}). The Lean proof replaces the exact average of Lemma~\ref{crofton} by an average of second derivatives over the
+matrices $E_{ab}+E_{ba}$. The only axioms used in both files are Lean's three standard ones. Theorems~\ref{groups}, \ref{dim3} and \ref{barrier} are not formalized.
+\item \textbf{Lemma~\ref{average}.} The average of $\frac{d^2}{dt^2}\sum\varphi(\theta_j)$ over a basis of matrices $A$ was computed by finite differences for random pairs in $U(1),\dots,U(4)$ and $SO(3),\dots,SO(6)$ and for nine random pairs in real and complex Grassmannians. It agrees with \eqref{final}, including the constants $c_{jk}$, to all five printed decimals in all $17$ cases.
+\item \textbf{Lemma~\ref{crofton}} was tested by numerical integration in dimension $2$ (ten matching digits) and by Monte Carlo in dimensions $2,3,4,6$.
+\item \textbf{Simulation.} Gradient descent from $12$ random and $12$ twisted starting states, on a ring of $12$ nodes and on random networks of $20$ nodes (Table~\ref{tab}). On the flat torus $\T^3$, a law built as in Theorem~\ref{dim3} reached consensus in $24$ of $24$ runs on hard starting states, and squared distance in $0$ of $24$. On $\T^4$, the state of Proposition~\ref{81} came back after a random push for $d^{\,p}$ with $p=0.1,0.3,0.5,0.9,1$.
+\item \textbf{Exact arithmetic} for Proposition~\ref{81}, as described there.
+\end{itemize}
+\begin{table}[h]\centering
+\begin{tabular}{lcc}\toprule
+ & smooth coupling $1-\cos\theta$ & concave coupling $\theta(2\pi-\theta)/2\pi$\\\midrule
+$SO(3)$, ring of 12 & 8 of 24 & 24 of 24\\
+$SO(3)$, random, 20 nodes & 13 of 24 & 24 of 24\\
+$U(2)$, ring of 12 & 3 of 24 & 24 of 24\\
+$U(2)$, random, 20 nodes & 9 of 24 & 24 of 24\\
+$U(3)$, ring of 12 & 9 of 24 & 24 of 24\\
+$U(3)$, random, 20 nodes & 7 of 24 & 24 of 24\\\bottomrule
+\end{tabular}
+\caption{Number of runs that reached consensus.}\label{tab}
+\end{table}
+
+\section{Open questions}
+(1) Which closed manifolds of dimension at least four have a universal coupling that depends only on distance?
+(2) Is Theorem~\ref{groups} true on $SU(n)$ for $n\ge3$, and what is the exact class of universal $\varphi$ on $SO(3)$?
+(3) How large may the noise in the data be before Corollary~\ref{averaging} fails?
+
+\section*{How this work was made}
+The mathematics in this note, the Lean proof, the programs and most of the text were produced with an AI system (Claude, by Anthropic) working with the author. The starting point, the sufficiency half of Theorem~\ref{circle}, came from an unpublished note written with another AI system (Gemini, by Google). The novelty statements rest on a
+limited literature search and may be incomplete. The note has not been refereed. [Author: state here what you checked yourself.]
+
+\small
+\begin{thebibliography}{99}
+\bibitem{WSG} D. A. Wiley, S. H. Strogatz, M. Girvan, The size of the sync basin, \emph{Chaos} 16 (2006), 015103.
+\bibitem{TSS} A. Townsend, M. Stillman, S. H. Strogatz, Dense networks that do not synchronize and sparse ones that do, \emph{Chaos} 30 (2020), 083142.
+\bibitem{LXB} S. Ling, R. Xu, A. S. Bandeira, On the landscape of synchronization networks: a perspective from nonconvex optimization, \emph{SIAM J. Optim.} 29 (2019), 1879--1907; arXiv:1809.11083.
+\bibitem{kassabov} M. Kassabov, S. H. Strogatz, A. Townsend, Sufficiently dense Kuramoto networks are globally synchronizing, \emph{Chaos} 31 (2021), 073135.
+\bibitem{crit} The critical connectivity of Kuramoto networks is 0.6929077\dots, arXiv:2612.25900 (2026).
+\bibitem{OK} K. P. O'Keeffe, Synchronizing rotations in any dimension: the critical connectivity is $0.6929\dots$, but the robust one is $3/4$, Zenodo, 22 December 2026, doi:10.5281/zenodo.25516984.
+\bibitem{SS09} A. Sarlette, R. Sepulchre, Consensus optimization on manifolds, \emph{SIAM J. Control Optim.} 48 (2009), 56--76; see also arXiv:0901.2408.
+\bibitem{MT} E. Mallada, A. Tang, Synchronization of weakly coupled oscillators: coupling, delay and topology, arXiv:1303.7248.
+\bibitem{TAV} R. Tron, B. Afsari, R. Vidal, Intrinsic consensus on $SO(3)$ with almost-global convergence, \emph{Proc. 51st IEEE CDC} (2012), 2052--2058.
+\bibitem{WZ} J. Wei, S. Zhang, A. Adaldo, J. Thunberg, X. Hu, K. H. Johansson, Finite-time attitude synchronization with distributed discontinuous protocols, arXiv:1705.02821.
+\bibitem{MTG} J. Markdahl, J. Thunberg, J. Gon\c{c}alves, Almost global consensus on the $n$-sphere, \emph{IEEE Trans. Automat. Control} 63 (2018), 1664--1675.
+\bibitem{M21} J. Markdahl, Synchronization on Riemannian manifolds: multiply connected implies multistable, \emph{IEEE Trans. Automat. Control} 66 (2021), 4311--4318; arXiv:1906.07452.
+\bibitem{WSB} K. Wilson, D. Bindel, N. Snavely, When is rotations averaging hard?, \emph{ECCV} 2016.
+\bibitem{WB} K. Wilson, D. Bindel, On the distribution of minima in intrinsic-metric rotation averaging, \emph{CVPR} 2020; arXiv:2003.08310.
+\bibitem{MB} A. D. McRae, N. Boumal, Benign landscapes of low-dimensional relaxations for orthogonal synchronization on general graphs, \emph{SIAM J. Optim.} 34 (2024), 1427--1454; arXiv:2307.02941.
+\bibitem{LeJan} Y. Le Jan, On isotropic Brownian motions, \emph{Z. Wahrsch. Verw. Gebiete} 70 (1985), 609--620.
+\bibitem{BH} P. Baxendale, T. E. Harris, Isotropic stochastic flows, \emph{Ann. Probab.} 14 (1986), 1155--1179.
+\end{thebibliography}
+\end{document}

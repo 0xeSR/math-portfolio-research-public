@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Exceptional Parameters and Jordan Blocks of Pedestal Matrices},
+pdfsubject={Kenyon research questions, no. 132}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Exceptional Parameters and Jordan\\Blocks of Pedestal Matrices}\\[0.4em]
+\large Kenyon research questions, no. 132}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For every finite poset we give a necessary and sufficient polynomial test for failure of diagonalizability, including simultaneous eigenvalue collisions. We determine the full Jordan structure on hooks and give a finite procedure for every block size on arbitrary posets.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Identify when the pedestal matrix fails to be diagonalizable~\cite{QuestionSource}.
+
+The computation starts with the descent parameters and the partial order alone. Stable sorting yields a list of linear forms containing the spectrum. Applying each distinct shifted operator once detects precisely the defective parameters. The same operation with repeated shifts yields the complete block counts by ranks.
+
+The question of Kenyon, Kontsevich, Ogievetsky, Pohoata, Sawin and Shlosman in Section~4.3 of \cite{KK} concerns the values at which a pedestal matrix fails to diagonalize. We take the parameter field to have characteristic zero. The filter method of \cite{KK} gives the starting point. General diagonalizability results for left regular bands are due to Brown~\cite{Brown} and Steinberg~\cite{Steinberg}.
+
+Throughout, a matrix is called defective if it is not diagonalizable over the algebraic closure. All spectral factors constructed below already split over the parameter field. The empty poset has one linear extension and gives a scalar matrix.
+\section{The three-extension example}
+
+Put $x=a_{00}$, $y=a_{01}$, $z=a_{10}$. Equation (2) of the source gives
+\[
+M=\begin{pmatrix}x&y&z\\y&x&z\\y&z&x\end{pmatrix}.
+\]
+
+It is defective exactly on the two lines $2y+z=0$ or $y+2z=0$, \textbf{excluding} $y=z=0$. The parameter $x$ is free. Equal $y=z$ gives repeated eigenvalues without a defect. At $y=z=0$ the matrix is scalar. The two exceptional branches are related by symmetry.
+
+\section{Every chain plus one free element}
+
+Number the insertion slots of the free element from $0$ to $m$ for a chain of $m$ elements. Write $x$ for the empty descent coordinate and $a_1,\ldots,a_m$ for the singleton descent coordinates in order. Other coordinates are unused. This includes the Young diagram $(m+1,1)$ after deleting its forced first box. In this hook notation $a_1=z,a_2=y$ for the first example.
+
+Set $S=\sum_j a_j$ and $C_k=\sum_{j\ge k}a_j$. Then
+\[\mathfit{\boxed{M\text{ is defective}\quad\Longleftrightarrow\quad
+\exists k\ (a_k+S=0\ \text{and}\ C_k\ne0).}}\]
+
+Indeed the action in slot $i$ is $xv_i+\sum_{j\le i}a_jv_{j-1}+\sum_{j>i}a_jv_j$. This follows by moving the free element from slot $i$ to each possible output slot. The only descent is at the gap immediately next to the moved element. The constant vector has eigenvalue $x+S$. On the jump vector $h_k(i)={\bf1}_{i\ge k}$ the action is
+\[
+M h_k=(x-a_k)h_k+C_k{\bf1}.
+\]
+
+When the two eigenvalues differ, add a multiple of the constant vector to make an eigenvector. When they agree, a nonzero $C_k$ produces a length-two Jordan chain. The jump vectors and the constant span by successive differences. This proves the formula, even for simultaneous collisions.
+
+\subsection{Jordan structure at simultaneous collisions}
+In the chain-plus-one-free-element computation, let $S=\sum_j a_j$, $C_k=\sum_{j\ge k}a_j$, $\lambda=x+S$ and $J=\{k:x-a_k=\lambda\}$. The parameter test also gives every Jordan block size.
+
+Every index outside $J$ contributes a one-dimensional block at $x-a_k$, including collisions between these indices. At $\lambda$ there are $1+|J|$ one-dimensional blocks if all $C_k$ on $J$ vanish. Otherwise there is \textbf{exactly one} two-dimensional block and $|J|-1$ one-dimensional blocks. In particular no simultaneous collision creates a block of size three.
+
+\textbf{Proof.} In the constant and jump basis, $M\mathbf1=\lambda\mathbf1$ and $Mh_k=(x-a_k)h_k+C_k\mathbf1$. For each noncolliding index add $C_k/(x-a_k-\lambda)$ times the constant vector to its jump. This triangular change of basis gives an eigenvector. On the remaining subspace $M-\lambda I$ has the form $v\mapsto f(v)\mathbf1$ where $f(\mathbf1)=0$ and $f(h_k)=C_k$. Its square vanishes and its rank is zero or one. A nonzero image gives a single chain by normalization. Subtract multiples of its generator from the other jump vectors to put them in the kernel.
+
+\section{Finite classification for an arbitrary poset}
+
+Let $P,Q$ be linear extensions of an $N$-element poset. A word is indexed by its set of one bits, a subset of the $N-1$ gaps. Use $D(P,Q)$ for the gaps where two consecutive entries of $Q$ appear in reverse order in $P$. The matrix has entries $a_{D(P,Q)}$.
+
+\medskip\noindent\textbf{1.}\quad \textbf{Invert the cut sums.} Solve $a_D=\sum_{B\supseteq D} b_B$ in decreasing order of subset size. This is an invertible linear change of coordinates.
+\medskip\noindent\textbf{2.}\quad \textbf{Make the filters.} For every cut set $B$ cut each extension into consecutive blocks at those gaps. Retain each resulting ordered partition only once. A filter $j$ stably sorts an input extension by those blocks, retaining its order inside each block. Write $s_jP$ for the output, $B_j$ for its cuts and $w_j=b_{B_j}$. For given $P,Q,B$, the only possible filter sending $P$ to $Q$ has the blocks of $Q$ at cuts $B$. This succeeds exactly when $D(P,Q)\subseteq B$. Thus $(Mv)(P)=\sum_j w_jv(s_jP)$.
+\medskip\noindent\textbf{3.}\quad \textbf{Compute candidate linear forms.} Let $S_j$ be the set of pairs separated by the blocks of $j$. For every set $C$ of comparisons, form
+\[
+L_C=\sum_{j:\ S_j\cap C=\varnothing} w_j .
+\]
+
+Ordered or unordered pairs give the same set of values. An implementation may intersect sets of surviving filters and discard duplicates.
+\medskip\noindent\textbf{4.}\quad \textbf{Identify possible collisions.} If $C$ meets $S_j$ and $U\subseteq C\setminus S_j$, the equality $L_C=L_U$ is a possible exceptional hyperplane. If none of these equalities holds the matrix diagonalizes. All these equations are proper in characteristic zero. For example, if every $b_B=1$, every indicated difference $L_U-L_C$ counts at least the additional filter $j$.
+\medskip\noindent\textbf{5.}\quad \textbf{Resolve every collision.} Evaluate the forms and retain each distinct scalar \textbf{once}. For each output extension $Q$ start $v(P)={\bf1}_{P=Q}$. For each retained scalar $c$ in any order replace the whole vector simultaneously by
+\[
+v_{\rm new}(P)=\sum_j w_jv(s_jP)-c\,v(P).
+\]
+
+The parameter point is defective exactly when at least one final entry is nonzero. This gives explicit polynomial vanishing conditions on every stratum of coincident linear forms. The procedure terminates even at the zero matrix.
+
+\section{Why the candidate list is sufficient}
+
+For each $Q,C$ consider the indicator $u_{Q,C}(P)$ that $P$ agrees with $Q$ on all comparisons in $C$. Each sort overwrites a fixed set of comparisons. If it touches none in $C$, its contribution is a multiple of $u_{Q,C}$. Otherwise its contribution is zero or a multiple of $u_{Q,C\setminus S_j}$. Consequently $(M-L_C I)u_{Q,C}$ is a sum of indicators on strictly smaller sets. The indicators for the full comparison set are the coordinate vectors.
+
+By induction the product of the factors over all comparison sets annihilates the whole space, retaining repetitions for now. When no indicated collision occurs, removing the factor for $C$ leaves all values needed by its descendants. The product with distinct values then also annihilates. At arbitrary collisions diagonalizability implies that the repeated factors can be removed, since an eigenvector killed by the product must be killed by one of its factors. Conversely, a product of distinct linear factors annihilating the space implies it is spanned by eigenvectors. This proves necessity and sufficiency without assuming the list consists only of actual eigenvalues.
+
+There is a stronger generic conclusion. Through \textbf{every} point $a$ the line
+\[
+a_D(t)=a_D+t\,2^{N-1-|D|}
+\]
+
+has only finitely many defective points in characteristic zero. The perturbation adds $t$ to every $b_B$, so every relevant difference has a nonzero slope. This also explains why generic diagonalizability can hold when the same eigenvalue is forced repeatedly by the poset. For real parameters the entire cone $b_B>0$ is diagonalizable.
+
+
+
+\section{All Jordan block sizes for a finite order}
+For each distinct candidate $c$ produced in step 3, put $D$ equal to the number of linear extensions. Set $\nu_0(c)=0$ and
+\[
+ \nu_k(c)=D-\operatorname{rank}(M-cI)^k,\qquad 1\le k\le D+1 .
+\]
+Repeated application of the filter operation in step 5 with the same $c$ supplies these columns. Thus every rank can also be specified by vanishing and nonvanishing of explicit polynomial minors. For $1\le k\le D$ the number of size-$k$ Jordan blocks at $c$ is
+\[
+         2\nu_k(c)-\nu_{k-1}(c)-\nu_{k+1}(c).
+\]
+Indeed the contribution of a block of size $r$ at $c$ to the nullity at step $j$ is $\min(r,j)$. The second difference with the displayed sign is one exactly for $k=r$. All blocks at other scalars contribute zero, as their shifted matrices are invertible. This gives zero counts for spurious candidates as well. Equal successive nullities imply that the kernel has stabilized, since the next kernel is the preimage of the present one under $M-cI$.
+
+The accompanying \texttt{pedestal.py} uses exact rational arithmetic for the parameter test. The additional \texttt{jordan132.py} returns a table of eigenvalues, sizes and multiplicities by the rank calculation above. Both use the given descent coordinates. Only the independent comparison tests need SymPy.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Pedestal132.all\_regimes} verifies the full finite defect test for nonempty orders, with \texttt{Pedestal132.cone} and \texttt{Pedestal132.generic\_line} for the two genericity conclusions. \texttt{Pedestal132.hook\_criterion} proves the insertion-slot criterion. \texttt{Jordan132.multiplicity} checks the second-difference formula from the nullities of the blocks. The rank algorithm uses ordinary Jordan theory. \texttt{PedestalBasis.eigenbasis}, \texttt{PedestalBasis.diagonal} and \texttt{PedestalBasis.exactTest} identify the exact failure test with nonexistence of a change of basis to diagonal form.\par}
+
+The accompanying \texttt{Kenyon132.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KK} R.~Kenyon, M.~Kontsevich, O.~Ogievetsky, C.~Pohoata, W.~Sawin and S.~Shlosman, \emph{The miracle of integer eigenvalues}, \href{https://arxiv.org/abs/2401.05291}{arXiv:2401.05291}.
+\bibitem{Brown} K.~S.~Brown, \emph{Semigroups, rings, and Markov chains}, \href{https://arxiv.org/abs/math/0006145}{arXiv:math/0006145}.
+\bibitem{Steinberg} B.~Steinberg, \emph{A simple proof of Brown's diagonalizability theorem}, \href{https://arxiv.org/abs/1010.0716}{arXiv:1010.0716}.
+\bibitem{QuestionSource} Richard Kenyon, Maxim Kontsevich, Oleg Ogievetsky, Cosmin Pohoata, Will Sawin, Senya Shlosman, \href{https://arxiv.org/pdf/2401.05291v2\#page=13}{The miracle of integer eigenvalues, After Jordan form, before the partition (3,2)}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

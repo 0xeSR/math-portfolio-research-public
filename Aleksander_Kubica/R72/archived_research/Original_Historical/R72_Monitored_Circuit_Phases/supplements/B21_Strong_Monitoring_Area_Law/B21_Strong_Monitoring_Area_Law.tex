@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A rigorous strong-monitoring area law and purification bound for one-dimensional free fermions},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\title{A rigorous strong-monitoring area law and purification bound for one-dimensional free fermions\\[0.35em]\large Projective, diffusive, and Brownian-hopping dynamics under the Born rule}
+\author{Sai Suhas Rangineeni}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish uniform strong-monitoring area laws for finite open fermion chains with deterministic nearest-neighbor hopping and projective Poisson or continuous diffusive occupation monitoring, and with complex Brownian hopping and continuous diffusive occupation monitoring. Our argument bounds actual Born-weighted absolute two-point functions, without replicas, by resumming exact connected perturbation components and comparing their remaining weights with a subcritical random graph. For Brownian hopping, a Boolean M\"obius expansion of stochastic amplitudes provides a dimension-independent integrated squared-norm estimate by It\^o cancellation, avoiding the divergent absolute expansion in infinitesimal unitary increments. The estimate also gives logarithmic-time purification of Gaussian mixed states. We obtain an explicit, conservative strong-monitoring threshold for the single-flavor stochastic microscopic model of Fava, Piroli, Bernard and Nahum, thereby addressing their specifically proposed strong-monitoring subproblem. The area law at every positive rate is not established.
+\end{abstract}
+
+\section{Models and statements}
+We use an open chain of $L$ fermionic modes, represented by qubits in Jordan--Wigner order. Let $Z_i$ denote site parity and $n_i=(I-Z_i)/2$. All nearest-neighbor Hamiltonian terms below are even under $Z_iZ_{i+1}$; all on-site terms are parity-even. If a sum of local terms is globally even, symmetrizing each under global parity preserves the sum, supports, and norm bounds. The following three models have no feedback:
+\begin{enumerate}
+\item Deterministic $H=\sum_e h_e+\sum_i h_i$, with $\|h_e\|\le J$, and independent projective measurements of $n_i$ at Poisson rate $\gamma$.
+\item The same deterministic $H$ with continuously diffusive measurements, Hermitian operators $Q_i=\sqrt\gamma\,n_i$.
+\item Independent Brownian Hamiltonian directions $H_{e,a}$ on each bond, with Stratonovich increments $-iH_{e,a}\,dV_{e,a}$, where $V_{e,a}$ are independent standard real Brownian motions and
+\[
+j=\max_e\sum_a\|H_{e,a}\|^2 .
+\]
+Continuous diffusive measurements again have $Q_i=\sqrt\gamma\,n_i$. Deterministic parity-even on-site terms are allowed in all models.
+\end{enumerate}
+The measurements are efficient, with full records retained and actual Born outcome weights; Brownian controls in model 3 are also retained. On-site deterministic term norms may be arbitrary finite numbers. The stated rate conventions matter.
+
+\begin{theorem}[Strong-monitoring correlations]\label{thm:correlations}
+For any initial state and any tensor-product observable $O$ of norm at most one with parity-odd factors at exactly two distinct sites $i,k$ and parity-even factors elsewhere, writing $r=|i-k|$, the actual normalized posterior $\rho_t$ satisfies
+\[
+\E|\Tr O\rho_t|\le 2a^{r+1}+2e^{-ct}
+\]
+in each of the regimes
+\[
+\begin{array}{c|c|c|c}
+\text{model}&\text{threshold}&a&c\\ \hline
+1&\gamma\ge128J&5/6&\gamma/32\\
+2&\gamma\ge8192J&10/11&(\gamma/16)\ln(11/10)\\
+3&\gamma\ge 2^{26}j&10/11&(\gamma/16)\ln(11/10).
+\end{array}
+\]
+Here $\gamma>0$. For a product of local parity-even initial states, omit the time-transient term. If an arbitrary reference is appended and $O$ has just one parity-odd physical factor (with arbitrary reference factors), the bound instead is $2e^{-ct}$.
+\end{theorem}
+In particular these bounds apply to Jordan--Wigner off-site Majorana bilinears and $c_i^\dagger c_k$, retaining their full intermediate parity strings.
+
+\begin{corollary}[Area law and Gaussian purification]\label{cor:gaussian}
+If the Hamiltonian terms and noise directions are quadratic, then for every pure Gaussian initial state, every interval $A$, and the three respective strong-monitoring regimes,
+\[
+\E S((\rho_t)_A)\le C+C'L^2 e^{-ct}.
+\]
+The transient is absent for product Fock initial states. Thus $\sup_L\limsup_{t\to\infty}\E S((\rho_t)_{[1,\lfloor L/2\rfloor]})<\infty$. For arbitrary mixed Gaussian initial states,
+\[
+\E S(\rho_t)\le C''L^2 e^{-ct}.
+\]
+In particular Gaussian purification occurs on the logarithmic time scale. Constants are independent of $L,t$ and the initial Gaussian state.
+\end{corollary}
+
+We first prove the projective case, then a unified amplitude argument for the diffusive cases. The last section gives an arbitrary-input linear-time channel converse and exact microscopic convention for the stochastic hopping model. The correlation estimates themselves do not require quadratic Hamiltonians; the area law does.
+
+\section{Projective Poisson monitoring}
+\subsection{Exact component resummation}
+Divide time $t$ into $T$ bins of duration $\delta=t/T\le1/\gamma$. Use odd/even nearest-neighbor Trotter gates, on-site unitaries, and independent occupation projectors at each bin end with probability $p=1-e^{-\gamma\delta}$. For each bond channel,
+\[
+\mathcal U_e=\id+\Delta_e,\qquad \|\Delta_e\|_\diamond\le 2J\delta=w.
+\]
+Each $\Delta_e$ is Hermiticity-preserving and even under joint site parity. For a fixed mask, expand the gate channels in this sum. For fixed outcomes a measured wire applies $X\mapsto P_yXP_y=(\Tr P_y X)P_y$, a rank-one superoperator. The label $y$ is fixed in both factors. Form vertices from site-time wire segments between measurements, and edges from active $\Delta_e$ slots between the two segments at their gate time. Segment length counts gate bins, with a zero-length terminal segment if monitored at the final bin.
+
+Consider the connected component $C$ of the final segment at $i$. If it misses both the final segment at $k$ and the initial boundary, its contribution to $\Tr O\rho_y$ is zero in each fixed branch: every measured boundary splits into parity-even reset and effect tensors, and all tensors internal to $C$ are invariant under simultaneous $Z$ on their wire indices. Initial density correlations only link bottom-attached components. Conjugating the entire component leaves the contraction unchanged but reverses the sign of the sole odd final factor at $i$. The same argument applies with no bottom exception for a product parity-even start, and with only the bottom exception when the other odd factor acts on an untouched reference.
+
+For a prescribed exact component with vertex set $V$ and active edge set $E$, let $F(V)$ denote all incident potential gate slots. Slots in $E$ are active, those in $F(V)\setminus E$ inactive, and all outside slots unrestricted. Sum their expansion choices exactly to restore the original unitary channels outside $F(V)$. This is multilinearity of composition, valid for interleaved slots. The grouped circuit thus retains $\Delta_e$ only on $E$, identities on the remaining incident slots, all original instruments and all outside unitary channels. Including outcomes as classical registers, CPTP maps contract Hermitian trace norm, and the diamond bounds hold with arbitrary side registers. Consequently the grouped unnormalized branch operators satisfy
+\[
+\sum_y\|\rho_{C,y}\|_1\le w^{|E|}.
+\]
+This is the essential order of resummation: a triangle over all expanded gates would instead yield a volume-time exponential. Since $\sum_y|\Tr O\rho_y|$ is exactly the Born average of the normalized absolute observable, the parity cancellation gives the bound $\sum_{C\ \text{hitting } k\ \text{or bottom}}w^{|E|}$, with the exceptions described above.
+
+\subsection{Auxiliary cluster bound}
+Conditional on the mask, activate potential edges independently with probability $w/(1+w)\le 2J\delta$. The probability of exact $C$ is $[w/(1+w)]^{|E|}[1/(1+w)]^{|F(V)\setminus E|}$. Thus, writing $\ell_C$ for $\delta$ times total segment lengths and $b=2J$,
+\[
+w^{|E|}\le \Pr(C\mid\text{mask})e^{2b\ell_C}
+\]
+because there are at most two incident slots per occupied segment bin. Average also over the iid masks. Explore the root component using a queue, starting with its terminal segment. When a new site-time segment is queried, expose its nearest previous and next monitor boundaries and test all previously unseen incident activation coins. Already visited segments are skipped. All unrevealed masks and coins remain independent conditional on the exploration; previously revealed failures lie within known segments, and a known segment is separated from a new one by an exposed success boundary. Thus a new segment's length $n$ is stochastically at most $1+G_-+G_+$ for independent geometric failure counts with success $p$. Searches truncate at temporal endpoints or known success boundaries. The root age is also dominated by this law. At most $2n$ new slots are tested, so the number $X$ of additional queries satisfies
+\[
+\E(2^X\mid n,\text{past})\le e^{2b\delta n}.
+\]
+Let $N_s$ count discovered segments, $\ell_s$ their physical lengths, $Q_s$ queue size, and $\eta=\ln(6/5)$, $\theta=\gamma/16$. The process $e^{\eta N_s+\theta\ell_s}2^{Q_s}$ is a nonnegative supermartingale: a new discovery has conditional expected ratio at most
+\[
+\frac{e^\eta}{2}
+e^{\kappa\delta}
+\left(\frac{1-e^{-\gamma\delta}}{1-e^{-(\gamma-\kappa)\delta}}\right)^2
+\le\frac{6}{10}(8/7)^3<1,\qquad
+\kappa=\theta+2b\le\gamma/8.
+\]
+Here monotonicity of $(1-e^{-x})/x$ and $e^{\kappa\delta}\le(1-\kappa\delta)^{-1}$ give the estimates; skipping a query has ratio $1/2$. The finite queue starts at size one and ends empty, hence $\E e^{\eta|V|+\theta\ell_C}\le2$. A path to $k$ needs at least $r+1$ segments, and a bottom connection needs $\ell_C\ge t$ because the time intervals on a connecting path overlap in gate bins. Using $\theta-2b\ge\gamma/32$ gives the first regime of Theorem~\ref{thm:correlations}.
+
+For exact Poisson times at fixed finite $L,t$, couple clocks to rounded bin-end marks. Multiple same-site marks at a bin end simply repeat the same outcome. Commute each mark through at most $\delta$ time of Hamiltonian evolution, incurring diamond error at most $4\delta\|H\|$ per mark for flagged instruments. The expected number of marks is $\gamma Lt$. The additional fixed-volume Trotter error tends to zero. For flagged states, $\left|\sum_y|\Tr O\rho_y|-\sum_y|\Tr O\sigma_y|\right|\le\sum_y\|\rho_y-\sigma_y\|_1$. Thus the discretized bound passes to the exact Poisson model; its constants are already uniform in finite $L,t$.
+
+\section{Diffusive monitoring: exact reference measure}
+For models 2 and 3 use standard independent reference Brownian monitor paths $B_i$, with the actual stochastic dynamics represented by the linear amplitude $F$:
+\begin{equation}\label{eq:sde}
+dF=\left(-iH_{\rm det}+\tfrac12\sum_{e,a} C_{e,a}^2-\tfrac12\sum_iQ_i^2\right)F\,dt
+ +\sum_{e,a} C_{e,a}F\,dV_{e,a}+\sum_iQ_iF\,dB_i,
+\end{equation}
+where $C_{e,a}=-iH_{e,a}$, the noise sum absent in model 2, and $H_{\rm det}$ either the deterministic chain Hamiltonian or only on-site terms in model 3. The initial fundamental solution is $F_0=I$. For $\sigma_t=F_t\rho_0F_t^\dagger$, It\^o gives the linear measured-state equation; Hamiltonian noise contributes unitary commutator and unitary It\^o drift, neither changing the trace. Trace is a positive mean-one martingale. Invertibility of the finite-dimensional linear stochastic fundamental solution follows also by solving the inverse equation and It\^o multiplication. Its trace likelihood has bounded stochastic-logarithm coefficient $2\Tr(Q_i\rho_t)$, $\rho_t=\sigma_t/\Tr\sigma_t$. Girsanov therefore identifies the physical law with density $\Tr\sigma_t$ under the reference path measure. Under this law the innovations $B_i-\int 2\Tr(Q_i\rho_s)ds$ and unchanged Hamiltonian Brownian controls $V_{e,a}$ form a standard joint Brownian motion. In particular
+\begin{equation}\label{eq:born}
+\E_{\rm actual}|\Tr O\rho_t|=\E_{\rm ref}|\Tr O F_t\rho_0F_t^\dagger|.
+\end{equation}
+All finite-dimensional coefficients are bounded on finite time intervals, giving finite second moments. This reference representation uses the full Born path weights, not a law that weights normalized trajectories uniformly.
+
+\section{Dimension-free stochastic amplitude estimates}
+Fix a bin duration $u$, a set of bond labels $U$ and a disjoint background set $B$. Let $F_A$ denote the bin propagator with background and additional bonds $A\subseteq U$, using the same reference increments for all choices. Other bond dynamics absent. On-site and measurement terms unchanged. For $S\subseteq U$, define
+\[
+G_{S|B}=\sum_{A\subseteq S}(-1)^{|S|-|A|}F_A,\qquad F_U=\sum_{S\subseteq U}G_{S|B}.
+\]
+In particular $G_{\emptyset|B}$ is the background propagator. These identities are exact Boolean M\"obius inversion. For arbitrary initial vector $\psi$ including side registers, let $X_S=G_{S|B}\psi$ and $g_S=\E_{\rm ref}\|X_S\|^2$. Homogeneous stochastic evolution is mean-square isometric: the Hermitian monitor terms and their negative half-square drift cancel in It\^o's norm derivative, as do the anti-Hermitian unitary noise and respective half-square drift. Deterministic Hamiltonians likewise contribute zero. Hence $g_\emptyset=\|\psi\|^2$ and $g_S(0)=0$ for nonempty $S$.
+
+\begin{lemma}[M\"obius coefficient bound]\label{lem:mobius}
+Uniformly in the background and side registers,
+\[
+g_S(u)\le \|\psi\|^2 x^{2|S|},
+\qquad
+x=\begin{cases}Ju &\text{model 2},\\
+\sqrt{(3j/2)u\,e^{ju/2}} &\text{model 3}.
+\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The sum of signed $F_A$ with $e\in A\subseteq S$ is $G_{S|B}+G_{S\setminus e|B}$. Thus the equation for $X_S$ is homogeneous with all $B\cup S$ present, plus forcing from $X_{S\setminus e}$ on every selected bond.
+
+For deterministic bond $e$, the forcing is $-ih_eX_{S\setminus e}\,dt$. Taking the norm derivative and Cauchy yields
+$g_S'\le 2J\sqrt{g_S}\sum_{e\in S}\sqrt{g_{S\setminus e}}$.
+Apply the derivative bound to $\sqrt{g_S+\varepsilon}$ and let $\varepsilon\downarrow0$ after integration. Induction gives $\sqrt{g_S(u)}\le \|\psi\|(Ju)^n$, $n=|S|$, using $n J\int_0^u(Jv)^{n-1}dv=(Ju)^n$.
+
+For Brownian bond direction $C=C_{e,a}$ the forcing is
+$C X_{S\setminus e}\,dV+(C^2/2)X_{S\setminus e}\,dt$ with the \emph{same} Brownian motion as its homogeneous term. Write $X=X_S$, $Y=X_{S\setminus e}$. The extra It\^o drift of squared norm is
+\[
+2\Re\langle X,C^2Y/2\rangle+2\Re\langle CX,CY\rangle+\|CY\|^2
+=\Re\langle X,-C^2Y\rangle+\|CY\|^2
+\le \|C\|^2(\|X\|\|Y\|+\|Y\|^2).
+\]
+All other homogeneous terms cancel, including arbitrary background. Thus
+\[
+g_S'\le \tfrac{j|S|}{2}g_S+\tfrac{3j}{2}\sum_{e\in S}g_{S\setminus e}.
+\]
+Inducting with integrating factor $e^{-j|S|u/2}$ bounds $g_S$ by $\|\psi\|^2[(3j/2)u e^{ju/2}]^{|S|}$. In both cases no dimension, volume, or background-strength factor occurs.
+\end{proof}
+
+\section{Exact diffusive component resummation}
+\subsection{Clean intervals and common record weighting}
+A site with no active bonds on either amplitude branch within a bin has its monitor-only factor $K_y=e^{Qy-Q^2u}$, $y\sim N(0,u)$ (and diagonal on-site unitary $V_u$). The full path label may be retained; the factor depends only on $y$. For its two positive diagonal eigenvalues $k_0,k_1$ and occupation projectors $P_b$ split the recorded map exactly into
+\[
+\begin{split}
+D_y(X)&=\sum_{b=0,1} k_b^2 V_u P_b X P_b V_u^\dagger,\\
+C_y(X)&=k_0k_1\sum_{b=0,1} V_u P_b X P_{1-b} V_u^\dagger .
+\end{split}
+\]
+The same hidden $b$ label in this algebraic sum is \emph{summed}, not conditioned in the physical record. The first map breaks the wire into parity-even reset/effect tensors. For the second,
+\[
+\epsilon=\E_{\rm ref}k_0k_1=e^{-\gamma u/2},\qquad L(y)=k_0k_1/\epsilon,\quad \E L(y)=1.
+\]
+This follows from the Gaussian moment-generating function and eigenvalue gap $\sqrt\gamma$. Each side of $D_y$ is an integrated amplitude isometry because $\E k_b^2=1$. The map $C_y$ is $\epsilon$ times the cross-amplitude sum with left factors $\sqrt{L(y)}V_uP_b$ and right factors $\sqrt{L(y)}V_uP_{1-b}$; each side separately gives a mean-square isometry after summing hidden $b$ and integrating $y$. This retains the suppression $\epsilon$ even after applying Cauchy--Schwarz to cross terms. Distinct clean sites have independent reference increments.
+
+\subsection{Component geometry and norm}
+For $t\ge\tau=16/\gamma$ use $T=\lfloor t/\tau\rfloor$ equal bins $u=t/T\in[\tau,2\tau]$. In each bin expand ket and bra separately by the M\"obius identity. A coarse bond-bin is active if its bond belongs to either selected set. Every incident site-bin is called dirty. Else the local monitor-only factor is identical in both branches and factors from the rest, since no bond is present there in any term of its M\"obius coefficient. Split these clean-site factors by $D_y+C_y$.
+
+Use vertices $(i,l)$ at the temporal bin boundaries. Each active bond-bin contributes a four-vertex hyperedge connecting its two sites at both temporal ends. Each selected clean $C_y$ contributes a vertical two-vertex edge; dirty vertical propagation is covered by its active incident hyperedges. Clean diagonal maps break the wire. Hyperedges may over-connect actual tensors, but never omit an actual connection: each individual stochastic propagator in a bin with specified active bonds factors over the corresponding spatial components by uniqueness of the linear SDE with disjoint commuting operators. Thus the same parity argument as in the projective case holds even after expanding hidden labels and individual signed amplitude terms. Conjugation by $Z$ on both amplitude legs throughout the root component makes its contraction odd unless it reaches the other odd endpoint or bottom. An untouched reference only connects through bottom.
+
+Fix the exact root component $V$ with active horizontal hyperedges $\mathcal H$ and selected clean off-diagonal links $\mathcal E$. Specify whether each $\mathcal H$ bond is active on left only, right only, or both. All touching horizontal slots outside $\mathcal H$ are absent on both branches. Outside slots (disjoint from $V$) are unrestricted. Every touching clean vertical slot has clean status already determined by the touching horizontals and is forced diagonal or off-diagonal according to $\mathcal E$. Outside clean split choices sum to $D_y+C_y$, restoring unsplit original monitor factors for each choice of unrestricted outside amplitude subsets. This is possible before summing amplitudes because none of these choices affects touching clean status. With all such outside splits restored, sum unrestricted outside amplitude subsets independently on each branch. In each bin the exact identity is
+\[
+\sum_{A\subseteq B} G_{S\cup A|\emptyset}=G_{S|B},
+\]
+where $B$ is the unrestricted outside set and $S$ the specified active bonds on that branch; ordinary M\"obius cancellation proves this. Consequently all outside dynamics are resummed into homogeneous background, and the only remaining clean-site factors touching $V$ are those prescribed. They have no incident $B$ or $S$ and thus factor from the bin amplitude. This is an algebraic regrouping for fixed records; it introduces no change of the actual path measure.
+
+Purify the initial density with a fictitious side reference for the norm estimate. Replace each forced clean-site factor by the corresponding two cross-amplitude factors above. Each bin has left and right integrated squared-norm budgets from Lemma~\ref{lem:mobius}, with the clean factors separately isometric and independent from the remaining noise. Iterate conditionally on previous bins and hidden labels, using independent bin increments. The cross term is a partial trace of $|\psi_{\rm left}\rangle\langle\psi_{\rm right}|$; its integrated norm is bounded by the product of the two integrated amplitude norms by Cauchy--Schwarz. Trace-norm contraction of partial trace holds also for non-Hermitian operators by operator-norm duality. Thus the grouped contribution to \eqref{eq:born} is at most $x^{\#\text{left active}+\#\text{right active}}\,\epsilon^{|\mathcal E|}$. Summing the three possible activations on each horizontal hyperedge gives the total budget
+\[
+ W^{|\mathcal H|}\epsilon^{|\mathcal E|},\qquad W=2x+x^2.
+\]
+There is no factor for outside gate count or the number of hidden labels.
+
+\subsection{Weighted hypergraph exploration}
+Introduce independent horizontal coins of success $W/(1+W)$ and independent vertical coins of success $\epsilon/(1+\epsilon)$. Ignore a vertical coin at a dirty site-bin since the endpoints already lie in an active hyperedge. Probability of an exact root component fixes every touching horizontal coin and every touching clean vertical coin; outside choices and dirty vertical coins unrestricted. Since at most four horizontal and two vertical slots touch a boundary vertex,
+\[
+ W^{|\mathcal H|}\epsilon^{|\mathcal E|}\le
+\Pr(V,\mathcal H,\mathcal E)(1+W)^{4|V|}(1+\epsilon)^{2|V|}.
+\]
+Here $W<1/100$ in both stated strong regimes: for model 2, $W\le e^{2Ju}-1\le e^{1/128}-1$, and model 3, $ju\le 2^{-21}$ gives $x<1/512$. Also $\epsilon\le e^{-8}<1/100$. Explore the independent graph, including all successful vertical coins (dirty vertical links cannot change the component). At each fresh vertex, test at most four unseen hyperedges delivering at most three new queries each, and two unseen vertical edges delivering at most one each. Duplicate queries skipped. As before $e^{\eta N_s}2^{Q_s}$ is a supermartingale with $\eta=\ln(6/5)$, since
+\[
+\frac{6}{10}(107/100)^4(101/100)^2<1 .
+\]
+It starts at 2 and ends with empty queue, so $\E e^{\eta|V|}\le2$. The compensation above costs at most $e^{\Lambda|V|}$ with $\Lambda=6\ln(101/100)$; indeed $\eta-\Lambda\ge\ln(11/10)$. Therefore a component of size at least $m$ has weighted probability at most $2(10/11)^m$. Spatial and temporal connections require at least $r+1$ and $T+1$ vertices, respectively, since clique-expanding each edge changes the spatial or temporal coordinate by at most one. As $T+1>t/\tau$, this proves the two diffusive regimes of Theorem~\ref{thm:correlations}. For $t<\tau$ with product diagonal start, use one bin with no vertical split and whole site wires as vertices. Only horizontal coarse bonds connect them, with the same M\"obius bound and parity cancellation; two incident bonds per site give the easier same queue bound. A general initial state's transient at $t<\tau$ dominates 1. Zero hopping is covered directly or by taking a positive upper bound.
+
+\section{Gaussianity, entropy, and channel consequence}
+The continuous and projective occupation instruments preserve pure Gaussian trajectories for quadratic Hamiltonians. For diffusive stochastic dynamics this also follows directly by approximation of \eqref{eq:sde}: split one fine step into exact deterministic quadratic unitary factors, independent unitary Gaussian increment factors $e^{C\,\Delta V}$, and monitor factors $e^{Q\Delta B-Q^2 h}$. All are exponentials of quadratic operators. At fixed $L,t$, for step size $h$ the product has first-order expansion $I+A h+\sum C\Delta V+\sum Q\Delta B+R_h$, where $A$ is the drift in \eqref{eq:sde}, $\|\E R_h\|=O(h^2)$ and $\E\|R_h\|^2=O(h^2)$ by Gaussian moment estimates and independent increments. The exact mean-square-isometry of each product gives $\E S_h^\dagger S_h=I$ and $\E S_h^\dagger R_h=O(h^{3/2})$. Comparing to the linear Euler--Maruyama iteration with the same increments, the mean squared difference recurrence is at most $(1+Ch)$ times its previous value plus $Ch^2$, since the Euler iterates have bounded second moments. It tends to zero. The linear Euler scheme converges to the SDE by It\^o isometry and Gronwall (bounded linear coefficients and $O(h)$ mean-square within-bin increments). The pure Gaussian normalized manifold is closed in finite dimensions and the exact fundamental solution invertible, so the normalized limit is Gaussian almost surely under the reference and hence actual law. Projective Gaussian preservation follows from occupation projection on a Gaussian state.
+
+For number-conserving pure states $G_{ij}=\langle c_i^\dagger c_j\rangle$ is a Hermitian projection. If $A$ is an interval, its restriction obeys $G_A-G_A^2=G_{A,A^c}G_{A^c,A}$. Binary entropy $h(x)$ is at most a constant times $\sqrt{x(1-x)}$ uniformly on $[0,1]$. Diagonalizing the restricted Gaussian covariance thus gives
+\[
+ S(\rho_A)\le C\|G_{A,A^c}\|_1\le C\sum_{i\in A,k\notin A}|G_{ik}|.
+\]
+For paired states the real Majorana covariance has $\Gamma^2=-I$ and cross block $X$ satisfies $XX^{\mathsf T}=I+\Gamma_A^2$; its singular values are $\sqrt{1-\nu_\ell^2}$ in pairs, where $\pm i\nu_\ell$ are eigenvalues of $\Gamma_A$. The same entropy estimate applies, with four entries per site pair. For a contiguous interval the ordinary tensor entropy equals the fermionic restricted entropy: reordering the modes induces signs depending on interval parity and preceding complement occupation parity, which act only on the complement within each fixed interval-parity block. Pure Gaussian states have definite total parity, so cross-parity reduced blocks vanish. At fixed separation $r$ there are at most $2r$ cross site pairs. Theorem~\ref{thm:correlations} sums to a constant plus $C'L^2e^{-ct}$, proving the area law. Also $\E|G_{ik}|^2\le\E|G_{ik}|$.
+
+For a mixed Gaussian input append a pure Gaussian purification in at most $L$ additional modes $R$ (use independent occupation normal-mode purifications). Order physical modes before $R$ in Jordan--Wigner. Each reference--physical Majorana bilinear has exactly one odd physical endpoint, with all other physical factors even. The reference case of Theorem~\ref{thm:correlations} gives $\E|\Gamma_{a,b}^{QR}|\le2e^{-ct}$. Joint purity and the cross-block estimate yield $\E S(\rho_t)\le C''L^2e^{-ct}$, proving Corollary~\ref{cor:gaussian}. Since $1-\lambda_{\max}\le S$, at $t\ge (2+\beta)\ln L/c$ the mean trace distance to the branch-dependent top pure projector is $O(L^{-\beta})$ for every $\beta>0$.
+
+\begin{corollary}[Arbitrary-encoder linear-time converse]
+Write $D=2^L$. For any fixed $\beta>0$, at
+$t\ge [L\ln2+(2+\beta)\ln L]/c$ the full-record channel is within diamond distance $O(L^{-\beta/2})$ of an entanglement-breaking channel. Thus for any CPTP encoder and full-record decoder with no external quantum bypass, entanglement fidelity of a $K$-dimensional logical system is at most $1/K+O(L^{-\beta/2})$. This is a linear-time general-input bound, not logarithmic for arbitrary non-Gaussian inputs.
+\end{corollary}
+\begin{proof}
+Write the efficient instrument as $M_y$ with reference record measure $\nu$, $\int M_y^\dagger M_y\,d\nu=I$. For the maximally mixed input (Gaussian), take the top rank-one physical projector $P_y$ of its posterior. Define
+\[
+ B=\int M_y^\dagger(I-P_y)M_y\,d\nu,\quad
+\Tr B=D\,\E_{\pi,\rm actual}(1-\lambda_{\max}(\rho_y))\le DC''L^2e^{-ct}.
+\]
+The rank-one subinstrument $P_y M_y$ is entanglement breaking. Complete it by the positive missing effect $B$ on a failure flag with fixed pure output. For every purified input vector, original and clipped branch amplitudes differ in integrated squared norm by at most $\|B\|$. Integrated trace norm of their cross-output difference is at most $2\sqrt{\|B\|}$ by Cauchy--Schwarz and both amplitude norm budgets at most one. The completion adds $\|B\|$, so the diamond bound is $2\sqrt{\|B\|}+\|B\|$. Apply the stated time and the separable-state overlap bound $1/K$ with a logical maximally entangled state. This requires no input twirl or Gaussian encoder assumption.
+\end{proof}
+
+\section{Microscopic convention and scope}
+The strongly monitored single-flavor complex white-noise hopping case is the lattice model of Fava, Piroli, Bernard and Nahum \cite{fava}, Section II, equations (2)--(6). Its complex increments satisfy $\E|dJ_e|^2=\mathcal J\,dt$ for $N_F=1$. Real and imaginary quadratures are independent with coefficient $\sqrt{\mathcal J/2}$ times the two norm-one Hermitian hopping quadratures, so $j=\mathcal J$. The measurement white noise variance is $\Gamma\,dt$ and its observable is $n_i-1/2$, with scalar Kraus shift $-\Gamma\,dt/4$ per site. Thus $Q=\sqrt\Gamma(n_i-1/2)$ has eigenvalue gap $\sqrt\Gamma$ and gives precisely the same coherent suppression and normalized measurement equation as $Q=\sqrt\Gamma n_i$; $\gamma=\Gamma$. The one-flavor on-site stochastic noise is removable by local phase gauge, as noted in their Section II: it commutes with the measured occupation, and predictable phase rotations preserve the independent circular complex Brownian hopping law conditional on the on-site paths. Interval entropy and magnitudes of number-conserving correlations are gauge invariant. Hence our theorem gives the explicit sufficient regime $\Gamma\ge2^{26}\mathcal J$ in their actual microscopic model. Their Section V.1 footnote 14 identifies strong monitoring with one flavor as a desirable rigorous lattice target; Section VIII discusses missing rigorous phase stability proofs. This is that strong-regime result, not an all-rate theorem. 
+
+The projective model of Poboiko et al.~\cite{poboiko} has an all-rate area law prediction from nonlinear sigma-model and renormalization group methods. Continuous monitoring has also been investigated with Gaussian trajectories \cite{cao,alberton}; the weak-rate and asymptotic phase questions are distinct. The B21 catalogue \cite{b21} asks for an area law at every positive monitoring rate (or a transition), with Poisson projective and diffusive variants and the strong-monitoring subproblem. Our contribution is a quantitative rigorous Born-rule bound in the specified strong regimes. We credit stochastic reference-measure changes, elementary cluster exploration, M\"obius inversion, It\^o calculus and Gaussian covariance entropy identities as standard tools. The central proof mechanism is local exact component resummation, with stochastic amplitude M\"obius control in Brownian dynamics. No interacting area law, all-rate assertion, exact optimal constants, external priority certification, or formal Lean verification is claimed.
+
+\paragraph{AI disclosure.} AI assistance was used in developing, checking and preparing this manuscript. The written proofs have undergone internal independent review; external peer review remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{fava} M. Fava, L. Piroli, D. Bernard and A. Nahum, \emph{A tractable model of monitored fermions with conserved U(1) charge}, Phys. Rev. Research 6, 043246 (2024), \href{https://arxiv.org/abs/2407.08045}{arXiv:2407.08045}.
+\bibitem{poboiko} I. Poboiko, P. P\"opperl, I. V. Gornyi and A. D. Mirlin, \emph{Theory of free fermions under random projective measurements}, Phys. Rev. X 13, 041046 (2023), \href{https://arxiv.org/abs/2304.03138}{arXiv:2304.03138}.
+\bibitem{cao} X. Cao, A. Tilloy and A. De Luca, \emph{Entanglement in a fermion chain under continuous monitoring}, SciPost Phys. 7, 024 (2019), \href{https://arxiv.org/abs/1804.04638}{arXiv:1804.04638}.
+\bibitem{alberton} O. Alberton, M. Buchhold and S. Diehl, \emph{Entanglement transition in a monitored free-fermion chain: From extended criticality to area law}, Phys. Rev. Lett. 126, 170602 (2021), \href{https://arxiv.org/abs/2005.09722}{arXiv:2005.09722}.
+\bibitem{b21} Open Problems in Quantum Mechanics, \emph{B21: Area law for monitored free fermions at every measurement rate}, \href{https://openquantumproblems.com/p/B21}{problem listing}.
+\end{thebibliography}
+\end{document}

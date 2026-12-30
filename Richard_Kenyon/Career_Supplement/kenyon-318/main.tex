@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Homotopy counts in finite double-dimer covers},
+pdfsubject={Kenyon research questions, no. 318}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Homotopy counts in finite double-dimer covers}\\[0.4em]
+\large Kenyon research questions, no. 318}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a weighted planar graph with punctured faces, a finite sum over vertex-disjoint cycles gives the probability generating polynomial of the number of double-dimer loops in a prescribed unoriented free homotopy class. It yields the full multiplicity law and distinguishes the occurrence of a class from the class of a uniformly selected loop.
+
+\end{abstract}
+
+\section{The finite question}
+
+Kenyon's Problem~5 in \cite[slide 14]{K} concerns the class
+of a loop when some faces of a double-dimer cover are
+punctured. A cover can have several loops of the same class.
+We first compute the distribution of their number, then
+give two conventions for selecting a loop.
+
+Let $G$ be a finite loopless graph embedded in a disk with
+finitely many punctures off the graph. A finite plane drawing
+can be enclosed in such a disk. Give edge $e$ weight $w_e>0$.
+For a subgraph $H$ put
+\[
+       Z(H)=\sum_{M\text{ perfect matching of }H}
+                      \prod_{e\in M}w_e .
+\]
+The empty graph has partition function one. Assume $Z(G)>0$.
+Sample two independent matchings with probabilities proportional
+to these products. Their union, retaining multiplicities,
+consists of doubled edges and simple even cycles. We count each
+cycle once, without orientation or starting vertex, and omit
+doubled edges for now. In a multigraph two distinct parallel
+edges can form a cycle of length two.
+
+Fix an unoriented free homotopy class $\alpha$ in the punctured
+disk. Write $\mathcal C_\alpha$ for the simple even cycles of
+$G$ in that class and $N_\alpha$ for the number present.
+We take homotopy in the ambient punctured disk rather than
+within the graph.
+
+\section{Marking the components}
+
+For $C\in\mathcal C_\alpha$ let $w(C)=\prod_{e\in C}w_e$.
+For a subfamily $S$ write $V(S)$ for the union of its
+vertex sets. Let $\mathcal D_\alpha$ consist of the
+pairwise vertex-disjoint subfamilies, including the empty one.
+
+\begin{theorem}
+The probability generating polynomial is
+\[
+ F_\alpha(t)=\mathbb E[t^{N_\alpha}]=
+ \frac{1}{Z(G)^2}\sum_{S\in\mathcal D_\alpha}
+    (t-1)^{|S|}\,2^{|S|}
+     \left(\prod_{C\in S}w(C)\right) Z(G-V(S))^2 .             \tag{1}
+\]
+In particular $\Pr(N_\alpha\ge1)=1-F_\alpha(0)$.
+\end{theorem}
+\begin{proof}
+Keep the two matchings ordered. To force one specified
+cycle, its edges must alternate between the two matchings.
+There are exactly two assignments, each contributing $w(C)$.
+Once the cycle is forced, all its vertices are saturated in
+both matchings. Distinct forced components must therefore be
+vertex-disjoint. For such a family the choices multiply, and
+each matching on the remaining vertices can be chosen freely.
+Thus the total weight of pairs containing the entire family is
+\[
+                  2^{|S|}\prod_{C\in S} w(C)\, Z(G-V(S))^2 .
+\]
+This allows additional components, even inside the specified
+cycles. No restriction on nesting is imposed.
+
+For a pair with set $L$ of occurring cycles in the class,
+expand $t^{|L|}=\prod_{C\in L}(1+(t-1))$ as a sum over subsets
+of $L$. Sum with the weights of all pairs and interchange
+the finite sums. The coefficient of $(t-1)^{|S|}$ contributed
+by each fixed subset is exactly its forced weight above.
+Division by $Z(G)^2$ proves (1). At zero only pairs with
+$N_\alpha=0$ contribute, using the constant monomial
+$t^0=1$.
+\end{proof}
+
+Writing $A_j=[u^j]F_\alpha(1+u)$ gives, for every $k\ge0$,
+\[
+   \Pr(N_\alpha=k)=\sum_{j\ge k}(-1)^{j-k}\binom jk A_j,
+    \qquad
+   \mathbb E N_\alpha=A_1
+      =2\sum_{C\in\mathcal C_\alpha}w(C)
+                \frac{Z(G-V(C))^2}{Z(G)^2}.
+\]
+Here $V(C)$ denotes the vertices of one cycle. These are
+finite polynomial identities obtained by coefficient extraction
+and differentiation.
+
+\section{Computing the sum}
+
+Cut the punctured disk along disjoint arcs joining the
+punctures to its outer boundary, transverse to the edges and
+missing all vertices. Orient each cut and give it a distinct
+letter. Record the signed crossings of an oriented traversal
+as letters or their inverses. The cut domain is simply connected.
+Equivalently one may remove small open disks about the punctures
+and cut the resulting surface into a disk. Gluing back the
+paired sides supplies one free generator per cut. The resulting
+word describes the loop up to conjugation, since moving the
+starting point conjugates the based loop.
+
+Cancel adjacent inverse letters and then cancel inverse
+letters at the two ends until the word is cyclically reduced.
+The conjugacy criterion in a free group identifies two such
+words exactly up to cyclic rotation. Also allow cyclic rotations
+of the inverse word to forget orientation. The empty word
+represents the contractible class. Thus enumeration of simple
+even cycles with this test gives $\mathcal C_\alpha$.
+Enumerate disjoint subfamilies by successively including or
+excluding a cycle, discarding all cycles meeting an included
+one. Each remaining $Z(H)$ can be evaluated recursively by
+choosing a vertex $v$ and summing
+$w_{vu}Z(H-\{v,u\})$ over edges at $v$. This procedure
+terminates since every recursive matching step removes two
+vertices. It does not require a complexity assumption.
+
+\section{Sampling a loop}
+
+Let $L$ now denote the total number of loops, and put
+$B(s,t)=\mathbb E[s^L t^{N_\alpha}]$. In (1) sum over all
+cycles and replace the factor $t-1$ for each selected cycle by
+$st-1$ if its class is $\alpha$ and by $s-1$ otherwise. The
+same proof gives $B$. Conditional on a cover having a loop,
+sample one uniformly among its loops. The probability of class
+$\alpha$ is
+\[
+         \frac{\displaystyle\int_0^1
+                 \partial_t B(s,1)\,\frac{ds}{s}}
+              {1-B(0,1)} .
+\]
+Indeed the numerator gives a pair with $L>0$ weight
+$N_\alpha/L$ times its probability. Terms with $L=0$ have
+zero derivative, so the integrand is a polynomial. If instead
+the cover is sampled proportionally to its loop count before
+making the uniform choice, the answer is
+$\mathbb E N_\alpha/\mathbb E L$. Both conventions require
+$\Pr(L>0)>0$.
+
+To include doubled edges as contractible components, add one
+candidate per edge to the disjoint-family sum and replace its
+factor $2w(C)$ by $w_e^2$. Both copies of that same edge are
+forced, giving just one assignment.
+
+\section{A check with nesting}
+
+Take two nested unit-weight four-cycles joined by a single
+bridge, and puncture the innermost face. No matching uses the
+bridge, since it would leave three vertices on each side.
+There are four matchings. Each cycle occurs with probability
+$1/2$, and the probability of their joint occurrence is $1/4$.
+They are freely homotopic in the punctured disk. Formula (1)
+gives
+\[
+             F_\alpha(t)=1+(t-1)+\frac{(t-1)^2}{4}
+                         =\frac{1+2t+t^2}{4}.
+\]
+Thus the mean is one, the probability of occurrence is $3/4$,
+and a uniformly chosen loop conditional on existence has the
+specified class with probability one.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{LoopCounts.mark} checks the subset expansion of the marking factor. \texttt{LoopCounts.generating} proves the weighted finite interchange for a family of occurring objects. \texttt{LoopCounts.none} evaluates the zero marker and \texttt{LoopCounts.exclude} converts the avoidance mass to a complementary probability. The homotopy test, alternating cycle enumeration, residual matching formula and sampling conventions are established in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon318.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon,
+\href{https://www.samuelfhopkins.com/OPAC/files/slides/kenyon.pdf\#page=14}{Open problems in dimers and bundles},
+OPAC 2022, slides 11--14, Problem~5.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

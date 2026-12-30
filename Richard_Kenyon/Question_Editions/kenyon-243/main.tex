@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Logarithmic scale of a unicycle enclosing the origin},
+pdfsubject={Kenyon research questions, no. 243}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Logarithmic scale of a\\unicycle enclosing the origin}\\[0.4em]
+\large Kenyon research questions, no. 243}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a uniform spanning unicycle in a free square box conditioned to enclose the origin face, the inner radius, outer radius and square root of the enclosed area have the same limiting random exponent. The joint limit is $(U,U,U)$ for $U$ uniform on $[0,1]$. We give a uniform distribution-function error of order $\log\log N/\log N$ for each coordinate.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Describe the cycle of a uniform spanning unicycle on the square lattice conditioned to surround the origin face~\cite{QuestionSource}.
+
+Duality makes the enclosed faces one component of a two-root forest. Two choices of the first walk in Wilson's algorithm give opposite radius bounds. A sparse net and planar crossing estimates turn the outcome of the first walk into a statement about an entire ring. This also specifies an exact finite sampling law.
+
+\section{The law and its scale}
+Kassel, Kenyon and Wu \cite[version~1, Section~8, Question~3]{KKW} ask for the cycle distribution when a uniform spanning unicycle surrounds the origin face. Since counting measure on the infinite lattice is not a uniform probability measure on finite spanning configurations, we specify the limiting convention.
+
+Take the planar square grid of faces with centers $x\in\mathbb Z^2$ satisfying $\|x\|_\infty\le N$, including all bounding grid edges with free boundary. Choose uniformly a connected spanning subgraph with as many edges as vertices. Its unique cycle is denoted $\gamma$. Condition on the bounded component of its complement containing the central face. Let $A$ count the enclosed faces and put
+\[
+ R_-=\min_{z\in\gamma}\|z\|_\infty,\qquad
+ R_+=\max_{z\in\gamma}\|z\|_\infty,\qquad
+ L(r)=\frac{\log(1+r)}{\log N}.
+\]
+\begin{theorem}\label{thm:origin}
+In the conditional law,
+\[
+          (L(R_-), L(R_+), L(\sqrt A))\ \Longrightarrow\ (U,U,U),
+                       \qquad U\sim{\rm Uniform}[0,1].
+\]
+For each of the three coordinates the distribution function differs from that of $U$ by $O(\log\log N/\log N)$ uniformly on the real line.
+\end{theorem}
+It follows that every fixed bounded window misses the cycle with probability tending to one, and that $R_+/N\to0$ in probability. The result is a distributional statement on scales, not an identification of a rescaled conformal loop shape.
+
+\section{Duality and the first walk}
+The dual graph has one vertex per face and a wired exterior vertex $\partial$. Keep the parallel edges at the corners. Taking complementary dual edges is a bijection from connected spanning unicycles to two-component spanning forests. Indeed connectivity on the primal side excludes dual cycles, and Euler's formula determines the number of components. Conversely an acyclic complement gives primal connectivity. The cut separating the two dual trees is precisely the primal cycle. Under our conditioning the two trees contain $0$ and $\partial$ respectively. Denote their vertex sets by $C_0,C_\partial$. The conditioning gives a uniform rooted forest, equivalently a uniform spanning tree with the roots identified and the labels of edges retained. Thus the exact cycle law is obtained by running Wilson's algorithm with these two roots and taking the cut. This also gives the area $A=|C_0|$. See \cite[version~2, Section~5]{KKW} for the two-forest interpretation.
+
+For any $y$ in the box Wilson's algorithm \cite{W} may start at $y$, so
+\[
+             \Pr(y\in C_0)=\Pr_y(\tau_0<\tau_\partial)
+                     = 1-\frac{\log(1+\|y\|_\infty)}{\log N}
+                         + O(1/\log N).
+\]
+The error is uniform. Indeed the square-lattice potential kernel is harmonic away from zero, equals zero there, and is $(2/\pi)\log|y|+O(1)$ off zero \cite[Theorem~4.4.4]{LL}. Stop it at the first hit of zero or first step out of the square, retaining the exact exit position for the estimate. Conditional on the initial loop-erased path, the other walks are run to hit the resulting forest, with the two components still distinguished.
+
+\section{Two crossing estimates}
+We spell out the planar estimates used for the second stage. Radii in these estimates can be rounded, and only sufficiently large inner radii are used.
+
+\begin{lemma}\label{lem:avoid}
+Suppose a connected lattice path crosses the annulus of inner radius $r$ and outer radius $R$ about a lattice point, $R\ge10r$. The probability for simple random walk to traverse that annulus, in either direction, without meeting the path is at most $C(r/R)^\eta$ for absolute $C,\eta>0$. The bound holds for a walk started on the appropriate side and stopped on first reaching the opposite side. Killing the walk elsewhere counts as failure.
+\end{lemma}
+\begin{proof}
+At an intermediate scale $s$, from any site with radius in $[s,s+2]$, the walk has probability bounded below of tracing a closed subpath around the center before leaving $s/3<|z|<3s$, with the same assertion for square radii. Here and below the choice of norm changes fixed factors only. For completeness one can prescribe a narrow tube around a polygonal circuit of winding one with a transverse self-crossing near its base. Start by crossing a small rectangle in one direction, follow the circuit around the center and return to cross the same rectangle in the transverse direction. Require the two crossings to traverse opposite pairs of sides away from the corners. A sufficiently small uniform perturbation preserves these requirements and the intervening winding number. In a planar lattice the crossings intersect at a vertex, giving a closed subwalk separating the inner and outer boundaries. The functional central limit theorem gives a positive lower bound at all large scales, since Brownian motion has positive probability to follow such a fixed tube. Compactness of starting directions, or finitely many tubes, gives uniformity. This is the elementary annulus argument behind a nonsharp Beurling bound. See also \cite[Section~6.8]{LL}.
+
+Use successive first visits to intermediate radii separated by factors of sixteen and with their factor-three annuli contained in the original annulus. A circuit intersects every crossing path. The strong Markov property bounds the probability of avoiding such an intersection by a fixed number less than one raised to the number of tests, proving the claim in both directions.
+\end{proof}
+
+\begin{lemma}\label{lem:ring}
+Suppose a path of the initial forest, belonging to one root, has been exposed. For $R$ with $(\log N)^3\le R\le N/10$, assume that from every site at radius between $R/2$ and $2R$ the probability of reaching the opposite root before this path is at most $\delta$. Here the initial forest consists of this path, its root and the other root. Then with conditional probability at least
+\[
+                        1-C(\log N)^2\delta-CN^{-2}
+\]
+all sites of the ring $\|x\|_\infty=\lfloor R\rfloor$ belong to the same root as the path.
+\end{lemma}
+\begin{proof}
+Take $h=R/(K\log N)$ with an absolute $K$ to be chosen large. In the annulus $2R/3\le\|x\|_\infty\le 3R/2$ take a net of lattice sites of mesh at most $h$, of cardinality $O((K\log N)^2)$. Run Wilson from all these sites first, skipping sites already visited. Up to the first attachment to the opposite root, each failure probability is at most $\delta$: the forest of the favored root only grows and that of the opposite root has not changed. A union bound handles this stage. The exceptional event includes any failed attachment together with all the vertices added by that walk.
+
+After success each point in the smaller annulus $3R/4\le\|x\|_\infty\le5R/4$ is within $h$ of the favored tree, which is connected to its root outside the larger annulus. The tree therefore crosses the annulus of radii $2h$ and $20h$ centered at the point, for sufficiently large $N$. A fresh walk there has probability at least $p>0$ of hitting it before moving $20h$, by the same circuit argument at scale $6h$ after reaching that radius. The circuit is inside the annulus of radii $2h$ and $20h$. This reasoning also applies if the walk is killed earlier on the tree.
+
+Now run Wilson from every remaining site of the prescribed ring. A first failure would require a walk to go at least $R/5$ before hitting the tree. Stop after successive displacements of $20h$ until leaving the smaller annulus. At least $c K\log N$ trials are needed. The strong Markov property gives probability at most $(1-p)^{c K\log N}$ per site. Choose $K$ large and sum over the $O(N)$ sites. This proves the estimate. The tree may use the wired vertex. The paths from net points up to their first arrival at that vertex are ordinary lattice paths and suffice for the local argument.
+\end{proof}
+
+\section{Proof of the scale law}
+Take $M=(\log N)^B$, with $B$ large enough that $C(\log N)^2 M^{-\eta}=O((\log N)^{-2})$ in Lemma~\ref{lem:avoid}. We may take $B>4$. Let $10M\le R\le N/(10M)$.
+
+For the lower tail bound start Wilson at a point of radius $\lfloor MR\rfloor$. With probability
+\[
+               1-\log R/\log N + O(\log\log N/\log N)
+\]
+this point attaches to $0$. Its loop-erased path then connects zero to radius $\lfloor MR\rfloor$. A walk from the annulus of Lemma~\ref{lem:ring} must avoid this crossing path on its way out to $\partial$. Apply Lemma~\ref{lem:avoid} from $3R$ to $MR/2$, then Lemma~\ref{lem:ring}. With the indicated error the ring belongs entirely to $C_0$. Every site inside it must also belong to $C_0$, since a connected path from such a site to $\partial$ must meet the ring. Thus $R_-\ge R-2$.
+
+For the opposite bound use a separate Wilson ordering with first point at radius $\lceil R/M\rceil$. Now its probability of attaching to $\partial$ is
+\[
+                       \log R/\log N + O(\log\log N/\log N).
+\]
+On this event the initial path crosses from near radius $R/M$ to the exterior. A walk from the annulus must avoid that path going \emph{inward} to zero. Use Lemma~\ref{lem:avoid} from $R/3$ to $3R/M$ and Lemma~\ref{lem:ring}. The ring then lies in $C_\partial$ except with the indicated error. There can be no vertex of $C_0$ beyond that ring by connectedness. This gives $R_+\le R+2$.
+
+These inequalities concern the same probability law because the Wilson order is arbitrary. Shifting $R$ by at most a fixed factor absorbs rounding and strict inequalities. Using $R_-\le R_+$ yields the claimed uniform approximation to both tails throughout the indicated range. The two missing end ranges each have logarithmic width $O(\log\log N/\log N)$ on the normalized scale. Monotonicity and the bounds on the support handle them. Since the square of radius $R_-$ lies inside the closed Jordan region and that region lies in the square of radius $R_+$,
+\[
+                         4R_-^2\le A\le4R_+^2.
+\]
+This gives the area assertion. Finally the two ordered logarithmic radii are uniformly bounded and have the same marginal limit. Their nonnegative difference has mean tending to zero. They therefore converge jointly to the same variable, and the area coordinate follows by the same inequalities. This proves Theorem~\ref{thm:origin}.
+
+
+\section*{Verification scope}
+The Lean file \texttt{OriginLoop} checks scalar bounds used for the tail comparison, logarithmic normalization and net error. The forest correspondence, Wilson exploration, planar crossing and convergence arguments are in prose. The script \texttt{origin\_loop.py} independently compares cycle interiors obtained by leaf deletion and ray crossing with the two dual components on small grids. For three by three faces it finds 37,632 enclosing unicycles and conditional mean area three. It checks each one-face conditional probability using the inverse of the killed dual Laplacian.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{OriginLoop.squeeze}, \texttt{OriginLoop.netCost}, \texttt{OriginLoop.annulusBound} and \texttt{OriginLoop.tailGap} verify the scalar estimates used in comparing the tails. The spatial exploration and the weak convergence proof are in the text. Direct enumeration checks the dual interpretation on small grids.\par}
+
+The accompanying \texttt{Kenyon243.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KKW} A.~Kassel, R.~Kenyon and W.~Wu, \emph{On the uniform cycle-rooted spanning tree in the square lattice}, \href{https://arxiv.org/abs/1203.4858v1}{arXiv:1203.4858v1}. See also \emph{Random two-component spanning forests}, \href{https://arxiv.org/abs/1203.4858v2}{version 2}.
+\bibitem{W} D.~B.~Wilson, \emph{Generating random spanning trees more quickly than the cover time}, Proc.\ STOC (1996), 296--303.
+\bibitem{LL} G.~F.~Lawler and V.~Limic, \emph{Random Walk: A Modern Introduction}, Cambridge University Press (2010), \href{https://www.math.uchicago.edu/~lawler/srwbook.pdf}{Sections~4.4 and~6.8}.
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v1\#page=31}{On the uniform cycle-rooted spanning tree in $\mathbb{Z}$$^{2}$, Version 1, \S{}8, item 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

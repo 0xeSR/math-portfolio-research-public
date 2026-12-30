@@ -1,0 +1,22 @@
+# Further Clifford entropy range and β in (1,2) upper
+
+This isolates what the spectral-cluster collision proof itself establishes beyond the current arbitrary-CPTP complete boundary. Periodic full pair random uniform two-qubit Clifford, independent homogeneous Pauli noise (binary or arbitrary nonzero mark law), total p, a=ln1/p=o(n). Same extends fixed-d generalized Pauli-permuting exact-design gates when such ensemble exists (not asserting every d has one) and bounded-coverage full matchings. For concrete qubits:
+1. If np→0, a→∞, ln(2+n²p)=o(a), then exact full min/restart/τ entropy cutoff t*=ln4/H(Pauli law). In particular p=n^-2+o(1) with exponent converging2 from either side (e.g. p=n^-2 e^{sqrt ln n}, any fixed power of ln n, etc.), not merely n²p=o(ln n). Clifford complete identity avoids noisy-prefix smoothing.
+2. For p=n^-β, fixed 1<β<2, lower min complete→1 if t p a→c<ln4; full upper→0 if c>ln4 * β/[2(β−1)]. This is not matching entropy coefficient at β<2, but sufficient depth still O(1/[p ln1/p]) instead of O(1/p) for fixed β. No β<=1 result.
+
+For actual local Haar/exact designs with arbitrary CPTP, same centered normalized CHOI upper (and full lower) at these stated c ranges by relative transfer proofs; no full diamond upper inferred from Choi, not part of theorem here.
+
+## Proof of collision count range
+
+Spectral Q/E cluster proof SPECTRAL_CLUSTER_BETA_TWO (and arbitrary Pauli marks extension) no-singleton term for difference count m=2r has base (C r/M)^r multiplied by geometric sum with ratio ≤C r n/t. For typical original count k~Θ(n/a), t p a→c, r<=k, ratio O(n²p)=O(R). Without demanding ratio<1, bound sum by (r+1)(C(2+R))^r. Factor r+1≤2^r, so conditional no-singleton term <=[C r(2+R)/M]^r. For arbitrary marked overlap m=2r+s', floor(m/2)=h>=r; ratio bound uses m<=2k and yields base (Ck(2+R)/M)^h, plus C^{O(k)} and possible extra k/t. Since k/M=Θ(p), and p(2+R)=O(p+n²p²)->0 under np→0, we may bound power h by r, absorb constants. Exactly-one singleton q-scaled term unchanged ≤C^{O(k)}(k/t)^r, ≥2 term C^{O(k)}/q. Correct raw time-profile counting still valid if t≫n; for p=n^-β β>1, t~n^β/ln n≫n; for regime1 ln(2+R)=o(a) implies p<=n^-2+o(1) or smaller, so also. 
+
+Average over overlaps s=k−r, probability ≤binom(k,s)(2k/M)^s≤binom(k,s)(C p)^s, same weights for identical location sets. Thus
+    q E Σ μ_k²−1 <= C^(2k)/q + (C np)^k + q[C p(2+n²p)]^k
+uniform typical k, constants absolute or fixed d. This follows exact uniform baseline 1/q and all previous singleton estimates, just modified no-singleton ratio. If ln(2+R)=o(a), last exponent n ln4−k a+o(n) for k=Θ(n/a); above entropy choose typical lower k>=c_- n/a, c_->ln4. First terms exp(−Ωn) or vanish since k=o(n), a−lnn≥(1/2−o(1))a in this regime. If p=n^-β, 1<β<2, then
+    ln[p(2+R)] = −(2β−2)ln n+O(1),
+    k~c n/(β ln n),
+so exponent negative linearly whenever c>ln4·β/[2(β−1)] with fixed slack. Singleton term exponent −k(β−1)lnn+O(k) negative. Cauchy-Schwarz gives conditional TV→0, mixture typical-count probability→1 and Markov. For Clifford channel full diamond equals TV of Pauli label mixture vs uniform and τ optimal comparator exactly, actual restart τ. Lower proper binomial support rank (with factor3^k marks), independent gates, gives entropy lower c<ln4 as before.
+
+For arbitrary CPTP centered all-complement signed defect proof, each no-singleton good-cluster decrement loses ratio O(R) only per GOOD cluster c_g decrement, max h=floor(Gd/2); defect cluster decrement ratio O(k/t) small under np→0. Thus factor (C(2+R))^h, same exponent after one-sided defect p^d and overlap p^s weighted (d+s+h>=floor((k+l)/2)). Because p(2+R)≥p and tends0, overcount all defects/overlaps by its powers if needed. This gives same exponent condition for centered normalized Choi above, first-exit boundary exp(−Ω(n/a)) unchanged since M p²=Θ(n p/a)→0. Noncentered Choi positive domination baseline 1+O(kp) also ->1. Haar relative-unitary covariance identity matches Clifford purity for Pauli noise, likewise Choi-only. Full diamond arbitrary CPTP lower via low-rank comparator test remains. Do NOT infer arbitrary Haar/CPTP complete upper here.
+
+Historical prior Mele Hexagon v2 complete weak-noise lattice Prop E1 for p≪1/n (here β>1) gives sufficient O(1/p), so these narrower Clifford complete upper improve by factor ln(1/p) but not necessarily optimal constants β<2. BHH and Dalzell measured-white-noise credited. No priority claim. AI-assisted research.

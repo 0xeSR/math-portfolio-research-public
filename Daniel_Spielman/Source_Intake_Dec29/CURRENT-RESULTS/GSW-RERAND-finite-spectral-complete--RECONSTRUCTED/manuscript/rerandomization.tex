@@ -1,0 +1,81 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=21mm}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Finite-sample spectral guarantees for Mahalanobis rerandomization}
+\author{Sai Suhas Rangineeni}
+\date{28 December 2026 (reconstructed manuscript)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Harshaw, Sävje, Spielman and Zhang explicitly leave finite-sample operator-norm balance--robustness guarantees for Mahalanobis rerandomization beyond their analysis. We bound assignment covariance logarithmically in inverse acceptance probability and covariate covariance directly in terms of the Mahalanobis threshold. A centered full-rank covariate family with positive threshold realizes the matching logarithmic order over arbitrary dimensions.
+\end{abstract}
+\section{Actual finite model}
+Let $n=2m\geq2$ and let $z\in\{-1,1\}^n$ be uniform among balanced sign vectors, $\mathbf1^\top z=0$. For centered full-column-rank $X\in\mathbb R^{n\times d}$, $1\leq d\leq n-1$, write $V=\operatorname{col}(X)$ and $P_V$ for its projection. The equal-size source Mahalanobis criterion is
+\[
+A=\left\{z:\frac{n-1}{n}\|P_Vz\|^2\leq a\right\},\quad a>0,\quad p=\Pr(A)>0.
+\]
+Indeed the covariate mean difference is $2X^\top z/n$. Sign covariance has diagonal one and common off-diagonal $-1/(n-1)$ by symmetry and zero sum, so the difference has covariance $4X^\top X/[n(n-1)]$. Rejection sampling gives the conditional uniform law on $A$, with mean zero by sign symmetry. Define
+\[
+R=\|\operatorname{Cov}(z\mid A)\|_2,\quad
+B=\|\operatorname{Cov}(X^\top z\mid A)\|_2.
+\]
+These are the spectral measures whose finite-sample relation to threshold is left unresolved in the source supplement \cite{gsw}.
+\section{Universal finite-sample guarantees}
+\begin{theorem}
+For every such design,
+\[
+R\leq\min\{n,16(1+\log(2/p))\},\qquad
+B\leq\min\{R,na/(n-1)\}\|X\|_2^2 .
+\]
+The logarithmic bound holds for any complement-symmetric acceptance rule.
+\end{theorem}
+\begin{proof}
+Assign the subjects uniformly to $m$ ordered pairs and independently orient each pair with opposite signs. Every balanced sign vector has $(m!)^2$ preimages under a uniform permutation of a fixed balanced vector; hence this is the actual complete randomization. For $\|u\|_2\leq1$ the contrast $Y=u^\top z$, conditional on pairing, is a sum of independent uniform signs times paired differences. Since $\cosh t\leq e^{t^2/2}$ and the sum of squared paired differences is at most $2\|u\|^2$, $E e^{tY}\leq e^{t^2}$ for all $t$.
+
+Put $L=1+\log(2/p)\geq1$, $t=\sqrt L$. Pointwise
+\[
+y^2\leq 8L+\frac{8}{L}e^{t|y|-2L}.
+\]
+For $|y|\leq2t$ this is immediate. Otherwise set $r=t(|y|-2t)>0$ and use $r^2\leq4e^r$ and $|y|^2\leq8t^2+2(|y|-2t)^2$. Since
+\[
+E[e^{t|Y|-2L}\mid A]\leq p^{-1}e^{-2L}(E e^{tY}+E e^{-tY})
+\leq (2/p)e^{-L}=e^{-1},
+\]
+we obtain $E[Y^2\mid A]\leq8L+8/L\leq16L$. Also $\|z\|^2=n$, and mean zero gives the covariance bound.
+
+For an orthonormal basis matrix $E$ of $V$, write $X=EQ$. For any unit $b$, with $\beta=Qb$,
+\[
+(b^\top X^\top z)^2\leq\|\beta\|^2\|P_Vz\|^2
+\leq\tfrac{n}{n-1}a\|X\|_2^2
+\]
+on $A$. The second bound follows from $R\|Xb\|^2$.
+\end{proof}
+Since conditional covariance has trace $n$ and kernel containing $\mathbf1$, $R\geq n/(n-1)$. If $d<n-1$, the projection of covariance on $V$ has trace at most $na/(n-1)$; hence $R\geq(n-na/(n-1))/(n-1-d)$. This makes the balance--robustness constraint explicit.
+
+\section{Sharp probability order}
+\begin{theorem}
+There are actual centered full-rank covariate families of dimension $n-2$, $n=2m\to\infty$, and strictly positive thresholds with $R=n$ and $p=2/\binom{n}{n/2}\geq2^{-n}$. Hence an $o(\log(1/p))$ universal upper bound is impossible.
+\end{theorem}
+\begin{proof}
+Choose a canonical balanced sign $z_0$ and $v=z_0/\sqrt n$. For $n\geq4$ choose $X$ as an orthonormal basis of $\{\mathbf1,v\}^{\perp}$. On balanced $z$,
+\[
+\|P_V z\|^2=n-(v^\top z)^2 .
+\]
+This equals zero precisely at $z=\pm z_0$. Finite support implies a strictly positive threshold exists below every nonzero score after scaling by $(n-1)/n$. Actual rerandomization then accepts exactly these two draws. The conditional covariance is $z_0 z_0^\top$, of norm $n$. The stated acceptance probability follows from uniformity and $\binom n{n/2}\leq2^n$. It tends to zero and $n\geq\log(1/p)/\log 2$. The row norms of this orthonormal basis matrix are bounded by one. This is sharp over arbitrary dimension; fixed low dimension is not claimed.
+\end{proof}
+\section{Source, priority and replay}
+The primary source is Harshaw et al. \cite{gsw}, v7 Supplement S6.1.1, expressly describing the missing finite-sample spectral balance and robustness guarantees of rerandomization. Morgan--Rubin and Li--Ding--Rubin \cite{ldr} are prior theory; Schindl--Branson \cite{sb}, Theorem 1, treats asymptotic covariance of quadratic-form rerandomization. Standard subgaussian conditioning tools are credited; the precise finite spectral log bound together with matching actual positive-threshold construction is the extension. Novelty is provisional.
+
+Five recovered Lean modules check finite conditional logarithmic moment bound, actual uniform permutation contrast MGF by pair flips, zero accepted mean and Mahalanobis directional threshold and robustness inequalities, accepted-mass lower bound, projection residual identity and exact positive-threshold extreme event. The standard whitening and equal-permutation-fiber source equivalences, exact binomial formula and trace inequality are ordinary linear algebra/counting in this manuscript. Fresh replay receipts are provided separately; this manuscript and source tree are reconstructed after workspace loss, not claimed byte-identical to prior artifacts.
+
+\paragraph{AI disclosure.} OpenAI assistance was used for research, mathematical derivation, formalization, drafting and restoration. No independent expert review or submission is claimed.
+\begin{thebibliography}{9}
+\bibitem{gsw} C. Harshaw, F. Sävje, D. A. Spielman, P. Zhang, \emph{Balancing Covariates in Randomized Experiments with the Gram--Schmidt Walk Design}, arXiv:1911.03071v7, S6.1.1. \url{https://arxiv.org/html/1911.03071v7}.
+\bibitem{ldr} X. Li, P. Ding, D. B. Rubin, \emph{Asymptotic theory of rerandomization in treatment--control experiments}, PNAS (2018). \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC6140533/}.
+\bibitem{sb} K. Schindl, Z. Branson, \emph{A Unified Framework for Rerandomization using Quadratic Forms}, JASA (2026). \url{https://arxiv.org/abs/2403.12815}.
+\end{thebibliography}
+\end{document}

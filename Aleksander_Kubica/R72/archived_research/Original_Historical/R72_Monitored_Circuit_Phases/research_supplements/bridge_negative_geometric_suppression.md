@@ -1,0 +1,87 @@
+# Exponential mask-geometric suppression of potentially entropy-decreasing single-bridge openings
+
+Sai Suhas Rangineeni
+
+## Scope and theorem
+
+We consider ordinary independent Haar monitored nearest-neighbor brickwork on an even periodic ring of L>=8 sites, with t>=2 gate layers, maximally mixed initial physical state purified by the initial reference, and independent Bernoulli(p) rank-one projective monitoring after each layer. The proposed estimate concerns only opening a measured internal wire between two distinct open-wire gate components. It does not concern opening a wire whose incident gates are already connected by another unmeasured route.
+
+Let H(M) be the expected terminal reference entropy in bits for a fixed complete mask M, averaging actual Born outcomes and all Haar controls. Let h_{L,t}(p)=E_p H(M)/L. For each internal wire e, hold all other mask bits fixed and compare H(M_{e=closed})-H(M_{e=open}), where closed means measured. Let B_e indicate that in the forced-closed pattern its incident gates belong to distinct open-wire components. Then, for every fixed 0<p_0<1/2, constants C_{p_0},c_{p_0}>0 exist uniformly for all 0<=p<=p_0 such that
+
+(1/L) sum over internal wires e E_{other masks} [ B_e (H(M_{e=closed})-H(M_{e=open}))_+ ]
+ <= 2(t-1) log_2(d) C_{p_0} exp(-c_{p_0} r),
+
+where r=max(0,min(floor((t-3)/2),floor(L/4)-1)).
+
+Moreover for sufficiently large L>=L_0(p_0), a time-band argument below improves that estimate to (t-1) log_2(d) C'_{p_0} exp(-c'_{p_0} t), uniformly for every t>=2 and all p<=p_0, with no upper horizon restriction. Thus the potentially positive contribution to the homogeneous-p Russo derivative from distinct-component internal openings tends to zero exponentially in any diverging depth, up to the factor t. This is an actual iid-mask bound independent of unverified qubit-input minimum-output-entropy claims. It does not prove a sign for the full derivative: same-component cycle openings are not bounded by this argument.
+
+## 1. Necessary spanning-component event
+
+Use the exact fixed-mask source-only Haar gauge factorization and single-wire bridge maximum theorem proved in the companion notes. The fixed-mask mean reference entropy is the sum of its independent open-wire gate-component weights. A component can have positive entropy weight only if it has both an initial reference input and an unmeasured terminal output. In particular it must reach both the first and last gate layers.
+
+Suppose e is closed and its incident gate components A,B are distinct. Opening it merges them. The already audited bridge inequality gives w(A union B)>=max(w(A),w(B)). Therefore opening cannot reduce total entropy if either component has zero weight. A positive contribution H(closed)-H(open)>0 implies both components have positive weights, hence both span between the first and last gate layers. The audited single-monitor entropy influence inequality bounds the absolute entropy change by log_2 d; this holds for fixed masks when all actual Haar/Born outcomes are averaged. One proof is to compare the measurement instrument with its random-phase unraveling (both average the same dephasing map), then absorb the known local phase into an adjacent Haar gate; each d-valued recorded unraveling increases information by at most log_2 d. Terminal wire opening is monotone nondecreasing because removing a final efficient local measurement cannot decrease pure-trajectory mean reference entropy (concavity and unchanged nonselective reference).
+
+It thus suffices to bound the probability that a forced-closed e separates two distinct open components each reaching the two time boundaries. No information about the conditional Haar states is needed to bound this event.
+
+## 2. Exact cylinder graph geometry and dual separator
+
+Represent gate centers by integer coordinates (j,s), with alternating j parity at successive layers s=1,...,t, and j periodic modulo the even L. Each internal wire is an edge joining (j,s) to (j±1,s+1). The gate graph embeds on an annular strip (cylinder) with the first and last rows on its two boundary circles, and straight diagonal internal wires. The elementary faces are diamonds except at the boundaries, where adding horizontal boundary segments between consecutive gate vertices yields triangular truncated diamonds. The added boundary segments are not random circuit edges. Each truncated diamond has its natural dual face center on time row 1 or t, respectively, the center of its full diamond in the unrestricted square lattice.
+
+Suppose one closed internal edge e has one endpoint in open component A, the other in a distinct B, and both components meet both boundary rows. Label all vertices of A by 1 and all other gate vertices by 0. Triangulate each interior diamond with either diagonal and extend the vertex labels piecewise linearly over the triangulated surface. The level set at value 1/2 is a finite disjoint family of embedded polygonal circles and proper arcs ending at boundary segment midpoints. Indeed, all triangle vertices have binary labels, so its intersection with a nonconstant-label triangle is one segment joining the midpoints of two different-label sides; there are no level-set vertices at triangle corners. Adjacent triangle segments join uniquely across their edges. The component through the midpoint of e is thus a simple circle or proper arc.
+
+Each real open-wire path of A or B avoids the entire level set: every vertex on such path has its component's respective constant label, and its edges interpolate that same constant. Both endpoints of e have such paths to each of the two boundary circles. Locally at the midpoint of e, the level curve crosses e transversely (piecewise linear segments on its incident triangles); the two endpoints are on opposite local sides.
+
+A simple closed curve in an annulus is either contractible and bounds a disk not meeting the time boundaries, or essential and separates the two boundary circles. In either case an endpoint's path to both boundaries is impossible if this curve crosses e: in the first case one endpoint is on the disk side, and in the second case neither side meets both boundaries. A proper arc with both endpoints on the same boundary of an annulus also cuts off a disk region not meeting the other boundary (the other complementary side contains that other boundary), so again one endpoint could not reach both. These separation facts follow by cutting the annulus along a radial arc and applying the planar Jordan curve theorem, or from the standard classification of simple curves in an annulus. They apply to the one chosen level curve even if there are other components of the level set, and do not require open clusters to have simple boundaries or to lack dangling branches.
+
+It follows that the level arc through e connects opposite boundary circles. Between successive crossings of real primal edges it remains inside a single cellulated face (possibly crossing the artificial diagonal of that face). Each crossed real edge has endpoints with distinct labels, hence must have been measured/closed: if it were open, its endpoint outside A would belong to A. The sequence of crossed real edges is thus a dual measured-edge walk connecting the boundary's truncated diamond centers on rows 1 and t, and includes the dual edge of e. The walk may visit the same face more than once; this does not invalidate connectivity. The first and last boundary segment intersections are only endpoints of the level arc, and require no random edges along the boundary itself.
+
+The dual graph is the corresponding strip of the square lattice with periodic spatial coordinate, whose adjacent centers differ by (+/-1,+/-1) in (j,s) coordinates. Each real closed primal edge corresponds to an open dual bond. If v is the chosen lower-time adjacent dual center of e, its dual measured cluster contains centers on both rows 1 and t; therefore it reaches a vertex whose temporal coordinate differs from that of v by at least (t-1)/2. Any dual walk achieving that displacement has graph distance at least that difference because one edge changes time by one. The same conclusion holds even for a top- or bottom-near edge, a cluster with dangling branches, or spatial winding paths.
+
+## 3. Uniform subcritical tail on the periodic strip
+
+Let v,w be the adjacent dual centers of e at times s,s+1. Choose the boundary row at temporal distance at least (t-1)/2 from v; it is also at distance at least (t-3)/2 from w. In the dual cluster with e forced open, choose a simple path from v to this far boundary row. If the path uses e, it must do so as its first edge (otherwise v repeats); remove that first edge and start at w. Consequently one of v,w connects to the far time row in the dual graph with the forced bond e deleted. For r=max(0,min(floor((t-3)/2),floor(L/4)-1)), this implies connection from one of those two centers out to square-lattice graph radius r, using only other wire masks. To see the periodic reduction explicitly, lift such a dual walk from its chosen starting center to the infinite (spatially unwrapped) square lattice. The walk necessarily exits the ball of radius r if its time displacement is sufficiently large. Use its initial segment up to first hitting radius r. Every vertex of the ball has horizontal coordinate at distance at most r from that center, so the ball, including its internal edges, injects under spatial period L: two distinct lifts projecting to the same site would have horizontal separation at least L, but 2r<L. The corresponding dual bond masks inside this lifted ball are independent Bernoulli(p), as distinct bonds correspond to distinct real primal wires. The finite time truncation only removes edges; adding independent bonds to complete the ordinary square-lattice ball can only increase the connection probability.
+
+For bond percolation on the square lattice the exact critical probability is 1/2 (H. Kesten, Communications in Mathematical Physics 74 (1980), 41-59, https://projecteuclid.org/euclid.cmp/1103907931). Subcritical exponential one-arm decay follows, for instance, from Duminil-Copin and Tassion, A new proof of the sharpness of the phase transition for Bernoulli percolation on Z^d, arXiv:1502.03051, https://arxiv.org/abs/1502.03051. Thus under the iid law on the other masks, each of the two possible starting-center events is bounded by C_{p_0} exp(-c_{p_0} r) uniformly for 0<=p<=p_0, by adding the omitted bond as an independent bond and stochastic domination by p_0. For r=0 choose C_{p_0}>=1. The union bound thus gives 2C_{p_0} exp(-c_{p_0} r). No division by p or conditional Haar independence assertion is required.
+
+## 4. Derivative contribution and asymptotic scope
+
+For a finite mask space, differentiation of the Bernoulli expectation gives exactly
+
+d h_{L,t}/dp = (1/L) sum over all monitor opportunities e E_{other masks}[ H(M_{e=closed})-H(M_{e=open}) ].
+
+At p=0 the bridge contribution is exactly zero for t>=2: the graph on each consecutive pair of layers is a cycle of L gates and L real internal wires; after forcing at most one wire closed all such two-layer subgraphs remain connected, and their overlapping rows connect the entire gate graph. (For t=1 there are no internal opportunities.) The p=0 case is consistent with the uniform bound. There are L(t-1) internal wire opportunities; the final layer opportunities contribute nonpositively by terminal measurement concavity. For internal e on B_e, any positive difference requires the spanning event and is at most log_2 d, from Section 1. Sections 2-3 bound its expectation by 2 log_2(d) C_{p_0} exp(-c_{p_0} r). Summing proves the theorem.
+
+For t growing with L and t<=L/2, r>=t/2-O(1), so the bound vanishes exponentially in t up to a polynomial prefactor. For t>=L/2, r>=L/4-O(1); hence t<=exp(alpha L) with alpha<c_{p_0}/4 gives exponential smallness in L after the prefactor. The stated diverging-horizon result covers both ranges. The constants are not optimized. These estimates isolate the potentially negative joining of two already-active components as asymptotically rare. They do not control opening edges between already-connected gates, which may create cycles inside a single active component and need not produce a spanning dual cut. Thus this does not prove stationary h_infinity(p) monotonicity, a full finite-depth p-monotonicity range, or exponential passive lifetime across the positive phase.
+
+## 5. Full-depth strengthening by independent dual bands
+
+The deterministic contour reaches both boundaries, which permits a stronger bound than the single local radius when t is much larger than L. Put b=floor(L/4)-1. Choose L_0>=8 sufficiently large, depending only on p_0, so for all L>=L_0, b>=1 and
+
+L C_{p_0} exp(-c_{p_0} b) <= exp(-c_{p_0} b/2).
+
+Partition the temporal interval from dual row 1 to row t into floor((t-1)/b) successive full bands of height b and a final partial band. Adjacent full bands share their boundary vertices but no random bonds. A measured-dual path crossing the entire interval forces a vertical crossing in every full band: take the path segment between its last visit to the band's lower row prior to its first subsequent visit to the upper row. This segment remains inside the band because each dual bond changes time by one.
+
+For any band not containing the forced dual edge e, the probability of a band crossing is at most L C_{p_0} exp(-c_{p_0} b): union bound over at most L dual centers on the lower row, then use a radius-b connection and the same injective local square-lattice ball argument as Section 3. The band edge sets are independent under the other-mask law. Skip at most one full band containing e. If t-1>=4b then the number of remaining full bands is at least floor((t-1)/b)-1 >= (t-1)/(2b). Their crossing probabilities multiply, giving
+
+Pr[forced closed e separates two spanning components] <= exp(-c_{p_0}(t-1)/4).
+
+If t-1<4b, the endpoint radius in Section 3 satisfies r>= (t-1)/4-2. Its bound is at most 2 C_{p_0} exp(2c_{p_0}) exp(-c_{p_0}(t-1)/4). Combining the two regimes proves the stronger advertised estimate with c'_{p_0}=c_{p_0}/4 and e.g. C'_{p_0}=2 C_{p_0} exp(9c_{p_0}/4). There is no restriction on how large t may be compared with L.
+
+For p=0 it is exactly zero as noted in Section 4. The t prefactor in the derivative bound now causes the bridge contribution to vanish along any sequence t=t(L)->infinity with L>=L_0, even beyond exponential horizons.
+
+## 6. Uniform coupled-opening and cycle reduction corollaries
+
+Consider an unforced base iid mask at p<=p_0 and all possible masks obtained from it by opening some measured internal wires, with terminal wire openings also allowed. A measured-dual bottom-to-top crossing in any of these supergraphs would already have existed in the base mask, since opening primal wires deletes rather than adds measured dual bonds.
+
+The probability that the base mask has any such crossing is bounded by L C''_{p_0} exp(-c'_{p_0} t), for some fixed constant C'' and the preceding exponent. For t-1>=4b use the band-product argument of Section 5 without any forced edge to skip. For t-1<4b use a union bound over the at most L lower-row dual centers and a lifted radius min(t-1,b) (at least (t-1)/4 up to rounding). Therefore, on a single event of probability at least 1-min(1,L C'' exp(-c' t)), no active-active distinct-component bridge opening is possible in ANY supergraph of the base mask. In particular every sequence of openings in which the two incident gates are distinct components at the moment of each internal opening is mean-entropy nondecreasing on this event, regardless of the order or selection. Here mean entropy always means H of the complete mask, with Haar/Born laws averaged, not pointwise trajectory entropy. The assertion follows from the earlier single-bridge maximum theorem, and final wire openings are independently monotone. This uniform event becomes likely for t>=K ln L with sufficiently large fixed K.
+
+For the full homogeneous-p derivative define the signed cycle contribution C_{L,t}(p) by summing the internal-wire Russo terms only when the two incident gate vertices of the forced-closed pattern already lie in the same open-wire component, divided by L. Let p_1<p_2<=p_0. Since terminal terms are nonpositive and the remaining positive distinct-component terms have the stated exponentially small bound,
+
+h_{L,t}(p_2)-h_{L,t}(p_1)
+ <= int_{p_1}^{p_2} C_{L,t}(p) dp + (p_2-p_1)(t-1) log_2(d) C'_{p_0} exp(-c'_{p_0}t).
+
+This exact inequality identifies the only uncontrolled source of a stationary monotonicity violation in this p interval: the integrated signed cycle contribution must remain positively separated from zero if the thermodynamic stationary entropy increases. The statement is a reduction, not proof of a violation or of monotonicity. In particular neither the no-crossing event nor the single-bridge theorem constrains opening edges that create cycles within an already-connected component.
+
+Classical subcritical percolation and annulus separation are established results; the contribution here is their scoped application to the exact Haar bridge entropy comparison and Russo decomposition. External priority of this application has not been established. Written proof; no full Lean formalization. Independent written-proof audit PASS, including the forced-edge removal and all-depth disjoint-band strengthening.
+
+Disclosure: Developed with AI assistance.

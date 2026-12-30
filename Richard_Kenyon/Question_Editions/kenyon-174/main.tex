@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Circuit Traces and the Averaged Unitary Multiweb Model},
+pdfsubject={Kenyon research questions, no. 174}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Circuit Traces and the Averaged\\Unitary Multiweb Model}\\[0.4em]
+\large Kenyon research questions, no. 174}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+On finite plane graphs a unitary perturbation gives a determinant of half the real matrix size and a circuit formula for every coefficient. Haar averaging produces an explicit positive factorial interaction. Uniform signed permutation matrices give the same average.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Study the interacting 2n-dimer model in the presence of a U(n) connection~\cite{QuestionSource}.
+
+The circuit formula keeps the order of matrices and applies to noncommuting labels. In the average only pairs of matching row and column sets survive on each edge. This explains the doubled support and makes the ratios of weights after an alternating cycle change explicit.
+
+\section{A determinant in half the dimension}
+We address the finite-model question of \cite[Problem~1]{KW}. Fix a loopless plane graph with an even number $V$ of vertices. Let $w_e$ be edge variables and $n\ge1$. Label a spanning tree by the identity in a Kasteleyn gauge. The central face holonomies in \cite[Section~5]{KW} are powers of $J$, so the remaining Kasteleyn labels can be taken to be powers of $J$. Indeed, the edges outside the tree are a dual spanning tree, and the face equations determine their labels from the leaves towards the outer face. Work componentwise for the transport calculation, or just prescribe such scalar labels directly. In complex notation write the labels as $\zeta_{uv}\in\{1,-1,i,-i\}$.
+
+Use the perturbation $U_{uv}\in U(n)$, with reverse labels the respective inverses. Write $B_{uv}=\zeta_{uv}U_{uv}$, and define the Hermitian block adjacency matrix $A$ by
+\[
+           A_{uv}=w_{uv} B_{uv},\qquad A_{vu}=w_{uv}B_{uv}^* .
+\]
+A missing edge contributes zero and parallel edges add. There are $d=nV$ rows. We normalize the overall sign so that the monomial of a perfect matching, taken $2n$ times, has coefficient one.
+
+\begin{theorem}\label{thm:det}
+The multiweb generating polynomial in this normalization is
+\[
+                    Z(U,w)=(-1)^{d/2}\det A.
+\]
+For a bipartite graph with equal parts, if $C$ is the black-to-white block of $A$, this is $|\det C|^2$ for real weights.
+\end{theorem}
+\begin{proof}
+On reordering all real components before all imaginary components, the skew matrix of \cite[Theorem~5]{KW} becomes $\rho(iA)$, where
+\[
+       \rho(X)=\begin{pmatrix}\Re X &\Im X\\ -\Im X&\Re X\end{pmatrix}.
+\]
+The reordering contributes a fixed sign. This representation preserves products, takes adjoints to transposes and has real determinant $|\det X|^2$, by complex change of basis. A unitary diagonalization of $A$ therefore gives a Pfaffian congruence with determinant one. For diagonal real $A$ the Pfaffian is $(-1)^{d(d-1)/2}\det A$, which equals the displayed expression. In these global coordinates a matching taken $2n$ times contributes $(-1)^{d/2}$ to the determinant before the prefactor, proving the sign convention. For bipartite graphs interchange the two column blocks.
+\end{proof}
+
+\section{A trace without a reduction of the web}
+Take multiplicities $m_e$ summing to $2n$ at every vertex. Label the $m_e$ copies of edge $e$ separately. Choose a direction on each copy so that each vertex has $n$ incoming and $n$ outgoing arrows. At each vertex choose a bijection of its incoming arrows with its outgoing arrows. This determines a set $\mathcal C$ of directed circuits on the labeled copies. For a circuit $\gamma$ use the product $B(\gamma)$ of its matrices in traversal order, in the row-to-column convention of $A$. Taking the trace makes the starting point immaterial.
+
+\begin{theorem}\label{thm:circuits}
+The normalized coefficient of $w^m=\prod_e w_e^{m_e}$ in $Z$ is
+\[
+ \frac{(-1)^{d/2}}{\prod_e m_e!}
+     \sum_{\text{orientations and bijections}}
+        (-1)^{|\mathcal C|}\prod_{\gamma\in\mathcal C}
+                                      \operatorname{tr} B(\gamma).
+\]
+Gauge changes cancel along each circuit. The total is real, as can also be seen by reversing all circuits.
+\end{theorem}
+\begin{proof}
+Expand the following formal identity to order $d$ in $s$.
+\[
+  \det(I+sA)=
+       \exp\left(\sum_{r\ge1}(-1)^{r-1}s^r
+                        \operatorname{tr}(A^r)/r\right).
+\]
+It follows immediately by diagonalization or the formal logarithm. Replace each $w_e$ by the sum of $m_e$ different indeterminates, assigning zero when $m_e=0$. Extract the product of all $d$ distinct indeterminates. On the left this gives the desired determinant coefficient times $\prod_e m_e!$. A length-$r$ circuit with distinct labels is counted $r$ times by its possible starting positions, even if some vertices repeat. This cancels the $1/r$. The exponential factorial cancels the ordering of the circuits. The resulting circuit decompositions are exactly the balanced orientations and local bijections described above. The product of signs is $(-1)^{d-|\mathcal C|}$ and $d$ is even.
+\end{proof}
+
+\section{Averaging and the induced interaction}
+\begin{theorem}\label{thm:average}
+Give the edges independent Haar $U(n)$ labels, choosing once per undirected edge, or independent uniform signed permutation matrices. Under either law,
+\[
+   \mathbb E Z(U,w)=(n!)^V
+       \sum_{\substack{k_e\ge0\\\sum_{e\ni v} k_e=n\ \forall v}}
+          \prod_e\frac{(n-k_e)!}{n!\,k_e!}w_e^{2k_e}.
+\]
+Consequently the averaged polynomial has nonnegative coefficients, supported precisely on doubled $n$-dimer configurations. At $n=1$ it is the ordinary matching partition function with squared weights.
+\end{theorem}
+\begin{proof}
+For row and column sets $I,J$ of size $k$ let $D_{I,J}$ denote the corresponding minor of a single random label. With a possibly different size in the second minor, we have
+\[
+ \mathbb E D_{I,J}\overline{D_{I',J'}}
+       =\frac{\mathbf 1_{\{I=I',\ J=J'\}}}{\binom nk}.
+\]
+Indeed a row or column sign flip in a symmetric difference kills an unmatched term. The matching squared norms have the same average by permutations, and their sum over row sets for fixed column set is one by Cauchy--Binet. Both laws have precisely the invariances needed here.
+
+In the expansion of $\det A$ group permutations by the row sets and column sets assigned to each directed edge. Within those sets, summing with the permutation signs gives the corresponding block minors and an overall sign. The forward and reverse minors of one edge have a nonzero joint expectation only when row and column sets are interchanged, by the identity just proved. Hence their sizes coincide, say $k_e$, the scalar phases cancel, and the remaining factor is $w_e^{2k_e}/\binom n{k_e}$.
+
+For clarity about the sign, use the same sorting of the incident subsets in the rows and columns at each vertex. The two sorting signs cancel. For each edge the two blocks then swap $k_e$ positions with $k_e$ positions. These are disjoint swaps on the index set with combined sign $(-1)^{\sum_e k_e}=(-1)^{d/2}$. The normalization cancels this sign. The choices left at $v$ number $n!/\prod_{e\ni v}k_e!$. Multiplying these counts gives the stated formula.
+\end{proof}
+
+For positive weights and nonempty support this gives a probability law after normalizing the averaged coefficients. On an even cycle alternately add and subtract one from the $k_e$, retaining the allowed range. Its mass ratio is
+\[
+      \prod_{e\ {\rm increased}}\frac{w_e^2}{(k_e+1)(n-k_e)}
+      \prod_{e\ {\rm decreased}}\frac{k_e(n-k_e+1)}{w_e^2}.
+\]
+Thus the local interaction is explicit, even when the original connection has noncommuting transports. This statement concerns the ratio of averaged weights. Averaging the normalized signed measures would be a different operation.
+
+\section{An individual connection and checks}
+On a four-cycle let $a,b$ and $c,d'$ be the respective weights of the two perfect matchings, listing both edges in each. Put $u=ab$ and $v=cd'$. Gauge the perturbation to one edge of the cycle and call its eigenvalues $e^{i\theta_j}$. Since the scalar Kasteleyn holonomy is $-1$, Theorem~\ref{thm:det} gives
+\[
+             Z=\prod_{j=1}^n(u^2+v^2+2uv\cos\theta_j).
+\]
+At a fixed connection even rank one can give a negative mixed coefficient. For the averaged model all the mixed monomials with odd edge multiplicities disappear.
+
+The accompanying \texttt{web\_trace.py} checks the Pfaffian and every one of the 15 rank-two circuit coefficients on the complete four-vertex graph for a noncommuting unitary transport. It also checks the averaging identity exactly on all 8 and 512 choices of signed permutation labels after fixing a spanning tree in ranks one and two, with scalar phases set to one. The finite averaging argument works for any scalar phases. The Lean file \texttt{UnitaryWeb} checks realification identities, sign cancellation for unmatched sets, the uniform norm calculation from its symmetry and normalization hypotheses, and the factorial simplification. The global determinant expansion and the probabilistic invariances are proved in the text.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{UnitaryWeb.product}, \texttt{UnitaryWeb.unmatched} and \texttt{UnitaryWeb.minorNorm} check realification and the averaging identities. \texttt{UnitaryWeb.edgeFactor} checks the factorial simplification. The Pfaffian convention, expansion and probability argument are in the text.\par}
+
+The accompanying \texttt{Kenyon174.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KW} R. Kenyon and H. Wu, \emph{Webs and multiwebs for the symplectic group}, \href{https://arxiv.org/abs/2411.03153v1}{arXiv:2411.03153v1}, Theorems~5--8 and Section~5.4.
+\bibitem{QuestionSource} Richard Kenyon, Haihan Wu, \href{https://arxiv.org/pdf/2411.03153v1\#page=20}{Webs and multiwebs for the symplectic group, \S{}5.4, Problem 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

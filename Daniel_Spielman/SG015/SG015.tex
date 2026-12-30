@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lone}{L_1}
+\newcommand{\Ltwo}{L_2}
+\title{Weighted Low-Stretch Spanning Trees in\protect\\ $O(m\log n)$ Time by Rooted MST Coarsening}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a vertex-coarsening reduction for weighted low-stretch spanning trees. For a connected undirected graph with positive edge lengths, the reduction partitions a minimum spanning tree into at most $n/k$ rooted pieces, each with bounded hop diameter and a boundary-sensitive bottleneck property. Every quotient spanning tree lifts to an actual spanning tree of the original graph with only an $O(k)$ factor in average edge stretch. Taking $k=\Theta(\log\log n)$ and using Koutis--Miller--Peng's published weighted low-stretch construction on the quotient gives $O(m\log n)$ time and average stretch $O(\log n(\log\log n)^4)$. This answers the weighted spanning-tree construction running-time target of Elkin--Emek--Spielman--Teng, Section 6, separately from their optimal $O(\log n)$ stretch question. The new coarsening and lifting argument is given in full; the underlying low-stretch solver is cited, not re-proved.
+\end{abstract}
+
+\section{Problem and main result}
+Let $G=(V,E,\ell)$ be a finite connected undirected graph, with $n\ge 2$ vertices, $m$ edges, and positive real edge lengths. Parallel edges are distinguished physical edges. For an edge $e=uv$, put
+\[
+\st_T(e)=\frac{\dist_T(u,v)}{\ell(e)},\qquad
+\st_T(E)=\sum_{e\in E}\st_T(e).
+\]
+Loops contribute zero; remove them at the outset. The convention here is exactly the edge-length denominator in Elkin, Emek, Spielman and Teng (EEST) \cite{EEST}, whose Section 6 (journal p.~628, arXiv PDF p.~22) asks separately for $O(\log n)$ average stretch and improved $O(m\log n)$ running time. Their established weighted stretch bound is $O(\log^2n\log\log n)$.
+
+Write $\Lone(n)=\log_2(2+n)$ and $\Ltwo(n)=\log_2(2+\Lone(n))$ to avoid small-argument conventions.
+
+\begin{theorem}\label{main}
+There is a deterministic algorithm in the usual unit-cost weighted-graph comparison/arithmetic model that constructs a physical spanning tree $T\subseteq E$ in $O(m\Lone(n))$ time with
+\[
+\st_T(E)=O\bigl(m\Lone(n)\Ltwo(n)^4\bigr).
+\]
+In particular, the average stretch remains within the $O(\log^2 n\log\log n)$ bound of \cite{EEST}.
+\end{theorem}
+
+The improvement concerns the existence of a weighted construction with the requested running time and original stretch bound, rather than the runtime of an unchanged implementation of the original algorithm. It neither achieves the separate $O(\log n)$ stretch target nor improves the best known asymptotic stretch of Abraham and Neiman \cite{AN}. The construction uses Theorem 5.1 of Koutis, Miller and Peng \cite{KMP}, not a new shortest-path data structure.
+
+\section{Boundary-sensitive partition of a weighted tree}
+For a tree $M$ and connected vertex set $C$, $M[C]$ denotes its induced subtree. A boundary tree edge of $C$ is an edge in $M$ with precisely one endpoint in $C$.
+
+\begin{lemma}[Rooted MST coarsening]\label{coarse}
+Let $M$ be a tree on $n$ vertices with positive edge lengths. For integers $2\le k\le n$, there is a partition $V=C_1\sqcup\cdots\sqcup C_q$ and roots $r_i\in C_i$ such that
+\begin{enumerate}
+\item Each $M[C_i]$ is connected; $|C_i|\ge k$, and hence $q\le n/k$.
+\item Every path in $M[C_i]$ contains at most $4k$ edges; every root path has at most $3k$ edges.
+\item If $f=xy$ is a boundary tree edge with $x\in C_i$, every edge on $M[C_i][r_i,x]$ has length at most $\ell(f)$.
+\end{enumerate}
+The construction takes $O(n\log n)$ time.
+\end{lemma}
+
+\begin{proof}
+Sort the $n-1$ edges of $M$ by nondecreasing length, breaking ties by a fixed index. Start with singleton components. At each edge $f=xy$ merge the components containing $x,y$ unless both components already have size at least $k$; in that case reject $f$. Since $M$ is a tree, processing an edge joins distinct components, and once rejected it cannot connect its endpoints through other tree edges. Call a component big once its size is at least $k$. A final component cannot have size less than $k$: any edge from it to a different final component would have been rejected while one side had size less than $k$, a contradiction. The only final component with no boundary is all of $V$, whose size is at least $k$.
+
+Each final component has a unique initial big core: it first reached size $k$ by merging two components of size less than $k$. The core size lies in $[k,2k-2]$. A big component never merges another big component. Every subsequent attachment to it is a single tree edge joining it to a component of size less than $k$. Record each such attached component as a chunk, and the core as the root chunk. The chunks form a rooted tree (the skeleton), with an edge from the chunk containing the old endpoint to the newly attached chunk. Internal edges of a chunk were processed before the attachment edge. Internal edges of the core were processed before any subsequent attachment. Attachment edges increase weakly in length along every outward skeleton path. For a noncore chunk designate as its representative the endpoint of its attachment edge inside that chunk; designate any core vertex as core representative.
+
+Partition each skeleton bottom-up. At a skeleton node $j$, form a residual subtree consisting of its chunk together with the residual subtrees returned by its children. If the total original-vertex count is at least $k$, seal it as a part $C_i$ and return the empty residual to the parent. Otherwise return the whole residual. The core chunk itself has at least $k$ vertices, so the last residual is sealed. Every nonempty part is connected, and the operation partitions the original vertices: subtrees returned upward contain exactly the unsealed chunks. Each sealed part has a root chunk of size at most $2k-2$ and, attached to it, child residuals of size at most $k-1$ apiece. Its representative is the representative of its root chunk. A path from the representative to a vertex in a child residual traverses at most $2k-3$ internal root-chunk edges and $k-1$ edges entering and traversing that residual. A path between two residuals traverses at most $2(k-1)+(2k-3)$ edges. These are less than $3k$ and $4k$, respectively; paths internal to a single chunk or residual satisfy the same bounds.
+
+It remains to prove the bottleneck property. There are three boundary cases.
+\begin{itemize}
+\item If $f$ was rejected in the first stage, its endpoint $x$ already belonged to a big component when $f$ was considered. The core-representative-to-$x$ path lay in that component at that time, so all its edges have length at most $\ell(f)$. The new part's root-to-$x$ path is a subpath of this path.
+\item If $f$ is a skeleton edge leading outward from $C_i$ into a sealed child, the root-to-$x$ path uses only chunk edges and attachments processed before $f$, by the ancestral order. Their lengths are at most $\ell(f)$.
+\item If $f$ leads inward from $C_i$ to its parent, the endpoint inside $C_i$ is its chosen root representative, and the root path is empty.
+\end{itemize}
+These exhaust the boundaries since no chunk is split. The required property follows.
+
+Maintain component sizes and linked member lists with union-by-size. Each chunk is enumerated once on creation, and vertices store their chunk IDs. The sorting and union operations cost $O(n\log n)$, and all skeleton recording, residual-list concatenation, sealing, and label assignment cost $O(n)$. This proves the complexity bound.
+\end{proof}
+
+\section{Lifting the quotient}
+Compute any minimum spanning tree $M$ of $G$, with edge lengths as costs. Its cycle-exchange property is
+\begin{equation}\label{cycle}
+ f\in M[u,v],\quad e=uv\in E \quad\Longrightarrow\quad \ell(f)\le \ell(e).
+\end{equation}
+Indeed, otherwise replacing $f$ by $e$ gives a strictly shorter spanning tree. Apply Lemma~\ref{coarse}. Contract each $M[C_i]$ to a vertex to obtain the quotient multigraph $H$. Preserve the lengths and identities of every crossing edge and discard internal edges, which become loops.
+
+\begin{lemma}[Lift]\label{lift}
+Given any physical spanning tree $S$ of $H$, adding its original crossing edges to all the internal subtrees $M[C_i]$ yields a physical spanning tree $T$ of $G$ satisfying
+\[
+\st_T(E)\le 14k\,m+(1+14k)\st_S(E(H)).
+\]
+\end{lemma}
+
+\begin{proof}
+The lift is connected and has exactly $\sum_i(|C_i|-1)+(q-1)=n-1$ edges, and hence is a tree. For an internal edge $e=uv$, its tree path in $M$ stays inside its part, and by \eqref{cycle} and the hop bound,
+\[
+\st_T(e)\le 4k.
+\]
+For a crossing edge $e=uv$ with $u\in C_i$, let $f$ be the first edge of $M[u,v]$ which leaves $C_i$, with inside endpoint $x$. Equation~\eqref{cycle} bounds the length of every edge of $M[u,x]$, including $f$, by $\ell(e)$. That subpath has at most $4k$ edges. By Lemma~\ref{coarse}, the path from $r_i$ to $x$ has at most $3k$ edges, all of length at most $\ell(f)\le\ell(e)$. Therefore
+\begin{equation}\label{rootbound}
+\dist_{M[C_i]}(u,r_i)\le 7k\,\ell(e).
+\end{equation}
+The same is true for the other endpoint and for every physical crossing edge, in particular the crossing edges selected by $S$.
+
+Consider the unique quotient-tree path from the part of $u$ to the part of $v$. Write its physical edge lengths as $a_1,\ldots,a_s$. Follow a walk in the lifted tree by going from $u$ to its part root, traversing each selected crossing edge with root detours on either side, and ending at $v$. By \eqref{rootbound}, the initial and final detours cost at most $14k\ell(e)$ and all crossing steps including detours cost at most $(1+14k)\sum_j a_j$. A tree's unique path is no longer than this walk. Thus
+\[
+\st_T(e)\le 14k+(1+14k)\st_S(e).
+\]
+Summing this bound over crossing edges and the $4k$ bound over internal edges proves the lemma.
+\end{proof}
+
+\section{Time and stretch}
+We use the established deterministic construction in \cite[Theorem 5.1]{KMP}. On a weighted graph with $N$ vertices and $M$ edges it constructs a spanning tree with total stretch $O(M\Lone(N)\Ltwo(N)^3)$ in time
+\[
+O\bigl(M\Lone(N)+N\Lone(N)\Ltwo(N)\bigr).
+\]
+Their proof (Theorem 5.10) also gives the safe form with logarithms of $2+M$ in the runtime, and the corresponding $O(M\log(2+M)(\log\log(4+M))^3)$ stretch bound suffices here. The construction is the rounded-length, weighted star-partition algorithm of \cite{KMP}, with the actual physical edge denominator. Its ball/cone routines count edge copies with their own lengths and weights, as in \cite{EEST}; the adjacency-list scans, boundary sums and volume arguments also apply to parallel copies. We retain these copies rather than replacing parallel edges by an artificial electrical edge of shorter length.
+
+For completeness, one can ensure a polynomial number of copies at every invocation, even for arbitrary input multiplicity. Group nonloop edges by unordered endpoint pair $p$, and write $w_p=\max_{e\in p}1/\ell(e)$, $W_p=\sum_{e\in p}1/\ell(e)$. Retain the original edge of reciprocal length $w_p$. If $m>n^2$, put $t=m/n^2$ and represent pair $p$ by $q_p=\lceil W_p/(tw_p)\rceil$ copies of its retained edge. Then $\sum_p q_p\le m/t+\binom n2<2n^2$. Any spanning tree of the reduced graph lifts to a physical tree with the same distances, and
+\[
+ W_p\dist_T(p)\le t\,q_p w_p\dist_T(p).
+\]
+Thus the original total stretch is at most $t$ times the reduced total stretch. Its average-stretch bound changes by at most a constant factor. The input scan and grouping takes $O(m\log n)$ by a balanced dictionary. The integers $q_p$ can be found by binary search on $[1,n^2+1]$, using comparisons against $W_p$; no unbounded real-to-integer conversion is required. If $m\le n^2$ no compression is needed. Exactly the same optional compression can be applied to the quotient if it has an unusually large number of parallel edges; the retained representative is always a physical crossing edge. This costs at most $O(m\log n)$, and the stretch guarantee relative to uncompressed crossing edges changes by a constant factor.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $k=\max(2,\lceil\Ltwo(n)\rceil)$ for sufficiently large $n$ (the finitely many smaller values use a minimum spanning tree). Compute $M$ by Prim's algorithm using a binary heap, in $O(m\Lone(n))$ time including reading the edges. Construct Lemma~\ref{coarse}'s partition in $O(n\log n)$ time and its quotient in linear edge-scan time. If $q=1$, return the unique internal subtree. Otherwise $q\le n/k$ and the quotient edge count is at most $m$ (or the original compressed edge count). All logarithms in the quotient algorithm can be bounded by $O(\Lone(n))$ and $O(\Ltwo(n))$, respectively, after the stated multiplicity reduction.
+
+The quotient construction time is
+\[
+ O\left(m\Lone(n)+\frac{n}{k}\Lone(n)\Ltwo(n)\right)
+ =O(m\Lone(n)),
+\]
+since $k\ge\Ltwo(n)$ and a connected graph has $m\ge n-1$. Its stretch is $O(m\Lone(n)\Ltwo(n)^3)$, including the constant-factor optional quotient reduction. Lemma~\ref{lift} and $k=O(\Ltwo(n))$ give total stretch $O(m\Lone(n)\Ltwo(n)^4)$. The original multiplicity reduction, if used, restores the same bound relative to original $m$. Finally $(\log\log n)^3=O(\log n)$, so the result is within EEST's targeted original stretch. The input and output are physical-edge lists; no virtual tree edge is used.
+\end{proof}
+
+\section{Comparison and reproducibility}
+EEST \cite{EEST} contracts edges short relative to a recursive component radius to limit the number of active scales. The reduction here instead performs a single mass-controlled coarsening before the low-stretch solver. It uses boundary-sensitive rooted bottlenecks, not a uniform absolute diameter threshold. The established KMP speed-up \cite{KMP} removes a logarithmic factor using rounded lengths and a queue for each length class; its remaining additive $N\log N\log\log N$ term is the exact term removed by this vertex reduction. Abraham--Neiman \cite{AN} yields a better stretch guarantee with an additional $\log\log n$ running-time factor and is not replaced as a stretch result. Bottom-up contractions and top-down decompositions have also been combined for discounted $\ell_p$ stretch and embeddable trees \cite{Stretching}; those endpoints are not the present ordinary spanning-subgraph guarantee. The 2026 preprint of Hajiaghayi \cite{Haj} claims logarithmic original-edge probabilistic stretch via a deterministic weighted oracle, but explicitly leaves near-linear construction open. Dorkofikis et al. \cite{DHPG} study an independent randomized shortest-path construction with $\widetilde O(m)$ time, expected $O(\log^5 n)$ stretch and polynomially bounded integer lengths. Neither gives the particular combination of exact $O(m\log n)$ time, arbitrary positive lengths in the comparison/arithmetic model, and the EEST stretch bound proved here. The comparison does not claim exclusive historical priority.
+
+The accompanying exact integer verification script checks the weighted coarsening and lifted-path inequalities on 800 generated multigraphs and 6480 graph/threshold pairs, without using a low-stretch oracle. A separately implemented exhaustive/sampled audit checks 14,010 partition/threshold instances on 3,342 weighted labeled trees, including ties and extreme ratios, and exact rational parallel-demand rounding. Two Lean modules check the mass-preserving bottom-up skeleton partition (including cluster count and weighted height), and the general real-valued path, total stretch, and multiplicity inequalities. Both use the pinned Lean 4.29.0-rc4 toolchain. The full graph construction, algorithms of Prim and KMP, and asymptotic analysis are mathematical proofs or cited results, not end-to-end Lean formalizations. Accordingly the paper is not offered as a fully machine-verified resolution; independent expert and priority review remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{EEST} M. Elkin, Y. Emek, D. A. Spielman, S.-H. Teng.
+Lower-stretch spanning trees. \emph{SIAM J. Comput.} 38(2), 608--628, 2008.
+Preprint \href{https://arxiv.org/abs/cs/0411064}{arXiv:cs/0411064v5}, Section 6, p. 22 of PDF; \href{https://www.cs.bgu.ac.il/~elkinm/sicomp_final.pdf}{journal version}, Section 6, p. 628.
+\bibitem{KMP} I. Koutis, G. L. Miller, R. Peng.
+A nearly-$m\log n$ time solver for SDD linear systems. FOCS 2011.
+\href{https://arxiv.org/abs/1102.4842}{arXiv:1102.4842v4}, Section 5, Theorems 5.1 and 5.10.
+\bibitem{ABN} I. Abraham, Y. Bartal, O. Neiman. Nearly tight low stretch spanning trees. FOCS 2008.
+\href{https://arxiv.org/abs/0808.2017}{arXiv:0808.2017v1}, Corollary 6.
+\bibitem{AN} I. Abraham, O. Neiman. Using petal-decompositions to build a low stretch spanning tree.
+\emph{SIAM J. Comput.} 48(2), 227--248, 2019. \href{https://doi.org/10.1137/17M1115575}{doi:10.1137/17M1115575}.
+\bibitem{Stretching} M. B. Cohen et al. Stretching stretch.
+\href{https://arxiv.org/abs/1401.2454}{arXiv:1401.2454}, 2014.
+\bibitem{Haj} M. T. Hajiaghayi. Logarithmic embeddings into probabilistic spanning trees for distances and capacities. Preprint, 2026. \href{https://arxiv.org/abs/2611.05189}{arXiv:2611.05189}.
+\bibitem{DHPG} I. Dorkofikis, B. Haeupler, M. Probst Gutenberg, A. Roeyskoe, A. Sulser, G. Z\"ocklein. Low-stretch spanning trees via smoothed analysis of Dijkstra's algorithm. Preprint, 2026. \href{https://arxiv.org/abs/2609.35136}{arXiv:2609.35136}.
+\end{thebibliography}
+
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+
+\end{document}

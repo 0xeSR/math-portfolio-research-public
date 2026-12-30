@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={An exact high-sparsity phase and a fractional coherence-frontier endpoint}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\PP}{P_{3,2,S}}
+\title{An exact high-sparsity phase and a fractional coherence-frontier endpoint in the tied ReLU model}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the exact coherence-constrained reconstruction loss of the tied rectifier toy model of feature superposition, as formulated in MAIS-O4. For three features in two dimensions and all sufficiently high sparsities, we prove that every unconstrained optimizer has an antipodal pair and an orthogonal singleton, with the scales and biases fully optimized. The smallest coherence budget attaining the unconstrained loss is therefore exactly one. We derive an asymptotic expansion of the optimized frontier at coherence one with a strictly positive fractional term of order $(1-c)^{3/2}$, disproving the proposed finite-piece real-analytic extension property at closed endpoints. The cubic coefficient in the angular variable has a positive normalized limit $1/16$ as the active-feature probability tends to zero. Separately, we give an exact finite algebraic root-selection procedure for the full frontier and the smallest free budget in arbitrary fixed dimensions, including the requested $(3,2)$ and $(5,2)$ cases. The procedure is algorithmic, not a closed geometry-by-geometry phase table or an efficiency guarantee. We also give an explicit discontinuity at coherence $1/2$ in the three-feature planar model, directly refuting the universal continuity assertion.
+\end{abstract}
+
+\section{Model and statements}
+Fix integers $m>n\ge2$. Let $S\in(0,1)$ be the probability that a feature is absent and $d=1-S$. The coordinates of $x\in\R^m$ are independent, each zero with probability $S$ and otherwise uniform on $[0,1]$. For $W\in\R^{n\times m}$ and $b\in\R^m$ set
+\[
+ L_{m,n,S}(W,b)=\E\norm{x-\relu(W^\top W x+b)}^2,
+\]
+where the rectifier is applied coordinatewise. Write $a_i=\norm{W_i}^2$ and $g_{ij}=\langle W_i,W_j\rangle$. Coherence is the maximum absolute dot product of distinct normalized nonzero columns (zero if there are fewer than two). For $0\le c\le1$ the constraint is equivalently
+\[
+ g_{ij}^2\le c^2 a_i a_j\quad(i<j).
+\tag{1}\label{eq:cap}
+\]
+A zero column automatically satisfies these inequalities. Define
+\[
+ P_{m,n,S}(c)=\inf_{\mu(W)\le c}L_{m,n,S}(W,b),
+ \qquad c^*(m,n,S)=\inf\{c:P_{m,n,S}(c)=P_{m,n,S}(1)\}.
+\]
+These are the precise observables of MAIS-A4, Problem~5.1~\cite{mais}. The question about piecewise real-analyticity requires analytic extensions to neighborhoods of the \emph{closed} pieces, not merely analyticity inside them.
+
+For the analytic high-sparsity proof we always have $(m,n)=(3,2)$. Let $B_d$ be the lowest loss of a two-feature tied rectifier with antipodal directions, with its two positive scales and biases optimized. Denote the variance of a sparse feature by $v$, its mean by $\mu$, and its centered third moment by $\kappa$:
+\[
+ \mu=d/2,\qquad v=d/3-d^2/4,\qquad \kappa=dS^2/4.
+\]
+
+\begin{theorem}[High-sparsity optimum and endpoint]\label{thm:main}
+There exists $d_0>0$ such that for every $0<d<d_0$ the unconstrained three-feature, two-dimensional optimum is attained and has, up to feature permutation and orthogonal rotation, an antipodal pair and an orthogonal singleton. Its value is $B_d$, and $c^*(3,2,1-d)=1$.
+
+For fixed such $d$, there exist constants $Q_d>0$ and $R_d>0$ with
+\[
+ \PP(c)=B_d+2Q_d(1-c)+2\sqrt2\,R_d(1-c)^{3/2}
+ +o((1-c)^{3/2})\qquad (c\uparrow1),
+\tag{2}\label{eq:mainexp}
+\]
+where $R_d/d^2\to1/16$ as $d\downarrow0$. In particular the frontier cannot agree on any final open left interval with a function real-analytic on a neighborhood of $1$.
+\end{theorem}
+This is a negative answer to the closed-neighborhood analytic assertion in MAIS-O4, part~(2), for all sufficiently high sparsities in the $(3,2)$ model. It also determines the free budget in that regime. No all-sparsity geometric phase description follows from the theorem.
+
+\begin{theorem}[Exact algebraic procedure]\label{thm:cad}
+For arbitrary fixed dimensions $(m,n)$ as above, the functions $P_{m,n,S}(c)$ and $c^*(m,n,S)$ admit an explicit finite semialgebraic root-selection procedure. For real-algebraic inputs, the procedure returns exact algebraic values in root-isolation form; for arbitrary real parameters it specifies a finite semialgebraic formula with those parameters. It does not require a continuous optimizer or numerical quadrature.
+\end{theorem}
+Theorem~\ref{thm:cad} supplies an algorithmic determination for both dimensions requested in MAIS-O4, parts~(1) and~(3). It does not claim an inexpensive computation or a short list of all geometries.
+
+
+\subsection{A discontinuous planar frontier}
+The coherence frontier need not be continuous, independently of its nonanalytic behavior at coherence one.
+
+\begin{proposition}\label{prop:discontinuity}
+In the model with $(m,n)=(3,2)$ and $S=99/100$, the frontier $P_{3,2,S}(c)$ has a downward jump at $c=1/2$.
+\end{proposition}
+\begin{proof}
+Put $d=1-S=1/100$. For $c<1/2$, at most two columns are nonzero: three unoriented lines in the plane have a smallest cyclic gap at most $\pi/3$, so some pair would have absolute normalized dot product at least $1/2$. For a zero column the corresponding output is a constant, and expected squared error is at least the feature variance $v=d/3-d^2/4$. Two orthogonal unit columns reconstruct their own coordinates exactly, while the dropped coordinate is fitted by its constant mean $d/2$. This construction attains the lower bound, giving
+\[
+ P_{3,2,S}(c)=v=\frac{397}{120000}\qquad(0\le c<1/2).
+\]
+At $c=1/2$, choose three unit columns with successive angles $2\pi/3$ and zero biases. Distinct columns have dot product $-1/2$. The output in coordinate $i$ is
+\[
+ \relu\!\left(x_i-\tfrac12\sum_{j\ne i}x_j\right).
+\]
+It lies in $[0,x_i]$, and reconstruction is exact whenever at most one feature is active. On the remaining event the squared total error is at most $3$. Independence and a union bound over the three pairs imply
+\[
+ P_{3,2,S}(1/2)\le 3\Pr(\text{at least two active})
+ \le 9d^2=\frac{108}{120000}<v.
+\]
+Thus the left-hand limit strictly exceeds the value at $1/2$, proving discontinuity.
+\end{proof}
+This is a direct negative answer to the universal continuity question in MAIS-O4, part~(2), with an explicit rational sparsity.
+
+\section{Localization and the limiting planar geometry}
+Write $X,Y,Z$ for independent copies of a sparse coordinate. The unit-scale, zero-bias antipodal pair and orthogonal singleton has loss $d^2/3$: only the simultaneously active antipodal coordinates incur loss. More generally, two unit features with negative overlap $-r$ for $0\le r\le1$ have, conditional on both active, per-output pair loss
+\[
+ \int_0^1\int_0^1\min(x,ry)^2\,dx\,dy
+ =\frac{r^2}{3}-\frac{r^3}{6}.
+\tag{3}\label{eq:minpair}
+\]
+The total for the pair is $\psi(r)/3$, where $\psi(r)=2r^2-r^3$.
+
+Consider any sequence $d\downarrow0$ with loss $L\le d^2/3+o(d^2)$. The all-zero event gives $b_i^+=O(d)$. The event with precisely coordinate $i$ active has probability $dS^2$, hence
+\[
+ \int_0^1(x-\relu(a_ix+b_i))^2\,dx=O(d).
+\]
+Taking one point of small error in each of two fixed separated subintervals of $(0,1)$ makes the rectifier positive at those two points for small $d$. The corresponding two affine equations imply $a_i\to1,b_i\to0$, uniformly over the indicated near-optimal sublevels. The same argument with small but bounded error gives a uniform bound on the scales and biases for the sublevel $L\le2d^2/3$ when $d$ is sufficiently small. Single-active false-positive errors for different outputs then imply $g_{ij}^+\to0$, by boundedness and the vanishing conditional integral of $\relu(g_{ij}x+b_i)^2$. Thus each subsequential limiting direction configuration consists of three unit vectors in the plane with pairwise nonpositive dots.
+
+Conditional loss on the exactly-two-active events is continuous in these bounded parameters. Nonnegativity of the other support losses, together with \eqref{eq:minpair}, shows that the limiting sum of pair energies is at most $1/3$. Write the limiting nonpositive dots as $-r_1,-r_2,-r_3$. The planar Gram determinant gives
+\[
+ r_1^2+r_2^2+r_3^2+2r_1r_2r_3=1,\qquad r_i\in[0,1].
+\tag{4}\label{eq:gram}
+\]
+For example $1-r_1=(r_2^2+r_3^2+2r_1r_2r_3)/(1+r_1)\ge2r_2r_3$, and similarly for the other indices. Also $r_1+r_2+r_3\ge1$, by squaring and using \eqref{eq:gram}. Thus
+\[
+ \sum_i\psi(r_i)-1
+ =\sum_i r_i^2(1-r_i)-2r_1r_2r_3
+ \ge2r_1r_2r_3(r_1+r_2+r_3-1)\ge0.
+\]
+If all three $r_i$ are positive then $r_1+r_2+r_3>1$ and inequality is strict. If their product is zero, equality forces every $r_i^2(1-r_i)$ to vanish. Equation~\eqref{eq:gram} then forces precisely one $r_i=1$ and the others zero. Hence the only possible limiting configurations are the antipodal pair and orthogonal singleton, up to symmetry.
+
+These arguments also establish the compact sublevel needed below. For fixed sufficiently small $d>0$, the own-only losses bound the scales and biases on $L\le2d^2/3$; the columns are bounded in the plane. The cap \eqref{eq:cap} is closed, and the loss continuous by bounded support and continuity of the rectifier. For no cap, and for caps near one admitting the small-angle trial used below, minimizers exist by compactness. We do not assume attainment for arbitrary parameters in the algorithmic theorem.
+
+\section{Exact global antipodal geometry}
+In a sufficiently small neighborhood of the limiting configuration relabel the pair as $1,2$. Put
+\[
+ h=-g_{12},\qquad h_0=\sqrt{a_1a_2},\qquad q_i=g_{i3}\quad(i=1,2).
+\]
+Here $a_i,h$ are near one and $q_i$ near zero. Define the row functions
+\[
+ F_{a,h}(t)=\E\bigl(X-\relu(aX-hY+t)\bigr)^2,
+ \qquad O_a(t)=\E\bigl(X-\relu(aX+t)\bigr)^2.
+\]
+
+\begin{lemma}[Local row estimates]\label{lem:row}
+For every prescribed $\eta>0$, the parameter neighborhood and then $d$ can be chosen sufficiently small such that $F_{a,h}$ and $O_a$ are strongly convex in $t$ with second-derivative lower bound $2d(1-\eta)$, and
+\[
+ \partial_h F_{a,h}(t)\le d^2(1/6+\eta).
+\]
+There is also a constant $c_0>0$ such that
+\[
+ O_a(t)\ge c_0d\bigl((a-1)^2+t^2\bigr)
+\]
+throughout a sufficiently small fixed neighborhood of $(a,t)=(1,0)$.
+\end{lemma}
+\begin{proof}
+The own-only, uniform-active integral without $Y$ has the ordinary full affine quadratic, plus a clipping correction $(a+1)t^3/(3a^2)$ for small negative $t$. Its $t$ second derivative tends uniformly to two as $(a,t)\to(1,0)$. At $(1,0)$ its joint Hessian in $(a,t)$ is twice the positive definite Gram matrix of $x$ and $1$ on $[0,1]$. The clipping correction is twice continuously differentiable across $t=0$ with small Hessian. The zero and other-only terms of $F$ are convex in $t$.
+
+For the both-active term
+\[
+ J(a,h,t)=\int_0^1\int_0^1(x-\relu(ax-hy+t))^2\,dx\,dy,
+\]
+write $\ell(y)=\operatorname{clip}((hy-t)/a,0,1)$. Differentiating the active-region integral gives, almost everywhere,
+\[
+ J_{tt}=2\int_0^1(1-\ell(y))\,dy
+ -\frac2a\int_{0<\ell(y)<1}\ell(y)\,dy.
+\]
+This is uniformly bounded near the base, and first derivatives match continuously across clipping boundaries. Its weight is $d^2$, compared with the own-only weight $dS$. The stated strong convexity follows. The same own-active quadratic argument proves the lower bound on $O$ (the remaining zero term is nonnegative).
+
+For the $h$ derivative, zero and own-only terms do not depend on $h$, the other-only derivative is nonpositive, and the both-active derivative is continuous near $(1,1,0)$ by dominated differentiation. At this base it equals
+$2\int_0^1 y^2(1-y)\,dy=1/6$. Multiplication by $d^2$ proves the bound.
+\end{proof}
+
+Center the biases of the pair by $t_i=b_i+\mu q_i$. Apply the strong Jensen inequality supplied by Lemma~\ref{lem:row} to the independent singleton coordinate:
+\[
+ L_i\ge F_{a_i,h}(t_i)+d(1-\eta)vq_i^2,\quad i=1,2.
+\]
+The singleton has lower bound
+\[
+ L_3\ge O_{a_3}(b_3+\mu(q_1+q_2))
+ +d(1-\eta)v(q_1^2+q_2^2).
+\]
+The intervals of arguments stay in the local row neighborhoods because the sparse features are bounded and $q_i$ are small. Comparing $h$ to $h_0$ with Lemma~\ref{lem:row} gives
+\begin{align}
+ L\ge B_d
+ &+O_{a_3}(b_3+\mu(q_1+q_2))
+ +2d(1-\eta)v(q_1^2+q_2^2)\notag\\
+ &-d^2(1/3+2\eta)(h_0-h).
+\tag{5}\label{eq:local}
+\end{align}
+In this bound one can retain the nonnegative excess of the antipodal-pair objective over its minimum $B_d$.
+
+Write $h=h_0\cos\theta$, where $\theta$ is a small signed angular deviation from the antipodal geometry. For two unit pair directions, their frame operator has smallest eigenvalue $1-|\cos(\text{pair angle})|=1-\cos\theta$. Consequently
+\[
+ q_1^2+q_2^2\ge a_3\min(a_1,a_2)(1-\cos\theta).
+\tag{6}\label{eq:frame}
+\]
+Since $v/d\to1/3$ and $a_i\to1$, first choose $\eta$ and the neighborhood small, then $d$ small. Equations~\eqref{eq:local}--\eqref{eq:frame} leave a strict positive angular margin $c_1d^2(q_1^2+q_2^2)$ with $c_1>0$. The angular equality case requires $q_1=q_2=0$, and therefore $\theta=0$. The localization of Section~2 puts every candidate of loss at most $d^2/3$ in one of these symmetric neighborhoods for sufficiently small $d$. An optimized antipodal pair with the unit orthogonal singleton has loss $B_d\le d^2/3$. Thus globally no other geometry attains that value. In particular $\PP(1)=B_d$.
+
+If $c<1$ had the same infimum, a minimizing sequence eventually lies in the bounded sublevel of Section~2. A convergent subsequence would attain $B_d$ inside the closed cap, contradicting the required antipodal pair. Hence the free budget is exactly one. This proves the geometric part of Theorem~\ref{thm:main}.
+
+\section{The optimized pair and its small-density constants}
+The antipodal-pair objective is
+\[
+ B(a_1,a_2,t_1,t_2)=
+ F_{a_1,\sqrt{a_1a_2}}(t_1)+
+ F_{a_2,\sqrt{a_1a_2}}(t_2).
+\]
+For sufficiently small $d$, this objective is strongly convex, with modulus at least a positive constant times $d$, in a fixed sufficiently small convex neighborhood of $(1,1,0,0)$. Indeed each own-only uniform-active joint Hessian is positive definite there. Its clipping correction is twice continuously differentiable with small Hessian. The zero term is convex, while the other-only term $(t_i)_+^3/(3\sqrt{a_1a_2})$ has uniformly small Hessian near $t_i=0$, with weight $dS$. The both-active integral has bounded second partials in $(a,h,t)$ locally: differentiation along the active threshold gives bounded integrands and bounded boundary terms because $a$ is bounded away from zero. Its weight is $d^2$, and the square-root substitution is smooth with bounded derivatives. Thus it cannot offset the positive own-only Hessian. The continuous first derivatives and almost-everywhere Hessian lower bounds give strong convexity across clipping boundaries.
+
+All optimal pair parameters lie in this neighborhood by the own-only localization argument. Existence follows from the same compactness; exchange symmetry and strict convexity give unique scales and biases $a_1=a_2=a$ and $t_1=t_2=b$. The gradient at $(1,1,0,0)$ is $O(d^2)$, so strong convexity gives $|a-1|+|b|=O(d)$.
+
+In the symmetric row $F_{a,a}(b)$ the own-only active derivatives are
+\[
+ \frac{2(a-1)}3+b+O(b^2),\qquad
+ (a-1)+2b+O(b^2),
+\]
+respectively in $a$ and $b$. At $(1,0)$ the both-active derivatives along $h=a$ are
+\[
+ -2\int_{x>y}y(x-y)\,dx\,dy=-1/12,\qquad
+ -2\int_{x>y}y\,dx\,dy=-1/3.
+\]
+The other-only contribution is negligible to these stationarity equations. If $b\le0$ along any sequence $d\downarrow0$, the zero term gives no derivative and stationarity yields
+\[
+ \frac{2(a-1)}3+b=d/12+o(d),\qquad
+ (a-1)+2b=d/3+o(d).
+\]
+Solving gives $b=5d/12+o(d)>0$, a contradiction. Thus $b>0$ for small $d$. The zero term now contributes $2S^2b$ to the $b$ derivative, which first implies $b=O(d^2)$ and then the same stationarity equations give
+\[
+ a=1+d/8+o(d),\qquad b=5d^2/48+o(d^2).
+\tag{7}\label{eq:pairconstants}
+\]
+
+Fix a small positive $d$. Near $(a,a,b)$ the row function $F$ is real-analytic: the inequalities $0<t<h$ and $h-t<a$ define a cell on which the both-active integral splits at $y=t/h$, and the remaining threshold $(hy-t)/a$ is strictly between zero and one. Integration gives rational-polynomial expressions with denominators $a,h$ bounded away from zero. The required fixed-order derivatives are uniformly bounded as $(a,h,t)\to(1,1,0)$ within this cell. Put
+\[
+ D=F_h(a,a,b),\qquad A=\frac v2 F_{tt}(a,a,b),\qquad T_3=F_{ttt}(a,a,b).
+\]
+These constants obey
+\[
+ D=O(d^2),\qquad A/d\longrightarrow1/3,\qquad T_3/d\longrightarrow2.
+\tag{8}\label{eq:rowconst}
+\]
+In fact the zero event dominates $F_{tt}$ at the positive bias; the leading third derivative is the other-only term of weight $dS$ times $t^3/(3h)$. The both-active third derivative has weight $d^2$. For nearby parameters and small $q$, bounded centered singleton noise gives the analytic expansion
+\[
+ \E F_{a,h}(t+q(Z-\mu))
+ =F_{a,h}(t)+\frac v2F_{tt}q^2+\frac\kappa6F_{ttt}q^3+O(q^4),
+\tag{9}\label{eq:pairTaylor}
+\]
+uniformly in a sufficiently small fixed neighborhood at the chosen $d$.
+
+\section{The constrained minimum near coherence one}
+From now on $d>0$ is fixed sufficiently small. Let $\delta=\arccos c\downarrow0$. After permutation and a common orthogonal rotation, choose the parameterization
+\begin{align*}
+ u_1&=(\cos(\theta/2),-\sin(\theta/2)),&
+ u_2&=(-\cos(\theta/2),-\sin(\theta/2)),\\
+ u_3&=(-\sin\phi,\cos\phi),&
+ h&=h_0\cos\theta,\\
+ q_1&=-\sqrt{a_1a_3}\sin(\theta/2+\phi),&
+ q_2&=-\sqrt{a_2a_3}\sin(\theta/2-\phi).
+\end{align*}
+Here $u_i$ are unit directions; $\theta$ and $\phi$ are small signed angles, with the singleton near the positive vertical axis. The cap in this neighborhood is exactly $|\theta|\ge\delta$, as the other normalized dots are small. The branch $\theta>0,\phi=0$ has both singleton cross-dots negative.
+
+A trial with $\theta=\delta,\phi=0,a_1=a_2=a,a_3=1,t_1=t_2=b,b_3=0$ has loss $B_d+O(\delta^2)$, by the centered expansion and singleton formula below. Compactness and the uniqueness of the unconstrained geometry imply that all constrained minimizers approach its neighborhood as $\delta\to0$. Equation~\eqref{eq:local}, the retained strongly convex pair excess, the joint bound on $O$, and the strict angular margin give a strict quadratic lower bound on the excess beyond $B_d$ in the displacements
+\[
+ a_1-a,\ a_2-a,\ t_1-b,\ t_2-b,\ a_3-1, b_3+\mu(q_1+q_2),\ q_1,\ q_2.
+\]
+The angles are controlled by the last two quantities because the map $\theta/2\pm\phi$ is invertible and the scales remain positive. Thus every minimizing displacement is $O(\delta)$, with constants depending on $d$. In particular all scaled minimizers lie in a common compact region. This fact is necessary for minimizing the Taylor expansion, rather than merely evaluating it at a fixed trial.
+
+Scale the displacements by
+\[
+ \theta=\delta s,\quad\phi=\delta z,\quad |s|\ge1,\qquad
+ a_i=a+\delta\alpha_i,\ t_i=b+\delta\tau_i\ (i=1,2),\quad
+ a_3=1+\delta u,\ b_3=\delta\beta.
+\]
+On compact scaled regions,
+\[
+ L=B_d+\delta^2 Q+\delta^3 R+O(\delta^4),
+\tag{10}\label{eq:scaled}
+\]
+where $Q,R$ are continuous. The pair terms follow from analyticity and \eqref{eq:pairTaylor}; the singleton expansion is justified explicitly in Section~6. Denote the Hessian of $B$ at its optimum by $H_B$, put $k=\sqrt a/2$, and write
+\[
+ T=\beta-\sqrt a\bigl[(s/2+z)X_1+(s/2-z)X_2\bigr].
+\]
+Writing $\xi=(\alpha_1,\alpha_2,\tau_1,\tau_2)$, the quadratic term is
+\begin{align}
+ Q={}&\tfrac12H_B[\xi,\xi]-aDs^2
+ +Aa\bigl((s/2+z)^2+(s/2-z)^2\bigr)+Q_{\rm sing},\notag\\
+ Q_{\rm sing}={}&\frac d3u^2+du\E T+d\E T^2+S\E(T_+)^2.
+\tag{11}\label{eq:Q}
+\end{align}
+The pair objective has no first-order variation by stationarity. The change $h-h_0$ is $-h_0\theta^2/2+O(\theta^4)$, giving the first angular term across both rows; the variance term is $A(q_1^2+q_2^2)$. The remaining terms are the singleton expansion.
+
+The variables $\alpha_i,\tau_i$ have unique quadratic optimizer zero. For fixed $s$, the singleton quadratic part is $d\E(uU+T)^2$, with $U$ an independent uniform feature; it is positive definite in $(u,\beta,z)$ because $U$ and $X_1-X_2$ are independent nondegenerate variables, so nonzero coefficients in these directions have positive variance, while a nonzero constant term with both coefficients zero has positive square. The positive-part square and pair cross term are convex, so the minimizer in these variables is unique. Swapping $X_1,X_2$ sends $z$ to $-z$ without changing the objective, forcing $z=0$. For either sign of $s$, positive homogeneity scales the minimum as $s^2Q_\pm$. By \eqref{eq:rowconst}, the common angular-plus-cross coefficient $a(A/2-D)>0$ for small $d$, and the singleton quadratic is nonnegative, so both $Q_\pm>0$. Thus the minimum under $|s|\ge1$ is at $|s|=1$.
+
+For $s=+1,z=0$, put $Z=X_1+X_2$, so $T=\beta-kZ$. The trial $u=\beta=0$ gives singleton cost $O(d^2)$. For $s=-1,z=0$, $T=\beta+kZ$. Optimizing $u=-3\E T/2$ gives
+\[
+ Q_{\rm sing}=d\operatorname{Var} T+\frac d4(\E T)^2+S\E(T_+)^2.
+\tag{12}\label{eq:singopt}
+\]
+If $\beta\le-k/4$, then $\E T=\beta+kd\le-k/8$ for small $d$, giving cost at least $dk^2/256$. Otherwise the event $X_1\in[1/2,1]$, $X_2=0$ has probability $dS/2$ and $T\ge k/4$, giving cost at least $dS^2k^2/32$. Hence the positive-cross-dot orientation is strictly worse for small $d$. The unique leading minimizer, in the chosen symmetry coordinates, has $s=+1,z=0,\alpha_i=\tau_i=0$, and $u,\beta$ minimizing \eqref{eq:singopt} for $T=\beta-kZ$.
+
+At that minimizer,
+\[
+ u=-\frac32\E T,\qquad
+ \frac d2(\beta-kd)+2S\E T_+=0.
+\tag{13}\label{eq:station}
+\]
+The derivative in $\beta$ is strictly increasing, negative at zero and positive at $kd$; thus $0<\beta<kd$. The zero-$Z$ event gives $\E T_+\ge S^2\beta$, yielding $\beta=O(d^2)$. It follows that $u/d\to3/4$ and $Q_{\rm sing}=O(d^2)$, since $k\to1/2$.
+
+Write $z_*$ for this leading scaled minimizer (including all variables), and $z_\delta$ for any actual scaled constrained minimizer. The point $z_*$ is feasible for all sufficiently small $\delta$: it has $s=1$ and the remaining cross-dots are small. The trial at $z_*$, compactness, and \eqref{eq:scaled} imply $Q(z_\delta)\to Q(z_*)$; uniqueness implies $z_\delta\to z_*$. The lower bound $Q(z_\delta)\ge Q(z_*)$ now gives, together with the trial upper bound,
+\[
+ \PP(c)=B_d+\delta^2Q(z_*)+\delta^3R(z_*)+o(\delta^3).
+\tag{14}\label{eq:minexp}
+\]
+This argument neither assumes an analytic minimizing parameter path nor requires exact cap saturation by the actual optimizer.
+
+\section{The cubic coefficient and the fractional endpoint}
+For $a$ near one and $t$ near zero, direct integration of the singleton row is
+\[
+ O_a(t)=\frac d3(a-1)^2+d(a-1)t+dt^2+
+ S(t_+)^2-\frac{d(a+1)}{3a^2}(t_-)^3,
+\tag{15}\label{eq:one}
+\]
+where $t_+=\max(t,0)$ and $t_-=\max(-t,0)$. For $t\ge0$ this is the affine squared loss; for $-a<t<0$, the clipping correction on $[0,-t/a]$ is
+\[
+ \int_0^{-t/a}\bigl[x^2-((a-1)x+t)^2\bigr]dx
+ =\frac{(a+1)t^3}{3a^2}.
+\]
+Formula~\eqref{eq:one} also justifies \eqref{eq:scaled} uniformly at singleton clipping thresholds: the square of the positive part is $C^{1,1}$, so for bounded scaled variables
+\[
+ (\delta T+\delta^2 T_2+O(\delta^3))_+^2
+ =\delta^2(T_+)^2+2\delta^3T_+T_2+O(\delta^4).
+\]
+The negative cube has the analogous uniform expansion, and the bounded random inputs preserve the uniform error under expectation. The pair terms are analytic on their fixed small cell as explained in Section~4.
+
+At $z_*$ one has $q_1=q_2=-k\delta-(ku/2)\delta^2+O(\delta^3)$. The pair-base term has no cubic correction, since its scales and centered biases are unchanged and $h-h_0$ is even to this order. The pair cross-variance cubic is $uQ_{\rm cross}$, where $Q_{\rm cross}=2k^2A$. The pair third-centered-moment term is $-\kappa T_3k^3/3$.
+
+For the singleton, $t=\delta T+\delta^2T_2+O(\delta^3)$ with $T_2=-kuZ/2=(u/2)(T-\beta)$ and $a_3=1+\delta u$. Equation~\eqref{eq:one} gives the cubic contribution
+\[
+ \E[G(T)T_2]-\frac{2d}3\E(T_-)^3,
+ \qquad G(T)=du+2dT+2ST_+.
+\]
+At the quadratic minimum, stationarity in $\beta$ and $u$ gives $\E G=0$ and $du\E T=-2du^2/3$. Therefore
+$\E(GT)=2Q_{\rm sing}$ and $\E(GT_2)=uQ_{\rm sing}$. Altogether, setting $Q_d=Q(z_*)$ and $R_d=R(z_*)$,
+\[
+ R_d=u(Q_{\rm cross}+Q_{\rm sing})-
+ \frac\kappa3 T_3k^3-\frac{2d}3\E(T_-)^3.
+\tag{16}\label{eq:cubic}
+\]
+
+Now let $d\downarrow0$ after forming these constants. Equations~\eqref{eq:pairconstants}, \eqref{eq:rowconst}, and \eqref{eq:station} give
+\[
+ k\to1/2,\quad u/d\to3/4,\quad Q_{\rm cross}/d\to1/6,
+ \quad Q_{\rm sing}=O(d^2),\quad\kappa/d\to1/4,\quad T_3/d\to2.
+\]
+Also $\E(T_-)^3/d\to1/16$: the difference from $k^3\E Z^3$ is $O(\beta\E Z^2+\beta^3)=O(d^3)$, and $\E Z^3=d/2+d^2$. It follows from \eqref{eq:cubic} that
+\[
+ \frac{R_d}{d^2}\longrightarrow
+ \frac34\cdot\frac16-\frac{(1/4)\cdot2\cdot(1/8)}3
+ -\frac23\cdot\frac1{16}=\frac1{16}>0.
+\]
+Thus $R_d>0$ for all sufficiently small fixed positive $d$. By \eqref{eq:minexp} and
+$\delta^2=2(1-c)+O((1-c)^2)$,
+$\delta^3=2\sqrt2(1-c)^{3/2}+O((1-c)^{5/2})$,
+we obtain \eqref{eq:mainexp}. If an analytic function on a neighborhood of $1$ agreed with the frontier on a final left interval, its constant and linear coefficients would be fixed by this expansion and its remaining error would be $O((1-c)^2)$. The nonzero $(1-c)^{3/2}$ term contradicts that error. This finishes the proof of Theorem~\ref{thm:main}.
+
+\section{An exact algebraic root-selection procedure}
+We prove Theorem~\ref{thm:cad} without using the high-sparsity geometry. Let $G=W^\top W$. Conditional on active support $J\subseteq\{1,\ldots,m\}$, the active coordinates are independent uniform variables; its probability is $d^{|J|}S^{m-|J|}$. For row $i$, write $a_j=G_{ij}$, $b=b_i$, $J'=\{j\in J:a_j\ne0\}$, $r=|J'|$, and $t_T=b+\sum_{j\in T}a_j$ for $T\subseteq J'$. For $r>0$ set
+\begin{align*}
+ Q_J&=\frac{2}{(r+2)!\prod_{j\in J'}a_j},&
+ N_J&=\sum_{T\subseteq J'}(-1)^{r-|T|}(t_T)_+^{r+2},&
+ M_J&=Q_JN_J.
+\end{align*}
+For $r=0$ set $M_J=(b_+)^2$. Then exactly
+\[
+ M_J=\E\left[\bigl(b+\textstyle\sum_{j\in J'}a_jx_j\bigr)_+^2\mid J\right].
+\]
+This follows by repeated application of the one-dimensional identity
+\[
+ \int_0^1(b+ax)_+^p dx=
+ \frac{(b+a)_+^{p+1}-b_+^{p+1}}{a(p+1)},\quad a\ne0,
+\]
+including negative coefficients by oriented substitution. Zero coefficients are omitted. Here $p\ge2$ in the successive integrations.
+
+For $i\notin J$ the conditional row loss is $M_J$. When $i\in J$ and $G_{ii}=0$, positive semidefiniteness forces the entire row zero, and the conditional loss is $1/3-b_++(b_+)^2$. Otherwise $i\in J'$ and $G_{ii}>0$. Differentiate the expression for $M_J$ with respect to $a_i$:
+\[
+ D_i=Q_J\left((r+2)\sum_{\substack{T\subseteq J'\\i\in T}}
+ (-1)^{r-|T|}(t_T)_+^{r+1}-N_J/a_i\right).
+\]
+By dominated differentiation of the positive-part square on the bounded cube, $D_i=2\E[x_i(b+\sum a_jx_j)_+\mid J]$, even at clipping boundaries. The conditional loss is $1/3-D_i+M_J$. This evaluates the entire unconditional loss by the finite support sum weighted by $d^{|J|}S^{m-|J|}$, with precisely $m2^m$ row-support terms (24 for $m=3$, 160 for $m=5$).
+
+Introduce variables for the positive parts, with the disjunction $v=t,t\ge0$ or $v=0,t\le0$, and split the finitely many coefficient-zero cases. Clear denominators in equalities only, on cells where those denominators are explicitly nonzero. The exact loss graph is now a finite Boolean combination of polynomial equalities and inequalities. Impose the additional Gram constraints:
+\begin{itemize}
+\item symmetry and nonnegative principal minors of $G$;
+\item vanishing of all principal minors of order $n+1$;
+\item the coherence inequalities \eqref{eq:cap}.
+\end{itemize}
+The first condition is equivalent to positive semidefiniteness. For a positive semidefinite matrix the second imposes rank at most $n$, and consequently the matrix is a Gram matrix of $m$ vectors in $\R^n$ by spectral factorization. These conditions cover zero and rank-deficient columns.
+
+Let $\mathcal H(G,b,r_0,u;S,c)$ denote this explicitly constructed polynomial system, where $r_0$ denotes the loss and $u$ all auxiliary variables. The following procedure returns the frontier value exactly.
+\begin{enumerate}
+\item Fix $(m,n)$ and substitute $S,c$ (or leave $S,c$ as parameter variables). Append $r_0\le y$, where $y$ is the scalar output-axis variable.
+\item Apply full sign-invariant cylindrical algebraic decomposition (CAD), placing $y$ before the eliminated variables, or use effective real-closed-field quantifier elimination followed by univariate CAD~\cite{bpr}. Project the cells satisfying the Boolean formula to the $y$ axis. Full decomposition is used, so degenerate equalities and nullified polynomials are not excluded.
+\item The set of qualifying $y$ is a nonempty upward ray, because $G=0,b_i=\mu$ gives loss $mv$ and loss is nonnegative. Return its finite lower endpoint, whether or not the endpoint itself belongs to the ray.
+\end{enumerate}
+For algebraic inputs this endpoint is represented by an isolated real root and its sign specification in the decomposition. For arbitrary real parameters the same finite construction gives a semialgebraic description uniform in the parameters. This is the exact infimum, so the procedure does not require attainment or continuity of the frontier.
+
+For $n=2$ the number of nonzero columns can also be reduced using planar packing of unoriented lines. When $c<1$, the cyclic gaps in a circle of length $\pi$ are at least $\arccos c$, hence at most $\lfloor\pi/\arccos c\rfloor$ nonzero columns are possible, capped by $m$. Dropping a column costs exactly $v$ after optimizing its constant bias; it cannot affect other rows. Thus the root-selection procedure can operate on the maximum permitted number of columns, allowing further zeros, and add $v$ for each removed column. In particular for $c<1/2$ at most two nonzero columns are possible and two orthogonal columns reconstruct their coordinates perfectly. Hence $P_{3,2,S}(c)=v$ and $P_{5,2,S}(c)=3v$ on that range. For $m=5$ the remaining packing breakpoints are $1/2$, $\sqrt2/2$, and $\cos(\pi/5)$, with the exact endpoint convention determined by the floor bound. No geometry of the optimal active columns is assumed.
+
+Finally fix $S$ and compute $v_0=P_{m,n,S}(1)$ by the procedure. The qualifying values of the coherence budget $c$ are described exactly by the real-algebraic formula
+\[
+ 0\le c\le1\quad\text{and}\quad
+ \forall e>0\ \exists G,b,r_0,u:\ 
+ \mathcal H(G,b,r_0,u;S,c)\ \wedge\ r_0<v_0+e .
+\]
+Indeed this is equivalent to $P_{m,n,S}(c)\le v_0$, hence equality by monotonicity. Quantifier elimination and univariate root selection give the nonempty upper interval in $[0,1]$ and its left endpoint, with no assumption that this endpoint is attained. This is $c^*(m,n,S)$. All value formulas and constraints are explicit, so this completes Theorem~\ref{thm:cad}.
+
+\section{Prior work, scope, and verification}
+Elhage et al.~\cite{elhage} introduced the tied rectifier toy model and studied antipodal and polygonal candidate configurations and empirical phases. The large-dimensional symmetric ansatz of Cowsik, Dolev, and Infanger~\cite{persian} has a different regime. The standard orthogonal anchor and Welch bound are part of the MAIS-A4 background~\cite{mais,welch}. We do not claim novelty for empirical antipodal configurations, positive-part integration, standard PSD tests, or quantifier elimination. The analytic contribution here is the exact global high-sparsity three-feature phase with optimized scales and biases and the nonzero fractional term of the optimized coherence frontier. The algorithmic contribution is the explicit polynomial loss system and endpoint root selection, not a runtime bound or a closed general geometric phase table. Historical priority is unconfirmed.
+
+\paragraph{Formal verification.} The original owner packet supplies Lean/Mathlib source and receipts for the written proof's finite and conditional endpoints; the original pinned environment was not freshly replayed. A separate Std-only Lean 4.33.0 reconstruction of eight modules (90 named declarations, 67 theorems) passed strict compilation and separate official Lean kernel replay with standard foundations only. It verifies the actual planar-coordinate Gram determinant and equality geometry, finite projection/frame bounds, local exact optimizer and coherence threshold from explicit row certificates, the integrated high-sparsity geometric endpoint under those certificates, exact polynomial/clipping/cubic arithmetic, and the nonanalytic endpoint under its explicit positive cubic expansion. The model-specific real interval integrals and differentiability, uniform Hessian and Jensen bounds, compactness/localization producing those row certificates, attainment, optimizer expansion and positivity of its limiting cubic coefficient, and the named real-analytic Taylor theorem remain written analytic arguments rather than newly compiled real-library results. The general CAD procedure is a written mathematical algorithm, not an executed full decomposition or fully Lean-certified implementation. The additional continuity counterexample in Proposition~\ref{prop:discontinuity} is a written exact proof and has been independently audited; it has not been newly Lean formalized. The manuscript is not represented as a complete Lean verification of the continuum optimization problem.
+
+\begin{thebibliography}{9}
+\bibitem{mais} L.~Levine, \emph{Math for AI Safety: An Invitation for Mathematicians}, Open Problem MAIS-O4 and research agenda MAIS-A4, Problem 5.1, 2026. \url{https://github.com/Math-for-AI-Safety/MAIS}.
+\bibitem{elhage} N.~Elhage et al., \emph{Toy models of superposition}, Transformer Circuits Thread, 2022. \href{https://arxiv.org/abs/2209.10652}{arXiv:2209.10652}.
+\bibitem{persian} A.~Cowsik, K.~Dolev, and A.~Infanger, \emph{The Persian Rug: solving toy models of superposition using large-scale symmetries}, 2024. \href{https://arxiv.org/abs/2410.12101}{arXiv:2410.12101}.
+\bibitem{welch} L.~R. Welch, \emph{Lower bounds on the maximum cross correlation of signals}, IEEE Transactions on Information Theory 20(3), 397--399, 1974.
+\bibitem{bpr} S.~Basu, R.~Pollack, and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, second edition, Springer, 2006.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

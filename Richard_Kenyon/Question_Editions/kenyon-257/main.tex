@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The First Hit at the Endpoint of a Lattice Slit},
+pdfsubject={Kenyon research questions, no. 257}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{The First Hit at the Endpoint of a Lattice Slit}\\[0.4em]
+\large Kenyon research questions, no. 257}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The walk from $(0,1)$ first hits the nonpositive horizontal ray at the origin with probability $1/2$. A single row factorization gives this result, an anisotropic variant with killing, and the conditional hitting-time tail.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Bousquet-Mélou and Schaeffer~\cite{S257}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Find an easy proof that simple square-lattice walk starting at (0,1) first hits the nonpositive horizontal axis at (0,0) with probability 1/2~\cite{QuestionSource}.
+
+The slit-walk enumeration of Bousquet-M\'elou and Schaeffer contains the requested probability. We give a direct computation using the first-return kernel on the axis. Killing makes the factorization absolutely convergent before taking the recurrent limit.
+
+Kenyon's \href{https://arxiv.org/pdf/math/0012230v1\#page=1}{letter quoted by Bousquet-Mélou and Schaeffer} asks for an easy proof for an ordinary square walk. The value and much more are obtained in \href{https://arxiv.org/pdf/math/0012230v1\#page=21}{their Section 5}. Here is a direct computation at the endpoint, retaining weights in the two directions.
+
+\section{Formula}
+
+Each horizontal step has probability $p/2$, each vertical step $q/2$, with $p,q>0$ and $p+q\le 1$. If $p+q<1$, the remaining probability kills the walk. From $(0,1)$ let $H$ be the probability that the first visit to the nonpositive horizontal ray is at the origin and precedes killing. Put
+\[
+A=\sqrt{1-p-q},\quad B=\sqrt{1+p-q},\quad C=\sqrt{1-p+q},\quad D=\sqrt{1+p+q}.
+\]
+Then
+\[
+H=\frac{(C+D-A-B)^2}{8q}.
+\]
+In particular, with no killing,
+\[
+H=\frac{1+\sqrt q}{2(1+\sqrt p)}.
+\]
+This gives $1/2$ immediately when $p=q$.
+
+\section{Factorization on one row}
+
+First suppose $p+q<1$. Observe the walk on the horizontal axis at its successive positive-time returns, counting a step along the axis as a return. The row kernel is symmetric. On $z=e^{i\theta}$ write $x=\cos\theta$ and let $r$ be the Fourier transform of the horizontal position at first arrival from $(0,1)$, with paths killed before arrival scored zero. From height two this transform is $r^2$ by stopping at height one. Thus
+\[
+2(1-px)r=q(1+r^2).
+\]
+It is the smaller root since $|r|\le1$. The row kernel has multiplier $\phi=px+qr$. Consequently
+\[
+1-\phi=\sqrt{(1-q-px)(1+q-px)}.
+\]
+Use $a=(B-A)/(B+A)$ and $b=(D-C)/(D+C)$, both in $(0,1)$. For the analytic branch with value one at zero set
+\[
+U(z)=\big((1-az)(1-bz)\big)^{-1/2}.
+\]
+Factoring the two terms under the radical gives
+\[
+(1-\phi)U(z)=\frac{(A+B)(C+D)}4\,\frac{1}{U(z^{-1})}.
+\]
+Both sides have absolutely convergent Fourier series. Extend the coefficients $u_j$ of $U$ by zero to negative indices. They are bounded, with $u_0=1$. The right side has no positive powers, so these coefficients solve the row harmonicity equation at every $j>0$. They are the desired hitting probabilities from $(j,0)$ because the row kernel has total mass at most $p+q<1$, making the bounded solution unique.
+
+The constant term now gives
+\[
+1-\tfrac{p}{4}(a+b)-qH=\frac{(A+B)(C+D)}4.
+\]
+Indeed $u_1=(a+b)/2$ and either vertical excursion uses the desired law from height one. Substitute $pa=1-q-AB$, $pb=1+q-CD$ and $A^2+B^2+C^2+D^2=4$ to obtain the square in the formula. Remove killing by increasing both weights proportionally and applying monotone convergence to the path sum. The limit simplifies by $p+q=1$.
+
+\section{Time information}
+
+For the ordinary walk set $p=q=t/2$ with $0<t<1$. If $\tau$ is first contact with the ray and $E$ denotes contact at the origin, then
+\[
+\mathbb E[t^\tau\mathbf 1_E]=\frac{1-\sqrt{1-t^2}}{2t}.
+\]
+Reading coefficients gives $\Pr(\tau=2n+1,E)=4^{-n-1}\binom{2n}n/(n+1)$, also obtainable from the reversed-walk enumeration in the source. By Stirling's formula the conditional tail satisfies $\Pr(\tau>2n\mid E)\sim1/\sqrt{\pi n}$. The conditional mean is infinite.
+
+\section*{Verification}
+The file \texttt{SlitEndpoint.lean} checks the symbol factorization and the algebra from the constant coefficient through the symmetric specialization. The stopping and power series arguments are in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{SlitEndpoint.symbol\_factor}, \texttt{SlitEndpoint.half} and \texttt{SlitEndpoint.time\_form} check factorization and specializations. The stopping, Fourier and monotone convergence arguments are in the text.\par}
+
+The accompanying \texttt{Kenyon257.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S257} Mireille Bousquet-Mélou and Gilles Schaeffer, question attributed to Richard Kenyon, \href{https://arxiv.org/pdf/math/0012230v1\#page=1}{\emph{Walks on the slit plane}}.
+\bibitem{QuestionSource} Mireille Bousquet-Mélou and Gilles Schaeffer, question attributed to Richard Kenyon, \href{https://arxiv.org/pdf/math/0012230v1\#page=1}{Walks on the slit plane, \S{}1, 1999 letter and \S{}5, Eq. (33)}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

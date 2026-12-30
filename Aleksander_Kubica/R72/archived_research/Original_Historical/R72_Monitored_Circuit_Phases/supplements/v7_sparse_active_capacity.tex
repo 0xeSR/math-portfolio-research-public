@@ -1,0 +1,168 @@
+
+\subsection{Exact rate of actively corrected storage with sparse recovery}
+\label{sec:v7-sparse-active}
+The following operational result concerns global active correction, not the passive monitored channel. During each gap the ordinary independent Haar gates, projective monitors and Born outcomes take place without modification. At correction boundaries arbitrary global encoding, recovery, fresh ancilla preparation and reset are allowed; no quantum information may bypass the monitored ring in an external memory during a gap. All rates and entropies in this subsection are in bits.
+
+\begin{theorem}[Sparse active-correction capacity and lifetime]
+\label{thm:v7-sparse-active}
+In the ordinary finite-\(d\), one-dimensional Haar-projective brickwork model, let \(h=h_\infty\). For every \(0<R<h\) there is \(c>0\), depending only on \(d,h,R\), with the following property. Along any integer sequence of correction gaps \(T=T(L)\geq1\) satisfying \(T=o(L)\), for all sufficiently large even \(L\), there is a deterministic rate-\(R\) code with global active correction only at times \(0,T,2T,\ldots\). It stores at least \(\lfloor RL\rfloor\) qubits through at least
+\[
+ \left\lfloor \exp\!\left(\frac{cL}{T+1}\right)\right\rfloor
+\]
+cycles with total diamond error at most \(\exp[-cL/(T+1)]\).
+In particular, fixed arbitrarily large gaps have exponential lifetime in \(L\), and gaps \(T=\lfloor L^\beta\rfloor\), \(0<\beta<1\), have stretched-exponential lifetime with diverging correction spacing. Conversely, for any gap sequence \(T(L)\to\infty\), asymptotically reliable storage with no quantum control or quantum bypass during even the first gap has rate at most \(h\). The same upper bound holds for a single uniform rate required to work for an unbounded set of fixed gaps, taking \(L\to\infty\) separately for each gap.
+Thus the supremal actively corrected rate over arbitrary diverging sublinear gaps (or uniformly over arbitrary fixed gaps) is \(h_\infty\).
+\end{theorem}
+\begin{proof}
+\emph{Exact single-cycle geometry.} Put \(\delta=(h-R)/8>0\) and \(a=\log_2 d\). Choose
+\[
+ \ell=2\max\{1,T,\lceil (T-1)a/\delta\rceil\},
+ \qquad s=2(T-1).
+\]
+Then \(\ell>s\), \(s a/\ell\leq\delta\), and \(\ell\leq C(T+1)\) for a constant \(C=C(d,h,R)\). Tile the even ring with \(m=\lfloor L/\ell\rfloor\) disjoint consecutive terminal intervals \(A_j\) of length \(\ell\), aligned to the final matching, leaving an even remainder of length \(<\ell\). Set \(A_{j,T}=A_j\); going backward, set \(A_{j,t}\) to the union of layer-\(t\) matching pairs entirely contained in \(A_{j,t+1}\). Alternating matchings remove exactly the two end sites per step, so \(A_{j,1}\) has \(\ell-s\) sites. At layer \(t\) all retained matching pairs (those inside some \(A_{j,t}\)) are disjoint, and all other pairs are omitted from the record used by the decoder. The original gates, including omitted pairs, are physically performed.
+
+Encode on the union of inner intervals \(A_{j,1}\) and reset the remaining sites to product maximally mixed at cycle start. The encoded input can be arbitrarily entangled across tiles and with a reference. Each omitted Haar pair followed by the outcome-averaged local monitor has the exact replacement channel \(X\mapsto\operatorname{Tr}(X)I/d^2\), tensor extended to any joint state. Since omitted and retained pairs are disjoint each layer, induction proves that the exterior is product mixed independently of all active systems and retained records after every layer; any newly entering site is fresh mixed before its first retained operation. Thus the effective channel to all terminal tiles and retained flags is exactly the tensor product of \(m\) identical diamond channels, on \emph{arbitrary} joint input. A diamond has an equivalent virtual circuit on its \(\ell\) sites, with the \(s\) shell sites initially independently mixed and frozen until entry, and only retained efficient instruments applied. This is an exact equality of the genuine circuit's marginal channels after averaging omitted labels. The unused remainder can be discarded. For an odd gap, the next cycle uses the translated tile alignment, which has the identical law.
+
+\emph{Stationary entropy supplies a uniform rate.} For a tile with maximally mixed inner input, the normalized terminal state conditional on the retained labels \(y\) is exactly the infinite-line stationary posterior conditioned only on the same finite diamond label set: ignore the entire earlier history, leaving unconditional product mixed, and use the same omitted-pair replacement induction. Write \(q(dy)\) for its actual flag probability law. By the stationary entropy-density identity and entropy concavity under forgetting records,
+\[
+ \int S(A_j|y)\,q(dy)\geq
+ \mathbb E S((\tau_\infty)_{A_j})\geq h\ell .
+\]
+Purify the mixed inner input by \(X\), and the \(s\) virtual mixed shell sites by \(E\), of dimension \(d^s\). For every nonnull retained record the normalized conditional state on \(XEA_j\) is pure, because the retained instruments are efficient. Set \(H_y=\rho_{XE|y}\), whose nonzero eigenvalues are those of \(\rho_{A_j|y}\). In particular the coherent information of a diamond at mixed inner input, in the conditional classical-flag convention, is at least \(h\ell-sa\). More importantly, draw \(y\) with law \(q\) and an eigenvalue \(\lambda\) of \(H_y\) with its normalized spectral mass. The nonnegative variable \(Z=-\ell^{-1}\log_2\lambda\) has
+\[
+ \mathbb E Z\geq h,\quad
+ \Pr(Z>u)\leq 2^{-\ell(u-a)}\quad(u\geq a),\quad
+ \mathbb E Z^2\leq C_d:=a^2+\frac{2a}{\ln2}+\frac{2}{(\ln2)^2}.
+\]
+The tail uses only the terminal dimension \(d^\ell\); the moment follows by integration and \(\ell\geq1\). For \(v\geq0\), the elementary inequality \(e^{-vZ}\leq1-vZ+v^2 Z^2/2\) yields \(\mathbb E e^{-vZ}\leq\exp(-vh+v^2C_d/2)\). For \(m\) independent tiles Chernoff's bound with \(v=\delta/C_d\) gives
+\[
+ \Pr\!\left(\frac1m\sum_{j=1}^m Z_j<h-\delta\right)
+ \leq e^{-m\delta^2/(2C_d)}.
+ \tag{A}
+\]
+There is no assumed exponential lower tail for a \emph{single} stationary interval. Here (A) concerns independent diamond factors and is uniform in their sizes and depths.
+
+\emph{Genuine conditional-flag decoupling.} For the \(m\) tiles write \(y\) for their vector of retained labels, with mixed-input product law \(q^{\otimes m}(dy)\), and use \(H_y=\bigotimes_j H_{y_j}\). Let
+\[
+ \lambda_* = 2^{-m\ell(h-\delta)},\qquad
+ \chi_y=H_y\,{\bf 1}_{H_y\leq\lambda_*}.
+\]
+Then \(0\leq\chi_y\leq H_y\), \(\operatorname{Tr}\chi_y^2\leq\lambda_*\), and (A) is precisely
+\[
+ \int\|H_y-\chi_y\|_1\,q^{\otimes m}(dy)
+ \leq e^{-m\delta^2/(2C_d)} .
+ \tag{B}
+\]
+Write \(D=d^{m(\ell-s)}\), \(D_E=d^{ms}\), and \(K=2^{\lfloor m\ell(R+\delta)\rfloor}\), so \(K\leq D\) by \(h\leq a\) and \(sa/\ell\leq\delta\). Choose a Haar random isometry \(W:\mathbb C^K\to\mathbb C^D\) in the input \emph{reference} space. Its complex conjugate in the canonical maximally entangled basis is the physical code isometry. For a fixed \(y\) the unnormalized compressed conditional state is
+\[
+ Q_y=\frac{D}{K}(W^\dagger\otimes I)H_y(W\otimes I).
+\]
+The actual encoded flag measure is \(t_y q^{\otimes m}(dy)\), where \(t_y=\operatorname{Tr}Q_y\); it integrates to one by trace preservation. The conditional encoded reference-environment state is \(Q_y/t_y\) when \(t_y>0\). Thus the following calculation does not replace actual encoded probabilities by mixed-input probabilities.
+
+For completeness, the elementary Haar compression estimate follows by writing \(P=WW^\dagger\) and
+\[
+ \mathbb E(P\otimes P)=uI+vF,\qquad
+ u=\frac{K^2-K/D}{D^2-1},\quad
+ v=\frac{K-K^2/D}{D^2-1}.
+\]
+For a fixed \(\chi=\chi_y\) and its compression \(Q^\chi=(D/K)(W^\dagger\otimes I)\chi(W\otimes I)\), one has \(\mathbb E Q^\chi=\pi_K\otimes\chi_E\). The swap trace identity gives
+\[
+ \mathbb E\|Q^\chi-\pi_K\otimes\chi_E\|_2^2
+ = (D/K)^2u\operatorname{Tr}\chi^2+
+   [(D/K)^2v-1/K]\operatorname{Tr}\chi_E^2
+ \leq 2\lambda_* .
+\]
+Indeed the second coefficient is nonpositive and the first is at most two. The support dimension \(KD_E\) and Cauchy--Schwarz then bound the expected trace norm by \(\sqrt{2KD_E\lambda_*}\). The averaged Haar compression is trace-norm contractive in expectation on Hermitian differences: apply its positive map to positive and negative parts and use \(\mathbb E WW^\dagger=(K/D)I\). Restoring the truncation in both compressed state and target costs at most twice (B). Hence some deterministic \(W\) has
+\[
+ \int\|Q_y-\pi_K\otimes H_{y,E}\|_1\,q^{\otimes m}(dy)
+ \leq
+ \sqrt{2}\,2^{-m\ell(h-R-3\delta)/2}
+ +2e^{-m\delta^2/(2C_d)} .
+ \tag{C}
+\]
+Here \(sa/\ell\leq\delta\) was used. This is the standard random-compression decoupling mechanism (see P. Hayden, M. Horodecki, A. Winter and J. Yard, \emph{A decoupling approach to the quantum capacity}, Open Systems and Information Dynamics 15 (2008), 7--19, arXiv:quant-ph/0702005, Sections 2--3), with the conditional spectral estimate above furnishing the uniform exponent.
+
+By partial trace contraction, replacing \(H_{y,E}\) in (C) by \(Q_{y,E}=\operatorname{Tr}_{K}Q_y\) increases the right-hand side by at most twofold. The resulting left-hand side equals the average normalized decoupling error with the \emph{actual encoded} flag measure \(t_yq^{\otimes m}(dy)\). Each corresponding conditional Choi state on reference, terminal tile outputs and \(E\) is pure. Uhlmann's theorem and fidelity--trace-distance inequalities give a record-dependent decoder with averaged entanglement fidelity error bounded by a constant times (C). No discretization of the Haar record is needed: for these finite quantum input/output spaces the set of decoding channels is compact metrizable; take a fixed countable dense family, whose fidelity objective is measurable in \(y\) and continuous in the decoder, and select the first within \(e^{-m}\) of the supremum. This is a measurable choice of decoder and costs only \(e^{-m}\) further error. Thus the recovered logical CPTP channel has entanglement fidelity \(1-\epsilon_m\), where \(\epsilon_m\leq C_1e^{-c_1m}\) with constants depending only on \(d,h,R\).
+
+We record the dimension-free expurgation to upgrade this to diamond error. Rotate recovered logical Kraus operators \(M_i\) so that \(\operatorname{Tr}M_0/K=\sqrt{F_e}\) is real and all other traces vanish. Trace preservation implies \(M_0^\dagger M_0\leq I\), hence \(H=(M_0+M_0^\dagger)/2\leq I\) and \(\operatorname{Tr}(I-H)/K\leq\epsilon_m\). At least \(K/2\) eigenvalues of \(H\) are at least \(1-2\epsilon_m\). On the subspace spanned by \(K/2\) such eigenvectors, the recovered Stinespring isometry \(\sum_i M_i\otimes|i\rangle\) differs from the ideal embedding \(\psi\mapsto\psi\otimes|0\rangle\) in operator norm by at most \(2\sqrt{\epsilon_m}\), since the squared norm difference on any unit vector is \(2-2\operatorname{Re}\langle\psi,M_0\psi\rangle\). Thus the diamond error after a final subspace decoder is at most \(4\sqrt{\epsilon_m}\), with no logical-dimension factor and loss of only one qubit.
+
+\emph{Cycles.} Since \(T=o(L)\), \(\ell=o(L)\), \(m\to\infty\), and \(m\ell/L\to1\). The expurgated code has \(\lfloor m\ell(R+\delta)\rfloor-1\geq\lfloor RL\rfloor\) qubits for all sufficiently large \(L\); restrict to the required number if desired. Each cycle's recovered logical channel has diamond error at most \(e^{-c_2m}\) for some fixed \(c_2>0\) after absorbing constants. At a correction boundary globally recover, discard unused sites and earlier flags, re-encode into the next cycle's inner intervals and reset exterior buffers. Fresh controls and masks are independent, so telescoping the resulting channels through \(\lfloor e^{c_2m/2}\rfloor\) cycles bounds total error by \(e^{-c_2m/2}\). Since \(m\geq L/[2C(T+1)]\) eventually, a sufficiently small fixed \(c>0\) proves the stated claim. No active gates are inserted inside a gap.
+
+\emph{Converse and limits.} Let \(\mathcal N_{L,T}\) be the full actual recorded ring channel, with all flags available. Efficiency gives \(I_c(\rho,\mathcal N_{L,T})=\mathbb E S(B|Y)\), a concave function of \(\rho\) by homogeneous entropy concavity. An arbitrary product on-site input unitary is absorbed into the first fresh Haar pair matching by right multiplication and known control relabeling, so this function is invariant under local input twirls. Averaging over them yields the maximally mixed input. Consequently
+\[
+ \max_\rho I_c(\rho,\mathcal N_{L,T})
+ =I_c(\pi_L,\mathcal N_{L,T})=Lh_{L,T}.
+\]
+An arbitrary mixed reference--input state cannot have output coherent information above this maximum: \(-S(R|BY)\) is convex in the joint state, so decompose the input into pure states and apply the bound to each; an encoder's retained classical flags can be conditioned upon as well. All logical quantum information must cross the first gap through this recorded channel without a bypass. Any subsequent correction, circuit evolution or decoding is a channel of its output and known classical side information. Coherent-information data processing and conditional-entropy continuity on a \(k_L\)-qubit reference show that reliable final decoding requires \(k_L-o(k_L)-O(1)\leq Lh_{L,T}\).
+
+For diverging \(T(L)\), temporal monotonicity for efficient measurements gives \(h_{L,T(L)}\leq h_{L,t_0}\) eventually for every fixed \(t_0\). Taking \(L\to\infty\) first and \(t_0\to\infty\) second proves the converse upper rate \(h\). For a rate uniform over unbounded fixed gaps the same conclusion follows by taking the thermodynamic limit separately at each gap. This completes the operational characterization.
+\end{proof}
+
+A fixed one-layer active memory is not a distinguishing property of the positive-\(h_\infty\) phase. The distinguishing property proved here is a rate bounded away from zero at arbitrarily sparse correction intervals, with a uniform positive rate even for diverging sublinear gaps. The corrections can be nonlocal and expensive. The result does not establish an exponential passive lifetime, or an exponential number of cycles when the gap itself is proportional to \(L\).
+
+
+\begin{remark}[Exterior resets are optional in the replacement model]
+At a correction boundary, it suffices to prepare the encoded state on the new inner intervals, with arbitrary state on their complement. The layer-one inner intervals are unions of retained matching pairs, while every complementary pair is omitted. Their exact averaged replacement removes all exterior correlations, even with the logical reference, before any exterior site can enter a retained diamond. Thus the reduced effective channel depends only on the inner input reduction. The proof permits explicit mixed resets for convenience but does not require them in this model. This observation does not dispense with the active recovery/re-encoding on the logical data.
+\end{remark}
+
+\begin{corollary}[An improved but unquantified active exponent]
+\label{cor:v7-sparse-active-AEP}
+In Theorem~\ref{thm:v7-sparse-active}, if \(T(L)\to\infty\) while \(T=o(L)\), the factor \(L/(T+1)\) in the achievable log lifetime and negative log error can be multiplied by a positive function \(u_{\ell(L)}\to\infty\), where \(\ell(L)\) is the tile width in its proof. No universal growth rate for \(u_\ell\) is asserted.
+\end{corollary}
+\begin{proof}
+For a trace-one matrix \(\sigma\), set \(F_b(\sigma)=\operatorname{Tr}(\sigma-bI)_+\), a convex function. Its spectral mass strictly above \(2b\) is at most \(2F_b(\sigma)\), by the scalar inequality \(x\leq2(x-b)\) for \(x\geq2b\). The stationary lower-surprisal AEP, with \(b_\ell=2^{-\ell(h-\delta/4)}\), implies \(\mathbb E F_{b_\ell}((\tau_\infty)_{A_j})\to0\). Conditional expectation and convexity transfer this bound to the coarse diamond posterior uniformly over the retained finite label set. For sufficiently large \(\ell\), \(2^{-\ell(h-\delta/2)}\geq2b_\ell\). Hence the spectral variable \(Z\) in the proof obeys
+\[
+ \Pr(Z<h-\delta/2)\leq \eta_\ell,\quad
+ \eta_\ell:=\min\{1,2\mathbb E F_{b_\ell}((\tau_\infty)_{A_j})\}\longrightarrow0 .
+\]
+If needed take the maximum over finitely many spatial and temporal parities. Since every \(Z_j\geq0\), an average below \(h-\delta\) requires at least a fraction \(\gamma=\delta/[2(h-\delta/2)]>0\) of bad tiles. Independence and a union bound over subsets yield probability at most \(2^m\eta_\ell^{\gamma m}\). For large \(\ell\), this is \(\exp[-\Omega(m\log(1/\eta_\ell))]\), interpreted as zero if \(\eta_\ell=0\). Define \(u_\ell=\min\{\ell,\log(1/\eta_\ell)\}\) (use \(u_\ell=\ell\) at zero); then \(u_\ell\to\infty\). The first term in (C) is exponentially small in \(m\ell\), while the clipping error has the improved bound just obtained. The measurable decoder can be chosen within tolerance \(e^{-m\ell}\), and expurgation and telescoping preserve a fixed positive fraction of the exponent \(mu_\ell\). This gives the claim since \(m\geq L/[2C(T+1)]\). The stationary AEP only supplies \(\eta_\ell\to0\), not an exponential rate for a single tile.
+\end{proof}
+
+\begin{corollary}[Higher-dimensional sparse active storage]
+\label{cor:v7-sparse-active-D}
+Consider a fixed spatial dimension \(D_{\rm sp}\), a periodic system of side \(L\), and the finite-range periodic partition schedule of the higher-dimensional stationary theorem. Suppose each layer partitions the sites into disjoint supports of bounded diameter at most \(r\) in the lattice sup metric, with fresh full-support Haar unitary followed by an efficient instrument with unital averaged map on that support. Assume a common stationary entropy density \(h_\infty\) across the finitely many temporal phases as in that theorem. For every \(0<R<h_\infty\) and \(T=o(L)\), arbitrary periodic global active correction at gap \(T\) permits \(R\) qubits per physical site through
+\[
+ \exp\!\left(\Omega\!\left((L/(T+1))^{D_{\rm sp}}\right)\right)
+\]
+cycles, with diamond error exponentially small in \((L/(T+1))^{D_{\rm sp}}\). The constants may depend on the fixed model and \(R\), not \(L,T\). The converse for any diverging gap is again \(R\leq h_\infty\) if the first layer has a full Haar support partition (so product on-site input unitary covariance holds). The fixed-gap uniform-rate converse is the same. The achievability only needs exact product replacement of omitted supports, independent controls, efficiency and the stationary entropy-density identity, whereas the converse uses the input covariance.
+\end{corollary}
+\begin{proof}
+Let \(a=\log_2d\) and \(\delta=(h_\infty-R)/8\). Tile the side-\(L\) system by disjoint cubes \(C_j\) of side \(\ell\), a multiple of the spatial period, leaving the remainder strips ignored. Write \(n=\ell^{D_{\rm sp}}\). For the final layer retain only supports fully contained in \(C_j\), whose union is \(A_{j,T}\); recursively at earlier layers retain only supports fully contained in \(A_{j,t+1}\). All supports at a layer are disjoint, even across tiles. A site at sup-distance at least \(r\) from a cube's boundary belongs to a support fully within it. Applying the same observation inductively shows \(A_{j,t}\) includes the cube eroded by \(r(T-t+1)\). For \(\ell>2rT\),
+\[
+ |C_j\setminus A_{j,T}|\leq 2D_{\rm sp}r\ell^{D_{\rm sp}-1},
+ \qquad
+ s:=|A_{j,T}\setminus A_{j,1}|
+ \leq n-(\ell-2rT)^{D_{\rm sp}}
+ \leq2D_{\rm sp}rT\ell^{D_{\rm sp}-1}.
+\]
+The first eroded-cube comparison is parity-independent and valid at torus seams by using proper coordinate cubes and the periodic sup-range convention; all retained supports of a tile lie in that tile, and the unused strips only add omissions. Choose \(\ell\) the next period multiple above a constant times \(T+1\), so both bounds multiplied by \(a/n\) are at most \(\delta\). Initial inputs are the inner sets. Exterior omitted maps are exact support replacement, because Haar averages and subsequent monitor average is unital; the replacement output is a product of site maximally mixed states. The exact independence/channel product induction in Theorem~\ref{thm:v7-sparse-active} therefore holds for these nested sets and arbitrary joint encoded inputs, not requiring perfectly rectangular active sets. Exterior resets again optional from the layer-one replacement argument. The finitely many temporal phases have corresponding tile encoders/decoders and uniform constants; spatial period alignment makes all tiles at a given phase identical.
+
+For the mixed-input tile, stationary coarse conditioning gives
+\[
+ \mathbb E S(A_{j,T}|y)\geq
+ \mathbb E S((\tau_\infty)_{A_{j,T}})
+ \geq \mathbb E S((\tau_\infty)_{C_j})
+       -|C_j\setminus A_{j,T}|a
+ \geq (h_\infty-\delta)n .
+\]
+The second inequality is subadditivity with the missing terminal sites, and the aligned cube mean entropy density is at least \(h_\infty\) by the stationary theorem. The virtual mixed shell has purification dimension \(d^s\); each retained branch is pure on reference, shell purifier and terminal output. Normalize the spectral variable by \(n\), use the same second-moment constant \(C_d\) (output dimension at most \(d^n\)), and cutoff \(2^{-mn(h_\infty-2\delta)}\) for \(m=\lfloor L/\ell\rfloor^{D_{\rm sp}}\) tiles. Chernoff again gives \(e^{-m\delta^2/(2C_d)}\) clipping error, and the conditional Haar compression argument with \(K=2^{\lfloor mn(R+\delta)\rfloor}\) and shell dimension \(d^{ms}\) has first error term at most \(\sqrt2\,2^{-mn(h_\infty-R-4\delta)/2}\). Thus per-cycle diamond error is \(e^{-\Omega(m)}\). Since \(\ell=O(T+1)=o(L)\), \(mn/L^{D_{\rm sp}}\to1\), rates are sufficient after expurgation, and telescoping gives the lifetime/error claim. For the converse, product on-site input unitary twirling into the first Haar support partition gives the same mixed-input coherent-information upper bound per volume, and temporal monotonicity followed by the thermodynamic limit gives \(R\leq h_\infty\). No generic merely unital non-covariant converse is claimed.
+\end{proof}
+
+\begin{corollary}[Sublinear spatial support of active correction]
+\label{cor:v7-sparse-active-superblock}
+Under the respective one- or higher-dimensional achievability assumptions above, suppose a superblock side \(W=W(L)=o(L)\) is chosen with \(T=o(W)\) and
+\[
+ (W/(T+1))^{D_{\rm sp}}\gg \log L .
+\]
+There are rate-\(R<h_\infty\) actively corrected protocols in which every encoding and recovery boundary operation is a product of operations on disjoint spatial superblocks of side at most \(W+O(1)\), with classical retained records from that superblock only. They achieve
+\[
+ \exp\!\left(\Omega((W/(T+1))^{D_{\rm sp}})\right)
+\]
+cycles with inverse-exponential diamond error on the entire logical system. No quantum control inside gaps, cross-superblock quantum recovery, or efficient within-superblock circuit implementation is asserted.
+\end{corollary}
+\begin{proof}
+Choose period-aligned disjoint superblock cubes of side nearest period multiple to \(W\), leaving remainder strips omitted. Within each superblock independently place the previous construction's diamonds of side \(\ell=O(T+1)\), with all tiles and nested active sets fully inside their superblock. Global omitted support replacement proves product effective channels even for inputs entangled across superblocks. In each superblock use its own deterministic random-compression code at rate slightly exceeding \(R\) and its own retained records and recovery/re-encoding; it has \(m_W=\lfloor W/\ell\rfloor^{D_{\rm sp}}=\Theta((W/(T+1))^{D_{\rm sp}})\) tiles and diamond error \(e^{-c_0m_W}\). Remainder losses vanish since \(T=o(W)\) and \(W=o(L)\); thus total rate \(R\) is achievable. Tensor product channel diamond telescoping costs at most the number of superblocks, bounded by \(L^{D_{\rm sp}}\), even for arbitrary joint logical input. The hypothesis \(m_W\gg\log L\) absorbs this factor, leaving per-cycle error \(e^{-\Omega(m_W)}\). Time telescoping gives the stated number of cycles and total diamond error. For example, if \(T=\lfloor L^\beta\rfloor\) and \(W=\lfloor L^\gamma\rfloor\) (rounded to periods), \(0<\beta<\gamma<1\), the active operations have sublinear spatial diameter and lifetime \(\exp(\Omega(L^{D_{\rm sp}(\gamma-\beta)}))\). This remains an active, not passive, result.
+\end{proof}
+
+Throughout this subsection, ``no quantum bypass'' excludes \emph{every} outside quantum register available to the decoder across a gap, including pre-shared entanglement or an entanglement-assisted encoder/decoder. Fresh independent ancillas at a correction boundary and classical side information are permitted. The correction-cost bounds are on monitored layers and spatial support, not the time or computational resources needed to implement arbitrary global quantum recovery.
+The higher-dimensional Haar formulation assumes the fresh monitor instrument choices are independent of the Haar control (or otherwise satisfy the stated exact replacement and input-covariance hypotheses directly); a unital map chosen adaptively as a function of the same Haar gate alone would not suffice.

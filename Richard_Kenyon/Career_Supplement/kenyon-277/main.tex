@@ -1,0 +1,901 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A subquadratic algorithm for tiling with a rectangle and its rotation},
+pdfsubject={Kenyon research questions, no. 277}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A subquadratic algorithm for tiling\\with a rectangle and its rotation}\\[0.4em]
+\large Kenyon research questions, no. 277}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For fixed integral side lengths, we decide tileability of a hole-free grid polygon of area $n$ and construct a tiling in deterministic $O(n^2/\log\log n)$ time on a word RAM. We give a maximum-height placement proof using internal seams, split the chain test into two restricted searches, and maintain both by packed tables for short intervals of rows.
+
+\end{abstract}
+
+\section{Problem and result}
+
+Claire and Richard Kenyon give a quadratic algorithm for
+tiling a simple grid polygon with the two orientations of
+one rectangle, and conjecture that its running time can be
+improved \cite[Section~3.4]{K}. We give a strict improvement.
+The proof has two ingredients. First we test only certain
+chains of blocks at the maximum boundary height, and prove
+a placement lemma for them. Second we split a chain search
+at a common group label, and maintain all the resulting
+directed searches using small lookup tables.
+
+\begin{theorem}\label{result}
+Fix positive integers $k,l$. For a grid polygon of area
+$n$, with no holes, one can decide tileability by translates
+of $k\times l$ and $l\times k$ and return an actual tiling
+in deterministic time
+\[
+                 O_{k,l}\left(\frac{n^2}{\log\log n}\right)
+\]
+as $n\to\infty$. The model is a word RAM with words of a
+sufficiently large constant times $\log(n+2)$ bits and
+polynomial address space. The cost includes generating
+the lookup tables. Input can be given by cells or a simple
+grid contour, with origin translated to a boundary vertex.
+\end{theorem}
+
+The constants are allowed to depend on the tile sizes.
+The running time refers to area, even when the contour can
+be encoded much more briefly. For small inputs any exhaustive
+procedure can be used. The construction is meant to settle
+the asymptotic question. The companion solver implements
+the combinatorial tests directly, without the packed tables.
+
+We use the tiling groups and the basic flip idea of
+\cite{K} and \cite{R}. We do not count branches by asserting
+that bounded branching bounds the number of paths to a
+given position. We also need a restriction on when to use
+a geometric chain. Section~3 gives a small example of the
+difficulty without that restriction.
+
+\section{Heights and the placement rule}
+
+Divide by $d=\gcd(k,l)$ using the brick reduction of
+\cite[Section~2.3]{R}. Briefly, a tiling refines to
+$d\times d$ bricks. Their placement is unique by repeatedly
+taking the bottommost remaining cell in the leftmost
+occupied column. The brick through it has that lower left
+corner. If this fails, reject. Bricks connected by whole
+sides have a common grid, and each tile lies in one such
+class. These classes have no holes. At a convex grid corner
+of a putative bounded gap, a brick filling the corner
+would align with the bordering bricks and share a full
+side. Equivalently use the first empty grid square of the
+gap in column order and its lowest empty position there.
+The original figure has no hole, so this corner must be
+filled. Rescale each class. Separate components can be
+solved independently. The bar case is the linear algorithm
+of \cite[Section~2]{K}, also treated in \cite[Section~5]{R}.
+We now have relatively prime $a,b\ge2$ and use
+$R=(a,b)$ and $R'=(b,a)$ in width-height order.
+
+\subsection{The two labels}
+Let $G_c=C_c*C_c$ be the free product of cyclic groups
+of order $c$ with generators $A,B$. Write $f_c$ for the
+label obtained by multiplying on the right by $A$ for a
+right step and $B$ for an up step, with inverses for the
+other steps. We use $c=a,b$. Each tile contour gives
+the identity. Consequently these labels are well defined
+on tile boundaries in a tiled hole-free figure, starting
+with a prescribed label at one vertex. This follows by
+cancelling interior edges of a disk diagram, or by the
+tiling function theorem \cite[Proposition~1]{R}. On the
+initial exterior compute both by walking around the boundary.
+A disagreement at a vertex is grounds for rejection.
+Propagate once to all edges of each placed tile, retaining
+all old labels. A new disagreement also rejects.
+After removing a boundary-attached chain, each residual
+component is still without holes since the deleted cells
+are connected to the old exterior. Keep the inherited
+labels, even on separated components. A point contact
+can be treated as a common boundary vertex. The placement
+argument works simultaneously on all remaining components.
+The abelianization of $f_b$ can be set to $(x,y)\bmod b$
+by the choice of its initial value.
+
+In $G_a$ a horizontal or vertical clique is a coset obtained
+by right multiplication by all powers of $A$ or $B$,
+respectively. The bipartite incidence graph of the two kinds
+of cliques is a tree, with each group element the edge
+joining its cliques, by reduced normal form. Use the height
+$h$ pointing toward the alternating infinite ray
+$A^b B^b A^b B^b\cdots$. In the graph joining distinct
+elements of a common clique this is distance to a far ray
+vertex minus the distance of the identity to that vertex,
+stabilized as the vertex recedes. If the reduced word has
+length $j$ and shares $i$ initial syllables with the ray,
+the result is $j-2i$ minus one if there is a differing next
+syllable in the same factor as the next ray syllable.
+Each clique has one low element, its edge toward the end,
+and all other elements one higher. The maximum in a
+horizontal clique is even, that in a vertical clique odd.
+These facts follow by following the unique path in the
+incidence tree.
+
+Write $H$ for the largest boundary height $h(f_a)$.
+Suppose $H$ even. For odd $H$ interchange the axes in the
+argument, retaining the inherited heights. We need only
+the parity convention and the one-low-element property.
+An exposed maximum lies inside a horizontal straight run.
+A vertical edge at such a maximum would go one higher.
+The run is a union of full slots of width $a$ from one
+low element $g$ of the horizontal clique to its next
+occurrence. At all $a-1$ interior positions the height is
+$H$. We call these high slots. This also proves the
+alignment assertion for any partial contact with a high
+horizontal line that extends across a full slot with
+the prescribed labels.
+
+\subsection{The block argument}
+A horizontal block is an $ab\times a$ rectangle filled
+by $a$ copies of $R'$. Its high pattern has low element
+$g$ at its four corners, of height $H-1$, with horizontal
+clique maximum $H$. Both horizontal sides are high slots.
+The interior vertical seams have height $H+1$ except
+at their ends. The external vertical sides have maximum
+$H-1$. This follows by advancing $b$ in the horizontal
+factor at every tile corner, thus visiting every residue
+before returning to $g$.
+
+\begin{lemma}\label{high}
+If the labeled residual figure admits a tiling, there is
+one with maximum at most $H+1$. In such a tiling each high
+slot facing the figure is incident on that side either
+to an aligned $R$ or to a high block. A tiling with a
+minimum number of peaks at its minimum maximum, with
+ties resolved by pushing peaks downward, has the following
+property. A high block not touching the lower boundary
+along its bottom overlaps a high block immediately below
+it by a positive multiple of $a$. There is no stack of
+$b$ aligned high blocks. If there are only lower high
+slots, a tiling can be taken with maximum $H$.
+\end{lemma}
+
+\begin{proof}
+For clarity, first let $M>H$ be the least possible maximum
+on the tile skeleton. Suppose $M$ is odd. A point of height
+$M$ cannot have a horizontal incident edge. It is strictly
+inside the figure on a vertical seam. The two tiles there
+must have full vertical sides between successive low points,
+since their end corners have horizontal incident edges.
+Of the two possible vertical lengths only $a$ is divisible
+by $a$. These are aligned $R'$-tiles. The horizontal sides
+lie in a clique of maximum $M-1$. Following them in steps
+of $b$ forces further $R'$-tiles across every vertical
+seam whose endpoints have height $M-1$. This continues
+until the low point of height $M-2$ is reached on either
+side. Coprimality gives exactly $a$ consecutive tiles.
+The resulting blocks have pairwise disjoint interiors,
+since each such tile belongs to the same forced sequence
+and the low ends specify its limits.
+
+Minimize the number of vertices at height $M$, and then
+the sum of their vertical coordinates. A stack of $b$
+aligned blocks could be flipped to all $R$ in an $ab$ by
+$ab$ square. All new vertical sides have maximum $M-2$
+and all new horizontal sides have maximum at most $M-1$,
+contradicting minimality. Consider a block with no bottom
+contact. An $R'$ touching it below belongs to another
+such block. Indeed the horizontal line has clique maximum
+$M-1$, and one or both ends of an $R'$-side have height
+$M-1$, forcing a vertical peak seam. Both blocks start at
+the same low residue, giving the overlap assertion.
+If no such tile occurs, the tiles below are aligned $R$'s.
+Their vertical sides must be at the low residue since an
+$R$ cannot have a peak side. They form one full $ab$ by
+$b$ row. Interchange it with the block. The outer boundary
+labels are preserved. The $R$ row has no peaks in its
+new position. The new block either loses its peaks or
+moves the same pattern down by $b$ units. This contradicts
+one of the minima.
+
+Following lower blocks must therefore reach a bottom
+contact. Its height is $M-1$, so $M=H+1$. Reversing
+the secondary choice and pushing upward shows that an
+upper contact also occurs on the prescribed boundary.
+For $M$ even interchange the roles of the axes, including
+the two tile orientations. This proves the maximum bound
+and the last assertion. Finally an $R$ touching a high
+slot has to align with it, since a nonaligned corner would
+force a peak vertical side on an $R$. An $R'$ touching a
+high slot forces a peak seam and hence the full block
+just proved. The argument applies on either side of a
+horizontal tile interface with that same clique maximum.
+\end{proof}
+
+\section{Which stairs to test}
+
+A stair consists of horizontal blocks from bottom to top,
+consecutive bottoms differing in height by $a$ and
+consecutive left coordinates differing by $ka$ with
+$|k|<b$. There are no $b$ consecutive aligned blocks.
+We require the following tests.
+\begin{enumerate}[leftmargin=1.5em]
+\item All block cells belong to the residual figure. The
+blocks carry the high pattern with a common low corner
+label $g$ of height $H-1$. The induced $f_a,f_b$ labels
+agree on overlaps and with \emph{every} contact vertex
+on the current boundary.
+\item The bottom side of the first block and the top side
+of the last each contain an exposed high slot on the
+appropriate side.
+\item At a join, neither the top of the lower block nor
+the bottom of the upper block has a positive-length
+exposure to the exterior. Point contacts are still tested
+for label compatibility.
+\end{enumerate}
+For any actual chain supplied by Lemma~\ref{high},
+the first two conditions hold if it is traced down from
+a top slot. A positive-length exposure contains a full
+slot, since it cannot turn at a high point. Thus an
+intermediate top contact allows ending earlier, and an
+intermediate bottom contact allows starting later. Taking
+a shortest such subchain gives the third test.
+
+There is a reason to retain the height test. Consider
+the literal unrestricted placement assertion in
+\cite[Proposition~3]{R}. For $a=4,b=3$ take
+\[
+ [0,6]\times[0,4]\ \cup\ [6,14]\times[-1,5].
+\]
+Two $3\times4$ tiles fill the left rectangle and four
+$4\times3$ tiles fill the right. A single proposed block
+$[0,12]\times[0,4]$ fits. Its bottom and top each have
+six units exposed. The labels agree on all contacts in
+both groups, since its first two $3\times4$ tiles are
+already in the displayed tiling and contain every contact.
+Yet the remainder above and below has arms of thickness
+one and cannot be tiled. For example the cell at the
+lower left end of the lower arm has no possible covering
+tile. This example is excluded by the high pattern.
+We prove the needed restricted assertion directly.
+
+
+\section{Forcing an internal seam}
+
+\begin{theorem}\label{force}
+A stair passing the three tests is present in every
+compatible tiling with maximum at most $H+1$.
+\end{theorem}
+
+\begin{proof}
+Fix such a tiling $T$. We compare its original tile
+skeleton with a particular polygonal path in the proposed
+stair. At a block with left coordinate $x$, take the
+vertical line at $x+b$, the first internal tile seam
+of the proposed block. Travel up this seam, connecting
+successive seams by horizontal segments at the joins.
+At the bottom start on a specified exposed slot, at
+the unique interior vertex congruent to $x+b$ modulo $a$.
+This is possible since $a$ does not divide $b$. Join it
+horizontally to the first seam. Do the corresponding
+thing at the top with the last block. Omit zero moves
+and merge consecutive upward moves.
+
+Call the resulting path $P$. Every leg has length $ka$
+for some $1\le k<b$. For vertical legs this uses the
+prohibition on $b$ aligned blocks. Each vertical leg has
+both unit-width side strips in the figure, since it is
+strictly inside each block horizontally. Each intermediate
+horizontal leg also has both strips, by the third test.
+The possibly one-sided first and last horizontal legs
+have the strip facing the block. All turns and endpoints
+of $P$ have the same proposed $f_a$-label $gA^b$ of height
+$H$. In $G_b$ the proposed word from start to finish is
+reduced, with one nonidentity syllable per leg. It gives
+the true endpoint difference by the first two tests.
+
+\paragraph{Reading the actual tiling.}
+Extend the true $f_b$ to every interior grid vertex
+of a tile by projecting it parallel to the dimension
+of length $b$ onto the two opposite sides. The labels
+there agree, since motion parallel to a side of length
+$b$ has trivial total increment and the two long sides
+of length $a$ have identical lists. The abelianized
+label at a strictly interior vertex differs from its
+physical residue in the projected coordinate.
+
+Read the values on $P$ as a walk of group multiplications,
+parametrizing the geometric legs by unit speed. On a leg
+let $X$ denote its axis generator in the travel direction,
+using the inverse for negative motion, and $Y$ the
+perpendicular generator. A skeleton unit step contributes
+$X$. A passage through the interior of a tile in its
+dimension of length $b$ contributes no step. We call
+this a pause. Passage through a tile in its dimension
+of length $a$ contributes
+\[
+                        Y^u X^a Y^{-u},
+                  \qquad u\ne0\bmod b ,
+ \tag{2}
+\]
+because one uses a parallel side to read the labels.
+Use the unit $X$ steps at their actual times and the
+perpendicular corrections at entry and exit at the
+corresponding instants. For pieces starting or ending
+inside a tile keep just the indicated portion of this
+walk. The rule gives the same projected label at a
+turn even if the turn is inside a tile. No artificial
+correction is inserted at such an interior turn.
+
+Regard the elements of $G_b$ as edge midpoints in its
+incidence tree. A nonzero move goes from a midpoint
+through a clique center to a midpoint. The reduced word
+of $P$ is the geodesic between the two endpoint midpoints
+with the unit moves of each leg combined. The actual walk
+must cross its successive interior edges in order. For
+each choose one traversal in the forward direction, in
+that order, for example by following the simple path
+left after chronologically erasing backtracks in the
+tree. More explicitly, take the first full passages across
+the separating edges toward the final endpoint. At an
+edge midpoint the incoming and outgoing moves are of
+different factors. The midpoint is exactly the prescribed
+$G_b$-label of the corresponding turn. There may be a
+pause between these two moves. Keep its closed interval
+of times, a singleton if there is no pause. Consecutive
+intervals occur in order. In a nonsingleton interval
+choose a time different from the prescribed turn time.
+At the two endpoints of the whole path use the actual
+endpoint times.
+
+\paragraph{A timing test.}
+Call a chosen time early, exact or late according to
+its comparison with the geometric time of its turn.
+We show that a leg with start exact or late and end
+exact or early must have both exact. We give the details
+because a partial tile at a turn can otherwise invalidate
+a width count.
+
+First, at a singleton exact turn the grid point is
+on the true skeleton and both the entering and leaving
+unit edges of $P$ are skeleton edges. Indeed a strictly
+interior point has a wrong coordinate residue. A terminal
+correction on the incoming leg, if it supplies the
+outgoing factor of the switch, would put the switch at
+the offset label before the correction. An initial
+correction on the outgoing leg, if it supplies the incoming
+factor, would put the switch at the offset label after
+the correction. Each offset is nonzero modulo $b$.
+If both corrections occur, the switch between them has
+the opposite factor order. A pause abutting the switch
+would give a nonsingleton interval. Thus the actual two
+skeleton edges are required. In particular at such an
+end of the leg there is a true transverse seam on at
+least one side. For a vertical leg at a path endpoint
+the exposed horizontal contact gives the same property.
+
+Next, for a late start inside the leg we can take the
+corresponding label at a true transverse tile boundary
+strictly inside the leg, aligned on \emph{both} side
+strips. In fact the incoming perpendicular move of this
+switch, if strictly inside the leg, is a correction from
+(2). It must be the exit correction, since the label
+after an entry correction has the wrong perpendicular
+residue. At the exit the path crosses the interior of
+a transverse tile side, giving alignment on both strips.
+If the pause interval extends across the geometric start
+into the leg, the label at the start has both prescribed
+residues, so the start is on the skeleton. The pause
+passes through the dimension $b$ of a tile. Use the
+far transverse side of that tile. It is reached before
+the other switch since the two labels differ and both
+switches lie on this leg. In the case of a pause starting
+strictly within the leg one can just use the preceding
+exit correction. Reversing time proves the corresponding
+assertion for an early end. In all cases choose the
+representatives in their original order. They are
+separated along the leg since their axial residues differ.
+
+For a two-sided leg with at least one strict discrepancy
+the distance $D$ between the two representative positions
+is now a sum $ua+vb$ of complete tile widths in the
+direction of travel. Use the strip at the exact end
+with a transverse seam, or either strip if both are
+strictly inside. A strict representative gives a
+transverse seam on both strips. The labels give
+$D\equiv ka\pmod b$. But
+\[
+                 ua+vb\le ka,\qquad ua+vb\equiv ka\pmod b
+           \quad\Longrightarrow\quad u=k,\quad v=0
+ \tag{3}
+\]
+since $u\le k<b$ and $\gcd(a,b)=1$. This contradicts
+$D<ka$.
+
+\paragraph{The two possible one-sided legs.}
+Read the leg starting at the exposed contact, reversing
+the path at the top. Write $x$ for the proposed left
+edge. The prescribed seam is at $x+b$, and the contact
+vertex lies strictly inside a high slot whose endpoints
+are congruent to $x$ modulo $a$. A strict terminal
+representative would have to lie strictly inside this
+leg at a transverse crossing of a tile interior, or
+at the transverse end of a pause through a tile interior.
+In particular its coordinate $X_*$ is congruent to $x$
+modulo $b$. It cannot occur while the path is still
+on the side of the actual $R$ or actual high block
+incident to the initial slot. Along that side the path
+follows true horizontal skeleton edges even where an
+internal seam meets it.
+
+If traveling to the right, the first far edge of that
+actual $R$ or block is at $x+ma$ with $m\ge1$.
+The strip facing the proposed block is available
+throughout. The further distance to $X_*$ is a sum
+of full tile widths. This represents $X_*-x$, a
+positive multiple of $b$ strictly less than $ab$,
+as $ua+vb$ with $u>0$. That is impossible, since
+$b$ would divide $u$. For travel to the left measure
+from $x+ab$ instead. This proves the timing test
+also for the two exceptional legs.
+
+The test forces exactness at every turn. Starting from
+zero discrepancy one cannot become early. If one ever
+becomes late one cannot return to zero at the end.
+This is the sign argument of \texttt{StairTurn.synchrony}.
+
+\paragraph{Excluding cuts on a two-sided leg.}
+Its endpoints now lie on the skeleton with the prescribed
+$G_b$-labels and have transverse support at each end.
+If the leg cuts tiles in the dimension of length $a$,
+all such passages have the full form (2). Between them
+only $X$ powers and pauses occur. A gap equal to zero
+modulo $b$ combines the two adjoining $Y$ powers.
+If those also cancel, the two $X^a$ runs combine.
+After all such combinations each merged run $X^{ja}$
+has $1\le j\le k<b$ and so is nonzero. A nonzero gap
+remains flanked by nonzero $Y$ powers. It follows that
+the first and last perpendicular powers of the detours
+survive in reduced form, contradicting the prescribed
+pure $X^{ka}$ difference. This reasoning also covers a
+single detour, irrespective of the initial and final
+$X$ powers.
+
+If a length-$b$ pause remains, its two endpoints align
+on both strips. Split there and at all other such pauses.
+Use the strip with transverse support at the first endpoint
+for the initial interval, the corresponding choice at the
+last for the final interval, and either strip in between.
+The total $ka$ is a sum of complete tile widths including
+at least one $b$, contradicting (3). Thus the two-sided
+legs do not cut tiles.
+
+\paragraph{Identifying the blocks.}
+On a nonempty one-sided end leg, exactness places a real
+inward vertical seam at $x+b$. The same count from the
+far edge of the actual contact tile or block rules out
+reaching this coordinate at or beyond that far edge.
+It must be an internal seam in the block incident to
+the contact. An $R$ has no such seam. Thus this horizontal
+leg too follows the skeleton. If the first leg is vertical,
+the contact itself supplies the starting label.
+We have shown that the whole path follows the true skeleton,
+so the $G_a$ labels along it are the prescribed ones.
+
+In each proposed block the vertical seam starts at height
+$H$ and its next step has height $H+1$. Lemma~\ref{high}
+puts that step in a high block, with this starting point
+at the lower end of an internal seam. If the true block
+has left coordinate $z$ and the proposed one $x$, then
+$z\equiv x\pmod a$ by the corner label, and
+$z+jb=x+b$ with $1\le j<a$. Coprimality gives $j=1$
+and $z=x$. This applies also at the intermediate levels of
+a merged vertical leg. Every proposed block is present.
+\end{proof}
+
+
+\section{The decision algorithm}
+
+At every stage, if there is a stair passing the tests,
+place its full prescribed tiling. Otherwise take any
+upper high slot and place the aligned $R$ immediately
+below it. If all high slots are lower, place the aligned
+$R$ above one of them. Transpose for odd $H$. Reject
+in a conflict of labels or if a required tile fails to
+fit. Stop successfully when no cells remain.
+
+If a completion exists, the stair case preserves a
+completion by Lemma~\ref{high} and Theorem~\ref{force}.
+If there is an upper high slot and no stair, the
+downward-minimizing tiling in Lemma~\ref{high} serves
+that slot by $R$. Otherwise its block would lead to a
+stair and then to a subchain passing all three tests.
+If there is no upper high slot the maximum can be taken
+to be $H$, which excludes blocks at the lower slots.
+Every step is therefore safe on a tileable input.
+On any input a reported tiling can also be checked by
+marking the covered cells. We next implement the search
+part of this algorithm.
+
+\section{Splitting the word search}
+
+We describe horizontal blocks. Repeat the structure with
+axes interchanged for vertical blocks. On a horizontal
+interface set
+\[
+                   u=f_b(x,y)A^{-x}.
+\]
+This value is independent of $x$ along the interface
+and belongs to the kernel of the horizontal projection
+$G_b\to C_b$. This kernel is the free product of $b$
+cyclic groups of order $b$ with generators
+\[
+                    C_i=A^i B^a A^{-i}\qquad(i\bmod b).
+\]
+Indeed commuting horizontal powers to the right rewrites
+a kernel word in these generators. An alternating product
+of nontrivial powers of distinct successive generators
+expands to a reduced word with nonzero intervening
+horizontal syllables, so there are no additional relations.
+
+Across a block with left coordinate $x$, going up changes
+$u$ to $uC_{x\bmod b}$. The $G_a$ corner value $g$ is
+unchanged, since horizontal shifts are multiples of $a$
+and the height is $a$. Overlapping neighboring blocks
+have the same generator precisely when aligned, since
+their displacement is $ka$ with $|k|<b$. A legal stair
+therefore has a positive word with no run of $b$ identical
+generators. At a position with boundary contacts the label
+equations specify either one possible pair $(g,u)$ at
+the bottom or none. This follows by transporting from a
+single contact vertex and checking the others, a bounded
+calculation. Without contacts the position has no such
+constraint. At a join equality of $g,u$ at the same level
+ensures all the labels agree, by horizontal transport.
+
+\paragraph{Restricted searches.}
+From a lower contact start upward. Only multiply by the
+generator whose name is in the current last syllable.
+Increase its exponent by one, removing the syllable when
+the exponent reaches $b$. From an upper contact start
+downward with the inverse operation, decreasing that last
+exponent by one, removing it at zero. Neither search
+moves from the empty word. Test all allowed shifts, the
+position constraints and the exposure condition on joins.
+Keep the length of the current aligned run, discarding
+runs reaching $b$.
+
+\begin{lemma}\label{split}
+Every legal stair splits into two such restricted
+searches, possibly with one empty. Conversely two
+matching portions give a legal stair provided the join
+is allowed and the combined aligned run is shorter than
+$b$.
+\end{lemma}
+\begin{proof}
+Follow the unrestricted positive word from below until
+the first step using a new name, including a step from
+the empty word. All previous steps are permitted by
+the upward search. This first new syllable and each
+subsequent new syllable persists until its run ends,
+since every run has fewer than $b$ letters. In particular
+the reverse search reads every step from the top back
+to this cut using only its current last syllable.
+If there is no new name, the upward search alone works.
+The reverse implication is concatenation with the stated
+local tests.
+\end{proof}
+
+A signal at a horizontal row boundary records the last
+block position, its direction of approach, its run length
+and $g,u$ on the boundary just reached. It says that
+at least one restricted portion reaches that state.
+Check a meeting between the top of a lower block and the
+bottom of an upper one, or a completed search at a valid
+end contact. Empty portions at both ends together are
+never accepted. Every signal has the following useful
+property.
+\[
+ \begin{gathered}
+ \text{For one fixed source and one specified physical
+ position,}\\
+ \text{only a bounded number of different signal values
+ can ever occur.}
+ \end{gathered} \tag{4}
+\]
+Indeed the vertical displacement specifies the step
+count. Starting from the source word, both the name and
+the next word are deterministic at each restricted step,
+even though several geometric placements can be possible.
+There are only $b-1$ run lengths.
+
+\section{Maintaining all the searches}
+
+We give the implementation details to distinguish a
+saving in total time from a saving per successful search.
+All constants below can depend on $a,b$.
+
+\subsection{Physical and word neighborhoods}
+For each orientation and pair of coordinate residues
+modulo $a$, work in units of $a$. Candidate blocks are
+indexed by their lower left positions. They have width
+$b$ and height one in these coordinates. There are
+$O(n)$ candidate positions initially, by charging a
+fixed incident cell. All later positions are among these.
+Generically we allow every height in the data structure
+and use the current maximum only to retrieve an answer.
+The tile pattern at a position, even outside the current
+maximum, is always the specified array of $R'$-tiles.
+There is no need to validate a height-dependent condition
+at every change of maximum.
+
+Fix
+\[
+                 s=\max(1,\lfloor c\log\log(n+4)\rfloor)
+\]
+with $c>0$ sufficiently small. Use slabs of $s$ consecutive
+rows. Choose the offset among $s$ residues minimizing the
+number of physical positions abutting slab boundaries.
+Summing the counts over offsets counts a position at most
+twice. Thus there are $O(n/s)$ interface positions, including
+both directions. Within each slab use core strips of $s$
+columns, retaining a halo of $(b+2)(s+2)$ columns on
+either side for the calculation. An output belongs to
+the strip of its last block. Assign a two-block meeting
+to the strip and slab of the lower block, including when
+the upper block is the incoming signal at the upper
+interface. Assign one-sided completions to the strip
+of their last block. Since a step shifts by at most
+$b-1$, both arms between such a test and the slab
+edges lie inside the halo. Similarly all contributors to
+a through output are present. Each physical site and
+each incoming signal is copied into $O(1)$ strips.
+Empty strips requiring no output or test need no record.
+
+The group side of the construction uses a trie of normal
+forms in the $C_i$. Depth counts syllables. Partition
+calculations into overlapping families with prefix $p$
+at depth a multiple of $s$ and suffix length at most
+$2s+2$. In a nonempty prefix family require a proper
+extension of the prefix. The empty prefix family includes
+the empty word. The owner of an output word or meeting
+word of depth $d$ has prefix length
+\[
+              s\left\lfloor\frac{\max(d-1,0)}s\right\rfloor .
+\]
+This leaves its final syllable outside the frozen prefix
+whenever it has one. Tracing backward from the output
+into the strip, depths can only increase or stay fixed,
+and by at most $s$ steps. The part of the word strictly
+above the final syllable at the output is untouched.
+This proves that all needed labels lie in the chosen
+family, with room for checking a neighboring label.
+An incoming signal or a prescribed contact is sent to
+every applicable family, only a bounded number. For a
+contact, generate the two labels on its sides so that
+both directions and a last syllable removed in one step
+are covered. Only the owner emits the corresponding
+output or test. This avoids counting a signal twice.
+
+\subsection{Local table}
+One record is indexed by the physical strip, the constant
+corner value $g$ and the prefix $p$. It encodes the
+available incoming signals at the two interfaces, the
+exceptions for boundary-constrained positions, and any
+sources in the strip. All word labels in its local
+calculation are suffixes. For a nonempty prefix one can
+also store its last name to test concatenation. There
+are at most $b^{O(s)}$ possible suffixes. Position offsets,
+endpoint tests, names modulo $b$, run lengths and the
+two directions therefore require at most
+\[
+                    s^{O(1)} b^{O(s)}
+\]
+bits in the \emph{entire} local input, using bit masks.
+The same bound holds for the output mask. Include the
+strip origin residues and the root indicator as needed.
+Each strip has a common mask of available unconstrained
+sites. A forbidden or prescribed site is blocked there.
+For a prescribed site explicitly enable its one permitted
+state in the relevant records. A positive exposure prevents
+passage through that side at a join. These side flags and
+geometric availability are also common.
+
+Precompute the answer for every local input by propagation
+along the rows in each direction, retaining each Boolean
+state only once. Emit the through signals and one Boolean
+flag for existence of an owned meeting. For the height
+bucket we use only records whose $g$ is the low element
+of its horizontal clique. In such a record every length-$a$
+contact contains an aligned slot at the current maximum
+whenever the record is selected. Equivalently require the
+aligned slot directly on the end mask. At the maximum,
+exposure cannot turn inside such a slot. For small enough
+$c$ the bit bound is $o(\log n)$, and exhaustive generation,
+including the time to solve the local problems, costs
+$n^{o(1)}$. A second table can list set bits of output
+differences in constant time per reported bit. These are
+ordinary finite tables built for the input size.
+
+\subsection{Updates without a scan over labels}
+We describe how to implement a change of an input.
+The finite tile sizes imply $O(n)$ physical changes in
+all, including the initial data. A candidate loses
+availability permanently when a cell is removed. While
+it survives it can gain new exterior contacts, but each
+old contact stays exposed and retains its label. Thus
+the allowed label pairs and the permission to cross a
+join can only shrink. A given lower or upper source,
+once it has a full exposed slot, has one fixed pair of
+labels and a single lifetime. Install it only after the
+constraints of the change have been processed. In
+particular no newly imposed equality is handled by first
+deleting and then restoring a previously valid signal.
+
+Keep records grouped, \emph{within each strip}, by their
+local input bit string excluding the common mask. The
+grouping uses doubly linked lists. A particular incoming
+signal or exceptional bit changes only a bounded number
+of records. Move each to its new list, look up its old
+and new outputs, and report the differences. For a
+physical mask change first detach the bounded number of
+exceptional records at the changed site. For each possible
+input string compare the outputs under the two common
+masks. If identical, leave its list alone. Otherwise
+visit the list and charge each visit to a changed output
+bit or meeting flag. Reinsert the exceptional records
+using the combined comparison of old and new data.
+Thus the per-physical-change overhead apart from actual
+output changes is $n^{o(1)}$. Empty-input records can be
+implicit because a record with neither an entering signal
+nor a source can generate no output. Keep flags in lists
+indexed by the height of the clique and its orientation.
+A pointer to a nonempty list supplies a witness record.
+
+Route a changed output to the adjacent slab. Propagation
+toward the top and toward the bottom is independent.
+Process deletions to completion before source insertions,
+using a queue, so that within each pass a reachability
+flag changes only monotonically. The two searches
+communicate only in the meeting tests. The global
+representation at quiescence is consequently the same
+as full recomputation by Lemma~\ref{split}.
+
+\subsection{Cost and reconstruction}
+There are $O(n)$ sources over the entire process.
+For any one source and one fixed interface signal, the
+times at which it contributes form an interval. During
+its lifetime the allowed paths from it can only be
+removed. Its contribution may be empty. In counting
+intermediate queue operations, run each propagation to
+completion. An output lost during a deletion or gained
+during an insertion was lost or gained between the two
+quiescent states, by monotonicity. A Boolean union of
+intervals changes at most twice per contributing interval.
+By (4) the total across all interface locations is
+\[
+           O(n)\cdot O(n/s)\cdot O_{a,b}(1)=O(n^2/s).
+\]
+A meeting flag can turn on only at an insertion of a
+source or incoming signal, since common changes only
+restrict possibilities. Turn-offs cost at most the number
+of prior turn-ons, including initialization. This accounts
+also for visits to lists on a common mask change. It
+is important here to use one flag per record, regardless
+of the number of local pairs it represents.
+
+For explicit addressing, represent group elements by
+interned normal-form nodes with parent pointers. A unit
+update is a push, pop or last-symbol replacement. Fixed
+degrees give constant-time child tables. The initial
+contour, all placed tile edges and bounded local contact
+tests generate $O(n)$ nodes before adding lookup data.
+Normalized kernel words can also be kept directly as
+one traverses grid edges. A horizontal step fixes $u$,
+and a vertical unit step changes it by a power of $C_x$
+using the inverse of $a$ modulo $b$. A propagated word
+is a prefix of a source word with at most one last-symbol
+change. Create these siblings as well. For each such node
+store the bounded list of prefix families and suffix codes.
+Conversely tabulate the decoded node numbers at the
+appropriate prefix entries. New ground labels can be
+processed in $n^{o(1)}$ time each by preparing the short
+suffix data. Thus translation of a reported signal
+requires constant time. This operation never spells out
+a word of length proportional to the area.
+
+All physical indices, prefix numbers and corner numbers
+range over polynomial-size sets. For deterministic
+constant-time indexing one may use direct addressing
+with the standard sparse-set convention. A directory
+entry gives a proposed dense-array index, accepted only
+if below the current live count and its stored reverse
+key is equal to the query. This needs no initialization
+of unused address space. The number of touched records
+is $O(n^2/s+n^{1+o(1)})$. Maintaining exposed unit edges
+and the maximum height using a tree of height buckets
+costs $O(n\log(n+2))$ in total. One may enumerate cells
+by standard row scans of the contour, sorting events
+first.
+
+For a positive flag recover one local meeting by the
+same finite table computation with predecessors. Follow
+the two selected predecessors backward across successive
+slabs until reaching the two source contacts. Each visit
+aside from the meeting consumes at least one block of
+the recovered stair. All those blocks are placed and
+removed. Even $n^{o(1)}$ work per visit therefore costs
+only $n^{1+o(1)}$ in aggregate. The total is
+$O(n^2/s+n^{1+o(1)})$, proving Theorem~\ref{result}.
+The brick classes do not increase the order, since the
+table scale may be chosen once using the original $n$
+and the sum of squared class sizes is at most $n^2$.
+
+\section{Checks on small instances}
+
+The accompanying \texttt{stairstest.py} is a direct
+reference implementation for the non-bar coprime case.
+It recomputes the restricted searches, checks the results
+against exhaustive stairs on the small examples, compares
+decisions with an independent first-cell exact-cover solver,
+and verifies every returned tile by deleting its actual
+cells. The 600 generated tests across the ordered pairs
+$(2,3),(3,2),(3,4),(4,3),(5,2),(2,5)$ include 304
+positive and 296 negative cases. Two further regressions
+exclude the unrestricted placement in Section~3 and its
+$3$ by $2$ counterpart. Separate examples force the
+search to traverse 8 and 24 levels, with exhaustive
+comparison on the shorter ones. The running-time analysis
+in Section~6 concerns the packed implementation.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{StairTurn.noSkip}, \texttt{StairTurn.anchor}, \texttt{StairTurn.synchrony} and \texttt{StairTurn.uniqueBlock} prove the modular, timing and alignment implications in the seam proof. \texttt{StairSplit.cancel} and \texttt{StairSplit.cut} check the two-ended search lemma on reduced stacks. \texttt{StairBudget.aggregate}, \texttt{StairBudget.envelope} and \texttt{StairBudget.bound} verify the interval-change bound, prefix size control and total update inequality. The geometric witness construction and word-RAM implementation are proved in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon277.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} C.~Kenyon and R.~Kenyon,
+\href{https://www.ibr.cs.tu-bs.de/users/fekete/oldhp/Sem06/kenyon.pdf\#page=8}{Tiling a polygon with rectangles}, FOCS (1992), Section~3.4, p.~617.
+\bibitem{R} E.~R\'emila,
+\href{https://doi.org/10.1007/s00454-005-1173-3}{Tiling a polygon with two kinds of rectangles}, Discrete Comput.\ Geom.\ 34 (2005), 313--330, Sections~2--5.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

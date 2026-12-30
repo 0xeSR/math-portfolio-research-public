@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={An exact boundary formula for a domino slit},
+pdfsubject={Kenyon research questions, no. 325}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{An exact boundary formula for a domino slit}\\[0.4em]
+\large Kenyon research questions, no. 325}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We give a finite formula for the probability of the prescribed domino chain in Kenyon's slit decomposition. The only correction determinants use vertices incident to the cut and the forced chain. A common spectral shift permits arbitrary exteriors, including exteriors with no perfect matching. A discrete sine expansion and integer interpolation give two exact evaluation methods.
+
+\end{abstract}
+
+\section{The finite event}
+
+Kenyon \cite[Section 3]{K} cuts a Temperleyan polyomino along
+a one-cell slit and adds an end square to make a uniquely
+tileable chain. Immediately before equation~(7) he notes the
+difficulty of computing its probability exactly. We give a
+formula in terms of an enclosing rectangle, valid even when
+its unused exterior has no tiling.
+
+Write $P$ for any finite tileable simply connected grid board,
+$F$ for the disjoint forced dominoes and $p$ for their joint
+probability under uniform tiling. Include the board in an
+$m$ by $n$ rectangle $R$, with coordinates starting at one.
+The symmetric signed adjacency $A$ on the cells of $R$ has
+horizontal edge entries $1$ and vertical edge entries $(-1)^x$
+in column $x$.
+
+Delete the set $C$ of adjacency edges between $P$ and
+$R\setminus P$. Let $E$ consist of the edges of $P$ incident
+to a cell of $F$ except the prescribed domino edges themselves.
+For an edge set $L$ put $B_L$ equal to its endpoint set,
+let $U_L$ insert the coordinates of $B_L$ into the full board,
+and let $D_L$ be the symmetric matrix on $B_L$ with entries
+$-A_{ij}$ at removed edges and zero elsewhere. Set
+\[
+    R_s=(sI+A)^{-1},\qquad
+    d_L(s)=\det\big(I+D_L U_L^{\mathsf T} R_s U_L\big).
+\]
+The determinant of the empty matrix is one.
+
+\begin{theorem}
+For $C,E$ as above the exact probability is
+\[
+                   p=\sqrt{\lim_{s\to0}\frac{d_{C\cup E}(s)}
+                                                     {d_C(s)}}. \tag{1}
+\]
+The ratio is taken as a rational function. Its reduced denominator
+does not vanish at zero. Both correction matrices have order at
+most $2|C|+2|E|$.
+\end{theorem}
+
+\begin{proof}
+The product of the four signs around a grid square is $-1$.
+In the black-by-white signed matrix of $P$, all perfect matching
+terms therefore have the same determinant sign. To check this,
+an alternating cycle of length $2k$ contains an even number of
+interior grid vertices since they match among themselves.
+Simple connectivity ensures no missing interior cells. Pick's
+formula on the cycle in the lattice of cell centers gives an
+enclosed area of parity $k-1$. Multiplying the elementary
+face signs gives $(-1)^{k-1}$, canceling the permutation
+sign of a cycle flip. Disjoint flips prove the claim.
+
+The matrix with the edges $E$ removed counts exactly the
+matching terms containing $F$ and retains their common sign.
+Writing $A_P,A_{P,F}$ for the two symmetric matrices on $P$,
+their determinants at zero are $(-1)^{|P|/2}$ times the
+squares of the respective tiling counts, by the off-diagonal
+block form. Thus $\det A_{P,F}/\det A_P=p^2$.
+
+For generic $s$ the determinant lemma gives
+\[
+ \det(sI+A+U_LD_L U_L^{\mathsf T})=\det(sI+A)d_L(s).
+\]
+After the cut, each full matrix splits into a board block and
+the very same shifted exterior block. Its determinant is monic
+in $s$, hence nonzero as a polynomial even if its value at
+zero vanishes. Cancel this factor and the full rectangle factor
+in the ratio, obtaining
+\[
+           \frac{d_{C\cup E}(s)}{d_C(s)}
+                =\frac{\det(sI+A_{P,F})}{\det(sI+A_P)}.
+\]
+The denominator on the right is nonzero at zero by tileability.
+This gives (1).
+\end{proof}
+
+\section{Computing only rectangle data}
+
+Write $A=H+V$ for its horizontal and vertical parts. The sign
+change across a horizontal step gives $HV+VH=0$, while $H^2$
+and $V^2$ are the ordinary squared path adjacencies in the two
+coordinates. Therefore
+\[
+    R_s=(sI-A)(s^2I-H^2-V^2)^{-1}.
+\]
+The inverse on the right is diagonal in the product sine basis
+\[
+ \varphi_{ij}(x,y)=
+  \frac{2\sin(\pi i x/(m+1))\sin(\pi j y/(n+1))}
+       {\sqrt{(m+1)(n+1)}},\qquad
+      1\le i\le m,\quad 1\le j\le n.
+\]
+Multiply its $(i,j)$-projection by
+\[
+ \left(s^2-4\cos^2\frac{\pi i}{m+1}
+            -4\cos^2\frac{\pi j}{n+1}\right)^{-1}.
+\]
+This is an explicit rectangle sum for each required entry,
+including the neighbors used by $sI-A$. It involves algebraic
+numbers for rational $s$.
+
+Alternatively solve the shifted rectangle systems over the
+rationals at distinct integers $s\ge5$. All signed board
+adjacencies have maximum absolute row sum at most four, so
+these shifts avoid singularities. With $b=|P|$, use $2b+1$
+evaluations to interpolate a rational function of numerator
+and denominator degrees at most $b$. Indeed any two candidates
+agreeing there have a cross difference of degree at most $2b$
+with $2b+1$ roots. Solve the linear interpolation equations,
+cancel common factors and evaluate at zero. This gives a finite
+arithmetic procedure with no special treatment of exterior
+matchability.
+
+\section{A singular exterior}
+
+Take a $4$ by $4$ board, remove two corner cells of the same
+outer row, and prescribe the two horizontal dominoes in the
+next row. The exterior cells are isolated. The original board
+has twelve tilings and the prescribed event has five completions.
+Both correction determinants vanish at zero. After cancellation
+their ratio is $25/144$, giving $5/12$. The supplied
+\texttt{slit325.py} checks the shift calculation with rational
+arithmetic and compares it to an independent matching recursion.
+It uses the known exterior determinant $s^2$ to interpolate
+the two separate polynomials with only $b+1$ shifts.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{SlitDet.cancel} checks the ratio of low-rank determinant updates and \texttt{SlitDet.eliminate} the anticommuting square calculation. \texttt{SlitDet.zeroLimit} verifies cancellation along a sequence with a common nonzero factor at each step. \texttt{SlitDet.chain} checks the square root normalization. The sign argument, spectral representation and identification of the exterior factor are in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon325.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon,
+\href{https://arxiv.org/pdf/math-ph/0011042v1\#page=11}{The asymptotic determinant of the discrete Laplacian},
+Section 3, the chain probability in equation (7).
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

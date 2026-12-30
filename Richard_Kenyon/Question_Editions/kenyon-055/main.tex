@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Uniform area on a dimer amoeba from independent slope samples},
+pdfsubject={Kenyon research questions, no. 55}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Uniform area on a dimer amoeba\\from independent slope samples}\\[0.4em]
+\large Kenyon research questions, no. 55}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The expected squared area spanned by two independent centered torus slopes gives a normalized density on magnetic fields. These probability measures converge to uniform area on the spectral amoeba. A three-slope statistic removes the need to know the mean.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Is there a probabilistic interpretation of the maximal area of the spectral amoeba?~\cite{QuestionSource}
+
+This is an interpretation of the area equality in the source. It uses the Harnack Jacobian formula. The finite measure is identified before taking limits by changing variables through the finite mean-slope map. Almost-everywhere convergence of its inverse suffices, avoiding a claim of pointwise convergence of finite susceptibilities.
+
+\section{The area question}
+
+The question after \href{https://arxiv.org/pdf/math-ph/0311005\#page=29}{Kenyon--Okounkov--Sheffield, Theorem 5.5} asks for a probabilistic interpretation of maximal amoeba area. Here is one obtained by sampling mismatches of the slopes of finite torus matchings. Assume the Newton polygon $N$ has positive area, and use the paper's slope and field coordinates relative to a fixed reference matching.
+
+\section{Sampling rule and limit}
+
+On the $n$ by $n$ torus, let $S$ be the slope per period. At magnetic field $B$ tilt each matching by $\exp(n^2 B\cdot S)$ in addition to its ordinary weight. Write $m_n(B)=\mathbb E_B S$. For independent samples $S,S'$ in this same field, set
+\[
+D_n(B)=\frac{n^4}{2}\mathbb E_B\big[\det(S-m_n(B),S'-m_n(B))^2\big].
+\]
+Then $D_n(B)\,dB/|N|$ is a probability measure on the entire field plane. \textbf{It converges weakly to uniform area on the amoeba.} Equivalently, choose a uniformly random slope from $N$ and tune the field to achieve that mean. The limiting field is uniformly distributed on the amoeba. The inverse limiting density of this law is exactly $\pi^2|N|$, the maximal area.
+
+The statistic records two-dimensional variation. If the fluctuations at a field are confined to a line, all sampled parallelograms have zero area. No convergence assertion for the individual finite-volume Hessians is needed.
+
+\section{Proof}
+
+Let $F_n=n^{-2}\log Z_n$. Differentiation of the finite sum gives $\nabla F_n=m_n$ and $D m_n=n^2\operatorname{Cov}_B(S)$. Expanding the square and using independence gives $D_n=\det Dm_n$. The convex hull of the finite slopes is $N$. Averaging a matching over the periods gives a fractional matching on the base graph, which is a convex combination of matchings by bipartite integrality. Conversely each base matching lifts periodically. Thus the covariance is positive definite at every finite field. For each $s\in\operatorname{int}N$, the function $F_n(B)-s\cdot B$ is coercive by the finite support function bound and strictly convex. Its unique minimizer $B_n(s)$ solves $m_n(B)=s$. The change of variables gives both the asserted normalization and the uniform-slope sampling rule.
+
+By the torus free energy result in \href{https://arxiv.org/pdf/math-ph/0311005}{the same paper, Sections 3--5}, $F_n$ converges to the Ronkin free energy $F$. The common bound on slopes makes the convergence locally uniform. At almost every interior slope the dual surface tension is differentiable, and the limiting minimizer $B(s)$ is unique. In fact the paper identifies the exceptional flat phases with lattice slopes. On every circle about a unique minimizer there is a strict positive gap in $F(B)-s\cdot B$ by compactness. Local uniform convergence transfers that gap to $F_n$ for large $n$. Convexity along each radius puts $B_n(s)$ inside the circle. Hence $B_n(s)\to B(s)$ almost surely for a uniform slope, proving weak convergence by bounded convergence.
+
+On the liquid region the Ronkin gradient and surface tension gradient are inverse maps. They cover the interior slopes up to null sets. Equation (14) of the paper gives the Jacobian $1/\pi^2$ there, so the limit has density $1/(\pi^2 |N|)$ on the amoeba and zero outside. Its boundary is negligible. Normalization gives the area identity. This interpretation uses the Harnack Jacobian theorem and explains its probabilistic consequence.
+
+Amoeba55 verifies the two-sample identity and centering. Response55 differentiates the finite exponential tilt and transfers pointwise field convergence to convergence of bounded continuous test expectations. Slopes55 proves the convex localization and convergence step. The dimer free energy, global change of variables and Harnack results are external to Lean.
+
+
+\section{Eliminating the unknown mean}
+
+In the amoeba sampling construction, one can eliminate the unknown mean slope at the cost of one extra sample. Take three independent slopes $S_1,S_2,S_3$ in the same field $B$. Then the finite probability density on magnetic-field space, with $N$ denoting the Newton polygon, is
+\[
+\frac{n^4}{6|N|}\mathbb E_B\det(S_1-S_3,S_2-S_3)^2 .
+\]
+It has the same uniform-area limit on the amoeba. Each sample contribution is nonnegative, invariant under a common slope shift, and uses only differences of observations.
+
+\textbf{Proof.} Write $U_i=S_i-\mathbb E_B S_i$. The determinant is the sum of the three cyclic determinants $\det(U_1,U_2)$, $\det(U_2,U_3)$ and $\det(U_3,U_1)$. Cross expectations vanish by conditioning on the shared vector and using centering and independence. Each square has expectation $2\det\operatorname{Cov}(S)$. Thus the displayed expression is exactly the earlier normalized density. With more than three samples, averaging over all triples remains unbiased by exchangeability and linearity.
+
+Lean checks the determinant expansion and the finite sum with vanishing cross terms. The sampling law and limiting measure use the existing proof.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Amoeba55.covariance}, \texttt{Amoeba55.susceptibility} and \texttt{Amoeba55.law} check the determinant, tilt and testing identities. \texttt{Amoeba55.converge} checks localization of the minimizers. The Ronkin and Harnack theorems in \cite{KOS} provide the analytic limit.\par}
+
+The accompanying \texttt{Kenyon055.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KOS} R. Kenyon, A. Okounkov and S. Sheffield, \emph{Dimers and amoebae}, \href{https://arxiv.org/abs/math-ph/0311005}{arXiv:math-ph/0311005}.
+\bibitem{QuestionSource} Richard Kenyon, Andrei Okounkov, Scott Sheffield, \href{https://arxiv.org/pdf/math-ph/0311005v1\#page=29}{Dimers and Amoebae, \S{}5.3, probabilistic interpretation before \S{}5.3.4}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

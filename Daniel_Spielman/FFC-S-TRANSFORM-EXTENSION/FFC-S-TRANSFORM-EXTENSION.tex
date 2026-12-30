@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A common signed domain for a finite multiplicative convolution bound}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\conv}{\mathbin{\star}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\begin{center}{\Large A common signed domain for a finite\par multiplicative convolution bound}\par\medskip Sai Suhas Rangineeni\end{center}
+\begin{abstract}The finite multiplicative convolution inequality of Marcus, Spielman and Srivastava holds for all pairs of nonnegative-rooted polynomials. A published extension permits one signed factor. We give a strictly larger collection from which both inputs can be chosen, in every degree $d\ge2$ for which both factors may have a negative root. The added polynomials have at most two nonzero roots. The class is closed under convolution. This answers the common-class reading of the question following [1, Theorem~1.13]; it is neither the first generalization nor an unrestricted extension to signed inputs.\end{abstract}
+
+Write a monic polynomial as $p(x)=\sum_{j=0}^d(-1)^j\binom dj a_j x^{d-j}$. Finite multiplicative convolution $p\conv q$ multiplies the normalized coefficients $a_j$ componentwise. For $w>0$, write $\NN_p(w)$ for the largest solution of $\MM_p(z)=w$ above the largest root, where $\MM_p(z)=z p'(z)/(dp(z))-1$. Write $\SSS_p(w)= w\NN_p(w)/(1+w)$, the reciprocal $S$-transform in [1]. For $p=x^d$, set $\SSS_p=0$ by the standard largest-barrier-root convention.
+
+\begin{theorem}Set $C=d(d-1)/2$. Adjoin to all monic nonnegative-rooted degree-$d$ polynomials the family
+\[
+ P_{m,b}(x)=x^{d-2}(x^2-dmx+Cb),\qquad m>0,\quad -m^2/2\le b<0.
+\]
+This common class is strictly larger in every $d\ge2$, is closed under $\conv$, and satisfies
+$\SSS_{p\conv q}(w)\le\SSS_p(w)\SSS_q(w)$ for all its pairs and all $w>0$. The inequality is strict when both factors are adjoined polynomials.
+\end{theorem}
+
+\textit{Proof of closure.}
+Each added quadratic factor has two nonzero roots of opposite signs. Its positive root dominates the absolute value of its negative root, since their sum $dm$ is positive. Its normalized coefficients past index two vanish, so $P_{m,b}\conv P_{n,c}=P_{mn,bc}$. Here $0<bc\le (mn)^2/4$. The output quadratic has positive sum and product and has discriminant at least $(d^2-C)(mn)^2>0$. Its roots are both positive.
+
+For a nonnegative-rooted partner let its normalized first and second coefficients be $n$ and $c$. Then $n\ge0$ and $0\le c\le n^2$ by the elementary symmetric mean inequality: subtract the squared sum of the roots from $d$ times their sum of squares. The output is again $P_{mn,bc}$. If $c=0$, it is nonnegative-rooted; otherwise $n>0$ and $-(mn)^2/2\le bc<0$. Two nonnegative-rooted inputs have nonnegative-rooted convolution by the polarization proof below (also [1, Theorem~1.6]). For example $P_{1,-1/4}$ witnesses strict enlargement in every degree.
+
+
+\textit{Proof of the transform bound.}
+The two-nonnegative-input case is proved below by reduction to projections; it is also [1, Theorem~1.13]. One nonnegative input is covered by the prior [2, Lemma~17]; an independent calculation for that case appears below. We first treat two adjoined factors. Put $t=w/(1+w)$ and
+\[
+ K=1+(d-1)t,\qquad L=t(d-1)\bigl(1+(d-2)t/2\bigr).
+\]
+Both $K>1$ and $L>0$. For a rank-two input as above, logarithmic differentiation gives
+\[
+  \MM_{P_{m,b}}(z)=\frac{mz-(d-1)b}{z^2-dmz+Cb}.
+\]
+With $x=tz$ the level equation is $x^2-Kmx+Lb=0$. The reciprocal transform is its larger root. To see this for a signed input, the positive pole is simple and the rational function tends to $+\infty$ immediately to its right; it tends to zero at $+\infty$. There is a solution above the pole, and the scaled equation has exactly one positive root. For the nonnegative-rooted output with two distinct positive nonzero roots, the level expression similarly tends to $+\infty$ at its largest pole and to zero at infinity. Thus its largest solution is above that pole and is the larger root of the scaled equation. In both arguments the poles are genuine: the positive roots of the quadratic factor are simple and $z p'(z)$ does not vanish there.
+
+When $b<0$ the larger root is strictly greater than $Km$, since the scaled polynomial has value $Lb<0$ at $Km$. The output, whose second coefficient is $bc>0$, has two positive scaled roots: their product is positive, their sum is $Kmn>0$, and one root is real and above the pole after rescaling. Consequently the larger root is less than their sum. We obtain
+\[
+ \SSS_{p\conv q}(w)<Kmn < (Km)(Kn)<\SSS_p(w)\SSS_q(w).
+\]
+For completeness, let $q$ have nonnegative roots $\lambda_i$, normalized mean $n$ and second coefficient $c$. For $q=x^d$ the claim is immediate. Otherwise, at its inverse level $z>\max_i\lambda_i$ we have $w=d^{-1}\sum_i\lambda_i/(z-\lambda_i)$. Convexity of $u\mapsto u/(z-u)$ gives $w\ge n/(z-n)$, hence $\SSS_q(w)=tz\ge n$. Since $c\le n^2$ and $b<0$, the output's scaled quadratic has constant coefficient $Lbc\ge Lbn^2$. At fixed linear coefficient $-Kmn$, the larger quadratic root decreases as the constant coefficient increases. Thus $\SSS_{p\conv q}\le n\SSS_p\le\SSS_p\SSS_q$. This remains valid if $c=0$ (the output's nonzero scaled root is $Kmn$). This completes the proof.
+
+\section*{Sharpness in degree two and verification}
+\paragraph{Quadratic refinement.} For $d=2$ the maximal closed domain among monic quadratics with nonnegative mean is $x^2-2mx+b$, $|b|\le m^2$. Indeed a real-rooted self-convolution requires $b^2\le m^4$, and parameterwise multiplication preserves the displayed domain. The reciprocal-transform inequality on the full sharp domain follows from the identity
+\[
+ (1+t)\big[(XY)^2-(1+t)mnXY+tbc\big]=t(X^2-b)(Y^2-c),
+\]
+where $X$ and $Y$ are the larger individual scaled roots. Here $X\ge m$, $Y\ge n$ by evaluating each quadratic at its mean. Thus the right side is nonnegative and $XY\ge mn$ is to the right of the output quadratic's vertex. The identity follows on substituting the two individual quadratic equations.
+
+\paragraph{What is new relative to the cited results.} The question after [1, Theorem~1.13] asks about a larger collection of polynomials; Remark~4.10 explains the obstruction to the inductive proof. The earlier one-sided extensions [2,3] apply when at least one input has nonnegative roots. This condition neither compares two copies of an adjoined signed polynomial nor gives a larger common input class closed under convolution. Our construction supplies both properties. No statement is made about arbitrary signed polynomials, and no comprehensive priority claim is intended.
+
+{\small\paragraph{Sources and verification.} [1] A.~W. Marcus, D.~A. Spielman and N.~Srivastava, \href{https://doi.org/10.1007/s00440-021-01105-w}{\textit{Finite free convolutions of polynomials}}, Definition~1.4, Theorem~1.13 and Remark~4.10. [2] G.~Cohen and G.~Maor, \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.49}{\textit{Ultra-Sparse Expanders and the Free Method}}, APPROX/RANDOM 2026, Lemma~17. [3] G.~Cohen, I.~Cohen and G.~Maor, \href{https://eccc.weizmann.ac.il/report/2024/089/}{\textit{Tight Bounds for the Zig-Zag Product}}, ECCC TR24-089 (2024), Lemma~4.11 and Appendix~C. No claim of comprehensive priority or independent human review is made.}
+
+
+\section*{Positive-root closure and upper inverse}
+For nonnegative roots $r_i$ not all zero, write $M=\max_i r_i$. The function
+$d^{-1}\sum_i r_i/(z-r_i)$ is continuous and strictly decreasing above $M$. It is at least $w$ at $M+M/(dw)$ and at most $w$ at $M+M/w$. It therefore takes the value $w$ at a unique $z>M$. Logarithmic differentiation identifies this with the source inverse $\NN_p(w)$.
+Fix $z$ in the upper half-plane; for a polynomial $F(Y)$ describing the unspecialized slots put
+\[
+ T_{n,b,z}F(Y)=bF(Y)+(z-bY)F'(Y)/n.
+\]
+For $b>0$ this is $b$ times the polarization split at $z/b$. For $b=0$ it is a nonzero constant times $F'$. Process zero weights first: each derivative has exactly the expected degree and is nonvanishing on the upper half-plane by Gauss--Lucas. For the positive weights, let $r_1,\ldots,r_m$ be the roots of the slice polynomial, $m\le n$. For $\Im Y>0$ put $H=\sum(Y-r_i)^{-1}$. If $m>0$, then
+\[
+ -\Im H \;\ge\;\Im Y\sum_i |(Y-r_i)^{-1}|^2
+ \;\ge\; (\Im Y/n)|H|^2.
+\]
+In particular $\Im(Y-n/H)\le0$. This excludes a zero after splitting at any upper point. A constant slice is immediate.
+
+After all slots the resulting polynomial is constant in $Y$. For the monomial $Y^j$ its value is $z^j e_{d-j}(b_1,\ldots,b_d)/\binom dj$, by induction: splitting a slot gives the two powers $Y^j$ and $Y^{j-1}$, and Pascal's identities give the elementary coefficient recurrence. By linearity the actual result is the source convolution evaluated at $z$. It therefore never vanishes in the upper half-plane. The output has real coefficients, so conjugation and the fundamental theorem of algebra put every root on the real line. The unsigned coefficients are nonnegative and the monic leading term is positive after removing the common sign at a negative argument, so no negative root is possible. Finally the material-polynomial representation is injective on normalized arrays with zero tail; hence the roots construct a genuine positive-root source operand, not a weaker existential surrogate.
+
+
+For real inputs $r_i$, the same operator supplies a useful additional fact. On
+$F(Y)=\prod_{i\in I}(Y-r_i)$ with $|I|=n$,
+\[
+ T_{n,b,z}F=\frac1n\sum_{i\in I}(z-br_i)\prod_{j\in I\setminus\{i\}}(Y-r_j).
+\]
+If $z>b r_i$ for every pair of input roots, recursive deletion makes every summand strictly positive at the final constant stage. Consequently the convolution is strictly positive at all such $z$. In particular two projections (roots zero or one) have convolution roots in $[0,1]$.
+
+\section*{The projection inequality}
+A projection of rank $k$ has $k$ roots equal to one and the other $d-k$ equal to zero. Let $r$ denote the convolution of ranks $k,h\ge1$ and $\gamma_i\in[0,1]$ its roots. Its reversed polynomial is
+\[
+ F(s)=s^d r(1/s)=\prod_i(1-s\gamma_i)
+ =\sum_{j=0}^d(-s)^j\binom kj\binom hj\big/\binom dj .
+\]
+With $a_j=[s^j]F$, the recurrence
+$(d-j)(j+1)a_{j+1}+(k-j)(h-j)a_j=0$
+gives
+\[
+ s(1-s)F''+[-d-(1-k-h)s]F'-khF=0.
+\]
+The first normalized coefficient of $r$ is $kh/d^2>0$, so its upper inverse $Z$ is positive and exceeds every $\gamma_i$. Put $s=1/Z$ and
+\[
+ w=d^{-1}\sum_i\frac{s\gamma_i}{1-s\gamma_i},\qquad
+ D=d^{-1}\sum_i\frac{s\gamma_i}{(1-s\gamma_i)^2}.
+\]
+Logarithmic differentiation gives $-sF'=dwF$ and $s^2F''=(d^2w^2+dw-dD)F$ at this $s$. Upon substitution and cancellation of $F(s)\ne0$,
+\[
+ \frac{s(dw+k)(dw+h)}{d}-dw(w+1)
+ =w-(1-s)D
+ =\frac1d\sum_i\frac{s^2\gamma_i(1-\gamma_i)}{(1-s\gamma_i)^2}\ge0.
+\]
+It follows that $Z\le(dw+k)(dw+h)/(d^2w(1+w))$. At every $y$ strictly larger than this bound the barrier polynomial
+$V_w(r,y)=d(1+w)r(y)-yr'(y)$ is positive, since it equals
+$dr(y)(w-\MM_r(y))$, and $\MM_r(y)<w$ above the upper inverse.
+
+\section*{Transfer from projections}
+Let the nonzero inputs have upper inverses $A,B$, roots $\lambda_i,\mu_i$, and normalized coefficients $a_j,b_j$. Define
+$u_i=\lambda_i/(A-\lambda_i)$ and $v_i=\mu_i/(B-\mu_i)$. Both vectors have nonnegative coordinates summing to $dw$. Put $D_u=\prod_i(1+u_i)$ and $K_u(T)=\prod_i(1+u_i(1+T))$. Factoring yields
+$[T^j]K_u=D_u\binom dj a_j/A^j$, and likewise for $v$. For $x>w/(1+w)$ consider the real quantity
+\[
+ H_x(u,v)=\sum_{j=0}^d\frac{(-1)^j(dw+j)x^{d-j}}{\binom dj}
+   [T^j]K_u\,[T^j]K_v .
+\]
+For $r=p\conv q$ the coefficient identity is exactly
+$(AB)^d H_x(u,v)=D_uD_v V_w(r,xAB)$.
+
+Fix $v$. The function $H_x$ is continuous on the compact simplex of nonnegative $u$ with sum $dw$. Among its minimizers choose one maximizing $\sum u_i^2$. Holding the sum of two coordinates fixed, the kernel expansion makes $H_x$ affine in their product. If the coordinates were distinct and positive, their product would be strictly between zero and the largest possible product for this sum. Its being a minimum at an interior point forces the affine slope to be zero. Moving the entire pair sum into one coordinate then preserves minimality but increases the sum of squares, a contradiction. Thus all its positive coordinates are equal; applying the same step to $v$ leaves both vectors in this form without increasing $H_x$.
+
+For positive support sizes $k,h$, each extreme vector is exactly the normalized root vector of an unscaled projection with level $A_k=(dw+k)/(dw)$, respectively $B_h=(dw+h)/(dw)$. Since $x>w/(1+w)$, $xA_k B_h$ exceeds the projection upper bound just proved. The coefficient identity therefore shows that $H_x$ at the reduced pair is positive; hence it was already positive at the original pair. If the output upper inverse $Z$ exceeded $wAB/(1+w)$, taking $x=Z/(AB)$ would give $V_w(r,Z)>0$, whereas its defining level equation gives zero. This proves the positive-positive estimate. A zero input gives identically $x^d$ at the output and satisfies the convention by equality.
+\paragraph{Verification.} All 33 source modules passed a fresh Lean 4.34.1 trust-zero replay. Independent kernel checking accepted the principal theorem \texttt{RankTwo.common\_domain\_theorem} and its dependency closure with only standard axioms. The archive records exact source definitions, proof files and replay instructions.
+\paragraph{AI disclosure.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

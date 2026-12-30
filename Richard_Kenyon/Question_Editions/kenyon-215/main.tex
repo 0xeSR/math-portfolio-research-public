@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Cubic Bipartite Obstruction to a Straight-Edge t-Embedding},
+pdfsubject={Kenyon research questions, no. 215}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A Cubic Bipartite Obstruction\\to a Straight-Edge t-Embedding}\\[0.4em]
+\large Kenyon research questions, no. 215}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A simple connected cubic plane bipartite graph with every edge in a perfect matching can fail to admit a t-embedding for every choice of exterior face. This gives a negative answer to the unrestricted existence question.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Do t-embeddings exist for arbitrary finite bipartite graphs?~\cite{QuestionSource}
+
+The example has three arms and two-edge cuts. Some arm avoids the exterior face. Two internal vertices there see exactly the same three faces, which would force two dual triangular faces to coincide. The counterexample concerns the unrestricted workshop formulation.
+
+\section{An obstruction for arbitrary plane bipartite graphs}
+We address the unrestricted existence question in the collective report \cite[Section~1.6]{I}. A t-embedding realizes the augmented dual in straight edges. We only use that faces of distinct interior primal vertices have disjoint interiors, and a face for a degree-three vertex has positive area, as in \cite[Section~1.2]{T}. The example is independent of the positive weights.
+
+\begin{theorem}
+There is a simple connected cubic planar bipartite graph in which every edge is in a perfect matching, but no choice of plane embedding or exterior face admits such a t-embedding.
+\end{theorem}
+\begin{proof}
+Begin with three paths $u,a_i,b_i,v$, $1\le i\le3$, sharing just $u,v$. Keep every edge. For each $i$ take a fresh cube graph, delete one edge $c_id_i$ and attach the cube by $a_ic_i,b_id_i$. This can be drawn alongside the middle edge of the path since the deleted edge was incident with a face that can serve as the outer face of the cube. The resulting graph has 32 vertices, 48 edges and degree three throughout. Color $u,b_i,c_i$ black and $v,a_i,d_i$ white and extend the coloring on each cube.
+
+Select one arm to match both $u$ and $v$ to its two internal vertices. Match that cube in either of the two coordinate directions avoiding the deleted edge. In either other arm one may match $a_ib_i$ and choose either such direction in the cube. Alternatively use both attachments and the remaining three parallel edges in the direction of $c_id_i$. Varying these choices covers every edge. Each edge can also be omitted. In particular, the symmetric difference of two suitable perfect matchings gives a cycle through any prescribed edge, so there are no bridges. A cut vertex of a connected cubic graph would force a bridge. Thus all facial boundaries are simple cycles in every plane embedding.
+
+An exterior facial cycle meets at most two arms, since a cycle going between arms has to use the common ends. Fix an arm that it misses. The two end edges $ua_i,b_iv$ form a two-edge cut. So do the two attachments $a_ic_i,b_id_i$. For each cut, its two edges have exactly the same two incident faces, since any facial cycle using one must cross back on the other. The remaining edge $a_ib_i$ is common to the two vertices. Consequently the three faces incident with $a_i$ are exactly those incident with $b_i$. Both vertices are interior, so none of these incidences is modified by augmentation of the exterior dual vertex.
+
+The two distinct triangular faces of the dual would therefore have identical three corners. If collinear they have no area. Otherwise the two triangles have exactly the same interior. This is impossible in either case.
+\end{proof}
+
+The counterexample addresses the unrestricted wording of the workshop question. In particular, having every edge in a perfect matching alone does not substitute for the additional local nondegeneracy hypotheses in the recent existence preprint \cite{T}. The counterexample uses only the geometric convention from that preprint.
+
+
+\section{A proof using only deletion of one vertex}
+
+In fact one needs very little information about the
+facial cycles. Suppose each proposed face uses graph
+edges, visits two neighbors at every vertex on it, and
+stays connected after deleting any one vertex, including
+a vertex it does not visit. Every simple cycle satisfies
+these requirements. Label the other cube attachment
+endpoints $c_i,d_i$ as above.
+
+If a face contains $a_i$ but misses $b_i$, it must also
+contain $u$ and $c_i$. Deleting $a_i$ prevents any path
+in the face between these last two vertices. The only
+exits of the arm were $a_iu$ and $b_iv$. This is a
+contradiction, and the converse follows by interchanging
+the ends. Thus each face sees the pair together.
+
+If the exterior contained all three pairs, remove $v$
+from that face. For each $i$ a path in the remainder
+from $a_i$ to a different arm now has to use $a_iu$.
+This would put three edges at $u$ in a single face.
+So at least one pair is interior. For that pair the
+sets of incident faces are equal, so every assignment
+of planar coordinates to the faces gives identical
+convex hulls. Their interiors cannot be nonempty and
+disjoint. This argument uses no cyclic order of the
+dual triangle and no angle equation. It gives the
+form of the obstruction verified by the accompanying
+formal proof.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{CubicFaces.cubic} and \texttt{CubicFaces.matchingCovered} check degrees and the covering matchings. \texttt{ThetaFaces.sameTriple} checks the incidence obstruction. The planar cut argument and the interpretation of the augmented dual are in the text. \texttt{FaceCut.unused} checks simplicity and the omission of every edge from some perfect matching. \texttt{FaceCut.together}, \texttt{FaceCut.omitted} and \texttt{FaceCut.obstruction} derive the obstruction to disjoint, nonempty interiors of convex hulls from the two elementary properties of simple facial cycles.\par}
+
+The accompanying \texttt{Kenyon215.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{I} IPAM Spring 2024 participants, \href{https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf}{\emph{Geometry, Statistical Mechanics, and Integrability}}, workshop report, Section~1.6.
+\bibitem{T} \href{https://hexagonmath.org/pdf/2610.00520v1}{\emph{Perfect t-embeddings: existence}}, Hexagon preprint 2610.00520v1, Section~1.2.
+\bibitem{QuestionSource} David Adame-Carrillo, Niklas Affolter, Nezhla Aghaei, Mikhail Basok, Vladimir Boskovic, Seok Hyun Byun, Anastasia Chavez, Qian Chen, Philippe Di Francesco, Yu Feng, Terrence George, Richard Kenyon, Augustin Lafay, Ian Le, Christina Meng, Hanna Mularczyk, Hariharan Narayanan, Igor Pak, Greta Panova, Eveliina Peltola, Leonid Petrov, Sanjay Ramassamy, Colleen Robichaux, Marianna Russkikh, Jeanne Scott, Meredith Shea, Srivatsa Tata, Michele Tienni, Hieu Trung Vu, Hao Wu, Damir Yeliussizov, Lingfu Zhang, Chenchen Zhao, Zhengye Zhou, \href{https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf\#page=6}{Geometry, Statistical Mechanics, and Integrability, \S{}1.6, outlook item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The full loop-count law by determinant interpolation},
+pdfsubject={Kenyon research questions, no. 90}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{The full loop-count law\\by determinant interpolation}\\[0.4em]
+\large Kenyon research questions, no. 90}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Vertex colors turn the loop-count generating function into a finite list of bundle determinants. Interpolation recovers the entire probability vector. Under the surface convergence theorem the extracted distributions converge in total variation to the continuum count law, with a finite-truncation bound.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Loop count under the Levi-Civita law~\cite{QuestionSource}.
+
+Use the disjoint union of multiloop spaces in \cite{KK}. Let $D$ be the covariant edge derivative with rows multiplied by square roots of conductances. The line-bundle matrix-tree formula makes $\det(D^*D)$ the forest partition sum. In a coloring that contributes to a given forest, each connected component has precisely one free color.
+
+\section{The complete count distribution}
+
+For a graph without wired roots and each integer $q=0,\ldots,|V|$, sum over all vertex colorings $x$ by $q$ colors. Let $D_x$ zero every row whose endpoints have different colors. Compute
+\[
+Z_q=\sum_x\det(D_x^*D_x).
+\]
+On a contributing edge set, allowed colorings are exactly the independent assignments to components. Each component has one cycle, so $Z_q/Z_1=\mathbb E[q^N]$. Invert the Vandermonde matrix with entries $q^k$ at these nodes to recover every probability. No sampling or assumption of independent cycles is needed.
+
+The number of loops is continuous in the paper's disjoint union topology on multiloops. For fixed $k$, take the limit of the extracted coefficients on any approximating sequence in the convergence theorem. This determines the continuum mass at $k$ and gives no convergence rate. Paint90, Count90 and Continuum90 check the coloring count, inversion and clopen limit. The connection interpretation and weak convergence are external.
+
+
+The coloring formula can avoid listing all $q^n$ colorings. For each subset $A$ of the $n$ vertices, compute $d(A)$, the bundle determinant on the induced graph with degrees recomputed internally. Put $d(\varnothing)=1$. For each $S$ form $F_S(t)=\sum_{A\subseteq S}d(A)t^{|A|}$. The coloring sum is
+\[
+Z_q=[t^n]\sum_{S\subseteq V}(-1)^{n-|S|}F_S(t)^q.
+\]
+Expand the power into an ordered list of $q$ subsets. If their union omits any vertex, the alternating sum over the possible omitted sets is zero. For surviving terms the sum of sizes equals the size of the union, so the subsets are disjoint. They are exactly the color classes, including empty classes. The product is the determinant of the block diagonal colored graph.
+
+Compute all $F_S$ by adding subset sums one coordinate at a time for each degree. Successively multiply each truncated polynomial through powers $0,\ldots,n$. Including the induced determinants and interpolation takes $O(n^3 2^n)$ arithmetic operations for simple graphs. Lean checks the sieve cancellation and two-set disjointness step. The independent edge enumeration agrees on 15 signed complete graph cases up to seven vertices.
+
+
+\section{An error bound for the full probability vector}
+The count law is stable in a stronger sense than convergence of each coefficient separately. Let $p_i(k)$ be the real part of the extracted coefficient on graph $i$, extended by zero past the vertex count. Let $p(k)$ be the count probability for the limiting law.
+\begin{theorem}
+Assume the bundle derivatives have full column rank, the forest measures converge weakly on the disjoint union of multiloop spaces and the discrete forests are represented there with their loop counts unchanged. Then
+\[
+               \sum_{k\ge0}|p_i(k)-p(k)|\longrightarrow0.
+\]
+For any finite set $F$ of counts the sum is at most
+\[
+           2\sum_{k\in F}|p_i(k)-p(k)|+2\left(1-\sum_{k\in F}p(k)\right).
+\]
+In particular the probability generating functions converge uniformly on the closed complex unit disk.
+\end{theorem}
+\begin{proof}
+For an ordered row selection $f:V\to E$, write $D_f$ for the selected square matrix and $b(f)$ for the number of connected components of its edges on $V$. The inversion identity gives
+\[
+ p_i(k)=
+ \frac{\sum_{f:\ b(f)=k}|\det D_f|^2}{\sum_f |\det D_f|^2}.
+\]
+Indeed every nonzero minor uses distinct rows and occurs $|V|!$ times. The denominator is $|V|!\det(D^*D)>0$. This proves reality, positivity in the weak sense and normalization. It applies algebraically to arbitrary full-rank edge data with prescribed endpoints. In the bundle case the nonzero terms count cycle-rooted spanning forests, and $b(f)$ counts their cycles.
+
+Each count fiber is open and closed. Thus $p_i(k)\to p(k)$, and the overlap $\sum_k\min(p_i(k),p(k))$ tends to one by domination by $p$. Twice one minus the overlap is the asserted distance. Restricting the overlap to $F$ gives the finite estimate. Finally $|z^k|\le1$ for $|z|\le 1$, proving the last claim.
+\end{proof}
+The result uses weak convergence in the cited topology. A topology in which entire components may disappear would require a separate count-tightness and identification argument.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Bundle89.color\_count}, \texttt{Bundle89.moment} and \texttt{Bundle89.count} verify the coloring and inversion identities. \texttt{Bundle89.continuum} gives coefficient convergence from weak convergence. \texttt{LoopSieve.surviving} checks the subset cancellation. \texttt{CountLaw.raw}, \texttt{CountLaw.positive} and \texttt{CountLaw.normalized} verify the probability law for full-column-rank complex data after extension by zero. \texttt{CountConvergence.tv} proves convergence in total variation of the count law under the stated hypotheses. \texttt{CountConvergence.truncation} verifies the finite-set bound.\par}
+
+The accompanying \texttt{Kenyon090.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KK} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974}{\emph{Random curves on surfaces induced from the Laplacian determinant}}.
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028}{\emph{Spanning forests and the vector bundle Laplacian}}.
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, \href{https://arxiv.org/pdf/1211.6974v2\#page=32}{Random curves on surfaces induced from the Laplacian determinant, \S{}6, item 5}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

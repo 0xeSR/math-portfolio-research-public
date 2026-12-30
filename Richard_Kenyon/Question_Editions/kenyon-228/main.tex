@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Reconstructing the lozenge characteristic curve from boundary heights},
+pdfsubject={Kenyon research questions, no. 228}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Reconstructing the lozenge characteristic\\curve from boundary heights}\\[0.4em]
+\large Kenyon research questions, no. 228}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We recover the liquid characteristic curve from general admissible Jordan boundary data by a sequence of finite convex programs. The heights converge uniformly, and their limits determine each regular analytic branch. A two-sheet example shows why one single-valued function cannot serve all boundary data.
+
+\end{abstract}
+
+\section*{Question and result}
+
+How can the analytic input Q for the lozenge limit shape be recovered from general boundary data?~\cite{QuestionSource}
+
+The program uses sampled boundary heights and approximate cell-average gradients. We prove uniqueness despite flat edges of the surface tension, and give two-sided height enclosures for rational polygonal data. On the liquid set the recovered coordinate pair determines the location even at a branch point of its first projection.
+
+\section{The inverse question}
+Kenyon \cite[p.~3160]{K} asks how to find the characteristic input $Q$ from the domain and boundary heights in the lozenge problem. We give a limiting algorithm and specify exactly which analytic object it recovers. It does not require a priori knowledge of the frozen boundary. We use the lozenge variational theorem and the liquid regularity and characteristic description of \cite{K,KO}.
+
+Let $U$ be a bounded Jordan domain with prescribed continuous boundary heights $u$ admitting an extension with gradients in
+\[
+                N=\{(s,t):s,t\ge0,\ s+t\le1\}.
+\]
+We take continuous extensions on the closure, locally Lipschitz in the interior. Let $h$ denote the unique minimizer in the lozenge variational theorem. With the usual minimizing sign the surface tension is
+\[
+ \sigma(s,t)=-\pi^{-1}\big(L(\pi s)+L(\pi t)+L(\pi(1-s-t))\big),
+ \qquad L(v)=-\int_0^v\log(2\sin w)\,dw.
+\]
+It is bounded, continuous and convex on $N$, nonpositive, zero on the boundary and strictly convex in the interior. We use $E(h)=\int_U\sigma(\nabla h)$.
+
+\subsection{Why common data give only one minimizer}
+
+Here is a direct uniqueness argument that also covers the flat edges of the tension. Compactness under the boundary modulus given below and lower semicontinuity give existence. For the latter one can apply Jensen's inequality on interior dyadic cells and then differentiate the averages as in the proof of Theorem~\ref{thm:conv}.
+
+Suppose that two minimizers are given. Their pointwise maximum $u_+$ and minimum $u_-$ are admissible. Their energies sum to the original total by the almost everywhere gradient rule for maxima, so both minimize. Their mean $m$ also minimizes. Equality in convexity holds almost everywhere. At any point where the gradients differ and equality holds, both gradients lie on a common edge of the slope triangle by strict interior convexity. Their midpoint is in the relative interior of this edge.
+
+If $u_+\ne u_-$, the gradients must differ on a set of positive area, since the difference has zero trace and the domain is connected. Almost everywhere on this set $u_-<u_+$. Use the countable family
+\[
+              \ell_q=(x+y)/3+q,\qquad q\in\mathbb Q.
+\]
+For some $q$ a positive-area subset has $u_-<\ell_q<u_+$. Shrinking the subset if necessary, the midpoint slope lies on a fixed edge a uniform positive distance from the two vertices. Let its area be $a>0$ and put $v=\max(u_-,\min(\ell_q,u_+))$. On this subset $\nabla v=(1/3,1/3)$.
+
+Consider $m_t=(1-t)m+tv$ for $0<t<1/2$. In the three barycentric slope coordinates the missing entry becomes $t/3$ on the subset. Since $L(s)=-s\log s+O(s)$ as $s\downarrow0$, the energy density there changes by $(t/3)\log t+O(t)$ uniformly. The other two entries stay in a compact subinterval of $(0,1)$. Everywhere else convexity and boundedness give an upper bound $2t\sup_N|\sigma|$ on the change. Thus $E(m_t)-E(m)\le t(C+(a/3)\log t)<0$ for sufficiently small $t$, a contradiction. This proof uses only admissibility, the explicit tension and the shared boundary values.
+
+\section{Finite programs}
+Fix an enclosing square, subdivided dyadically. At scale $l$ retain all closed cells of side $l$ contained in $U$. Use the same subdivision of each side of these cells into intervals of length $\lambda$, with $\lambda/l\to0$. Take the left endpoints along each horizontal side and the lower endpoints along each vertical side for equal-weight averaging. Retain the vertices too. Include a nonempty finite net of boundary points with mesh tending to zero.
+
+Choose a continuous increasing subadditive modulus $\omega$ bounding changes of $u$ on the boundary, for instance a concave majorant of a modulus of continuity. Put $w(r)=2r+\omega(r)$. Any admissible height has modulus at most $w$. Indeed it is $1$-Lipschitz along interior straight segments by the slope constraint, using local mollification if necessary. On a segment leaving $U$, use its first and last boundary points to estimate the two interior end pieces and the boundary difference.
+
+At each sampled point $p$ put a height variable $h_p$, fixing the sampled boundary values. Require
+\[
+       |h_p-h_q|\le w(|p-q|)
+\]
+for all sampled pairs, and impose the bound $|p-q|$ as well for pairs whose closed segment lies in $U$. For each retained cell $C$ introduce $g_C\in N$. Let $D_C$ be the two differences of the right and left, respectively top and bottom, sampled side averages divided by $l$. Impose
+\[
+                       \|g_C-D_C\|_\infty\le 2\lambda/l.
+\]
+Minimize $\sum_C l^2\sigma(g_C)$. These are finite convex programs using only data from $U,u$. Extend the sample heights to the closure by $\min_p(h_p+w(|x-p|))$. This extension agrees with the samples. It is only used for approximating the height, with no requirement that each interpolant already have admissible slopes.
+
+\begin{theorem}\label{thm:conv}
+The optimal values converge to $E(h)$. Every sequence of feasible arrays with objective within $o(1)$ of the optimum gives interpolants converging uniformly to $h$.
+\end{theorem}
+\begin{proof}
+Restrict $h$ to the samples and take $g_C$ equal to the average gradient. The divergence theorem on each cell gives the exact side-average rule, with quadrature error at most $2\lambda/l$. Jensen's inequality shows the optimal value is at most $E(h)+B v_l$, where $B$ bounds $|\sigma|$ and $v_l$ is the area of the part of $U$ omitted at this level. The omitted area tends to zero since every interior point eventually belongs to retained cells.
+
+Along any subsequence pass to uniformly converging interpolants by the common modulus and boundary bound. The limit $H$ agrees with $u$. It is locally $1$-Lipschitz by approximating points within an interior ball by samples in that ball. On a fixed closed interior dyadic cell $C_0$ the average of the $g_C$ in all fine subcells tends to the average gradient of $H$. Indeed interior side sums cancel exactly and the total error in the averaged slope is at most $2\lambda/l$. Uniform convergence and ordinary Riemann convergence give the four outer integrals. Consequently $\nabla H\in N$ almost everywhere by dyadic differentiation.
+
+Fix a coarse level. Jensen's inequality on each of its retained cells bounds the lower limit of the objectives from below by the sum of $\sigma$ of the average gradients of $H$ times coarse cell areas, minus $B$ times the omitted coarse area. Send the coarse level to infinity. Bounded convergence and dyadic differentiation give the lower bound $E(H)$. The upper bound and uniqueness now imply $H=h$ and convergence of the values. Since the argument applies to every subsequence, convergence is uniform for the original sequence.
+\end{proof}
+
+\section{Height enclosures for polygonal data}
+Here is an optional second approximation when the domain is a simple rational polygon and the boundary heights are continuous piecewise affine with rational data, in the same admissible setting. Write
+$H_N(v)=\max(0,v_1,v_2)$ for the support function of $N$. Let $d(p,q)$ be the infimum of the sums of $H_N$ of the oriented steps of polygonal paths in $\bar U$ from $p$ to $q$. Zero costs in some directions are allowed. Every admissible height satisfies
+\[
+                  h(q)-h(p)\le d(p,q).
+\]
+This follows by subdivision of a path and the interior bound, extending to boundary edges by approximating with parallel segments and using continuity. Conversely, if prescribed data $b$ on a closed set $K$ containing the boundary satisfy these inequalities in both directions between all points of $K$, then
+\[
+                     \inf_{p\in K}\{b(p)+d(p,x)\}
+\]
+extends the data with admissible gradients. The triangle inequality gives the oriented local bound by $H_N$, hence the slope constraint. Continuity up to the boundary follows from the local polygonal path bound, since near each corner one can use the vertex to connect two nearby points.
+
+One may test the inequalities by paths with bends only at distinct polygon vertices. To see this replace the step cost by $H_N(v)+\epsilon |v|$. A minimizing rectifiable path exists by compactness and the length bound. More explicitly, take a minimizing sequence parametrized with uniformly bounded speed. The limiting length for this cost is bounded by the lower limit since length is the supremum of sums over partitions. On every small convex neighborhood a minimizer is straight by the strict triangle inequality off aligned rays. Only polygon vertices permit genuine bends, and the positive length term prevents repeated visits. Thus a finite list of vertex sequences suffices. Letting $\epsilon$ decrease to zero proves the assertion for $d$. Testing all endpoints on finitely many rational polygons with affine data is a first-order real test, including the condition that the joining segments stay in $\bar U$.
+
+Enumerate finite systems of disjoint compact rational squares in $U$ with rational affine data on each and slopes in the interior of $N$. Keep the systems compatible with one another and the boundary by the preceding test. Every resulting sum of the square areas times their tensions is an upper bound for $E(h)$, since the extension has nonpositive energy density elsewhere. The empty system is allowed.
+
+\begin{lemma}
+The infimum of these upper bounds is $E(h)$.
+\end{lemma}
+\begin{proof}
+At almost every point with interior gradient $p$, the height is differentiable and the energy density has a Lebesgue value $\sigma(p)$. There is $\eta>0$ with $H_N(v)-p\cdot v\ge\eta |v|$. Fix a small relative shrinkage $\delta>0$. In arbitrarily small squares of half-width $r$ centered at the point and compactly inside $U$, the tangent plane approximates the height with error $o(r)$, and the average energy tends to $\sigma(p)$. On an inner rational square of relative side between $1-2\delta$ and $1-\delta$ and distance at least $\delta r/2$ from the outer boundary, approximate that tangent plane and its slope by rational data to errors $o(r)$ and $o(1)$ respectively.
+
+Any path leaving the outer square from an inner point has a margin on its first portion to the first exit. Its cost is at least $H_N$ of the displacement, greater than the tangent increment by at least $\eta\delta r/2$. Thus it bounds the increment from the prescribed inner value to the true exit value when $r$ is small. The same argument works in the reverse direction. On a disjoint family of outer squares apply the exit bound at the start, the entrance bound at the end, and the original height inequality on the intervening path. Within the same inner square the affine slope bound suffices for every path. This proves compatibility.
+
+By the Vitali covering theorem choose disjoint outer squares covering almost all the indicated points, and retain a finite family losing arbitrarily little area. The squares can be chosen with energy average and slope errors arbitrarily small. The omitted part where gradients are on the boundary of $N$ contributes zero. Boundedness of $\sigma$ controls the loss from shrinkage. Sending the approximations and $\delta$ to zero proves the claim.
+\end{proof}
+
+For a concrete enclosure one may use a rational linear modulus for polygonal piecewise affine data. Replace the continuous objective of each finite program by a piecewise affine approximation of uniform error tending to zero, retaining an explicit tolerance for that error. This is effective since $L$ is a computable continuous integral, with an integrable logarithmic bound at its endpoints. One may for instance interpolate on a rational mesh of $N$ using interval bounds on the integral. Retain all arrays whose objectives can be at most the best certified upper bound so far plus $B v_l$ and the objective tolerance. This is a finite union of compact polyhedra for rational bounds. It always contains the restriction of $h$ with its true cell averages. By the proof of Theorem~\ref{thm:conv} the diameter of this set in the sampled heights tends to zero as the upper and lower procedures advance. Coordinate extrema and the common modulus give uniform height enclosures. This is a stopping criterion for prescribed height accuracy. We give no polynomial running-time estimate.
+
+\section{Liquid coordinates and the analytic answer}
+At a liquid point recover $h_x,h_y$ by first taking the finite-program limit at fixed difference step, then sending the step to zero. The slope error from heights known within $\epsilon$ is at most $2\epsilon$ divided by the step. On compact liquid sets the difference quotients converge uniformly. Use the angle order appropriate to the characteristic $xz+y(1-z)$.
+\[
+       s=h_x=-\arg(1-z)/\pi,\qquad t=h_y=\arg z/\pi,\qquad
+       z=e^{i\pi t}\frac{\sin(\pi s)}{\sin(\pi(s+t))}.
+\]
+The angles at zero and one are therefore $\pi t,\pi s$ respectively. To use the opposite angle order interchange the two coordinate names as well. This convention can be checked directly. The two derivatives of $\sigma$ are $\log|z|,\log|1-z|$. The Euler equation and equality of mixed partials are the real and imaginary parts of
+\[
+                     z_x/z-z_y/(1-z)=0 .
+\]
+
+Set $W=xz+y(1-z)$, $\alpha=z\,dx+(1-z)\,dy$ and $b=z_x+z_y$. Then
+\[
+                dz=b\alpha,\qquad dW=(1+(x-y)b)\alpha .
+\]
+The real linear map $\alpha$ is invertible since $\Im z>0$. The two multipliers cannot vanish together. Wherever $b\ne0$ the relation $dW=(b^{-1}+x-y)\,dz$ proves holomorphicity of $W=Q(z)$. Near a zero of $b$ instead use $W$ as coordinate and obtain a holomorphic $z(W)$. Moreover
+\[
+                  x-y=\frac{\Im W}{\Im z},\qquad
+                  y=\Re W-\Re z\,\frac{\Im W}{\Im z}.
+\]
+Thus the recovered pairs are an embedded analytic curve, retaining their locations. Values on a dense set of regular points determine each analytic germ, or one may take higher difference quotients of the recovered analytic height and invert the Taylor series in the appropriate coordinate. For a completely affine liquid patch the $W$ chart still works. The procedure reconstructs the curve over the liquid set without promising finite-time recognition of a point on its boundary.
+
+\section{Why a global function can fail}
+For a small complex parameter $\tau$, put $z=i+\tau^2$ and $W=\tau$. Recover real $x,y$ by the preceding formulas. At zero the differential is $dy=d\Re\tau$, $dx=d\Re\tau+d\Im\tau$, so this is a real analytic parametrization of a neighborhood. Shrink it so $\Im z>0$. Differentiating the characteristic and using $dz=2\tau\,dW$ gives $dz$ a complex multiple of $\alpha$, hence the Burgers equation. The displayed angle formulas therefore integrate on a small disk to an analytic height with slope in the interior of $N$. It is the minimizer for its own analytic boundary data, since convexity bounds the energy difference below by the first variation and the Euler equation makes that variation zero. Strict support at the interior slopes gives uniqueness. The disk contains images of both $\tau$ and $-\tau$ for all sufficiently small nonzero parameters. They give equal $z$ and unequal $W$. Thus even smooth liquid examples need the curve or separate branches.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{BoundaryBurgers.immersed}, \texttt{BoundaryBurgers.recover} and \texttt{BoundaryBurgers.branch} verify the two charts and the two-sheet obstruction. \texttt{BoundaryMix228.shared\_edge} and \texttt{BoundaryMix228.zero\_area} check key steps in uniqueness. The function-space convergence and reconstruction of the analytic germs are written proofs.\par}
+
+The accompanying \texttt{Kenyon228.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2018/ICM-2018-vol4-ver1-eb.pdf\#page=443}{\emph{Limit shapes and their analytic parameterizations}}, ICM 2018, Section~2.
+\bibitem{KO} R. Kenyon and A. Okounkov, \emph{Limit shapes and the complex Burgers equation}, \href{https://arxiv.org/abs/math-ph/0507007}{arXiv:math-ph/0507007}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2018/ICM-2018-vol4-ver1-eb.pdf\#page=443}{Limit shapes and their analytic parameterizations, Printed p. 3160 before the polygonal case}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

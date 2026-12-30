@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Deletion and contraction for rotor-routing actions},
+pdfsubject={Kenyon research questions, no. 314}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Deletion and contraction for rotor-routing actions}\\[0.4em]
+\large Kenyon research questions, no. 314}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Ganguly and McDonough give a consistency rule for the rotor-routing action when a plane graph is changed by deletion or contraction. They credit Richard Kenyon with suggesting this direction. We record their answer and prove that an admissible sequence of reductions preserves the entire set of exchanged edges.
+
+\end{abstract}
+
+\section{The proposed consistency rule}
+
+Ganguly and McDonough credit Kenyon with suggesting that
+one look for a rule for sandpile actions compatible with
+contraction and deletion \cite[acknowledgments]{GM}. The
+broader uniqueness conjecture in their introduction is due
+to Caroline Klivans.
+
+Take a finite connected loopless plane graph with its induced
+cyclic orders. The sandpile group is the group of degree-zero
+integer divisors on the vertices modulo the image of the
+Laplacian. It acts freely and transitively on the spanning
+trees via rotor-routing. For an edge $f$ with distinct
+endpoints $c,s$, write
+\[
+               T'=r_G([c-s],T).
+\]
+One can compute this step by directing $T$ toward $s$,
+starting a chip at $c$ and, until it reaches $s$, advancing
+the outgoing rotor to the next edge in cyclic order before
+moving the chip. The final unoriented tree is $T'$.
+
+\begin{theorem}[Ganguly and McDonough {\cite[Definition 4.3 and Theorem 4.6]{GM}}]
+The following consistency rules hold with the minor's induced
+plane structure.
+\begin{enumerate}[leftmargin=1.5em]
+\item For $e\in T\cap T'$ whose endpoints are not the pair
+$\{c,s\}$, the action on $G/e$ takes $T-e$ to $T'-e$.
+\item For $e$ outside $T\cup T'$, the action on $G\setminus e$
+takes $T$ to $T'$ with the same divisor.
+\item If a cut vertex separates $e\ne f$ from $f$, membership
+of $e$ in the two trees agrees.
+\end{enumerate}
+\end{theorem}
+
+Here contracted vertices are identified in the divisor and loops
+created by contraction are removed. These are statements about a
+particular move on two trees. They do not require a homomorphism
+from the entire sandpile group to the group of an arbitrary minor.
+
+\section{Several reductions}
+
+\begin{proposition}
+Perform any finite sequence of the first two operations, checking
+the hypotheses in the current graph and retaining an edge
+representing the marked endpoint pair for subsequent steps.
+If $C$ is the set of contracted tree edges, the final move has
+input $T\setminus C$ and output $T'\setminus C$ under the
+surviving edge labels. Its two directed differences are exactly
+$T\setminus T'$ and $T'\setminus T$.
+\end{proposition}
+\begin{proof}
+The assertion is tautological at length zero. At a deletion
+the edge is absent from both current trees, so the first two
+sets stay unchanged. At a contraction both lose the same
+edge. Any other edge made into a loop was parallel to the
+contracted edge and could belong to neither tree. Apply
+the single-step theorem after each change. Since
+$C\subseteq T\cap T'$, taking the two directed differences
+cancels $C$.
+\end{proof}
+
+For example, with a fixed marked edge $f$, delete every
+other edge outside $T\cup T'$. The intermediate graphs stay
+connected because $T$ survives. This gives a certificate of
+the same update on the subgraph $T\cup T'\cup\{f\}$, having
+at most $2|V|-1$ edges. Moreover if a reduction $p$ intertwines
+an update $g$ and its reduced update $h$ at $T$, then
+$p(gT)=h(pT)$ implies $p(T)=h^{-1}(p(gT))$. Thus the same
+certificate checks the reverse move at its new input.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{RotorMinors.twoSteps} and \texttt{RotorMinors.reverse} check composition and inversion of the local commutation identity. \texttt{RotorMinors.contractShared} and \texttt{RotorMinors.prune} verify both edge-set calculations. The existence and consistency of the action on a plane graph are cited.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon314.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{GM} A.~Ganguly and A.~McDonough,
+\href{https://arxiv.org/pdf/2203.15079v3\#page=10}{Rotor-routing induces the only consistent sandpile torsor structure on plane graphs},
+Definition 4.3, Theorems 4.6 and 5.4,
+\href{https://arxiv.org/pdf/2203.15079v3\#page=31}{acknowledgments}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

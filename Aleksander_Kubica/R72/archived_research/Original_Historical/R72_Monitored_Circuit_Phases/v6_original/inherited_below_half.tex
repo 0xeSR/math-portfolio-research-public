@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\ifdefined\XeTeXversion
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman10-regular]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\fi
+\usepackage{xcolor,hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black,pdftitle={The high-measurement phase below bond percolation in finite-dimensional monitored Haar circuits}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pc}{p_{\mathrm b}}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\title{\textbf{The high-measurement phase below bond percolation in finite-dimensional monitored Haar circuits}}
+\author{}
+\date{December 24, 2026\\[3pt]\small AI-assisted research draft; independent internal proof audit completed; external review and priority assessment pending}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The high-measurement phase below bond percolation in finite-dimensional monitored Haar circuits\par}
+\vspace{8pt}
+December 24, 2026\\[2pt]
+{\small AI-assisted research draft; independent internal proof audit completed;\\external review and priority assessment pending}
+\end{center}
+\vspace{-5pt}
+\begin{abstract}
+For every fixed finite local dimension $d\ge2$, we prove an area law and logarithmic-time passive near-purification in the ordinary monitored Haar brickwork circuit on an interval of measurement probabilities extending strictly below the square-lattice bond-percolation threshold $1/2$. The half-chain entropy is bounded uniformly in length and time, and its mean Schmidt tails decay exponentially in a collar width. From maximally mixed input, the expected reference concurrence is at most $2(\exp[C(L+1)e^{-ct}]-1)$ for $t\ge C$. Measurements are the usual rank-one projective measurements with actual Born outcomes; no physical weak measurement or large-dimensional limit is introduced. The proof absorbs one checkerboard sublattice of gates into independent normalized four-port resources. Rare singleton softening by Haar gates gives a finite-energy enhancement of critical bond percolation. A pivotal comparison and independent mixed-arm upper bound give cheap rectangle crossings, which are converted into entropy bounds by a coarse hyperedge parity expansion in a projective tensor norm. No unique critical probability, measurement-rate monotonicity, or historical priority is asserted.
+\end{abstract}
+
+\section{Main theorem and context}
+Consider an even-length periodic chain of $L$ qudits of dimension $d$. Each layer consists of independent Haar $U(d^2)$ gates on a full alternating nearest-neighbor matching, followed by computational-basis rank-one projective measurements at independent sites with probability $p$. Retain the realized outcomes and gates. All entropies are in bits. For a bipartite pure state write $C(\psi_{AB})=\sqrt{2(1-\Tr\rho_A^2)}$.
+
+\begin{theorem}[Strict finite-dimensional high phase]\label{main}
+For each fixed integer $d\ge2$ there exist $\eta_d>0$ and constants $c,C>0$ such that the following hold for every even $L$ and every $p\in[1/2-\eta_d,1/2+\eta_d]$.
+\begin{enumerate}
+\item From any fixed pure product input, for every contiguous half-chain $A$ and fixed integer time $t$, let $\lambda_j$ be the decreasing eigenvalues of its conditional reduced state $\rho_A(t)$. Then
+\[
+ \E_{\rm Born}S(\rho_A(t))\le C,\qquad
+ \E_{\rm Born}\sum_{j>d^{4r}}\lambda_j\le Ce^{-cr}\quad(r=0,1,\ldots).
+\]
+\item From maximally mixed input purified by a reference $R$ of dimension $d^L$, let $S$ be the physical system. For $t\ge C$,
+\[
+ \E_{\rm Born} C(\psi_{RS}(t))
+ \le 2\left(\exp\big[C(L+1)e^{-ct}\big]-1\right).
+\]
+For suitable $A_d<\infty$ the expected residual reference entropy tends to zero at every $t\ge A_d\log(L+2)$ as $L\to\infty$. The largest Schmidt weight is close to one with probability tending to one, and this near-purity persists with high probability for every subsequent time.
+\end{enumerate}
+All expectations include gate labels, measurement locations and actual Born outcomes. Constants are independent of $L,t,p$ and half-chain location.
+\end{theorem}
+
+The square-lattice min-cut description of geometric rank and its threshold $1/2$ yields a high-rate entropy upper bound \cite{skinner}. Numerical simulations of ordinary Haar circuits put the von Neumann transition substantially below $1/2$ for qubits \cite{zabalo}; replica analyses and the large-$d$ limit explain the role of the percolation model \cite{jian}. Theorem~\ref{main} gives a rigorous strict separation from the geometric threshold, for every finite $d$, with actual Born entropy. It is not an estimate of the numerical threshold. It is distinct from the transition of exact quantum state complexity \cite{suzuki}: small Schmidt tails do not imply small exact complexity. Purification as a dynamical phase diagnostic was introduced in \cite{gullans}. Reviews and related work discuss the need for mathematical control of the phase diagram \cite{review,fava}. A targeted literature search did not locate the precise theorem above; that is not a claim of historical priority.
+
+This is a standalone focused addendum to the December 24, 2026 Version 5 draft \emph{Rigorous phases of monitored quantum circuits} \cite{v5}, which already treats stable low-rate phases, large-dimension min-cut convergence, and entropy-density/coding links. No unpublished result from that draft is required as a premise here, and the larger draft is not changed.
+
+\section{Exact normalized resources}\label{resources}
+\subsection{Link construction and Born law}
+Represent an unmarked wire by $d^{-1/2}\sum_i |ii\rangle$, and a computational outcome $s$ on a marked wire by $|s\rangle\otimes|s\rangle$ with independent reference mass $1/d$. Use a four-port gate bra $B_U=d\langle\operatorname{vec}(U^*)|$ with the appropriate contraction orientation. Haar first-moment orthogonality gives
+\begin{equation}\label{complete}
+ \int B_U^\dagger B_U\,dU=\Id_{d^4}.
+\end{equation}
+The factor $d$ at a gate cancels its two outgoing factors $d^{-1/2}$. Replacing an EPR wire by the marked normalized product vector multiplies relative amplitude by $\sqrt d$. Thus the squared norm of the final boundary vector, conditional on all link labels, is the physical unnormalized outcome probability divided by the product of the marked-wire reference masses. The squared norm integrates to one over the gate POVMs by \eqref{complete}; multiplying by the independent reference masses reproduces the actual Born law. Initial product inputs or reference EPR inputs are included as their actual normalized vectors, and terminal measured links use the same rule.
+
+\subsection{Checkerboard absorption}
+Color gate vertices by layer parity, with the first physical layer white. Every intergate wire joins black and white, and black dual plaquettes have disjoint sets of four perimeter edges (Fig.~\ref{checker}). At black vertex $v$ let $m$ fix the masks and all product labels of measured incident ports; let $a$ be the number of unmeasured ports. Contract measured black-side product vectors into the bra, obtaining $B_{U,m}$ on the $a$ other ports. Sandwiching \eqref{complete} gives $\int B_{U,m}^\dagger B_{U,m}dU=\Id_{d^a}$.
+
+Contract the $a$ normalized adjacent EPR links. The resulting vector on the neighboring white-side ports has squared norm
+\begin{equation}\label{tilt}
+ r_m(U)=d^{-a}\norm{B_{U,m}}_2^2,\qquad \int r_m(U)dU=1.
+\end{equation}
+Here the norm of a bra is its Euclidean norm. Include the measured white-side product vectors and divide by $\sqrt{r_m(U)}$ (ignore zero-density labels), obtaining a normalized pure four-port resource $\phi_v$ with tilted black-gate prior $r_m(U)dU$. For $a=0$ this is simply scalar normalization and an all-product resource. The black stars use disjoint link factors, so their masks, reference outcome labels and tilted gate labels are mutually independent across black vertices under this reference law. They need not be independent in the actual conditional Born ensemble. After absorption of every black gate, the squared norm of the contraction of the remaining independent white bras against these normalized resources is the exact physical Born likelihood relative to the new reference law. It integrates to one over the white bras by completeness. We may therefore choose geometric cuts using black labels alone before integrating white gates.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\linewidth]{checkerboard_resource.pdf}
+\caption{Checkerboard absorption: a black star owns four incident wire labels. After contraction it becomes an independent reference-law resource on four neighboring ports.}\label{checker}
+\end{figure}
+
+The first physical matching is white, so the initial product or reference-EPR terminal links attach directly to white gates. If the last layer is white, its output terminals attach to those white gates. If the last is black, all four incident wire labels are genuinely physical, including its outgoing measurement or EPR wires; their separate output terminal ports are placed at the positions of the corresponding dummy next-white gates (no extra gate is applied). Spatial displacement is bounded by a constant. When extending the square geometry fictitiously beyond the physical interval, only nonexistent black plaquettes are fictitious whole stars. No fictitious measured partner can be used to soften an actual black port.
+
+A deterministic auxiliary final computational measurement on a set of outputs will be used only to bound spatial entropy. Its actual mask is a superset of the original iid baseline mask. An already marked site returns the same outcome, and a newly forced outcome has uniform reference mass. The same exact representation, independent resource law conditional masks and Born likelihood holds. We explicitly allow such forced masks in the next estimates.
+
+\section{Rare cheap ports and pivotal enhancement}\label{enhance}
+Each dual side $e$ owned by black resource $v$ is assigned its singleton weight
+\begin{equation}\label{weight}
+ x_e=\sqrt{S((\phi_v)_e)} .
+\end{equation}
+It is zero if marked and otherwise bounded by $\sqrt{\log_2d}$. The input ports are adjacent in the cyclic order of the four sides of the square, as are the outputs; a target side $e$ has two opposite-time partners, one adjacent to it and one opposite.
+
+\begin{lemma}[Rare cheap target]\label{rare}
+For every fixed mask and measured labels with target $e$ unmarked and an opposite-time partner $f$ marked, the tilted law \eqref{tilt} satisfies
+\[
+ \Prob(x_e\le x)\ge b_d x^{a_d}\quad(0<x<x_d)
+\]
+for positive constants $b_d,x_d,a_d$ uniform over the masks, labels, targets, and partners.
+\end{lemma}
+\begin{proof}
+Choose a unitary $W$ equal to product or swap followed by product of local unitaries, pairing $e$ with $f$ and the remaining input with output. If both ports of a pair are measured, map the prescribed input basis vector to the prescribed output basis vector so its matrix entry has modulus one. At $W$ the resource factorizes across the target singleton. If $k$ is the number of entirely unmarked pairs, $\norm{B_{W,m}}_2^2=d^{2+k}$, since an entirely unmarked local pair contributes norm squared $d$, and a pair with one measured or both matched indices contributes one. Thus $r_m(W)=d^{2+k-a}\ge1$.
+
+In a sufficiently small operator-norm Haar ball of radius $\delta$ around $W$, $r_m\ge1/2$ and the normalized resource vector differs by $O_d(\delta)$ from its value at $W$, by linearity and normalization away from zero. Finite-dimensional entropy continuity gives singleton entropy $O_d(\delta\log(1/\delta))$; its square root is at most $C_d\delta^{1/4}$. Smooth Haar volume on $U(d^2)$ gives ball probability at least $c_d\delta^{d^4}$ (translate a coordinate chart at the identity), and the tilted probability is at least half of it. Set $\delta=(x/C_d)^4$; one can take $a_d=4d^4$. All mask and label possibilities are finite.
+\end{proof}
+
+Fix $x$ small and $s\le b_dx^{a_d}$. Independently for each black cell choose a target uniformly among four, a partner uniformly among its two opposite-time candidates, and activity Bernoulli-$s$. Couple the tilted gate label to activity conditional mask, outcome labels, and type. If the target is actually unmarked and partner actually marked, let $B$ be the near-$W$ event of tilted mass $b\ge s$ on which $x_e\le x$. The active conditional law is the tilted distribution restricted to $B$ and divided by $b$; the inactive law is the original tilted distribution minus $s$ times this active law, divided by $1-s$, which is nonnegative. Otherwise the gate label is drawn independently of activity. The conditional gate marginal is precisely its original tilted law and the type/activity marginal is precisely independent uniform type and Bernoulli-$s$, even conditional on masks and outcome labels. This probability disintegration changes no physical trajectory law.
+
+Define an enhanced dual graph: all baseline measured edges are open; in an active cell additionally open the chosen target if its \emph{baseline} partner is measured. No recursively enhanced partner is used. Every baseline-open edge costs zero, and every additionally opened edge costs at most $x$, whether it was already actually marked or softened by an actual marked partner. This statement also holds under the deterministic forced-mask supersets.
+
+\subsection{Lower crossing comparison}
+For a rectangle let $F(p,s)$ be its enhanced graph left--right crossing probability, with baseline flags iid $p$, activity iid $s$ and uniform independent types. Include the whole cells incident to the rectangle, with their outside sides allowed as partners but not path edges. The event is increasing in baseline and activity bits for fixed types. We claim
+\begin{equation}\label{deriv}
+ \partial_s F(p,s)\ge c_0\partial_p F(p,s),\quad
+ p\in[1/4,3/4],\qquad c_0=4^{-4}/32.
+\end{equation}
+Fix a cell and condition on complete states of all outside cells. Their enhanced edge sets are fixed because their four-side mask sets are disjoint. If any baseline derivative from this cell contributes, crossing is nonconstant in its mask and possibly activity. The all-closed and all-open masks ignore activity (in the former no partner is marked, in the latter all edges already open). Hence the ordinary test with this cell inactive fails at all-closed and succeeds at all-open. Choose a baseline pivotal side $e$ in a cell mask with $e$ closed. Its endpoints lie in disjoint components $A,B$ attached to the separately wired left/right boundaries.
+
+If an opposite-time partner is already open or may be opened without causing crossing, that partner gives an activity-pivotal type with $e$ still closed. Otherwise both partner insertions individually complete crossing. Label corners cyclically $1,2,3,4$, with $e=12$, adjacent partner $41$, opposite partner $34$ (reverse cyclic order if needed). Then $1\in A$, $2\in B$; the first pivotal partner forces $4\in B$, and the second $3\in A$. The remaining side $23$ is closed because it joins $B$ to $A$. All four sides thus closed, the outside disjoint components would connect alternating corners on the same inner square boundary. Impossible by planar Jordan separation: compactify the outside of this square by infinity to a disk, in which a simple proper arc joining opposite $A$ corners separates the opposite $B$ corners. Terminal wiring along the two sides is disjoint and planar. If a partner side is outside the crossing rectangle its insertion is immaterial and always safe. A side with both endpoints on the same wired terminal cannot be pivotal. This covers boundary cells too.
+
+Thus whenever a conditional base derivative contributes, there is a cell mask and an enhancement type at which activity changes failure to success. Its mask probability at $p\in[1/4,3/4]$ is at least $4^{-4}$, and its type probability is $1/8$. The conditional activity derivative is at least $4^{-4}/8$ and the sum of its four base-bit derivatives is at most four. If no base derivative contributes the comparison is immediate. Sum over cells and average outside configurations to prove \eqref{deriv}. The derivative is of a finite polynomial. Integrating from $(1/2+c_0s,0)$ to $(1/2,s)$ along the segment with slope $-c_0$ in $p$ gives
+\begin{equation}\label{lower}
+ F(1/2,s)\ge F(1/2+c_0s,0).
+\end{equation}
+
+\subsection{Upper iid comparison}
+Set $q=1-(1-s)^{1/4}$. Independently per cell draw four Bernoulli-$q$ reopen flags, independent of all baseline flags. If any succeeds, declare the cell active and choose the target uniformly among successes, else inactive and choose a uniform target. Choose the opposite-time partner independently uniformly. By symmetry the target is uniform conditional on either activity status and the activity probability is $s$. This exactly realizes the above type/activity law; draw the physical resource label conditional on it as already described. Every enhanced edge is contained in the independent union of baseline and reopen flags. At baseline $\pc=1/2$ this is nested iid percolation at $\pc$ and $p_+=\pc+(1-\pc)q$, representable as two thresholds of the same independent uniform on each edge.
+
+
+\section{Cheap rectangle crossings at the geometric threshold}\label{cheap}
+Let $L(u)$ be the standard characteristic length of independent supercritical square bond percolation and $p_R=\inf\{u>\pc:L(u)\le R\}$. We use the estimates in \cite[Lemma 4.1, eqs. (4.3), (4.5), (4.6)]{bates}:
+\begin{equation}\label{scale}
+ cR\le L(p_R)\le R,\qquad p_R-\pc\le CR^{-2/3},\qquad
+ \frac{p_R-\pc}{p_r-\pc}\le C(R/r)^{-2/3}\quad(R\ge r\ge1).
+\end{equation}
+No exact critical exponent is required.
+
+\begin{lemma}[Vanishing mean crossing cost]\label{cross}
+At baseline rate $p=\pc=1/2$, the expected minimum crossing sum of singleton weights \eqref{weight} tends to zero for rectangles of bounded aspect ratio as their two dimensions tend to infinity. The estimate holds uniformly under any deterministic forced-mask superset.
+\end{lemma}
+\begin{proof}
+First use the standard Damron--Tang rectangles \cite[Sec. 2.1]{damron}:
+\[
+ S(n)=[-4n,4n]\times[-n,n],\qquad R(n)=[-2n,2n]\times[-n,n].
+\]
+On enhanced left--right crossing success in $S(n)$ choose a simple enhanced-open path minimizing the number of additional, nonbaseline edges; equivalently give these unit combinatorial cost and baseline-open edges zero cost. The deterministic argument in \cite[Lemma 2.1]{damron} shows that each positive-cost edge $e$ of this path in $R(n)$ has two disjoint enhanced-open arms to distance $n/2$ and two baseline-closed dual arms from $e^*$ to the top and bottom of $S(n)$. Indeed if a required dual connection is absent, a baseline-open detour connects the two portions of the path across $e$, removes $e$, and contradicts minimal positive cost. Crucially all baseline-open detours are enhancement-admissible, so this deterministic argument applies unchanged to the enhanced graph without any iid assumption.
+
+Under the independent upper coupling, each such edge belongs to the iid mixed-arm event $A_n(p_+,e)$ of \cite[Lemmas 2.1--2.2]{damron}: $e$ is reopened ($\pc<\omega_e\le p_+$ for the nested uniform), has two disjoint $p_+$-open arms to radius $n/2$, and two $\pc$-closed dual arms to the two horizontal boundaries. Let $N_n(p_+)$ be the count of these events in $R(n)$. Their theorem gives
+\begin{equation}\label{arm}
+ \Prob\big(N_n(p_+)\ge \lambda(n/L(p_+))^2\big)\le e^{-c\lambda}
+ \quad(L(p_+)\le n),\qquad
+ \E N_n(p_+)\le C(n/L(p_+))^2.
+\end{equation}
+This is an application to the iid upper coupling, not an unproved arm universality assertion for the enhanced system. Crop the chosen path to a crossing of $R(n)$. Its physical weight is at most $xN_n(p_+)$ on enhanced success. On failure use a straight path at bounded cost $O_d(n)$.
+
+Take $R=\lfloor n/\log^2n\rfloor$, $s=(p_R-\pc)/c_0$, and $x=(s/b_d)^{1/a_d}$ for sufficiently large $n$. The lower comparison \eqref{lower} and the independent supercritical crossing bound \cite[eq. (2.1)]{damron} give failure probability $\le Ce^{-cn/L(p_R)}\le Ce^{-c\log^2n}$. Since $s/4\le q=1-(1-s)^{1/4}\le s$ and $c_0$ is fixed sufficiently small, $p_+\ge p_R$ and $p_+-\pc\le C'(p_R-\pc)$. Also $L(p_+)\ge c'R$: for small fixed $\beta>0$ set $r=\lfloor\beta R\rfloor$, so \eqref{scale} gives $(p_r-\pc)/(p_R-\pc)\ge C^{-1}(R/r)^{2/3}>C'$, hence $p_r>p_+$ and $L(p_+)>r$. Thus $c'R\le L(p_+)\le n$. Combining these facts,
+\begin{align}
+ \E\min_{\gamma\text{ crosses }R(n)}\sum_{e\in\gamma}x_e
+ &\le C x(n/L(p_+))^2+O_d(n)e^{-c\log^2n}\nonumber\\
+ &\le C n^{-2/(3a_d)}\log^{4+4/(3a_d)}n+O_d(n)e^{-c\log^2n}
+ \longrightarrow 0.
+ \label{crossrate}
+\end{align}
+
+For arbitrary fixed bounded aspect ratios, consider a horizontal crossing of $[x_0,x_0+W]\times[y_0,y_0+H]$ and set $n=\lfloor\min(H/2,W/4)\rfloor$. Work in the band $[y_0,y_0+2n]$ wholly inside the target transverse height. Concatenate standard width-$4n$, height-$2n$ rectangles with shift $2n$ in the crossing direction, starting at $x_0$ and ending at or just beyond $x_0+W$. Each successive overlap square has a vertical crossing obtained from a rotated standard rectangle with parameter $\lceil n/2\rceil$, transverse width inside the overlap and extension only in the vertical crossing direction; crop to the exact square. These vertical paths intersect both horizontal subcrossings of each overlap. Crop the connected chain at its first target right-side hit; its entire path remains in the target band and target rectangle. The number of pieces is bounded for bounded aspect ratio, and their expected costs are controlled by \eqref{crossrate}. No independence of overlapping pieces is needed. Rotate for vertical crossings. Auxiliary extensions occupy bounded neighborhoods; actual minimum passage variables depend only on weights within their requested rectangles.
+
+Finally, under deterministic forced mask supersets the baseline flags and marker law remain identical, baseline-open edges cost zero and every new enhanced-open target has weight at most $x$ because its baseline partner truly is marked physically. Thus all crossing and cost bounds remain uniform.
+\end{proof}
+
+\begin{corollary}[Finite-scale stability]\label{stable}
+For any fixed target mean cost and finite bound on aspect ratios one can choose a finite scale $w$ so that rectangles of sizes comparable to $w$ have mean minimum crossing cost below that bound uniformly in a nonzero interval $[1/2-\eta,1/2+\eta]$, even under any deterministic forced-mask patterns in those rectangles.
+\end{corollary}
+\begin{proof}
+First choose large $w$ at $1/2$ by Lemma~\ref{cross}. For fixed finite $w$ the expectation is a polynomial in $p$ after conditioning on the finitely many baseline mask bits and averaging the fixed mask-dependent resource laws. This holds for each fixed forced-mask pattern; there are finitely many patterns, dimensions and orientations at the chosen scale. Continuity yields the uniform interval. No quantum monotonicity is used.
+\end{proof}
+
+\section{Coarse geometric partition}\label{macro}
+Use the genuine dual square coordinates $(u,v)$ of the tilted gate lattice: physical time is $u+v$ up to translation, and space is $u-v$ modulo $L$. The period vector is $(P,-P)$ with $P=L/2$, preserving the checkerboard color. Extend nonexistent black cells beyond physical times with independent fictitious whole stars; use actual physical black-cell masks and labels on every genuine star. Boundary white links are attached to the same cell as their white gate and will not be charged. The outgoing terminal ports of a last black layer are given the dummy-white positions of Section~\ref{resources}. Assume $L\ge C_*w$ for a sufficiently large absolute $C_*$ so that all rectangles and bounded local extensions inject in the cylinder. The finitely many smaller lengths will be treated separately.
+
+Choose integer $w\ge20$, $N=\lfloor P/w\rfloor$, increasing sequences $s_i,t_j$ with increments in $[w,2w]$, satisfying $s_{i+N}=s_i+P,t_{j+N}=t_j+P$ (distribute the remainder after $Nw$). Put $a=\lfloor w/10\rfloor$. Construct a vertical strip line in the corridor $[s_i-a,s_i+a]\times\mathbb R$. For each segment $j$, choose a minimum-cost vertical crossing of
+\[
+ V_{ij}=[s_i-a,s_i+a]\times[t_j-2a,t_{j+1}+2a],
+\]
+and in junctions choose a minimum-cost horizontal crossing of
+\[
+ H_{ij}=[s_i-a,s_i+a]\times[t_j-a,t_j+a].
+\]
+Both consecutive vertical paths traverse the junction band, so the horizontal crossing intersects both. A connected chain lies in the union; choose a simple path from first bottom to last top by loop erasure. Choose the segment range to cover all genuine physical edges in the corridor with a $10w$ margin. Attach straight tails at $u=s_i$ using horizontal connectors outside the physical region and erase loops; this gives a proper simple bi-infinite line inside its corridor. Every genuine crossing edge on the line lies on one of the chosen rectangle paths. Make choices for representative $i$ modulo $N$ and translate along the period. Vertical corridors are disjoint. Construct horizontal lines exchanging $u,v$ and $s,t$; different orientations need not be disjoint.
+
+Vertical lines separate the plane into ordered strips, and horizontal lines do the same. Every original primal vertex, including an absorbed black center, has a macrocell label $(i,j)$ modulo $(i,j)\sim(i+N,j-N)$. The cell, which may be disconnected, is contained in
+\begin{equation}\label{box}
+ [s_i-a,s_{i+1}+a]\times[t_j-a,t_{j+1}+a].
+\end{equation}
+Time and space diameters are $O(w)$. Adjacent primal vertices have indices differing by at most one in each coordinate, because their physical edge crosses precisely its dual side. Both indices can change if that side is used by a vertical and horizontal line. Attach boundary terminals as above; the cell diameter bound still applies.
+
+For black resource $v$ with original center cell $i_0$ let $C_v$ be the set of its port cells other than $i_0$, a subset of at most eight neighbors. Each off-center port corresponds to an original physical wire whose dual side is on a separating strip line. Put the entire resource, when $C_v$ is nonempty, in the single group
+\begin{equation}\label{group}
+ g=(i_0,C_v),\qquad \text{incident cells } \{i_0\}\cup C_v .
+\end{equation}
+This is a hyperedge and may touch several interfaces. Its resources are never put in several different groups. Intra-cell resources are free. Include all potential groups, even empty, for cells whose boxes meet the physical time interval widened by $O(w)$ and their neighbors, modulo the spatial period. The potential hypergraph is finite, of hyperedge size at most nine, with bounded incidence degree $\Delta$ independent of $L,t,w$.
+
+For each potential group define $W_g$ as a fixed constant multiple of the sum of local strip-crossing costs covering the relevant separating corridors. Explicitly, for the center $i_0$ and its indicated neighbors include the crossing costs of all the vertical/horizontal line rectangles with indices within a fixed enlarged neighborhood of these cell boxes, say four extra indices in both coordinates along the relevant lines. Every charged side is on one of those lines within the neighbor boxes (or their fixed enlargement), hence on a chosen rectangle crossing there. No exterior tails intersect genuine charged sides. Each charged side is unique to its black resource; repeated counting in the local list only increases the bound. The total singleton weights of all off-center ports of the group are bounded by this sum. Importantly, the local upper variable $W_g$ depends only on the list of rectangle \emph{costs}, not on global loop erasure or the actual grouping. The bounded list of rectangles has uniformly bounded aspect ratios and side lengths comparable to $w$. Corollary~\ref{stable} makes $\E W_g$ arbitrarily small by choosing $w$ and then an interval. Its support in independent black-cell labels is within a fixed-radius coarse index neighborhood. Color the potential-group support conflict graph (overlaps on the quotient) with $D<\infty$ colors so that within each color the variables $W_g$ are independent. All degrees and $D$ are independent of $w,L,t$. The actual cell assignments and group memberships need not be independent.
+
+\section{Cross-replica parity and hyperedge expansion}\label{parity}
+\subsection{Projective tensor norm}
+For a two-copy vector define the cross-replica projective norm
+\[
+ \norm{\xi}_\pi=\inf\left\{\sum_k\norm{a_k}_2\norm{b_k}_2:\xi=\sum_k a_k\otimes b_k\right\}.
+\]
+In finite dimensions it is the sum of Schmidt coefficients across replicas, is multiplicative on disjoint tensor factors, and bounds Euclidean norm. A white gate's complete measurement obeys
+\begin{equation}\label{contract}
+ \int\norm{(B_U\otimes B_U)\xi}_\pi\,dU\le\norm{\xi}_\pi.
+\end{equation}
+Expand into replica-decomposable terms and apply Cauchy--Schwarz to $\int\norm{B_Ua_k}_2\norm{B_Ub_k}_2dU$, bounded by $\norm{a_k}_2\norm{b_k}_2$ by \eqref{complete}, also with arbitrary spectator ports. Iterate over independent white gates.
+
+For a normalized pure resource $\phi$ write $\chi=\phi^{\otimes2}$. If $Q$ is a subset of its ports, $F_Q$ swaps those replicas, and $\lambda_i$ are the Schmidt eigenvalues across $Q$,
+\[
+ \nu(Q)=\left(\sum_i\sqrt{\lambda_i}\right)^2-1 .
+\]
+Schmidt expansion gives
+\begin{equation}\label{swap}
+ \norm{\chi-F_Q\chi}_\pi\le2\nu(Q),\qquad
+ \nu(Q)\le C_d\sqrt{1-\sum_i\lambda_i^2}\le C'_d\sqrt{S(Q)} .
+\end{equation}
+In the difference the diagonal terms cancel, and each unequal pair contributes two decomposable terms of coefficient $\sqrt{\lambda_i\lambda_j}$. The second bound is Cauchy--Schwarz on that sum and the bound by Renyi-2 entropy in a fixed finite dimension.
+
+Let $Q_j$ denote each cell's subset of the resource's ports. Define its inactive and active projectors $P_v^0=\prod_j(\Id+F_{Q_j})/2$ and $P_v^1=\Id-P_v^0$. These commute, and inactive means even swap parity separately in each cell. Expand $P_v^0$ as the average of swaps of unions of these cell subsets. Any union containing the center-cell subset can be replaced by its complement since the full replica swap fixes $\chi$. Therefore every relevant subset consists only of off-center singletons. By ordinary entropy subadditivity, \eqref{swap} gives
+\begin{equation}\label{pv}
+ \norm{P_v^1\chi}_\pi\le a_v:=2C_d'\sum_{e\text{ off-center}}x_e,\qquad
+ \norm{P_v^0\chi}_\pi\le1+a_v.
+\end{equation}
+There is no need to assume subadditivity of a Renyi entropy.
+
+A group is inactive if all its resources are inactive, active otherwise. Expand the active projector by nonempty subsets of active resources. On a product of their two-copy vectors, inactive norm is $\le e^{\sum a_v}$ and active norm is $\le\prod(1+2a_v)-1\le e^{2\sum a_v}-1$. Choose the constant multiple in the definition of $W_g$ to make $W_g\ge2\sum_{v\in g}a_v$, possible by Section~\ref{macro}. Distinct groups are disjoint quantum tensor factors despite multilateral resources.
+
+\subsection{Bad groups, parity, and exact component selectors}
+Fix $\epsilon\in(0,\log2)$. A group is good when $W_g\le\epsilon$; otherwise bad. For bad groups let the active projector be identity and the inactive one zero. For good groups use the exact criterion. Thus inactive norm is $\le e^\epsilon$ (zero for bad), active norm is bounded by
+\[
+ X_g=\begin{cases}
+ e^\epsilon-1,&\text{good},\\
+ 1,&\text{bad}.
+ \end{cases}
+ \qquad 0\le X_g\le1,\quad
+ \E X_g\le \E W_g/\epsilon+e^\epsilon-1=:\alpha_g.
+\]
+For any target $\alpha>0$, choose $\epsilon$ small, then choose $w$ large so $\alpha_g\le\alpha$, and afterward the fixed interval in $p$. Generalized Holder over the support colors gives, for any distinct group set $M$ of size $m$,
+\begin{equation}\label{holder}
+ \E\prod_{g\in M}X_g\le\alpha^{m/D}.
+\end{equation}
+Indeed raise each color product to power $D$ and use independence within the color, together with $0\le X_g^D\le X_g$.
+
+Decompose each copy pair of physical ports into individual swap signs. A white $B_U\otimes B_U$ is invariant under full local swap and kills odd-parity assignments there. A black pure resource is even under full resource swap. An inactive resource has even parity separately within each cell. Each active group is an occupied hyperedge touching its center and all its port cells. In an occupied hypergraph component, multiply parities over the white gates and black resource ports located there. Active resources belonging to it contribute even total parity, and inactive resources contribute even parity in each cell. Intra-cell boundary EPR wires have matching signs at ends, and product terminal wires have plus signs. Therefore the number of minus boundary termini of each occupied component is even. No independent interface constraints on a common resource have been imposed. Declaring bad groups always active only enlarges components; it does not disturb this parity statement.
+
+Let $U,V$ be two opposing sets of boundary terminals; all other terminals are product. Project the final boundary vector onto the global minus sectors in $U$ and $V$. Every surviving port-sign assignment has odd total minus count in $U$ and odd in $V$. Thus an occupied component has odd count in $U$, which by its even terminal parity implies odd count in $V$. In particular some occupied component meets both sets. Whenever their cell-label sets are disjoint, it has a nonempty hyperedge set.
+
+Conditioned on all black labels, for each connected nonempty potential hyperedge set $K$ meeting both opposing terminal cell sets define $P_K$ to require active on all $K$ and inactive on every outside group incident to $K$'s vertices, other factors free. These are exact occupied-component selectors. The union selector
+\[
+ \Id-\prod_K(\Id-P_K)
+\]
+acts as identity on all contributing anti-boundary amplitudes by the parity argument. Expand by inclusion--exclusion. Distinct exact components sharing any vertex cannot coexist (one imposes inactivity on a group the other requires active), so compatible families are vertex-disjoint. For a family of total $m$ active hyperedges, there are at most $9m$ vertices and $9\Delta m$ distinct outside inactive constraints (duplicate constraints idempotent). The active groups are distinct resource factors. Its projective norm bound is $e^{9\Delta\epsilon m}\prod X_g$; integrate the white gates via \eqref{contract}, then the black labels via \eqref{holder}, giving $(e^{9\Delta\epsilon}\alpha^{1/D})^m$.
+
+The number of connected $m$-hyperedge sets rooted at a given cell is bounded by $A_\Delta^m$ for constant $A_\Delta$, by doubling the incidence edges and taking an Euler traversal of length at most $18m$ in the bounded-degree incidence graph; the walk determines the selected hyperedges. Choose $\epsilon$ then $w$ and finally the interval in $p$ to make
+\[
+ b=A_\Delta e^{9\Delta\epsilon}\alpha^{1/D}<1/4 .
+\]
+For crossing connected components with $m\ge m_0$ and at most $R_m$ possible root cells in $U$, put
+\begin{equation}\label{Y}
+ Y=\sum_{m\ge m_0}R_m b^m .
+\end{equation}
+For a compatible family of $h$ components, the integrated bound on the union of its distinct active groups is the product of these deterministic component bounds. Ignoring compatibility in counting bounds the family sum by $Y^h/h!$; this is not an independence assertion for components. Summing over nonempty families and applying the triangle inequality gives $e^Y-1$.
+
+For the unnormalized boundary vector $\Psi_z$ with $p_z=\norm{\Psi_z}_2^2$ and normalized state $\psi_z$, the exact pure-state swap identity is
+\[
+ p_z C(\psi_z)
+ = 2\norm{P_-^UP_-^V(\Psi_z\otimes\Psi_z)}_2.
+\]
+The squared projection norm for the normalized double vector is $(1-\Tr\rho_U^2)/2$. Boundary projections are operator-norm contractions in Euclidean norm; product boundary factors are irrelevant. As $p_z$ is the actual Born likelihood of the normalized-resource/white-label law, the expansion proves
+\begin{equation}\label{global}
+ \E_{\rm Born}C(\psi_{UV})\le 2(e^Y-1).
+\end{equation}
+This argument does not suppose that quantum sign configurations have a positive classical law; it estimates the actual Born amplitude via the cross-replica norm.
+
+\section{Completing the theorem}\label{finish}
+\subsection{Temporal purification}
+Bottom reference and top physical terminal sets have time separation $t+O(1)$. A hyperedge moves by $O(w)$ in time and space by \eqref{box} and neighbor geometry. For $t\ge Cw$ the opposing cell-label sets are disjoint. At most $C(L/w+1)$ coarse cells meet a fixed bottom time strip: it is a bounded-width diagonal in indices modulo the spatial translation. Any crossing component therefore has $m\ge ct/w-C$. Equation~\eqref{Y} gives
+\[
+ Y\le C(L+1)b^{ct/w-C}\le C'(L+1)e^{-c't}
+\]
+with $w$ fixed. Equation~\eqref{global} establishes part (ii) of Theorem~\ref{main}. For $L<C_*w$, there are finitely many lengths; an entirely measured layer occurs independently with probability at least $(1/2-\eta)^L$ and makes residual rank exactly one. Reduce $c'$ and enlarge $C'$ over these finite lengths.
+
+For $\delta=1-\lambda_{\max}(\rho_R)$, $\delta\le1-\Tr\rho_R^2\le C(\psi_{RS})/\sqrt2$, and $S(\rho_R)\le h_2(\delta)+\delta\log_2(d^L-1)$. With $t\ge A_d\log(L+2)$ choose $A_d$ large so $Y=O(L^{-3})$. Jensen and \eqref{global} imply vanishing mean entropy. The reference deficit $\delta$ is concave in the reference state and its conditional posterior average state equals the premeasurement reference state at every operation on the physical system. Thus $\delta$ is a nonnegative supermartingale; its maximal inequality yields $\Prob(\sup_{u\ge t}\delta_u>\varepsilon)\le\E\delta_t/\varepsilon$. Take, for example, an inverse polynomial tolerance slower than $L^{-3}$ for permanent high-probability near-purity. No exact rank-reduction time is claimed.
+
+\subsection{Spatial area law and Schmidt tails}
+Start with a pure product state, and after the physical trajectory additionally measure the collar of $r$ sites on each side of each of the two half-chain cuts (at most $4r$ sites) in the computational basis. This is the deterministic forced-mask superset allowed in every estimate above; the physical trajectory before the auxiliary measurement is unchanged. In the conditional state after this operation the collar is product and the two deep halves $U,V$ form a pure bipartite state. Product input terminals and measured collar terminals have plus swap parity.
+
+For $r\ge Cw$ the deep cell sets are disjoint unless one deep set is empty, in which case residual concurrence is zero. Otherwise every crossing component takes $m\ge cr/w-C$ hyperedges; a root in deep $A$ must lie within $O(w(m+1))$ physical distance around the ring of deep complementary sites. These roots lie in two strips near the two cuts of that total length, and the top diagonal intersects at most $C(m+1)$ coarse boxes in that region by \eqref{box}. Thus \eqref{Y} gives
+\[
+ Y\le C\sum_{m\ge cr/w-C}(m+1)b^m\le C'e^{-c' r/w}.
+\]
+By \eqref{global} the mean post-collar concurrence is $\le Ce^{-cr}$ (absorb fixed $w$). Small $r$ follows directly by the trivial concurrence bound. Shallow times use the same fictitious extended geometry, without changing any physical label or using fictitious labels within a genuine black star. Small $L<C_*w$ are handled by enlarging constants: Schmidt rank at most $d^{L/2}$ and entropy at most $(L/2)\log_2d$.
+
+Expand each original pure trajectory in the product basis of the collar as $|\psi\rangle=\sum_z\sqrt{q_z}|z_{\rm collar}\rangle\otimes|\psi_z\rangle$. Replace each conditional residual deep state by its leading Schmidt product with leading coefficient. Each term has rank one across the original cut, so the sum has Schmidt rank at most $d^{4r}$. The squared error is $\sum_z q_z(1-\lambda_{\max}(\rho_{U,z}))$, because different collar labels are orthogonal. By best rank approximation of the coefficient matrix,
+\[
+ \sum_{j>d^{4r}}\lambda_j(\rho_A)
+ \le \sum_z q_z(1-\lambda_{\max}(\rho_{U,z})).
+\]
+Average over the true original trajectories and auxiliary Born outcomes, and use the mean concurrence bound. This proves the asserted exponential Schmidt-tail expectation. Group the eigenvalues into consecutive rank ranges of lengths at most $d^{4r}$, $r=1,2,\ldots$ (and the leading eigenvalue). The entropy is at most the classical entropy of group masses plus each mass times log group length. Their mean group tail is geometric, so Jensen bounds expected group entropy by that of the mean group distribution; this is bounded by comparison to a fixed geometric law using nonnegative relative entropy. The sum of mean masses times $4r\log_2d$ is also bounded. This proves the uniform area law and completes Theorem~\ref{main}.
+
+\section{Scope and verification}
+The proof employs actual finite-dimensional Haar and projective measurements. Rare soft singleton weights arise from a normalized resource representation of the existing gates, not from adding a weak-measurement branch. The independent lower crossing bound and independent upper mixed-arm bound avoid unproved percolation universality for the enhanced model. Coarse hyperedges ensure that the same resource is never factored artificially into separate interface resources. The constants, especially $\eta_d$, are not optimized and may be extremely small. The result establishes a genuine subpercolation high-phase interval, not a unique monotone phase diagram, an exact critical rate, a statement about exact rank or complexity, or a resolution of all finite-fraction/exponential-lifetime equivalences away from this interval.
+
+This proof was reconstructed and challenged in independent internal audits. The accompanying finite-cell enumerator checks the local pivotal combinatorics and exact upper-marker law; it is supplementary and is not a formalization of the full theorem. This is an AI-assisted draft for external expert scrutiny, without assigned authorship or an assertion of priority.
+
+\begin{thebibliography}{12}
+\bibitem{skinner} B. Skinner, J. Ruhman and A. Nahum, Measurement-induced phase transitions in the dynamics of entanglement, \emph{Phys. Rev. X} \textbf{9}, 031009 (2019). \href{https://doi.org/10.1103/PhysRevX.9.031009}{doi:10.1103/PhysRevX.9.031009}.
+\bibitem{zabalo} A. Zabalo, M. J. Gullans, J. H. Wilson, S. Gopalakrishnan, D. A. Huse and J. H. Pixley, Critical properties of the measurement-induced transition in random quantum circuits, \emph{Phys. Rev. B} \textbf{101}, 060301(R) (2020). \href{https://doi.org/10.1103/PhysRevB.101.060301}{doi:10.1103/PhysRevB.101.060301}.
+\bibitem{jian} C.-M. Jian, Y.-Z. You, R. Vasseur and A. W. W. Ludwig, Measurement-induced criticality in random quantum circuits, \emph{Phys. Rev. B} \textbf{101}, 104302 (2020). \href{https://arxiv.org/abs/1908.08051}{arXiv:1908.08051}.
+\bibitem{suzuki} R. Suzuki, J. Haferkamp, J. Eisert and P. Faist, Quantum complexity phase transitions in monitored random circuits, \emph{Quantum} \textbf{9}, 1627 (2025). \href{https://doi.org/10.22331/q-2025-02-10-1627}{doi:10.22331/q-2025-02-10-1627}.
+\bibitem{gullans} M. J. Gullans and D. A. Huse, Dynamical purification phase transition induced by quantum measurements, \emph{Phys. Rev. X} \textbf{10}, 041020 (2020). \href{https://doi.org/10.1103/PhysRevX.10.041020}{doi:10.1103/PhysRevX.10.041020}.
+\bibitem{review} M. P. A. Fisher, V. Khemani, A. Nahum and S. Vijay, Random quantum circuits, \emph{Annu. Rev. Condens. Matter Phys.} \textbf{14}, 335--379 (2023), \href{https://arxiv.org/abs/2207.14280}{arXiv:2207.14280}.
+\bibitem{fava} M. Fava, L. Piroli, D. Bernard and A. Nahum, Monitored fermions with conserved U(1) charge, \emph{Phys. Rev. Res.} 6, 043246 (2024). \href{https://arxiv.org/abs/2407.08045}{arXiv:2407.08045} (2024), Sec. VIII.
+\bibitem{damron} M. Damron and P. Tang, Superlinearity of geodesic length in 2D critical first-passage percolation, \href{https://arxiv.org/abs/1610.02593}{arXiv:1610.02593}. We use Section 2.1, Proposition 2.2 and Lemmas 2.1--2.2 of the accessible preprint; published numbering differs.
+\bibitem{bates} E. Bates, D. Harper, X. Shen and E. Sorensen, An upper bound on geodesic length in 2D critical first-passage percolation, \emph{Electron. J. Probab.} 30 (2025), article 137. \href{https://arxiv.org/abs/2309.04454}{arXiv:2309.04454}, Lemmas 4.1 and 4.3.
+\bibitem{v5} Rigorous phases of monitored quantum circuits: volume laws, quantum memory, and entropy-density equivalence. Version 5, December 24, 2026. AI-assisted unpublished research draft; internal context only.
+\end{thebibliography}
+\end{document}
+

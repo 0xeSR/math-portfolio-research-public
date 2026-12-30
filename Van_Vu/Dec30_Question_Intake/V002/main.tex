@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Gaussian window bound for arbitrary permutation weights},
+pdfsubject={A solution of Problem 2.4 of Do, Nguyen, Phan, Tran and Vu}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A Gaussian window bound for arbitrary permutation weights}\\[0.4em]
+\large A solution of Problem 2.4 of Do, Nguyen, Phan, Tran and Vu}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform permutation of a score vector of range $R$ and any centered unit weight vector, we prove that a window of radius $h\le R$ about $x$ has probability at most $C(B/n)\exp(-x^2/(8R^2))$, where $B$ is the largest number of scores in an interval of length $h$. This gives the full sub-Gaussian estimate in Problem~2.4 of Do, Nguyen, Phan, Tran and Vu and recovers the optimal dependence on score spacing. A weighted transposition identity controls windows with large quadratic variation. Reinserting the largest weight controls the exceptional orders without a loss depending on that weight.
+\end{abstract}
+
+\section{The estimate}
+
+Let $n\ge2$, let $\pi$ be uniform on the symmetric group, and put
+\[
+ S=\sum_{i=1}^n w_i v_{\pi(i)},\qquad
+ \sum_i w_i=0,\qquad \sum_i w_i^2=1.
+\]
+Write $R=\max_i v_i-\min_i v_i>0$ and let $B_h$ be the largest
+number of scores $v_i$, counted with multiplicity, in any closed
+interval of length $h$.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that for every $0<h\le R$
+and every real $x$,
+\[
+          \Pr\{|S-x|\le h\}\le
+             C\,\frac{B_h}{n}\exp\!\left(-\frac{x^2}{8R^2}\right).
+\]
+\end{theorem}
+
+For $v_i=i/n$ and $h=1/n$, we have $B_h\le2$ and $R\le1$.
+This proves the sub-Gaussian estimate asked for in
+\cite[Problem~2.4]{D}, with no restriction beyond centering and
+normalization. S\"oze \cite{S} gave exponential decay in $|x|$.
+The sub-Gaussian conclusion of \cite[Corollary~2.7]{D} assumes
+an upper bound on the spread of the weights, their Condition~2.5.
+
+If the scores have minimum gap $\Delta>0$, then
+$B_h\le1+h/\Delta$. Thus the unweighted-in-$x$ bound for
+an interval of length $\ell$ is $O((1+\ell/\Delta)/n)$, with the
+trivial bound used when $\ell>2R$. This removes the square root
+logarithmic loss in \cite[Corollary~1.6]{B}. Point intervals follow
+by decreasing $h$ to zero.
+
+The order of the occupancy term is sharp uniformly in the weights.
+Taking $w_i=(n\mathbf1_{i=1}-1)/\sqrt{n(n-1)}$ gives
+$S=\sqrt{n/(n-1)}(v_{\pi(1)}-\bar v)$ with $\bar v$ the score mean.
+A length-$h$ interval realizing $B_h$ maps into a length-$2h$
+interval. Hence the supremum over weights and centers is at
+least $B_h/n$. This also explains why specifying only a positive
+fraction of grid positions cannot suffice for unrestricted weights.
+
+\section{Two elementary facts about random orders}
+
+We use the following exposure estimate. Suppose we place labelled
+objects one at a time in uniformly chosen unfilled positions. If,
+at step $i$, exchanging the object being placed with any still
+unplaced object changes a statistic $F$ by at most $c_i$, then
+\begin{equation}\label{az}
+ \Pr\{F-\mathbb EF\ge t\},\ \Pr\{F-\mathbb EF\le-t\}
+ \ \le\ \exp\left(-2t^2/\sum_i c_i^2\right)\qquad(t>0).
+\end{equation}
+Indeed completions after two different choices of slot correspond
+by interchanging those two slots. The conditional expectations
+therefore lie in an interval of length $c_i$. For a centered
+variable in an interval of length $c$, the log moment generating
+function has second derivative at most $c^2/4$, since the derivative
+is the variance under exponential tilt and the squared distance
+to the midpoint is bounded by $c^2/4$. Its value and first
+derivative vanish at zero. Applying the resulting bound
+$\lambda^2 c_i^2/8$ conditionally to the successive increments,
+then using the exponential Markov inequality and optimizing
+$\lambda$, proves \eqref{az}. Constant statistics are immediate.
+
+By permuting positions, use $v_1\le\cdots\le v_n$ and a uniformly
+ordered list $W_1,\ldots,W_n$ of the weights. The statistic
+$\sum_j W_j v_j$ has the law of $S$. Reveal the positions of
+weights in nonincreasing order of absolute value. The change in
+$S$ from a swap at the step of weight $w_i$ is at most $2|w_i|R$.
+Since $\mathbb ES=0$, we have $\Pr(S\ge t)\le e^{-t^2/(2R^2)}$
+for $t\ge0$. We can assume $x\ge0$ by negating all weights.
+In particular
+\begin{equation}\label{tail}
+ \Pr(S\ge x-3R)\le T^2,\qquad
+ T:=e^{9/4}\exp(-x^2/(8R^2)).
+\end{equation}
+Here $(x-3R)_+^2\ge x^2/2-9R^2$. The event in the theorem
+implies $S\ge x-3R$. If $b:=B_h>n/16$, \eqref{tail} and
+$T\le e^{9/4}$ already prove the result. Assume henceforth
+$b\le n/16$, so $n\ge16$.
+
+\section{The transposition estimate}
+
+By the definition of $b$, we have $v_{j+b}-v_j>h$ for
+$1\le j\le n-b$. Put
+\[
+  q_j=\frac{\min(j,n-b+1-j)}{n}\quad(1\le j\le n-b)
+\]
+and set $q_j=0$ otherwise. Define
+\[
+ d_j=W_j-W_{j+b},\quad D=\sum_{j=1}^{n-b}q_jd_j^2,
+ \qquad H=\sum_{j=1}^{n-b}q_jd_j.
+\]
+Let $E=\{|S-x|\le h\}$ and
+$f(s)=\max(0,\min(6,3+(s-x)/h))$.
+
+\begin{lemma}\label{energy}
+We have $\mathbb E[\mathbf1_E D]\le 18(b/n)T$.
+\end{lemma}
+\begin{proof}
+Write $\tau_j$ for the transposition of positions $j,j+b$.
+It adds $(v_{j+b}-v_j)d_j$ to $S$ and negates $d_j$.
+Consequently
+\[
+ d_j\big(f(S\circ\tau_j)-f(S)\big)\ge\mathbf1_E d_j^2.
+\]
+Outside $E$ this is monotonicity. Inside $E$ the clipped function
+has at least two units of space in either direction and
+$|d_j|\le2$. The untruncated increment has magnitude at least
+$|d_j|$ and the sign of $d_j$, which proves the inequality.
+
+Multiply by $q_j$, sum and use invariance under $\tau_j$.
+The expectation on the left becomes $-2\mathbb E[H f(S)]$.
+In $H$ the coefficient of $W_i$ is $c_i=q_i-q_{i-b}$.
+The coefficients sum to zero and $|c_i|\le b/n$ since the
+extended sequence is $1/n$-Lipschitz. The identities
+$\mathbb E W_i^2=1/n$ and $\mathbb E W_iW_j=-1/(n(n-1))$
+for $i\ne j$ follow by expanding $(\sum_iW_i)^2=0$ and
+using exchangeability. Thus
+\[
+ \mathbb EH^2=\frac{\sum_i c_i^2}{n-1}\le2b^2/n^2,\qquad
+ \mathbb Ef(S)^2\le36 T^2
+\]
+by the support of $f$ and \eqref{tail}. Cauchy--Schwarz gives
+the result, since $12\sqrt2\le18$.
+\end{proof}
+
+It follows that $\Pr(E,\ D\ge1/256)\le 256\cdot18(b/n)T$.
+Controlling the complementary event requires retaining the factor
+$b/n$ even when $D$ fluctuates considerably.
+
+\section{Reinsert the largest weight}
+
+Let $a=\max_i|w_i|$, so $0<a\le1$. Remove one distinguished
+weight of magnitude $a$. First choose a uniform order $Y$ of
+the other $n-1$ labels, then insert the removed label into a
+uniform independent slot among $n$ possible slots. Call an order
+\emph{eligible} if some slot produces $E$ and \emph{exceptional}
+if some slot produces $D<1/256$. The witnessing slots need not
+be the same.
+
+\begin{lemma}\label{slots}
+For any order $Y$, at most $9b/a^2$ slots produce $E$.
+The probability over $Y$ of eligibility is at most $T^2$.
+\end{lemma}
+\begin{proof}
+Move the inserted label from left to right. Each step past $Y_j$
+has increment $(w_*-Y_j)(v_{j+1}-v_j)$ where $w_*$ is the
+distinguished weight. The increments have a common weak sign,
+so the successful slots form a consecutive interval. The total
+variation over all slots is at most $2aR$. If one succeeds, then
+every slot gives $S\ge x-h-2aR\ge x-3R$. Averaging a uniform
+slot proves the eligibility bound.
+
+For $u>0$ successful slots divide the intervening $u-1$ steps
+into $r=\lfloor(u-1)/b\rfloor$ disjoint full runs of length $b$
+and a remainder. In each run either some crossed $|Y_j|\ge a/2$
+or every step has weight difference of magnitude at least $a/2$.
+In the second case the score gaps sum to more than $h$, so total
+movement is at least $ah/2$. Thus each run, with squared weight
+mass $M$ and movement $h\delta$, satisfies
+$a^2\le4M+2a\delta$. The masses sum to at most one and movements
+to at most $2h$. This gives $ra^2\le4+4a\le8$ and
+$u\le(r+1)b\le9b/a^2$.
+\end{proof}
+
+\begin{lemma}\label{low}
+The probability over $Y$ of an exceptional order is at most
+$2\exp(-2^{-19}/a^2)$.
+\end{lemma}
+\begin{proof}
+For $a>1/2$ the asserted upper bound exceeds one. Assume $a\le1/2$,
+set $p=\lfloor n/8\rfloor$, and use the two sets of starting positions
+\[
+        J_1=\{p+1,\ldots,2p\},\qquad
+        J_2=\{5p+1,\ldots,6p\}.
+\]
+Define $F_i(Y)=\sum_{j\in J_i}(Y_j-Y_{j+b})^2$.
+The two supporting intervals $[p+1,2p+b]$ and $[5p+1,6p+b]$
+are disjoint in $[n-1]$. Inserting a label can split at most
+one of these intervals. The other is unchanged or shifted intact
+by one position. Its terms occur in $D$ with factors at least
+$1/8$, since $p+1>n/8$ and $n-b-6p\ge n/8$.
+Therefore if both $F_i\ge1/32$ no insertion is exceptional.
+
+The centered sum of squares of the remaining population is
+$Q=1-a^2-a^2/(n-1)\ge1/2$. For any two distinct slots in $Y$,
+the expected squared difference is $2Q/(n-2)$ by averaging over
+ordered pairs of distinct labels. Hence $\mathbb EF_i\ge1/16$
+since $p\ge n/16$.
+
+Reveal $Y$ in decreasing absolute weight order as before. Swapping
+a label of weight $y$ with an unrevealed weight $z$ affects at
+most four edges, as the graph of differences has maximum degree
+two. A term with a single changed endpoint and other endpoint $u$
+changes by at most
+\[
+           |(y-u)^2-(z-u)^2|\le4a|y-z|\le8a|y|.
+\]
+An edge joining both changed slots is unchanged. The sum of
+squared exposure bounds is at most $1024a^2\sum y^2\le1024a^2$.
+Applying \eqref{az} at deviation $1/32$ and summing the two
+failure probabilities proves the claim.
+\end{proof}
+
+\section{Conclusion}
+
+Applying Lemma~\ref{slots} conditionally on the order and then
+Cauchy--Schwarz to the two events on orders gives
+\[
+ \Pr(E,\ D<1/256)
+ \le \frac{9b}{n a^2}
+       \sqrt{\Pr(\text{eligible})\Pr(\text{exceptional})}
+ \le \frac{9\sqrt2 b}{n a^2}\,T\exp(-2^{-20}/a^2).
+\]
+The inequality $u e^{-u}\le1$ for $u>0$ absorbs the entire
+$a^{-2}$ loss into an absolute constant. Adding the large-$D$
+bound proves Theorem~\ref{main}. This argument does not require
+independence of the two events on orders, and it allows ties among
+either set of labels.
+
+
+
+\section*{Formal verification}
+The \texttt{SwapWindow} module of \texttt{Vu002} verifies the transposition formula, clipped inequality, summation by parts and the finite symmetric-group estimate \texttt{energySquare}. It also proves the covariance calculation \texttt{outMoment}, the insertion charges and count bound, recentering, the edge perturbation inequality and absorption. The algebraic combination \texttt{twoRegimes} takes the separate bounds as hypotheses. The reveal argument, block selection and passage from these estimates to the full probability theorem are given in the paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} V.~H.~Do, H.~H.~Nguyen, K.~H.~Phan, T.~Tran and V.~H.~Vu,
+\href{https://arxiv.org/pdf/2512.21779v2\#page=7}{The anti-concentration phenomenon with respect to random permutations},
+arXiv:2512.21779v2 (2026), Problem 2.4 and Corollary 2.7.
+\bibitem{S} K.~S\"oze, \href{https://arxiv.org/abs/1601.04858}{Real zeroes of random polynomials, II},
+arXiv:1601.04858, Lemma 4.
+\bibitem{B} A.~Berger, R.~Berkowitz, P.~Devlin and V.~Vu,
+\href{https://doi.org/10.37236/15067}{Anti-concentration with respect to random permutations},
+Electron.\ J.\ Combin.\ \textbf{33} (2026), P3.87.
+See \href{https://arxiv.org/pdf/2601.04384\#page=3}{the preprint, Corollary 1.6}.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+OpenAI Codex assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

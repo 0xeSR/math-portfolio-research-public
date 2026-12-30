@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Compiling Wang Constraints into Multinomial Tile Counts},
+pdfsubject={Kenyon research questions, no. 172}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Compiling Wang Constraints\\into Multinomial Tile Counts}\\[0.4em]
+\large Kenyon research questions, no. 172}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+At every uniform integer multiplicity $N\ge1$, a periodic local system of graph tiles simulates a finite Wang alphabet. Its projected count vectors are in bijection with Wang tilings, and every finite-board solution has the same lift multiplicity.
+
+\end{abstract}
+
+\section*{Question and result}
+
+What is the multinomial tiling analogue of computation by Wang tiles?~\cite{QuestionSource}
+
+A binary addition circuit forces a unit count using only site equations of capacity $N$. Each neighboring color is then compared by a single unit-sum test. For fixed alphabet the number of auxiliary sites per cell grows only logarithmically in the multiplicity.
+
+\section{The model}
+The computation question in \cite[Section~7, item~5]{KP} asks for an analogue of using Wang tiles in a multinomial tiling. We use the general graph definition in that paper. A tile is specified by its support, a finite set of sites. At each site there are $N$ distinct copies. A lift of a tile takes one copy from each site in its support. The problem is to partition all copies by lifted tiles.
+
+\begin{theorem}
+For any finite Wang alphabet and any $N\ge1$, there is a finite local rule, periodic on the square lattice, for a graph with tile supports at uniform multiplicity $N$. Its projected solutions on a board with given allowed boundary states are in bijection with the admissible Wang tilings. On finite boards each has the same positive number of lifts. For fixed alphabet the number of sites and tile types per cell is $O(1+\log N)$.
+\end{theorem}
+
+\section{Unit sums from uniform capacities}
+Make a site for each equation of the form $\sum_{j\in J}x_j=N$ in nonnegative integers. The support of variable $x_j$ consists of all equations in which it occurs. Thus variables are tile counts. Join every pair of sites in any one support to obtain a graph with connected tiles. For any variable $z$ used in the system add a private equation $z+\bar z=N$ with one new complement variable used only there. Do this once on the original set of variables. Every old variable has another incidence, so these extra sites distinguish all supports. All counts at the added sites are uniquely determined.
+
+We want to impose $\sum_{j\in J}x_j=1$. One elementary method introduces $c$ and $N$ fresh inputs $u_i$. Require $u_i+c=N$ for all $i$, $\sum_i u_i=N$ and $c+\sum_{j\in J}x_j=N$. Then all $u_i$ are equal, forcing $u_i=1$ and $c=N-1$.
+
+Here is a smaller method. The pair of equations $z+w=N$, $a+b+w=N$ expresses $z=a+b$ with its unique complement when $a+b\le N$. For a repeated input use a fresh copy $a'$ forced by $a+v=N$, $a'+v=N$. Introduce a variable $u$, and write $N$ in binary. Start with $z=u$ for the leading one. For every following bit $b$ compute $z'=2z+bu$ by one doubling and, if needed, one addition. Use fresh copies for coincident inputs. At the end impose that the final variable alone equals $N$. Induction over prefixes gives the final value $Nu$. Thus $u=1$, and conversely the prefix values at one are all feasible. Use $u+c=N$ and the desired sum together with $c$. For $N=1$ the bit list after the leading one is empty. All auxiliary counts are forced and the size bound follows.
+
+\section{Compilation and lifting}
+Give each allowed state of a cell a variable. Require their sum to be one. For a directed neighbor pair $v,w$ and a color $d$, impose
+\[
+ \sum_{\substack{\text{states at }v\\\text{exposing }d}} x_{v,s}
+  +\sum_{\substack{\text{states at }w\\\text{omitting }d}} x_{w,s}=1,
+\]
+where each test uses the common edge. Since the two chosen states are unique, the two tests of whether they expose $d$ have equal truth values. Repeating for all colors is exactly the Wang matching constraint. Only horizontal and vertical neighbors are needed. Prescribed boundary conditions restrict the local state lists.
+
+The construction gives one count vector per admissible tiling. If $s$ is the number of sites and $x_j$ the resulting counts, the lift multiplicity is
+\[
+                     \frac{(N!)^s}{\prod_j x_j!}.
+\]
+Indeed, label all occurrences of each type, assign the incident labels to the copies at each site in arbitrary order, and forget occurrence labels. All auxiliary values of the capacity constructions are fixed. Each cell has exactly one state of count one and all other state counts zero, so the multiset of their complement counts is fixed too. This proves the uniformity and the theorem. Giving each state variable a chosen positive weight and all auxiliary variables weight one realizes weighted Wang tilings as well.
+
+On the entire lattice the same equations and local assignments work, since each site has only finitely many incident labels. The construction therefore transfers any computation specified by a Wang rule to this multinomial setting. The supports are general graph tiles and may depend on $N$. Indeed under a fixed incidence system superposing two count solutions adds their capacities. Without such dependence, a selection rule imposed on unscaled state counts at every capacity would already fail on doubling.
+
+\section{Checks}
+The Lean files \texttt{TileComputations} and \texttt{BinaryTile} check the unit-sum and unique-state arguments, comparison of colors, copy and addition equations, and the binary prefix calculation. The geometric placement of supports and the simultaneous lift count are given above.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{BinaryTile.add}, \texttt{BinaryTile.copy} and \texttt{BinaryTile.linear} check the capacity circuit. \texttt{TileComputations.deterministic} and \texttt{TileComputations.edgeCode} check unique state and edge compatibility. The support geometry and count of labeled lifts are in the text.\par}
+
+The accompanying \texttt{Kenyon172.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KP} R. Kenyon and C. Pohoata, \emph{The multinomial tiling model}, \href{https://arxiv.org/abs/2104.03205v1}{arXiv:2104.03205v1}, Sections~1--2 and~7.
+\bibitem{QuestionSource} Richard Kenyon, Cosmin Pohoata, \href{https://arxiv.org/pdf/2104.03205v1\#page=29}{The multinomial tiling model, \S{}7, item 5}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

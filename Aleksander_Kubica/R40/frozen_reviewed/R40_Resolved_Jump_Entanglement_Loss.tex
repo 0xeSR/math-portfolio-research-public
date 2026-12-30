@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Entanglement loss under fully resolved thermal quantum jumps}}
+\title{Entanglement loss under fully resolved thermal quantum jumps}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate an obstruction to passive quantum storage in a fully frequency-resolved thermal Markov model. For a finite $N$-spin Hamiltonian with simple spectrum, let $r_*$ bound the multiplicity of every nonzero ordered energy gap. If all bounded-frequency single-spin Pauli jumps have rates at least $\gamma_*$, and the local commutator norms obey a stated bound, every passive encoding and final recovery of a $K$-dimensional quantum register has entanglement fidelity at most $a+(1-a)e^{-\gamma_*NT}$, where $a=\min(1,r_*/K)$. This need not involve fast classical mixing: one resolved jump limits the Schmidt rank. A fresh Lean~4 verification checks the exact finite-coordinate Bloch inequality, transition-frequency moment and diagonal Gram calculations, jump hazard inequality, and Schmidt-rank fidelity and mixture arithmetic. The continuous-time open-system and spectral interpretations are supplied in the written proof.
+\end{abstract}
+\section{Model}
+The weak-coupling, frequency-resolved master equation has a standard mathematical definition \cite{Davies}. Whether its exact frequency resolution is physically appropriate for a large system with exponentially close frequencies is a different question. We isolate the negative statement in the longer thermal spin-memory analysis \cite{Earlier}; this note assumes the stated fully secular generator and makes no claim about the microscopic time needed to attain it.
+
+Let $H$ act on $N$ qubits and have a simple spectrum $E_i$ with orthonormal eigenvectors $|i\rangle$. Let
+\[
+ r_* = \max_{\omega\ne0}\#\{(j,i): E_j-E_i=\omega\}.
+\]
+If there are no nonzero gap channels, the hypotheses of the following result with positive hazard do not hold. For each of the three single-site Pauli observables $P\in\{X,Y,Z\}$ at each site, set
+\[
+ L_{P,\omega}=\sqrt{\gamma_P(\omega)}
+ \sum_{E_j-E_i=\omega}|j\rangle\langle j|P|i\rangle\langle i| .
+\]
+Here the rates are nonnegative, and each such term is used separately in the generator. We may include zero-frequency terms and a Hamiltonian part. Assume all these operators characterize a finite-dimensional Lindblad generator and that there are constants $J\ge0$, $W>0$, $\gamma_*>0$ with
+\[
+ \norm{[H,P]}\le J,\qquad W^2\ge3J^2,\qquad
+ \gamma_P(\omega)\ge\gamma_*\quad (0<|\omega|\le W).
+\]
+The rate lower bound permits detailed balance at any fixed finite temperature, for example positive Metropolis rates on the bounded frequency interval.
+
+\begin{theorem}\label{thm}
+For any $K$-dimensional logical register with $K\ge1$, any CPTP encoding into the spins, passive evolution for generator time $T\ge0$, and any final CPTP recovery from the spins alone, the entanglement fidelity for the maximally mixed logical input satisfies
+\[
+ F_e(T)\le a+(1-a)e^{-\gamma_*NT},\qquad a=\min\{1,r_*/K\}.
+\]
+No noiseless side register may bypass the storage channel.
+\end{theorem}
+\section{Finite spectral jump hazard}
+Fix an energy eigenvector $|i\rangle$ and a site. The unitary Pauli matrices give the exact nonzero transition weight
+\[
+ \sum_{P=X,Y,Z}\;\sum_{j\ne i}|\langle j|P|i\rangle|^2
+ =3-\sum_{P=X,Y,Z}|\langle i|P|i\rangle|^2\ge2.
+\]
+The last inequality is the Bloch-ball bound for the one-site reduced density operator. In coordinates, write any unit vector as $|0\rangle u+|1\rangle v$ for two vectors of the remaining spins. With $A=\norm u^2$, $B=\norm v^2$ and $A+B=1$, its Pauli expectations are $2\operatorname{Re}\langle u,v\rangle$, $2\operatorname{Im}\langle u,v\rangle$ (up to the harmless choice of sign for $Y$), and $A-B$. Complex Cauchy--Schwarz gives
+\[
+ 4|\langle u,v\rangle|^2+(A-B)^2\le4AB+(A-B)^2=1.
+\]
+The accompanying finite proof uses literal real and imaginary coordinate arrays rather than assuming this Bloch inequality.
+
+For a fixed $P$, the squared commutator norm on the vector $|i\rangle$ gives
+\[
+ \sum_j(E_j-E_i)^2|\langle j|P|i\rangle|^2
+ =\norm{[H,P]|i\rangle}^2\le J^2 .
+\]
+Consequently the total weight of the three Paulis on frequencies $|\omega|>W$ is at most $3J^2/W^2\le1$. At least one unit of nonzero transition weight per site lies in $0<|\omega|\le W$. The rate condition therefore yields at least $\gamma_*$ of total nonzero jump rate at that site.
+
+For a fixed $P,\omega$, the matrix of $L_{P,\omega}$ has at most one nonzero entry in each row and each column: for fixed source or target, the simple spectrum allows at most one matching energy. In particular $L_{P,\omega}^\dagger L_{P,\omega}$ is diagonal in the energy basis. Summing the diagonal lower bound over sites and frequencies gives the operator inequality
+\begin{equation}\label{eq:hazard}
+ A:=\sum_{P,\omega\ne0}L_{P,\omega}^\dagger L_{P,\omega}
+ \succeq \gamma_*N I .
+\end{equation}
+Each nonzero jump matrix has at most $r_*$ supported entries and hence rank at most $r_*$.
+\section{From jump hazard to an entanglement obstruction}
+\begin{lemma}[A rank-capped branch]
+A pure normalized bipartite state with Schmidt rank $r$ has squared overlap at most $\min(1,r/K)$ with any $K$-dimensional maximally entangled vector. Applying a local operator of rank at most $r$ to any input, followed by arbitrary local operations, gives a mixture of branches with this bound.
+\end{lemma}
+\begin{proof}
+Write a normalized Schmidt decomposition $\sum_{i=1}^r s_i|u_i\rangle|v_i\rangle$, with $\sum_i s_i^2=1$. Each product vector has absolute overlap at most $1/\sqrt K$ with the maximally entangled target. The triangle inequality followed by Cauchy--Schwarz gives the squared bound $(\sum_i s_i)^2/K\le r/K$. The unit bound is immediate. A local operator of rank $r$ limits the Schmidt rank of each output pure branch to $r$; further local Kraus operators cannot increase it. Convexity then proves the stated mixture property, in accordance with the standard Schmidt-number monotonicity \cite{TH}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Split the full generator into the gain maps of the nonzero-frequency jumps, $\mathcal J(X)=\sum_{P,\omega\ne0}L_{P,\omega}X L_{P,\omega}^\dagger$, and a remaining generator $\mathcal L_0$ that retains the Hamiltonian, all anti-commutator terms, and the zero-frequency gains. The semigroup generated by $\mathcal L_0$ is completely positive and trace nonincreasing. To see this explicitly, the drift consisting of the Hamiltonian and all anti-commutators has a one-Kraus propagator, and the time-ordered positive Dyson expansion inserts the zero-frequency gain maps. The omitted nonzero gain terms cause exactly the trace deficit
+\[
+ \frac{d}{dt}\Tr\rho_0(t)=-\Tr(A\rho_0(t))
+ \le-\gamma_*N\Tr\rho_0(t)
+\]
+for the positive residual state $\rho_0(t)$. This holds also with an arbitrary reference, extending all operators by identity. Integrating gives no-nonzero-jump branch mass $p_0(T)\le e^{-\gamma_*NT}$.
+
+The full completely positive Dyson expansion in $\mathcal J$ separates the no-nonzero-jump term from every trajectory term containing at least one $L_{P,\omega}$ with $\omega\ne0$. Each trajectory can be refined into pure Kraus branches, also refining the input encoding and final recovery. A branch in the latter class contains the rank-at-most-$r_*$ jump on the stored spins, so its normalized squared overlap with the logical maximally entangled state is at most $a$ by the lemma. No reference operation or side register changes that conclusion. The Dyson expansion and the Kraus refinement sum to a trace-one recovered state. The first class has squared overlap at most one, and hence
+\[
+ F_e(T)\le p_0(T)+(1-p_0(T))a\le a+(1-a)e^{-\gamma_*NT}.
+\]
+\end{proof}
+\section{Scope of the certificate}
+The fresh Std-only Lean~4.33.0 source \texttt{ResolvedJumpLoss.lean} uses the standalone finite-sum/matrix definitions in \texttt{JointAngular.lean}. It verifies the actual arbitrary-size complex-coordinate Cauchy--Schwarz and Bloch-ball inequality, exact frequency-moment identity, diagonal resolved column Gram identity, finite high-frequency tail/low-frequency rate sum and all-site hazard, finite Schmidt-coefficient overlap bound, and final no-jump mixture inequality. Both source modules passed strict compilation and independent \texttt{leanchecker} replay. The spectral theorem, Pauli action in actual complex Hilbert space, operator rank interpretation, Lindblad Dyson expansion, and continuous exponential integration are written standard interfaces rather than named Lean-library instances.
+
+For distinct ordered nonzero gaps ($r_*=1$), this yields $F_e(T)\le1/K+(1-1/K)e^{-\gamma_*NT}$. It neither bounds classical mixing nor predicts a laboratory lifetime. Exact degeneracies, partial frequency resolution, a different bath model, a noiseless bypass, and active correction require separate analysis. The positive smooth-filter memory theorem and the generic perturbation construction in the longer manuscript are not asserted here. Historical priority of the stated model-specific bound is not established.
+
+\begin{thebibliography}{9}
+\bibitem{Davies} E. B. Davies, Markovian master equations, \emph{Communications in Mathematical Physics} 39, 91--110 (1974).
+\bibitem{TH} B. M. Terhal and P. Horodecki, Schmidt number for density matrices, \emph{Physical Review A} 61, 040301(R) (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
+\bibitem{Earlier} S. S. Rangineeni, \emph{Thermal spin memories without thermal initialization of the code}, private research manuscript (December 15, 2026), Theorem 5.
+\end{thebibliography}
+\paragraph{AI disclosure.} AI was used in the development, verification and preparation of this manuscript.
+\end{document}

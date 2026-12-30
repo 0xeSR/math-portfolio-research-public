@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\textbf{A Cubic Worst-Case Family for CompFastLexMin}}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kyng, Rao, Sachdeva and Spielman introduced a recursive fast lex-minimization procedure whose observed efficiency exceeded its known worst-case analysis. We construct a family of dense partially labeled graphs on which the printed CompFastLexMin algorithm performs $\Omega(Nm)$ arithmetic/adjacency-scan work for every legal random choice and tie-breaking rule. Here $N$ and $m$ are the original vertex and edge counts, so the source's $O(N(m+N\log N))$ upper bound is of the correct asymptotic order on this family. The source path semantics, steepest-pressure geometry, recursive control, stale-edge ordering and finite incidence count have been checked in Lean; the source's prescribed shortest-path scan is used as the implementation premise.
+\end{abstract}
+
+\section{The specific algorithm question}
+The fast algorithm in Section 4.4 of Kyng, Rao, Sachdeva and Spielman \cite{source} was observed to perform extremely well in practice, but the authors report that their analysis does not improve the order $O(N(m+N\log N))$. The recursive design uses a high-pressure induced subgraph to avoid repeatedly solving the problem globally when possible. We examine the actual printed Algorithms 11 and 12 and their source subroutines, not the complexity of every possible lex-minimization algorithm.
+
+The source Section 2 permits paths whose vertex sequences are not necessarily distinct. A fixable terminal path has labelled endpoints and unlabelled interior vertices, and its oriented gradient is its endpoint voltage drop divided by its total length. The pressure at a vertex is the maximum gradient of terminal paths through that vertex. The high-pressure graph is induced by the vertices of pressure strictly greater than a selected threshold. The source appropriately ignores terminal-terminal edges. The printed algorithm samples an edge and a vertex, computes the largest of the sampled vertex pressures, and either fixes a steepest path if the higher-pressure graph has no edge, or recurses on its components. After fixing paths in recursive calls, it recomputes the high-pressure restriction above the call's threshold.
+
+\begin{theorem}\label{thm:main}
+There is a family of well-posed partially labeled graphs with $N=6r$ and $m=\Theta(r^2)$ for every integer $r\ge1$, on which the printed CompFastLexMin procedure, with the source's full modified-Dijkstra scans, requires $\Omega(r^3)=\Omega(Nm)$ work for every legal choice of sample and tie. All edge lengths are one. The labels are real numbers with increasing dynamic range.
+\end{theorem}
+
+\section{Steepest paths on the family}
+Take $2r$ free center vertices forming a clique. Center $i$, $0\le i<2r$, has two pendant terminal leaves with labels $+10^i$ and $-10^i$. Every edge has unit length. There are four $r$ terminal leaves in total and
+$m=\binom{2r}{2}+4r$. At a stage where the $k$ smallest-index centers remain free, all other centers have been fixed at zero and their pendant edges have been deleted as terminal-terminal edges. Complete the current labeling hypothetically by setting every free center to zero.
+
+Let $p=k-1$ and $M=10^p$. For every oriented active edge, the drop in this hypothetical complete labeling is at most $M$. Equality occurs only on the oriented edge from the positive $p$-leaf to its center, and from that center to the negative $p$-leaf. Consequently every positive-length terminal path has gradient at most $M$, by summing edge drops. Equality requires exactly those two edges in succession, so the unique maximally steep path fixes center $p$ at zero.
+
+Moreover, every active edge has a free center endpoint $x$. If $x=p$, the just-described path has pressure $M$ at $x$. Otherwise the four-edge walk from the positive $p$-leaf to $p$, then to $x$, back to $p$, and finally to the negative $p$-leaf has gradient $M/2$. Its repeated interior vertex is allowed by the source definition of a path. Thus regardless of the extra sampled vertex, every top-level threshold $a$ satisfies
+\[
+ M/2\le a\le M.
+\]
+
+\section{Recursive control and the stale-edge ordering}
+If $a<M$, every vertex of the unique maximally steep path survives the high-pressure restriction. In fact any terminal walk of gradient exceeding $a$ must pass through $p$, since all edges of the active graph not involving its two extreme pendant drops have drop at most $M/10$. All vertices of such a witness walk have pressure exceeding $a$; hence they lie in the same relevant high component as $p$. Any recursive sample in a nonempty high component has pressure strictly above the preceding threshold, because its witnessing path lies wholly in that induced component. Both the path of gradient $M$ and its endpoints persist until the first actual fixing operation. The first fixing operation must therefore fix the unique path of gradient $M$, assigning just center $p$ the label zero.
+
+After that assignment and deletion of terminal-terminal edges, all remaining active edge drops are at most $M/10$. No remaining terminal path can exceed the original recursive threshold $a\ge M/2$. No second free center is fixed in that recursive call. Its high-pressure components therefore exhaust, and the threshold-zero top-level computation continues with $k-1$ free centers. If the original sampled threshold was already $M$, the direct fixing branch fixes the same center. Induction applies throughout.
+
+For completeness, the literal ordering of Algorithm 12 may recompute pressure immediately after assigning $p$, before deleting its newly terminal-terminal pendant edges. Consider a terminal walk through a still-free center $x\ne p$ in the stale graph. If its endpoints are the two maximal leaves, its length is at least four, and its drop is at most $2M$; therefore its gradient is at most $M/2$. If exactly one endpoint is a maximal leaf, the walk must have at least three unit steps and its drop is at most $1.1M$, again giving gradient at most $M/2$. If neither endpoint is a maximal leaf, its drop is at most $0.2M$, so every positive-length walk gives gradient below $M/2$. Earlier deleted leaves are isolated. Consequently no still-free center survives the original strict threshold in either ordering. This exact stale-edge case is separately kernel checked.
+
+\section{Work lower bound}
+In each of the first $r$ top-level stages, the first $r$ small-index centers are still free. Every one of their $r^2$ edges to the other $r$ centers remains active, even when the latter centers have already been labeled. The source's CompHighPressGraph procedure invokes the specified modified Dijkstra passes, which scan these active incidences in the top-level graph. Thus each of these stages requires at least $r^2$ incidence scans, regardless of the additional work in its recursive calls. Summation gives at least $r^3$ operations. With $N=6r$ and $m=\Theta(r^2)$, this is $\Omega(Nm)$.
+
+This proves Theorem~\ref{thm:main}. Since $m$ dominates $N\log N$ on this family, the asymptotic lower matches the source's stated upper order for the printed algorithm. It does not prohibit a different dynamic shortest-path data structure, a faster algorithm for computing lex-minimizers, or an improved bound under additional label-dynamic-range requirements.
+
+\section{Prior literature and verification}
+The original paper presents the upper analysis and experimental improvement, without identifying this worst-case family. A later analysis of $\ell_p$-based graph learning \cite{later} discusses the unfavorable earlier complexity guarantee. Targeted searches did not find an exact prior analysis of the above CompFastLexMin family or an equivalent lower. This is a provisional source-specific priority claim.
+
+Seven Lean modules verify the finite vertex and active-edge model, arbitrary terminal walks, positive-drop and maximum-gradient bounds, high-pressure component structure, recursive first-fix and stage control, stale-edge pressure bound, and the incidence work count. The final endpoint uses the source's published modified-Dijkstra full-scan and recursive subroutine specification; it is not compiled heap code. The six recovered predecessor modules and the newly reconstructed trace module all passed a clean direct replay on the pinned toolchain with standard axioms only. Key endpoints include
+\begin{quote}\small\ttfamily
+sampled\_threshold, high\_single\_component,\\
+recursive\_threshold\_increases, firstFix\_is\_peak,\\
+peak\_path\_shape, stale\_free\_pressure, stale\_no\_free\_high,\\
+actual\_first\_half\_lower, source\_trace\_cubic.
+\end{quote}
+The proof is deterministic over legal samples and ties. The reconstructed final trace explicitly records the selected terminal walk, recursive first-fix relation, and the actual list of scanned directed incidences. The deletion rule removes exactly the active vertices on the selected walk. The peak-walk identity forces the unique removed center, and the active-cutoff identity yields the stage decrement; the scan-list coverage yields the cost rather than assuming a numerical charge. Both the intended and stale-edge termination checks remain kernel verified.
+
+\section*{Reproducible source identification}
+Recovered six-module predecessor archive SHA-256:\par
+\noindent{\small\ttfamily 926723ed3cb4d4a30579aeb2a3fb35c3423752ef2dab61916fc47f95cfce2e18}\par
+Recovery note: the later original workspace package was lost. The six predecessor source files and earlier manuscript are recovered byte-for-byte from the historical archive; the seventh trace file and this manuscript revision are reconstructed, not a byte-identical recovery of that later package. The new replay logs and source hashes accompany this version. Internal draft for independent mathematical and literature review.
+\begin{samepage}
+\noindent\textbf{AI assistance.} I directed the research project and relied heavily on OpenAI's AI systems for mathematical exploration and drafting, Lean formalization, verification and literature checks. Independent review remains necessary.\par
+\end{samepage}
+\begin{thebibliography}{9}
+\bibitem{source} R. Kyng, A. Rao, S. Sachdeva and D. A. Spielman. Algorithms for Lipschitz Learning on Graphs. Proceedings of COLT, 2015. \href{https://arxiv.org/pdf/1505.00290#page=8}{Section 4.4}; \href{https://arxiv.org/pdf/1505.00290#page=21}{Algorithms 11--12}.
+\bibitem{later} Analysis and algorithms for $\ell_p$-based semi-supervised learning on graphs. 2022. \href{https://www.sciencedirect.com/science/article/abs/pii/S1063520322000045}{Article}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Monomer-Dimer Counts and Interpolation on Cubic-Lattice Regions},
+pdfsubject={Kenyon research questions, no. 156}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Monomer-Dimer Counts and\\Interpolation on Cubic-Lattice Regions}\\[0.4em]
+\large Kenyon research questions, no. 156}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A finite transfer with singleton and pair placements computes all monomer--dimer counts by monomer number. Odd induced paths of different lengths recover the matching polynomial of a cubic bipartite graph from unweighted spatial counts.
+
+\end{abstract}
+
+\section*{Question and result}
+
+How can one count configurations mixing monomers and dimers on a lattice?~\cite{QuestionSource}
+
+A rank-one term of the local path matrix accounts for independent endpoint choices. Its correction forces a matched pair. Factoring the unmatched vertex contributions then produces an ordinary polynomial at distinct rational evaluation points.
+
+Order the sites by successive parallel slices. Use monomers and adjacent pairs in the transfer below. The exact procedure and the complexity results for related models are separated so that each choice of allowed tiles is explicit.
+\section{A finite weighted transfer}
+Give the $n$ sites any linear ordering and list all allowed placements $t$ of weight $w_t$, with $B$ the maximum difference between the last and first site of any placement. An empty list can be handled directly. Give each site residual demand one. For a remaining list $L$ and demands $d$ let $Z(L,d)$ be the sum of the products of weights over subsets meeting every demand exactly. Thus
+\[
+       Z(L\cup\{t\},d)=Z(L,d)+w_t Z(L,d-\mathbf1_t),\qquad t\notin L .
+\]
+Negative demands give zero. With no placements left the value is one precisely for zero demands, and otherwise zero. These identities follow by the presence or absence of $t$.
+
+Group placements by their first site and process the groups in order. At a site already covered, skip the group. Otherwise choose one placement of that group avoiding covered sites, multiply by its weight, and mark its sites covered. Forget the current site and combine identical masks by addition. Induction on the groups proves that all extensions are counted once. There are at most $2^B$ masks before a group, since no earlier placement can reach beyond the next $B$ sites. With $m$ placements this costs $O(2^B(n+m))$ arithmetic and mask operations, with $B+1$ bits per mask. Weights may be indeterminates. In particular, singleton weight $u$ and dimer weight one give the complete monomer-count generating function. For a box swept by slices of size $A$, one may take $B=A$ for dominoes in the usual lexicographic order with the sweep axis slowest, and $B\le 2A$ for connected trimers.
+\section{Scope and results}
+The three counting questions in \cite[p.~116]{K} concern dimers in space, trimers, and mixtures of monomers and dimers. We use finite regions, with every allowed placement contained in the region. The sites of a cubic-lattice region are a finite subset of $\mathbb Z^3$, with all unit coordinate edges between them. A trimer here covers a connected set of three sites. It is bent when the two steps meet at a right angle. Rotations are allowed. The finite transfer below also treats other prescribed shapes.
+
+The hardness of counting three-dimensional domino tilings is classical. Pak and Yang give a stronger theorem for contractible regions \cite[Theorems~1.3--1.4]{PY}. For monomer--dimer systems see Jerrum \cite{J}. We give a joint construction to expose the relation between the three counts.
+\section{Equal odd lengths with room for leaves}
+Start with a simple cubic bipartite graph $G$. Counting its perfect matchings is $\#\mathrm P$-complete \cite[Theorem~2.1]{PY}. Number the vertices with distinct nonnegative integers $i$ in consecutive order. Give each a color $\epsilon_i\in\{0,1\}$ and put it at $(10i+\epsilon_i,0,0)$. Denote this first coordinate by $x_i$. Assign its three incident edges distinct offsets $-3,0,3$. Write $a=x_i+l$ and $b=x_j+r$ for the assigned port coordinates of an edge $ij$.
+
+Number edges $e$ starting at one. For each edge choose $z_e=10e$. Choose a common odd integer $L$ large enough that
+\[
+       h_e=\frac{L-|l|-|r|-|a-b|-2z_e}{2}\ge20
+\]
+for every edge. The numerator is even since the endpoint colors differ. We can take $L$ linear in the size of the graph. Join the following points in order by straight coordinate segments, dropping repeated points:
+\[
+\begin{aligned}
+ &(x_i,0,0),\ (a,0,0),\ (a,10,0),\ (a,10,z_e),\ (a,h_e,z_e),\\
+ &(b,h_e,z_e),\ (b,10,z_e),\ (b,10,0),\ (b,0,0),\ (x_j,0,0).
+\end{aligned}
+\]
+The routes have length $L$. The initial horizontal arms at distinct vertices are disjoint. All port coordinates are distinct. The vertical lifts occur at second coordinate 10, and each horizontal connection across ports is at a different height and second coordinate at least 20. These facts show that the routes meet only at their designated endpoints. In particular a horizontal segment from one edge cannot meet a lift from another. At a degree-three vertex all three arms lie in one coordinate plane.
+
+Dilate by five and insert every unit lattice site along the segments. The new graph $G_\ell$ is an induced subdivision with common odd edge length $\ell=5L$. Indeed, disjoint closed coordinate segments with integral endpoints before scaling have lattice distance at least one, hence at least five after scaling. At a bend or a common endpoint, distance between sites on different arms is the sum of their distances to the vertex. Consequently the induced graph contains no unintended edge. Moreover, the sites of the subdivision within distance two of each site $p$ lie in a single coordinate plane through $p$. At most one bend or branch is within distance two. All arms there are coplanar, and any segment not incident there and not containing $p$ is too far away. This accounts also for sites along long straight segments.
+\section{Recovering every matching coefficient}
+Return to $G_\ell$ without the leaves. Let $D_j$ count all matchings on a path of $j$ sites, with $D_0=D_1=1$ and $D_{j+2}=D_{j+1}+D_j$. Write
+\[
+        a=D_{\ell-1},\quad b=D_{\ell-2},\quad c=D_{\ell-3}.
+\]
+The local numbers when neither, just one, or both endpoints are covered from this path are $a,b,c$. The recurrence gives $ac-b^2=1$ for odd $\ell\ge3$, since the determinant changes sign at each step and is one for $\ell=3$. Hence the local matrix factors additively as
+\[
+ \begin{pmatrix}a&b\\b&c\end{pmatrix}
+ =a\left[
+       \binom{1}{b/a}\begin{pmatrix}1&b/a\end{pmatrix}
+       +\frac1{a^2}\begin{pmatrix}0&0\\0&1\end{pmatrix}
+     \right].
+\]
+On expanding the product, edges using the second term must form a matching $M$ of $G$, because they use both endpoints. All remaining endpoint bits are independent between vertices, subject only to the local at-most-one restriction. The factor at an unmatched vertex is $1+3b/a$, by cubic degree, even if some of its neighbors belong to $M$. At a matched vertex it is one. For $v=|V(G)|$, $e=|E(G)|$ and $m_k$ the number of $k$-edge matchings, the full monomer--dimer count is therefore
+\[
+ Z(G_\ell)=a^{e-v}(a+3b)^v\sum_{k=0}^{v/2}m_k(a+3b)^{-2k}.
+\]
+Choose $v/2+1$ consecutive admissible odd values of $L$. The numbers $a+3b$ increase strictly. Polynomial interpolation recovers the entire coefficient list and in particular $m_{v/2}$. All lengths are linear, the graphs have polynomial size, and the integers in the formula have polynomial bit length. Exact interpolation also takes polynomial time, for example by the explicit Lagrange formula after clearing denominators. This proves the remaining assertion.
+
+
+\section{An executable specification in Lean}
+
+The accompanying solver starts with a list of sites. It removes
+duplicate sites, generates sublists of each allowed size, retains
+the sets passing the shape predicate and removes duplicate
+placements. A subset of the sites of a prescribed size occurs
+in this enumeration by filtering the original site order to
+that subset. Every listed placement has the required support
+and size.
+
+The recursive function \texttt{ExactPlacements.run} consumes
+one placement in either branch, skipping the inclusion branch
+if a site of the placement has no residual demand. The empty
+list contributes only when all residual demands vanish. In
+the included branch the weight multiplies the answer on the
+reduced demand vector. Induction on the list proves equality
+to the independent specification by subsets of the placement
+set. At unit demand a subset contributes exactly when each
+site belongs to a unique selected placement. This argument
+works over any commutative semiring.
+
+For the cubic lattice the site type is a triple of integers.
+The predicate asks for a site of the tile at lattice distance
+one from all its other sites. At sizes one, two and three this
+is exactly the connectedness test, since a connected three-site
+graph has a vertex incident to both other sites.
+Using the polynomial variable $X$ on each singleton and one
+on every pair gives the generating polynomial in the number of
+monomers. Taking its $j$th coefficient counts precisely the
+configurations with $j$ singleton tiles.
+
+For example, a file in the built project containing
+\begin{verbatim}
+import CubicExact
+open CubicExact
+#eval tally (box 2 2 2) [1,2]
+\end{verbatim}
+returns $108$ for the $2\times2\times2$ box. The proof module
+\texttt{SmallPlacements} checks this value independently by
+kernel reduction. The executable recursion is a reference
+implementation. The separate Python program merges equal
+frontier masks for larger calculations.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ExactPlacements.generated} and \texttt{ExactPlacements.partition} verify placement generation, termination by structural recursion and equality of the computed weighted sum with the sum over exact covers. \texttt{CubicExact.spec} characterizes the configurations directly on integer triples. \texttt{CubicExact.mixed} and \texttt{CubicExact.coefficient} verify the total and every coefficient by monomer number. \texttt{SmallPlacements.monomerCube} checks the cube total directly. The interpolation and complexity argument is separate.\par}
+
+The accompanying \texttt{Kenyon156.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, \emph{Pavages al\'eatoires par dim\`eres}, Journ\'ees X-UPS (2001), 101--116, \href{https://doi.org/10.5802/xups.2001-03}{doi:10.5802/xups.2001-03}.
+\bibitem{J} M.~Jerrum, \emph{Two-dimensional monomer-dimer systems are computationally intractable}, \href{https://doi.org/10.1007/BF01010403}{doi:10.1007/BF01010403}.
+\bibitem{PY} I.~Pak and J.~Yang, \emph{The complexity of generalized domino tilings}, \href{https://mathcs.bethel.edu/yang/papers/domino.pdf}{Theorems~1.3, 1.4 and 2.1}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf\#page=17}{Pavages aléatoires par dimères, \S{}8, printed p. 116, third counting question}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

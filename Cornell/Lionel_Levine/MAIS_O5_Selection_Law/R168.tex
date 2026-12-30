@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Selection laws for weight-decayed group-multiplication networks}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\relu}{\operatorname{ReLU}}
+\title{Selection laws for weight-decayed group-multiplication networks}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the representation-selection observable of MAIS-O5 for the prescribed finite-group multiplication architecture, fixed width, Gaussian initialization, exact cross-entropy, and positive Euclidean weight decay. As an application of the nonoscillation theorem of Silveti-Falls, we prove existence of the limiting law at every positive detection threshold, including exceptional thresholds, for both quadratic and rectifier activations and every measurable assignment of complete Clarke trajectories in the rectifier case. For each fixed nontrivial group and positive width, we prove that this law gives positive mass both to the empty key set and to its complement at every sufficiently small positive threshold, for every positive decay and initialization scale. The rectifier argument includes the critical decay value. We also give an explicit nonabelian regime with deterministic empty selection at every time: width one on the alternating group $A_{1,000,000}$, with decay and initialization scale one and threshold $10^{-4}$. The latter conclusion follows from a rank-one character bound and an elementary abelian subgroup. The results decide the qualitative small-threshold selection question and compute a particular nonabelian law; they do not compute every atom of the law for all parameter choices.
+\end{abstract}
+
+\section{Model, observable, and statements}
+Let $G$ be a finite group with identity $e$ and order $q$. For $m\ge1$, parameters are
+$\theta=(u_i,v_i,w_i)_{i=1}^m\in((\R^G)^3)^m$ with the Euclidean parameter norm. For either $\sigma(x)=x^2$ or $\sigma(x)=\relu(x)=\max(x,0)$, define
+\[
+ f_\theta(a,b,c)=\sum_{i=1}^m\sigma(u_i(a)+v_i(b))w_i(c).
+\]
+Write $F(\theta)_{a,b,c}=f_\theta(a,b,c)-q^{-1}\sum_{d\in G}f_\theta(a,b,d)$ for the centered logits. All function-space inner products below are normalized by the uniform probability measure on their domains; the parameter norm is not renormalized. The loss is $L(\theta)=J(F(\theta))+\lambda\norm{\theta}^2$, where
+\[
+ J(F)=\frac1{q^2}\sum_{a,b\in G}\left(\log\sum_{c\in G}e^{F_{a,b,c}}-F_{a,b,ab}\right).
+\]
+Centering does not change this loss. We take $\lambda,\tau>0$ and independent initial coordinates with law $N(0,\tau^2)$. For the quadratic activation we use gradient flow. For the rectifier we use locally absolutely continuous paths satisfying $\dot\theta\in-\partial^C L(\theta)$ almost everywhere, for every measurable assignment of complete trajectories to the initial parameters, as in the convention of MAIS-A5~\cite{mais}.
+
+For a nontrivial unitary irreducible representation $\rho$ of dimension $d_\rho$, put $\psi_\rho(a,b,c)=\chi_\rho(abc^{-1})$. With our normalization these functions are orthonormal by character orthogonality. The conjugation classes $[\rho]=\{\rho,\bar\rho\}$ have at most two elements; a self-conjugate representation is counted once. For $F\ne0$ set
+\[
+ b_{[\rho]}(\theta)^2=\sum_{\rho'\in[\rho]}
+ \frac{|\ip{F(\theta)}{\psi_{\rho'}}|^2}{\norm{F(\theta)}^2};
+\]
+set these weights to zero when $F=0$. The key set and law are
+\[
+ K_\varepsilon(\theta)=\{[\rho]: b_{[\rho]}(\theta)\ge\varepsilon\},
+ \qquad \mu_t=\operatorname{Law}(K_\varepsilon(\theta(t))).
+\]
+This is the observable in MAIS-O5 and the precise selection-law problem in MAIS-A5, Problem 5.1~\cite{mais}. The results below use the exact loss and trajectory convention, not a Taylor-surrogate training dynamics. Thresholds in the agenda lie in $(0,1)$; the existence argument in fact works for all $\varepsilon>0$.
+
+\begin{theorem}[Selection law]\label{thm:main}
+For each finite group $G$, positive integer width $m$, activation as above, and $\lambda,\tau>0$:
+\begin{enumerate}
+\item The limit $\mu_\infty=\lim_{t\to\infty}\mu_t$ exists for every $\varepsilon>0$.
+\item If $q>1$, there exists $\varepsilon_0>0$ (depending on the fixed data) such that, for every $0<\varepsilon<\varepsilon_0$,
+\[
+ 0<\mu_\infty(\{\varnothing\})<1.
+\]
+This holds for every measurable choice of complete Clarke trajectories when $\sigma=\relu$. If $G$ is trivial, $K_\varepsilon$ is empty identically.
+\item For $G=A_{1,000,000}$, $m=1$, $\lambda=\tau=1$, and $\varepsilon=10^{-4}$, the law is the point mass at $\varnothing$ at every time, for both activations.
+\end{enumerate}
+\end{theorem}
+The first assertion uses the cited nonsmooth nonoscillation theorem~\cite[Theorem~1.1]{sf}. Our proof of the second assertion is a positive-probability angular or scattering argument; the third is independent of the training rule once the architecture has width one. If the zero-width convention is allowed, the empty network also has identically empty keys.
+
+\section{Existence from nonoscillation}
+Define $C(a,b,c)=q\mathbf{1}_{\{c=ab\}}-1$ and $A(\theta)=\ip{C}{F(\theta)}$. Since $F$ is real and centered, $A$ is real. At the origin of the centered-logit space,
+\[
+ J(0)=\log q,\quad \nabla J(0)=-C,\quad
+ J(F)\ge \log q-\ip{C}{F}.
+\tag{1}\label{eq:tangent}
+\]
+The last inequality follows from convexity. The tame chain rule for locally Lipschitz definable functions along Clarke trajectories supplies the energy identity $dL/dt=-\norm{\dot\theta}^2$ almost everywhere in the rectifier case (the smooth version is immediate). Since $J\ge0$ and $\lambda>0$, every trajectory satisfies
+\[
+ \norm{\theta(t)}^2\le L(\theta(0))/\lambda.
+\tag{2}\label{eq:coercive}
+\]
+
+We use the following cited theorem, not a new nonoscillation theorem: for a locally Lipschitz definable objective in a polynomially bounded o-minimal structure, each locally absolutely continuous negative Clarke subgradient trajectory has a visit set to any definable subset of the domain that is a finite union of intervals and points; see Silveti-Falls~\cite[Theorem~1.1]{sf}. In particular membership in any fixed definable set is eventually constant. This theorem covers nonunique trajectories.
+
+Choose an open bounded parameter box containing a given complete trajectory in its interior, using \eqref{eq:coercive}. Both activations are semialgebraic. On the closure of the box the logits are bounded, so the exponential and logarithm functions needed in $J$ are restrictions of analytic functions on neighborhoods of the relevant compact sets. Consequently the restricted loss is locally Lipschitz and definable in the polynomially bounded globally subanalytic structure $\R_{\mathrm{an}}$. The set $\{\theta:b_{[\rho]}(\theta)\ge\varepsilon\}$ is semialgebraic: at nonzero $F$ it is given by cross-multiplied squared polynomial expressions in the pieces of $F$, and at $F=0$ the convention separately specifies membership. Nonoscillation implies eventual constancy for each representation class on the trajectory. There are finitely many classes, so $K_\varepsilon(\theta(t))$ itself is eventually constant. For any particular subset $S$, the indicator of $K_\varepsilon(\theta(t))=S$ converges pointwise and is bounded by one. Measurability follows from the trajectory convention and the key observable. Dominated convergence gives convergence of each atom, hence of the finite law. This proves part~(1) of Theorem~\ref{thm:main} without any assumption that a spectral weight avoids the threshold.
+
+\section{Positive task correlation forces a key}
+By the regular character identity,
+\[
+ C(a,b,c)=\sum_{\rho\ne1}d_\rho\chi_\rho(abc^{-1}).
+\]
+Cauchy--Schwarz on the orthogonal character directions gives
+\[
+ |A(\theta)|\le \norm{C}\,\norm{F(\theta)}
+ \left(\sum_{[\rho]}b_{[\rho]}(\theta)^2\right)^{1/2}.
+\tag{3}\label{eq:correlation}
+\]
+Assume now $q>1$. On the compact unit parameter sphere, $F$ is continuous and has bounded norm. Therefore a lower bound $A(u)\ge a_0>0$ on unit directions $u$ forces at least one key whenever the threshold is sufficiently small, uniformly over those directions. Explicitly, if $M=\max_{\norm u=1}\norm{F(u)}$ and $k$ is the number of nontrivial conjugation classes, some $b_{[\rho]}(u)\ge a_0/(\norm C\,M\sqrt{k})$.
+
+There is a positive-correlation one-neuron direction for either activation. Let $w(c)=\mathbf{1}_{\{c=e\}}-1/q$; it is centered. For the rectifier take $u(e)=v(e)=1$ and all other lookup values $-2$. Then $\relu(u(a)+v(b))=2\mathbf{1}_{\{a=e,b=e\}}$, and the resulting correlation is positive because $w(e)=1-1/q>0$. For the quadratic activation take $u(a)=\mathbf{1}_{\{a=e\}}$ and $v(b)=\mathbf{1}_{\{b=e\}}$. Their squared sum consists of two one-input terms and twice the single-pair indicator. The one-input terms have zero task correlation because the correct product, averaged over the other input, is uniform. The remaining term is positive by the same calculation. The unused neurons can be zero. After normalizing the parameter direction, positive correlation remains.
+
+\section{Rectifier selection at every positive weight decay}
+The logits and $A$ are positively homogeneous of degree two. Put
+\[
+ A_*:=\max_{\norm u=1}A(u)>0,\qquad a(u):=A(u).
+\]
+One open Gaussian-positive event always yields no keys: take all input lookup coordinates strictly negative. Every preactivation is strictly negative, so the logits and their loss gradient vanish locally, and the path is exactly radial weight decay. It stays in the same region at every finite time, independently of the Clarke selection.
+
+We now exhibit an open Gaussian-positive event whose key set is nonempty at every time for sufficiently small fixed threshold.
+
+\subsection{Decay smaller than \texorpdfstring{$A_*$}{A*}}
+Suppose $\lambda<A_*$. Choose a unit direction $u$ with $a(u)>\lambda$. Taylor expansion of $J$ at zero, with $F(ru)=r^2F(u)$, yields
+\[
+ L(ru)=\log q+r^2(\lambda-a(u))+O(r^4).
+\]
+For some $\gamma>0$ and a nonempty open ball of initial parameters, $L(\theta(0))\le\log q-\gamma$. By energy descent and \eqref{eq:tangent}, the radius $r(t)=\norm{\theta(t)}$ is nonzero and
+\[
+ r(t)^2a(u(t))\ge\gamma,
+ \qquad u(t)=\theta(t)/r(t).
+\]
+Equation~\eqref{eq:coercive} bounds $r(t)^2$ uniformly over this ball. Hence $a(u(t))$ stays uniformly positive. Equation~\eqref{eq:correlation} implies a uniform nonempty-key conclusion, since the normalized weights are invariant under positive radial scaling.
+
+\subsection{Decay at least \texorpdfstring{$A_*$}{A*}, including equality}
+The same conclusion in this regime requires control of the angular motion, rather than a negative loss gap. In a sufficiently small parameter ball write
+\[
+ L(\theta)=\log q+\lambda r^2-A(\theta)+E(\theta),
+ \qquad \norm{e_0}\le C_0r^3\quad(e_0\in\partial^C E(\theta)),
+\tag{4}\label{eq:remainder}
+\]
+where $r=\norm\theta$. Indeed the cross-entropy remainder gradient in logit coordinates is $O(\norm F)$; $F=O(r^2)$ and each rectifier-region logit Jacobian is $O(r)$. The same bound holds for the closed convex hull of limiting gradients. This yields \eqref{eq:remainder} uniformly, including gate boundaries.
+
+For a nonzero trajectory put $\theta=ru$, $s=r^2$, and $P_u=I-uu^\top$. The Clarke sum rule and homogeneity give, for almost every time, a subgradient $\xi\in\partial^C A(u)$ and a remainder $e_0$ as in \eqref{eq:remainder} such that
+\[
+ \dot\theta=-2\lambda\theta+r\xi-e_0,
+ \qquad \dot u=P_u(\xi-e_0/r).
+\]
+The tame chain rule along the normalized direction, followed by completing the square, gives
+\begin{align}
+ \frac{d}{dt}a(u)&=\ip{\xi}{\dot u}
+ \ge\norm{P_u\xi}^2-C_0r^2\norm{P_u\xi}
+ \ge-C_1s^2, & C_1=C_0^2/4.\tag{5}\label{eq:angular}
+\end{align}
+Each choice of Clarke gradient satisfies this inequality.
+
+Euler's homogeneous identity, first at differentiability points and then on the convex hull of limiting gradients, gives
+\[
+ \ip{\theta}{v}=2\lambda s+
+ 2\ip{\nabla J(sF(u))}{sF(u)}
+ \qquad(v\in\partial^C L(\theta)).
+\]
+Using the fundamental theorem of calculus on the smooth logit loss yields the exact radial equation
+\[
+ s'=-4s(\lambda-a(u))-4s^2B(s,u),\qquad
+ B(s,u)=\int_0^1 D^2J(tsF(u))[F(u),F(u)]\,dt.
+\tag{6}\label{eq:radial}
+\]
+Convexity implies $B\ge0$. Moreover, for a centered logit direction $z=(z_c)_c$, the per-input softmax Hessian has quadratic form
+\[
+ \sum_c p_c(z_c-\mu)^2
+ \ge p_{\min}\sum_c(z_c-\mu)^2
+ \ge p_{\min}\sum_c z_c^2,\qquad \mu=\sum_c p_cz_c.
+\]
+The second inequality uses $\sum_c z_c=0$. On a bounded small-logit box $p_{\min}$ has a positive uniform lower bound. When $a(u)\ge A_*/2$, \eqref{eq:correlation} or direct Cauchy--Schwarz gives $\norm{F(u)}\ge A_*/(2\norm C)$. Thus $B(s,u)\ge b_0>0$ uniformly in this region of the small parameter ball.
+
+Since $\lambda\ge A_*$, \eqref{eq:radial} implies that $s$ is nonincreasing. A trajectory starting at nonzero sufficiently small radius cannot reach the origin in finite time, since the local Clarke speed is bounded by a constant times $r$ and Gronwall's inequality applies. Choose an open set of initial parameters with $a(u(0))>3A_*/4$ and $0<s(0)<s_*$, with $s_*$ in the small ball and $C_1s_*/(4b_0)<A_*/4$. Up to any first exit from $a(u)\ge A_*/2$, the radial inequality gives
+\[
+ s'\le-4b_0s^2,\quad
+ \int_0^t s(v)^2\,dv\le\frac{s(0)}{4b_0},
+ \quad a(u(t))\ge a(u(0))-\frac{C_1s(0)}{4b_0}>A_*/2.
+\]
+The last inequality follows from \eqref{eq:angular}; continuity precludes such an exit. Thus all these trajectories retain positive correlation uniformly, independently of the measurable Clarke selection. The conclusion remains valid at $\lambda=A_*$.
+
+Both the strictly inactive set and the signal open set have positive Gaussian probability. By the eventual-key conclusion of Section~2 and the uniform threshold bound of Section~3, the limiting empty-key mass is strictly between zero and one.
+
+\section{Quadratic selection: small-radius scattering}
+For the quadratic activation, $F$ is homogeneous of degree three. On a small ball the smooth vector field satisfies
+\[
+ \dot\theta=-2\lambda\theta+R(\theta),\qquad
+ \norm{R(\theta)}\le C\norm\theta^2.
+\]
+Choose the radius small enough that $\norm{R(\theta)}\le\lambda\norm\theta/2$. Then trajectories starting sufficiently close to the origin remain in the ball and satisfy $r(t)\le r(0)e^{-3\lambda t/2}$. Variation of constants shows
+\[
+ z_\infty:=\lim_{t\to\infty}e^{2\lambda t}\theta(t)
+ =\theta(0)+\int_0^\infty e^{2\lambda v}R(\theta(v))\,dv
+ =\theta(0)+O(r(0)^2).
+\]
+The estimate is uniform over initial directions. For sufficiently small nonzero $r(0)$, $z_\infty\ne0$ and its normalized direction is arbitrarily close to $\theta(0)/r(0)$. If the limiting direction has nonzero centered logits, the normalized weights converge by continuity and homogeneity.
+
+The positive-correlation direction of Section~3 has a neighborhood on the unit sphere where some weight is uniformly positive in the sense of \eqref{eq:correlation}. For every sufficiently small threshold, choose a smaller open cone and sufficiently small initial radii so that the scattering direction stays in this neighborhood. This is a Gaussian-positive event with eventually nonempty keys.
+
+For the complementary event, choose a one-neuron direction with $v=0$, $u(a)=\mathbf{1}_{\{a=e\}}$, and the centered atom $w$ used in Section~3. It has nonzero centered logits independent of $b$. Averaging over $b$ annihilates every nontrivial character function $\psi_\rho$, so every normalized weight is zero. For any fixed positive threshold, continuity gives an open neighborhood of this direction where the logits remain nonzero and every weight is strictly below threshold. Initial radii can again be chosen small enough for the limiting scattering direction to remain in that neighborhood. This yields a Gaussian-positive event with eventually empty keys. Hence the limit law is not a point mass. The argument does not require that the limiting weights be nonzero or distinct on arbitrary trajectories.
+
+\paragraph{Positive probability.} Every nonempty Euclidean open ball has strictly positive probability under the full-dimensional Gaussian initialization. More quantitatively, for a ball of radius $R>0$ centered at $\theta_*$ in parameter dimension $D$, its probability is at least
+\[
+ \frac{\pi^{D/2}R^D}{\Gamma(D/2+1)(2\pi\tau^2)^{D/2}}
+ \exp\left(-\frac{(\norm{\theta_*}+R)^2}{2\tau^2}\right)>0.
+\]
+The strictly inactive rectifier event also contains the event that every input lookup coordinate is less than $-1$, with probability $\Phi(-1/\tau)^{2mq}>0$, where $\Phi$ is the standard Gaussian distribution function. These facts establish two disjoint positive-probability limiting events; they do not identify the numerical mass of every nonempty key subset. This completes part~(2).
+
+\section{An explicit deterministic nonabelian regime}
+\begin{proposition}[Width-one rank ceiling]\label{prop:rank}
+For width one, either activation, every parameter vector, and every nontrivial conjugation class,
+\[
+ b_{[\rho]}(\theta)^2\le\frac{2}{d_\rho^2}.
+\]
+\end{proposition}
+\begin{proof}
+For width one the centered logit tensor is $F(a,b,c)=H(a,b)w_0(c)$, where $w_0$ is centered. Regard it as a rank-one matrix from the $c$-space to the $(a,b)$-space. In a unitary realization,
+\[
+ \psi_\rho(a,b,c)=\sum_{i,j=1}^{d_\rho}
+ \rho(ab)_{ij}\,\overline{\rho(c)_{ij}}.
+\]
+Schur matrix-coefficient orthogonality states that the functions $\sqrt{d_\rho}\rho(g)_{ij}$ form an orthonormal family with respect to uniform $g$~\cite{serre}. Their pullbacks along $(a,b)\mapsto ab$ remain orthonormal because $ab$ is uniform. Hence the displayed kernel has Schmidt coefficients $1/d_\rho$. Its pairing with a rank-one tensor is bounded by $\norm H\norm{w_0}/d_\rho=\norm F/d_\rho$, by the ordinary coefficient Cauchy--Schwarz and Bessel inequalities. Since $\norm{\psi_\rho}=1$, the normalized coefficient magnitude is at most $1/d_\rho$. Summing squared coefficients over a conjugation class of cardinality at most two proves the claim. If $F=0$, the zero-logit convention gives the same bound.
+\end{proof}
+
+Take $n=1,000,000$ and $G=A_n$. For $n\ge5$, $A_n$ is simple and nonabelian, so every nontrivial irreducible representation has trivial kernel: its kernel is a normal subgroup and cannot be all of $G$. Divide the $n$ points into $r=250,000$ blocks of four. On each block, take the permutation that swaps the first two points and the last two points. These permutations have disjoint supports, commute, have order two, and are even. They generate a subgroup isomorphic to $(\mathbb Z/2\mathbb Z)^r$. The restriction of a faithful representation of $G$ remains faithful on this subgroup. Its commuting involutory unitary matrices are simultaneously diagonalizable with diagonal entries in $\{1,-1\}$. A $d$-dimensional faithful restriction therefore gives an injection of $2^r$ elements into at most $2^d$ sign patterns, so $d\ge r$.
+
+Proposition~\ref{prop:rank} gives the uniform bound
+\[
+ b_{[\rho]}(\theta)\le \frac{\sqrt2}{250,000}<10^{-4}
+ \qquad\text{for all parameters and all nontrivial classes.}
+\]
+Every width-one key set is empty at this threshold. Taking $\lambda=\tau=1$ proves part~(3) for either activation, at every time. The conclusion also holds for all thresholds in a neighborhood of $10^{-4}$, because the inequality is strict. This existential regime changes the fixed group and threshold; it does not contradict the small-threshold nondeterminism assertion for one fixed group. Choosing larger alternating groups permits deterministic empty selection at arbitrarily small absolute positive thresholds.
+
+\section{Prior work, scope, and verification}
+The precise formulation is that of MAIS-O5 and MAIS-A5~\cite{mais}. The existence proof explicitly uses Silveti-Falls's 2026 nonoscillation theorem~\cite{sf}; the general nonoscillation result is not claimed here. The smooth definable version of Do, Jentzen, and Kuckuck~\cite{do} is related, but the nonsmooth theorem is the needed premise for the rectifier. Previously studied zero-decay dead-neuron examples are recorded in MAIS-O60; the inactive event is also discussed in MAIS-O55~\cite{related}. Our complementary signal event covers positive weight decay, including its critical value. The maximum-margin and Taylor-surrogate results~\cite{morwani,he} concern different dynamical assumptions and are not used as exact-flow theorems. Standard finite-group representation facts are credited as such. The novelty question is the combined selection-law conclusions under the precise fixed-width ensemble; absolute historical priority is not asserted.
+
+\paragraph{Formal verification.} The original owner proof packet includes Lean 4.19.0/Mathlib sources and supplied replay receipts for conditional terminal statements; their exact pinned environment was not freshly replayed. Independently reconstructed Std-only Lean 4.33.0 modules were strictly compiled and separately replayed by the official Lean kernel checking utility. The fresh packet verifies an explicit duplicate-free finite enumeration of sign masks, the actual even-permutation subgroup embedding on $4r$ points with a duplicate-free exact inversion list, the cardinal dimension barrier under faithful sign injection, the strict paired threshold, exact finite ReLU and quadratic correlation witnesses for group tables, and finite integer-complex Bessel/Cauchy--Schwarz and rank-one coordinate bounds. It also verifies a discrete finite-weight key-law analogue. The continuous-time nonoscillation, real definability, Gaussian positivity, dominated convergence, angular/scattering ODE estimates, alternating-group simplicity, simultaneous diagonalization, and Schur orthogonality in the actual complex representation space remain cited or written mathematical arguments, not newly compiled library theorems. The complete real selection-law theorem is therefore not described as fully Lean verified. Source and replay scope are documented in the accompanying verification materials.
+
+\begin{thebibliography}{9}
+\bibitem{mais} L.~Levine, \emph{Math for AI Safety: An Invitation for Mathematicians}, Open Problem MAIS-O5 and research agenda MAIS-A5, Problem 5.1, 2026. \url{https://github.com/Math-for-AI-Safety/MAIS}.
+\bibitem{sf} A.~Silveti-Falls, \emph{Nonoscillation of subgradient trajectories in polynomially bounded o-minimal structures}, Hexagon 2612.06043v1, 2026. \url{https://hexagonmath.org/2612.06043v1}.
+\bibitem{do} T.~Do, A.~Jentzen, and B.~Kuckuck, \emph{Non-oscillation of gradient trajectories for definable potentials}, 2026. \href{https://arxiv.org/abs/2612.33902}{arXiv:2612.33902v1}.
+\bibitem{related} Math for AI Safety, research problems MAIS-O55 and MAIS-O60, 2026, \url{https://github.com/Math-for-AI-Safety/MAIS/tree/main/open-problems}.
+\bibitem{morwani} D.~Morwani, B.~L. Edelman, C.-A. Oncescu, R.~Zhao, and S.~Kakade, \emph{Feature emergence via margin maximization: case studies in algebraic tasks}, ICLR, 2024. \href{https://arxiv.org/abs/2311.07568}{arXiv:2311.07568}.
+\bibitem{he} J.~He, L.~Wang, F.~Zhang, S.~Chen, and Z.~Yang, \emph{Neural networks provably learn spectral representations for group composition}, preprint, 2026. \href{https://arxiv.org/abs/2606.02993}{arXiv:2606.02993}.
+\bibitem{serre} J.-P. Serre, \emph{Linear Representations of Finite Groups}, Springer, 1977.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={A nonconvergent block-OMP dictionary initializer},pdfauthor={Sai Suhas Rangineeni}}
+\title{\textbf{A Nonconvergent Run of Block-OMP Dictionary Initialization}}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Wang, Wright and Spielman introduced a dictionary initialization alternating global-budget block orthogonal matching pursuit (OMP) with exact dictionary least squares, without a convergence guarantee. We give a concrete two-atom, five-sample instance admitting two disjoint boxes of ray slopes that map into one another. All greedy choices are strict and all coefficient and dictionary updates are uniquely determined. The minimized squared reconstruction error alternates between values above 13 and below 9 indefinitely. This is a nonconvergence example for the printed initialization, not for the subsequent monotone Batch-SVD algorithm.
+\end{abstract}
+
+\section{Source model and statement}
+Section 7, Algorithm 5 of \cite{source} initializes the sparse dictionary by repeatedly applying OMP to the full vectorized batch with design $I_p\otimes A$ and total sparsity budget $N$, then computing an exact unconstrained least-squares dictionary. We examine standard OMP with normalized correlation and exact refitting over its selected support, allowing arbitrary nonzero atom scales. The source states that convergence is not guaranteed; it does not formally list this as an open problem. The mathematical question considered here is whether all runs have convergent reconstruction error as the finite pass budget $T$ varies. OMP is a named subroutine in Algorithm~5: we use the unit-atom scoring convention of \cite{omp}, or equivalently divide the squared inner product by the squared atom norm. Only the score is normalized; the dictionary update itself is unconstrained. The theorem does not assert the same trajectory for an implementation that scores unnormalized columns by bare inner products. Take $N=5$ and training matrix
+\[
+ Y=\begin{pmatrix}
+ 2&-3&-4&-2&-3\\
+ -4&1&0&-2&0
+ \end{pmatrix}.
+\]
+The two atom columns are $(a,as)^\top,(b,bt)^\top$ for nonzero $a,b$. Define boxes
+\begin{align*}
+ A&=[-.09503,-.09502]\times[1.23750,1.23765],\\
+ B&=[-.32311,-.32308]\times\{1\}.
+\end{align*}
+Every endpoint is an exact rational decimal. For an explicit rational start take $a=b=1$, $s=-0.095025$, $t=1.237575$. If unit input columns are desired, instead take $a=(1+s^2)^{-1/2}$ and $b=(1+t^2)^{-1/2}$. Both choices have the same rays and hence the same supports and errors. Later dictionary updates remain unconstrained, as printed.
+\begin{theorem}
+Starting from any atom rays in $A$ with arbitrary nonzero scales, Algorithm 5 visits alternating ray boxes $A,B,A,B,\ldots$ as the number of initialization passes increases. All five OMP selections in each pass are strict and unique, and the exact dictionary updates are unique. The resulting minimized squared reconstruction error is larger than 13 after each $A$-pass and smaller than 9 after each $B$-pass. In particular, the objective does not converge.
+\end{theorem}
+
+\section{Actual greedy steps}
+For a sample $(m,n)$ and candidate slope $v$, the squared normalized correlation equals $(m+nv)^2/(1+v^2)$ before either ray is selected. If the other slope $w$ has been selected, its least-squares coefficient in the unit-first-coordinate representation is $(m+nw)/(1+w^2)$, and the new candidate score is
+\[
+ \frac{((n-mw)(v-w)/(1+w^2))^2}{1+v^2}.
+\]
+Selected columns have score zero; a sample with both distinct rays selected is fitted exactly. These formulas are unaffected by nonzero column rescalings, since the coefficient divides by the old scale.
+The five strict choices (atom,sample, indexed from zero) are
+\begin{align*}
+ A &: (0,2),(0,1),(0,4),(1,3),(0,0),\\
+ B &: (0,2),(0,1),(0,0),(0,4),(1,0).
+\end{align*}
+Exact rational interval arithmetic compares each winning score with every competitor, using the respective prefixes. Conservative lower margins are
+\[
+\begin{array}{c|rrrrr}
+ &1&2&3&4&5\\\hline
+ A&6.36&.57&1.00&2.29&2.17\\
+ B&4.48&.18&1.66&.076&.071
+\end{array}
+\]
+All bounds are strict. The executable rational certificate uses unrounded endpoints and the Lean proof certifies the interval operations and every finite comparison. There are no tie choices or unused dictionary columns.
+
+\section{Exact least squares and invariant boxes}
+Using the ray representatives with first component one, the coefficient rows after an $A$-pass are
+\begin{align*}
+ X_0&=\left(\frac{2-4s}{1+s^2},\frac{s-3}{1+s^2},\frac{-4}{1+s^2},0,\frac{-3}{1+s^2}\right),\\
+ X_1&=\left(0,0,0,\frac{-2(t+1)}{1+t^2},0\right).
+\end{align*}
+After a $B$-pass with rays $(u,1)$ they are
+\begin{align*}
+ X_0&=\left(\frac{6}{1-u},\frac{u-3}{1+u^2},\frac{-4}{1+u^2},0,\frac{-3}{1+u^2}\right),\\
+ X_1&=\left(\frac{-2(u+2)}{1-u},0,0,0,0\right).
+\end{align*}
+Both matrices have full row rank: column 2 has a nonzero first row and zero second row, and column 3 (in $A$) or column 0 (in $B$) has a nonzero second row. The dictionary minimizer $YX^\top(XX^\top)^{-1}$ is therefore unique. Rescaling the input atoms divides corresponding code rows by their scales, and uniqueness implies the new dictionary columns are multiplied by those scales, with unchanged ray ratios and output error.
+
+For an $A$-pass put $Q=17s^2-22s+38$. The updated first column is
+\[
+ \left(\frac{(38-11s)(1+s^2)}{Q},\frac{(17s-11)(1+s^2)}{Q}\right)^\top
+\]
+and both components of the second column equal $(1+t^2)/(1+t)$. The new slopes are $(u,1)$ with
+$u=(-11+17s)/(38-11s)$.
+
+For a $B$-pass put $Q'=u^2-6u+34$,
+$P=(34-3u)(1+u^2)/Q'$,
+$J=(u-3)(1+u^2)/Q'$, $x_0=6/(1-u)$ and $y_0=-2(u+2)/(1-u)$.
+The updated columns are $(P,J)^\top$ and
+$((2-x_0P)/y_0,(-4-x_0J)/y_0)^\top$. The slopes become
+\[
+ s'=\frac{-3+u}{34-3u},\qquad t'=\frac{-4-x_0 P s'}{2-x_0P}.
+\]
+Substituting the boxes using interval addition, negation, the four endpoint products for multiplication, and reciprocal on intervals excluding zero gives the following outward-rounded enclosures:
+\[
+ u\in[-.323101,-.323093],\quad s'\in[-.095030,-.095027],\quad
+ t'\in[1.237516,1.237630].
+\]
+Thus $u$ is in the first-coordinate interval of $B$ and $(s',t')$ is in $A$. The denominators and updated first components are nonzero everywhere in these boxes. The displayed dictionary formulas satisfy the actual two rowwise normal equations, so they are unique global least-squares minimizers.
+
+\section{Nonconvergent objective}
+For each phase the minimized squared reconstruction errors reduce to
+\[
+ E_A=\frac{525(1+s^2)}{17s^2-22s+38},\qquad
+ E_B=\frac{3(11u^2-16u+99)}{u^2-6u+34}.
+\]
+Direct interval bounds give $E_A>13$ throughout $A$ and $E_B<9$ throughout $B$. Induction over the invariant ray boxes proves the theorem. If there were a single limit, all sufficiently late objective values would lie within one unit of it. But consecutive values in opposite phases are separated by more than four. What repeats is the pair of boxes and the support schedules; the proof does not require the raw dictionaries to be periodic.
+
+\section{Prior work and scope}
+Method-of-optimal-directions literature studies alternating sparse coding and least squares, with local sufficient convergence hypotheses, e.g. \cite{mod}. A known fixed-support example for MOD and K-SVD fails to reach a global solution \cite{simco}; that observation is compatible with a convergent objective. Nor is a single increase in the loss evidence of nonconvergence. The contribution here is an exact finite example of persistent separation for the stated block pursuit. A targeted literature check found no earlier counterexample to this same convergence question; absence of a match is not a certification of priority. The source's main subsequent Batch-SVD algorithm is not contradicted.
+
+\section{Formal verification and reproducibility}
+The proof package contains thirteen Lean source modules. The final module defines a pass without encoding the predicted schedule: five distinct global selections must beat every competitor at their support prefixes, the codes must minimize the support-restricted error, and the updated dictionary must minimize the error for those codes. The theorem \texttt{actual\_algorithm5\_witness} exhibits an infinite succession of such passes with the stated energy gap. The theorem \texttt{actual\_source\_nonconvergence} rules out an $\varepsilon$--$N$ limit for the same explicit execution. The phase-specific dictionary and support-refit uniqueness results exclude arbitrary choices of minimizers.
+
+All thirteen unmodified local modules were independently freshly compiled and the final source module kernel replayed with Lean 4.29.0-rc4 and the pinned Mathlib revision stated in the verification receipt. The printed axiom sets of the final theorems contain only propositional extensionality, classical choice and quotient soundness. The companion archive includes compiler logs, a clean replay driver and supplementary exact arithmetic scripts. The SHA-256 digest of \texttt{lean-sources.zip} is
+\begin{center}\small\ttfamily
+9ba274575545fc12541cf4e8b846a42a\,6c983e1a452de6effa7c456e31b33df5.
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{source} H. Wang, J. Wright, and D. A. Spielman. A Batchwise Monotone Algorithm for Dictionary Learning. 2015. \href{https://arxiv.org/pdf/1502.00064#page=8}{Section 7 and Algorithm 5}.
+\bibitem{omp} Y. C. Pati, R. Rezaiifar, and P. S. Krishnaprasad. Orthogonal matching pursuit: recursive function approximation with applications to wavelet decomposition. Asilomar Conference, 1993. \href{https://doi.org/10.1109/ACSSC.1993.342465}{doi:10.1109/ACSSC.1993.342465}.
+\bibitem{simco} X. Zhao, G. Zhou, W. Wang, and W. Dai. Weighted SimCO: A novel algorithm for dictionary update. SSPD, 2012. \href{https://personalpages.surrey.ac.uk/w.wang/papers/ZhaoZWD_SSPD_2012.pdf}{Author-hosted paper}.
+\bibitem{mod} S. Ruetz and K. Schnass. Convergence of alternating minimisation algorithms for dictionary learning. 2023. \href{https://arxiv.org/abs/2304.01768}{arXiv:2304.01768}.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

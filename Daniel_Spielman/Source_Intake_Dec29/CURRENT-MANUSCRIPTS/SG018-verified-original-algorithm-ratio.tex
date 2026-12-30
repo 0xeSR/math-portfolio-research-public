@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{\textbf{The Approximation Ratio of the Original\\ Improved Low-Stretch Spanning Tree Algorithm}}
+\author{Sai Suhas Rangineeni}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+Elkin, Emek, Spielman and Teng ask whether their improved low-stretch spanning tree algorithm has a better approximation ratio than its proven $O(\log^2 n\log\log n)$ bound. We give a family of weighted multigraphs and specified input roots for which every permissible cone-seed order returns a tree whose average stretch is at least $\tfrac14(\log_2 n)^2\log_2\log_2 n$ times that of a feasible comparator tree. Combined with the original upper bound, this gives the worst-case order of the approximation ratio of the supplied-root algorithm. The actual graph, cut tests, tree structure and exact distances are checked in Lean. This is a method-specific lower bound, not a bound on the performance of a different or root-optimized algorithm.
+\end{abstract}
+\section{The source question}
+In \cite[Section 6, p.~628]{eest}, the authors distinguish the approximation ratio of their original algorithm from the possibility of a different algorithm with a better ratio. We address the former question. Their model allows weighted multigraphs, and the tree-building procedure takes a root $x_0$ as input. Each edge has positive length $\ell(e)$. For the optimization question, footnote 4 on p.~628 specifies the original-graph shortest-distance denominator. The actual objective for a spanning tree $T$ is
+\[
+ {\rm AS}(T)=\frac1m\sum_{e=uv\in E}\frac{\operatorname{dist}_{T}(u,v)}{\operatorname{dist}_{G}(u,v)}.
+\]
+The sum counts each edge copy, not just distinct endpoint pairs. Section~1 uses the edge-length denominator for its main algorithm; Section~1.1 discusses adapting to the shortest-distance convention. On our family every original edge is geodesic, so these two models coincide and the adaptation does not change the input lengths.
+
+\begin{theorem}\label{main}
+The worst-case approximation ratio of \texttt{ImpLowStretchTree} on the source's weighted multigraphs with supplied root is of order $\log^2 n\log\log n$. In particular, on an infinite sequence of input sizes $n$, every permissible choice of cone seeds for the chosen root returns a tree $T$ with
+\[
+ \frac{{\rm AS}(T)}{\min_{T'}{\rm AS}(T')}
+ \ge \frac14(\log_2 n)^2\log_2\log_2 n .
+\]
+\end{theorem}
+
+\section{Construction and preliminary arithmetic}
+Let $k\ge3$ be integral, $q=2^k$ and $L=2^q$. Take a unit-length star with $L$ leaves and specified root $x_0$ equal to its hub. Among the leaves choose two distinct vertices $a,b$. Add $L$ edges in parallel between $a$ and $b$, each of length
+\[
+ \delta=\frac{\beta}{2k\log_2(L+1)},\qquad
+ \beta=\frac1{2\log_{4/3}(2(L+1)+32)} .
+\]
+Then $n=L+1$, $m=2L$, and the control parameter $t$ is the integer rounding of $\log_2\log_2 m$, which lies between $k$ and $k+1$. The reasoning below applies to every integral $t\ge k$, hence to either rounding.
+
+The lengths satisfy $0<\delta\le1$ and $\delta\ge\beta/n$. The latter follows from $2k\log_2(L+1)\le2q(q+1)\le3q^2\le2^q=L$; these inequalities hold for $q\ge8$. Consequently the contraction step of the source does not contract any edge. Every leaf is at distance exactly one from the root: the corresponding spoke attains this value, and any route departing the root first traverses a unit-length edge. Thus the root radius $\rho$ is exactly one. Furthermore each parallel edge is itself a geodesic: the potential equal to $\delta$ at $b$ and zero elsewhere changes by at most every original edge length, using $\delta\le1$. Its difference between $a$ and $b$ is $\delta$, attained by the direct edge. The formalization verifies this shortest-distance identity for every edge.
+
+\section{Every permissible cone-seed order}
+The initial \texttt{BallCut}, with fractional parameter $1/3$, starts with radius $1/3$ and hence the root singleton. Its boundary cost is $L$ (sum of inverse lengths), and its incident volume is $L$. The source's initial stopping condition is
+\[
+ L\ \le\ 3(L+1)\log_2(2L+1),
+\]
+which holds. No radius advance occurs. The center component is exactly the root. The source set $S$ in the outer graph therefore consists of every remaining leaf.
+
+The induced outer graph initially has precisely the $L$ edges between $a$ and $b$. After removing any set of leaves, every still-present vertex belongs to the updated $S$. The distance to $S$ is zero, so no positive-length edge can be a forward edge in the source definition of cones. It follows that the zero-radius cone around any seed is exactly that seed singleton. In \texttt{ImpConeDecomp}, the first trial uses $p=t-1$, with cone radius interval $[0,\Delta/t)$ where $\Delta=\beta/2$.
+
+Suppose neither $a$ nor $b$ has been processed. A seed outside $\{a,b\}$ is isolated, and its boundary cost is zero. For either of the two nonisolated seeds the initial cone has internal edge volume zero, incident volume $L$, and boundary cost $L/\delta$. The zero-internal-volume branch of the actual \texttt{ConeCut} test is
+\[
+ \frac{L}{\delta} \ \le\
+ \frac{(L+1)\log_2(L+1)}{\Delta/t}.
+\]
+This holds since $\delta=\Delta/(k\log_2(L+1))$ and $t\ge k$. Hence that cone-cut call stops at zero too. The improved outer volume guard accepts it: its left-hand side is zero, and the right-hand side $m_{\rm outer}/2^{(\log_2m)^{p/t}}$ is nonnegative. If either $a$ or $b$ has already been processed, the residual graph has no edges; the same zero-volume branch and guard accept every remaining singleton.
+
+This proves the claim for every allowed seed ordering. Each resulting component is a singleton, the only possible joining edge to the center is its unit spoke, and recursive calls have no internal edges. Thus the selected output is exactly the spoke star.
+
+\section{Actual trees and objective values}
+Define a competitor $T'$ by removing the spoke to $b$ and retaining one copy of the edge between $a$ and $b$. This is a spanning tree: every leaf except $b$ is joined directly to the root, and $b$ is joined to $a$. Both selected trees have exactly one label for each joining pair (the comparator uses only a single one of the parallel copies). The formal proof constructs their induced simple graphs, checks connectivity and the exact edge count $n-1$, and so checks their tree property, including the absence of duplicate selected labels.
+
+In the output spoke star every spoke distance equals one, and every $a,b$ distance equals two. These distances are certified directly by the corresponding walks and matching one-Lipschitz potentials. Therefore
+\[
+ {\rm AS}(T)=\frac12+\frac1\delta.
+\]
+For the comparator every parallel edge has endpoint distance $\delta$, every retained spoke has endpoint distance one, and the omitted spoke to $b$ has endpoint distance $1+\delta$. One can verify the latter two types by the root potential taking value zero at the root, $1+\delta$ at $b$, and one at every other leaf. Its absolute change across a selected edge is bounded by that edge length. For the parallel pairs, a potential equal to $\delta$ at $b$ and zero elsewhere gives the exact lower distance. The explicit matching walks prove these lower estimates are sharp. Hence
+\[
+ {\rm AS}(T')=1+\frac{\delta}{2L}\le1+\delta.
+\]
+Since $\log_2(L+1)\ge q$ and $1/\beta\ge2q$, the definition of $\delta$ implies $1/\delta\ge4kq^2$. Using $1+\delta\le2$ gives
+\[
+ \frac{{\rm AS}(T)}{{\rm AS}(T')}\ge 2kq^2.
+\]
+Write $w=\log_2 n=\log_2(L+1)$. Since $q\le w\le q+1\le2q$ and $\log_2 w\le k+1\le2k$, we obtain
+\[
+ \frac{w^2\log_2 w}{4}\le 2kq^2
+ \le \frac{{\rm AS}(T)}{{\rm AS}(T')}.
+\]
+The optimum cannot exceed this feasible comparator. This proves the lower bound in Theorem~\ref{main}. The upper approximation order for the metric objective is the estimate claimed in the source's Section~6, based on Theorem 5.2 and its Section~1.1 metric preprocessing. For distinct endpoints, each tree distance is at least its original-graph shortest distance, so the metric objective is at least one. Our lower bound needs no preprocessing adjustment. The lower family has only $2(n-1)$ edges and lies in the source's stated model.
+
+\section{Scope and reproducibility}
+The result answers the method-specific question for the original supplied-root procedure. It does not say that all algorithms must have this approximation ratio, nor that the same example defeats an algorithm that selects an optimized root. The later approaches of Abraham, Bartal and Neiman \cite{abn} and Abraham and Neiman \cite{an} construct different low-stretch trees. The recent claimed logarithmic original-edge embedding theorem \cite{haj} also concerns a different construction. None is a lower-bound analysis of the original \texttt{ImpLowStretchTree}. Targeted searches found no matched published proof of this specific lower-bound family, but do not establish priority. The original upper bound and the graph-decomposition machinery belong to the original authors.
+
+The Lean package verifies actual labeled edges, the exact contraction parameters and ball/cone stopping tests, the selected trees, exact full-graph and tree shortest-distance witnesses and lower potentials, independence of all legal seed choices, and the displayed numerical logarithmic lower bound. The final source archive and replay script are in \path{Lean-source.zip}, SHA-256:
+\par\noindent{\small\ttfamily 1500de4f30a2be3caf95f40518d81af98586506b1d211abd0e2e37b62becb4ce}\par
+\noindent\textbf{AI assistance.} I directed this project and relied heavily on OpenAI's AI systems for mathematical exploration, drafting, formalization, verification and literature checks. The result remains subject to independent mathematical and bibliographic review.
+\begin{thebibliography}{9}
+\bibitem{eest} M. Elkin, Y. Emek, D. A. Spielman, and S.-H. Teng. Lower-stretch spanning trees. \emph{SIAM J. Comput.} 38 (2008), 608--628. \href{https://www.cs.bgu.ac.il/~elkinm/sicomp_final.pdf#page=21}{Author manuscript, Section 6}.
+\bibitem{abn} I. Abraham, Y. Bartal, and O. Neiman. Nearly tight low stretch spanning trees. \emph{FOCS} (2008). \href{https://arxiv.org/abs/0808.2017}{Author manuscript}.
+\bibitem{an} I. Abraham and O. Neiman. Using petal-decompositions to build a low stretch spanning tree. \emph{STOC} (2012); \emph{SIAM J. Comput.} 48 (2019), 227--248.
+\bibitem{haj} M. T. Hajiaghayi. Logarithmic embeddings into probabilistic spanning trees for distances and capacities. \href{https://arxiv.org/abs/2611.05189}{arXiv:2611.05189}, 2026.
+\end{thebibliography}
+\end{document}

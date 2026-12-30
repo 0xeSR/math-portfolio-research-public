@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\poly}{\operatorname{poly}}
+\title{Exact Entropy-Order Freezing and Logarithmic Quantum Memory in Native Monitored Haar Circuits}
+\author{Sai Suhas Rangineeni}
+\date{December 24, 2026\\ Research manuscript --- written proofs internally audited}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the actual Born-weighted dynamics of a one-dimensional, alternating nearest-neighbor Haar circuit of fixed local dimension $d\ge2$, with independent projective site measurements of probability $p=1-q$. For sufficiently small fixed $q>0$, the thermodynamic-first temporal root of the mean posterior R\'enyi entropy exists at every entropy order $a\in[0,\infty]$. Its normalized value $r_{d,a}(q)/q$ is analytic near $q=0$, with leading coefficient $2\lambda_{d,a}$ and no quadratic term in $r_{d,a}(q)$. Here $\lambda_{d,a}$ is an explicit beta-moment expression below order one, and equals $d/(d+1)$ at and above order one. At fixed sufficiently small $q$, the root is strictly decreasing and analytic in entropy order on $(0,1)$, constant on $[1,\infty]$, and continuously differentiable but not twice differentiable at order one. We establish a joint-size logarithmic-time consequence: writing $T=\lfloor c\ln L\rfloor$, the exact polynomial exponent of the number of reliably storable logical qubits below $c_*=-1/\ln r_{d,1}(q)$ is $1+c\ln r_{d,1}(q)$; above $c_*$, even a fixed logical qubit cannot be stored reliably by any initial encoder and record-conditioned terminal decoder. The result is high-monitoring, finite local dimension, passive between endpoints, and does not identify the measurement-induced transition or the positive-density lifetime. The proof uses homogeneous rank-two entropy potentials, an exact Born component gauge, positive barrier renewal, and a joint time-size concentration and coding argument.
+\end{abstract}
+
+\section{Model and statements}
+Take an even periodic chain of $L$ sites of local dimension $d$. At each time layer, apply independent Haar gates in $U(d^2)$ on the alternating nearest-neighbor perfect matching, then independently projectively monitor each site in its computational basis with probability $p$. The gate values, masks and actual outcomes are recorded. The initial physical state is maximally mixed $\pi_{d^L}$, equivalently purified by local EPR pairs. All entropies and time logarithms use nats; $T$ counts single matching layers, not full two-layer periods. Denote by $S_a$ the R\'enyi entropy of the normalized posterior, including $S_0=\ln\rank$, $S_1=-\Tr\rho\ln\rho$ and $S_\infty=-\ln\lambda_{\max}(\rho)$. The mean is taken \emph{after} computing each record entropy, under its actual Born law. Set
+\[
+ h_{T,a}(p)=\lim_{L\to\infty,\ L\text{ even}}L^{-1}\E_{\pi}S_a(\rho_Q(T)).
+\]
+For high monitoring the limit follows directly from the component argument below.
+\begin{theorem}[Exact high-monitoring temporal spectrum]\label{thm:root}
+For each fixed finite $d\ge2$ there is $q_0>0$ such that for $0<q<q_0$ the limit $r_{d,a}(q)=\lim_{T\to\infty} h_{T,a}(1-q)^{1/T}$ exists at every $0\le a\le\infty$. For $0\le a\le1$ it equals $q/w_{d,a}(q)$, the unique positive simple root of the renewal equation described in Section~\ref{sec:renewal}, and for $a\ge1$ it equals $r_{d,1}(q)$. For fixed $a$, $r_{d,a}(q)/q$ is real analytic at zero, and
+\begin{equation}\label{eq:lead}
+ r_{d,a}(q)=2\lambda_{d,a}q+O_{d,a}(q^3),
+\end{equation}
+where $\lambda_{d,0}=1$, $\lambda_{d,a}=d/(d+1)$ for $a\ge1$, and, for $0<a<1$,
+\[
+\lambda_{d,a}=d\frac{\Gamma(d+1-a)\Gamma(d^2)}{\Gamma(d)\Gamma(d^2+1-a)}\,
+\frac{\Gamma(d-1+a)\Gamma(d^2-1)}{\Gamma(d-1)\Gamma(d^2-1+a)}.
+\]
+At any fixed such $q$, $r_{d,a}$ is continuous, strictly decreasing on $[0,1]$, analytic on $(0,1)$ and constant on $[1,\infty]$. Its derivative at one is zero, its left second derivative is positive, and its right second derivative is zero.
+\end{theorem}
+\begin{theorem}[Exact logarithmic-time memory threshold]\label{thm:memory}
+Fix $d,q$ as above. For $T=\lfloor c\ln L\rfloor$, $c>0$, define
+\[
+ c_a^*=\frac{-1}{\ln r_{d,a}(q)},\qquad \beta_a=1+c\ln r_{d,a}(q),\qquad c_*=c_1^*=c_\infty^*.
+\]
+Then $\E_\pi S_a(T)=L^{\beta_a+o(1)}$. If $\beta_a>0$, the entropy concentrates relative to its mean; if $\beta_a<0$, it tends to zero in mean and probability. In particular $c_*<c_0^*$, and for $c_*<c<c_0^*$ the Hartley entropy diverges while the von Neumann and min entropies vanish, under the same actual recorded ensemble.
+
+Consider initial encoders of logical dimension $K_L$ into the physical chain, with no external quantum bypass or preshared entanglement, no intervening recovery or feedback, and a terminal decoder using the final physical output and the full classical record. For $0<c<c_*$ there are deterministic initial isometries and terminal decoders with vanishing diamond error and $\ln K_L=L^{\beta_1-o(1)}$. Conversely any sequence of arbitrary CPTP encoders and terminal decoders with entanglement fidelity tending to one has $\ln K_L\le L^{\beta_1+o(1)}$. For $c>c_*$ the entanglement fidelity of any such scheme is at most $K_L^{-1}+\sqrt{\E_\pi S_1(T)}$, uniformly even for growing $K_L$. Thus the polynomial exponent of logical-qubit count below threshold is exact; even a fixed logical qubit is unreliable above threshold. No claim is made at $c=c_*$.
+\end{theorem}
+Here and below the asymptotic constants may depend on fixed $d,q,a,c$. No result extends these theorems to the low-measurement positive-density phase. The temporal-root calculation first holds in the thermodynamic limit; Theorem~\ref{thm:memory} proves a separate uniform joint-limit estimate.
+
+\section{Homogeneous entropy potentials and the clean gate}\label{sec:potential}
+For a positive $2\times2$ matrix with eigenvalues $u,v$ and $x=\frac12\ln(u/v)$, define, for $0<a<1$,
+\[
+ g_a(u,v)=\sqrt{uv}\,\frac{\sinh(sx)}{s\sinh x},\quad s=2(1-a),\qquad
+ g_1(u,v)=uv\frac{\ln u-\ln v}{u-v},
+\]
+with equal-eigenvalue values by continuity, and zero when one eigenvalue is zero. These are nonnegative homogeneous and symmetric. To prove concavity, use
+\[
+ g_a(u,v)=(uv)^a\int_0^1[tu+(1-t)v]^{s-1}\,dt.
+\]
+When $a\le1/2$, the integrand is a weighted geometric mean of three nonnegative linear functions, with weights $a,a,s-1$ summing to one. When $a\ge1/2$, it is the weighted geometric mean $(\sqrt{uv})^{2-2a}(uv/[tu+(1-t)v])^{2a-1}$ of concave geometric and harmonic means. The limit $a=1$ is concave as well. Symmetric concavity lifts to matrices by eigenvalue majorization. Thus $0\le g_a(B)\le\Tr B/2$, and a complete efficient instrument on one side of a purification cannot increase the mean $g_a$ of any fixed two-dimensional reference compression. The actual Born weighting is essential: a subnormalized compression $P A_y P$ of a branch with probability $p_y$ contributes $p_y g_a(P A_y P/p_y)=g_a(P A_y P)$.
+
+For any fixed reference basis of dimension at most $d$, pad with zero coordinates and write $F_a(A)=\sum_{i<j}g_a(A_{ij})$ for principal two-coordinate compressions. On trace-one positive matrices it is comparable to $S_a$ with positive constants depending only on $d,a$ for $0<a\le1$. Here are details of the potentially nontrivial upper comparison. Put $\varepsilon=1-\lambda_{\max}(A)$ and $D_{ij}=\det A_{ij}$. We have
+\[
+ \sum_{i<j}D_{ij}=(1-\Tr A^2)/2\le\varepsilon,\qquad
+ \sum_{j\ne i}D_{ij}=(A-A^2)_{ii}.
+\]
+For small $\varepsilon$, select $i$ with $A_{ii}\ge1/d$. If $z$ is the maximal eigenvector, then $(1-\varepsilon)|z_i|^2\ge1/(2d)$, so the latter sum is at least $\varepsilon/(2d)$. Each such pair has larger eigenvalue at least $1/(2d)$. For $a<1$, the explicit potential is comparable to $u^{1-a}v^a$ for $u\ge v$, with constants depending on $a$, so the pairs containing $i$ supply $F_a\ge C_{d,a}\varepsilon^a$. Meanwhile $S_a\le C'_{d,a}\varepsilon^a$ by summing the residual eigenvalues and concavity of $t^a$. At $a=1$, for sufficiently small $\varepsilon$, each nonzero pair containing $i$ has $\ln(u/v)\ge\frac12\ln(1/\varepsilon)$ and $u-v\le1$, so $F_1\ge\varepsilon\ln(1/\varepsilon)/(4d)$. Also $S_1\le h(\varepsilon)+\varepsilon\ln(d-1)$, with $h$ binary entropy. Away from rank one compactness gives uniform comparison since $\sum D_{ij}>0$. For the reverse comparison, project onto any reference pair in a purification; the entropy of the resulting pure branch, weighted by the probability of projection, is no larger than the original pure-state entanglement entropy by concavity of $S_a$ on the opposite side. Its two-eigenvalue entropy perspective is comparable to $g_a$. Sum the finitely many inequalities. This also proves that any one pair potential supplies an entropy lower bound. Homogeneity gives the corresponding assertions for subnormalized states.
+
+\begin{lemma}[Spherical contraction]\label{lem:spherical}
+Let $F$ be the $d\times2$ restriction of a fresh Haar $U(d^2)$ to any fixed two orthonormal input columns and $d$ selected output rows. Then
+\[
+ \E g_a(FAF^\dagger)=\frac{\lambda_{d,a}}{d}g_a(A)\quad(0<a\le1).
+\]
+Consequently one retained wire, one pure input, and one measured output multiply the mean reference-pair potential by $\lambda_{d,a}$, with the actual Born law.
+\end{lemma}
+\begin{proof}
+Let $B=F^\dagger F$. Given its eigenvalues, its orientation is Haar invariant. For normalized eigenvalues $e^{\pm x},e^{\pm y}$ of $A,B$, the output radial variable $z$ obeys\[\cosh z=\cosh x\cosh y+\sinh x\sinh y\,U,\quad U\sim\mathrm{Unif}[-1,1].\] Substitution $dU=\sinh z\,dz/(\sinh x\sinh y)$ gives the product identity for $\sinh(sz)/(s\sinh z)$, including $s=0$ by continuity. Thus the mean is $g_a(A)\E g_a(B)$. To evaluate the scalar, take $A=\diag(1,\epsilon)$ and send $\epsilon\downarrow0$. The ratio is dominated by one since $0\le B\le I$ and $g_a$ increases in both eigenvalues. The limit is $X^{1-a}W^a$, with $X=B_{11}$ and $W=\det B/B_{11}$ (including the logarithmic $a=1$ limit). Given first Haar column $u$, $W$ is the squared projection of the second column onto a $(d-1)$-dimensional subspace in $u^\perp$. Hence $X,W$ are independent beta variables with parameters $(d,d^2-d)$ and $(d-1,d^2-d)$. Their beta moments give the displayed scalar. There are $d$ outcomes, each with identical Haar law; homogeneity cancels its actual normalization probability.\end{proof}
+
+\section{Exact Born components and barriers}\label{sec:components}
+For each fixed mask, place a vertex at each pair gate. An unmeasured interlayer wire is an undirected open edge; each unmeasured terminal site is a distinct open leaf edge. Bottom EPR inputs are deterministic. Degree is at most four. A closed wire inserts a measured bra and its subsequent reset ket. For each fixed outcome vector, absorb the deterministic unitary sending $|0\rangle$ to its measured reset value into the receiving fresh Haar gate, preserving the product Haar measure. Thereafter each measured label appears only at its source bra. Each open component gives a normalized causal instrument after summing its labels, with independent Haar controls and pure reset inputs. Thus the original measure-preserving gauge yields a product of component Born ensembles conditional on the mask. The entropy, additive on the conditional pure tensor product, is the sum of the component contributions. Only components touching bottom and a top leaf contribute; distribute their entropy equally over the $o$ top leaves. Each root reward is in $[0,\ln d]$.
+
+Write $w_j$ for the number of open edges of an active component between layers $j,j+1$ and $w_T=o$. Every $w_j\ge1$. With $T+k$ open edges, at most $k$ widths exceed one. A layer with preceding and following widths one has exactly one gate, one active input and one active output. A barrier between layers $j,j+1$, $2\le j\le T-1$, is a cut with $w_{j-1}=w_j=w_{j+1}=1$. Its adjacent rows are singletons; there can be no other possible edge joining those two vertices because the staggered matchings share at most one wire per pair. This excludes duplication of measured incidences when splitting at barriers.
+
+Split at every barrier into a prefix with bottom input, an ordered sequence of interior irreducible slabs, and a suffix. Each slab is connected: a disconnected piece would need an extra boundary edge, or a path through both disjoint exterior time regions connecting its pieces without passing through the slab. Both are impossible. An interior slab has one specified input and output halfedge and clean first/last rows; no interior barrier. This parsing is unique. Conversely, gluing such shapes at the specified wires creates exactly these barriers and no further shared crossings. Assign the crossing open edge to the outgoing slab; count closed incidences once. The mask weights $q^m(1-q)^f$ then multiply exactly. Root all shapes at the outgoing wire (or final root for suffixes). Translation, reflection and a one-site shift between matchings identify the corresponding rooted shape sums. No assumption that distinct boundary roots are independent is made.
+
+For any one-input/output interior slab, the Kraus measure (Haar controls times counting measure of its internal measured labels) is trace preserving and right-invariant: absorb any unitary on the unique input into its first gate. The radial calculation in Lemma~\ref{lem:spherical} applies verbatim to any such right-invariant measure. Thus its projected-pair potential is multiplied by the scalar
+\[
+ c_a(C)=\int g_a(F_y^\dagger F_y)\,d\mu(y)\in[0,1],
+\]
+where $F_y$ is its restriction to any two orthonormal input columns, and $\int F_y^\dagger F_y\,d\mu=I_2$. After the first single-wire cut the reference rank is at most $d$. Fix its basis at that history; all later instruments preserve its support and propagate the potential exactly across interior slabs, and can only decrease it in expectation across intervening endpoint operations. This argument manipulates projected reference pairs only as proof witnesses, with no physical filtering of the actual records.
+
+At Hartley order set $c_0(C)=1$. This gives the upper bound by entropy per root. For a lower bound the full $d\times d$ Kraus is generically invertible for every connected one-input/output slab. Indeed, for each fixed measured label vector choose any simple undirected path from input to output, and replace path tensors by arbitrary test tensors with delta on the two path legs and all other open legs fixed at zero, respecting fixed measured values and pure resets. Even turns with two input or output legs are legitimate arbitrary test tensors. All nonpath gates fix their open legs at zero. The effective test matrix is the identity, so the determinant polynomial in gate entries is not identically zero. A holomorphic polynomial vanishing on $U(N)$ vanishes identically, by complexifying the real coordinates of the exponential of Hermitian matrices near the identity; repeat over all gates. Thus the Haar zero set is null by real-analyticity on the compact connected product manifold. The finitely many outcome labels preserve this null conclusion also under Born weighting. This proves the needed generic transfer rank; it does not assert any other min-cut rank saturation.
+
+\section{Positive renewal and the entropy-order singularity}\label{sec:renewal}
+For an interior irreducible $C$ of $n$ layers let $m=n+k$ be its counted random open edges (excluding incoming and including outgoing) and $f$ its incident closed wires. Because a triple of consecutive widths one creates an interior barrier, $k\ge\lfloor n/3\rfloor$; if $n>1$ then $k\ge1$. This triple argument also holds for prefix, suffix, and barrier-free rooted full components, with their respective permitted endpoint cuts. The number of connected shapes rooted at a physical wire with $m$ open edges is at most $C16^m$: a stopped, deterministic breadth-first exploration queries at most $4m$ wire ports of at most $m$ gate vertices; encode open/closed bits, including cycles, and at most two choices of omitted input halfedge. Also $f\le4m$. Thus the normalized positive shape series
+\begin{equation}\label{eq:renew}
+ \mathcal A_a(w,q)=\sum_{C\text{ interior}} c_a(C)q^{k(C)}(1-q)^{f(C)}w^{n(C)}
+\end{equation}
+is holomorphic for $|w|<2$ and sufficiently small complex $q$. Indeed with $K=16|q|(1+|q|)^4$ choose $q_0$ so $K<1$ and $16(1+|q|)^4\cdot2K^{1/3}<1$; the absolute length-$n$ sum is bounded by $C[32(1+|q|)^4]^n\sum_{k\ge\lfloor n/3\rfloor}K^k$. This is summable uniformly on a slightly smaller closed polydisk. The endpoint series without potentials obey the same bound. At $q=0$, only clean length-one slabs remain; each has two input choices, so $\mathcal A_a(w,0)=2\lambda_{d,a}w$. For real $0\le a\le1$, the bound $2/3\le\lambda_{d,a}\le1$ and uniform convergence give by Rouch\'e a unique simple zero $w_a(q)$ of $1-\mathcal A_a$ in $|w|<1$, near $(2\lambda_{d,a})^{-1}$, positive by symmetry and proximity. Its derivative in $w$ is positive. The implicit function theorem gives analytic dependence on $q$ at zero.
+
+The positive renewal sequence $U_{n,a}=[z^n](1-\mathcal A_a(qz,q))^{-1}$ counts concatenated slabs. Removing the simple pole at $w_a$ shows
+\[
+ q^{-n}U_{n,a}=\frac{w_a^{-n}}{w_a\partial_w\mathcal A_a(w_a,q)}+O(R^{-n}),\quad w_a<R<1.
+\]
+For the actual entropy upper bound sum over prefix, interior renewal, suffix and the barrier-free shapes, using the component potential comparison and discarding endpoint factors. The normalized endpoint series are analytic on the larger disk, so their convolution is $O((q/w_a)^T)$. For a lower bound fix a two-gate clean directed prefix with both EPR inputs at the first gate, and a one-gate clean suffix rooted at the terminal leaf. Insert any sequence of irreducible interior slabs of total length $T-3$. These are distinct rooted component occurrences by unique parsing, with exactly one top leaf. Their prefix/suffix mask weight is $q^3(1-q)^5$. First gate leaves $\pi_d$, hence a fixed pair has potential $1/d$; second and final gates each multiply by $\lambda_{d,a}$. For Hartley the generic full rank above yields $\ln d$. Therefore the entropy lower is a positive fixed multiple of $q^3(1-q)^5U_{T-3,a}$. Both roots are $q/w_a(q)$. Thermodynamic-first root expectations exist: for small $q$, a component reaching spatial distance of order $L$ has a simple open path of length order $L$, probability at most $\sum_{j\ge cL}(4q)^j$; the bounded root reward then converges to that of the infinite strip.
+
+For $a>1$, $S_a\le S_1$ supplies the upper root. Within each selected isolated one-root component in the lower construction, final rank is at most $d$. With $\epsilon=1-\lambda_{\max}$, $S_1\le C_{d,\delta}\epsilon^{1-\delta}$ and $S_a\ge S_\infty\ge\epsilon$. Conditional Jensen on that component's normalized Born ensemble gives mean entropy at least a positive constant times $\prod_C c_1(C)^{1/(1-\delta)}$. Multiply the original \emph{unpowered} mask probabilities and sum. This yields the same positive renewal but with scalar powers $c_1(C)^b$, $b=1/(1-\delta)$. Its root converges to $w_1$ as $b\downarrow1$ by uniform series convergence and simple-root stability. Taking temporal liminf then $b\downarrow1$ proves exact freezing for all $a\ge1$, including infinity.
+
+For complex entropy order $\zeta$ with $0<\Re\zeta<2$, define the potential by\[ g_\zeta(B)=\frac{\sqrt{\det B}}{\sinh x}\int_0^x\cosh(2(1-\zeta)t)\,dt.\] The modulus is at most $g_{\Re\zeta}(B)\le\Tr B/2$, using symmetry about $\zeta=1$. Trace-preserving completeness and the shape majorant imply joint holomorphy of (\ref{eq:renew}) on this strip near the root. At order zero, generic full rank gives $g_a(B)\to\Tr B/2$ almost surely and hence $c_a(C)\to1$. Dominated convergence yields continuity. Each $c_a(C)$ is nonincreasing on $[0,1]$, because the integrand $\cosh(2(1-a)t)$ decreases; the clean coefficient is strictly decreasing (a positive-measure set of unequal positive compression eigenvalues). Thus the root $w_a$ strictly increases and $r_a$ strictly decreases until order one. The analytic potential has zero first derivative there by symmetry, and for nondegenerate $B$ its second derivative is $(4/3)\sqrt{\det B}x^3/\sinh x>0$. This is nonnegative on every slab and strict on clean gates. The implicit equation gives $w_1'=0$, $w_1''=-\partial_a^2\mathcal A/\partial_w\mathcal A<0$, and the left second derivative of $q/w_a$ is positive. Its actual right branch is constant, giving the stated $C^1$ but not $C^2$ behavior.
+
+The first correction in $q$ is exact. An interior irreducible of one excess edge has one width two; clean endpoints and no internal run of three unit widths force four layers, with widths $(1,1,2,1,1)$ including its input. A nonmonotone path would consume two excess edges, so the backbone is directed. The extra edge attaches a dangling source or sink, not a parallel wire. For a prescribed output there are $2^4$ backbones and two extras each, giving 32 shapes. A side source prepares a pure state independent of incoming information, absorbed into the receiving Haar gate. A dangling sink supplies a complete row instrument on the side output; integrating its squared row norms gives $d$, so homogeneity and the rectangular Haar law recover the exact clean multiplier. Thus each shape has scalar $\lambda_{d,a}^4$, also valid at Hartley order. Therefore
+\[
+ \mathcal A_a(w,q)=2\lambda_{d,a}w+q[-4\lambda_{d,a}w+32\lambda_{d,a}^4w^4]+O(q^2).
+\]
+At $w=(2\lambda_{d,a})^{-1}$ the bracket vanishes. Implicit differentiation proves (\ref{eq:lead}); higher orders freeze at $a=1$. This completes Theorem~\ref{thm:root}. A separately audited finite shape calculation gives a strictly positive cubic correction in the von Neumann case; we do not need that refinement for the operational theorem.
+
+\section{Uniform joint-time concentration}\label{sec:concentration}
+Write $Z_i$ for the component entropy per top root, zero for inactive roots, so that the total entropy has the law of $\sum_i Z_i$ and $0\le Z_i\le b=\ln d$. Let $X_i=Z_i$ if its connected open component has at most $M$ open edges, and zero otherwise. Stopped breadth-first exploration needs mask information within spatial radius $M+2$ even to detect that the component is too large. The bound of Section~\ref{sec:renewal} gives, uniformly in time and finite ring size,
+\[
+ \E(Z_i-X_i)\le b\sum_{m>M}(16q)^m.
+\]
+For $L>4M+10$ the truncated rooted shape lifts exactly to the infinite strip. Hence, writing $\mu_L=\E\sum_i X_i$, we have
+\begin{equation}\label{eq:couple}
+ |\E_\pi S_a(T)-Lh_{T,a}|\le2bL\sum_{m>M}(16q)^m,\quad
+ |\mu_L-Lh_{T,a}|\le bL\sum_{m>M}(16q)^m.
+\end{equation}
+No joint time/size inference from an unproved exchange of limits is used. Roots separated by cyclic distance greater than $2M+4$ have jointly independent $X_i$: exploration data are disjoint and, conditional on these mask shapes, nonzero rewards belong to different components with factorized Born instrument laws. The dependence graph has degree at most $4M+8$ and can be colored with $R\le4M+9$ colors. Since covariances vanish off this graph and $\E X_iX_j\le b\E X_i$, the variance of the sum is at most $Rb\mu_L$. For the lower tail, apply H\"older across colors and the chord bound $e^{-x/b}\le1-(1-e^{-1})x/b$ for $0\le x\le b$:
+\[
+ \E e^{-\sum_i X_i/(Rb)}\le\exp[-(1-e^{-1})\mu_L/(Rb)],
+\quad
+ \Pr_\pi(S_a\le\mu_L/2)\le e^{-(1/2-e^{-1})\mu_L/(Rb)}.
+\]
+Take $M=\lceil A\ln L\rceil$ with $A$ fixed sufficiently large, after shrinking $q_0<1/16$. At $T=\lfloor c\ln L\rfloor$, the exact temporal root gives $Lh_{T,a}=L^{\beta_a+o(1)}$. The error in (\ref{eq:couple}) can be made $o(Lh_{T,a})$. If $\beta_a>0$, $\mu_L\gg\ln L$, and the variance estimate and tail comparison imply relative concentration; if $\beta_a<0$, the entropy tends to zero in mean. This proves the entropy part of Theorem~\ref{thm:memory}, including the rank-versus-entropy window. For min entropy below $c_*$ it further gives
+\begin{equation}\label{eq:max}
+ m_L:=\E_\pi\lambda_{\max}(\rho_y)\le 2\exp[-a_0\mu_L/\ln L]
+\end{equation}
+for some constant $a_0>0$ and $\mu_L=L^{\beta_1+o(1)}$, by splitting on $S_\infty\le\mu_L/2$. This stretched exponential bound is used for growing logical dimension.
+
+\section{Passive coding and converse}\label{sec:code}
+Write $D=d^L$, and let $M_y$ be the trajectory Kraus matrix indexed by complete record $y$ with base measure $d\nu$ (control and mask probabilities times counting measure for outcomes). Set $E_y=M_y^\dagger M_y$, $p_y=\Tr E_y/D$ and $\sigma_y=E_y/\Tr E_y$ whenever $p_y>0$. Completeness is $\int E_y\,d\nu=I_D$. Under the maximally mixed physical input, $p_y\,d\nu$ is its actual Born law, and the physical posterior has the same eigenvalues as $\sigma_y$. It is not assumed that any encoded input has this law.
+
+\paragraph{Achievability.} Choose a Haar random orthonormal frame $V:\mathbb C^K\to\mathbb C^D$ independent of all future controls (a code candidate). The unnormalized encoded logical reference posterior on a maximally entangled test input is $A_y=(V^\dagger E_yV)^T/K$, with actual probability density $p_y^V=\Tr A_y$. For each fixed trace-one positive matrix $\sigma$, the Haar column second moment gives diagonal variance at most $\Tr\sigma^2/D^2$, and offdiagonal mean squared magnitude at most $2\Tr\sigma^2/D^2$ (condition the second column on the first). Hence
+\[
+ \E_V \left\|(D/K)V^\dagger\sigma V-I_K/K\right\|_1
+ \le \sqrt{2K\Tr\sigma^2}.
+\]
+This follows by summing the variances into a Frobenius bound and using the rank-$K$ trace norm inequality. Consequently the integrated cq trace norm obeys
+\begin{align*}
+ \E_V\int\|A_y-p_y\pi_K\|_1d\nu
+ &=\E_V\int p_y\|(D/K)V^\dagger\sigma_yV-I_K/K\|_1d\nu\\
+ &\le\sqrt{2K\E_\pi\Tr\sigma_y^2}\le\sqrt{2K m_L}=:\eta_L.
+\end{align*}
+There exists a \emph{deterministic} frame with this upper bound, chosen before the actual circuit. Tracing the cq comparison yields $\int|p_y^V-p_y|d\nu\le\eta_L$, and the triangle inequality then yields $\int p_y^V\|A_y/p_y^V-\pi_K\|_1d\nu\le2\eta_L$. For each record the encoded joint branch is pure. Uhlmann's theorem supplies a physical isometric decoder with ancilla, then trace the ancilla, with conditional infidelity at most twice the half trace distance of the reference marginal from $\pi_K$. A measurable decoder can be selected using finite approximation nets, with arbitrarily small error. The resulting average entanglement infidelity is at most $2\eta_L$. Using the normalized Choi-state trace norm and the dimension-$K$ diamond bound, the recovered channel has diamond distance from the identity at most $2K\sqrt{2\eta_L}$. The latter bound follows by expressing a pure test state as a reference-side matrix applied to the normalized maximally entangled state, with operator norm at most $\sqrt K$, then convexity.
+
+Choose $K=\lfloor\exp(a_0\mu_L/(20\ln L))\rfloor\le D$. Equation~\eqref{eq:max} gives $\eta_L\le 2\exp[-19a_0\mu_L/(40\ln L)]$ and the diamond error vanishes. The logical size has $\ln K=L^{\beta_1+o(1)}$. No intervening feedback, recovery, or quantum side channel is used.
+
+\paragraph{Arbitrary-encoder converse.} Let the initial physical marginal of an arbitrary CPTP encoded maximally entangled input be $\rho$. The actual mean physical posterior entropy is the concave perspective
+\[
+ \mathcal F(\rho)=\int \Tr(M_y\rho M_y^\dagger)\,
+ S\!\left(\frac{M_y\rho M_y^\dagger}{\Tr(M_y\rho M_y^\dagger)}\right)d\nu.
+\]
+Conjugating the input by any product of on-site Weyl unitaries can be absorbed into the independent first Haar matching by right multiplication; therefore $\mathcal F$ is invariant under this conjugation. Their exact input twirl is $\pi_D$, and concavity implies $\mathcal F(\rho)\le\mathcal F(\pi_D)=\E_\pi S_1(T)$. For the actual ensemble of reference-physical joint states, coherent information is upper bounded by physical marginal entropy, cannot increase under any terminal decoder, and is convex under mixing decoded states. If the recovered average Choi state has entanglement fidelity $f_L\to1$, put $\delta_L=\sqrt{1-f_L}$. Conditional entropy continuity in the reference dimension gives
+\[
+ (1-2\delta_L)\ln K-(1+\delta_L)h\big(\delta_L/(1+\delta_L)\big)
+ \le \E_\pi S_1(T)=L^{\beta_1+o(1)}.
+\]
+This also permits a mixed joint branch from an inaccessible encoder environment. It proves the logical-size converse below threshold.
+
+If $c>c_*$, write $\epsilon_L=\E_\pi S_1(T)\to0$. For each actual encoded branch project its physical marginal onto a maximal eigenvector with eigenvalue $b_y$. Normalizing the projected joint state gives a product on reference and physical side at half trace distance at most $\sqrt{1-b_y}\le\sqrt{S(Q_y)}$; use a purification and contractivity of trace distance. This is only a comparison state, not a physical postselection. Decoding these product comparators by the same actual conditional decoder and averaging with the encoded probabilities gives a separable state within trace distance $\sqrt{\epsilon_L}$ by Jensen and the twirled perspective bound. Its overlap with a maximally entangled state is at most $1/K$. Thus $f_L\le1/K+\sqrt{\epsilon_L}$, uniformly in input encoding, decoder and logical dimension. This proves Theorem~\ref{thm:memory}.
+
+\section{Context and scope of verification}
+The novel candidate content is the synthesis of actual-Born rank-two potential multiplication, native spatial component renewal, the entropy-order freezing law, and the uniform logarithmic-time achievability/converse. The standard spherical integrals, harmonic means, entropy continuity, rank-one Haar moments, Uhlmann fidelity, and classical component enumeration principles are not claimed as new in isolation. Related primary work establishes the measurement-induced transition, dynamical purification, Hartley percolation and random-matrix models; see the references below. In particular global truncated-matrix and simultaneous large-dimension/depth regimes do not by themselves supply the finite-$d$ spatial fixed-$q$ coefficients and order singularity proved here. External priority is not established, nor has this consolidated manuscript received independent human expert review. The underlying written derivations were internally independently checked; they are not an end-to-end Lean formalization. The finite Lean certificates in the wider research portfolio address separate, precisely labeled finite algebraic claims. No claims about a full phase diagram, the critical point, exponential positive-phase passive memory, practical encoder efficiency or admissions outcomes are made.
+
+\begin{thebibliography}{9}
+\bibitem{skin} B. Skinner, J. Ruhman, A. Nahum, Measurement-induced phase transitions in the dynamics of entanglement, arXiv:1808.05953 (2018).
+\bibitem{gh} M. J. Gullans, D. A. Huse, Dynamical purification phase transition induced by quantum measurements, arXiv:1905.05195 (2019).
+\bibitem{fhh} L. Fidkowski, J. Haah, M. B. Hastings, How dynamical quantum memories forget, arXiv:2008.10611 (2020).
+\bibitem{bsc} V. Bulchandani, S. L. Sondhi, J. T. Chalker, Random-matrix models of monitored quantum circuits, arXiv:2312.09216 (2023).
+\bibitem{kie} M. Kieburg, A. B. J. Kuijlaars, D. Stivigny, Singular value statistics of matrix products with truncated unitary matrices, arXiv:1501.03910 (2015).
+\bibitem{bee} C. W. J. Beenakker, Entropy and singular-value moments of products of truncated random unitary matrices, arXiv:2501.11085 (2025).
+\bibitem{de} A. De Luca, X. Liu, A. Nahum, T. Zhou, arXiv:2312.17744 (2023).
+\bibitem{ger} Gerbino et al., arXiv:2603.10751 (2026).
+\end{thebibliography}
+
+\section*{AI disclosure}
+AI assistance was used in the development and drafting of the mathematical arguments, computational checks and independent written verification. The detailed proof supplements and their audit records accompany this manuscript. The work is a research manuscript and external expert review and historical priority remain pending. The precise human contribution statement should be confirmed before any external submission.
+\end{document}

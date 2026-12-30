@@ -1,0 +1,316 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\MR}{\mathrm{MR}}
+\newcommand{\IOMR}{\mathrm{IOMR}}
+\title{Exact Width Thresholds for Metric Repair with Binary Integer Lengths}
+\author{Sai Suhas Rangineeni}
+\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Exact Width Thresholds for Metric Repair with Binary Integer Lengths}}
+\begin{document}\maketitle
+
+\begin{abstract}
+We locate the first hard treewidth and pathwidth for unrestricted and increase-only metric repair on simple graphs with positive binary integer edge lengths and unit modification costs. Both variants admit strongly polynomial algorithms at treewidth at most two and pathwidth at most three, whereas a cost-preserving Partition reduction is planar, has treewidth at most three and pathwidth at most four, and uses only six vertices per item and two terminals. The pathwidth-three algorithm retains normalized upper and lower bounds on the three active distances. Its polynomial state bound follows from a common-route lemma for coordinate histories, an invariant allowing simultaneous switches of disjoint traces, and an extremal replacement argument controlling the signed differences of arbitrarily long common histories. Thus, assuming $\mathrm P\ne\mathrm{NP}$, the first hard treewidth and pathwidth are three and four, respectively. The lower-bound construction, graph-to-schedule semantics, actual selected-history analysis, principal finite-table state bound and executable dominance-pruned memoized recurrence have independent Lean replays under the explicit local schedule conditions. The complete algorithm and complexity proof are also given in writing; we distinguish these verified endpoints from an end-to-end implementation theorem.
+\end{abstract}
+
+\section{Statement and prior work}
+An undirected graph with positive edge lengths is consistent if no edge is longer than an alternative walk connecting its endpoints. A metric repair is a modification of some lengths to make the graph consistent, with cost one per changed edge. We consider unrestricted repair $\MR$ and increase-only repair $\IOMR$.
+
+Etgar, Gilbert and Tucker-Foltz~\cite{egt} give algorithms polynomial in the maximum integer weight for fixed treewidth, and a Partition reduction at pathwidth at most six. Their Section~8 asks whether the dependence on weight magnitudes is necessary already at treewidth two and where the first hard widths occur. We resolve these width questions in the stated simple-graph, unit-cost, positive binary integer model.
+
+\begin{theorem}[Upper bounds]\label{upper}
+Both $\MR$ and $\IOMR$ admit strongly polynomial exact algorithms on simple graphs of treewidth at most two, and on simple graphs of pathwidth at most three. Both algorithms return a minimum support and valid repaired lengths.
+\end{theorem}
+
+\begin{theorem}[Lower bounds]\label{lower}
+Both repair variants are NP-hard on planar simple graphs of treewidth at most three and pathwidth at most four, by a polynomial-time reduction from positive-integer equal-sum Partition. More precisely, for $m=n+1$ positive input integers of total $2T$, the construction has $6m+2$ vertices, integer lengths at most $4T+6n+8$, and repair budget $m$.
+\end{theorem}
+
+\begin{corollary}
+Assuming $\mathrm P\ne\mathrm{NP}$, the first hard treewidth is three and the first hard pathwidth is four. These are weak hardness thresholds: for every fixed treewidth the bounded-weight algorithms of~\cite{egt} are pseudo-polynomial for integer lengths in both modes, while the present reductions are from Partition.
+\end{corollary}
+
+We allow pseudometrics during the algorithms. If a pseudometric realizes all kept positive integer lengths and all required lower bounds, its pointwise maximum with the discrete metric of off-diagonal value one preserves these lengths and lower bounds and becomes a metric. Metrics or pseudometrics agreeing on a common vertex set glue isometrically: in the union of their complete weighted graphs, replace every excursion into one side by the distance between its entrance and exit vertices on the common set. Thus shortest distances preserve each original restriction. Disjoint pieces can be joined using sufficiently large finite cross-distances.
+
+\section{Treewidth two: interval tables}
+
+Treat each biconnected block independently, since pseudometrics on blocks meeting in a single vertex glue there. Bridges need no change. Every nontrivial biconnected graph of treewidth at most two admits a binary two-terminal series-parallel expression. Indeed a reduced width-two tree decomposition has a vertex private to a leaf bag and hence a vertex of degree at most two; in a biconnected block its degree is at least two. Suppress a degree-two vertex, merging any resulting parallel pair, and repeat. Each suppression is a minor operation and preserves biconnectivity until a single edge remains. Reversing these operations gives the expression.
+
+For a two-terminal subnetwork $X$, let $f_X(t)$ be the minimum repair cost allowing terminal distance $t\geq0$, capped at $M=m+1$ if infeasible, where $m$ is the number of original edges. At a leaf of length $w$, the cost is zero at $w$ and one elsewhere, with cost $M$ for $t<w$ in the increase-only case. The terminal gluing property gives
+\[
+ f_{X\parallel Y}(t)=\min(M,f_X(t)+f_Y(t)),
+\]
+and for a series composition,
+\[
+ f_{X\circ Y}(t)=\min\bigl(M,\min_{|x-y|\leq t\leq x+y}(f_X(x)+f_Y(y))\bigr).
+\]
+At each budget $c<M$ store the connected components of the feasible set $F_c=\{t:f_X(t)\leq c\}$. They are finite unions of closed intervals, possibly points or rays. For every split $i+j=c$ and every pair of child intervals $I=[a,b]$, $J=[u,v]$, a parallel composition uses their intersection and a series composition uses
+\[
+ I\star J=[\max(0,a-v,u-b),\ b+v].
+\]
+This follows directly from the existence of $x\in I,y\in J$ with $|x-y|\leq t\leq x+y$: take $x=\max(a,t-v,u-t)$ and $y=\max(u,|x-t|)$, with the usual conventions for infinite endpoints. Merge intervals that overlap or touch.
+
+To bound table size define $B(f)$ as the sum of the component counts over all $M$ budgets. For parallel composition, on the common refinement into point cells and open interval cells write $f_i$ for the cost on cell $i$, starting at zero. Then
+\[
+ B(f)=M-f_0+\sum_{i>0}\max(0,f_{i-1}-f_i).
+\]
+Every component starts either at zero or at a downward crossing of its integer threshold. The initial term and each downward jump of the capped sum are bounded by the corresponding sum for the children, giving $B(h)\leq B(f)+B(g)$.
+
+For series composition, label an output component $C$ by its budget $c$. Choose a pair $x,y$ of minimum total child cost among those whose triangle interval $[|x-y|,x+y]$ meets $C$. The minimum is attained since costs are bounded integers and the feasible witness set is nonempty. That whole triangle interval is contained in $C$. Write $x\geq y$ by interchanging the children if needed. Charge $(c,C)$ to the first child, residual budget $a=c-g(y)$, and the component $I$ of its feasible set containing $x$. The whole $I\star\{y\}$ is connected and feasible at budget $c$ and meets $C$, hence is contained in $C$. Minimality also implies $f(x)=\min_{t\in I}f(t)$, and $C$ contains every $t\in I$ with $t\geq x$ because $|t-y|\leq t\leq t+y$.
+
+If two charged pairs $(c,C)$ and $(c',C')$ have the same child, residual budget and component $I$, their witnesses have first coordinates $x,x'\in I$. Then $\max(x,x')$ lies in both $C,C'$. Assume $c\leq c'$. Nested feasible layers imply $C\subseteq C'$. The first witness is therefore available for the second component, so minimality and equality of first-child minimum costs imply $g(y')\leq g(y)$. The same residual budget gives $c'\leq c$. Thus $c=c'$ and the overlapping components coincide. This is an injection into the disjoint union of the two child budget-component sets, proving the same subadditive bound for series composition.
+
+Each leaf contributes exactly $M$ components across budgets. Therefore a subexpression on $s$ edges contains at most $sM$ intervals. A merge of child sizes $s,t$ examines at most $stM^2$ interval pairs; summing $st$ over the tree gives at most $m(m-1)/2$. Sorting and merging yields $O(m^4\log(m+1))$ arithmetic operations, and the finite endpoints are bounded by sums of original lengths. All arithmetic has polynomial bit length. Backtrack from any point in the lowest nonempty root layer using the above witness formulas and glue the pseudometrics. Flooring distinct-vertex distances at one gives the required optimal repair. This proves the treewidth-two assertion of Theorem~\ref{upper}.
+
+\section{Pathwidth three: normalized triangle states}
+
+\subsection{A schedule with three persistent pair positions}
+For fixed pathwidth three a path decomposition can be found in polynomial time by the fixed-width construction of Bodlaender and Kloks~\cite{bk}. Start with an introduce/forget sequence with at most four live vertices. Keep four positions occupied by adding fresh isolated dummy vertices: replace a forgotten vertex by a new dummy, and replace a dummy when a real vertex is introduced. Initial and final dummy replacements ensure each relevant four-bag has both an incoming and outgoing triple. Consecutive bags differ by one replacement, and genuine vertex occurrences remain intervals. There are $O(|V|)$ changes. Assign each genuine edge to exactly one bag containing its endpoints.
+
+For a bag with identical incoming and outgoing triples the fourth vertex appears in that bag alone; its incident edges constitute a star to the triple. For different triples, one vertex $A$ leaves and another $X$ arrives. Process edges internal to the incoming triple, the possible edge $AX$, and edges internal to the outgoing triple. Each edge is processed only at its assigned bag. The middle replacement is called a \emph{slide}. Since the graph is simple there is at most one edge $AX$. The three boundary positions persist, and their three unordered pairs are denoted $a,b,c$. A slide moves exactly two pair positions. Their schedule is independent of repair choices.
+
+For a fixed support choice a kept edge of length $w$ imposes both upper and lower bound $w$ on its distance. A selected edge imposes no bound in $\MR$ and only the lower bound $w$ in $\IOMR$. Charge one per selection. Because allowing a selected edge to remain unchanged never lowers the final optimum below the true minimum, these are valid budget semantics.
+
+For each support choice retain the exact feasible boundary-triangle region
+\[
+ \mathcal P(D,R)=\{\,t:\ R_i\leq t_i\leq D_i\ (i=a,b,c),\ t\text{ a nonnegative triangle}\,\}.
+\]
+The upper bounds $D_i$ may be infinite. Normalize them to an extended triangle, and the nonnegative lower bounds so that
+\[
+ R_i\leq D_i,\qquad R_i\leq R_j+D_k
+ \quad(\{i,j,k\}=\{a,b,c\}).
+\]
+The initial profile has $D_i=\infty$ and $R_i=0$. The normalized conditions imply feasibility: take the extended upper triangle, replacing its infinite entries by a common sufficiently large finite number. At least two entries must be infinite if any is, so the triangle inequalities persist.
+
+\subsection{Exact cap, lower-bound, star and slide operations}
+An upper bound $w$ on pair $c$ rejects the state if $w<R_c$. Otherwise, using simultaneous right-hand sides, update
+\begin{align*}
+ D_c'&=\min(D_c,w), &
+ D_a'&=\min(D_a,D_b+w), &
+ D_b'&=\min(D_b,D_a+w),\\
+ R_c'&=R_c,&
+ R_a'&=\max(R_a,R_b-w),&
+ R_b'&=\max(R_b,R_a-w).
+\end{align*}
+The new inequalities follow from the old ones, the upper cap and the triangle inequalities; conversely the new region contains only triangles in the old region satisfying the cap. Normalization persists. If $D_c<w$ the operation is redundant. Otherwise $D_c'=w$. The upper update is the triangle's shortest-path closure. For example $R_a\leq D_b+w$ follows from $R_a-D_b\leq R_c\leq w$, and $R_b-w\leq D_a$ follows from $R_b\leq R_c+D_a$. Thus $R_a'\leq D_a'$; similarly for $b$. The lower differences between the two uncapped slots are bounded by $w$ by their max formula. For closure with the stationary lower bound, if $D_b'=D_b$ use the old inequalities; if $D_b'=D_a+w$, then $D_b'\geq w\geq R_c$ and $R_a'\leq D_a$. This yields all the remaining inequalities by symmetry. The same argument with infinite bounds uses the conventions for extended addition and subtraction; no subtraction of two infinite quantities is needed.
+
+A lower bound $q$ on $c$ rejects if $q>D_c$. Otherwise leave $D$ fixed and set
+\[
+ R_c'=\max(R_c,q),\quad
+ R_a'=\max(R_a,q-D_b),\quad
+ R_b'=\max(R_b,q-D_a).
+\]
+These constraints are again exactly the old region intersected with the new bound; they follow from the triangle inequalities and imply the old constraints. The new lower entries are at most the old upper bounds by $q\leq D_c\leq D_a+D_b$, and the cross inequalities follow by substituting the displayed maxima. Thus the updated profiles are feasible whenever their respective rejection test passes.
+
+The following elementary extension test supplies all other operations. For a prescribed triangle on terminals $1,2,3$ with distances $t_{ij}$, a fourth vertex can have arm distances in intervals $[l_i,h_i]$ exactly when, for every pair,
+\[
+ \max(l_i-h_j,l_j-h_i)\leq t_{ij}\leq h_i+h_j.
+\tag{1}
+\]
+Necessity follows from triangle inequalities. For finite upper bounds, set
+\[
+ d_i=\min_j(h_j+t_{ij}),\qquad t_{ii}=0.
+\]
+Then $l_i\leq d_i\leq h_i$ by (1); the triangle inequalities imply $|d_i-d_j|\leq t_{ij}$. For any minimizing indices $p,q$, inequality (1) gives $h_p+h_q\geq t_{pq}$, and hence $d_i+d_j=h_p+t_{ip}+h_q+t_{jq}\geq t_{ij}$. Thus the four-point extension exists. Infinite upper bounds can be replaced by sufficiently large finite bounds for this test, since all prescribed distances and lower bounds are finite. 
+
+For a star enumerate its at most eight support choices. A kept leg has $l_i=h_i=w_i$; a modified leg has $h_i=\infty$ and $l_i=w_i$ in $\IOMR$ or zero in $\MR$; an absent leg has $[0,\infty)$. By (1), the star imposes exactly the pair upper bounds $h_i+h_j$ when finite and lower bounds $\max(0,l_i-h_j,l_j-h_i)$. Process these elementary bounds. The new center occurs nowhere else so the test is exact.
+
+For a slide let the stationary vertices be $B,C$, the old third vertex $A$ and new one $X$. Given the prescribed new triangle on $X,B,C$, the old arm intervals from $A$ to $B,C$ are the old moving profile entries, and the arm from $A$ to $X$ is the slide interval. Relation (1) shows that a kept slide of length $w$ gives, on each moving pair $i$,
+\[
+ D_i'=D_i+w,\qquad R_i'=\max(0,R_i-w,w-D_i),
+\tag{2}
+\]
+while a selected slide has $D_i'=\infty$ and $R_i'=\max(0,w-D_i)$ in $\IOMR$ or zero in $\MR$. An absent slide is an uncharged unrestricted deletion. The stationary pair is unchanged. Gluing the old prefix along its prescribed triangle validates this projection in both directions.
+
+For (2), the two new moving upper bounds differ by at most the stationary upper bound $D_c$, and their sum dominates it. The terms $R_a-w$ and $R_b-w$ differ by at most $D_c$, as do $w-D_a,w-D_b$ when finite. Thus the maxima have the same difference bound. Also $R'_a\leq R_c+D'_b$ because both nonzero candidate terms satisfy it, and $R_c\leq R'_a+D'_b$ since $R'_a\geq R_a-w$. The other inequalities are symmetric. If a slide is deleted the upper moving bounds are infinite, and the new lower difference condition follows from the old upper triangle. These verifications prove normalization for all slide operations.
+
+\subsection{Dominance and retained histories}
+At each elementary time, cost, and pending local choice keep only profiles maximal under larger $D$ and smaller $R$, removing equal duplicates. All operations are monotone for this order, including their feasibility tests. The procedure is exact by induction: any discarded feasible prefix can be replaced by a dominating retained one of the same label, and the identical continuation preserves dominance and feasibility. In particular each retained terminal profile has a witnessing history with all prefixes maximal among reachable profiles at their respective time, cost and pending choice. Pad local choices by identities so the schedule of operations and slide positions is fixed; each label has only constantly many pending choices.
+
+The remaining task is to bound these maximal tables independently of the numerical magnitudes.
+
+\section{Coordinate histories and their switch bounds}
+
+Use signed coordinates $D_i$ and $S_i=-R_i$, so larger means better in both layers. Fix a retained history. A genuine finite $D$ is born at an upper cap; a negative $S$ either starts at a direct lower bound or arises from a $D$ through a subtraction, called a mark. Treat a direct lower-bound birth as already marked. Each history has at most one mark. Between these events a continuing coordinate stays on a pair, adding the length of every kept slide moving that pair, or switches from one pair to the other uncapped pair when an upper cap is imposed on the third, adding its length $w$. A switch across a cap forces the capped distance to equal $w$: if it were already strictly smaller, normalization makes the switched candidate strictly worse than staying. In the $S$ layer ordinary increments are also nonnegative, so a negative continuing history is negative throughout its ordinary portion.
+
+For analysis only, replace infinite $D$ by a common integer sentinel $K_0$ larger than twice the sum of the maximum absolute local constants of the entire schedule, plus one. Clip moving upper distances at $K_0$. Genuine finite trace values are bounded by that sum because they start at a local constant, then add a local constant at each ordinary step and subtract at most one at a mark. No true finite trace starts from the sentinel, and subtractions from it cannot create a negative $S$. Thus the convention preserves all relevant inequalities and traces. The infinity pattern remains a valid extended triangle under this coding.
+
+At a numerical tie choose the latest mark in the $S$ layer, then the latest finite birth, then the smallest ordinary predecessor slot; finish any remaining tie by a fixed order. A freshly born upper distance wins a tie at its own cap. Ordinary arcs preserve both timestamps, and a marked arc assigns the current mark time while preserving the chosen birth. Consequently local tie-breaking selects the same priorities as fully expanding the numerical recurrence: a discarded tied earlier-origin prefix cannot improve a later candidate with its continuation.
+
+\begin{lemma}[Common route]\label{route}
+Two ordinary, mark-free portions of histories which occupy the same slot at both ends of a time interval occupy the same slots throughout that interval.
+\end{lemma}
+\begin{proof}
+Number elementary times up to $T$. Encode the numerical value $v$ and its mark and birth tie priorities by the integer label $((vB+m)B+b)$, where $B=T+2$ and $m,b$ are reverse timestamps in $[0,B-1]$ (use a fixed mark digit for the $D$ layer). An ordinary arc of length $w$ adds $wB^2$ in both layers. The Bellman label at its endpoint is at most the predecessor label plus this cost. Selected ordinary arcs give equality.
+
+Let $f,g$ be the two layers' labels; along the first selected route the difference $g-f$ cannot increase, and along the second it cannot decrease. The routes agree at both endpoints, so these differences are constant along both routes. Every selected arc is therefore tight in both layers. Starting at the common endpoint, each route chooses the smallest tight ordinary predecessor. Each selected predecessor is available to the other route, so they coincide. Backward induction proves the assertion. This argument also applies to two portions in the same layer.
+\end{proof}
+
+\begin{lemma}[Disjoint switches]\label{disjoint}
+On an interval without new marks during which two continuing histories always occupy distinct slots, at most one time contains a switch. Both histories may exchange slots at that time.
+\end{lemma}
+\begin{proof}
+Name the occupied slots $X,Y$ and the free one $Z$. A single switch into the free slot uses a cap on the other occupied slot. An exchange uses a cap on the free slot. Histories of equal sign cannot exchange, since that would need signed values $u+w\leq v$ and $v+w\leq u$ with $w>0$. A continuing distance staying on a capped slot excludes a single switch: the switch forces its cap to attain, so the most recent birth would replace that distance history. In particular two distances cannot switch at all.
+
+On a nonswitching step let $x,y,z$ be the motion increments of the slots, zero at bounds. Any slide moves two slots, and must be kept if either continuing history moves. An absent or removed slide necessarily interrupts one of two distinct occupied slots. Thus $z\leq x+y$. Traced distances gain their increments exactly, traced positive demands lose theirs exactly; other distances can gain at most their increments, and other demands can lose at most their increments.
+
+For two positive demand histories, immediately after a single switch and renaming the occupied slots, $R_Z\geq R_X+R_Y$: the old demand remains on the newly free slot, the moved demand lost $w$, and the other demand is at most $w$. The inequality persists on nonswitching steps by $z\leq x+y$. It rules out another switch into the free slot, as both histories remain positive.
+
+For a mixed pair, let the distance occupy $X$ and the demand $Y$. After a first switching time the following inequalities hold:
+\[
+ D_X\geq D_Z+R_Y,\qquad D_X+R_X\geq D_Y+R_Y.
+\tag{3}
+\]
+For a single distance switch with old value $A$ and cap $w$ on $Y$, we have $D_X=A+w$, $D_Z\leq A$, $R_Y\leq D_Y\leq w$. The first inequality follows; normalization gives $R_Y\leq R_X+D_Z$, proving the second. A demand cannot switch singly while the distance stays on the attaining cap. For an exchange with old distance $A$, old demand $B$ and cap $w$, the new names give $D_X=A+w$, $R_Y=B-w$, $D_Z\leq w$, $D_Y\leq A$, $R_X\geq B$. As $R_Y\leq D_Y\leq A$, the first inequality follows, and the second follows from $A+w+B>A+B-w$. Both inequalities persist on nonswitching steps: the first right-hand side increases by at most $z-y\leq x$ and, in the second, the left cannot decrease and the right cannot increase. A further single distance switch with cap $v$ would require $D_X+v\leq D_Z$, contradicting the first inequality; a simultaneous exchange requires in addition $D_X+v\leq D_Y$ and $R_Y-v\geq R_X$, contradicting the second. This completes all cases.
+\end{proof}
+
+By Lemma~\ref{route}, two mark-free portions have at most one common interval of slots. On each disjoint tail, Lemma~\ref{disjoint} gives at most one switch per history, plus at most one step entering or leaving the common interval. Thus a tail has at most two switches per history. If the common interval has at most one shared switch, each history has at most five switches in the whole mark-free overlap. This counts switch times correctly even if two histories exchange slots simultaneously.
+
+\section{The joint-distance/demand extremum}
+
+Suppose a $D$ history and a positive $R$ history share a mark-free portion with at least two shared switches. At the first shared switch, from $a$ to $b$ using cap $w$ on $c$, the new profile is
+\[
+ (D_a,D_b,D_c)=(A,A+w,w),\qquad
+ (R_a,R_b,R_c)=(B,B-w,H),
+\tag{4}
+\]
+where $A\geq B>w$ and $0\leq H\leq w$. Indeed both switched candidates attain, the original source entries persist by the update rules, and the positive demand and normalization give the inequalities.
+
+Fix the time, cost, pending label, switch direction and cap in (4). We prove that the possible value of $A+B$ at the second common switch can be encoded using only a simple local description of one of $A,B$, or their difference before the mark, and an extremum over a fixed finite layer.
+
+Track the joint histories on $b$ until their next shared switch. Until the first deleted slide moving $c$, every slide must be kept, since any slide meeting $b$ would interrupt the two joint ordinary histories. Write $L_i$ for cumulative motion on slot $i$ up to a time before the next switch. Declare the old residual $H$ expired when $L_c\geq w$ or a slide removes its continuation on $c$. Before expiry,
+\[
+ D_b=A+w+L_b,\quad R_b=B-w-L_b>0,\quad
+ D_c\leq w+L_c,\quad D_a\geq D_b-D_c\geq A+L_b-L_c.
+\]
+Also $D_a\leq A+L_a$ and $L_a\leq L_b+L_c$ since each slide moves two slots. As $L_c<w$, both $D_a,D_c$ are strictly below $D_b$ (using $A\geq B>w$). Thus a joint switch out of $b$ cannot occur before expiry.
+
+Before expiry the residual of the old $H$ contributes at most $w-L_c$ to the demand on $c$. This residual cannot propagate to other slots: at any cap on $a$ or $b$ the cap is at least the corresponding post-step upper bound, which strictly exceeds $w-L_c$ by the preceding inequalities. At a cap $v$ on $c$, it must permit $H\leq v+L_c$. Let $h$ be the minimum of $w$ and all such thresholds on $c$ before expiry. The original $H\leq h$, and the threshold is one cap plus one scheduled motion sum (or just $w$), so comes from a polynomial dictionary of local expressions.
+
+\begin{lemma}[Extremal replacement]\label{extreme}
+For a retained history through the next joint switch, among all reachable profiles of form (4) at its first switch, with the same time, cost, pending label, direction and cap, and with $H\leq h$, the original $A$ is maximal when $B$ is fixed, and the original $B$ is minimal when $A$ is fixed.
+\end{lemma}
+
+\begin{proof}
+Replace (4) by any such profile with $\widehat A\geq A$, $\widehat B\leq B$ and $\widehat H\leq h$, and replay the original suffix. Define an allowance $u$, initially $h$, subtract the motion of $c$ at each kept slide and floor at zero, and set it permanently to zero when a removed slide moves $c$. Before expiry $u\leq\max(0,w-L_c)$; afterwards $u=0$. At every cap $v$ while this residual may persist, $u\leq v$: on $c$ by the definition of $h$, on other slots by the displayed lower bounds on their post-cap distances.
+
+Maintain $\widehat D_i\geq D_i$ for all $i$ and $\widehat R_i\leq R_i$ except possibly $c$, where $\widehat R_c\leq\max(R_c,u)$. These inequalities hold initially. Upper tests away from $c$ and every lower test remain feasible by dominance; upper tests on $c$ pass by $u\leq v$. Any excess sent out of $c$ by an upper cap is at most $u-v\leq0$ and has no effect. A marked candidate made from a larger upper distance can only lower a demand. Kept motion on $c$ decreases the allowance by the same length, and a removed slide on $c$ eliminates its inherited demand. All other updates preserve the displayed inequalities directly. Thus from expiry onward there is weak dominance in every coordinate.
+
+For strictness, expand the finite signed minima at the second shared switch back to (4). Every term is a constant or one starting signed coordinate plus a constant; a mark transfers exactly one upper coordinate with a subtraction. The two runs have identical local choices, hence identical expansions, with the sentinel merely representing no finite bound.
+
+If $A$ grows strictly and $B$ is fixed, every old minimizing term for the carried $D$ at the second switch must come from slots $a,b$ at (4). A fresh birth at or after (4), including $D_c=w$, would defeat the selected earlier birth by the tie rule. Both relevant starting entries therefore grow strictly while other entries improve weakly. The terminal signed minimum strictly improves.
+
+If $B$ decreases strictly and $A$ is fixed, every old minimizing term of the carried negative $S$ must come from its earlier mark, hence not from a new mark after (4). A term inherited from $H$ cannot attain, because it either leaves $c$ with a nonpositive demand contribution or remains until expiry and becomes nonpositive. In either run such a term is strictly above the old negative signed minimum. All attaining terms inherited from slots $a,b$ strictly improve; all other nonexceptional terms improve weakly. Therefore the final signed minimum again strictly improves. 
+
+In either case the same-cost, same-label replay strictly dominates a retained prefix at the second switch, contrary to maximality. Both extrema follow. In fact the same argument applies at the immediately preceding retained prefix: the two carried coordinates remain on $b$, they have the same earlier birth and mark priorities, and the allowance has already expired before the second switch. This is the variant used in the formal replay.
+\end{proof}
+
+\section{Global polynomial bound on the tables}
+
+Call an additive expression simple if it involves a bounded absolute number of births, marks, switch constants and uninterrupted stays. A stay over a specified time interval has a predetermined signed sum: every slide moving that slot during the stay must be kept, and other slides contribute zero. Thus for any fixed length bound the possible expressions are polynomially many across all histories of the input.
+
+\begin{lemma}[Long common differences]\label{difference}
+The signed difference of a distance and a demand on a common mark-free portion with at least two shared switches has polynomially many possibilities across retained histories.
+\end{lemma}
+\begin{proof}
+Follow the entire common portion backwards to the first meeting after the later of the distance's birth and the demand's mark. By Lemmas~\ref{route} and~\ref{disjoint}, each of the two tails preceding the first shared switch has at most two switches during this overlap.
+
+If the distance was born at or after the mark, its value $A$ in (4) is simple. If the demand was born directly from a lower bound at or after the distance's birth, its value $B$ in (4) is simple. In either case Lemma~\ref{extreme} determines the other value uniquely as an extremum, given the time, cost, pending label, direction, cap, threshold $h$ and the fixed simple value.
+
+In the remaining case the demand arose by marking an earlier distance while the other distance already existed. Consider the two distance histories before that mark. If they never met during their overlap up to the mark, the later-born distance is simple by Lemma~\ref{disjoint}. The short tails after the mark then make one of $A,B$ simple, so the extremum argument applies again. If the two earlier distance histories did meet, subtract their values at the last meeting. At that meeting the two distances have the same value. The remaining two disjoint tails to the mark have at most one switch each plus an exit step. Their difference is therefore simple. The mark subtracts a single local constant in signed coordinates, and the subsequent short tails add only simple offsets. Hence $A+B$ is itself simple in this case.
+
+In all cases there are polynomially many choices for $A+B$, since the extrema are unique numerical values over finite reachable layers once their parameters are fixed. Along the common ordinary portion $D$ and $-R$ receive identical increments, so their difference $D+R$ remains fixed.
+\end{proof}
+
+At a fixed time classify a genuine traced coordinate as \emph{short} if its entire history has at most 20 upper-cap switches, and long otherwise. An infinite upper bound and a zero lower bound are treated as constants. A short signed value is simple because it has at most one mark.
+
+Take any two long traces, considering the overlap from the later of their births to the present. It contains the whole later-born trace. The at most two mark events split this overlap into at most three mark-free intervals; the marking steps themselves are not upper-cap switches. If none of the intervals has at least two common switches, each contributes at most five switches to the later-born trace by the disjoint-tail analysis after Lemma~\ref{disjoint}. This would give at most 15 switches, a contradiction.
+
+Choose the last interval with at least two common switches. At the end of its common portion the signed difference of the two traces is zero if they are in the same layer and is one of the polynomially many values of Lemma~\ref{difference} otherwise. From the end of that common portion each trace has at most two switches in the remaining tail of its interval, at most five switches in each of at most two subsequent intervals, and at most two intervening marking steps. Thus the signed difference at the current time is the indicated common difference plus the difference of two short additive tails, each having at most 12 switches. In particular every pair of long signed coordinates has a polynomial-size dictionary of possible differences.
+
+For clarity, the following explicit count removes any dependence on a bound on the lengths. Let $\mathcal A$ contain zero, both signs of every local constant, the sentinel and its negative, and both signs of the nominal motion sum of each of the three slots over every schedule interval, computed as though all available slides were kept. With constant many local choices per step, $|\mathcal A|=O((T+1)^2)$. Let $\mathcal W$ be the list of all sums of 50 entries of $\mathcal A$, allowing repetitions and padding by zeros, and put $s=|\mathcal A|^{50}$.
+
+A short value contains at most one birth, 20 switches, one mark and 22 stays, a total of at most 44 entries. The short tails in Lemma~\ref{difference} up to first shared travel, including any earlier cancelling distance portions, take at most 22 entries. The threshold $h$ is a cap or a cap plus one nominal motion sum. The final tails after the last long common portion have at most 12 switches, two marking positions, 15 stays, and hence at most 29 entries. All these quantities lie in $\mathcal W$.
+
+Index the extrema in Lemma~\ref{extreme} by time, cost, pending label, direction and cap. Let $\mathcal L$ be that polynomial-size label list. For each choice of label, threshold in $\mathcal W$, and fixed value in $\mathcal W$, the extremal sum has at most one numerical value; an empty feasible set can be assigned a dummy value. These values are only used in the analysis, never enumerated by the optimizer. The choice of which value is fixed contributes a factor two. Including both signs of the common difference gives at most $2(s+2|\mathcal L|s^2)$ descriptions, and the final long differences at most
+\[
+ d=2(s+2|\mathcal L|s^2)s^2
+\]
+descriptions.
+
+Now group the table at fixed time, cost and pending label by which of the six signed entries are short, long or constant, their short or constant values, and all long signed differences from one chosen long entry (choose a canonical reference, such as the first long entry). Within each group the only remaining degree of freedom is a common additive shift on the long entries. Larger signed values in every long entry are better. Thus two rows in the same group are comparable and at most one survives dominance pruning. The number of groups is polynomial, for example bounded by
+\[
+ 6\,(s+d)^6,
+\]
+where the factor six also allows any fixed choice of reference slot. A row with no long entries is coded by six short or constant values. The classification can regard the constants as short because the sentinel and zero belong to the dictionary.
+
+This proves a polynomial bound with an absolute exponent on every retained table. It is not a bound on arbitrary unpruned profiles, and neither the extrema nor the large dictionary are required to be generated by the algorithm. Each step branches over a constant number of local choices and compares six entries for dominance. There are $O(|V|+|E|)$ elementary steps and at most $|E|+1$ costs. Thus the total operation count is polynomial independently of weight magnitudes. All numbers are integral signed sums of a polynomial number of local constants and have polynomial bit length. Backpointers recover the minimum selected support. Shortest paths in the kept graph and a large cross-component distance give valid repaired lengths, with the same lower-bound guarantee in the increase-only mode. This completes the pathwidth-three proof of Theorem~\ref{upper}.
+
+\section{The rail graph}
+Set $\Lambda=T+3$. Use terminals $s,t$, and two rails indexed by $r\in\{+,-\}$. At each stage $i=0,\ldots,n$, each rail has three private vertices $P_i^r,M_i^r,Q_i^r$ and a short edge $P_i^rQ_i^r$ of length $2$. Its detour consists of $P_i^rM_i^r,M_i^rQ_i^r$, each of length $x_i+1$. Join $P_i^+$ to $P_i^-$ by a rung of length $2T+6$, and $Q_i^+$ to $Q_i^-$ by a rung of length $2T$. Consecutive stages on each rail have a link $Q_i^rP_{i+1}^r$ of length $4$. Join $s$ to both $P_0^r$, and both $Q_n^r$ to $t$, by edges of length $\Lambda$. Finally add the edge $st$ of length
+\[
+ W=2\Lambda+6n+2+2T=4T+6n+8.
+\]
+All vertices designated private are distinct, and the edges listed are distinct undirected pairs, with no loops. There are exactly $6m+2$ vertices. All edge lengths are at most $W$ since each $x_i\le2T$; the graph is connected.
+
+\section{Necessity}
+At each stage the quadrilateral on $P_i^+,Q_i^+,Q_i^-,P_i^-$ is broken: its longer rung has length $2T+6$ whereas the other three edges sum to $2T+4$. A consistent repair must change at least one of those four edges. The quadrilaterals of different stages have disjoint edge sets. Hence a budget of $m$ changes forces exactly one change in each quadrilateral and no other changes, irrespective of the replacement lengths.
+
+Assign item $i$ to the rail whose short edge was changed, if it was a short edge. If the changed edge was a rung, assign it arbitrarily to one rail. On rail $r$, traverse the two-edge detour at its assigned stages and the short edge at its unassigned stages. The detours are unchanged by the budget argument, and an unassigned short edge is unchanged by construction. All links, terminal edges and $st$ are unchanged. If $X_r$ is the sum of the items assigned to rail $r$, the entire $s$--$t$ walk has length
+\[
+ 2\Lambda+2m+4n+2X_r=W-2T+2X_r.
+\]
+Consistency at $st$ gives $X_r\ge T$ for each rail. Since $X_++X_-=2T$, both equal $T$. This proves necessity even for unrestricted real replacement values.
+
+\section{Sufficiency}
+Given a partition, assign each item to its part's rail. Lengthen its assigned short edge from $2$ to $2+2x_i$; leave all other edges unchanged. We realize every edge length exactly as an $\ell_\infty$ distance of three-coordinate real vectors.
+
+The first coordinate is cumulative distance along each rail using the revised short edges, with $s$ at $0$ and $t$ at $W$. At $P_i^r$ it is
+\[
+ \Lambda+6i+2\sum_{\substack{j<i\\j\text{ assigned to }r}}x_j.
+\]
+At $Q_i^r$ add the revised short-edge length. Each rail ends at $W$ after the last terminal link, since its assigned sum is $T$. At either pair of rung endpoints the first-coordinate difference is at most $2T$, since each cumulative assigned sum lies in $[0,T]$.
+
+For the second coordinate use opposite signs on the two rails. At $P_i^r$ its magnitude is $T+3$ and at $Q_i^r$ its magnitude is $T-1$ on the assigned rail and $T+1$ on the other. Both terminals have second coordinate zero. The two $P$ values differ by exactly $2T+6$ and the two $Q$ values by exactly $2T$. The second-coordinate difference across a short edge is $4$ if changed, $2$ otherwise, both at most its intended length (as $x_i\ge1$). On interstage links it is either $4$ or $2$, and on terminal links it is at most $\Lambda$.
+
+All vertices just specified have third coordinate zero. Give $M_i^r$ the midpoint of its neighbors $P_i^r,Q_i^r$ in the first two coordinates and third coordinate $x_i+1$. The first-coordinate half-difference is at most $x_i+1$, and the second-coordinate half-difference at most $2\le x_i+1$. The third-coordinate difference is exactly $x_i+1$, so both detour edges have the intended length. Every other edge has already been checked and attains its intended length in its first or second coordinate.
+
+The maximum-norm distance is a pseudometric even if some nonadjacent sites have identical coordinates. Its triangle inequality implies the distance of every edge is at most the length of every connecting walk, so the repaired positive edge weights are consistent. Equivalently the maximum of this pseudometric with the discrete metric of off-diagonal distance one is an ordinary metric preserving every repaired edge. All changes are increases and their number is $m$.
+
+\section{A planar drawing and small-width certificates}
+For planarity draw $P_i^\pm,Q_i^\pm$ at horizontal coordinates $4i+1,4i+3$ respectively, with vertical coordinates $4$ on one rail and $2$ on the other. Place their midpoint-detour vertices at $4i+2$ and vertical coordinates $5$ and $1$, respectively. Place $s=(0,0)$ and $t=(4n+4,0)$, joining every edge by a straight segment. Each open detour edge lies strictly outside the vertical rail strip $[2,4]$, in its own horizontal stage interval. Rungs lie at the stage endpoint abscissae and strictly between the rail heights. Shorts and interstage links occupy disjoint horizontal intervals at their respective rail heights. Terminal links lie outside the stage intervals, in strips $0<x<1$ or $4n+3<x<4n+4$; at either terminal, the two link segments have distinct slopes. The edge $st$ lies horizontally at height zero. These open segments are pairwise disjoint and contain no unrelated vertex, proving planarity.
+
+For width, give $s$ label $0$ and assign labels $4i+1,4i+2,4i+3,4i+4$ to $P_i^-,P_i^+,Q_i^-,Q_i^+$ respectively. For every index $0\le j\le4n+4$, form a spine bag consisting of $t$ and all labeled vertices of labels in $[j,j+2]$. Arrange the spine bags in index order. Their sizes are at most four. Every non-detour edge has both endpoints together in some such bag: if neither is $t$, its labels differ by at most two, and otherwise $t$ belongs to every bag. The occurrences of each labeled vertex are a nonempty interval of bag indices. For each $M_i^r$ attach a pendant bag $\{P_i^r,M_i^r,Q_i^r\}$ to the spine bag indexed by the label of $P_i^r$. Its two other vertices are already in that spine bag, so connectedness of their occurrences is preserved. Pendant vertices occur only in their own bags. This gives an actual tree decomposition with bag size at most four. Alternatively remove the pendant bags and add each $M_i^r$ to its parent spine bag; the parent indices are distinct. It is a path decomposition with bag size at most five. This proves the stated width upper bounds.
+
+
+A Partition instance of odd total can be rejected directly (or mapped to a fixed no-instance); the positive even-total form used above is NP-complete. The rail reduction uses linearly many vertices and weights of polynomial binary encoding length, so proves Theorem~\ref{lower}. The standard source NP-completeness of Partition and the pseudo-polynomial fixed-treewidth algorithm in~\cite{egt} give the stated weak-hardness interpretation.
+
+\section{Formal verification and remaining scope}
+The finite rail graph, both repair equivalences, the actual straight-line planar drawing and both width certificates have earlier independent Lean 4.33 replays in \path{GilbertRail.lean}, \path{GilbertRailPlanar.lean} and \path{GilbertRailWidth.lean}. These include the arbitrary-parameter equivalences, not a finite enumeration of Partition instances. The NP-hardness classification uses the external source problem and the standard binary-size analysis above.
+
+For the width-three algorithm the fresh Lean 4.33 construction \path{Q2PlanConstruct.decomp_graph_run}, with its graph-gluing, walk-semantics, vertex-name and interval-plan dependencies, establishes the equivalence of literal weighted-walk repairs and reachable schedules at the same budget for an actual width-at-most-three decomposition with interval endpoints. It constructs the named four-bag plan, isolated dummies and unique edge assignments. The finite cap, lower, star and slide projections and exact normalized profile operations are proved in \path{Q2Principal.lean} and \path{Q2Profiles.lean}. The graph star decomposition and padded elementary local programs are verified in \path{Q2StarPlan.lean} and \path{Q2StarProgram.lean}; This includes the exact local cost flags in \path{Q2LegChoices.lean}, arbitrary departing slots and fixed nominal movement in \path{Q2RawProgram.lean}. The extended-distance sentinel is not an informal replacement: \path{Q2Sentinel.lean} and \path{Q2SentinelLegal.lean} verify exact arbitrary-run equality, feasibility and dominance between literal extended bounds and the clipped integer representation under an explicit cumulative weight bound.
+
+The selected-history development verifies the actual numerical origins and tie rule, common-route and disjoint-switch lemmas, and full backtracking. In particular \path{Q2History.two_long_joint}, \path{Q2Tails.tail_rep}, and \path{Q2Centers.mixed_joint_actual} derive the common switches, short tails and earlier-history simple-value-or-cancellation classification, including both orientations.
+
+A separate exact joint replay development verifies threshold selection, exceptional-residual expiry, arbitrary legal suffix replay, strictness at all actual minimizing affine origins, and the finite reachable-layer extrema. The endpoints \path{Q2JointPrincipal.joint_extremal_principal} and \path{Q2CenterPrincipal.mixed_center_principal} are connected to actual global timestamp rows, not just independently hypothesized trace values. The bridges verify clipped/unclipped ranks, arbitrary slot relabeling, and joint-start and prefix recurrences. \path{Q2GenuineTrace.lean} excludes sentinel upper prefixes of genuine final histories, even across a mark. The principal endpoint \path{actual_mixed_center_closure} in \path{Q2ActualCenterClosure.lean} extracts every trace-dependent hypothesis from the actual history pair, constructs the threshold dictionary from the input motion, and returns a member of the finite center dictionary. No numerical center membership or favorable replay is assumed.
+
+The integrated proof generates the common atom list from all available local choices and the center labels from actual finite reachable tables. If there are $T$ elementary times, at most $C$ available operations per time, at most $L$ cost-and-choice labels per time, and at most $C_{\rm cap}$ cap constants per time, the atom-list length is at most $2(7+24TC+3(T+1)^2)$ and the center-label count at most $6TLC_{\rm cap}$. The endpoint \path{generated_maximal_table_count} in \path{Q2GeneratedTableCount.lean} starts with arbitrary distinct maximal rows of the generated labelled recurrence. It derives the retained witnesses, normalized trajectories, all-maximal prefixes, the actual mixed-center dictionary, tail offsets and a canonical long reference internally. Under the local schedule conditions and a sentinel greater than the sum of maximum local weights, it proves the polynomial bound $6(s+2(s+2|\mathcal L|s^2)s^2)^6$. No assumed center membership, history or replay invariant remains.
+
+The graph-to-program chain is also verified in \path{Q2GlobalProgram.lean}, \path{Q2GraphLegs.lean} and \path{Q2ProgramWeights.lean}. The endpoint \path{raw_graph_program} starts with a literal finite simple graph, positive integer weights and its width-at-most-three path decomposition, constructs the finite staged program and proves exact repair-budget equivalence with local raw operation bounds. The concrete finite labelled scheduler in \path{Q2FiniteScheduler.lean} has six elementary choices per stage, at most eight local masks, bounded cap alphabet and cost-label catalogue, and its \path{concrete_table_count} applies the polynomial generated-table theorem directly. Finally \path{Q2SchedulerBlock.lean} proves exact elementary block and stage-boundary equivalence. Its principal endpoint \path{graph_scheduler_final} starts with an actual finite simple graph, positive integer weights and a supplied width-three path decomposition, constructs the labelled scheduler, establishes graph-repair budget equivalence for both modification modes, and proves the uniform polynomial bound on every generated maximal table at every time and label. All local schedule, history, center and graph interface invariants are discharged on the actual construction; the explicit sentinel bound may be chosen larger than the cumulative operation-weight bound.\par\medskip
+The executable pruning recurrence in \path{Q2PrunedAlgorithm.lean} computes precisely the distinct maximal reachable rows. The memoized recurrence in \path{Q2MemoizedAlgorithm.lean} tabulates each time once and reuses the preceding label table. Its endpoints \path{memoized_reachable_iff} and \path{memoized_polynomial_bound} give exact retained-row semantics and the same uniform cardinality bound. All these finite endpoints passed strict compilation and independent kernel checking using only standard Lean axioms.
+
+We distinguish these results from an end-to-end machine-checked graph optimizer: the principal graph-to-scheduler equivalence and polynomial state bound are now independently Lean-checked. The RAM operation and binary bit-complexity accounting, the fixed-width decomposition finder, and the standard source NP-completeness theorem are supplied by the written mathematical proof and prior work rather than a single machine-checked complexity model. The original owner development's Mathlib 4.24 modules have not all been freshly replayed in the present environment. The treewidth-two interval algorithm has separate formal work covering the local recurrences, component counting and executable repair model; its graph-level written proof is included here to make the combined width threshold self-contained. The external fixed-width decomposition algorithm and Partition NP-completeness are cited rather than formalized here.
+
+\paragraph{AI assistance.}
+I relied heavily on AI to develop and revise the proofs, explore alternatives, check arguments, formalize mathematical results, and prepare the manuscript. I directed the research and take responsibility for the claims stated here.
+
+\begin{thebibliography}{9}
+\bibitem{egt} A. Etgar, A. C. Gilbert and J. Tucker-Foltz, \emph{Structural Tractability Frontiers for Metric Repair}, \href{https://arxiv.org/abs/2607.29649}{arXiv:2607.29649} (2026), Theorem 5.1 and Section 8.
+\bibitem{bk} H. L. Bodlaender and T. Kloks, \emph{Efficient and Constructive Algorithms for the Pathwidth and Treewidth of Graphs}, J. Algorithms 21 (1996), 358--402, \href{https://doi.org/10.1006/jagm.1996.0048}{doi:10.1006/jagm.1996.0048}.
+\end{thebibliography}
+\end{document}

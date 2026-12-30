@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Toric periods, dimer lattices and the index of the boundary normals},
+pdfsubject={Kenyon research questions, no. 81}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Toric periods, dimer lattices and\\the index of the boundary normals}\\[0.4em]
+\large Kenyon research questions, no. 81}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The proposed construction fails for the canonical total space and, in the compact three-cycle interpretation of periods, for smooth projective toric resolutions of the affine cone. Passing to the mirror gives a precise integral comparison. The compact periods project to a sublattice of the curve lattice of index equal to the index of the primitive normals. Its pairing agrees up to isometry with that of the dimer face lattice modulo the radical. For the diamond this distinguishes two quantum tori and two generically nonisomorphic elliptic period tori.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Does the construction through the toric Calabi--Yau in Section~1.6 give the dimer cluster integrable system, including its quantum structure?~\cite{QuestionSource}
+
+We give a negative answer for the assignment in \cite{S81}. The first obstruction uses only equality of the specified input threefolds. For the alternate cone construction we make the period convention explicit. We then compute how the mirror and the choice of integral lattice change the answer.
+
+\section{The canonical total space}
+
+\href{https://arxiv.org/pdf/1107.5588\#page=15}{Goncharov and Kenyon, Further perspectives} propose a three-step assignment from a Newton polygon to a toric Calabi--Yau, then to a compactification of type IIB and an integrable system. Their first description uses the canonical bundle of the toric surface. Taken literally, the claimed identification with the dimer system fails. There is a rank obstruction independent of any foundations for string compactification.
+
+\section{Two inputs, one threefold}
+
+Let $N_d=\operatorname{conv}\{(0,0),(d,0),(0,d)\}$. The associated polarized toric surface is $(\mathbb P^2,\mathcal O(d))$. The normal fan is independent of $d>0$. Its canonical total space, including the indicated torus and fiber scaling, is always
+\[
+Y=\operatorname{Tot}\mathcal O_{\mathbb P^2}(-3).
+\]
+Consequently any assignment passing through this $Y$ alone gives identical ranks at $d=3,4$. But the dimer integrable system has one independent Hamiltonian per interior lattice point, by \href{https://arxiv.org/pdf/1107.5588\#page=7}{Goncharov--Kenyon, Theorem 1.2 and Section 3.7}. The two lists are
+\[
+(1,1),\qquad (1,1),(1,2),(2,1).
+\]
+The generic symplectic leaf dimensions are 2 and 6. Even a birational identification of both generic systems through the same $Y$ is impossible. Rigid81.lean and Mirror81.lean check the lattice lists and the rank contradiction.
+
+The cone over the height-one polygon, also mentioned in the question, is a different construction. For these triangles the determinant of its three primitive ray vectors has absolute value $d^2$, so the single affine cone is singular for $d>1$. Even as varieties an affine cone and the canonical total space with its complete zero section cannot be isomorphic. A choice of smooth crepant subdivision of the cone retains information which the canonical-bundle formula discarded. The discrepancy already arises before the proposed physical steps.
+
+\section{A second check with the ordinary IIB period interpretation}
+
+The total space $Y$ contracts to its zero section by multiplication in the fibers. Thus $H_3(Y,\mathbb Z)=0$, and $H_c^3(Y,\mathbb Z)=0$ by the Thom isomorphism. In particular there is no compact electromagnetic three-cycle period lattice of rank two on this space even in the cubic case. The infinitesimal algebraic complex structure calculation agrees. With $\pi:Y\to\mathbb P^2$ the projection, use
+\[\mathfit{0\longrightarrow\pi^*\mathcal O(-3)\longrightarrow T_Y
+ \longrightarrow\pi^*T_{\mathbb P^2}\longrightarrow0,\qquad
+ \pi_*\mathcal O_Y=\bigoplus_{j\ge0}\mathcal O(3j).}\]
+
+The affine projection and the twisted Euler sequence reduce $H^1(Y,T_Y)=0$ to $H^1(\mathbb P^2,\mathcal O(t))=0$ for all integers $t$, and $H^2(\mathbb P^2,\mathcal O(3j))=0$ for $j\ge0$. To see these vanishings monomial by monomial on the three standard opens, a Laurent monomial may have negative exponents only on the coordinates inverted on that intersection. In degree one any triple of allowed coefficients $x_{01},x_{02},x_{12}$ with $x_{12}=x_{02}-x_{01}$ is a difference of allowed singleton coefficients. In degree two a monomial with total exponent at least $-2$ has some nonnegative exponent, so is already present on a double overlap. Rigid81.lean proves these two cochain assertions with support constraints. The affine-cover calculation commutes with the direct sum.
+
+\section{An equal-degree family}
+
+The canonical-space obstruction persists if the numerical degree of the polarization is also provided. Take integral rectangles with side pairs $(2,2k^2)$ and $(2k,2k)$ for $k\ge2$. They have the same normal fan. Both give $\mathbb P^1\times\mathbb P^1$ and the total space of $\mathcal O(-2,-2)$. A rectangle $(a,b)$ corresponds to $\mathcal O(a,b)$ with self-intersection $2ab$ since the rulings have square zero and meet once. Here both degrees are $8k^2$.
+
+The Hamiltonian rank in the \href{https://arxiv.org/pdf/1107.5588\#page=7}{dimer integrable system} counts the interior lattice points. For a rectangle this gives $r(a,b)=(a-1)(b-1)$, hence
+\[
+r(2k,2k)-r(2,2k^2)=2(k-1)^2.
+\]
+Consequently the rank error is unbounded even with degree supplied. Conversely the pair consisting of degree and rank recovers the unordered rectangle dimensions. The product is half the degree, and the sum is $ab+1-r(a,b)$. The dimensions are the roots of the resulting quadratic. Lean checks both identities, arbitrary size of the discrepancy and recovery up to interchange. The obstruction concerns a construction that forgets the class of the polarization.
+
+\section{The cone and its smooth resolutions}
+
+The other construction in \cite[\S1.6]{S81} retains the polygon. Let
+$Y_0$ be the affine toric variety for its cone. A lattice vector in
+the interior of the cone assigns strictly positive weights to all
+nonconstant monomials of the semigroup ring. The resulting contracting
+action, extended at zero, contracts $Y_0$ to its toric fixed point.
+This is a statement about the underlying variety. A smoothing of a
+singularity changes the problem.
+
+\begin{proposition}
+Let $Y\to Y_0$ be a smooth toric resolution projective over the cone,
+in particular any obtained from a regular unimodular triangulation of
+the polygon at height one. Then $H_3(Y,\mathbb Z)=0$.
+\end{proposition}
+
+\begin{proof}
+This is the even cell argument for semiprojective toric varieties
+of Hausel and Sturmfels \cite[\S2]{HS}. Pick an integral one-parameter
+subgroup in the interior missing the spans of the proper cones of the
+subdivision. Every orbit has a limit at zero by properness over the
+contracting base, and each limit is a torus fixed point. In the affine
+chart at a fixed point the three weights are all nonzero. Its attracting
+set is the coordinate space obtained by setting the negative-weight
+coordinates equal to zero. There are no extra points outside the chart
+since the chart is invariant and contains the limit.
+
+For the filtration, take a torus-equivariant closed embedding in
+$Y_0\times\mathbb P^m$ from a relatively very ample toric line bundle
+and a finite set of generating eigensections. The smallest weight of a
+nonzero projective coordinate can only increase under specialization.
+At a fixed value the limit is projection to those coordinates, hence a
+morphism to a finite set. This filters the variety by closed subsets
+with successive differences disjoint unions of the affine spaces just
+described. Their compactly supported integral cohomology is even.
+The exact sequences of the filtration and Poincar\'e duality in real
+dimension six give the assertion.
+\end{proof}
+
+In the compact three-cycle model of type IIB periods one takes the
+intersection lattice of compact cycles modulo its radical, and periods
+of the three-form along them. See \cite[\S2]{DGS} for the local mirror
+construction and the charge calculation. On these smooth toric spaces
+this model has rank zero. It cannot give the rank $2g$ symplectic
+lattice of a dimer seed for any polygon with $g>0$ interior points.
+The same obstruction applies to the associated quantum tori. A zero
+alternating form produces a commutative torus even with arbitrary
+central parameters, whereas a handle gives a pair with commutator
+$q^2$ in the normalization of \cite[(8)]{S81}. No change of seed alters this.
+This argument uses only the specified period construction. It says
+nothing against replacing the geometry by a mirror, adding boundary
+sectors or specifying a different lattice of line operators.
+
+\section{What is recovered by keeping the curve}
+
+In \href{https://arxiv.org/pdf/hep-th/9706110\#page=3}{Katz, Mayr and Vafa, Sections 1 and 3}, geometric engineering passes from a type IIA geometry to the \textbf{mirror} type IIB geometry. For an algebraic comparison which keeps the full Newton polygon, put
+\[\mathfit{P(x,y)=\sum_{(i,j)\in N\cap\mathbb Z^2}c_{ij}x^iy^j,\quad
+ C=\{P=0\}\subset(\mathbb C^\times)^2,\quad
+ \check Y=\{uv=P(x,y)\}.}\]
+
+The curve is retained on both sides. The circle $|u|=|v|$ collapses along $C$. Over a two-chain in the torus with boundary in $C$ this gives a three-cycle, and integration of $d\log u\wedge d\log x\wedge d\log y$ first over its circle gives $2\pi i$ times the torus area-form integral. Varying the boundary in the interior coefficient $c_{ij}$ gives, up to orientation, the curve differential
+\[
+\frac{x^{i-1}y^{j-1}}{P_y}\,dx .
+\]
+This follows by implicit differentiation on $P_y\ne0$ and switching to the $dy$ chart elsewhere. These are the usual adjunction differentials of the compactified nondegenerate curve. The boundary intersections are unchanged by the interior coefficients. With boundary data fixed, this is the curve and Jacobian description to compare to the dimer Hamiltonians and Casimirs.
+
+For $N_3$ take the explicit cubic pencil $X^3+Y^3+Z^3+tXYZ$. The three derivative equations force $t^3=-27$ at any singular point, as checked in Mirror81.lean. Its intersections with the coordinate lines are constant, and varying $t$ gives the holomorphic elliptic differential $dx/F_y$ in the $Z=1$ chart with affine cubic $F$. Dividing $F$ by $xy$ translates the polygon and leaves that differential unchanged. For all standard triangles the \textbf{birational integrable-system comparison} with the labeled Beauville spectral data is \href{https://arxiv.org/pdf/2207.09528\#page=5}{George and Inchiostro, Theorem 1.1}.
+
+
+\section{An integral comparison on the mirror}
+
+We now compare the lattices for \emph{all} two-dimensional lattice
+polygons. Work on the nondegenerate locus. Write $T=(\mathbb C^\times)^2$,
+let $\bar C$ be the toric compactification and put
+\[
+ b=\#(\partial N\cap\mathbb Z^2),\qquad
+ L=\sum_{e\text{ edge}}\mathbb Z n_e\subset H_1(T)=\mathbb Z^2,\qquad
+ D=[\mathbb Z^2:L],
+\]
+where $n_e$ is the primitive inward normal. All homology below is
+integral. The compactification is smooth, avoids toric vertices and
+meets each boundary divisor transversely in the lattice length of the
+corresponding edge. Thus it has $b$ marked points at infinity.
+Adjunction gives genus $g$ and the basis of differentials above
+\cite[Propositions 1.2 and 1.7]{CV}. Indeed the residue of a monomial
+times $d\log x\wedge d\log y/P$ has order equal to its lattice height
+above the edge minus one at a transverse boundary zero. The interior
+monomials give independent residues since a Laurent polynomial with
+support strictly inside $N$ cannot be a nonzero multiple of $P$.
+The differentials are therefore a basis.
+
+\begin{theorem}\label{thm:index}
+Modulo the radical of intersection, the compact three-cycle lattice of
+$\check Y$ maps isometrically, up to overall sign, onto a sublattice
+$M\subset H_1(\bar C)$ with
+\[
+ H_1(\bar C)/M\simeq\mathbb Z^2/L\simeq\mathbb Z/D.
+\]
+For $g>0$ its alternating form has elementary divisors
+$1,\ldots,1,D$. The full dimer character lattice modulo the radical
+is unimodular. The lattice generated by the \emph{faces} modulo its
+own radical has the same elementary divisors as $M$.
+\end{theorem}
+
+\begin{proof}
+\emph{The relative cycles.} Compare the rational sequence in
+\cite[(2.12)]{DKS}. Over the base deform to $|u|=|v|$ by multiplying
+the difference $|u|^2-|v|^2$ by $1-t$ while keeping $uv=P$ and
+the phases of nonzero coordinates. The two squared radii are uniquely
+determined by this difference and their product $|P|^2$. A zero
+coordinate stays zero and continuity there follows from the radii.
+The retract is $T\times S^1$ with each circle over $C$ collapsed
+separately, the angular variable being the phase of $u$. The phase
+one section splits projection onto $T$. Relative to this section the
+quotient is the reduced suspension of $T/C$, by collapsing
+$T\times\{1\}\cup C\times S^1$. These are good pairs, for example
+by triangulation of $(T,C)$ and the resulting cell description.
+Since $H_3(T)=0$ this identifies $H_3(\check Y)$ with $H_2(T,C)$.
+The exact sequence of the pair gives
+\[
+ 0\longrightarrow H_2(T)\longrightarrow H_3(\check Y)
+  \xrightarrow{\partial}\ker(w:H_1(C)\longrightarrow H_1(T))
+  \longrightarrow0 ,
+\]
+using $H_2(C)=0$.
+
+\emph{The pairing.} It is the intersection of the boundary loops,
+up to sign. Here is a local check that the multiplicity is one.
+Use transverse loops in $C$ and bounding two-chains with short
+collars in the normal coordinate $s=P$, along rays $s=r e^{i\theta}$.
+Such representatives suffice by the exact sequence, adding a closed
+torus chain for the left term. Make the interiors transverse to $C$
+with the finitely many extra intersection points away from the other
+chain's boundary and intersections with $C$. Lift the chains by
+the collapsing circles. At an interior transverse point the local
+lift over a transverse disc is a cone on a torus, which gives a
+singular chain with no additional boundary. Translate the second
+lift by $(u,v)\mapsto(Ru,v/R)$ for a real $R>1$. This is an isotopy
+and separates the two lifts off $C$. At each crossing of boundary
+loops the two real normal planes in the $(u,v)$ chart have equations
+\[
+ v=e^{i\theta}\bar u,\qquad v=R^{-2}e^{i\phi}\bar u .
+\]
+They are transverse, with sign independent of both angles by
+continuity. The product with the tangent directions of the boundary
+loops gives exactly their signed intersection up to a common
+orientation convention. In particular the $H_2(T)$ term pairs
+trivially.
+
+\emph{The winding map.} Filling punctures gives an epimorphism
+$p:H_1(C)\to H_1(\bar C)$ with kernel generated by puncture loops.
+Their windings are the primitive normals, so $w(\ker p)=L$.
+In fact $w$ is onto. Otherwise its image, already containing the
+finite-index group $L$, defines a proper finite connected covering
+torus of $T$ on which the inverse image of $C$ is disconnected
+by the lifting criterion. But after any monomial isogeny the pulled
+back Laurent polynomial is again nondegenerate. The logarithmic
+derivative matrix is multiplied by an invertible matrix and its
+faces correspond under the same linear transformation. The smooth
+projective closure of this pullback is connected. To see this on a
+smooth toric resolution, its divisor class is the pullback of the
+ample polygon class and it misses the exceptional curves over toric
+vertices. Each component has strictly positive intersection with
+the total class by ampleness downstairs. Disjoint components would
+therefore have positive self-intersection and intersection zero
+with one another, contrary to the Hodge index theorem. Removing
+finitely many points preserves connectedness. This also proves the
+connectedness used for $C$ itself.
+
+\emph{The integral quotient.} Put $M=p(\ker w)$. For any two surjections
+$p:A\to B$ and $w:A\to E$ of abelian groups there is an isomorphism
+\[
+ B/p(\ker w)\ \xrightarrow{\ \sim\ }\ E/w(\ker p),\qquad [p(a)]\mapsto[w(a)].
+\]
+Indeed, $p(a-a')=p(z)$ with $w(z)=0$ precisely when
+$w(a-a')=w(a-a'-z)$ with $p(a-a'-z)=0$, and conversely by
+interchanging the two maps. Applying this gives the asserted quotient.
+It is cyclic since any one primitive normal extends to a lattice
+basis. Because $M$ contains $D H_1(\bar C)$, the intersection pairing
+on $M$ is nondegenerate. Thus the kernel of $p\partial$ is precisely
+the radical. The rank before taking this quotient is $2g+b-2$.
+
+\emph{Normal form.} In a unimodular symplectic lattice of rank $2g>0$,
+an index $D$ sublattice with cyclic quotient is the kernel of pairing
+modulo $D$ with a primitive vector. For $D>1$ take a representative
+of the defining row modulo $D$. Its entries together with $D$ have
+gcd one. Make the entries after the first not all zero by adding $D$
+if needed. For the primes dividing their gcd but not $D$, change
+the first entry by a multiple of $D$ to avoid zero modulo all these
+primes, by the Chinese remainder theorem. Primes also dividing $D$
+are already avoided. This gives a primitive lift, corresponding to
+a primitive vector by unimodularity. Pair this vector with a vector
+of pairing one and split off their hyperbolic plane. Exactly one
+basis direction is multiplied by $D$. For $D=1$ there is no change.
+
+\emph{The two dimer lattices.} A connected minimal cellular graph
+$\Gamma$ in the torus has a conjugate ribbon surface $S$ obtained
+by reversing cyclic order at one color. The full lattice
+$H_1(\Gamma)=H_1(S)$ carries the surface intersection pairing
+\cite[\S1.1]{S81}. Capping its zig-zag boundaries gives the
+unimodular genus $g$ quotient. On the other hand the original
+embedding induces a surjection to the torus homology since it
+attaches only two-cells to the graph. Its kernel is generated by
+the oriented face boundaries. The zig-zag windings are the primitive
+edge vectors of the Newton polygon with their multiplicities,
+up to the fixed dual-lattice convention. A quarter turn identifies
+their span with $L$. Applying the very same quotient calculation
+with capping and winding now gives the face assertion.
+\end{proof}
+
+\section{What the index changes}
+
+The integral comparison is stronger than equality of dimensions.
+A choice of symplectic bases identifies the two pairs consisting
+of the ambient unimodular lattice and its index $D$ sublattice.
+There is no canonical basis choice in this statement. The face
+lattice before dividing by its radical has rank $2g+b-3$.
+Consequently the three-cycle lattice is abstractly isometric,
+up to sign, to the face lattice with one additional central
+generator. Indeed the radicals are primitive, the quotients are
+free, and both extensions split as abelian groups. The full seed
+has rank $2g+b-1$ before central reduction.
+
+In a seed the twisted group algebra has multiplication
+$X_aX_b=q^{\langle a,b\rangle}X_{a+b}$. Passing to a sublattice
+is literal restriction, and isometries transport this multiplication.
+A change of sign replaces $q$ by $q^{-1}$. A spider move acts by
+a cluster mutation whose factors involve the mutated face. The
+face lattice is preserved across charts since the elementary cycle
+changes add multiples of this contractible face and preserve winding.
+The same formulas for quantum mutation use factors in that face
+monomial, so they restrict at the level of fraction fields. For
+a fixed matching height all differences of matching exponents have
+zero winding. Thus ratios of the individual terms at that height
+lie in the face torus, although a common monomial used to normalize
+a Hamiltonian can have nonzero winding. Commutativity of the
+Hamiltonians in the full quantum cluster algebra is the theorem
+of \cite[Theorem 4.10]{S81}. One cannot infer a preferred physical
+quantization from an abstract choice of lattice bases.
+
+For a concrete obstruction take the diamond with vertices
+$(\pm1,0),(0,\pm1)$. The primitive normals generate
+$\{(a,b):a\equiv b\bmod 2\}$, of index two. The unique handle thus
+has intersection matrix $2J$ in the compact-cycle quotient and $J$
+in the full dimer quotient, where $J$ is the standard alternating
+matrix. The possible monomial commutators in the two reduced quantum
+tori are $q^{4\mathbb Z}$ and $q^{2\mathbb Z}$ respectively. In fact
+this distinguishes their Laurent algebras even without a choice of
+monomial basis over $\mathbb C(q)$. Order the exponent lattice
+lexicographically. The least and greatest exponents add in a
+product with nonzero leading and trailing coefficients, so a unit
+has just one exponent. Its group of scalar commutators is therefore
+intrinsic. The factor of two agrees with the local surface example
+of \cite[\S2]{DGS}.
+
+There is even a difference of elliptic tori if one uses precisely
+the compact periods as the period lattice. For
+$P=x+x^{-1}+y+y^{-1}+t$ the interior variation is a holomorphic
+elliptic differential. By Theorem~\ref{thm:index} its compact
+three-cycle periods, after removing the constant $2\pi i$, generate
+an index two sublattice of its curve periods. The resulting torus
+maps by an isogeny of degree two to the curve Jacobian. For very
+general $t$ the two tori are not isomorphic. Indeed the four branch
+points of the double cover in $x$ solve
+$x+x^{-1}=-t\pm2$. At $t=4$ just one pair coalesces, so a cross
+ratio tends to zero and the Legendre $j$-invariant has a pole.
+The family is nonconstant. Outside the countable exceptional
+set with complex multiplication the endomorphism ring is
+$\mathbb Z$. An isomorphism of the tori, translated to preserve
+origins, would then give an endomorphism of degree two, which is
+not a square. The same argument applies for very general boundary
+coefficients since nonconstancy already holds on this pencil.
+
+With labeled boundary and the full curve lattice, the generic
+spectral fiber on the dimer side is birational to a Jacobian
+torsor by the inverse spectral construction \cite{GGK} and
+Abel--Jacobi. For $D>1$ the period comparison just proved specifies
+which finite extension of the compact lattice is required to obtain
+those curve periods. The distinction between charge, line and
+homology lattices is essential \cite{AMR}. In particular the
+negative answer for the printed assignment neither prescribes
+the line operators nor rules out an identification after mirror
+symmetry with an independently specified choice of them.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{LocalPlane81.conflict} and \texttt{PolarizedBoxes.arbitrary} check the rank examples. \texttt{LocalPlane81.eulerTwist} checks the cochain calculation. \texttt{MirrorIndex.defect} proves the general quotient isomorphism for two surjections, \texttt{MirrorIndex.radical} tests the radical after restriction, and \texttt{MirrorIndex.parityObstruction} and \texttt{MirrorIndex.squareDegree} check the arithmetic of the elliptic example. The topology, spectral comparison and interpretation of the period lattices are argued in the manuscript.\par}
+
+The accompanying \texttt{Kenyon081.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S81} A. B. Goncharov, R. Kenyon, \href{https://arxiv.org/pdf/1107.5588}{\emph{Dimers and cluster integrable systems}}.
+\bibitem{HS} T. Hausel and B. Sturmfels, \href{https://arxiv.org/abs/math/0203096}{Toric hyperk\"ahler varieties}.
+\bibitem{DGS} T. Dimofte, S. Gukov and Y. Soibelman, \href{https://arxiv.org/abs/0912.1346}{Quantum wall crossing in $\mathcal N=2$ gauge theories}.
+\bibitem{DKS} C. F. Doran, M. Kerr and S. Sinha Babu, \href{https://arxiv.org/abs/2110.08482}{$K_2$ and quantum curves}.
+\bibitem{CV} W. Castryck and J. Voight, \href{https://arxiv.org/abs/0802.0420}{On nondegeneracy of curves}.
+\bibitem{GGK} T. George, A. B. Goncharov and R. Kenyon, \href{https://arxiv.org/abs/2207.10146}{The inverse spectral map for dimers}.
+\bibitem{AMR} P. C. Argyres, M. Martone and M. Ray, \href{https://arxiv.org/abs/2204.09682}{Dirac pairings, one-form symmetries and Seiberg--Witten geometries}.
+\par
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip
+  \pagebreak[4]
+\fi
+\bibitem{QuestionSource} A. B. Goncharov, R. Kenyon, \href{https://arxiv.org/pdf/1107.5588v2\#page=15}{Dimers and cluster integrable systems, \S{}1.6, final paragraph}.
+\end{thebibliography}
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

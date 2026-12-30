@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An explicit scalar transition in a Polyak-Lojasiewicz interpolation bound},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{An explicit scalar transition in a Polyak--\L{}ojasiewicz interpolation bound}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cortild and Ketels' recent analysis of gradient descent under the Polyak--\L{}ojasiewicz inequality gives a middle-step-size objective-gap bound, and explicitly observes that a stronger two-point interpolation inequality yields a larger interval of exact rates. We give the closed-form transition for that refinement, prove the associated optimal scalar-envelope evaluation, and record a Lean verification of its algebraic core. The analytic transfer from smooth functions uses the cited interpolation argument and is written, not end-to-end Lean checked. Exactness of the resulting bound in the entire remaining middle regime is not asserted.
+\end{abstract}
+
+\section{The verified scalar envelope}
+Let \(0<k<1\) and \(1\le s<2\). Define
+\[
+\begin{aligned}
+ C&=(s-k(s-1)/2)(1-k),\\
+ p&=s(s-1)-C\\
+  &=s^2-(2-3k/2+k^2/2)s-k(1-k)/2,\\
+ M&=1-sk(3-s-k)-\tfrac12k(s-1)(1-k)^2.
+\end{aligned}
+\]
+\begin{theorem}[Scalar envelope]\label{scalar}
+For \(F\ge0\), \(kF\le G\le F\), and
+\[
+ U\le (C-(s-1))F+pG,
+\]
+one has
+\[
+ U\le \begin{cases} MF,&p\le0,\\(s-1)^2F,&p\ge0.\end{cases}
+ \tag{1}
+\]
+These are the exact suprema for the stated scalar constraints. Moreover the polynomial \(p(s,k)\) is strictly increasing for \(s\ge1\), and its unique zero in \((1,2-k)\) is
+\[
+ s_*(k)=\frac{A+\sqrt{A^2+2k(1-k)}}2,
+ \qquad A=2-\frac32k+\frac12k^2 .
+ \tag{2}
+\]
+The branch in (1) therefore changes at \(s_*(k)\).
+\end{theorem}
+\begin{proof}
+The objective is affine in \(G\). If \(p\le0\) its maximum is attained at \(G=kF\), and if \(p\ge0\) at \(G=F\). Direct expansion gives
+\[
+ C-(s-1)+kp=M,\qquad
+ C-(s-1)+p=(s-1)^2.
+\]
+Equality is feasible for the scalar constraints by taking the corresponding endpoint and \(U\) equal to its affine upper bound. The polynomial satisfies
+\[
+ p(1,k)=k-1<0,\qquad
+ p(2-k,k)=k(1-k)^2/2>0.
+\]
+For \(t>s\ge1\), \(p(t,k)-p(s,k)=(t-s)(t+s-A)>0\), because \(A<2\). The quadratic formula proves (2); its other root is negative. The endpoint evaluation, monotonicity, branch bounds and exact scalar attainment are checked in Lean as described below.
+\end{proof}
+
+\section{Written transfer to gradient descent}
+Let \(f:\mathbb R^d\to\mathbb R\) be differentiable with \(L\)-Lipschitz gradient, finite \(f_*=\inf f\), and
+\[
+ \|\nabla f(z)\|^2\ge 2\mu(f(z)-f_*),
+ \qquad 0<\mu<L,
+\]
+for every \(z\). Use \(s=\gamma L\), \(k=\mu/L\), \(x^+=x-\gamma\nabla f(x)\), \(y=x-\nabla f(x)/L\), and
+\[
+ F=f(x)-f_*,\quad F_1=f(y)-f_*,
+ \quad G=\|\nabla f(x)\|^2/(2L),\quad U=f(x^+)-f_*.
+\]
+The descent lemma and PL imply \(kF\le G\le F\). Cortild--Ketels \cite[Lemma 2.1 and Eq.~(1)]{CK} give the stronger one-step estimate
+\[
+ F_1\le(1-k)(F-G).
+ \tag{3}
+\]
+For clarity, their additional interpolation term in remark following Theorem 3.1 can be derived by putting \(g(z)=L\|z\|^2/2-f(z)\). This is convex and \(2L\)-smooth. The convex-smooth gradient interpolation inequality at \(x,y\) and the supporting-plane inequality at \(x^+,y\) give
+\[
+\begin{aligned}
+ g(x)&\ge g(y)+\langle\nabla g(y),x-y\rangle
+  +\frac{\|\nabla g(x)-\nabla g(y)\|^2}{4L},\\
+ g(x^+)&\ge g(y)+\langle\nabla g(y),x^+-y\rangle.
+\end{aligned}
+\]
+Multiplying the first inequality by \(s-1\ge0\) and adding the second eliminates the linear terms since \(x^+-y=-(s-1)(x-y)\). In addition,
+\(\nabla g(x)-\nabla g(y)=\nabla f(y)\).
+Expanding the quadratic part gives
+\[
+ U\le s F_1-(s-1)F+s(s-1)G
+       -\frac{s-1}{4L}\|\nabla f(y)\|^2.
+\]
+PL at \(y\) bounds the last term above by \(-k(s-1)F_1/2\); the remaining coefficient \(s-k(s-1)/2\) of \(F_1\) is positive. Substituting (3) yields
+\[
+ U\le (C-(s-1))F+pG.
+\]
+This is precisely the scalar hypothesis of Theorem \ref{scalar}.
+
+\begin{corollary}[Written rate consequence]\label{rate}
+For \(1\le\gamma L<2\), the one-step objective gap contracts by at most
+\[
+ \phi(s,k)=\begin{cases}
+ 1-sk(3-s-k)-k(s-1)(1-k)^2/2,&1\le s\le s_*(k),\\
+ (s-1)^2,&s_*(k)\le s<2.
+ \end{cases}
+\]
+For each \(s\ge s_*(k)\) in this interval, the factor is attained by the quadratic \(f(z)=L\|z\|^2/2\). For \(1<s<2-k\) this bound is strictly smaller than the originally stated middle-regime bound \(1-sk(3-s-k)\).
+\end{corollary}
+\begin{proof}
+The inequality is Theorem \ref{scalar}. The displayed quadratic obeys PL for any \(\mu\le L\) and scales its objective by \((s-1)^2\) at every step. In the first branch strict improvement is the positive subtracted term \(k(s-1)(1-k)^2/2\); in the second branch below \(2-k\), subtraction from the old middle bound gives \(s(1-k)(2-k-s)>0\).
+\end{proof}
+The exact scalar maximum need not be the exact maximum over all smooth PL functions, because the scalar constraints discard geometric consistency conditions on gradients and objective values. No tightness of the first branch of Corollary \ref{rate} is asserted.
+
+\section{Prior work and exact verification scope}
+\enlargethispage{2\baselineskip}
+Cortild and Ketels \cite[Theorem 3.1]{CK} establish the same exact rate as for strongly convex functions in two step-size regimes and give an intermediate upper bound. Their remark following Theorem 3.1 explicitly identifies the additional negative quadratic interpolation term and states that it enlarges the interval in which the large-step factor is exact. Thus the mechanism and qualitative improvement are prior work; the present note spells out the resulting algebraic optimization and its transition, and does not claim the first improved rate or the resolution of their full open middle-regime question. The complete one-dimensional gradient-descent problem has also been addressed in a recent separate report \cite{TO}. The present note makes no claim of novelty for the one-dimensional solution.
+
+The archived source is \path{lean} in the December 25 portfolio archive. Its replayed real-scalar declarations \path{coefficient_identity}, \path{middle_identity}, \path{large_identity}, \path{p_at_one}, \path{p_at_old}, \path{p_increasing}, \path{middle_bound}, \path{large_bound}, and \path{strict_middle_gain} establish the listed identities, signs through the displayed factorizations, monotonicity and conditional branch inequalities. They are among the eighteen declarations in the recorded strict Lean and independent kernel replay. A fresh, independently reconstructible Std-only file \path{lean} in Lean 4.33.0 checks the exact scalar envelope over an arbitrary linearly ordered field with the stated algebraic and order instances. The integrated endpoint \path{exact_scalar_envelope} proves the endpoint signs, strict polynomial monotonicity, and both attained scalar maxima with explicit witnesses \(G=kF\) and \(G=F\). The separate endpoints \path{strict_middle_gain} and \path{strict_large_gain} prove the strict improvement of each branch throughout its applicable part of \(1<s<2-k\). All seventeen reported theorem axioms are standard Lean axioms (propositional extensionality, classical choice, quotient soundness); fresh root strict elaboration (warnings as errors) and independent kernel replay passed. The real square-root formula, analytic interpolation and function-space modeling, and the final quadratic tightness example are written mathematical consequences, not separately elaborated function-space Lean endpoints. The larger gradient and proximal-gradient manuscript remains separately preserved; no end-to-end verification of its analytic claims is claimed.
+
+
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{CK} D.~Cortild and L.~Ketels, \emph{Exact worst-case rates for (proximal) gradient descent under a Polyak--\L{}ojasiewicz inequality}, arXiv:2612.26582v1 (2026).
+\bibitem{TO} Transoperability research report no.~1197, version 1.0.1 (2026), \href{https://doi.org/10.5281/zenodo.25608742}{doi:10.5281/zenodo.25608742}, \url{https://www.transoperability.com/research/1197/}.
+\end{thebibliography}
+
+\end{document}

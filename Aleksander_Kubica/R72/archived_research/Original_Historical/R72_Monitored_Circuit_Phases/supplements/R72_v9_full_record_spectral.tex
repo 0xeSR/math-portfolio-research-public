@@ -1,0 +1,113 @@
+
+\subsection{Quantitative full-record spectral typicality on sublinear time windows}
+\label{sec:full-record-sublinear}
+The spatial diamond construction also gives a converse from the \emph{average} fidelity of globally Haar-random codes to a spectral estimate for the actual maximally mixed-input trajectories. In particular the estimate retains all physical gate labels, masks and Born outcomes; it is not a statement about the coarsened diamond-record posterior.
+
+\begin{theorem}[Full-record spectral tail]\label{thm:full-record-sublinear}
+In the ordinary finite-\(d\), one-dimensional independent Haar-projective brickwork model on an even ring, suppose \(h=h_\infty>0\). For each fixed \(0<r<h\) there are constants \(c,C>0\) depending on \(d,h,r\) only, with the following property. Along every integer sequence \(T=T(L)\geq1\) with \(T=o(L)\), for all sufficiently large even \(L\), the actual maximally mixed-input posterior at time \(T\) satisfies
+\[
+ \mathbb E\operatorname{Tr}\!\left[
+ \rho_{L,T}\,{\bf1}_{\rho_{L,T}>2^{-rL}}\right]
+ \leq C\exp\!\left(-\frac{cL}{T+1}\right).
+ \tag{S1}
+\]
+In particular its actual Born-averaged purity is at most \(2^{-rL}+C e^{-cL/(T+1)}\). Moreover, decreasing \(c\) and increasing \(C\) if needed, with probability at least \(1-Ce^{-cL/(T+1)}\), simultaneously for every integer \(0\leq t\leq T\),
+\[
+ \operatorname{Tr}\!\left[
+ \rho_{L,t}\,{\bf1}_{\rho_{L,t}>2^{1-rL}}\right]
+ \leq C\exp\!\left(-\frac{cL}{T+1}\right).
+ \tag{S2}
+\]
+For polynomial horizons \(T=L^\beta\), \(0<\beta<1\), this is a stretched-exponential high-eigenvalue mass estimate at any fixed rate below \(h\). No intermediate encoding or active correction is involved. The result does not bound an exponential time horizon.
+\end{theorem}
+\begin{proof}
+Choose a fixed \(r'\) strictly between \(r\) and \(h\). We first prove a high \emph{average} Bell fidelity for a globally Haar-random code of dimension \(K=2^{\lfloor r'L\rfloor}\), rather than for a code supported only on the inner intervals of the diamonds.
+
+\emph{Coarse channel with the full physical input.}
+Tile the ring by \(m=\lfloor L/\ell\rfloor\) aligned terminal intervals of even length \(\ell\), where \(\ell\) is a sufficiently large constant multiple of \(T+1\), rounded to an even integer. Write \(e=L-m\ell<\ell\) for the even remainder and \(s=2(T-1)\) for the number of shell sites in each full expanding diamond. Retain only the diamond labels as in the earlier sparse coding construction. The first-layer omitted Haar pairs form exact replacement channels, even against arbitrary entangled spectators. Thus on the \emph{full} \(D=d^L\)-dimensional input the resulting marginal channel is precisely the partial trace of the initial \(ms+e\) exterior sites, followed by the independent product of the \(m\) diamond channels on their inner inputs. The terminal remainder is unused. This equality is a physical channel identity after averaging forgotten labels; no omitted gate is prevented from acting.
+
+For the Choi input \(\pi_D\), purify the entire physical input by \(R\). The virtual pure conditioned branches of this coarse channel on \(R,B,E\) may use an environment \(E\) consisting of the discarded initial exterior input (dimension \(d^{ms+e}\)) and the virtual entrant shell purifiers (dimension \(d^{ms}\)), so
+\[
+ D_E\leq d^{2ms+e}.
+\]
+This is an environment of the equivalent marginal channel; it need not reproduce the actual discarded physical registers. For this input the terminal quantum output, conditioned on its retained records, is a product over diamonds. The infinite stationary conditional-mixture identity and entropy concavity give mean entropy at least \(h\ell\) in every diamond.
+
+\emph{Uniform spectral truncation and global Haar compression.}
+Choose a fixed \(\delta>0\) smaller than \(h-r'\), and the constant in \(\ell\) sufficiently large that, for all sufficiently large \(L\),
+\[
+ \log_2 K+\log_2D_E-m\ell(h-\delta)\leq-\gamma L
+ \tag{S3}
+\]
+for some fixed \(\gamma>0\). This is possible since \(2s/\ell\) is arbitrarily small and \(e=o(L)\).
+
+For each diamond, sample its retained flag by its maximally mixed-input Born law, and then an eigenvalue \(\lambda\) of its conditional terminal state by spectral mass. As in the preceding diamond estimate, \(Z=-\ell^{-1}\log_2\lambda\geq0\), \(\mathbb E Z\geq h\), and \(\mathbb E Z^2\leq C_d\) uniformly over all such \(\ell,T\): indeed \(\Pr(Z>u)\leq 2^{-\ell(u-\log_2d)}\) for \(u>\log_2d\). The elementary bound \(e^{-vZ}\leq1-vZ+v^2 Z^2/2\) gives a lower-tail Chernoff estimate for the \(m\) independent factors. Hence the expected spectral mass on eigenvalues above
+\(\lambda_*=2^{-m\ell(h-\delta)}\) of the product terminal state is at most
+\[
+ \varepsilon_0=\exp[-m\delta^2/(2C_d)].
+\]
+For a retained-record vector \(y\), write \(H_y\) for the normalized reduced \(RE\) state of its pure Choi branch. The corresponding low-eigenvalue truncation \(\chi_y\) satisfies \(0\leq\chi_y\leq H_y\), \(\operatorname{Tr}\chi_y^2\leq\lambda_*\), and the mean trace removed is at most \(\varepsilon_0\).
+
+Choose a Haar isometry \(W:\mathbb C^K\to\mathbb C^D\) on the \emph{full} input reference; the conjugate isometry in the canonical Choi basis is the physical encoder. The unnormalized conditional compressed state of \(RE\), with respect to the maximally mixed-input base flag probability \(q(dy)\), is
+\[
+ Q_y=\frac{D}{K}(W^\dagger\otimes I)H_y(W\otimes I).
+\]
+Its trace \(t_y\) is the likelihood ratio of the actual code flag law to \(q(dy)\), so \(\int t_yq(dy)=1\). For the compression of \(\chi_y\), the Haar projector second moment used earlier gives
+\[
+ \mathbb E_W\|Q_y^\chi-\pi_K\otimes\chi_{y,E}\|_2^2
+ \leq\operatorname{Tr}\chi_y^2\leq\lambda_* .
+\]
+Consequently its expected trace norm is at most \(\sqrt{KD_E\lambda_*}\). Positivity of the removed part and averaged compression trace preservation restore the untruncated expressions at integrated cost at most \(2\varepsilon_0\). Thus
+\[
+ \mathbb E_W\int\|Q_y-\pi_K\otimes H_{y,E}\|_1q(dy)
+ \leq 2\varepsilon_0+\sqrt{KD_E\lambda_*}.
+\]
+Replacing the target environment marginal by \(Q_{y,E}\) costs at most another factor two by partial trace contraction. This is a decoupling estimate integrated against the \emph{actual} code flag probabilities after normalization. Branchwise Uhlmann recovery therefore yields mean Bell fidelity at least \(1-\varepsilon_L\) for the globally Haar code, where by (S3)
+\[
+ \varepsilon_L\leq C_1e^{-c_1 m}\leq
+ C_2\exp[-c_2 L/(T+1)].
+ \tag{S4}
+\]
+Here the average includes the Haar choice of encoder. As before, record-dependent recovery can be chosen measurably by near-optimal selection from a fixed countable dense family of finite-dimensional channels. The actual full recorded channel can implement this same recovery while ignoring the additional outputs and flags. In particular (S4) is also a lower bound on the average achievable Bell fidelity for the full channel with the globally Haar-random encoder. There is no finite codebook quantization requirement.
+
+\emph{Converse from random-code fidelity to full-record spectra.}
+Now use the actual full branch operators \(K_z\), and put
+\[
+ G_z=\frac{K_z^\dagger K_z}{\operatorname{Tr}K_z^\dagger K_z},
+ \qquad q(dz)=\frac{\operatorname{Tr}K_z^\dagger K_z}{D}\,\nu(dz),
+\]
+where \(\nu\) is the natural control, mask and counting-outcome base measure (or the corresponding classical reference measure). Ignore zero-probability branches. The spectrum of \(G_z\) is exactly that of the actual maximally mixed-input posterior. For the globally Haar encoder let
+\(X_z=(D/K)W^\dagger G_z W\), \(t_z=\operatorname{Tr}X_z\); transpose conventions on the reference do not affect the following norms. The code's actual full flag law is \(t_zq(dz)\), with conditional reference \(X_z/t_z\).
+
+For any such branch, recovery on the physical output cannot change the reference marginal. Its half-Bell recovery fidelity therefore bounds the trace distance of the reference to \(\pi_K\) by the usual fidelity--trace-distance inequality and partial trace contraction. Using Jensen over actual flag probabilities and over the random encoder, (S4) implies
+\[
+ \mathbb E_W\int \|X_z-t_z\pi_K\|_1q(dz)\leq 2\sqrt{\varepsilon_L}.
+ \tag{S5}
+\]
+This remains valid when the actual decoder deliberately ignores extra flags: apply the same decoder to the finer conditional branches and average.
+
+For a threshold \(b=2^{-rL}\), define \(P_z={\bf1}_{G_z>b}\), \(a_z=\operatorname{Tr}(G_zP_z)\), and \(n_z=\operatorname{rank}P_z\leq1/b\). Let \(X_z^+=(D/K)W^\dagger G_zP_zW\), a positive operator supported on the compression of that high-eigenvalue space. If \(Q\) is its support projection then \(\operatorname{rank}Q\leq n_z\) and
+\[
+ \|X_z-t_z\pi_K\|_1
+ \geq \operatorname{Tr}[Q(X_z-t_z\pi_K)]
+ \geq \operatorname{Tr}X_z^+-t_z\,n_z/K .
+\]
+Haar averaging gives \(\mathbb E_W\operatorname{Tr}X_z^+=a_z\), \(\mathbb E_Wt_z=1\). Integrate with respect to the actual maximally mixed-input base flag law and use (S5):
+\[
+ \int a_zq(dz)\leq 2\sqrt{\varepsilon_L}+\frac1{bK}.
+\]
+Since \(r'>r\), the last term is exponentially small in \(L\). This establishes (S1) under the full record, not merely the marginal used for the coding argument. For any normalized state \(\rho\), its purity is at most \(b+\operatorname{Tr}[\rho\,{\bf1}_{\rho>b}]\), proving the purity corollary.
+
+\emph{Simultaneous earlier times.}
+In the original chronological circuit, with the input purified by a maximally entangled reference, the reference conditional density matrix is a matrix martingale: averaging each efficient trace-preserving physical instrument over its actual outcomes leaves the reference marginal unchanged. The function
+\[
+ F_b(\rho)=\operatorname{Tr}(\rho-bI)_+
+\]
+is convex and nonnegative (the variational formula is the supremum of \(\operatorname{Tr}Q(\rho-bI)\) over \(0\leq Q\leq I\)). Thus \(F_b(\rho_R(t))\) is a nonnegative submartingale. Its terminal mean is bounded by (S1), and Doob's maximal inequality at threshold proportional to \(\exp[-cL/(2(T+1))]\) gives an exponentially small exceptional probability on this scale. On every remaining trajectory, simultaneously for \(t\leq T\),
+\[
+ \operatorname{Tr}[\rho_R(t)\,{\bf1}_{\rho_R(t)>2b}]
+ \leq 2F_b(\rho_R(t)).
+\]
+The efficient trajectory is pure on reference and physical ring, so their nonzero spectra coincide. This proves (S2).
+\end{proof}
+
+The proof deliberately uses a globally Haar-random encoder as an analytical probe of the full channel's spectrum. It does not assert that the monitored dynamics implements that encoder, or that independent diamond blocks can be renewed passively. The quantitative scale in (S1)--(S2) comes from the number \(m=\Theta(L/(T+1))\) of independent spatial diamonds, which diverges only in the sublinear-window regime. Extending this typicality control to exponential times remains open.

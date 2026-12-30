@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[cmex10]{amsmath}\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\emergencystretch=3em
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\title{Absolutely convergent rational series for the convex peeling constants}
+\author{Sai Suhas Rangineeni}\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni}}
+\setlength{\emergencystretch}{3em}
+\begin{document}\maketitle
+\begin{abstract}
+We give an explicit rational series for the reciprocal convex peeling constant and for the constant itself in every fixed dimension. The coefficients are finite rational stationary rewards of a rounded periodic lower-hull Markov chain. A direct one-step coupling bounds the rounding and discretization error without a mixing-time estimate, and Calder--Smart's localized cell theorem controls the periodic approximation. The series converges absolutely. It supplies an arithmetic representation rather than a closed-form evaluation; in particular it does not decide the proposed planar value $4/3$.
+\end{abstract}
+
+\section{An arithmetic series for the original planar constant}\label{rational}
+
+For \href{https://arxiv.org/pdf/1805.08278#page=4}{Calder and Smart, Problem 1.4} the following is one explicit determination of $\alpha_2$ as an absolutely convergent series of rational numbers. Its summands involve only integer vectors, rational arithmetic, floors of rationals and finite determinants. The index sets are fixed in advance by the term number. There are no random variables, integrals, unknown continuous functions or recursively chosen tolerance thresholds in its definition. This does not decide equality to $4/3$.
+
+We use the periodic approximation argument, which in turn uses Calder and Smart's Theorem 2.12 \cite{CS}. The new step is a direct approximation of each periodic speed, with error at most $3L^2/N$ for the parameters of the series, independent of any mixing time. The proof also gives finite rational bounds on the speed of the continuous process at a \textbf{fixed} period.
+
+\subsection*{Definition of the numbers}
+
+For $j\ge1$ take the following positive rational numbers and integers:
+\[ L=4^j,\qquad N=32^j,\qquad h=L^2/N=2^{-j},\qquad
+ b=L^3/N^2=L^{-2},\qquad p=\frac{2-b}{2+b}. \]
+Use indices modulo $N$. Let $\mathcal S_N$ be all integer vectors with minimum zero and $|a_i-a_{i+1}|\le1$. These entries lie in $[0,N/2]$ and the number of states is at most $3^N$, since the successive differences determine the vector. For a mark vector $m\in\{0,\ldots,N\}^N$ with minimum zero give it the weight
+\[ \omega(m)=\frac{\prod_i w(m_i)}{1-p^N},
+ \qquad w(k)=(1-p)p^k\ (k<N),\qquad w(N)=p^N . \tag{1} \]
+These weights sum to one by subtracting the total weight when all coordinates are strictly positive before division. Put $u=a+m$, $c=\min_i u_i$. Define
+\[ \begin{aligned}
+ z_i(u)&=\min_{\substack{r,s\ge0,\ r+s\le N\\ r+s\ge1,\ r,s\ \mathrm{integers}}}
+ \left(\frac{s u_{i-r}+r u_{i+s}}{r+s}+\frac{rs}{2N}\right),\\
+ F_i(a,m)&=\lfloor z_i(u)+1/2\rfloor-c .
+ \end{aligned} \tag{2} \]
+The following square matrix $P$ and column $R$ have rows indexed by $\mathcal S_N$:
+\[ P_{a,d}=\sum_{m:F(a,m)=d}\omega(m),\qquad
+ R_a=h\left(\frac{p^N}{1-p^N}+\sum_m\omega(m)\min_i(a_i+m_i)\right). \tag{3} \]
+Let $e$ be the probability row concentrated at the all-zero vector, $\mathbf1$ the column of ones and $D=I-P+\mathbf1 e$. Define
+\[ q_j=e D^{-1}R . \tag{4} \]
+One can replace the inverse by cofactors divided by the determinant. It exists, as shown below.
+
+\subsection*{Result}
+
+The two series
+\[ \boxed{\begin{aligned}
+ v&=q_1+\sum_{j\ge1}(q_{j+1}-q_j),\\
+ \alpha_2&=\frac1{q_1}+\sum_{j\ge1}\left(\frac1{q_{j+1}}-\frac1{q_j}\right)
+ \end{aligned}} \tag{5} \]
+both converge absolutely. Here $v=1/\alpha_2$. At term $j$ the remaining errors are $O((1+j)^6 2^{-j})$ as $j\to\infty$. The constant in this asymptotic bound depends on the cited cell estimate. The cited asymptotic constant is not made effective here, so the series is not a practical certified stopping rule. The arithmetic series here removes real quantifier elimination and Poisson quadratures at the cost of potentially enormous matrices. It gives a formula for the target in the paper and leaves the sharper proposed identity open.
+
+\section{Coupling the finite matrix to periodic peeling}\label{discrete}
+
+Here is a proof of (5) using only a one-step deterministic comparison once the period has been fixed. Write $Q(x)=x^2/2$, let $d=L/N$ be the grid spacing and let $x_i=id$. The continuous input is a convex graph $Q+g$ with $g$ periodic of period $L$. Every subgradient $s$ at $x$ satisfies $|s-x|\le L/2$ by testing the two points $x\pm L$. Thus $g$ is $L/2$-Lipschitz and has oscillation at most $L^2/4$. The sharper $L^2/8$ follows by comparison to the chord from a minimum site to its next copy, but the coarser bound suffices.
+
+\subsection*{Grid update and the invariant mean}
+
+Suppose the residual data at the grid points are $h u_i$ with periodic copies. At each grid point the residual of the lower hull of these data, in units of $h$, is $z_i(u)$ in (2). Indeed its edges interpolate endpoints on opposite sides, and interpolation of $Q$ contributes $r s d^2/(2h)=rs/(2N)$. Each exposed vertex has an exposed translate one period later, so the span of adjacent vertices is at most one period. The same minimum is obtained if an endpoint is the query point itself. The minimum residual is $h\min u$, because the interpolation error is nonnegative and there is equality at a minimum site. Consecutive grid residuals differ by at most $Ld/2=h/2$ and rounding gives a difference at most one in integer units. These facts prove $F(a,m)\in\mathcal S_N$.
+
+Consider independent nonnegative integer marks $G_i$ of geometric tail $\mathbb P(G_i\ge k)=p^k$ at each step. Their minimum $G_*$ has expectation $p^N/(1-p^N)$, and the shifted marks $G_i-G_*$ are independent of it, with joint law of the original marks conditioned on minimum zero. This follows by factoring $p^{Nk}$ out of the probability of every possible vector with minimum $k$. Cap the shifted marks at $N$. This gives (1) and leaves the update unchanged. Indeed the one orbit of shifted mark zero alone bounds the entire output residual above by $h N/2+L^2/8<hN$, by interpolating between its copies. Thus every capped site remains irrelevant.
+
+Restoring the common minimum in the uncentered update shows that (3) gives the transition law and conditional expected change of the minimum. A specified site with shifted mark zero and all other shifted marks $N$ gives a single-orbit output whose centered profile is independent of the input. Its positive probability gives a common reset, so the finite chain has a unique invariant probability row $\pi$, and $P^k$ converges to $\mathbf1\pi$ by the coupling that uses the same marks at each step. Hence the mean growth rate starting from zero is $\pi R$. Also $Dx=0$ implies $ex=0$ by multiplying by $\pi$, then $Px=x$, hence $x=0$ by convergence of $P^k$. Finally $\pi D=e$, so the rate is exactly (4) and is strictly positive.
+
+\subsection*{Comparing with the actual cloud on the cylinder}
+
+Start the continuous and discrete processes with zero residual. Let $\delta$ bound the absolute discrepancy on the grid \textbf{without} centering either process. In a fresh Poisson process of unit intensity in horizontal location and positive vertical mark, partition the period into cells of length $d$ centered on the grid, using periodic copies. Let $Y_i$ be the least mark of cell $i$, and $Y_*=\min_i Y_i$. These variables $Y_i$ are independent exponentials of rate $d$, and $\mathbb E Y_*=1/L$. First keep the continuous input residual and move all the sites to the nearest grid location, keeping the marks. The new residual at a moved site uses the old input evaluated at the new location. The output changes by at most $Ld/2$ everywhere.
+
+To see the last bound, for physical slope $s$ the minimum intercept supplied by an orbit of coordinate $x$ and mark $Y$ is
+\[ g(x)+Y-\tfrac12s^2+\tfrac12\operatorname{dist}(x-s,L\mathbb Z)^2 . \]
+Both nonconstant terms are $L/2$-Lipschitz in $x$ and the move costs at most $d/2$. Taking minima and reconstructing by supporting lines preserves the bound. At the grid only the least mark in each cell is needed.
+
+Put $\lambda=-\log p$, $G_i=\lfloor dY_i/\lambda\rfloor$, which realizes precisely the required geometric marks. Since $b=dh$ and $0<b\le1/16$,
+\[ b\le\lambda=2\operatorname{arctanh}(b/2)\le b/(1-b^2/4),\qquad
+ (1-b^2/4)Y_i-h\le hG_i\le Y_i . \]
+Only sites with $Y_i\le Y_*+L^2/2$ need to be compared in either grid calculation using the continuous input. Indeed a site outside this range has excess mark in the lower, quantized system at least $(1-b^2/4)L^2/2-h$ relative to the quantized minimum, by applying the floor inequality to the difference of the two marks. This exceeds $L^2/4+L^2/8$ since $N\ge32$. The input oscillation and the cost of using only the minimum orbit together are at most this latter quantity. The same exclusion holds for unrounded marks. Thus the cost of changing all marks is at most $h+(b^2/4)(Y_*+L^2/2)$. Replacing the input on the grid by the actual uncentered discrete values now costs at most $\delta$, since forming the lower hull is monotone and commutes with common vertical additions. The final rounding adds at most $h/2$.
+
+The next expected discrepancy is consequently at most
+\[ \mathbb E\delta+2h+(b^2/4)(L^{-1}+L^2/2)\le\mathbb E\delta+3h . \]
+Iterate and divide by the number of steps. Evaluating either height at a fixed grid point instead of its minimum or average costs a bounded quantity at fixed $L$, by the oscillation bounds. By the continuous periodic mean limit and the finite-chain result this gives
+\[ |q_j-v_L|\le3\,2^{-j}. \tag{6} \]
+From the cylinder argument, $|v_L-1/\alpha_2|\le C L^{-1/2}(1+\log L)^6$ for all sufficiently large $L$. At $L=4^j$ this and (6) are summable in $j$. Since the limit is strictly positive, the reciprocal errors are summable too. This proves the assertions of (5).
+
+\section{The same arithmetic formula in every dimension}\label{dimension}
+
+Here are all the changes needed to compute a series of the form (5) for \textbf{each} of the constants in \href{https://arxiv.org/pdf/1805.08278#page=4}{Calder and Smart, Theorem 1.2 and Problem 1.4}. The only quantitative result used from the original paper is \href{https://arxiv.org/pdf/1805.08278#page=20}{Theorem 2.12, printed page 20}, with its identification of the constant by the paraboloid change of coordinates in \S{}4. We include the periodic approximation argument.
+
+\subsection*{Arithmetic prescription}
+
+Let $n=d_{\rm ambient}-1\ge1$. Use $L,N,h$ as in Chapter 1 and put $d_0=L/N$. Change the index set to the discrete torus $(\mathbb Z/N\mathbb Z)^n$ of size $S=N^n$. Require the state minimum to be zero and consecutive coordinate-neighbor differences to be at most one in absolute value. There are at most $3^{S-1}$ states by recording differences on a spanning tree. Use
+\[ b=h d_0^n,\qquad p=(2-b)/(2+b),\qquad M=nN . \]
+In (1) let the mark cutoff be $M$ instead of $N$, using $w(M)=p^M$ and $w(k)=(1-p)p^k$ for $k<M$, and in (1) and (3) replace the geometric-minimum parameter $p^N$ by $p^S$.
+
+For (2), form a single list $\mathcal B$ of all affinely independent subsets of $\{-N,\ldots,N\}^n$ whose convex hull contains the origin. For each $B\in\mathcal B$ solve for its unique barycentric weights $\lambda_v\ge0$ of sum one and weighted mean zero. These are rational by linear algebra. Use
+\[ z_i(u)=\min_{B\in\mathcal B}
+ \sum_{v\in B}\lambda_v\left(u_{i+v}+\frac{|v|^2}{2N}\right) . \tag{7} \]
+All other instructions in (2)--(4) stay the same. Denote the output by $q_{j,n}$. In particular the expression for $q_{j,n}$ uses only the two indices $j,n$. Formula (5), with $q_{j,n}$ in place of $q_j$, then gives $1/\alpha_{n+1}$ and $\alpha_{n+1}$ respectively, with absolute convergence and the same order of error at fixed $n$.
+
+\subsection*{Continuous cylinder}
+
+Put $Q(x)=|x|^2/2$. For every convex $Q+g$ with $L$-periodic residual in all coordinate directions, a subgradient $p$ satisfies $|p_i-x_i|\le L/2$ in each coordinate by the two-copy test. Hence $g$ is $\sqrt n L/2$-Lipschitz and its oscillation is at most $nL^2/4$. Interpolation between the $2^n$ corner copies of a minimum site improves the oscillation bound to $nL^2/8$, because the quadratic interpolation surplus in each coordinate is at most $L^2/8$.
+
+Sample unit Poisson marks on one horizontal period and positive vertical heights. Add the marks to $Q+g$ and repeat by periodizing the residual. The new lower hull has finite height everywhere. The first mark orbit alone bounds the new residual by $\max g+Z+nL^2/8$, where $Z$ is the smallest mark, exponential of mean $L^{-n}$. Only finitely many orbits per period can therefore supply vertices, and only finitely many copies can participate in support on a fixed compact horizontal set, by the subgradient bound. The lower hull is a locally finite polyhedral graph. Almost surely every point of the cloud on this lower hull is a vertex. Otherwise it is a convex combination of a finite list of other sites with affinely independent horizontal positions on one supporting plane. The weights depend on positions. At least one site of a different orbit is required, by strict convexity of $Q$ on copies of the same orbit. The resulting linear equality in the independent vertical coordinates has probability zero, by conditioning on the positions in bounded boxes and exhausting all lists. This allows nonsimplicial faces made of copies.
+
+The periodized cloud can be used once and peeled repeatedly, or refreshed above the current graph after every step. Indeed a proposed finite set of vertex orbits determines the graph. Given that these orbits generate it, the only further restriction is emptiness below that graph and above the old one. The finite Poisson insertion formula followed by summation over the number of vertices leaves the independent Poisson law above it on the fundamental period. Boundary ties have just been excluded. This proves regeneration in the required dimension.
+
+The gap between the first two marks exceeds $nL^2/4$ with fixed positive probability at each step. Then only the first orbit is used, regardless of the old residual, so centered profiles from any two initial conditions agree after this update with common marks. Independence of the mark sets gives a unique stationary centered law, for example by using the latest such update in an infinite past. Increments have finite second moments by the first-orbit bound. Monotonicity and equivariance under vertical additions imply that the sup norm of the difference of two uncentered iterates never increases. Thus the expected height at a fixed site divided by the number of updates tends to the stationary mean increment $v_{L,n}$ even when started from zero. Evaluating the period minimum, maximum or average gives the same limit.
+
+\subsection*{Passing to the half-space}
+
+Let $g_k$ be the $k$th residual, starting at zero. By comparison with the constant minimum and maximum of the input before a fresh block of $k$ steps, iteration in blocks gives
+\[ \mathbb E\min g_k\le k v_{L,n}\le\mathbb E\max g_k . \]
+Subtracting $Q$ turns the lower hull peeling into the paper's semiconvex peeling. The only relevant support planes are lower ones since the cloud is unbounded above in every horizontal open patch and its horizontal projection is unbounded in all directions. The interior of the graph epigraph then counts precisely the points above the residual. In particular at each fixed abscissa the layer count at test height $r$ is at least $k$ exactly when $g_k<r$.
+
+Write $\alpha=\alpha_{n+1}$. Choose $k=\lfloor cL\rfloor$ with $c>0$ sufficiently small and test
+\[ r_\pm=k/\alpha\ \pm C_1\sqrt{k}(\log k)^6 . \]
+For large $L$ the paper's cylinders $Q_{C r_\pm}$ fit horizontally inside one period after translating the fundamental cell. Inside such a cylinder the single flattened repeated cloud has the ordinary Poisson law. Emptying its exterior lowers the layer count and filling the exterior raises it. Apply Theorem 2.12 with deviation parameter $(\log k)^3$, permissible for both radii. For large fixed $C_1$ the lower count bound at $r_+$ is above $k$, and the upper count bound at $r_-$ is below $k$. A number of translated top faces bounded independently of $L$ covers a period at each height. No independence is required for this union bound. Outside an event of probability $O(\exp(-c'(\log k)^2))$, the two tests thus bracket the entire residual $g_k$. The first-orbit estimate over $k$ steps gives a polynomial second moment for its maximum, so Cauchy--Schwarz makes the exceptional contribution to the expected extrema $o(1)$. Dividing by $k$ proves
+\[ |v_{L,n}-1/\alpha_{n+1}|\le C_n L^{-1/2}(1+\log L)^6 . \tag{8} \]
+
+\subsection*{The grid error}
+
+For (7), take a supporting plane at the query and a set of contact sites spanning the query by convex combination. Each contact is a coordinatewise nearest copy to the slope, as is the query within $L/2$ of the slope in each coordinate. Thus every relative offset in the combination is in the stated box. A minimizing combination can be chosen with affinely independent positions by deleting affine dependencies. This proves (7) since subtracting the affine part of $Q$ at the query leaves just the displayed quadratic term. Coordinate-neighbor variations of grid residuals are at most $Ld_0/2=h/2$ before rounding. The state maximum is at most $nN/2$. A minimum-mark orbit bounds the residual after removing the common mark by $nL^2/2+nL^2/8<h M$. Thus the truncation, reset and invariant row proofs apply unchanged.
+
+The cost of moving all sites to grid centers is at most $n L d_0/2=nh/2$ by the orbit intercept formula with squared distance to $L\mathbb Z^n$. Each variable part there is $\sqrt n L/2$-Lipschitz. Now the cell minima have rate $d_0^n$, their global minimum has mean $L^{-n}$, and $b\le L^{-2}$. Use $G_i=\lfloor d_0^n Y_i/(-\log p)\rfloor$. Only $Y_i\le Y_*+nL^2/2$ are relevant to either grid calculation with continuous inputs, by the same excess-mark comparison as in Chapter 2. The new error per step in expectation is at most
+\[ nh/2+h+(b^2/4)(L^{-n}+nL^2/2)+h/2\le(n+2)h . \]
+This proves $|q_{j,n}-v_{L,n}|\le(n+2)2^{-j}$. Together with (8) it proves the claimed arithmetic formula for every dimension. The series evaluates the ordinary process. It does not use a sign assumption about the reversible comparison process.
+
+\section{Formal verification and scope}
+Four fresh generic Lean 4.33.0 modules were compiled with warnings as errors and independently kernel-replayed. \texttt{PeelingGridArithmetic} verifies the exact quadratic chord excess, rounded-neighbor range, cutoff arithmetic, rational geometric quantization and coupled step loss. \texttt{FiniteResetSpeed} verifies the common-reset fixed-column argument, trivial kernel of $I-P+\mathbf1 e$, and stationary reward identity. \texttt{PeelingSeries} verifies geometric mass and its shifted factorization, exact telescoping differences and reciprocal error bound. \texttt{PeriodicTransition} defines the literal weighted finite update, verifies row normalization, residual common reset decomposition and exact Markov action. Small finite grid instances were separately checked with exact rational arithmetic.
+The continuous geometric lower hull, Poisson regeneration (including periodic-orbit boundary ties), real integration, asymptotic summability, finite-dimensional invertibility/Markov limit, and application of the cited Calder--Smart cell theorem are written explanations or standard external interfaces, not end-to-end named-real Lean proofs. No claim of exact elementary closed form, effective explicit error constant, deterministic $4/3$ exclusion, or historical priority is made.
+
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\begin{thebibliography}{9}
+\bibitem{CS} J. Calder and C. K. Smart, \emph{The limit shape of convex hull peeling}, Duke Math. J. 169 (2020), 2079--2124, arXiv:1805.08278. Theorem 2.12 and Problem 1.4.
+\end{thebibliography}
+\end{document}

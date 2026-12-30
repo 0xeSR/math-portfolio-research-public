@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Computing minimum cube tilings and the eventual law for long boxes},
+pdfsubject={Kenyon research questions, no. 22}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Computing minimum cube tilings\\and the eventual law for long boxes}\\[0.4em]
+\large Kenyon research questions, no. 22}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A finite mesh search determines the minimum for every integral box, with unrestricted orientations and real side lengths. We also give a formula at thickness two and a computable eventual affine law for each residue class at fixed cross-section. A separate verified elimination algorithm proves the minimum theorem for closed cubes with any orientation in every dimension.
+
+\end{abstract}
+
+\section*{Question and result}
+
+How many cubes are necessary and sufficient to tile a $p\times q\times r$ box?~\cite{QuestionSource}
+
+The denominator bound must apply to the unknown optimal tiling before the first search can stop. The two-coordinate argument gives a single determinant for the entire tiling. In the long-box result different sections can have different denominators, so a common multiple is required. The length-independent mesh then permits deletion of a repeated transition segment.
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\section{The question and the results}
+Kenyon \cite[Problem 3]{K} asks for the minimum number of cubes in a tiling of a rectangular box. We take a tiling to be a finite cover by closed cubes of positive edge length with pairwise disjoint interiors. Write $N_d(p_1,\ldots,p_d)$ for the minimum in dimension $d$, with value $+\infty$ if there is no such tiling. Orientations and edge lengths are initially unrestricted.
+
+\begin{theorem}\label{finite}
+For $d\ge2$ a box admits a finite tiling if and only if the sides are commensurable. Normalize them in that case to integers. For every tiling with $k$ cubes there is a positive integer
+\[
+                 D\le \binom{k}{\lfloor k/2\rfloor}
+\]
+such that every vertex of every cube has coordinates in $D^{-1}\Z$ relative to the axes and a corner of the box. In particular a finite algorithm computes $N_d$ for integral input.
+\end{theorem}
+
+\begin{theorem}\label{two}
+For positive integers $p_2,\ldots,p_d$ and $d\ge2$,
+\[
+ N_d(2,p_2,\ldots,p_d)
+   =2\prod_{i=2}^d p_i-(2^d-1)\prod_{i=2}^d\left\lfloor p_i/2\right\rfloor .
+\]
+Every optimal tiling has exactly $\prod_{i=2}^d\lfloor p_i/2\rfloor$ cubes of side two and all other cubes of side one.
+\end{theorem}
+
+For example $N_3(2,3,n)=6n-7\lfloor n/2\rfloor$. Thus $N_3(2,3,2k)=5k$ and $N_3(2,3,2k+1)=5k+6$.
+
+\begin{theorem}\label{long}
+Let $d\ge2$ and let $B$ be an integral $(d-1)$-box. Put $N(n)=N_d(n,B)$ for integers $n>0$, and $N(0)=0$. Define a cost on tilings $\mathcal T$ of $B$ by $(d-1)$-cubes of sides $s$ and put
+\[
+                     E=\min_{\mathcal T}\sum_{s\in\mathcal T}1/s ,
+\]
+counting every tile. This minimum is rational and effectively computable. If $L$ is a positive integer divisible by every side in a minimizing tiling, meaning that $L/s$ is integral for each of its tiles, then
+\[
+                        N(n+L)=N(n)+LE
+\]
+for every sufficiently large $n$. A threshold and a common mesh for all minimum tilings, uniform in $n$, can be computed from $B$ and $L$.
+\end{theorem}
+
+We give a finite formula for the residue-dependent offset. The uniform mesh argument treats an interval cross-section separately.
+
+\section{Alignment and finite meshes}
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Fix any one coordinate as vertical. If a cube has no horizontal facet, its lowest supporting face has dimension at most $d-2$. The horizontal sections just above that face have positive $(d-1)$-volume tending to zero. Indeed, by compactness their projections lie in arbitrarily small neighborhoods of the projection of the supporting face. Choose the lowest starting height of any such cube. In a small open interval above this height the contribution from cubes with horizontal facets is constant. Among the other cubes only those starting exactly at this height contribute there. Their total section volume is positive with limit zero, contradicting the constant section volume of the box. Thus every cube has a horizontal facet. Repeating for each coordinate proves alignment.
+
+Two side lengths $a,b$ cannot be linearly independent over $\Q$. Otherwise choose a rational-linear functional $H$ on the rational span of the finitely many coordinates with $H(a)=1$ and $H(b)=-1$. Apply $H$ to the first two lengths in the ordinary volume product, using $a,b$ as the first two sides. This expression is separately additive, so cutting on every coordinate of every vertex gives
+\[
+               -\prod_{j=3}^d p_j=\sum_i H(s_i)^2 s_i^{d-2},
+\]
+which is impossible. Commensurable sides can be scaled to positive integers and tiled by the unit grid.
+
+\paragraph{A two-coordinate system.}
+Normalize the box to integral sides. Call the first two coordinates $x,y$. Use one variable for each distinct interior face coordinate along these axes. Let the two counts be $u,v$. Box endpoints remain fixed. Write the $k$ equations
+\[
+                   x_i^+-x_i^-=y_i^+-y_i^-,
+\]
+where the signs indicate the two faces of tile $i$ in the indicated direction. The right hand sides after collecting the fixed terms are integral.
+
+The matrix has full column rank. Indeed a kernel vector gives perturbations of the ordered coordinates in both directions by a sufficiently small amount $\epsilon>0$. The orders stay strictly increasing. Extend the new coordinates by increasing piecewise linear maps of the two intervals, keeping all other coordinates fixed. In every generic section parallel to the $xy$-plane the resulting tiles still form a square tiling, with sizes $s_i\pm\epsilon h_i$ for the tiles meeting this section. The other dimensions of the perturbed tiles need not change. Adding the two area identities and subtracting twice the original gives $2\epsilon^2\sum_i h_i^2=0$ on that section. Every tile occurs on some such section, so all $h_i$ vanish. Every $x$ or $y$ coordinate can be reached by summing side lengths along an axis-parallel line from the boundary through a tile with that face, avoiding all other coordinate planes parallel to the line. Thus every coordinate perturbation vanishes.
+
+Take $u+v$ independent rows. Expand their determinant in minors along the first $u$ columns. Every minor in either coordinate block is zero or has absolute value one. Indeed each row has at most one $+1$ and at most one $-1$. Expand any row with fewer than two entries, or if there is none, the columns sum to zero. This proves the assertion by induction, including empty minors. The nonzero absolute determinant $D$ is at most
+\[
+              \binom{u+v}{u}\le \binom{k}{\lfloor k/2\rfloor}.
+\]
+For no interior coordinates take $D=1$. Cramer's rule places all sizes on the mesh $D^{-1}\Z$. The same line-sum argument places all remaining coordinates on this mesh as well.
+
+\paragraph{The finite test.}
+For $k=1,\ldots,\prod_i p_i$ test each integer $D$ from one through the displayed bound. Scale the box by $D$ and fill the lexicographically first unoccupied unit cell with each possible positive integral cube anchored at that cell, respecting the budget $k$ and previously occupied cells. Any covering cube must start there since a smaller lower corner would already be occupied. Return the first successful $k$. The unit grid gives the asserted stopping bound.
+\end{proof}
+
+\section{A closed formula at thickness two}
+\begin{proof}[Proof of Theorem~\ref{two}]
+Let $V=\prod_{i=2}^d p_i$ and let $m$ denote the number of cubes of side two. Their transverse footprints are disjoint in their interiors. In an interval $[0,p)$ of integer length use the $\lfloor p/2\rfloor$ marks
+\[
+                    3/2+2j,\qquad 0\le j<\lfloor p/2\rfloor .
+\]
+Every half-open subinterval $[a,a+2)$ contains a mark. Take $j=\lceil(a-3/2)/2\rceil$, using $0\le a\le p-2$. As half-open footprints are disjoint, the products of the marks give
+\[
+                   m\le M=\prod_{i=2}^d\lfloor p_i/2\rfloor .
+\]
+
+For a generic line in the thickness direction, sum $s^{-(d-1)}$ over its intervals of lengths $s$. Integrating this sum over the transverse box counts the cubes exactly, as a cube of side $s$ has footprint of volume $s^{d-1}$. On the footprints of the full cubes the integrand is $2^{1-d}$. Elsewhere there are $r\ge2$ intervals of total length two. Convexity gives
+\[
+      \sum s^{-(d-1)}\ge \frac{r^d}{2^{d-1}}\ge 2.
+\]
+Equality requires two intervals of length one. Thus
+\[
+            N_d(2,p_2,\ldots,p_d)\ \ge\
+                   2V-(2^d-1)M.
+\]
+Indeed any tiling has at least $m+2(V-2^{d-1}m)$ cubes. The grid of $M$ full cubes starting at even transverse coordinates, with all remaining unit cells filled separately, attains the lower bound. Every nonfull tile has a footprint of positive volume, so equality forces all these tiles to be unit cubes.
+\end{proof}
+
+\section{The cost of a cross-section}
+Let $B$ have volume $V$ and smallest side $w$. At longitudinal position $x$ let $\mathcal T_x$ be the induced tiling of $B$, ignoring the finitely many face positions. Write $W(x)=\sum_{s\in\mathcal T_x}1/s$. Then for any tiling with $k$ tiles,
+\begin{equation}\label{cost}
+                         k=\int_0^n W(x)\,dx\ge n E .
+\end{equation}
+In fact a cube of side $s$ contributes $1/s$ on an interval of length $s$. This argument works in every coordinate direction.
+
+If $F$ is the least number of tiles in $B$, the cost bound also yields the elementary estimate $k^{d-1}V\ge n^{d-1}F^d$. Directly, integrating the number of tiles on a section gives $\sum_i s_i\ge nF$, and the power-mean inequality gives $(\sum_i s_i)^d\le k^{d-1}\sum_i s_i^d=k^{d-1}nV$.
+
+\begin{proof}[Proof of Theorem~\ref{long}]
+The unit tiling of $B$ has cost $V$ and each tile contributes at least $1/w$. For $d\ge3$ we therefore need only tilings of $B$ with at most $wV$ tiles. By Theorem~\ref{finite} the list of such tilings, including their positions, is finite and computable. For $d=2$ the cross-section is an interval $[0,w]$ and its minimum cost $1/w$ is attained by the single tile. In either case $E$ and a suitable $L$ are computable.
+
+Extrude a minimizing tiling of $B$ to length $L$ and divide each of the resulting prisms into $L/s$ cubes. This proves $N(L)=LE$. Concatenating such slabs and using the unit tiling for the remainder gives
+\begin{equation}\label{exc}
+               0\le N(n)-nE\le C,\qquad C=(L-1)(V-E).
+\end{equation}
+
+\paragraph{A mesh independent of length.}
+Fix any optimal tiling. For $d\ge3$, call a cube small if $s<1/(2E)$. Wherever a small cube occurs in a section one has $W(x)>2E$. The contribution of all small cubes to $W(x)$ is therefore bounded by $2(W(x)-E)$ at every generic $x$, including sections without small cubes. From \eqref{cost} and \eqref{exc} the total number of small cubes is at most $2C$. All other tiles in a section occupy transverse volume at least $(2E)^{1-d}$. Thus each generic section contains at most
+\[
+                    J=\left\lceil 2C+V(2E)^{d-1}\right\rceil
+\]
+tiles. By Theorem~\ref{finite}, the denominators of their sizes are bounded by $H=\binom{J}{\lfloor J/2\rfloor}$. Every cube occurs on a generic section. With $D=\operatorname{lcm}(1,\ldots,H)$, all cube sizes and hence all coordinates lie in $D^{-1}\Z$. Taking the least common multiple here is important, since different sections can give different determinants.
+
+For $d=2$ remove squares spanning the transverse width $w$ and stack the remaining strips along the length axis. The residual length $n'$ is a nonnegative integer. On these remaining strips every generic transverse section has at least two intervals, so $W(x)\ge4/w$ by Cauchy--Schwarz. Thus $3n'/w\le C$. The remaining number of tiles is at most $n'/w+C\le4C/3$. If the remainder is nonempty, apply Theorem~\ref{finite} to this integral rectangle with $J=\lceil4C/3\rceil$ in the preceding formula for $D$. Reintroducing full squares preserves the mesh, since their sizes are integral and all coordinates are sums of sizes. Take $D=1$ if no remainder is possible.
+
+\paragraph{A finite state space.}
+Scale by $D$. In the resulting integer mesh, a cube has side at most $b=Dw$. At each integer longitudinal plane a state records, for each unit transverse cell, the remaining depth already occupied by previously started cubes, in units of this mesh. Each depth belongs to $\{0,\ldots,b-1\}$. At the current plane, fill the vacant cells with disjoint transverse footprints of integral cubes starting at the plane, assigning their side lengths as depths. Each new footprint must lie entirely in the zero set. Then subtract one from every depth. Charge one for each new cube. This produces a finite graph of transitions, possibly with parallel edges. The depth description is sufficient because all earlier cubes still present occupy uninterrupted intervals starting at the current plane.
+
+Group $D$ successive transitions into a single step, adding their charges. The number of states is at most
+\[
+                             M=b^{V D^{d-1}} .
+\]
+Length-$n$ walks from the zero state back to itself now encode tilings of the length-$n$ box. Conversely the mesh result supplies such a walk for every minimizing tiling. Taking minimum total charge therefore gives $N(n)$, including the zero-length case.
+
+\paragraph{Finite offsets.}
+For a minimum walk with $n\ge ML$ two of the $n+1$ visited states coincide at indices congruent modulo $L$. The intervening segment of length $a>0$ and charge $c$ has $c\ge aE$. Otherwise repeating it sufficiently often between the same prefix and suffix would contradict \eqref{cost}. Erasing it gives a shorter walk in the same residue class with no larger excess over the linear cost. Repeating the argument with a minimizer of the shorter length yields a length $t<ML$ of the same residue with no larger excess. Conversely one can extend any such tiling of length $t\le n$ by copies of the optimal slab of length $L$. We obtain the exact formula
+\[
+ N(n)=nE+\min_{\substack{0\le t<ML,\ t\le n\\t\equiv n\pmod L}}
+                           \bigl(N(t)-tE\bigr) .
+\]
+This proves the claimed recurrence for $n\ge ML$. The numerical size of the cutoff is secondary to its independence of the queried length.
+\end{proof}
+
+
+
+\section{An independent minimum theorem by real elimination}
+
+The accompanying formal proof supplies a second exact
+method. Its input is the list of integral side lengths
+$p=(p_1,\ldots,p_d)$ and its search accepts arbitrary
+positive real side lengths for the tiles. The geometric
+statement uses cubes specified by a center $z$, a
+positive half-side $r$ and $d$ orthonormal normals $u_j$.
+A cube is the set
+\[
+         \{x:|\langle u_j,x-z\rangle|\le r
+                            \text{ for every }j\}.
+\]
+The accepted placements have union the closed box and
+pairwise disjoint topological interiors. We record the
+independent alignment proof used by the verifier.
+
+\subsection{Alignment by a generic line}
+
+Fix an axis $i$ and call a cube tilted if none of
+its normals is parallel to that axis. Suppose there
+is one. Let $U$ be the union of the strict interiors
+of all tilted cubes and $b=\inf_{x\in U} x_i$. The
+set $U$ is nonempty, open and bounded, so every point
+of $U$ has coordinate strictly above $b$. Choose
+$B>b$ below all finitely many values $z_i+r$ which
+are strictly above $b$, taking these values from
+all cubes.
+
+Let $x^{(t)}$ be $x$ with coordinate $i$ replaced by
+$t$. Choose $x\in U$ with $x_i<B$ so that $x^{(b)}$
+lies on no supporting plane with a normal nonparallel
+to the chosen axis. Each excluded condition is a proper
+affine hyperplane in $x$, since at least one coefficient
+other than $i$ is nonzero. A finite union of such planes
+cannot exhaust the nonempty open choice set.
+
+For $b<t<x_i$ close enough to $b$, the point $x^{(t)}$
+is in the box. Every cube containing it also contains
+$x^{(b)}$ by closedness and finiteness of the collection.
+Choose one such cube $Q$. If it is tilted then $x^{(b)}$
+lies strictly inside it, impossible by the definition
+of $b$. Otherwise the parallel normal has axial
+component $\pm1$, and all remaining normals have zero
+axial component by orthogonality. Their inequalities
+are strict at $x^{(b)}$ and unchanged at $x$.
+In the axial direction we have
+\[
+          z_i-r\le t<x_i<B<z_i+r ,
+\]
+since $z_i+r\ge t>b$. Hence $x$ is in the interior
+of $Q$ and of a different, tilted cube. This contradicts
+disjointness. Applying the argument on each axis
+proves alignment, including in dimension two.
+
+\subsection{The quantified test}
+
+Use half-open coordinate intervals $[u,u+s)$. An exact
+half-open cover gives a closed cover by taking closures
+of a finite union, and strict interiors remain disjoint.
+Conversely, given a closed tiling, fix $x$ and consider
+$x+t(1,\ldots,1)$ as $t\downarrow0$. On each of the
+finitely many coordinate intervals, closed membership
+and strict interior membership at the shifted point
+eventually both agree with half-open membership at
+$x$. This transfers both coverage and uniqueness.
+
+For $k$ tiles introduce $k(d+1)$ real parameters,
+one lower corner and one side per tile. Require
+positive sides. Quantify over a further $d$ real
+coordinates of a point and require that some tile
+contains it exactly when it belongs to the large
+box, and that two tiles containing it have the same
+index. All comparisons are affine. The elimination
+procedure in the project decides the universal point
+condition by successive negated existential eliminations,
+then eliminates the placement variables. It therefore
+decides the full geometric problem with $k$ cubes.
+Search up to $\prod_i p_i$, an attained bound by the
+unit grid. The returned number is the minimum by
+soundness, completeness and the first-success rule.
+This proof is independent of the determinant mesh
+and makes no efficiency guarantee for the eliminations.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{BoxTwo.hit}, \texttt{BoxTwo.slice} and \texttt{BoxTwo.gridCount} verify the marking, convexity and counting steps. \texttt{LongBox.repetition} and \texttt{LongBox.eventual} verify the finite-state descent from its stated shortening hypothesis. Full rank and the passage from walks to geometric tilings are proved in the text. \texttt{CubeLogic.exactTest} and \texttt{CubeLogic.optimum} treat half-open boxes with arbitrary real cube data. \texttt{ClosedCubes.exact} handles closed boundaries. \texttt{AlignCubes.align} and \texttt{AlignCubes.minimum} verify alignment and the least feasible count for arbitrary rotations in every finite dimension. This gives a second independent exact search that needs no denominator estimate.\par}
+
+The accompanying \texttt{Kenyon022.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, \emph{Tiling a rectangle with the fewest squares}, \href{https://arxiv.org/pdf/math/9411215\#page=19}{Problem 3}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math/9411215v1\#page=19}{Tiling a rectangle with the fewest squares, \S{}9, Problem 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

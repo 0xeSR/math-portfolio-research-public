@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Full-sequence torus limits for colored domino patterns},
+pdfsubject={Kenyon research questions, no. 32}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Full-sequence torus limits\\for colored domino patterns}\\[0.4em]
+\large Kenyon research questions, no. 32}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The periodic dimer convergence theorem identifies every colored cylinder probability on the full sequence of even square tori. We also bound the effect of conditioning by the variance of a spatial average.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kenyon, Okounkov and Sheffield~\cite{KOS}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Full-sequence convergence of torus configuration probabilities~\cite{QuestionSource}.
+
+The key step is to identify the full-sequence limit from its already computed subsequence. For a pattern at an assigned root one must keep its colors fixed. Translation invariance of the conditioning event becomes relevant only for the further conditional statement.
+
+\section{Identification on the full sequence}
+Use a $2$ by $2$ periodic cell so every even square torus in the question is a quotient by a common integer multiple of the periods. A fixed colored configuration depends on finitely many sites and hence defines a continuity set in the product topology. For the positive weights in the source, apply the unconditioned convergence assertion of \cite[Theorem 2.1]{KOS} to this sequence. This gives one limiting probability for each cylinder. Proposition 8.5 of \cite{CKP} already computes it on the indicated infinite subsequence in the liquid region, so the full limit has exactly the specified value. The relation $ab=cd$ ensures that an elementary square flip does not change the weight. The torus convergence assertion here concerns the weighted law itself, without selecting a homology sector.
+
+For completeness, with positive weights a non-liquid set of parameters has a largest weight at least the sum of the other three. The one-edge formula extends to its equality case with the corresponding probability one. Equivalently the pressure is affine in the dominating log weight on the strictly frozen side and the angle probabilities converge to the same gradient at the transition. Thus every fixed configuration has its deterministic frozen limit by a finite union bound. A side of the slope polygon away from its vertices cannot be attained by positive parameters. If one extends the parametrization by allowing zero weights with $ab=cd$ and at least one weight nonzero, only a singleton direction or two adjacent directions can remain. In the latter case the allowed graph consists of staircase cycles. Each cycle independently chooses one of its two orientations with probabilities proportional to the two weights raised to the number of black vertices on that cycle. The limiting decision on each doubly infinite staircase is deterministic for unequal weights and fair for equal weights. Distinct staircases in any fixed window correspond to distinct cycles eventually.
+
+\section{The Gibbs input}
+We consider the square-grid questions in \cite{CKP}. Use the translations preserving both colors. A slope is the mean height increment, in an affine convention with center zero. A Gibbs law at unit weights is uniform on all legal fillings of a finite region conditional on its exterior. A weighted Gibbs law uses probabilities proportional to the products of the interior weights. A cylinder event tests finitely many edge occupations.
+
+The periodic dimer theorem \cite[Theorem 2.1]{KOS} gives convergence of the torus law and uniqueness of the ergodic Gibbs measure at an interior slope for the sectors and approximations specified there. The convex variational principle identifies the surface tension with the negative of the maximal entropy at unit weights. Strict convexity in the interior separates distinct minimizing slopes. We distinguish a prescribed slope from a magnetic tilt. In the conditional argument below, convergence of the chosen sequence to an ergodic law is an explicit input.
+\section{Conditional torus statistics}
+
+Consider the weighted torus sequence with an ergodic limiting law in \href{https://arxiv.org/pdf/math-ph/0311005\#page=6}{Kenyon--Okounkov--Sheffield, Theorem 2.1}. Average over the translations of its fixed color-preserving period lattice. For a bounded local statistic $f$ with limiting mean $m$, write $A_n$ for its whole-torus spatial average. Then $v_n=\mathbb E[(A_n-m)^2]\to0$. Under any conditioning events $E_n$ of probabilities $p_n>0$, the expected statistic at an \textbf{independent uniform root} differs from $m$ by at most
+\[
+\sqrt{v_n/p_n}.
+\]
+Consequently the same local limit holds for conditioning of uniformly positive probability, or more generally when $v_n=o(p_n)$ for each cylinder tested. For translation-invariant events the root may be fixed.
+
+\textbf{Proof.} For any fixed integer $k$, write $A_n$ as the spatial average of $k$-by-$k$ block averages $B_k$ using periodic wraparound. Jensen and translation invariance give $v_n\le\mathbb E_n[(B_k-m)^2]$. At fixed $k$ the right side converges by local convergence. In the limiting ergodic law it tends to zero as $k$ increases by the mean ergodic theorem. For conditioning, Cauchy--Schwarz gives $p_n|\mathbb E[A_n\mid E_n]-m|^2\le v_n$. The random root makes this conditional average the requested expected local measurement. Without translation invariance a fixed origin can be biased just by conditioning on the pattern there.
+
+Lean checks both finite averaging inequalities and the vanishing-error transfer with probabilities bounded below. The ergodic theorem is external.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{LocalTests.variance}, \texttt{LocalTests.condition} and \texttt{LocalTests.robust} verify the finite inequalities and the limit transfer. Convergence of the unconditioned torus law is the periodic Gibbs theorem cited in the text.\par}
+
+The accompanying \texttt{Kenyon032.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CKP} Henry Cohn, Richard Kenyon, James Propp, \href{https://arxiv.org/pdf/math/0008220}{\emph{A variational principle for domino tilings}}.
+\bibitem{KOS} R. Kenyon, A. Okounkov and S. Sheffield, \emph{Dimers and amoebae}, \href{https://arxiv.org/abs/math-ph/0311005}{arXiv:math-ph/0311005}.
+\bibitem{QuestionSource} Henry Cohn, Richard Kenyon, James Propp, \href{https://arxiv.org/pdf/math/0008220v3\#page=48}{A variational principle for domino tilings, \S{}13, Conjecture 13.3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Sharp simultaneous projector-failure bounds under a common Hamiltonian bath}}
+\title{Sharp simultaneous projector-failure bounds under a common Hamiltonian bath}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate a sharp finite-dimensional joint test-failure bound for a Hamiltonian coupled to one unrestricted common environment. Each perturbation may change only one specified commuting test, but no independence between perturbations, bath degrees of freedom, or realized outcomes is assumed. The probability of simultaneous failures is bounded by the product of squared sines of integrated off-diagonal perturbation norms. Independent two-level rotations attain the product. A fresh Lean~4 verification checks the finite-coordinate matrix sparsity, skew cancellation, weighted angular differential inequality, and arbitrary finite product assembly. Standard complex Hilbert-space realization, continuous-time evolution and integration are supplied as a written proof, not asserted to have been machine-checked. We make no claim here about capacity, randomized coding or experimental hardware.
+\end{abstract}
+\section{Model and statement}
+Local coherent fault-path estimates are foundational in the study of quantum error correction with correlated noise \cite{TB,AGP,Preskill}. We work instead with a specified joint final projective test. This note isolates Theorem 3.1 of the longer shared-bath manuscript \cite{Earlier}. Its formulation permits an arbitrary finite bath, including one that stores correlations between all locations.
+
+Let all operators act on a finite-dimensional complex Hilbert space, which can include data, bath, and any reference system. Let $P_1,\dots,P_m$ be time-independent commuting orthogonal projections, and write $Q_i=I-P_i$. In an interaction frame, let $H(t)=H_0(t)+\sum_i V_i(t)$ be a piecewise continuous Hermitian Hamiltonian with
+\[
+ [H_0(t),P_i]=0,\qquad [V_i(t),P_j]=0\quad (j\ne i).
+\]
+Define $g_i(t)=\norm{Q_i V_i(t)P_i}$ and $\alpha_i=\int_0^T g_i(t)\,dt$.
+
+\begin{theorem}[Specified joint failures]\label{thm:joint}
+If the initial density operator $\rho_0$ is supported on the simultaneous passing subspace $\bigcap_i\operatorname{ran}P_i$, then at time $T$ the evolved density operator $\rho_T$ satisfies, for every subset $S$,
+\[
+ \Tr\!\left(\rho_T\prod_{i\in S}Q_i\right)
+ \le \prod_{i\in S}\sin^2\big(\min\{\alpha_i,\pi/2\}\big).
+\]
+For prescribed $0\le\alpha_i\le\pi/2$, all such bounds are attained together by independent two-level rotations.
+\end{theorem}
+\section{The angular differential certificate}
+For a selected index with $\alpha_i<\pi/2$, choose a common sufficiently small $\epsilon>0$ and set
+\[
+ \theta_i(t)=\epsilon+\int_0^t g_i(r)\,dr,\qquad A_i=\theta_i(T),\quad
+ a_i=\sin A_i,\ b_i=\cos A_i,\ d_i=a_i b_i .
+\]
+Write $s_i=\sin\theta_i$, $c_i=\cos\theta_i$, and introduce the scalar weights
+\begin{align*}
+ p_i(t)&=a_i^2-d_i\frac{s_i}{c_i},&
+ q_i(t)&=a_i^2+d_i\frac{c_i}{s_i}.
+\end{align*}
+Both weights are nonnegative: $b_i s_i\le a_i c_i$ follows from $0<\theta_i\le A_i<\pi/2$. In addition $p_i\le a_i^2$. The identities at the terminal time and at almost every time of differentiability are
+\[
+ p_i(T)=0,\quad q_i(T)=1,\qquad
+ q_i-p_i=\frac{d_i}{s_i c_i},\quad
+ \dot p_i=-\frac{d_i g_i}{c_i^2},\quad
+ \dot q_i=-\frac{d_i g_i}{s_i^2}.
+\]
+The algebraic identities and weight inequalities use only the indicated signs, the trigonometric normalization $s_i^2+c_i^2=1$, and the terminal normalization $a_i^2+b_i^2=1$.
+
+\begin{lemma}[Finite block inequality]\label{lem:block}
+Let $B$ be any real rectangular matrix, let $L,R$ be skew-symmetric real matrices on the corresponding input and output coordinate spaces, and let $x,y$ be real coordinate vectors. Suppose $\norm{Bx}^2\le g^2\norm{x}^2$, $g\ge0$. For the weights above, the block contribution
+\begin{align*}
+ &2p_i\big(\langle x,Lx\rangle+\langle x,-B^\top y\rangle\big)
+ +2q_i\big(\langle y,Ry\rangle+\langle y,Bx\rangle\big)\\
+ &\hspace{18mm}-d_i g\left(\frac{\norm{x}^2}{c_i^2}+\frac{\norm{y}^2}{s_i^2}\right)
+ \le 0.
+\end{align*}
+The bound is preserved under arbitrary finite sums of these contributions with nonnegative product weights.
+\end{lemma}
+\begin{proof}
+The two skew-symmetric terms vanish identically and transpose exchanges the two bilinear expressions. Put $z=Bx$. If $g=0$, $z=0$ and the expression is zero. Otherwise expand the nonnegative squared Euclidean norm $\norm{gc_i y-s_i z}^2$ to obtain
+\[
+ 2gc_i s_i\langle y,z\rangle
+ \le g^2c_i^2\norm{y}^2+s_i^2\norm{z}^2
+ \le g^2c_i^2\norm{y}^2+s_i^2g^2\norm{x}^2.
+\]
+Divide by the strictly positive $g s_i^2c_i^2$ and multiply by $d_i\ge0$. This gives the result after substituting $q_i-p_i=d_i/(s_i c_i)$. Nonnegative finite products and sums preserve the inequality.
+\end{proof}
+\section{Simultaneous failure proof}
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Indices with $\alpha_i\ge\pi/2$ may be omitted from the product of projections: the projections commute and their removal increases that positive operator. Their right-hand factors are one. If no indices remain the assertion is trivial. Let $S$ now denote the remaining indices.
+
+Purify the initial state on a finite reference and extend the Hamiltonian and all projections by identity. Write the pure evolving vector as $\psi(t)$ and define the scalar nonnegative observable expectation
+\[
+ F(t)=\left\langle\psi(t),\prod_{i\in S}W_i(t)\psi(t)\right\rangle,
+ \qquad W_i(t)=p_i(t)P_i+q_i(t)Q_i.
+\]
+We show $F'(t)\le0$ where the derivatives exist. The $H_0$ contribution vanishes because it commutes with every selected projection. The same is true for each unselected perturbation. Group the remaining derivative by selected index: the $V_i$ contribution pairs with the derivative of the single factor $W_i$. All other $W_j$ commute with $V_i$.
+
+For clarity, simultaneously diagonalize the other commuting projections and within each joint sector use the two subspaces for $P_i$ and $Q_i$. The state has components $x,y$ in this pair of subspaces. Realify complex coordinates, so $-\mathrm i V_i$ is skew-symmetric over the real coordinates of the joint sector. Its diagonal blocks are skew-symmetric and the off-diagonal blocks are $B$ and $-B^\top$. The norm of the restriction $B$ is at most $g_i$. This follows from the operator norm of $Q_iV_iP_i$ because multiplication by $-\mathrm i$ is an isometry and the selected joint sector is invariant for $V_i$ and $P_i$. All other $W_j$ act as a constant nonnegative product weight on this pair. The contribution to $F'$ is precisely that product weight times the expression of Lemma~\ref{lem:block}, using the displayed derivatives of $p_i$ and $q_i$. Summing over all sectors and indices proves $F'\le0$.
+
+The functions are absolutely continuous on $[0,T]$ for fixed $\epsilon>0$, including across the finitely many continuity pieces of the generators, since the trigonometric denominators stay bounded away from zero. Integration gives $F(T)\le F(0)$. At the endpoint $W_i(T)=Q_i$; the initial state is supported on every $P_i$, so
+\[
+ F(T)\le F(0)=\prod_{i\in S}p_i(0)\le\prod_{i\in S}\sin^2(\epsilon+\alpha_i).
+\]
+Letting $\epsilon\downarrow0$ gives the asserted joint probability bound, including $\alpha_i=0$.
+
+For sharpness let each test concern its own two-dimensional tensor factor with initial passing vector $|0\rangle$. Rotate that vector through angle $\alpha_i$ into $\cos\alpha_i|0\rangle+\sin\alpha_i|1\rangle$ using independent generators on distinct factors. The off-diagonal action is exactly the rotation speed in absolute value. Every joint probability is the corresponding product of the squared sines.
+\end{proof}
+
+\begin{corollary}
+If $X_i$ is the classical failure bit resulting from simultaneous measurement of the commuting tests and $Z=\sum_i X_i$, then for $z\ge1$,
+\[
+ \mathbb E[z^Z]\le \prod_i\left(1+(z-1)\sin^2(\min\{\alpha_i,\pi/2\})\right).
+\]
+\end{corollary}
+\begin{proof}
+Expand $z^Z=\prod_i(1+(z-1)X_i)$ and apply Theorem~\ref{thm:joint} to each term. This does not imply that the failures are independent. If a perturbation can change two tests simultaneously, the stated hypothesis fails and a single joint rotation can violate the product bound.
+\end{proof}
+\section{Formal verification and limitations}
+The accompanying \texttt{JointAngular.lean} provides a fresh Std-only Lean~4.33.0 reconstruction of the finite-coordinate proof, independently replayed with \texttt{leanchecker}. The actual arbitrary-size finite sums, rectangular matrix actions and transposes are defined explicitly. Among the checked endpoints are \texttt{commuting\_test\_sparsity}, \texttt{skew\_diagonal\_vanish}, \texttt{actual\_block\_derivative}, \texttt{actual\_joint\_weighted\_derivative}, \texttt{terminal\_weights}, and \texttt{initial\_product\_bound}. The finite matrix certificate works over a generic ordered field, only using standard Lean axioms. The standard simultaneous spectral decomposition of commuting complex projections, realification, time-dependent Schr\"odinger equation, trigonometric calculus and integration from the displayed differential inequality are established by the written argument rather than a named analytic Lean library. The scalar operator norm inequality is an explicit input to the certificate.
+
+The larger manuscript's matched hardware, Pauli randomization, shared-randomness reliability and capacity claims are outside this note. Historical priority of the specialized angular product bound has not been established; the established local coherent error and fault-path framework is credited below.
+
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{TB} B. M. Terhal and G. Burkard, Fault-tolerant quantum computation for local non-Markovian noise, \emph{Physical Review A} 71, 012336 (2005). \href{https://arxiv.org/abs/quant-ph/0402104}{arXiv:quant-ph/0402104}.
+\bibitem{AGP} P. Aliferis, D. Gottesman and J. Preskill, Quantum accuracy threshold for concatenated distance-3 codes, \emph{Quantum Information and Computation} 6, 97--165 (2006). \href{https://arxiv.org/abs/quant-ph/0504218}{arXiv:quant-ph/0504218}.
+\bibitem{Preskill} J. Preskill, Sufficient condition on noise correlations for scalable quantum computing, \emph{Quantum Information and Computation} 13, 181--194 (2013). \href{https://arxiv.org/abs/1207.6131}{arXiv:1207.6131}.
+\bibitem{Earlier} S. S. Rangineeni, \emph{Quantum Coding Against a Shared Bath}, version 17, private research manuscript (December 2026), Theorem 3.1.
+\end{thebibliography}
+\paragraph{AI disclosure.} AI was used in the development, verification and preparation of this manuscript.
+\end{document}

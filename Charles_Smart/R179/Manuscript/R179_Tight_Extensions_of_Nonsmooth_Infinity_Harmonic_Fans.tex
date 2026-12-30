@@ -1,0 +1,190 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\title{Tight Extensions from Nonsmooth Infinity-Harmonic Fans}
+\author{Sai Suhas Rangineeni}\date{December 27, 2026}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Tight Extensions from Nonsmooth Infinity-Harmonic Fans}}
+\setlength{\emergencystretch}{3em}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a sufficient path criterion for tight vector-valued Lipschitz functions, based on saturation of endpoint distance and a lower bound for the local slope along a curve. It yields tightness of scalar $C^1$ infinity-harmonic functions and of their calibrated fans, including the nonsmooth Aronsson function. An independent endpoint-budget argument removes continuous-gradient regularity in the differentiable fan theorem in all dimensions. A separate slice argument proves tightness of all scalar product fans, without any principal-direction dominance assumption. In the plane, a fan of the Aronsson function collapses to a line near the axes under the stated continuity and flow-invariance assumptions. These results address Question 5.2 of Sheffield and Smart. A generic Lean reconstruction checks the actual path criterion, restriction, product, and scalar cone-comparison implication; the real calibrated-flow construction and prior viscosity and regularity theorems are written inputs.
+\end{abstract}
+
+\section{A path criterion}
+Let $U\subset\R^n$ be bounded and open and let $u\in C(\overline U,\R^m)$ be Lipschitz. As in \cite{SS}, $Lu(x)=\inf_{r>0}\operatorname{Lip}(u,U\cap B_r(x))$. If $u=v$ on $\partial U$ and
+\[\sup\{Lu:Lv<Lu\}>\sup\{Lv:Lv>Lu\},\]
+then $v$ is \emph{tighter} than $u$. The function $u$ is \emph{tight} if there is no tighter $v$. The function $Lu$ is upper semicontinuous, and $Lu=|Du|$ (operator norm) if $u\in C^1$.
+
+\begin{lemma}\label{path}
+Suppose that for each $x\in U$ with $Lu(x)>0$ there is a curve $\gamma:[0,\ell]\to\overline U$, parametrised by arclength, with $\gamma(0),\gamma(\ell)\in\partial U$ and $\gamma((0,\ell))\subset U$, that passes through $x$ and satisfies
+\[Lu(\gamma(s))\ge Lu(x)\ \text{ for }0<s<\ell,\qquad |u(\gamma(\ell))-u(\gamma(0))|\ \ge\int_0^\ell Lu(\gamma(s))\,ds .\]
+Then $u$ is tight.
+\end{lemma}
+\begin{proof}
+Let $v$ be tighter than $u$, and let $M'=\sup\{Lv:Lv>Lu\}$ (with $M'=0$ if the set is empty). There is an $x\in U$ with $Lv(x)<Lu(x)$ and $Lu(x)>M'$. Take $\gamma$ for this $x$. At each point of $\gamma$ in $U$ we have $Lu\ge Lu(x)>M'$. So $Lv>Lu$ is impossible there, and $Lv\le Lu$ along $\gamma$. Since $Lv$ is upper semicontinuous, there is a number $c<Lu(x)$ with $Lv<c$ near $x$, so $Lv<Lu$ on a piece of $\gamma$ of positive length. The function $v\circ\gamma$ is Lipschitz and $|(v\circ\gamma)'|\le Lv(\gamma)$ almost everywhere. Therefore
+\[|v(\gamma(\ell))-v(\gamma(0))|\le\int_0^\ell Lv(\gamma)\,ds<\int_0^\ell Lu(\gamma)\,ds\le|u(\gamma(\ell))-u(\gamma(0))| .\]
+This contradicts $u=v$ on $\partial U$.
+\end{proof}
+
+\section{Fans of non-smooth functions (Question 5.2)}
+Sheffield and Smart proved that smooth fans $u=fb+c$ are tight. Here $f$ is infinity harmonic, $b$ (a unit vector field) and $c$ are constant on the flow curves of $f$, and $Df$ is a principal direction. They asked what happens if one fans out a non-smooth function like Aronsson's
+\[A(x,y)=|x|^{4/3}-|y|^{4/3}.\]
+
+\begin{lemma}\label{flow}
+Let $f$ be infinity harmonic and $C^1$ in a bounded open set $U\subset\R^n$, and Lipschitz on $\overline U$. (By Savin's theorem \cite{Sa}, $f\in C^1(U)$ is automatic if $n=2$.) Let $Df(x)\ne0$. Then there is a curve $\gamma$ in $\overline U$ from $\partial U$ to $\partial U$ through $x$, parametrised by arclength, with $\gamma'=Df/|Df|$ in $U$, such that $|Df(\gamma)|$ does not decrease when one moves away from $x$ in either direction.
+\end{lemma}
+\begin{proof}
+Write $c=|Df(x)|>0$. We first construct a short forward path. In a closed ball about $x$ strictly inside $U$, choose a mesh step $\delta$ and, starting at $x_0=x$, choose $x_{j+1}$ maximizing $f$ on the closed $\delta$-ball about $x_j$. We restrict the total polygon length to a fixed positive number smaller than half the initial distance to the boundary. All balls then remain in one compact subset of $U$.
+
+For each such ball, comparison with a constant first shows that the sphere maximum is at least $f(x_j)$. Comparison from above with the cone centered at $x_j$ then gives
+\[
+ f(w)\le f(x_j)+s_j|w-x_j|,\qquad
+ s_j=\frac{\max_{|w-x_j|=\delta}f(w)-f(x_j)}{\delta}.
+\]
+Indeed one may apply comparison on the punctured ball and let the inner radius tend to zero. Differentiating at the center gives $s_j\ge |Df(x_j)|$. Hence the maximum on the closed ball is attained on its sphere. At a maximizing point $x_{j+1}$ write $\nu_j=(x_{j+1}-x_j)/\delta$. Taking the inward radial derivative of the cone bound, which is an equality at $x_{j+1}$, gives $Df(x_{j+1})\cdot\nu_j\ge s_j$. Therefore
+\[
+ c\le |Df(x_j)|\le s_j\le |Df(x_{j+1})|.
+\]
+Uniform continuity of the gradient and Taylor's formula imply $s_j=Df(x_j)\cdot\nu_j+o(1)$, uniformly on the compact set as $\delta\to0$. Because the gradients have norm at least $c$, the chord directions converge uniformly to $Df(x_j)/|Df(x_j)|$. The unit-speed polygonal interpolants have a uniformly convergent subsequence by Arzel\`a--Ascoli. Passing to the integral form of the direction equation shows that the limit is $C^1$ with derivative $Df/|Df|$. The monotonicity of the gradient norm passes from mesh points to the limit by uniform continuity.
+
+Repeat the short-path construction from its endpoint, each time taking duration one quarter of the lesser of $1$ and the distance to the boundary. Along the concatenated path $f$ increases at speed at least $c$, so its length is bounded by $\operatorname{osc}(f)/c$. Its finite-length endpoint exists in the closure of $U$; if it were interior the durations could not tend to zero, a contradiction. Thus the endpoint lies on $\partial U$. Apply the same argument to $-f$ and reverse that path to obtain a backward segment. The two derivatives at $x$ agree after reversal. The full path has $\gamma'=Df/|Df|$ in its interior and the required monotonicity away from $x$. The cone comparison input for infinity-harmonic functions is the classical theorem in \cite{CEG}; Savin's theorem supplies $C^1$ regularity in dimension two.
+\end{proof}
+A curve as in Lemma \ref{flow} is called a \emph{flow curve} through $x$.
+
+\begin{theorem}\label{fan}
+Let $f$ be as in Lemma \ref{flow}.
+\begin{enumerate}
+\item[(a)] $f$ is tight. In particular every Lipschitz infinity harmonic function in a bounded planar domain is tight.
+\item[(b)] Let $u=fb+c$ be Lipschitz on $\overline U$ with $Lu=|Df|$ in $U$, where $|b|=1$, and suppose that through each $x$ with $Df(x)\neq0$ there is a flow curve on which $b$ and $c$ are constant. Then $u$ is tight.
+\item[(c)] Let $V\subset\R^n\times\R^k$ be bounded and open, with $k\geq1$ and projection to $\R^n$ contained in $U$. Then $u(x,w)=(f(x),w)$ is tight on $V$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is (b) with $b=1$, $c=0$. For (b), take the flow curve. We have $|u(\gamma(\ell))-u(\gamma(0))|=f(\gamma(\ell))-f(\gamma(0))=\int_0^\ell|Df(\gamma)|ds=\int_0^\ell Lu(\gamma)ds$, so Lemma \ref{path} applies. For (c), note that $Lu(x,w)=\max\{|Df(x)|,1\}$. Let $(x,w)\in V$. If $|Df(x)|\le1$, take the component containing $(x,w)$ of the intersection of $V$ with a line parallel to $\R^k$. On it $Lu=1$, and $u$ is an isometry. If $|Df(x)|>1$, take $s\mapsto(\gamma(s),w)$ with $\gamma$ from Lemma \ref{flow}, up to the first exit from $V$ in each direction. On it $Lu=|Df|$ does not decrease away from $(x,w)$, and $|u(\text{end})-u(\text{start})|=\int|Df|$. Lemma \ref{path} applies in both cases.
+\end{proof}
+
+So the fan $(x,y,w)\mapsto(A(x,y),w)$ of Aronsson's function is tight on each bounded domain of $\R^3$, although it is not $C^2$. Inside the plane the situation is different.
+
+\begin{proposition}\label{aron}
+Let $U\subset\R^2$ be open, and let $u=Ab+c$ in $U$, where $b$ and $c$ are continuous and constant on each flow curve of $A$ in $U$. If $I\subset U$ is an open interval on a coordinate axis that does not contain the origin, then $b$ and $c$ are constant in a neighbourhood of $I$. So near $I$ the image of $u$ lies on a line.
+\end{proposition}
+\begin{proof}
+Let $I$ lie on the positive $x$-axis. The other cases are the same, with $A$ replaced by $-A$ for the $y$-axis. For $y>0$ the solutions of $x'=\frac43x^{1/3}$, $y'=-\frac43y^{1/3}$ satisfy $x^{2/3}=x_0^{2/3}+\frac89t$ and $y^{2/3}=y_0^{2/3}-\frac89t$. They reach the axis at the time $t=\frac98y_0^{2/3}$ and then move along it. So each flow curve that starts close enough to $I$ joins $I$ inside $U$. The interval $I$ is itself part of a flow curve, so $b$ and $c$ are constant on $I$, and hence on all flow curves that join it.
+\end{proof}
+In short: a planar fan of $A$ is one-dimensional near the axes, where $A$ is not $C^2$. Off the axes $A$ is smooth and the theorem of \cite{SS} applies. With extra variables the fan of $A$ is tight.
+
+\section{Removing the continuous-gradient assumption}
+We next remove the hypothesis $f\in C^1$ in the differential version of the fan construction. This is useful in general dimensions, where the everywhere differentiability theorem of Evans and Smart \cite{ES} does not itself assert continuity of $Df$. The proof uses small cone-maximizing steps, but does not form a gradient trajectory.
+
+\begin{theorem}\label{adaptive}
+Let $U\subset\R^n$ be bounded and open. Suppose $f$ is scalar infinity harmonic in $U$ and Lipschitz on $\overline U$. Suppose $b,c:U\to\R^m$ are everywhere differentiable, $|b|=1$, and
+\[
+ Db\,Df=Dc\,Df=0.
+\]
+Let $u=fb+c$ be Lipschitz on $\overline U$, and suppose $\|Du\|_{\mathrm{op}}=|Df|$ throughout $U$. Then $u$ is tight.
+\end{theorem}
+The differentiability of $f$ is automatic by \cite{ES}. The differential conditions on $b,c$ are the tangency conditions for smooth fans in \cite[Proposition 3.4]{SS}; the operator-norm hypothesis allows a tie in the maximal direction. Neither $Df$ nor the derivatives of $b,c$ are assumed continuous.
+
+\begin{proof}
+Put $q=|Df|$. For every sufficiently small $\delta>0$ about $y\in U$, comparison from above with a cone centered at $y$ gives
+\[
+ S_\delta^+ f(y):=\frac{\max_{|z-y|=\delta}f(z)-f(y)}{\delta}\ge q(y).
+\]
+Indeed the sphere slope bounds every radial difference quotient in the ball, so it bounds the limiting derivative in the steepest direction. Differentiability gives $S_\delta^+f(y)\to q(y)$ as $\delta\downarrow0$. For fixed $\delta$ and centers $y$ near $x$, this sphere slope is continuous in $y$ by uniform continuity of $f$ on a compact neighborhood. Thus $\limsup_{y\to x}q(y)\le S_\delta^+f(x)$, and letting $\delta\downarrow0$ shows that $q$ is upper semicontinuous. The mean-value inequality on balls and the norm hypothesis on $Du$ now give
+\[
+ Lf(x)=q(x)=Lu(x).
+\]
+For the vector mean-value bound one can project onto the unit direction of any output secant and apply the scalar mean-value theorem.
+
+Assume, for contradiction, that $v$ is tighter than $u$ with the same boundary values. Write $M=\sup\{Lv:Lv>Lu\}$, assigning $M=0$ if the set is empty. Choose $x_0$ with
+\[
+ Lv(x_0)<a:=q(x_0),\qquad a>M .
+\]
+In particular $a>0$. Fix $0<\eta<1$ and a radius $r>0$, smaller than the distance to the boundary, so that $\operatorname{Lip}(v;B_r(x_0))\le(1-\eta)a$. Set $T=ar/2$, $W=\operatorname{osc}_{\overline U}f$, and $F=\|f\|_{L^\infty(\overline U)}$.
+
+For $\varepsilon>0$ and $\sigma\in\{-1,1\}$ set $\Delta(y)=\sigma(f(y)-f(x_0))$. Call an interior point $y$ admissible when
+\begin{align}
+ &\Delta(y)\ge0,\qquad a|y-x_0|\le\Delta(y),\qquad q(y)\ge a,\label{budget1}\\
+ &|b(y)-b(x_0)|+|c(y)-c(x_0)|\le\varepsilon\Delta(y),\label{budget2}\\
+ &|v(y)-v(x_0)|\le(1+\varepsilon)\Delta(y)-\eta\min\{\Delta(y),T\}.\label{budget3}
+\end{align}
+The point $x_0$ is admissible. Maximize $\Delta$ on the compact closure of the nonempty admissible set. If a maximizing point lies in $U$, conditions \eqref{budget1}--\eqref{budget3} hold there by upper semicontinuity of $q$ and continuity of the remaining functions.
+
+We show that each interior admissible point admits a step with strictly larger $\Delta$. Put $h=\sigma f$. For sufficiently small $\delta>0$, choose $y'$ maximizing $h$ on the sphere $|y'-y|=\delta$. Put $\nu=(y'-y)/\delta$ and $s=(h(y')-h(y))/\delta$. Cone comparison gives
+\[
+ h(w)\le h(y)+s|w-y|,\qquad s\ge q(y)\ge a.
+\]
+At $y'$ there is equality; differentiation radially inward implies $Dh(y')\cdot\nu\ge s$. Thus $q(y')\ge s\ge q(y)$. By differentiability of $h$ at $y$, $s=Dh(y)\cdot\nu+o(1)$. Since $s\ge q(y)>0$ and $|\nu|=1$, the maximizing chord directions satisfy $\nu\to Dh(y)/q(y)$ as $\delta\to0$. Differential tangency and differentiability of $b,c$ at $y$ therefore imply
+\[
+ |b(y')-b(y)|+|c(y')-c(y)|=o(\delta).
+\]
+Writing $t=\Delta(y')-\Delta(y)=s\delta\ge a\delta>0$, take $\delta$ small enough for the last drift to be at most $\varepsilon t$. The triangle inequality preserves \eqref{budget1} and \eqref{budget2}.
+
+To preserve \eqref{budget3}, first consider $\Delta(y)<T$. The displacement bound places $y$ in $B_{r/2}(x_0)$, so for small $\delta$ the entire chord lies in $B_r(x_0)$ and
+\[
+ |v(y')-v(y)|\le(1-\eta)a\delta\le(1-\eta)t.
+\]
+The capped term $\min\{\Delta,T\}$ increases by at most $t$. The old budget thus implies the new budget. If instead $\Delta(y)\ge T$, then $Lu(y)=q(y)\ge a>M$, hence $Lv(y)\le Lu(y)$ by definition of $M$. Choose $\delta$ small enough for
+\[
+ |v(y')-v(y)|\le(q(y)+\varepsilon a)\delta\le(1+\varepsilon)t.
+\]
+The capped term is now unchanged and the old budget again implies the new budget. Thus $y'$ is admissible with strictly larger $\Delta$, a contradiction to interior maximality.
+
+For each sign we obtain a boundary point $z_\sigma$ in the compact closure of the admissible set. Put $\Delta_\sigma=\sigma(f(z_\sigma)-f(x_0))$. By the distance bound in \eqref{budget1}, $\Delta_\sigma\ge ar>T$. By continuity, \eqref{budget3} gives
+\[
+ |v(z_\sigma)-v(x_0)|\le(1+\varepsilon)\Delta_\sigma-\eta T.
+\]
+Even if $b,c$ do not extend to the boundary, \eqref{budget2}, the identity $u=fb+c$, and continuity of $u,f$ give
+\[
+ |u(z_\sigma)-[f(z_\sigma)b(x_0)+c(x_0)]|
+ \le(F+1)\varepsilon\Delta_\sigma .
+\]
+Since $|b(x_0)|=1$, $u=v$ at the two boundary points, and $\Delta_++\Delta_-\le W$, the triangle inequality between the boundary values yields
+\[
+ 2\eta T\le (F+2)\varepsilon(\Delta_++\Delta_-)
+ \le(F+2)\varepsilon W.
+\]
+The quantities $\eta,T,F,W$ are independent of $\varepsilon$. Letting $\varepsilon\downarrow0$ contradicts $\eta T>0$.
+\end{proof}
+
+\begin{corollary}\label{slice}
+Let $f$ be scalar infinity harmonic and Lipschitz on $\overline U$. Let $V\subset\R^n\times\R^k$ be bounded and open, with $k\ge1$ and projection into $U$. For every $\lambda>0$ the map
+\[
+ U_\lambda(x,w)=(f(x),\lambda w)
+\]
+is tight on $V$. No dominance condition on $Lf$ and no regularity of its gradient are required.
+\end{corollary}
+\begin{proof}
+Orthogonality gives $LU_\lambda(x,w)=\max\{Lf(x),\lambda\}$: restriction to horizontal or vertical directions gives the lower bound, and the local Lipschitz bound for $f$ combined with the Pythagorean identity gives the upper bound.
+
+Suppose $v$ is tighter, write $M=\sup\{Lv:Lv>LU_\lambda\}$ as before, and choose $(x_0,w_0)$ with $Lv<LU_\lambda$ and $LU_\lambda>M$. If $LU_\lambda(x_0,w_0)=\lambda$, take the component through $(x_0,w_0)$ of a vertical straight line intersected with $V$. Its endpoints are in $\partial V$ and its entire interior has $LU_\lambda=\lambda>M$, hence $Lv\le\lambda$. The strict slope decrease near $(x_0,w_0)$ makes the endpoint distance of $v$ strictly smaller than $\lambda$ times the segment length, contrary to boundary agreement with $U_\lambda$.
+
+Otherwise $Lf(x_0)>\max\{M,\lambda\}$. Let $H=\{x:(x,w_0)\in V\}$, bounded and open. If $x\in\partial H$, then $(x,w_0)\in\partial V$: it is a limit of points in $V$, and an interior point of $V$ would give an interior point of $H$. Let $h(x)$ be the first coordinate of $v(x,w_0)$. Then $h=f$ on $\partial H$, and restriction and the unit-norm projection give $Lh(x)\le Lv(x,w_0)$. At $x_0$ this gives $Lh(x_0)<Lf(x_0)$. If any increase point $Lh(x)>Lf(x)$ also had $Lh(x)>\max\{M,\lambda\}$, then
+\[
+ Lv(x,w_0)\ge Lh(x)>\max\{Lf(x),\lambda\}=LU_\lambda(x,w_0),
+ \qquad Lv(x,w_0)>M,
+\]
+contradicting the definition of $M$. Thus the scalar competitor $h$ is tighter than $f$ on $H$, contrary to classical scalar tightness of infinity-harmonic functions (\cite[Section 1.4]{SS}). This proves the claim.
+\end{proof}
+
+Theorem \ref{adaptive} covers the differentiable analogue of the original smooth fan assumptions in all dimensions; Corollary \ref{slice} includes tied and vertical-dominant product regions, where the single scalar principal direction need not dominate. We do not assert tightness for arbitrary merely Lipschitz $b,c$ satisfying only almost-everywhere differential tangency, or claim a classification of all nonsmooth fans.
+
+\section{Formal verification and exact scope}
+The companion generic complete-ordered-field development checks the actual vector-coordinate hypotheses and local Lipschitz predicates, not simply a finite sample of functions. The principal endpoints include the arbitrary-path criterion, calibrated fan and product theorems in \texttt{SmartPathCriterion} and \texttt{SmartFan}, and the scalar cone-comparison tightness theorem in \texttt{SmartConeSteps}. It constructs the path contradiction using finite upper-partition integrals and strict local gap, proves restriction to saturated subintervals and first boundary exits, handles the vertical product calibration and scalar local slope exactly, and proves scalar tightness directly from two-sided cone comparison and the actual gradient local-slope identity by finite marching. The latter scalar theorem does not assume calibrated-flow existence. Lean 4.33.0 strict compilation and independent kernel replay report only ordinary foundational axioms for the listed endpoints. The exact source dependency order is included with the replay files.
+
+The general calibrated-flow existence proof above uses ordinary real compactness, $C^1$ Taylor and the prior cone characterization; these are not independently realized in a named real analysis or viscosity library. The identification of the upper-partition path integral with its real integral and the real metric/calculus instances is also written rather than kernel checked. The near-axis Aronsson statement follows in writing from its explicit ordinary differential equations, not from a separately checked real ODE library. The formal fan and product conclusions take their explicit saturation data as hypotheses, and the written construction provides these for the stated real functions. For the new all-dimensional results, \texttt{R179AdaptiveBudget.lean} checks the additive displacement, drift and capped-loss budgets, maximizer exit, boundary saturation, two-endpoint contradiction with arbitrarily small error, and the integrated \texttt{adaptive\_fan\_impossible} theorem under explicit compactness, cone-step and metric endpoint interfaces. It also verifies the product-slice slope threshold reduction. Lean 4.33.0 strict elaboration and independent kernel checking pass with only ordinary foundational axioms. The real compactness and derivative/cone realization of those interfaces and the prior Evans--Smart differentiability theorem are written inputs, not a named real library replay. Historical priority and specialist review remain unconfirmed; the result is not a classification of all tight extensions.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\begin{thebibliography}{9}
+\bibitem{CEG} M.~G. Crandall, L.~C. Evans, and R.~F. Gariepy, \emph{Optimal Lipschitz extensions and the infinity Laplacian}, Calc. Var. Partial Differential Equations 13 (2001), 123--139.
+\bibitem{Sa} O. Savin, \emph{$C^1$ regularity for infinity harmonic functions in two dimensions}, Arch. Ration. Mech. Anal. 176 (2005), 351--361.
+\bibitem{ES} L.~C. Evans and C.~K. Smart, \emph{Everywhere differentiability of infinity harmonic functions}, Calc. Var. Partial Differential Equations 42 (2011), 289--299. DOI:10.1007/s00526-010-0388-1.
+\bibitem{SS} S. Sheffield and C.~K. Smart, \emph{Vector-valued optimal Lipschitz extensions}, Comm. Pure Appl. Math. 65 (2012), 128--154. \href{https://arxiv.org/abs/1006.1741}{arXiv:1006.1741}.
+\end{thebibliography}
+\end{document}

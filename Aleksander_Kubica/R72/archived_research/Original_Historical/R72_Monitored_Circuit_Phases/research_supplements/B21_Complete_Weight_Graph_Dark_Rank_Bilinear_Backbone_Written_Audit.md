@@ -1,0 +1,1 @@
+Independent 330 FULL PASS §§1–6, explicit arbitrary-degree support weight graph for consistent spanning bilinear backbone, endpoint/reflected spheres and K0/2 resolution via logical Majorana spin factor. Elementary independent corroboration of general spanning-Pauli group classification. Written internal audit, no full Lean or external review.

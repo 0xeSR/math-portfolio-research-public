@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Dense Exceptions to Transitivity for Fixed Energy Data},
+pdfsubject={Kenyon research questions, no. 109}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Dense Exceptions to Transitivity\\for Fixed Energy Data}\\[0.4em]
+\large Kenyon research questions, no. 109}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The Galois action need not be transitive on a Zariski open set of rational data in the sense of the conjecture. We give the star counterexample and a density argument for rational solutions in a prescribed compatible orientation, even at fixed positive rational total energy.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Finkel~\cite{F}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Generic transitivity of the Galois action for 3-connected graphs~\cite{QuestionSource}.
+
+Finkel's Proposition~12 supplies the star obstruction. Completion on the boundary turns the three-leaf star into $K_4$, as required by the source convention. The distinction between thin and Zariski exceptional sets is necessary. Our further approximation works directly with the conductances.
+
+\section{The star example}
+
+See \href{https://arxiv.org/abs/2611.00990}{Bella Finkel} for the distinction between thin and Zariski exceptional sets. Here is a small direct example for \href{https://arxiv.org/pdf/1505.05785}{Abrams--Kenyon, footnotes 1--2}. Take a three-leaf star with its leaves as boundary, giving $K_4$ after boundary completion. For rational $u_1<u_2<u_3$ and positive rational $e_1,e_2$, choose a rational center value $x\in(u_2,u_3)$ and set
+\[
+e_3=(u_3-x)(e_1/(x-u_1)+e_2/(x-u_2)).
+\]
+The center equation $\sum e_i/(x-u_i)=0$ holds, and its cleared quadratic has two rational roots, one in each gap by strict decrease. The action cannot be transitive. As $x$ traverses its gap the displayed energy decreases continuously from infinity to zero. The exceptional rational tuples are therefore Euclidean dense in a full-dimensional open chamber, hence Zariski dense.
+
+
+\section{Rational solutions on a chosen orientation}
+
+\href{https://arxiv.org/pdf/2611.00990\#page=10}{Finkel, Proposition 12} gives Zariski-dense exceptions on stars. There is a direct extension using the original conductance map of \href{https://arxiv.org/pdf/1505.05785\#page=3}{Abrams--Kenyon, Theorem 1 and \S{}1}.
+
+Fix distinct rational boundary values on a finite network under their hypotheses, and \textbf{any one compatible orientation}. Energies with positive rational entries whose solution in that orientation is rational at every vertex are Euclidean dense in the entire positive orthant. This remains true within any slice of fixed positive rational total energy. If there are at least two compatible orientations, every one of these rational data is exceptional for transitivity. The argument applies with several interior vertices and needs no connectivity assumption beyond the network hypotheses.
+
+\textbf{Proof.} Given target energies $E$, choose positive conductances $c$ realizing $E$ with the specified orientation by the cited theorem. The Dirichlet solution $h(c)$ is a rational function of the conductances with rational coefficients, since its interior Laplacian is invertible. The finitely many oriented drops are strictly positive, so the same signs hold throughout an open neighborhood of $c$. Approximate within it by positive rational conductances $c'$. The functions $h(c')$ are rational and
+\[
+E'_e=c'_e\big(h(c')_v-h(c')_w\big)^2
+\]
+are positive rational energies converging to $E$. The current identity $E'_e/\Delta h_e=c'_e\Delta h_e$ verifies the enharmonic equations. If the target sum is rational $M$, multiply all conductances by $M/\sum E'_e$. This factor tends to one and preserves the harmonic function.
+
+The selected solution is fixed by every rational Galois automorphism. A second compatible orientation gives a different solution by Theorem 1, excluding transitivity. Rational boundary choices are dense in each chamber of distinct boundary values. Thus these exceptions also meet every real open box in a chamber with at least two orientations. This is consistent with Finkel's thin-set result. Euclidean density and arithmetic thinness can coexist.
+
+Lean checks the general dense-image argument on an open set, scalar current identity, total-energy normalization and group-action obstruction. Continuity, rationality and surjectivity for this specific network come from the Dirichlet system and the source theorem.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{FixedOrientation.realize} checks dense realization on an open set. \texttt{FixedOrientation.energy}, \texttt{FixedOrientation.share} and \texttt{FixedOrientation.fixed\_point} check the current, rescaling and action arguments. The Dirichlet correspondence comes from Abrams and Kenyon.\par}
+
+The accompanying \texttt{Kenyon109.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S109} Aaron Abrams, Richard Kenyon, \href{https://arxiv.org/pdf/1505.05785}{\emph{Fixed-energy harmonic functions}}.
+\bibitem{F} B.~Finkel, \emph{Galois actions on energy-harmonic functions}, \href{https://arxiv.org/abs/2611.00990}{arXiv:2611.00990}, Proposition 12.
+\bibitem{QuestionSource} Aaron Abrams, Richard Kenyon, \href{https://arxiv.org/pdf/1505.05785v3\#page=5}{Fixed-energy harmonic functions, Conjecture 1, with graph convention in footnote}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

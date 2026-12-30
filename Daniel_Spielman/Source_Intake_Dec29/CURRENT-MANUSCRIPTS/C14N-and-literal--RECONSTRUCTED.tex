@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Gaussian affine conic condition numbers:\\
+a normalized bound and the literal counterexample}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026 --- recovered manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recover two complementary source theorems for Spielman and Teng's
+Conjecture~14. With deterministic data normalized in Frobenius norm,
+arbitrary closed convex cones have a geometry-independent Gaussian
+expected-log Renegar condition bound. With the source's literal
+unrestricted center, the assertion is false already for one-dimensional
+nonnegative cones. We specify the full primal and dual feasibility
+frontiers, the common data norm, and the independent-entry Gaussian
+law. The recovered source closure comprises 27 Lean modules, including
+the same 24 modules as the earlier normalized-bound archive. This document
+is a reconstruction from those archives, not recovered bytes of the
+missing latest manuscript or a new numbered research result.
+\end{abstract}
+
+\section{Source and results}
+Spielman and Teng's survey, \emph{Smoothed Analysis of Algorithms and
+Heuristics: Progress and Open Questions}, P4, pp.\ 48--49,
+Conjecture~14~\cite{survey}, asks for an $O(\log(mn/\sigma))$
+expected logarithmic condition bound for conic programming under Gaussian
+perturbations. The printed conjecture does not impose a center
+normalization; the preceding LP Theorem~1.7 does. These are materially
+different assertions with absolute perturbation scale.
+
+Use source notation: $A:\R^n\to\R^m$, $C_1\subseteq\R^m$,
+$C_2\subseteq\R^n$, closed convex cones, and data $d=(A,b,c)$.
+The primal feasible predicate is
+\[
+  \exists x\in C_2,\ Ax-b\in C_1,
+\]
+and the dual predicate is
+\[
+  \exists y\in C_1^*,\ c-A^\top y\in C_2^*.
+\]
+Here $C^*=\{u:\langle u,z\rangle\geq0\ \forall z\in C\}$.
+Denote their frontiers in the common full data space by
+$\Sigma_P,\Sigma_D$.
+For a nonempty frontier $\Sigma$ let
+\[
+  L_\Sigma(d)=
+  \begin{cases}
+  +\infty,&\dist(d,\Sigma)=0,\\
+  \max\{0,\log(\|d\|_F/\dist(d,\Sigma))\},&\text{otherwise}.
+  \end{cases}
+\]
+If $\Sigma=\varnothing$, take $L_\Sigma=0$.
+Set $L=\max(L_{\Sigma_P},L_{\Sigma_D})$.
+The model uses the full Frobenius data norm, not a norm of a
+partial feasibility chart.
+
+\begin{theorem}[Normalized center]
+Let $0<\sigma\leq1$, and let $g$ have independent centered Gaussian entries
+of variance $\sigma^2$. For every deterministic $d_0$ with $\|d_0\|_F\leq1$,
+write $H=(m+1)(n+1)$. Then
+\[
+  \E L(d_0+g)\leq 2\{\log128+3\log H-\log\sigma+2\}.
+\]
+This holds for arbitrary closed convex cone pairs, without a pointedness,
+nonempty-interior or semialgebraicity assumption.
+\end{theorem}
+
+\begin{theorem}[Printed unrestricted center]
+For $m=n=1$, $C_1=C_2=\R_{\geq0}$ and any fixed
+$0<\sigma^2\leq 1/16$, the expectation $\E L(d_0+g)$
+is unbounded over $d_0\in\R^3$. In particular the literal
+center-uniform formulation of Conjecture~14 is false.
+\end{theorem}
+
+\section{Normalized bound}
+The key is a signed-coordinate comparison of opposing feasibility
+certificates, rather than a convex-body assumption on the frontier.
+For a homogeneous matrix feasibility problem, write the two opposing
+unit certificates as $x\in C$, $y\in D$, with
+\[
+   \langle z,Ax\rangle\leq0\quad(z\in D),\qquad
+   \langle y,Aw\rangle\geq0\quad(w\in C).
+\]
+Any unit vector in dimension $k$ has a signed coordinate of magnitude
+at least $1/(k+1)$. Label a certificate pair by the two coordinate
+indices and their signs. There are at most $4kl$ such pairs of labels
+in dimensions $k,l$.
+
+Along a line in the corresponding signed elementary matrix direction,
+compare an early dual witness with a later primal witness from points
+within $\varepsilon$ of the same labeled certificate locus. Opposing
+payoff inequalities bound the separation of the line parameters by
+$4\varepsilon(k+1)(l+1)$: the signed entry contribution is at least
+the separation times $1/((k+1)(l+1))$, whereas the two off-line
+perturbation errors are bounded by the tube radius. This comparison
+does not require uniqueness or a continuous selection of certificates.
+
+Condition on all other Gaussian entries. The remaining entry has
+density at most $(\sqrt{2\pi}\sigma)^{-1}$, independently of its
+deterministic mean. The diameter bound, Fubini, and a union bound
+over labels yield the tube estimate
+\[
+  \Prb[\dist(A,\mathrm{certBad})<\varepsilon]
+   \ \leq\
+   16kl(k+1)(l+1)\varepsilon/(\sqrt{2\pi}\sigma).
+\]
+The source formalization handles degenerate and empty loci explicitly.
+
+For the affine primal problem, use a homogenizing vector $(x,t)$,
+$t>0$, in $C_2\times\R_{\geq0}$ and the signed augmented chart
+$(-A,b)$. The dual chart similarly uses $(A^\top,-c)$ and the
+dual cones. On an affine feasibility frontier, normalized feasible
+directions have a convergent subsequence; closure of the cone gives
+a primal unit certificate. Weak convex separation for nearby infeasible
+instances gives opposing dual unit certificates even in the absence
+of a closed cone image or nonempty interior. Taking their limit
+places the actual frontier in the certificate locus. Thus both
+affine frontiers inherit the tube estimate in their augmented spaces.
+
+Each signed coordinate projection is surjective and contractive.
+A perturbation within a chart lifts isometrically to full data by
+leaving unused coordinates unchanged. Consequently the distance
+to each actual full-data frontier equals its chart distance.
+The numerator remains the full norm. The corresponding chart
+marginal is exactly an independent-entry Gaussian law.
+
+For a nonnegative positive-part inverse-distance logarithm, a
+linear tube bound with constant $K$ gives logarithmic expectation
+at most $\log K+1$ for $K\ge1$, by integrating its exponential tail.
+The Gaussian full-norm moment yields a log-norm bound
+$\log(2H)+1$ with normalized center.
+The exact source reductions give $K\le64H^2/\sigma$ for each augmented
+chart. Hence one frontier contributes at most
+\[
+  \log(2H)+1+\log(64H^2/\sigma)+1.
+\]
+The maximum of the two nonnegative frontier quantities is at most their
+sum, giving the stated constant. All geometric, chart, and Gaussian
+integration estimates are present in the recovered Lean closure.
+
+\section{Literal counterexample}
+For the nonnegative orthant in one dimension, if $a<0$ then
+$\exists x\ge0:ax-b\ge0$ is equivalent to $b\le0$.
+In particular $(a,0,c)$ belongs to the primal feasibility frontier,
+since increasing $b$ makes the problem infeasible; decreasing it
+makes the problem feasible. Hence
+$\dist((a,b,c),\Sigma_P)\le |b|$.
+
+Take $d_0=(-M,0,0)$ with $M>1$.
+The Gaussian second moment gives
+$\E\|g\|^2=3\sigma^2\le3/16$, so
+$\Prb(\|g\|\le1)\ge1/2$ by Markov's inequality.
+On this event, $a<0$, $|b|\le1$ and $\|d_0+g\|\ge M-1$.
+For $M\ge2$,
+\[
+   L(d_0+g)\ge\log(M-1),\qquad
+   \E L(d_0+g)\ge\tfrac12\log(M-1).
+\]
+Let $M\to\infty$. The estimate contradicts any finite bound
+independent of the center, including an asymptotic cutoff in
+$mn/\sigma$: first fix a sufficiently small positive $\sigma$ and
+then vary $M$. This uses the ordinary feasible-set frontier, not
+a surrogate homogeneous condition number.
+
+\section{Scope, provenance and verification}
+The earlier normalized LP result of Dunagan, Spielman and Teng~\cite{dst}
+and homogeneous Grassmann condition results~\cite{ab1,ab2}
+are credited. The recovered proof treats arbitrary closed cone pairs,
+shifted Gaussian centers and actual affine full-data frontiers.
+The direct literature screen in the archived manuscript did not
+find an exact prior theorem in that model; this is not a worldwide
+priority certification. Dropping center normalization while keeping
+absolute Gaussian noise is not justified by scale invariance.
+Neither result is an interior-point iteration theorem.
+
+The exact recovered Lean endpoints are
+\begin{quote}\small\ttfamily
+BiconicSmoothed.normalized\_conic\_renegar\_log\_bound\par
+C14LiteralRecovery.literal\_source\_disproof\par
+C14LiteralRecovery.no\_uniform\_literal\_bound
+\end{quote}
+The final endpoint strengthens the literal disproof.
+\texttt{ProperCone} in the pinned Mathlib is a closed submodule
+over nonnegative reals, which models closed convex cones here.
+The 24 normalized modules are byte-identical to the first 24
+modules inherited in the 27-module literal archive.
+The original archive bytes and newly run replay logs are retained
+separately. See the verification record for the current replay status.
+No surviving file establishes byte identity with the missing final
+combined ZIP; this is a faithful predecessor-source reconstruction.
+
+\begin{thebibliography}{9}
+\bibitem{survey} D. A. Spielman and S.-H. Teng,
+\emph{Smoothed Analysis of Algorithms and Heuristics: Progress and Open
+Questions}, Foundations of Computational Mathematics, Santander 2005,
+Cambridge University Press, 2006, pp.\ 48--49.
+\href{https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf\#page=49}{Author copy}.
+\bibitem{dst} J. Dunagan, D. A. Spielman and S.-H. Teng,
+\emph{Smoothed Analysis of Renegar's Condition Number for Linear Programming},
+\href{https://arxiv.org/abs/cs/0302011}{arXiv:cs/0302011}.
+\bibitem{ab1} D. Amelunxen and P. B\"urgisser, A Coordinate-Free
+Condition Number for Convex Programming, SIAM J. Optim.\ 2012,
+DOI 10.1137/110835177.
+\bibitem{ab2} D. Amelunxen and P. B\"urgisser, Probabilistic Analysis
+of the Grassmann Condition Number, \href{https://arxiv.org/abs/1112.2603}{arXiv:1112.2603}.
+\end{thebibliography}
+\paragraph{Disclosure.} AI-assisted proof reconstruction, mathematical
+exposition and Lean verification. Independent human review is required
+before dissemination as research.
+\end{document}
+

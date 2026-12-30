@@ -1,0 +1,167 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ub}{\overline u}
+\newcommand{\lb}{\underline u}
+\title{A near-linear constant-forcing perturbation estimate for the normalized infinity Laplacian}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A near-linear constant-forcing perturbation estimate for the normalized infinity Laplacian}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the normalized infinity Laplace Dirichlet problem with constant right-hand side $\gamma\ge0$, we derive a uniform bound of order $\gamma(1+\log(1/\gamma))$ for the difference between the forced and unforced solutions. This improves the $\gamma^{1/3}$ estimate in Armstrong--Smart's Theorem 2.19 and addresses their Open Problem 7.4. The proof estimates the forcing derivative of a smooth elliptic regularization using a high-gradient logarithmic barrier and a low-gradient quadratic barrier. The exact generic ordered-field estimates, overlap and local-envelope maximum argument, and dyadic summation have a fresh Lean~4 replay. The named real PDE, smooth existence, differentiation and viscosity-limit inputs are provided in writing. A radial lower example has linear order; we do not determine whether the logarithm is necessary.
+\end{abstract}
+\section{Results}
+Notation is that of \cite{AS}. For a $C^2$ function with $D\varphi\ne0$ put $\Delta_\infty\varphi=|D\varphi|^{-2}\ip{D^2\varphi\, D\varphi}{D\varphi}$; at points with $D\varphi=0$ the largest and the smallest eigenvalue of $D^2\varphi$ are used in the definitions of viscosity sub- and supersolutions. Let $\Omega\subset\R^n$ be a bounded domain as in \cite{AS} and $g\in C(\partial\Omega)$. For $\gamma\ge0$ let $u_\gamma\in C(\overline\Omega)$ be the unique solution of $-\Delta_\infty u_\gamma=\gamma$ in $\Omega$, $u_\gamma=g$ on $\partial\Omega$. Write $\log^+t=\max(\log t,0)$.
+
+\begin{theorem}[answer to Open Problem 7.4 of \cite{AS}]\label{t:one}
+There is an absolute constant $C$ such that, with $D=\diam\Omega$ (Euclidean) and $\gamma>0$,
+\[
+0\le u_\gamma-u_0\le C\gamma D^2\Bigl(1+\log^+\frac{\osc g}{\gamma D^2}\Bigr)\qquad\text{in }\Omega .
+\]
+\end{theorem}
+\noindent If $g$ is constant and $B_r(x)\subset\Omega$, then $u_\gamma(x)-u_0(x)\ge\gamma r^2/2$, by comparison with $\gamma(r^2-|y-x|^2)/2$ in $B_r(x)$. So no power of $\gamma$ larger than one is possible. We do not know whether the logarithm is needed.
+
+\begin{corollary}\label{c:game}
+Consider boundary-biased $\eps$-step tug-of-war without running payoff. For $\delta\in(0,\frac12)$ and $\eps\le\eps_0(\delta,\Omega,g)$ Player I has a strategy which guarantees an expected payoff of at least $V^\eps-\delta$ and an expected number of at most $C\delta^{-1}\log(1/\delta)\,\eps^{-2}$ steps, where $C$ depends on $D$ and $\osc g$.
+\end{corollary}
+\noindent In \cite[Corollary 2.20]{AS} the bound is $C\delta^{-3}\eps^{-2}$.
+
+\section{Proof of Theorem \ref{t:one}}
+\textbf{Reductions.} Comparison gives $u_0\le u_\gamma$. If $\osc g=0$, compare $u_\gamma$ with $g+\frac\gamma2(D^2-|x-z|^2)$, $z\in\Omega$. Otherwise replace $u$ by $(u(D\,\cdot)-\min g)/\osc g$. This changes $\gamma$ to $\gamma D^2/\osc g$, so we may assume $D=1$, $\min g=0$, $\max g=1$, and have to show $u_\gamma-u_0\le C\gamma(1+\log^+(1/\gamma))$. Let $s_0=10^{-4}$. Comparison with $1+\frac\gamma2(1-|x-z|^2)$ gives $u_\gamma-u_0\le1+\gamma/2$, which is enough for $\gamma\ge s_0$. For $\gamma<s_0$ it suffices to prove
+\begin{equation}\label{half}
+u_s-u_{s/2}\le C s\,(1+\log(1/s)),\qquad 0<s\le s_0,
+\end{equation}
+because $u_{2^{-j}\gamma}\to u_0$ uniformly by \cite[Theorem 2.19]{AS}, and the sum of \eqref{half} over $s=2^{-j}\gamma$, $j\ge0$, is at most $C'\gamma(1+\log(1/\gamma))$.
+
+Fix $s$ and $h>0$. Choose an open set $\Omega'$ with smooth boundary, $\overline{\Omega'}\subset\Omega$, so large that $u_s$ and $u_{s/2}$ differ from $u_0$ by at most $h$ outside $\Omega'$, and a smooth $g'$ with values in $[0,1]$ and $|g'-u_0|\le h$ on $\partial\Omega'$. Let $u'_\sigma$ solve $-\Delta_\infty u'_\sigma=\sigma$ in $\Omega'$, $u'_\sigma=g'$ on $\partial\Omega'$. By comparison $u_s\le u'_s+2h$ and $u_{s/2}\ge u'_{s/2}-h$ in $\Omega'$. Hence it is enough to prove \eqref{half} for $u'$, with $C$ absolute. Apply the ensuing estimates to each component (each has diameter at most one); write $\Omega,g,u$ for a smooth component, and its restricted boundary data and solutions.
+
+\medskip\noindent\textbf{Smooth approximation.} For $\sigma\in[s/2,s]$, $\kappa=s^2/400$ or smaller, and $0<\eps<1$ consider
+\begin{equation}\label{approx}
+-\sum_{i,j}(u_iu_j+\eps\delta_{ij})u_{ij}=\sigma(|Du|^2+\kappa)\ \text{ in }\Omega,\qquad u=g\ \text{ on }\partial\Omega .
+\end{equation}
+
+\begin{lemma}\label{l:exist}
+Problem \eqref{approx} has a unique solution $u=u^{\eps,\kappa,\sigma}\in C^\infty(\Omega)\cap C^{2,\alpha}(\overline\Omega)$. It satisfies $0\le u\le2$ and $|Du|\le K$, where $K$ depends on $\Omega$ and $g$ but not on $\eps,\kappa,\sigma$. It is continuously differentiable in $\sigma$ as a map into $C^{2,\alpha}(\overline\Omega)$.
+\end{lemma}
+\begin{proof}
+The minimum principle gives $u\ge0$. Choose $z$ at distance $1$ from $\Omega$, so that $1\le|x-z|\le2$ in $\Omega$. The function $\psi=1+\sigma(4-|x-z|^2)$ satisfies $-\sum(\psi_i\psi_j+\eps\delta_{ij})\psi_{ij}\ge8\sigma^3|x-z|^2>\sigma(4\sigma^2|x-z|^2+\kappa)$, since $\kappa<4\sigma^2$. Hence $u-\psi$ has no interior maximum and $u\le\psi\le1+3\sigma\le2$. For the gradient on $\partial\Omega$ use \cite[Theorem 14.1]{GT}: with $E=|p|^4+\eps|p|^2$ we have $|p|(|p|^2+\eps)+\sigma(|p|^2+\kappa)\le CE$ for $|p|\ge1$, uniformly in the parameters. One can also use the explicit barriers $g\pm k(d-d^2)$ in a fixed neighbourhood of $\partial\Omega$, where $d$ is the distance to $\partial\Omega$. As $D^2d\,Dd=0$, their second order part is $\pm2k^3(1-2d)^2+O(k^2)$, which for large $k$ dominates the other terms. Each derivative $u_k$ solves a linear equation without zeroth order term, so its maximum and minimum are attained on $\partial\Omega$. Existence follows from \cite[Theorem 13.8]{GT} and uniqueness from the maximum principle. The linearization of \eqref{approx} has no zeroth order term either, so it is an isomorphism from $C^{2,\alpha}$ functions vanishing on $\partial\Omega$ onto $C^\alpha$, and the implicit function theorem applies.
+\end{proof}
+
+Fix such a $u$ and put $\Lambda=\frac12|Du|^2$, $q=|Du|^2$, $t=|Du|$, $A=Du\otimes Du+\eps I$, $N=|D^2u|$, $H=\sigma(q+\kappa)$ and
+\[
+Lw=\sum A_{ij}w_{ij}+2\,D\Lambda\cdot Dw+2\sigma\,Du\cdot Dw .
+\]
+Note $\Lambda_i=\sum_ju_ju_{ij}$. Differentiating \eqref{approx} in $\sigma$ and in $x_k$ gives
+\begin{equation}\label{lin}
+Lz=-(q+\kappa)\ \text{ for }z=\partial_\sigma u,\quad z=0\text{ on }\partial\Omega;\qquad Lu_k=0;\qquad L\Lambda=|D\Lambda|^2+\eps N^2=:R .
+\end{equation}
+
+\begin{lemma}\label{l:low}
+If $n\eps\le\kappa$, then $L(-q/\sigma^2)\le-2(q+\kappa)$ in $\Omega$.
+\end{lemma}
+\begin{proof}
+By \eqref{approx}, $H=-Du\cdot D\Lambda-\eps\Delta u\le t|D\Lambda|+\sqrt{n\eps}\,\sqrt\eps N\le\sqrt{q+n\eps}\,\sqrt R$. So $R\ge\sigma^2(q+\kappa)^2/(q+n\eps)\ge\sigma^2(q+\kappa)$, and $Lq=2R$.
+\end{proof}
+
+Now let $M=2^{12}$, $\ell=\sqrt{32M}\,\sigma$, $\tau=t+\ell$, $y=2\sqrt2$, and
+\[
+F=M\log(1+1/\tau),\qquad b=\frac1{1+\tau},\qquad \rho=\tfrac12|x-x_0|^2\ (x_0\in\Omega),\qquad V=F-b\rho-u^2 .
+\]
+\begin{lemma}\label{l:high}
+For $\eps\le\eps_1(\kappa,s,n,K)$ we have $LV\le-\frac12q$ at all points with $t\ge y\sigma$.
+\end{lemma}
+\begin{proof}
+In the following $o(1)$ denotes quantities that tend to $0$ with $\eps$, uniformly in $\sigma\in[s/2,s]$ and in the points with $y\sigma\le t\le K$. Decompose $D\Lambda=\Lambda^\perp-(T/q)Du$ with $\Lambda^\perp\perp Du$ and $T=-Du\cdot D\Lambda=H+\eps\Delta u$. Put
+\[
+J=|\Lambda^\perp|^2+\eps\Bigl(N^2-\frac{|D\Lambda|^2}q\Bigr)\ \ge\ |\Lambda^\perp|^2\ge0,\qquad Y=\ip{A\,Dt}{Dt}=\frac{T^2+\eps|D\Lambda|^2}q .
+\]
+From \eqref{lin} and $t=\sqrt{2\Lambda}$ we get $Lt=R/t-(T^2+\eps|D\Lambda|^2)/t^3=J/t$, and so $L\Phi(t)=\Phi'(t)J/t+\Phi''(t)Y$. The definition of $J$ gives $\eps N^2=J-|\Lambda^\perp|^2+\frac\eps q(|\Lambda^\perp|^2+T^2/q)$, and $T^2\le2H^2+2n\eps^2N^2$. Hence $\eps N^2\le2J+o(1)$ and
+\[
+|\eps\Delta u|,\ \ \eps|D\Lambda|^2,\ \ \eps|D\Lambda|\ \le o(1)(1+J),\qquad Y\le\frac{2H^2}q+o(1)(1+J).
+\]
+Since $\kappa\le\sigma^2/100$ and $q\ge8\sigma^2$, we have $\kappa/q\le1/800$.
+
+\emph{(1)} $-F'=Mb/\tau$ and $0\le F''=\frac{M(2\tau+1)}{\tau^2(1+\tau)^2}\le2Mb/\tau^2$. As $\tau^2\ge\ell^2=32M\sigma^2$,
+\[
+LF\le-\frac{Mb}{\tau t}J+\frac{2Mb}{\tau^2}\cdot\frac{2H^2}{q}+o(1)(1+J)\le-\frac{Mb}{\tau t}J+0.13\,bq+o(1)(1+J).
+\]
+
+\emph{(2)} Let $\xi=x-x_0$, so $|\xi|\le1$. In $L\rho=q+n\eps+2D\Lambda\cdot\xi+2\sigma Du\cdot\xi$ the components along $Du$ almost cancel, because $\sigma-T/q=-(\sigma\kappa+\eps\Delta u)/q$. Therefore
+\[
+L\rho\ge q-2|\Lambda^\perp|-\frac{2\sigma\kappa}t-o(1)(1+J),\qquad 2|\Lambda^\perp|\le\frac{M}{4\tau t}J+\frac{4\tau t}{M},\qquad \frac{4\tau t}{M}\le q\Bigl(\frac4M+\frac{4\ell}{My\sigma}\Bigr)\le0.127\,q,
+\]
+and $2\sigma\kappa/t\le0.001\,q$. Further $b'=-b^2$, $b''=2b^3\ge0$, $\rho\le\frac12$ and $b\tau\le1$, so $-\rho Lb\le\frac12b^2J/t\le\frac1{2M}\cdot\frac{Mb}{\tau t}J$. Finally $-2\ip{A\,Db}{D\rho}=2b^2\bigl(-\frac Tt\,Du\cdot\xi+\eps Dt\cdot\xi\bigr)\le2b^2H+o(1)(1+J)\le2.01\,\sigma bq+o(1)(1+J)$. Together
+\[
+-L(b\rho)\le-0.87\,bq+\Bigl(\frac14+\frac1{2M}\Bigr)\frac{Mb}{\tau t}J+o(1)(1+J).
+\]
+
+\emph{(3)} $\ip{A\,Du}{Du}\ge q^2$ and $Lu=-H-2T+2\sigma q$. As $0\le u\le2$, $-L(u^2)\le-2q^2+2u(\sigma q+3\sigma\kappa+2\eps\Delta u)\le-2q^2+5\sigma q+o(1)(1+J)$.
+
+\smallskip
+The coefficient of $J$ in the sum is at most $-\frac12\frac{Mb}{\tau t}+o(1)$, which is negative for small $\eps$ because $t\le K$. Since $\sigma\le10^{-4}$ and $\ell\le0.0363$,
+\[
+LV\le-0.73\,bq-2q^2+0.001\,q+o(1)
+\le-0.584\,q+0.001\,q+o(1),
+\]
+where we only need the slackened rational bound $b+2t^2\ge4/5$. Indeed $\ell<0.04$, and multiplying $1/(26/25+t)+2t^2\ge4/5$ by its positive denominator reduces it to
+\[
+2(t-1/5)^2 + 11/125 + (2/25)t^2 +2t^3\ge0 .
+\]
+This also follows directly from the checked scalar lemma. As $q\ge8\sigma^2\ge2s^2$, the claim follows for small $\eps$.
+\end{proof}
+
+\begin{lemma}\label{l:z}
+There is an absolute constant $C$ with $0\le\partial_\sigma u^{\eps,\kappa,\sigma}\le C(1+\log(1/\sigma))$ for $\sigma\in[s/2,s]$ and $\eps\le\min(\eps_1,\kappa/n)$.
+\end{lemma}
+\begin{proof}
+The lower bound follows from \eqref{lin} and the maximum principle. Let $F(t)$ be as above and put
+\[
+V_1=4V+18,\qquad V_2=4F(2y\sigma)+51-q/\sigma^2 .
+\]
+Since $0\le4b\rho+4u^2\le18$ we have $4F\le V_1\le4F+18$. By Lemma \ref{l:high}, $LV_1\le-2q<-(q+\kappa)$ where $t\ge y\sigma$, and by Lemma \ref{l:low}, $LV_2<-(q+\kappa)$ everywhere. If $t=2y\sigma$, then $V_2=4F(2y\sigma)+19>V_1$. If $t=y\sigma$, then $V_2=4F(2y\sigma)+43<4F(y\sigma)\le V_1$, because
+\[
+4F(y\sigma)-4F(2y\sigma)\ge\frac{4M}{130(1+130y\sigma)}>120,
+\]
+using $\ell=128y\sigma$ and integrating the lower bound for $-F'$ on that interval. So $v=V_2$ for $t\le y\sigma$, $v=\min(V_1,V_2)$ for $y\sigma\le t\le2y\sigma$, $v=V_1$ for $t\ge2y\sigma$ defines a continuous function on $\overline\Omega$, $v\ge0$, and near each interior point $x_1$ there is a $j$ with $v\le V_j$ near $x_1$, $v(x_1)=V_j(x_1)$ and $LV_j<-(q+\kappa)$ near $x_1$. If $z-v$ had a positive maximum, it would be attained at an interior point $x_1$, and $z-V_j$ would have a local maximum there. Then $L(z-V_j)(x_1)\le0$, but $L(z-V_j)>0$. Hence $z\le v\le4F(y\sigma)+51\le4M\log(1+1/\ell)+51$.
+\end{proof}
+
+\noindent\textbf{Limit.} Let $\eps\to0$ and then $\kappa\to0$. By Lemma \ref{l:exist} the functions $u^{\eps,\kappa,\sigma}$ are bounded and equi-Lipschitz, so along a subsequence they converge uniformly, first to $w_\kappa$ and then to $w$, for $\sigma=s$ and for $\sigma=s/2$. We claim that $w=u_\sigma$. By stability $w_\kappa$ is a viscosity solution of $-\ip{D^2w\,Dw}{Dw}=\sigma(|Dw|^2+\kappa)$. If a $C^2$ function $\varphi$ touches $w_\kappa$ from below at a point, then $-\ip{D^2\varphi D\varphi}{D\varphi}\ge\sigma(|D\varphi|^2+\kappa)>0$ there. So $D\varphi\ne0$ and $-\Delta_\infty\varphi\ge\sigma$. Thus $w_\kappa$, and also $w$, is a supersolution of $-\Delta_\infty w=\sigma$. For the subsolution property let a quadratic polynomial $\varphi$ touch $w$ strictly from above at $x_1$. If $D\varphi(x_1)\neq0$, the inequality for $w$ is the required one. Let $D\varphi(x_1)=0$ and suppose that all eigenvalues of $Q=D^2\varphi$ are smaller than $-\sigma$. Let $\overline B$ be a small closed ball around $x_1$ in which $x_1$ is the only maximum point of $w-\varphi$. For small $h\in\R^n$ the function $w-\varphi(\cdot-h)$ attains its maximum over $\overline B$ at an interior point $x_h$. If $D\varphi(x_h-h)\ne0$, the equation gives $-\ip{Qp}p\le\sigma|p|^2$ for some $p\ne0$, which is false. So $x_h=x_1+h$. As $h$ is arbitrary, this means $w(x)\le w(x')+\frac12\ip{Q(x-x')}{x-x'}\le w(x')$ for all $x,x'$ near $x_1$. Hence $w$ is constant near $x_1$, and the first inequality fails for $x\ne x'$, a contradiction. By uniqueness \cite[Theorem 2.18]{AS}, $w=u_\sigma$.
+
+Integrating Lemma \ref{l:z} over $\sigma\in[s/2,s]$ and passing to the limit we get \eqref{half}. This proves Theorem \ref{t:one}.\qed
+
+\medskip\noindent\textbf{Proof of Corollary \ref{c:game}} (following \cite{PPS}). Let $\gamma=c\,\delta/\log(1/\delta)$. For small $c$ (depending on $D$ and $\osc g$), Theorem \ref{t:one} applied to $-g$ gives $u_{-\gamma}\ge u_0-\delta/4$, where $u_{-\gamma}$ solves the problem with right-hand side $-\gamma$. For $\eps\le\eps_0$ the values of the games with running payoff $-\gamma$ and $0$ are within $\delta/8$ of $u_{-\gamma}$ and $u_0$, by \cite[Corollary 2.15]{AS}. A strategy of Player I that is optimal up to $\delta/8$ for running payoff $-\gamma$ therefore yields $\mathbb E\,g(x_\tau)-\frac{\gamma\eps^2}2\,\mathbb E(\tau-1)\ge V^\eps-\delta$. So the payoff is at least $V^\eps-\delta$, and $\mathbb E\,\tau\le1+2(\osc g+\delta)/(\gamma\eps^2)$.\qed
+
+
+\section{Formal verification and scope}
+The accompanying \texttt{LogPerturbation.lean} is a fresh Std-only Lean~4.33.0 generic ordered-field development with an independent kernel replay. It checks the low-gradient bound from the exact linearized square identity, the high-gradient numeric estimates, Young absorption, the rational barrier lower bound, and the aggregate high-gradient inequality with explicit sufficiently small remainder bounds. The exact patch crossing signs, nonnegative envelope bounds, and the \texttt{regularized\_derivative\_bound} endpoint assemble the two branches through local maximum interfaces: it derives the global bound on the linearized forcing derivative rather than assuming that comparison conclusion. The finite dyadic recurrence gives the uniform geometric and weighted-geometric sum bounds.
+
+The analytic identities for the actual differentiated regularization, the gradient-bound Dirichlet existence and smooth parameter dependence, the real maximum principle, logarithmic differentiation/integration, the compact viscosity limit and the published positive-forcing comparison are written or standard cited interfaces. They are not instantiated in a named real PDE Lean library. We therefore claim a principal generic conditional formalization with an accompanying complete written proof, not an end-to-end kernel proof over the actual real equation.
+
+Armstrong--Smart's prior estimate and question are credited. No historical priority has been established, and necessity of the logarithm is open. Other questions about discrete extremal convergence and nonnegative variable forcing are outside this note.
+
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{AS} S. N. Armstrong, C. K. Smart, \emph{A finite difference approach to the infinity Laplace equation and tug-of-war games}, Trans. Amer. Math. Soc. 364 (2012), 595--636; arXiv:0906.2871.
+\bibitem{GT} D. Gilbarg, N. S. Trudinger, \emph{Elliptic partial differential equations of second order}, Springer, 2001.
+\bibitem{PPS} Y. Peres, G. Pete, S. Somersille, \emph{Biased tug-of-war, the biased infinity Laplacian, and comparison with exponential cones}, Calc. Var. 38 (2010), 541--564; arXiv:0811.0208.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+# R178 / Charles Smart — actual sup-convolution approximant estimates
+
+For an attained supremal convolution v(x)=max_{y in B}(u(y)−||x−y||²/(2ε)), with A subset B and |u|<=M on B, every actual maximizing y satisfies u(x)≤v(x) and ||x−y||²≤4 ε M. Given a uniform modulus on B and a positive squared-distance margin from A to B minus interior, this entails 0≤v−u≤η uniformly and every maximizer belongs to the interior. For actual finite coordinate vectors x,z,y inside a common coordinate box |.|≤M, if each |x_i−z_i|≤d, Lean derives ||v(x)−v(z)|| ≤ n*4*M*d/(2 ε); this is a genuine Lipschitz estimate (sup-norm, so also Euclidean upon the standard norm comparison). The prior shifted-touch lemma then applies to interior maximizers.
+
+Still external: existence of attained maxima on actual compact Euclidean B; boundedness and uniform continuity of u; positive margin from compact containment; Euclidean topology and norm comparison; actual viscosity test derivative transfer, compactness and Morfe theorem, and the k-down-to-zero cone-support convergence. No full PDE/Aronsson theorem formalization. AI assisted in research and verification.

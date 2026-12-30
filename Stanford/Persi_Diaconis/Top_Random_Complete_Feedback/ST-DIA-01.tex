@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\emergencystretch=1em
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Optimal Card Guessing After a Known Number of Top-to-Random Shuffles}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a polynomial-time optimal complete-feedback card-guessing policy after any known number of top-to-random shuffles. A Stirling-number expression for the shuffle law yields exact conditional prefix masses without permutation enumeration. The accompanying Lean proof establishes the physical predecessor law, actual completion counts and optimality of the resulting deterministic policy for every finite deck size and shuffle count.
+\end{abstract}
+\section{Statement}
+Start with $n\ge1$ distinct cards $0,\dots,n-1$ in increasing order. Each top-to-random shuffle removes the top card and inserts it uniformly into one of the $n$ gaps. Perform $k\ge0$ independent such shuffles. A guesser knows $n,k$ and guesses the next card at each step, then observes its identity whether correct or not. This is the easier top-to-random variant of Diaconis's Problem 8~\cite{diaconis}, not the general riffle problem.
+\begin{theorem}
+Let $S(k,t)$ be a Stirling number of the second kind. Given a reachable prefix $h$, remaining set $R$ of size $r>0$, and $x\in R$, let $q=(h,x)$ and let $H_t(q)$ be the subsequence of $q$ consisting of labels at least $t$. Write $a_t=|H_t(q)|$ and set
+\[
+ C_t(x)=\begin{cases}
+ (r-1)!/(n-t-a_t)!,&H_t(q)=(t,t+1,\dots,t+a_t-1),\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Then an optimal rule at every step is to guess a maximizer of
+\[
+ W(x)=\sum_{t=0}^n S(k,t)C_t(x).
+\]
+Choose the smallest maximizing label to obtain a deterministic rule. The strategy is polynomial-time in $n,k$ and maximizes the total expected score against arbitrary randomized or deterministic guessing policies.
+\end{theorem}
+\section{Exact shuffle law}
+Let $I_t(w)$ indicate that the subsequence of a completed deck $w$ of labels at least $t$ is the full increasing sequence $(t,\dots,n-1)$. Let $A_k(w)$ denote the number of $k$-step insertion histories reaching $w$. There are $n^k$ equiprobable histories. The known top-to-random law~\cite{law} in our convention is
+\[
+ A_k(w)=\sum_{t=0}^n S(k,t)I_t(w).
+\]
+For completeness, the unique predecessor $u_a$ associated with moved card $a$ puts $a$ at the front of $w$ while preserving the other cards' order. If $a<t$, then $I_t(u_a)=I_t(w)$. If $a\ge t$, $u_a$ can be $t$-compatible only when $a=t$, in which case the condition is precisely $(t+1)$-compatibility of $w$. Consequently $\sum_a I_t(u_a)=tI_t(w)+I_{t+1}(w)$ for $t<n$, and $nI_n(w)$ for $t=n$. The identity for $A_k$ follows by induction from the predecessor recurrence and $S(k+1,t)=tS(k,t)+S(k,t-1)$, with out-of-range terms zero. For $k=0$ only the ordered deck has weight one.
+\section{Prefix masses and optimality}
+Consider a candidate next card $x$ and prefix $q=(h,x)$. A $t$-compatible completion is possible exactly when $H_t(q)$ is the initial segment of the prescribed increasing sequence. If possible, $u=n-t-a_t$ of the remaining $r-1$ cards are high, and their relative order is prescribed. Choosing their positions and ordering all other cards gives
+\[
+ \binom{r-1}{u}(r-1-u)!=(r-1)!/u!
+\]
+completions, including the empty case. The shuffle law therefore gives $W(x)$ as the actual count of insertion histories reaching $q$. The next-card posterior after $h$ is $W(x)/\sum_{y\in R}W(y)$; this denominator is positive at all reachable histories and independent of the guess.
+
+Multiply the expected total score by $n^k$ and sum over all distinct valid prefixes of length less than $n$. At each prefix, the summand is $W(x)$ evaluated at the chosen card (zero if it is not remaining). The distribution of prefixes is unaffected by guesses because complete feedback reveals the true card regardless of the guess. Each summand is individually maximized by our rule, which simultaneously maximizes them all. Conditioning on private randomness proves the same optimality against randomized strategies. This is an efficient strategy, not a claimed efficient evaluation of the unconditional optimal expected score.
+\section{Complexity}
+Computing the Stirling row requires $O(kn)$ arithmetic operations with $n+1$ working entries. Precompute all factorials through $n!$. For every candidate and threshold $t$, scan the prefix for the compatibility condition and compute the factorial ratio by exact division. This gives $O(n^3)$ operations per guess, reducible to $O(n^2)$ by storing the filtered-prefix condition and length for every threshold and updating the condition after appending the candidate. All counts have polynomial bit length, bounded by $O((n+k)\log(n+1))$, so the procedure has polynomial bit complexity in $n,k$; no dependence polynomial in $\log k$ is asserted.
+\section{Prior work and verification}
+The shuffle distribution is classical~\cite{law}; the contribution here is its exact conditional-prefix evaluation and efficient optimal policy. Pehlivan~\cite{pehlivan} addresses a no-feedback variant, not the complete-feedback law. The general GSR problem is different. Targeted literature searches found no matching efficient policy, but priority is not asserted.
+
+The accompanying source proves \texttt{Diaconis.physical\_optimal}, the exact weighted reward inequality against every deterministic policy, with actual ordered completions and physical predecessor bridge. The probability normalization, averaging over private coins, and runtime analysis are given in writing. Six historical exact-source Lean 4.19 trust-zero module builds and a supplied independent replay audit are included; the original source hashes were checked. A new principal replay was not performed during this intake audit.
+\begin{thebibliography}{9}
+\bibitem{diaconis} P. Diaconis, Mathematical Developments from the Analysis of Riffle Shuffling, in \emph{Groups, Combinatorics and Geometry}, 73--97, 2003; Stanford report 2002-16, \href{https://purl.stanford.edu/nj257wm2658}{archival record}.
+\bibitem{law} P. Diaconis, J. A. Fill, J. Pitman, Analysis of Top To Random Shuffles, \emph{Combinatorics, Probability and Computing} 1, 135--155, 1992. \href{https://doi.org/10.1017/S0963548300000158}{doi:10.1017/S0963548300000158}.
+\bibitem{pehlivan} L. Pehlivan, No Feedback Card Guessing for Top to Random Shuffles, 2010. \href{https://arxiv.org/abs/1006.1321}{arXiv:1006.1321}.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

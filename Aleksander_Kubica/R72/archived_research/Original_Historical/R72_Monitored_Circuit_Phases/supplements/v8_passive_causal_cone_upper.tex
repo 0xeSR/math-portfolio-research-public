@@ -1,0 +1,214 @@
+
+\subsection{A passive upper lifetime exponent bounded at low monitoring rate}
+\label{sec:v8-passive-upper}
+The following theorem is an upper bound for the ordinary model, independent of any positive-entropy premise. In this subsection time is measured in monitored layers and logarithms in the stated exponent are natural.
+
+\begin{theorem}[Sparse-cone passive lifetime upper bound]
+\label{thm:v8-cone-upper}
+Consider the ordinary even ring of length \(L\), finite local dimension \(d\geq2\), independent Haar pair gates and independent rank-one site monitoring at probability \(0<p<1\). With all physical outputs and actual gate/mask/outcome flags available, define
+\[
+ a=-\ln(1-p),\qquad
+ a_0=\ln\frac{(d+1)(d^2+1)}d,\qquad
+ b_0=2\ln\frac{d^2+1}d ,
+\]
+and for each fixed positive integer \(k\),
+\[
+ \beta_k(p,d)=k a+\frac{\ln(1/p)-a}{2k}
+                 +b_0+\frac{a_0-b_0}{k}.
+\]
+Reliable passive transmission of even one qubit, without an outside quantum bypass, at horizon \(T=T(L)\) requires
+\[
+ T(L)e^{-\beta_k(p,d)L}\longrightarrow0
+ \quad\hbox{for every fixed } k.
+\]
+In particular an upper exponential lifetime exponent is \(\inf_{k\geq1}\beta_k(p,d)\), and
+\[
+ \limsup_{p\downarrow0}\inf_{k\geq1}\beta_k(p,d)\leq b_0<\infty .
+\]
+Thus this upper exponent does not diverge as \(\ln(1/p)\) at small positive \(p\). This statement takes the large-\(L\) limit at each fixed \(p\); \(p=0\) is not included. It is not a lower lifetime bound or a phase criterion.
+\end{theorem}
+\begin{proof}
+\emph{A favorable sparse mask event.}
+In a \(k\)-layer window, the backward gate cone of one site measured after layer \(j\leq k\) is an interval of length \(2j\) at input time: the final pair occupies two sites and each preceding alternating matching adds one site at either end. Conversely every length-\(2j\) interval aligned to the first matching is such a cone, by choosing a site in the central final pair at layer \(j\).
+
+Tile the even ring at input time by full intervals of length \(2k\), and if needed one shorter even remainder of length \(2t<2k\). For every full interval monitor one central site at layer \(k\); for the remainder monitor one central site at layer \(t\). Require all other site-time monitors in this window to be absent. There are \(m=\lceil L/(2k)\rceil\) selected monitors, so this mask event has probability
+\[
+ w=p^m(1-p)^{kL-m}.
+\]
+For all sufficiently large \(L\), the input intervals are proper and can be aligned cyclically to the initial matching. The selected backward cones lie in disjoint intervals, and have disjoint gate controls. For each fixed set of control values and selected outcomes, write the full branch \(K\) in the interaction picture of the window's unitary circuit: \(K=U_{\rm total}\prod_j M_j\), with \(M_j\) the Heisenberg projector of the selected monitor, pulled back to input time. These projectors have disjoint initial supports, even if selected times differ, so commute and \(K^\dagger K=\bigotimes_j M_j\). Their distributions are independent, each depending only on its own backward cone.
+
+\emph{A uniform cone frame lower bound.}
+Fix one rank-one site outcome and a cone of width \(2j\). Use an on-site Hermitian Hilbert--Schmidt orthonormal basis \(F_0=I/\sqrt d\) and \(d^2-1\) traceless matrices \(F_\nu\). The coefficients of a Hermitian effect in the product basis are real. After pulling \(P_a\otimes I\) back through its first Haar pair, the identity coefficient has squared magnitude one, and the covariance of the traceless coefficients is diagonal with each variance
+\[
+ c_1=\frac{d-1}{d^4-1},
+\]
+since \(\operatorname{Tr}(P_a\otimes I)^2=d\) and the traceless pair space has dimension \(d^4-1\). These assertions follow from the Haar adjoint second moment (the mean traceless conjugate vanishes and its second moment is isotropic). Cross covariances with the identity vanish.
+
+Inductively suppose the coefficient covariance on the width-\(2(j-1)\) cone is diagonal and every entry is at least \(c\). Append the two new identity sites, multiplying old coefficient squares by \(d^2\) and fixing the new labels at zero. Conjugate by the next independent Haar matching, comprising two boundary pairs and \(j-2\) interior pairs. Its action fixes identity and spreads each traceless pair label uniformly among \(d^4-1\) traceless pair labels in the squared-coefficient moment, preserving diagonal covariance. For any specified target product label, the sum of its input-to-output squared moment weights from all permitted input labels is one on every interior pair (both identity and traceless sectors are doubly stochastic). On either boundary pair, an identity target has weight one from the old identity label, and a traceless target has \(d^2-1\) possible old nonidentity labels with new-site label zero, with weight \(1/(d^4-1)\) each. Thus its sum is at least \(1/(d^2+1)\). The min covariance after this expansion is at least \(c\,d^2/(d^2+1)^2\). It follows that for every complex operator \(X\) on the cone,
+\[
+ \mathbb E|\operatorname{Tr}(M_jX)|^2\geq c_j\|X\|_2^2,\qquad
+ c_j=\frac{d-1}{d^4-1}
+          \left(\frac{d^2}{(d^2+1)^2}\right)^{j-1},
+\]
+where \(\|\cdot\|_2\) is the Hilbert--Schmidt norm. Summing over its \(d\) possible final outcomes gives a frame lower eigenvalue \(d c_j\). For all cones of depth \(j\leq k\) this is at least
+\[
+ \ell_k=d c_k=e^{-a_0-(k-1)b_0}.
+\]
+
+\emph{Trace contraction of one actual recorded window.}
+Take any two physical density matrices \(A,B\) (without a quantum spectator). For given controls and selected outcomes, the subnormalized outputs \(KAK^\dagger,KBK^\dagger\) have operator norms at most one. Their root fidelity is at least
+\(\operatorname{Tr}(KAK^\dagger KBK^\dagger)=\operatorname{Tr}(A M B M)\), since the Hilbert--Schmidt square of the product of their positive square roots is at most its trace norm times its operator norm. Expand \(A,B\) into spectral pure states with weights summing to one. Each term of this trace is a weight times \(|\langle x|M|y\rangle|^2\). The tensor product of the independent summed cone frames has minimum Hilbert--Schmidt eigenvalue at least \(\ell_k^m\); apply this to the rank-one matrix \(|y\rangle\langle x|\) of norm one. Summing Born-outcome branches and integrating actual known Haar controls, the normalized output of the favorable-mask flagged channel has root fidelity at least \(\ell_k^m\), for any \(A,B\).
+
+For a traceless Hermitian input difference, normalize its Jordan positive/negative parts by their common trace. The Fuchs--van de Graaf inequality bounds the fixed favorable-mask output trace norm by \(\sqrt{1-\ell_k^{2m}}\) times the input norm. All other masks contract by at most one. Because masks are independent and retained as classical flags, average these conditional trace norms to get a contraction coefficient at most \(1-\gamma_{L,k}\), where
+\[
+ \gamma_{L,k}=\frac12p^m(1-p)^{kL-m}\ell_k^{2m}.
+ \tag{D}
+\]
+This is a genuine full flagged-channel estimate; it does not assume normalized individual trajectory contraction or a quantum spectator.
+
+\emph{Iteration with classical record differences.}
+To apply the window estimate over many windows, compare the actual outputs under logical basis inputs \(0\) and \(1\). For the prior record \(z\), let \(\Delta_z\) be their Hermitian difference of unnormalized physical branch matrices, using a common base measure. Write \(D_t=\int\|\Delta_z\|_1\) for full quantum and classical trace-norm difference at time \(t\), and \(\delta_t=\int|\operatorname{Tr}\Delta_z|\) for classical record difference. We must not assume each branch is traceless. Instead, if its Jordan positive/negative parts have traces \(u\geq v\), subtract only \((1-v/u)\Delta_{z,+}\) (with the zero convention when \(u=0\)), leaving a traceless Hermitian operator of norm \(\|\Delta_z\|_1-|\operatorname{Tr}\Delta_z|\). The removed operator is positive and trace exactly \(|\operatorname{Tr}\Delta_z|\); the reverse sign case is identical. Apply the window contraction to the traceless part and trace preservation to the residual. Averaging prior records and using independence of fresh window controls gives
+\[
+ D_{t+k}\leq(1-\gamma_{L,k})D_t+\gamma_{L,k}\delta_t .
+\]
+The prefix record is a marginal of any longer record, so \(\delta_t\leq\delta_T\) for \(t\leq T\). Also \(D_0\leq2\) and subsequent partial windows cannot enlarge trace norm. Iteration yields
+\[
+ D_T\leq 2(1-\gamma_{L,k})^{\lfloor T/k\rfloor}+\delta_T .
+ \tag{E}
+\]
+A passive code with vanishing diamond error for a qubit must have \(D_T\to2\), by distinguishability of its decoded basis states. It must also have \(\delta_T\to0\): input half of a Bell pair, purify the entire encoded channel and decoding, and include the standard classical record copy in its environment. Recovery fidelity tending to one implies by Uhlmann that the decoded Bell pair is asymptotically product with the environment, in particular the reference is decoupled from the record copy. Measuring the reference in the logical basis shows that the two actual record distributions become indistinguishable. No access to an outside quantum memory or entanglement assistance across the gap is permitted.
+
+By (E), \(\lfloor T/k\rfloor\gamma_{L,k}\to0\) is necessary. For fixed \(k,p,d\), using \(m=L/(2k)+O(1)\), (D) gives \(-\ln\gamma_{L,k}=\beta_k(p,d)L+O_{k,p,d}(1)\), proving the claimed upper bound. Finally as \(p\downarrow0\), \(a\sim p\); take \(k=\lceil\sqrt{\ln(1/p)/(2a)}\rceil\), a fixed integer for each fixed \(p\). Then \(ka+\ln(1/p)/(2k)=O(\sqrt{a\ln(1/p)})\to0\) and \(1/k\to0\), giving the stated finite low-\(p\) upper exponent.
+\end{proof}
+
+The estimate uses rare sparse-monitor, unitary-only windows and exact Haar information completeness of the full backward cone, rather than a rare completely measured layer. It requires the two-copy adjoint Haar moment (independent exact unitary 2-design gates suffice for that step), not merely a one-copy replacement identity. It supplies no positive entropy-density implication for passive exponential \emph{lower} lifetime.
+
+
+\paragraph{Relation to earlier lifetime bounds.}
+The distinction between rank-collapse time and the dynamical purification time is emphasized by V. B. Bulchandani, S. L. Sondhi and J. T. Chalker, \emph{Random-Matrix Models of Monitored Quantum Circuits}, Journal of Statistical Physics 191, 55 (2024), DOI 10.1007/s10955-024-03273-0, Section 2 (the paper's exactly solved models use globally Haar-random, spatially unstructured unitaries). They also discuss the much longer rank-collapse scale in the usual local circuit from the percolation mapping. The percolation method likewise supplies exact-rank/complexity reset events in Y. Suzuki, J. Haferkamp, J. Eisert and P. Faist, \emph{Quantum complexity phase transitions in monitored random circuits}, Quantum 9, 1627 (2025), arXiv:2305.15475. Those mechanisms rely on actual cuts in the circuit connectivity; the present sparse-cone estimate instead uses a strictly contracting \emph{recorded quantum channel} even when the chosen monitor pattern has no rank-one cut. For globally Haar-random monitored dynamics with environment monitoring, see also \emph{Scaling Laws of Quantum Information Lifetime in Monitored Quantum Dynamics}, Phys. Rev. X 16 (2026), DOI 10.1103/7717-1mw2, arXiv:2506.22755; these global-scrambling lower-time results are not an ordinary local-brickwork upper bound. We do not assert exhaustive historical priority.
+
+For the last reference the complete citation is B. Zhang, F. Hu, R. Mo, T. Chen, H. E. T\u{u}reci and Q. Zhuang, Phys. Rev. X 16, 021027 (2026), arXiv:2506.22755.
+
+
+\begin{remark}[Sharper mask exponent by ancestor-only exclusions]
+The favorable mask event can be relaxed: forbid monitors only on the earlier causal-ancestor wires of each selected monitor, and leave all other monitors unrestricted. The union of selected backward gate cones is a downward-closed set in the circuit causal order. All operations outside this set, including any other monitor on a site leaving a cone, are not ancestors of the selected monitors and can be topologically performed after their cone instruments, with their flags retained. They form a CPTP postprocessing, which cannot increase trace distance. Thus the identical product-cone frame and contraction argument applies. For a depth-\(j\) cone, the number of prohibited earlier site-time monitors is \(2\sum_{u=1}^{j-1}u=j(j-1)\), and there is one required terminal monitor. The improved favorable-event probability is \(\prod_{\text{cones}}p(1-p)^{j(j-1)}\). For fixed \(k\) with the same remainder construction, the resulting exponent can be replaced by the uniformly smaller
+\[
+ \widehat\beta_k(p,d)=
+ b_0+\frac{\ln(1/p)+2(a_0-b_0)}{2k}+\frac{k-1}{2}a .
+\]
+In particular the same finite low-\(p\) limit superior holds. This refinement still uses unconditional independent Bernoulli masks; unrestricted outside outcomes are averaged or retained as postprocessing, not used for feedback.
+\end{remark}
+
+
+\begin{theorem}[Entropy-gain improvement of the sparse-cone upper bound]
+\label{thm:v8-cone-upper-entropy}
+Under the hypotheses of Theorem~\ref{thm:v8-cone-upper}, the stronger passive necessary condition is
+\[
+ T(L)e^{-\widetilde\beta_k(p,d)L}\longrightarrow0
+ \quad\text{for every fixed }k\geq1,\qquad
+ \widetilde\beta_k(p,d)=
+ \frac{b_0}{2}+\frac{\ln(1/p)+a_0-b_0}{2k}+\frac{k-1}{2}a .
+\]
+In particular
+\[
+ \limsup_{p\downarrow0}\inf_k\widetilde\beta_k(p,d)
+       \leq \frac{b_0}{2}=\ln\frac{d^2+1}{d}.
+\]
+This improves the preceding contraction upper bound without asserting a passive lower lifetime.
+\end{theorem}
+\begin{proof}
+Use the same disjoint cones and the ancestor-only mask event, of probability \(w\), in the preceding remark. Their summed Haar measurement frame has minimum eigenvalue \(\ell_k^m\). Consider an arbitrary pure state on a single logical qubit reference \(R\) and the entire physical ring \(B\), at the beginning of a window. Put
+\[
+ \Delta=\rho_{RB}-\rho_R\otimes\rho_B,\qquad
+ C_y=\operatorname{Tr}_B[(I\otimes M_y)\Delta] .
+\]
+Here \(M_y\) are the selected cone effects, with common base measure given by their independent Haar controls and counting selected outcomes, and \(p_y=\operatorname{Tr}(M_y\rho_B)\leq1\) is the genuine conditional outcome probability given controls. The normalized conditional reference state obeys \(C_y=p_y(\rho_{R|y}-\rho_R)\). The selected outcome record, together with controls independent of the input, gives by quantum Pinsker (bits)
+\[
+ I(R:Y)\geq\frac{1}{2\ln2}\int_{p_y>0}\frac{\|C_y\|_1^2}{p_y}
+ \geq\frac{1}{2\ln2}\int\|C_y\|_2^2
+ \geq\frac{\ell_k^m}{2\ln2}\|\Delta\|_2^2.
+ \tag{F}
+\]
+All integrals sum actual selected outcome labels and average their Haar controls against the base just described; zero-probability outcomes have \(C_y=0\). The last inequality follows by applying the product cone frame lower bound separately to the matrix coefficients of \(\Delta\) in a reference basis and summing their Hilbert--Schmidt squares. Unlike the distinguishability proof, this entropy-gain estimate does not square the frame eigenvalue.
+
+For the pure input with reference eigenvalues \((\lambda_i)\), write \(P=\sum_i\lambda_i^2\). A direct calculation gives
+\[
+ \|\Delta\|_2^2=1+P^2-2\sum_i\lambda_i^3\geq(1-P)^2 .
+\]
+If \(S(R)\geq1/2\) bit, then \(\lambda_{\max}\leq9/10\) because \(H_2(1/10)<1/2\), so \(P\leq9/10\) and \(\|\Delta\|_2^2\geq1/100\).
+
+Now suppose a passive code transmits one qubit at horizon \(T\) with vanishing error, tested on half a Bell pair. Without loss for a necessary bound, start from a pure reference--ring state: for a general CPTP encoder with no retained outside quantum system, its action on the Bell pair decomposes into a pure Kraus ensemble (condition also on any classical encoder flags); the final entanglement fidelity is linear in that ensemble, so some nonzero pure branch has final fidelity at least the average, up to an arbitrarily small tolerance if needed. Fix such a branch and its corresponding decoder flag. The actual subsequent gates and masks are fresh and independent. This hypothetical conditional branch suffices for the necessary bound and requires no change in the actual encoder.
+
+Every actual recorded circuit branch from this pure initial state is pure on \(R\) and the physical ring, and \(\mathbb E S(R|Y_{\leq t})\) is nonincreasing in \(t\), bounded above by one bit. At time \(T\) this mean is the coherent information to the entire physical output and flags. Reliable Bell recovery and coherent-information data processing (conditional-entropy continuity on the qubit reference) give
+\(\mathbb E S(R|Y_{\leq T})\geq1-o(1)\).
+It follows uniformly at every preceding window \(t\) that \(S(R|Y_{\leq t})\geq1/2\) with probability \(1-o(1)\), since the entropy lies in \([0,1]\). For each such conditioned pure state, the favorable mask event is independent of the prior branch, and (F) bounds the entropy loss from the selected monitors. Additional outcomes in the window cannot decrease the mean information gained about \(R\), by entropy concavity. Thus the mean entropy drop in every complete window is at least
+\[
+ \frac{w\,\ell_k^m}{200\ln2}(1-o(1)),
+\]
+uniformly over its position in the storage horizon. The total entropy drop through time \(T\) is \(o(1)\). Summing over \(\lfloor T/k\rfloor\) windows gives \(T w\ell_k^m\to0\) for fixed \(k\) (trivial if \(T<k\)). With \(m=\lceil L/(2k)\rceil\) and the ancestor-only exclusion count \(k(k-1)\) per full cone, the negative logarithm of \(w\ell_k^m\) equals \(L\widetilde\beta_k+O_{k,p,d}(1)\). This proves the stated condition. Taking \(k=\lceil\sqrt{\ln(1/p)/a}\rceil\) for each fixed \(p\) then \(p\downarrow0\) proves the sharper finite limit superior.
+\end{proof}
+
+
+\begin{theorem}[Complementary-half improvement and optimized low-\(p\) upper exponent]
+\label{thm:v8-cone-upper-half}
+In the same ordinary Haar model, a still stronger necessary condition for reliable passive transmission of even one qubit is
+\[
+ T(L)e^{-\beta_k^{\rm half}(p,d)L}\longrightarrow0
+ \quad\text{for every fixed }k,\qquad
+ \beta_k^{\rm half}(p,d)=
+ \frac{\ln d}{2}+\frac{b_0}{4}
+ +\frac{\ln(1/p)+a_0-b_0}{4k}+\frac{k-1}{4}a .
+\]
+Thus the optimized upper exponent is at most \(\inf_k\beta_k^{\rm half}(p,d)\), with
+\[
+ \limsup_{p\downarrow0}\inf_k\beta_k^{\rm half}(p,d)
+      \leq\frac12\ln(d^2+1).
+\]
+This is an upper bound on reliable passive lifetime.
+\end{theorem}
+\begin{proof}
+Tile the input ring by the same disjoint backward-cone intervals (including a shorter earlier-ending remainder cone). Divide these intervals into two fixed groups \(A\) and \(B\) of approximately equal total size, each of length \(L/2+O(k)\) and containing \(L/(4k)+O(1)\) cones. Here \(A,B\) denote complementary groups of input physical sites, not the earlier output density-matrix variables.
+
+For each group define a favorable mask event requiring only its own selected final monitors and prohibiting monitors on their earlier ancestor wires. No mask condition is imposed on other cones or future descendants of the selected measurements. More precisely, the ancestor nodes of the chosen measurement events form a downward-closed set in the gate/measurement partial order of the physical circuit: if an operation could causally influence a selected event, it lies on a backward wire path to that event and is included. Hence the selected ancestor operations can be topologically placed first; every unselected node is incomparable to, or later than, each selected node, and can be scheduled after all selected nodes. This is merely a reordering of disjoint-wire channels in a circuit without feedback; joint quantum states and retained records are unchanged. On the favorable event, all earlier chosen ancestor wires are unmonitored, so the selected subchannel genuinely has the unitary backward-cone effects derived above, supported only on the chosen group's input sites. Any unselected later operation, including its classical records, is CPTP postprocessing on the remaining physical outputs. It leaves the average reference state unchanged and can only decrease its average conditional entropy when its labels are retained. No quantum information from the other group is needed to implement or evaluate the selected measurement channel: its POVM is a product of the effects on the chosen disjoint input intervals.
+
+Fix now a pure conditional state \(\rho_{RAB}\) at a window boundary, with \(R\) a reference qubit and \(S(R)\geq1/2\). Purity implies
+\(I(R:A)+I(R:B)=2 S(R)\),
+so at least one group \(J\in\{A,B\}\) has \(I(R:J)\geq1/2\). Set \(\Delta_{RJ}=\rho_{RJ}-\rho_R\otimes\rho_J\). Conditional-entropy continuity on the \emph{reference} dimension two gives \(I(R:J)\leq 2t+(1+t)H_2(t/(1+t))\) for \(t=\|\Delta_{RJ}\|_1/2\), since the comparison product state has the same marginals. At \(t=1/100\) this upper bound is less than \(1/2\) (use \(H_2(x)\leq x\log_2(e/x)\)); therefore \(\|\Delta_{RJ}\|_1\geq1/50\). Support dimension \(2d^{|J|}\) and Cauchy--Schwarz yield
+\[
+ \|\Delta_{RJ}\|_2^2\geq
+ \frac{\|\Delta_{RJ}\|_1^2}{2d^{|J|}}
+ \geq \frac{d^{-|J|}}{5000}.
+\]
+Apply the exact record information bound (F) to that group's product-cone measurement, with partial input state \(\rho_{RJ}\) possibly mixed and with all other physical sites ignored for the selected outputs. The Pinsker/frame inequality itself does not require purity. If the group contains \(m_J\) cones, its selected flag law is actual Born, and
+\[
+ I(R:Y_J)\geq
+ \frac{\ell_k^{m_J}}{10000\ln2}\,d^{-|J|}.
+\]
+Indeed for its outcome effects \(M_y\), \(p_y=\operatorname{Tr}(M_y\rho_J)\), \(C_y=\operatorname{Tr}_J[(I\otimes M_y)\Delta_{RJ}]\), one has \(p_y(\rho_{R|y}-\rho_R)=C_y\), so quantum Pinsker in bits bounds the information by \(\int \|C_y\|_1^2/p_y\) divided by \(2\ln2\), and \(p_y\leq1\) permits the Hilbert--Schmidt frame lower bound. No division by improbable labels is needed for this lower entropy-loss estimate.
+
+Both group mask events have the same exponential-scale probability \(w_J=p^{m_J}(1-p)^{\sum_{j\in J}t_j(t_j-1)}\), where \(t_j=k\) for a full cone and \(t_j<k\) for a remainder. The choice of \(J\) above is solely in the mathematical bound for the conditional incoming state: no physical adaptivity in masks or gates is allowed. For each possible incoming state with \(S(R)\geq1/2\), the actual full-window mean entropy loss is at least
+\[
+ \min_{J\in\{A,B\}}
+   \frac{w_J\ell_k^{m_J} d^{-|J|}}{10000\ln2}.
+ \tag{G}
+\]
+Indeed it suffices to retain the applicable one of the two fixed favorable events, and later outcomes cannot undo information gained on that event. The two events may overlap; there is no need to add their probabilities.
+
+For completeness, a general encoder with no quantum outside side system, acting on half a Bell pair, prepares a mixture of pure reference--ring states in its Kraus representation (condition also on its retained classical flags). Final Bell overlap is linear in this ensemble, so if recovery error vanishes then some nonzero pure branch has final Bell fidelity tending to one. Fix that branch and its decoder flag for the necessity argument; subsequent masks and Haar controls are fresh. Every full recorded conditional state inside the gap is pure on reference and physical system. The mean reference entropy at horizon \(T\) equals coherent information to all physical outputs and flags. Final Bell reliability and data processing imply this mean is \(1-o(1)\), using conditional-entropy continuity on the qubit reference. As the mean entropy is nonincreasing under efficient monitoring and never exceeds one, at every preceding window its value is at least \(1-o(1)\) uniformly, and \(S(R)\geq1/2\) with probability \(1-o(1)\). This needs neither a globally normalized isometric encoder nor any uncontrolled approximation of Born distributions. The total mean entropy loss through \(T\) is \(o(1)\). Sum (G) over the complete \(k\)-layer windows as before.
+
+Finally, \(m_J=L/(4k)+O(1)\), \(|J|=L/2+O(k)\) and \(\sum t_j(t_j-1)= k(k-1)L/(4k)+O(k^2)\) for either group, with constants fixed at a given \(k\). Since \(-\ln\ell_k=a_0+(k-1)b_0\), the negative logarithm of (G) is \(L\beta_k^{\rm half}+O_{k,p,d}(1)\); summing proves the condition on \(T\). Set \(A_p=\ln(1/p)+a_0-b_0>0\); the minimizing positive integer \(k\) is among the positive floor/ceiling choices around \(\sqrt{A_p/a}\), or \(k=1\). As \(p\downarrow0\) with \(k\) chosen separately for each \(p\), \(a\sim p\) and \(A_p/(4k)+(k-1)a/4\to0\). The base is \((\ln d)/2+b_0/4=\frac12\ln(d^2+1)\), proving the limit superior.
+\end{proof}
+
+For \(d=2\), the low-\(p\) limit superior of this upper exponent is \(\frac12\ln5\approx0.804719\) (exponential base \(\sqrt5\) per site, in contrast to the elementary fully measured-layer bound with exponent \(\ln(1/p)\)). Illustrative numerical evaluations of the explicit optimized upper bound are
+\[
+\begin{array}{c|r|r|r}
+ p & k & \beta_k^{\rm half} & \ln(1/p)\\ \hline
+ 2^{-24} &16798&0.805220&16.635532\\
+ 277/10^9&7428&0.805748&15.099248\\
+ 10^{-4}&306&0.820018&9.210340\\
+ 10^{-2}&22&0.911887&4.605170\\
+ 0.1&5&1.034325&2.302585\\
+ 0.2&3&1.065604&1.609438
+\end{array}
+\]
+These are sufficient asymptotic upper exponents with fixed \(k\) at each fixed \(p\), not measured lifetimes, critical parameters, or claims about practical finite-size prefactors. At high monitoring rates the elementary full-layer or percolation upper bound may be smaller.

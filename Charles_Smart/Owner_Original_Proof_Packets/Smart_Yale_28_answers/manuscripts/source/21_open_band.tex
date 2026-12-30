@@ -1,0 +1,522 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[cmex10]{amsmath}\usepackage{amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\emergencystretch=3em
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\begin{document}
+{\small PRIVATE RESEARCH NOTES\hfill 25 DECEMBER 2026}\par
+\hrule
+\vspace{1em}
+{\LARGE\bfseries Gaussian band matrices with open ends}\par
+{\large A proposed proof of the typical eigenvector transition}\par
+For the real Gaussian matrix of Chen and Smart, Section 1.1, we treat the hard cutoff and open ends on both sides of the square-root scale. Chapters 1 through 7 address the delocalization direction by a Dyson normalization and a reversible walk. Chapters 8 and 9 address localization using triangular blocks. Chapter 9 reproduces the earlier separate argument, updated only for this cross-reference. The arithmetic and algebra checks are separate from the proofs.\par
+These AI-assisted notes are unrefereed and have not been formally verified. The citations indicate which external theorems the arguments use. No claim of priority is made.
+\tableofcontents
+
+\clearpage
+
+\section{The open band and the Dyson normalization}\label{overview}
+
+Private proposed proof for the delocalization side of \href{https://arxiv.org/pdf/2206.06439#page=1}{Chen--Smart, \S{}1.1}. No independent verification is claimed. We use the characteristic flow and loop method of \href{https://arxiv.org/pdf/2501.01718}{Yau--Yin}, in particular the mechanism of canceling the constant mode, and the resolvent chain method and observable regularization of \href{https://arxiv.org/pdf/2506.06441}{Erd\H{o}s--Riabov}, abbreviated ER. The latter's Theorem 3.3 has an admissible variance profile with constant row sums. We use their method and give the argument for a nonconstant Dyson profile here. We only seek a one-resolvent bound for a real Gaussian matrix. We do not claim a general comparison theorem, universality or quantum unique ergodicity.
+
+\subsection*{Statement}
+
+Let $H$ be real symmetric with independent centered Gaussian upper entries, zero for $|i-j|>W$, off-diagonal variance $1/(2W)$ inside the band and diagonal variance $1/W$. Thus $H$ is the matrix of Chen--Smart divided by $\sqrt2$. Indices run from 1 to $N$ with ordinary distance, \textbf{no wraparound}. Suppose
+\[N^{1/2+\epsilon}\le W\le N,\qquad \epsilon>0.\]
+With very high probability means with probability at least $1-N^{-D}$ for every fixed $D>0$ once $N$ is large enough depending on $D$ and the fixed parameters.
+
+\textbf{Proposed theorem.} For every fixed $\gamma>0$ and every fraction $\rho>0$, with very high probability all but at most $\rho N$ eigenvectors of an orthonormal eigenbasis satisfy
+\[\|u\|_\infty\le N^{-1/2+\gamma}.\tag{1}\]
+If $W=o(N)$, with very high probability (1) holds simultaneously for \textbf{every} unit eigenvector with $|E|\le2-\kappa$, for any fixed $\kappa>0$. The first assertion includes bandwidth comparable to $N$, where the semicircular bulk need not be the correct one.
+
+The proof uses the following normalization. Put $V_{ij}={\bf1}_{|i-j|\le W}/(2W)$, so the Brownian covariance will include both pairings also on the diagonal. Suppose at a real energy $E$ there are complex numbers $m_i$ such that
+\[-1/m_i=E+(Vm)_i,\qquad b_i=\Im m_i\ge c,\qquad |m_i|\le C.\tag{2}\]
+Call these regular energies for the specified constants. The last chapter proves the deterministic and probabilistic facts needed to use this definition. Throughout the central argument it is enough to have \textbf{one} such vector at the given energy, with uniform constants.
+
+Set
+\[q=Vb,\quad Q=\operatorname{diag}(q),\qquad
+ S=Q^{-1}V Q^{-1},\qquad M_i=q_i m_i,\quad d_i=|M_i|^2=\Im M_i.\]
+Here and below an array of site values used as a matrix denotes its diagonal matrix. All $q_i,d_i$ are bounded above and below by fixed positive constants. The identity for $d_i$ follows by taking imaginary parts in (2). The matrix
+\[P=S\operatorname{diag}(d),\qquad P{\bf1}={\bf1},\qquad d_iP_{ij}=d_jP_{ji}\]
+is a reversible Markov kernel. Indeed $(Sd)_i=(Vb)_i/q_i=1$. There are positive constants $c',C'$ with
+\[\frac{c'}W{\bf1}_{|i-j|\le W}\le S_{ij}\le
+\frac{C'}W{\bf1}_{|i-j|\le W}.\tag{3}\]
+
+Let $B_t$ be symmetric Brownian motion with independent upper entries of rates $S_{ij}$ off the diagonal and $2S_{ii}$ on it. For $0\le t<1$ define
+\[Z_t=-M^{-1}-t\, S M,\qquad G_t=(B_t-Z_t)^{-1}.\]
+In this formula $M^{-1}$ means pointwise reciprocal, $SM$ means the matrix times the vector, and $Z_t$ is diagonal. We have
+\[Z_t= E Q^{-1}+(1-t) S M,\qquad \Im Z_t=(1-t) I.\]
+Thus the imaginary spectral parameter is \textbf{scalar}, despite the variations at the open ends. Use
+\[\eta_t=1-t,\qquad L_t=\min(W/\sqrt{\eta_t},N),\qquad n_t=L_t\eta_t.\]
+Fix $0<\delta<\min(2\epsilon,1)$ and stop at $T=1-N^{-1+\delta}$. Then $n_t\ge N^\delta$ on $[0,T]$ and $n_t\le W$. We will show that for each fixed regular energy, with very high probability,
+\[\max_i |(G_T)_{ii}|\le C_1.\tag{4}\]
+
+\subsection*{Why this suffices}
+
+Use $B_T\overset{\rm law}=\sqrt T Q^{-1/2}H Q^{-1/2}$. On this realization if $H u=E' u$ for a unit vector and $|E-E'|\le\eta_T$, then $v=Q^{1/2}u$ satisfies
+\[\|(B_T-Z_T)v\|\le C\eta_T.\]
+All regular energies are bounded by (2). The scalar imaginary part gives the exact Ward identity
+\[G_tG_t^*=(\Im G_t)/\eta_t.\]
+Applying the row Cauchy--Schwarz inequality to $G_T(B_T-Z_T)v$ gives $|u_i|\le C\sqrt{\eta_T}$ from (4). Take a deterministic $\eta_T$-net of the bounded set of regular energies, with centers in that set, of cardinality at most $C/\eta_T+2$. Fix one solution at each center. There is no need to couple the Brownian paths at different centers. Their terminal laws yield estimates on the original $H$, and a union bound suffices. Choosing $\delta<2\gamma$ proves (1) throughout this set.
+
+\subsection*{Structure of the proof}
+
+The next chapter gives the deterministic kernel estimates on an interval. We then set up the deterministic comparison chains and prove an estimate for propagating spatially localized errors. The key step for alternating cyclic chains is to project onto arrays having one or two zero weighted sums with a \textbf{localized} averaging kernel. On a dyadic time step the projected subspace is invariant under the linear propagation, and the discarded part is bounded by the Ward identity on shorter chains. This gives a discrete-time implementation of the regularization mechanism of ER \S{}\S{}6--8. A fixed hierarchy through length eight and a table of error powers suffice. The last chapter verifies the energy condition (2).
+
+\clearpage
+
+\section{Resolvent kernels of a reversible walk on the interval}\label{kernels}
+
+Work with (3) and $P,d,M$ as in Chapter 1. Constants may depend on the regularity bounds. Write
+\[F_l(x,y)=(1+|x-y|/l)^{-1}.\]
+In the proof the notation $\lesssim_{\log}$ permits a factor $C(1+\log N)^C$ with fixed constants. For $\sigma=\pm$ write $M_+=M$, $M_-=\bar M$ and put
+\[ U_{\sigma\tau}=S\operatorname{diag}(M_\sigma M_\tau),\qquad
+ R_{\sigma\tau}(t)=U_{\sigma\tau}(I-tU_{\sigma\tau})^{-1}.\]
+These are the linear kernels acting on an observable label. If the signs differ $U=P$. In that case write $R=R_{+-}=R_{-+}$. For any fixed $p>0$ we claim
+\[ R(t)_{xy}\lesssim_{\log}\frac1{n_t}F_{L_t}(x,y)^p,\qquad
+ |R_{\sigma\sigma}(t)_{xy}|\le \frac{C_p}W F_W(x,y)^p.\tag{5}\]
+For the first kernel we also claim
+\[\left|\frac{R(t)_{xy}}{d_y}-\frac{R(t)_{xz}}{d_z}\right|
+ \lesssim_{\log}\frac{W+|y-z|}{W^2}
+  \big(F_{L_t}(x,y)^p+F_{L_t}(x,z)^p\big).\tag{6}\]
+In particular no factor depending on $N/W$ is lost at the boundary. We give the estimates because the smooth periodic Fourier examples of ER do not apply here.
+
+\subsection*{Same signs}
+
+Use $\ell^2(d)$ with squared norm $\sum_x d_x|f(x)|^2$. The self-adjoint contraction $P$ has spectrum in $[-1+c,1]$. Indeed the form of $I+P$ is $\tfrac12\sum d_xP_{xy}|f(x)+f(y)|^2$. Partition the interval into blocks of lengths between $W/3$ and $W$ for large $W$ and use all pairs inside each block. The lower bound in (3) gives the assertion by expansion of the square.
+
+For like signs $U=P D$ with $D$ diagonal unitary and $|1-D_{xx}|\ge c>0$ since $\Im M_x=|M_x|^2\gtrsim1$. The inverse of $I-tP D$ is uniformly bounded in $\ell^2(d)$. Otherwise there are unit vectors $f$ with $tP D f-f\to0$ along a sequence, so $t\to1$ and $\|PDf\|\to1$. The spectral lower gap implies $\|(I-P)Df\|\to0$ by $(1-r)^2\le C(1-r^2)$ on the spectrum. Thus $Df-f\to0$, impossible. Conjugating by the weight $\exp(\pm c_0 x/W)$ changes the operator by $O(c_0)$ by the row and column sums and finite range. The weighted inverses are bounded for small $c_0$. Expand the kernel as $U+t U(I-tU)^{-1}U$. The weighted outer rows and columns after conjugation have Euclidean norm $O(W^{-1/2})$, so the entries decay as $C W^{-1} e^{-c_0|x-y|/W}$. This proves the second part of (5).
+
+\subsection*{Opposite signs and the one-dimensional oscillation estimate}
+
+For fixed $x$ write $g_y=R(t)_{xy}/d_y=R(t)_{yx}/d_x$ by reversibility. Then $g\ge0$ by the series, $\sum d_y g_y=1/\eta_t$, and
+\[\eta_t d_y g_y+t\sum_z d_yP_{yz}(g_y-g_z)=d_y S_{yx}.\tag{7}\]
+The right hand side has sum one. Also $\|g\|_\infty\le C/(W\eta_t)$ by the series and the step bound. For $t<1/2$ the series directly gives (5)--(6), using that the $k$th power of $P$ is supported within distance $kW$ and bounded by $C/W$ for $k\ge1$.
+
+Take $t\ge1/2$. For any real level $a$ sum (7) on $\{g>a\}$. The total nonnegative outward flux across this cut is at most one. In any contiguous interval $I$ of size between $W/3$ and $W$ take the level between the two middle order statistics for even size, or the median for odd size. The sum of differences from the upper half to the lower half, with zero ties ignored, is at least $\lfloor|I|/2\rfloor\sum_{I}|g-\mathrm{med}_I g|$. All conductances in the interval are at least $c/W$. Hence
+\[ \sum_{I}|g-\mathrm{med}_I g|\le C.\]
+Ties on the cutting level cause no issue by taking the two cuts just below and just above that level and adding their flux bounds. Adjacent blocks of comparable size sharing at least $cW$ sites thus have medians differing by $O(1/W)$. The interval of all points within $3W$ of any site, truncated at the ends, can be covered by a bounded chain of such intervals with overlaps of size $cW$. Its sum of absolute deviations from one of the medians is bounded. Since $g_y=S_{yx}+t\sum_z P_{yz}g_z$ and $\eta_t\|g\|_\infty\le C/W$, pointwise values in the central distance-$W$ part differ from that median by at most $C/W$. Chaining gives
+\[ |g_y-g_z|\le C(W+|y-z|)/W^2.\tag{8}\]
+Averaging from a maximum over a window of length comparable to $L_t$ gives
+\[\|g\|_\infty\le C/(L_t\eta_t)+C L_t/W^2\le C'/n_t.\]
+
+\subsection*{Tails}
+
+We include a cutoff argument converting these estimates to (5)--(6). For any real $\chi$ vanishing within distance $W$ of $x$, testing (7) with $\chi^2 g$ and using
+\[(g_i-g_j)(\chi_i^2g_i-\chi_j^2g_j)
+   =(\chi_i g_i-\chi_jg_j)^2-g_i g_j(\chi_i-\chi_j)^2\]
+gives
+\[\eta_t\sum d_i\chi_i^2g_i^2
+ \le C\sum_{i,j}d_iP_{ij} g_i^2(\chi_i-\chi_j)^2.\]
+If $L_t<N$, take a cutoff zero up to distance $r+W$ for $r\ge0$, one past $r+W+C_0L_t$, and linear in between. Then the squared mass in the latter tail is at most $C/C_0^2$ times that past $r$, by $W^2/L_t^2=\eta_t$. Iteration gives exponential decay of the tail in units of $L_t$. Since the total squared mass is polynomially bounded, all entries beyond $C_D L_t\log N$ are at most $N^{-D}$ for arbitrary fixed $D$ and sufficiently large $C_D$. In the range up to this distance both (5) and (6) follow from the absolute bounds and (8) at a polylogarithmic cost. For (6), if one index is near and one far the near weight suffices. If both are far use the small tail bound with $D$ larger than the fixed decay power plus four. When $L_t=N$ the weights are comparable to one everywhere.
+
+\clearpage
+
+\section{Chains, their deterministic terms and the exact equations}\label{chains}
+
+We give the algebra used below. In the terminology of \href{https://arxiv.org/pdf/2506.06441#page=35}{ER, \S{}\S{}5--8 and 11}, open chains correspond to the entrywise estimates and closed ones to the averaged estimates. We use unnormalized traces. For a label $x$ write $A_x=\operatorname{diag}(S_{xi})_{i=1}^N$, so $\sum_x d_x A_x=I$. Put $G_+=G_t$, $G_-=\bar G_t=G_t^*$, $Z_+=Z_t$ and $Z_-=\bar Z_t$. Fix a list of $k$ signs, and abbreviate the corresponding matrices by $G_1,\ldots,G_k$. An open chain is
+\[G_{[1,k]}=G_1 A_{x_1} G_2\cdots A_{x_{k-1}}G_k.\]
+A cyclic chain is $\operatorname{Tr}(G_{[1,k]} A_{x_k})$. Labels are arbitrary and may coincide. We also allow general diagonal observations in the algebraic identities. In the estimates only the special observations $A_x$ are used.
+
+\subsection*{Deterministic comparison chains}
+
+Write $\mathcal S[D]=\operatorname{diag}(S\,\operatorname{diagvec}D)$ for the map discarding off-diagonal entries and applying $S$ to the diagonal. Extend this map separately to each block of a block matrix. Use a $k$ by $k$ block array with diagonal blocks of size $N$ and let $\mathcal Z$ be block diagonal with entries $Z_i$. For a formal array $\mathcal A$ of diagonal observations set
+\[\mathcal M=(-\mathcal Z-\mathcal A-t\mathcal S[\mathcal M])^{-1}.\tag{9}\]
+Expand at $\mathcal A=0$ with constant term the block diagonal array of the site-diagonal $M_{\sigma_i}$ in Chapter 2. There is a unique expansion. At each higher degree the operator to be inverted on the $ij$ diagonal vector is $I-t\,\operatorname{diag}(M_{\sigma_i}M_{\sigma_j})S$, invertible by Chapter 2 or by the Neumann series for $t<1$. Take observations just on the first superdiagonal, $\mathcal A_{j,j+1}=A_{x_j}$. Then the $(1,k)$ block is the diagonal matrix $M_{[1,k]}$. It is multilinear in the observations. With no observations the length-one notation means $M_{\sigma_i}$. More generally a coefficient for a directed path of successive formal block insertions is the corresponding chain, as is seen by expanding the products in (9) degree by degree. We denote $\operatorname{Tr}(M_{[1,k]}A_{x_k})$ by $C_k$. The spatial labels and signs of $C_k$ are implicit.
+
+Here are four consequences, with their justifications.
+
+\par\textbf{1.} The cyclic term $C_k$ is invariant under simultaneous cyclic shifts of sign-observation pairs. For example differentiate the formal scalar potential
+\[\log\det(-\mathcal Z-\mathcal A-t\mathcal S[\mathcal M])
+       +\tfrac t2\operatorname{Tr}(\mathcal M\mathcal S[\mathcal M]).\]
+The differential in $\mathcal A$ is $-\operatorname{Tr}(\mathcal M\,d\mathcal A)$ by symmetry of $S$ for the trace pairing. Give the $k$ cyclic edges of the block array their own formal scalar variables. Extracting the coefficient of their product using any one last edge gives the assertion. For $k=1$ there is nothing to show.
+\par\textbf{2.} Inserting the identity between opposite signs reduces the chain to the difference of the chains obtained by dropping one or the other adjacent resolvent, divided by $2i\eta_t$ up to sign. This is the resolvent identity for the random chains. For (9) use covariance under scalar changes of block basis, which commute with $\mathcal S$. For the block unit $E_{j,j+1}$ tensored with the site identity, the derivative in direction $[E_{j,j+1},\mathcal Z+\mathcal A]$ is $[E_{j,j+1},\mathcal M]$. Here the derivative treats the full sum as the matrix input. This also follows by taking the commutator of (9) and using uniqueness of the linearized equation. The first commutator has $(j,j+1)$ block $Z_{j+1}-Z_j=\pm 2i\eta_t I$, and the other blocks are the two skipped-edge insertions $A_{x_{j+1}}$ at $(j,j+2)$ and $-A_{x_{j-1}}$ at $(j-1,j+1)$ when present. Taking the $(1,k)$ entry gives the same telescoping identity, with endpoint terms supplied by the commutator on the right. Cyclicity includes the closing edge. In particular summing one label in a cyclic chain with weights $d_x$ at an opposite-sign junction gives this shortening formula.
+\par\textbf{3.} The comparison with two resolvents and one special observation has
+\[ (M_{[i,i+1]}(A_x))_{qq}=(R_{\sigma_i\sigma_{i+1}}(t))_{xq}.\]
+This follows directly by inverting the linear operator just after (9), then transposing. Another useful consequence of (9), with diagonal products understood, is
+\[ M_{[1,k]}=M_{\sigma_1}A_{x_1}M_{[2,k]}
+   +t M_{\sigma_1}\sum_{j=2}^k \mathcal S[M_{[1,j]}]\,M_{[j,k]}.\tag{10}\]
+\par\textbf{4.} For $i<j$ put $I=[i,j]$ and let $O(q)$ be the complementary open chain on the list $1,\ldots,i,j,\ldots,k$ with observation $A_q$ joining $i$ to $j$ and all retained observations unchanged. Its length is $k+2-|I|$. Then
+\[\partial_t M_{[1,k]}=\sum_{i<j}\sum_q (M_I)_{qq}M_{O(q)}.\tag{11}\]
+Indeed $\dot{\mathcal Z}=-\mathcal S[\mathcal M|_{\mathcal A=0}]$ and the diagonal of the upper-triangular $\mathcal M$ is constant in time. Differentiating (9) thus gives exactly the variation of $\mathcal M$ for the frozen insertion $\mathcal S[\mathcal M-\mathcal M|_{\mathcal A=0}]$ in $\mathcal A$. Expanding this variation by the position of the insertion gives (11) since $\mathcal S[M_I]=\sum_q(M_I)_{qq} A_q$. This proof treats derivatives of all comparison terms, including the feedback in (9).
+
+Closing (11) gives $\partial_t C_k$ with each summand $\sum_q (M_I)_{qq} C_{O(q)}$, where the complementary chain is now closed with $A_{x_k}$. If $|I|=2$ this term is $R_{\sigma_i\sigma_j}^{(i)} C_k$ acting in the $i$th label. If $|O|=2$ it is the analogous closing-label term, by symmetry of $S$ in the trace pairing. For $k\ge3$ these are distinct terms. Thus the linear part of the cyclic equation for $k\ge3$ is the sum of $k$ operators $R^{(j)}$ with the two signs at each junction. All other terms have both lengths strictly smaller than $k$. We will bound $C_2$ directly.
+
+\subsection*{Stochastic equations}
+
+Set $Y_k=G_{[1,k]}-M_{[1,k]}$ and $X_k=\operatorname{Tr}(Y_k A_{x_k})$. The real Brownian covariance gives exactly
+\[dB\,D\,dB=(\mathcal S[D]+\mathcal T[D])\,dt,\qquad
+ \mathcal T[D]_{ij}=S_{ij}D_{ji}.\]
+The diagonal is included in $\mathcal T$. Thus the stochastic differential of an open chain has these terms, with the drift terms multiplied by $dt$.
+
+\par\textbullet\ A martingale, the negative sum of $G_{[1,i]}dB\,G_{[i,k]}$ over $1\le i\le k$.
+\par\textbullet\ The single-resolvent drift
+\[\sum_i G_{[1,i]}\mathcal S[G_i-M_{\sigma_i}]G_{[i,k]}.\]
+Indeed the derivative of $Z_i$ cancels the deterministic diagonal self-energy.
+\par\textbullet\ For every $i<j$ the ordinary split $\sum_q(G_I)_{qq}G_{O(q)}$.
+\par\textbullet\ For every $i\le j$ the real-symmetry term $G_{[1,i]}\mathcal T[G_{[i,j]}]G_{[j,k]}$.
+
+These formulas follow from the inverse differential and the Itô product rule. Trace with $A_{x_k}$ to close each chain. Subtract (11). In each ordinary split the difference has three products
+\[ M_I Y_O,\qquad Y_I M_O,\qquad Y_I Y_O,\tag{12}\]
+with the same $qq$ entry and summation as before. For open chains keep $M_I Y_O$ with $|I|=2$ as the linear term, giving the $k-1$ junctions. For cyclic ones also keep $Y_I M_O$ with $|O|=2$ as linear, giving all $k$ junctions. This last rule applies also at $k=2$ where both linearizations come from the one split. When $k=1$ the cyclic single-resolvent drift has linear part $R_{\sigma_1\sigma_1} X_1$ obtained by replacing the two outside resolvents with their length-two comparison chain around $A_{x_1}$. The remaining drift is $\sum_q X_1(q)(Y_2(A_{x_1}))_{qq}$. The open $k=1$ equation has no linear part.
+
+Thus for each type of error array the equation takes the form
+\[ dF_t=\sum_{j\in J}R^{(j)}(t) F_t\,dt+d\mathcal N_t+\mathcal B_t\,dt,\tag{13}\]
+where $J$ lists the indicated junctions, $\mathcal N$ is the martingale and $\mathcal B$ consists precisely of the remaining terms just listed. At time zero the errors vanish. The propagator in one label from $s$ to $t$ is
+\[P_{s,t}^{\sigma\tau}=(I-sU_{\sigma\tau})(I-tU_{\sigma\tau})^{-1}
+       =I+(t-s)R_{\sigma\tau}(t).\tag{14}\]
+Distinct labels commute, so the full propagator is their tensor product. This derivation does not assume that the diagonal $M$ is spatially constant.
+
+\clearpage
+
+\section{Propagation with weighted zero sums}\label{propagation}
+
+This is the step where the long wavelength part of the transition kernel matters. We work at any $0\le s\le t\le T$ and put
+\[a=L_t/L_s,\qquad b=n_s/n_t,\qquad 1\le a\le b,\qquad \eta_s/\eta_t=ab.\]
+Here $b$ is a scalar ratio, unrelated to the imaginary part in Chapter 1. To simplify estimates set $f_s(x,y)=F_{L_s}(x,y)^{12}$. For an open chain use the product $D_s$ of $f_s$ on successive links of $(u,x_1,\ldots,x_{k-1},v)$ with $u,v$ fixed. For cyclic chains take the product on the $k$ links of the label cycle $(x_1,\ldots,x_k,x_1)$. Thus at length two the cyclic weight includes the square of the link, and at length one it is 1. All lengths in this proof are bounded by a fixed constant.
+
+The basic rules at a single scale are
+\[\sum_z f_s(x,z) f_s(z,y)\le C L_s f_s(x,y),
+\qquad f_s(x,z) f_s(z,y)\le f_s(x,y).\tag{15}\]
+They follow by splitting at half the endpoint distance and by the triangle inequality. Shifts of size at most $C W$ in a link cost a constant. These rules also hold with fixed exponents greater than one in place of 12. We use the squared version when estimating quadratic variations.
+
+\subsection*{Tensor estimate}
+
+Suppose $|F|\le D_s$. In an open chain let the tensor product of (14) act on all $k-1$ internal labels. In a closed chain let it act on all $k$. For the open chain, or for a cycle with at least one like-sign junction, the output is bounded by
+\[ C(\log N)^C b^{k-1}D_t.\tag{16}\]
+For an alternating cycle use the additional hypothesis that the weighted sum over each of $r$ designated labels vanishes identically in the remaining labels. Take $r=1$ at $k=2$, $r=2$ at even $k\ge4$, with the designated pairs (the label and its immediate predecessor) disjoint, for example labels $2,4$. Then the bound is
+\[ C(\log N)^C \big(b^{k-1}+a b^{k-r}\big)D_t.\tag{17}\]
+
+To prove these estimates expand each opposite-sign kernel into its identity term and its smooth part $(t-s)R(t)$. An identity label is fixed. A like-sign kernel costs an absolutely summable convolution concentrated at scale $W$, by (5), and will be called fixed for counting purposes. To see this precisely one can first condition on each such displacement and charge its absolute kernel weight, summing at the end. For a smooth part (5) gives the bound
+\[ C(\log N)^C \frac b{L_s} F_{L_t}(x,y)^p,\]
+where $x$ is the output and $y$ is summed, and $p$ can be as large as needed. This uses $t-s\le\eta_s$. The product of smooth parts can be bounded by restricting all their displacements and all the like-sign displacements to $R_0 L_t$, with a dyadic value $R_0=1,2,4,\ldots$, and paying $C(\log N)^C R_0^{-p'}$ with arbitrarily large fixed $p'$. Indeed split according to the largest displacement in units of $L_t$ and retain a summable kernel at scale $W$ on the like-sign labels. Without spatial cancellation, the summations cost $C L_s$ per free label if a label or endpoint is fixed. If none is fixed there is an extra $O(R_0 a)$ for the first free label. The path weights are preserved in these counts, as detailed below. This proves (16) and the $b^{k-1}$ part of (17) for every term having a fixed label.
+
+For the all-smooth term of the alternating case subtract, at each designated label $i$, the kernel evaluated at its predecessor, in the following weighted form:
+\[ R(t)_{x_i y_i}\quad\mapsto\quad
+ R(t)_{x_i y_i}-d_{y_i}R(t)_{x_i y_{i-1}}/d_{y_{i-1}}.\]
+The sum is unchanged by the assumed zero sums and disjoint pairs. After multiplication by $t-s$, each replaced factor is bounded by
+\[\frac{C(\log N)^C}{L_s}
+ \min\left(a,1+\frac{|y_i-y_{i-1}|}{L_s}\right)
+ \big(F_{L_t}(x_i,y_i)^p+F_{L_t}(x_i,y_{i-1})^p\big).\tag{18}\]
+In fact $\eta_s L_s/W^2\le1/L_s$ gives the second bound in the minimum via (6). When $L_t<N$ we have $a=b$ and (5) supplies the first bound. When $L_t=N$ no distance exceeds $aL_s$. Thus each such factor saves $b$ subject to integrating the extra weight in (18).
+
+Here are details of the spatial counts including this last integration. In every summand of the product in (18), if the decay factor uses the predecessor, the designated input vertex need not be close to its output. Sum that vertex out first. With $u,v$ its two adjacent input labels, the new link after summation is bounded by
+\[C L_s f_s(u,v)\min( a,1+|u-v|/L_s).\]
+For the bound with $a$ use (15). For the other bound split into where the distance to $u$ is at most $2|u-v|+L_s$ and its complement. In the complement both distances are comparable, and summing their product with one power lost gives the assertion by integration of a power tail. This calculation also holds for $u=v$. Deleted vertices have disjoint incident links. Treat the output position of a deleted vertex as attached to its predecessor input for the displacement count. The output link from that predecessor has length at most $2R_0 L_t$, and its weight costs only a power of $R_0$. All remaining links now have both inputs within $R_0 L_t$ of their associated outputs, using the deleted vertex's output for the start of a merged link. Their input factors are $f_s$ with at most one extra factor $\min(a,1+|\cdot|/L_s)$ each. In particular the linked weights are individually bounded and summable at cost $C L_s$.
+
+Cut links whose output length exceeds $4R_0 L_t$. Each such input weight, even with the extra factor, is at most $C a^{-11}$ times its desired output weight. Every uncut output weight is at least $(1+4R_0)^{-12}$, absorbed into a fixed power of $R_0$. In each remaining component choose a root at a fixed vertex if possible and sum along a spanning tree, discarding excess bounded links. If there is no fixed vertex in that component, its root costs $O(R_0 L_t)$ instead of $O(L_s)$. Each cut creates at most one additional component, so the $a^{-11}$ factors pay for all extra roots except a possible initial one on a cycle with no fixed labels. These bounds justify the preceding counts also for the path and the cycle without designated labels. Sum the dyadic $R_0$ with $p'$ chosen larger than the total fixed loss. This proves (17).
+
+\subsection*{A dyadic projection lemma}
+
+Here is a useful formulation for (13) which avoids propagating a large constant mode from early times. Fix a final time $t$ and partition $[0,t]$ using the deterministic times $1-2^{-j}$ and $t$. Write $s,r$ for consecutive times. Let $\mathcal P_{s,r}$ be the full product of (14). Suppose a cyclic array $F$ of length $k$ satisfies, for these steps,
+\[|F_r-\mathcal P_{s,r}F_s|\lesssim_{\log} C_* n_r^{1-k-\theta}D_r,\qquad
+ |F_0|\lesssim_{\log} C_* n_0^{1-k-\theta}D_0.\tag{19}\]
+Here $0\le\theta\le1$. If alternating, suppose also that the weighted sum at each designated index at the step endpoints is bounded by
+\[C(\log N)^C C_* L_s n_s^{1-k-\theta}D_s^{\rm del},\tag{20}\]
+where $D_s^{\rm del}$ uses the cycle with that vertex deleted. At $k=2$ in the alternating case take $\theta=1$. Then
+\[|F_t|\lesssim_{\log} C_* n_t^{1-k-\theta}D_t.\tag{21}\]
+For an open chain the analogous result holds with the open weights, with no condition (20), for any $\theta\ge0$. The nonalternating and open cases follow by telescoping (19), applying (16) to each increment and using $b^{k-1}\le b^{k-1+\theta}$.
+
+In the alternating case define
+\[\Pi_{i,s}F(y)=
+\frac{{\bf1}_{|y_i-y_{i-1}|\le L_s}}{\sum_{|z-y_{i-1}|\le L_s} d_z}
+ \sum_z d_z F(y_1,\ldots,y_{i-1},z,y_{i+1},\ldots,y_k),\]
+where sums use only the finite interval. This is a projection bounded in the norm obtained by dividing by $D_s$, by (15) and the bounded shift of a link. The denominator is comparable to $L_s$. For the designated labels take the commuting product $Q_s=\prod_i(I-\Pi_{i,s})$. Its range is the \textbf{same} simultaneous zero-sum space for every scale. By (20) and boundedness of the other projections, $|(I-Q_s)F_s|\lesssim_{\log} C_* n_s^{1-k-\theta}D_s$. The propagator preserves the zero-sum space because $d^T P=d^T$, so $d^T P_{s,r}^{+-}$ is a multiple of $d^T$. Consequently
+\[ Q_r F_r-\mathcal P_{s,r}Q_s F_s=
+ Q_r(F_r-\mathcal P_{s,r}F_s)+Q_r\mathcal P_{s,r}(I-Q_s)F_s.\]
+Both terms have the bound in (19) by comparability on one step and the elementary bounded-scale kernel estimate, without cancellation. The left side has all the required zero sums. Telescope for $Q_tF_t$ and apply (17). For $k\ge4$, $a b^{k-2}\le b^{k-1}$. For $k=2$, $a b\le b^2=b^{k-1+\theta}$. The initial term is handled in the same way. There are $O(\log N)$ intervals. Adding $(I-Q_t)F_t$ using (20) gives (21).
+
+In applications of (20), the Ward shortening of Chapter 3 costs $\eta_s^{-1}=L_s/n_s$. Thus a bound of the form (21) at length $k-1$ with the same or a larger $\theta$ gives exactly (20). The proof never needs an absolute bound on the sum of an unprojected long-time increment propagated by $k$ singular factors.
+
+\clearpage
+
+\section{Comparison bounds and the eight-chain bootstrap}\label{sizes}
+
+In this and the next chapter $n,L,\eta,f,D$ without time subscripts refer to the current time. The symbols $D$ on open and closed chains mean their respective link products in Chapter 4. An endpoint argument written on a chain denotes a matrix entry. All sums are over the interval. The relation $\lesssim_{\log}$ includes only powers of $\log N$ and constants depending on the fixed parameters.
+
+\subsection*{Deterministic bound}
+
+We claim
+\[ |C_k|\lesssim_{\log} n^{1-k}D,\qquad
+ |M_{[1,k]}(u,v)|\lesssim_{\log}{\bf1}_{u=v}n^{1-k}D.\tag{22}\]
+For $k=1$ this follows from boundedness. For $k=2$ the open estimate follows from (5), since the two links at equal endpoints give $f(u,x_1)^2$ and $1/W\le1/n$. Use decay power at least 24. The closed estimate follows by taking the trace against $A_{x_2}$. At $t=0$ the open chain is the product of diagonal resolvents and $k-1$ observations of size at most $C/W$ each, and the cyclic estimate follows as well.
+
+For $k\ge3$ first prove (22) for $C_k$, assuming both bounds at smaller lengths. In its equation following (11) the non-linear-source terms after extracting the linear junctions have lengths $l,o<k$ with $l+o=k+2$. Their contribution from one time step of length at most $\eta_s$ is bounded by $C(\log N)^C n_s^{1-k}D_s$. Indeed the internal index $q$ joins two pieces of the cycle. The two products of link weights are precisely those of the two paths from $q$ back to $q$ through the respective lists of external labels. These lists partition the labels cyclically. Use (15) to restore one of the cut links by summing over $q$ with cost $C L_s$, and use the product inequality to restore the other. The size is therefore at most
+\[C(\log N)^C\,\eta_s L_s n_s^{2-l-o}=C(\log N)^C n_s^{1-k}.\]
+The bounded-scale propagator on the step preserves this estimate by the counting proof of (16), even for an alternating cycle because $a,b$ are then bounded. The resulting (19) with $\theta=0$ and Ward from smaller lengths give (21), proving the closed bound. For the open one use (10). Its first term has size at most $C W^{-1}$ times the shorter bound, with a link of length at most $W$. The remaining terms are the products of a closed bound of length $j$ with closing label $u$ and an open bound of length $k-j+1$ with both endpoints $u$. They yield $n^{1-k}$ and the missing link is restored by $f(x,u) f(u,y)\le f(x,y)$. This argument also covers $j=k$ using the just established $C_k$. This completes the induction.
+
+\subsection*{Stopping bounds}
+
+Take $K=8$ and fix a small exponent $\xi>0$, for instance $\xi=\delta/10^6$, with $\delta$ as in Chapter 1. The following table uses exact terminating decimals. Columns are indexed by $k=1,\ldots,8$.
+\[\begin{array}{c|rrrrrrrr}
+ k&1&2&3&4&5&6&7&8\\\hline
+ \alpha_k&0&0&0&0&.25&.354&.434&.5\\
+ \beta_k&0&0&.03&.30&.40&.47&.55&.82\\
+ p_k&1&2&3&5&6&6&6&7\\
+ q_k&5&8&8&8&8&8&8&8
+\end{array}\]
+Use the first hitting time of either boundary below, over all entries, signs, labels and lengths, or $T$ if no earlier hit:
+\[ |Y_k(u,v)|\le N^{p_k\xi} n^{1/2-k+\alpha_k}D,\qquad
+ |X_k|\le N^{q_k\xi} n^{-k+\beta_k}D.\tag{23}\]
+We will improve both bounds by a fixed positive power of $N$. This proves the result by continuity because the errors start at zero. For estimates through the stopping time define
+\[U_j=N^{p_j\xi} n^{\alpha_j},\qquad V_j=N^{q_j\xi}n^{\beta_j}.\]
+Thus the errors have sizes $n^{1/2-j}U_j$ and $n^{-j}V_j$ respectively, with the indicated link weights understood. For $j\le7$ the diagonal deterministic term dominates the permitted open error on equal indices, up to polylogarithms. For $j=8$ a factor $N^{7\xi}$ may be present there. The closed deterministic scale dominates the permitted closed errors at every length.
+
+\subsection*{Local square averages}
+
+For an open random chain of length $j$ with fixed observations and right endpoint $v$ put
+\[B_j(x,v)=\sum_z S_{xz}|G_{[1,j]}(z,v)|^2.\]
+Let $D(x,\ldots,v)$ run over the links from $x$ through the full observation list to $v$. The next bounds hold also with the other end averaged, by transpose and reversing the lists. We claim
+\[ B_j(x,v)^{1/2}\lesssim_{\log} n^{1/2-j} H_j D(x,\ldots,v),\tag{24}\]
+where the factors used are
+\[\begin{array}{c|rrrrrrrr}
+j&1&2&3&4&5&6&7&8\\\hline
+ H_j&1&1&1&N^{3.5\xi}&
+ (U_4U_6)^{1/2}&(U_5U_7)^{1/2}&(U_6U_8)^{1/2}& n^{1/2}U_4
+\end{array}.\]
+A crude version holds at every $j$ with $U_j$ instead of $H_j$. Indeed the off-diagonal bound follows directly from (22)--(23). The squared deterministic contribution at $z=v$ is multiplied by $S_{xv}\le C/W\le C/n$.
+
+For $j\le4$ the quantity $B_j$ is the diagonal entry of a chain of length $2j$ by inserting $A_x$ between the adjoint chain and the original one. Its weight is the square of the required path. At $j=4$ this costs the square root of $N^{7\xi}$ as indicated. For $5\le j\le7$, first expand just the initial observation $A_{x_1}$ on one of the two factors in $B_j$. The result in absolute value is at most
+\[\sum_z S_{x_1z}|G_{[2,j]}(z,v)|\,|(G_1^* A_x G_{[1,j]})(z,v)|.\]
+The two lengths are $j-1$ and $j+1$. Cauchy--Schwarz with the crude bounds just proved gives (24) since the first path starts at $x_1$ and the second starts with $x_1,x,x_1$. Finally split the length-eight chain into lengths four and four across observation $A_{x_4}$. The Hilbert--Schmidt bound gives
+\[ B_8(x,v)\le \operatorname{Tr}(A_x G_{[1,4]}A_{x_4}G_{[1,4]}^*)\,
+        \|A_{x_4}^{1/2} G_{[5,8]} e_v\|^2.\]
+The first factor is a cyclic chain of length eight with size $n^{-7}$ times the square of the first path. For the second use the crude length-four bound, with size $n^{-7}U_4^2$ times the square of the second path. Taking roots gives the last column of (24). In particular the exponent of $n$ in $H_j$ is strictly smaller than $\alpha_j$ at $5,6,7$ and the exponent of $N^\xi$ at $j=8$ is $5<7$.
+
+Two further conveniences will be used. First, an open random chain of length nine has the entry bound
+\[ |G_{[1,9]}(u,v)|\lesssim_{\log} n^{-8} U_4 U_5 D.\tag{25}\]
+Split at the fourth observation and apply Cauchy--Schwarz and the two crude bounds. Second, any interval of at most $W$ consecutive sites can be averaged uniformly with normalization $1/W$ instead of using $S_{xz}$ in (24), by choosing its midpoint as $x$ and using (3). For two free endpoints in two such blocks the squared chain averaged with normalization $W^{-2}$ has the same estimate as (24) squared, by one more average. This observation will treat both the covariance and the transpose drift.
+
+\clearpage
+
+\section{Closing the stochastic estimates}\label{bootstrap}
+
+We show that the stopping bounds (23) improve strictly. The details below use only the covariance and the deterministic estimates already given. Extend the list of local square-root factors by
+\[H_9=n^{1/2}U_4U_5.\]
+By (25) this convention gives the correct bound for length nine even without averaging. Also put $J_j=1$ for $j\le7$, $J_8=N^{7\xi}$ and $J_9=U_4U_5$. A diagonal entry of a random chain of length $j\le9$ is bounded by $C(\log N)^C n^{1-j}J_j$ times its path weight, by (22)--(25).
+
+\subsection*{Rules for contractions}
+
+In this chapter bounds on drifts include a factor $\eta$, and bounds on martingale coefficients use the square root of $\eta$ times the quadratic variation \textbf{rate}. Equivalently these are the sizes for one time interval of length comparable to $\eta$. We give the spatial justification for the counts as well as their powers.
+
+For a sum over one free index $z$ joining paths, the links incident to $z$ restore the cut links by (15) with a total factor $C L$ provided there is at least one such linked pair. Use the sum bound on one pair and the product bound on any others. This also works after squaring the weights for quadratic variation, prior to the square root. In all uses below the output has at least one label or endpoint, so at least one pair joining the free index to fixed coordinates is available. If a one-point loop from $z$ to itself is present its weight is just one.
+
+For a sum over $i,j$ with $S_{ij}$, split into consecutive blocks of lengths comparable to $W$ and at most $W$. There are $O(1)$ possible neighboring blocks for each first block. Within each block pair $S_{ij}\le C/W$, so counting costs $C W$ times a normalized average in $(i,j)$. In path factors replace $i,j$ by the first block center $z$ at a bounded cost. The sum over block centers, including the factor $W$, again costs $C L$, since the centers are separated by a constant times $W$ and $W\le L$. In products of three chains
+\[G_l(u,i)\,G_m(j,i)\,G_j'(j,v)\]
+where the prime denotes a third chain rather than differentiation, the normalized absolute average is bounded by the product of the three local square-root bounds (24). Indeed apply Cauchy--Schwarz to the middle factor, and the other two have separate variables. We use length letters $l,m,o$ below to avoid conflict with the free index. The same estimate for two chains with both indices shared is just Cauchy--Schwarz. In the estimates for martingales, shared entries of a real symmetric matrix give at most a constant times the sum of the squares with weights $S_{ij}$ by $|a+b|^2\le2|a|^2+2|b|^2$. The independence of different upper entries is used here.
+
+\subsection*{Open chains}
+
+Divide the following sizes by the common scale $n^{1/2-k}D$. These are the resulting upper bounds up to polylogarithms for each of the nonlinear terms and the noise of (13).
+
+\par\textbullet\ The martingale gives $H_lH_o$ for $l+o=k+1$ and $1\le l,o\le k$. To see this, sum $S_{ij}|G_l(u,i)|^2 |G_o(j,v)|^2$ and multiply by $\eta$. There is one factor $L$ as above, so after taking roots the power is $\sqrt n\,n^{1-l-o}=n^{1/2-k}$.
+\par\textbullet\ The real-symmetry drift gives $H_lH_mH_o$ for $l+m+o=k+2$, with positive lengths at most $k$. There is a single factor $\eta L=n$, and the three factors give $n^{3/2-l-m-o}$. The two free indices are the ends of the middle chain, with the two outer chains meeting them, just as in the block estimate above. This count includes coincident indices and $m=1$.
+\par\textbullet\ The single-resolvent drift gives $n^{-1/2}V_1 H_lH_o$, $l+o=k+1$. It has a diagonal factor $X_1(z)$ bounded by $n^{-1}V_1$. Apply Cauchy--Schwarz within one block to the two remaining chains and sum the block centers.
+\par\textbullet\ In ordinary splits $l+o=k+2$, $l,o\ge2$, with $l$ the inner length, the remaining terms $M_I Y_O$ with $l>2$ and $Y_I M_O$ with $o>2$ give respectively $U_o$ and $U_l$. In the latter case take $l<k$. For example $n\cdot n^{1-l} n^{1/2-o}=n^{1/2-k}$. The two-error product gives $n^{-1/2}U_l U_o$. The extra label in the outer path and the two repeated endpoints of the inner path agree at the free site $z$. They split the two links at the two junctions of the inner and outer lists. Thus (15) restores precisely the required open path.
+\par\textbullet\ For $Y_I M_O$ with $l=k$, $o=2$ the bound is $n^{-1/2} V_k$. Indeed the term is diagonal in the two fixed endpoints. At endpoint $u$ it is
+\[\sum_z R_{\sigma_1\sigma_k}(t)_{zu}(Y_k)_{zz}
+ =\left[\mathcal D (I-t S\mathcal D)^{-1} X_k\right]_u,
+ \qquad\mathcal D=\operatorname{diag}(M_{\sigma_1} M_{\sigma_k}).\]
+Here $X_k$ on the right varies in the closing label. We used $R^T=\mathcal D (I-t S\mathcal D)^{-1}S$. The inverse equals $I+tR$. By (5) it costs $C(\log N)^C/\eta$ including preservation of the two links to $u$, using a sufficiently large power of spatial decay in (5). This proves the estimate after multiplying by $\eta$. The linear terms $M_IY_O$ with $l=2$ have already been included in the propagator and do not occur here.
+
+\subsection*{Closed chains}
+
+Now divide by $n^{-k}D$.
+
+\par\textbullet\ The martingale gives $H_{k+1}$. Under cyclic trace the noise coefficient is an entry of a chain of length $k+1$ with all $k$ original labels. The sum of its squared modulus with weights $S_{ij}$ has one free block center, restoring the link across the cut, and $\sqrt n\, n^{1/2-(k+1)}=n^{-k}$.
+\par\textbullet\ The real-symmetry drift gives $H_l H_o$ for $l+o=k+2$ and $1\le l,o\le k+1$. This time two chains share both endpoints with weight $S_{ij}$. Their block average costs the two factors of (24), using (25) when a chain has length nine. The two paths are the cyclically complementary label lists joined at the same block center. If one length is one, the other chain alone restores the closing link.
+\par\textbullet\ The single-resolvent drift gives $V_1J_{k+1}$ at $k\ge2$, by counting $n\cdot n^{-1}V_1 n^{-k}J_{k+1}$. At $k=1$ the deterministic length-two term was included in the linear equation. The remaining bound is $n^{-1/2} V_1 U_2$.
+\par\textbullet\ Each ordinary product is a sum of two diagonal chains coupled by $S_{ij}$. In the products with one error, use the summation against $S$ on the error side to make a closed error of that length. The bound after removing the linear terms is $V_l$ or $V_o$ with error length strictly smaller than $k$. In the product with two errors, make a closed error on the inner side and keep the diagonal open error on the other. This gives $n^{-1/2} V_l U_o$, $2\le l,o\le k$, $l+o=k+2$. In detail the original size is $n\cdot n^{-l}V_l n^{1/2-o}U_o$. This uses the ordinary split, not the real transpose pairing whose two endpoints can be different.
+
+\subsection*{Power check}
+
+Every quantity in the open list is at most $N^{-\xi}U_k$ and every quantity in the closed list at most $N^{-\xi}V_k$, for the given tables and sufficiently large $N$. The finite check can be made as follows. Represent $n^aN^{p\xi}$ by $(a,p)$, with multiplication given by addition and with pairs compared to the target $(\alpha_k,p_k)$ or $(\beta_k,q_k)$. If the first entry is strictly smaller, the gap is at least $.001$, while the absolute difference in the second is below 40. Use $n\ge N^\delta$ and $\xi=\delta/10^6$. For equality in the first entry, the necessary strict slack in the second is at least one. For convenience, the first entries for the nine factors $H_j$ are
+\[0,\ 0,\ 0,\ 0,\ .177,\ .342,\ .427,\ .5,\ .75.\]
+The second entries are $0,0,0,3.5,5.5,6,6.5,5,11$. The checks with equal first power in the open noise or real drift at $k=8$ use $H_8$ together with one or two $H_1$'s. At $k=4$ they use at most one $H_4$. At $k<4$ the $H_j$ involved have second entry zero. In the shorter open linear-error terms take the smaller length as stipulated above. The closed noise and transpose drift at $k=1,2$ have zero second power. In the closed single-resolvent drift at $k=2$ the $q_1$ entry is smaller than $q_2$. The other equal-power terms are checked by the same table. The accompanying arithmetic script enumerates all the indices in these lists. These are estimates on exponents before multiplying by logarithmic factors.
+
+\subsection*{Uniformity of the bootstrap}
+
+On any dyadic step $[s,r]$ of Chapter 4, even a partial last step, the deterministic propagator from any intermediate time to $r$ has bounded norm up to polylogarithms with the indicated path weights. This follows from the proof of (16) since both length and time ratios are bounded. For the drift apply this bound inside Duhamel's formula. For the stochastic term at a fixed deterministic $r$ use the same estimate with absolute kernels inside the quadratic-variation norm by the triangle inequality in the Euclidean space of Brownian coefficients. All times of integration have comparable $L,n,\eta$ and $\int_s^r du/\eta_u\le\log 2$. Stop the integrands at the hit in (23). The real and imaginary martingale exponential inequalities therefore bound the stochastic convolution, except with probability $O(\exp(-c\log^2 N))$, by the indicated improved scale times polylogarithms. This bound holds for each deterministic endpoint and all the polynomially many entries, labels and signs by a union bound.
+
+Here is an explicit uniform-time justification. On each dyadic interval use stopping only on the source integrands, propagating the resulting convolution to all subsequent times in that interval. For every fixed endpoint it has the preceding tail estimate. For intermediate times the stopped source martingales without propagation have coefficients bounded in quadratic norm by a fixed power $N^C$ and the stopped drifts are polynomially bounded. This follows either from the estimates above or directly from $\|G\|\le N$, the fixed lengths, (5) and (22). Every target scale including all link weights is at least $N^{-C'}$ for fixed $C'$. Use a mesh $N^{-B}$ including the interval ends. The exponential martingale maximal inequality on each mesh interval and the drift bound make every source increment smaller than $N^{-C'-10}$ with very high probability, choosing $B$ sufficiently large. The propagated convolution solves the same linear equation with these stopped sources and generator of ordinary sup norm at most a fixed power by (5). On each mesh interval the already polynomially bounded mesh values and the incremental integral equation, or Gronwall on that interval, give the same negligible interpolation error after increasing $B$. The weights vary by bounded factors there. This proves the estimates simultaneously up to the stopping time without using a random terminal time in a stochastic integrand.
+
+Thus the increments in (19) have the improved scales from (23), times $N^{-\xi}$ and polylogarithms, uniformly for all steps before the hit. For the open chains use $\theta=1/2-\alpha_k$ in (21). For the cyclic ones use $\theta=1-\beta_k$, increasing $k$ from one through eight. Ward shortening (20) uses the \textbf{already improved} preceding cyclic bound, since $\beta_{k-1}\le\beta_k$ and $q_{k-1}\le q_k$. For alternating length two the required value is precisely $\theta=1$. As there are just eight lengths the extra polylogarithms remain fixed powers. The result contradicts a hit anywhere by strict improvement and continuity. In particular $Y_1$ is $O(N^\xi n^{-1/2})$ on the diagonal with very high probability. This proves (4) under (2).
+
+\clearpage
+
+\section{Verification of the bulk and typical-energy conditions}\label{energies}
+
+This completes the proof of the proposed theorem from Chapter 1. Write $z=E+iy$ with $|E|\le C_*$, $0<y\le1$. Use $m$ temporarily for a positive imaginary-part solution of
+\[-1/m_i=z+(Vm)_i,\qquad b_i=\Im m_i>0.\tag{26}\]
+Such a solution exists by Brouwer's theorem applied to the coordinatewise negative reciprocal map on the product of the closed upper half-disks of radius $1/y$. The image has positive imaginary parts.
+
+\subsection*{A priori uniform bounds}
+
+The matrix $F=\operatorname{diag}(|m|) V\operatorname{diag}(|m|)$ is real symmetric and nonnegative. Applied to the positive vector $b/|m|$ it gives that vector minus $y|m|$ by (26). Hence $\|F\|<1$ by a weighted maximum norm bound and symmetry. Testing the quadratic form on the vector $|m|$ restricted to a contiguous block of at most $W$ sites gives
+\[\sum_{i\text{ in block}}|m_i|^2\le2W.\]
+In particular $\|V|m|\|_\infty\le C$, hence $|m_i|\ge c$ by (26). For $|i-j|\le W$ the symmetric difference of the two row supports has size at most $2|i-j|$. Cauchy--Schwarz in the block bound gives
+\[ |m_i^{-1}-m_j^{-1}|\le C\sqrt{|i-j|/W}.\]
+This implies $\max|m_i|\le C$ as well. Indeed take a site where the inverse magnitude is minimal, say $a$. There is a one-sided segment of length at least $W/3$ for large $W$. On that segment the square magnitudes dominate $c/(a^2+l/W)$ at displacement $l$. Summing, including $l=0$, and comparing with the integral gives $2\ge c\log(1+1/(3a^2))$ up to a fixed adjustment for rounding.
+
+Whenever some $b_i$ tends to zero along a sequence, all the $b_j$ within any fixed multiple of $W$ of that site tend uniformly to zero. Indeed $b_i=|m_i|^2(y+(Vb)_i)$ forces $y$ and the local average of $b$ to tend to zero. The preceding modulus and the upper bound on $|m|$ give a uniform modulus of $m$ on length scale $W$. This turns the small local average into small supremum on the block of radius $W/2$ by the interval volume bound. Iterating the argument a fixed number of times gives the assertion. The same proof works at either end.
+
+\subsection*{Sublinear bandwidth}
+
+Let $|E|\le2-\kappa$ with fixed $0<\kappa<1$. For $N/W$ sufficiently large depending on $\kappa$, $W$ large, and all $0<y\le1$, the numbers $b_i$ are uniformly bounded below. Otherwise, take the sequence just described. Around its chosen site one can fit a contiguous interval of length $K W$ together with a $W$ margin on either side, within distance $(K+4)W$ of the site, provided $N/W\ge K+3$. We choose $K$ a sufficiently large fixed integer. Throughout this larger region the imaginary parts tend to zero, the real parts have modulus bounded below and, by the modulus of continuity on adjacent sites, have one sign. Put $r_i=|\Re m_i|$. Taking real parts in (26) gives, uniformly on the central interval,
+\[|E|=1/r_i+(Vr)_i+o(1).\]
+The sign of the right side before taking absolute values is determined by the common sign of the real components. Averaging over the central interval, the $V r$ average is at least the $r$ average minus $C/K$, since all but the two end strips have column mass at least one in this average. Thus $|E|\ge2-C/K-o(1)$, impossible for large fixed $K$. Compactness at fixed $N,W,E$ as $y\downarrow0$ yields (2) with uniform constants. This also works for $W\le c_\kappa N$ with sufficiently small fixed $c_\kappa$.
+
+For sublinear bandwidth, to control the fraction outside compact bulk intervals we give a moment argument. More generally for any fixed $\rho>0$ one can choose $\kappa>0$ and $c_*>0$ so that for $W\le c_* N$ at most $\rho N$ eigenvalues are outside $[-2+\kappa,2-\kappa]$ with very high probability. For fixed integer $k$ the normalized expected trace of $H^{2k}$ is at most
+\[\mathrm{Cat}_k(1+1/(2W))^k+O_k(W^{-1}),\qquad
+\mathrm{Cat}_k=\frac1{k+1}\binom{2k}{k}.\]
+Indeed group closed walks by the order of discovery of their vertices and their edge pattern. Each edge must occur at least twice. With $v$ distinct vertices there are at most $N(2W+1)^{v-1}$ placements and the Gaussian moment cost is $O_k(W^{-k})$. Thus $v\le k$ contributes the error. Equality $v=k+1$ means a tree with each edge used twice. First visits and returns give the Catalan enumeration, and all the edges are off-diagonal with pair moment $1/(2W)$. The normalized trace differs from its expectation by $o(1)$ with very high probability for each fixed $k$. To see this split into blocks of size $W$. Every nonzero block is diagonal or adjacent, and a fixed bilinear form on two unit vectors in a given block has variance $O(1/W)$. Gaussian tails and quarter-nets of size at most $9^W$ prove an operator norm bound $C$ with exceptional probability $C N e^{-c W}$, and integrating the same tail bounds all fixed moments. Replace $x^{2k}$ outside $[-C,C]$ by its constant endpoint value. The normalized trace of this Lipschitz function is $O_k(1/\sqrt{NW})$-Lipschitz in the independent standard normals, by Hoffman--Wielandt and the matrix normalization. Gaussian concentration and the negligible expected tail prove the assertion. Choose $k$ so $\mathrm{Cat}_k/4^k<\rho/4$, then $\kappa$ small, and use the even-moment bound. Decrease $c_*$ so the previous paragraph applies. This proves both conclusions for $W\le c_*N$.
+
+\subsection*{Comparable bandwidth}
+
+Assume $W\ge c_* N$. For any small fixed $\theta>0$, a solution at $0<y\le1$ with $N^{-1}\sum b_i\ge\theta$ satisfies $\min b_i\ge c_\theta>0$ uniformly by the propagation of smallness above. Such solutions at sufficiently small $y$ give solutions at the same real $E$ with at least half this lower bound. We justify uniformity of this continuation.
+
+For a positive solution with this lower bound, the linearized inverse needed is $I-\operatorname{diag}(m^2)V$. It has uniformly bounded inverse in maximum norm. In Euclidean norm this follows by conjugation with $\operatorname{diag}(|m|)$ from the uniform bound for $I-D F$ with $D=\operatorname{diag}(m^2/|m|^2)$. Indeed $F$ is a symmetric contraction, $1-D_{ii}$ is uniformly separated from zero and the spectrum of $F$ is bounded away from $-1$. For this last assertion perform the ground state change using $v=b/|m|$. Then
+\[\langle f,(I+F)f\rangle=
+ \tfrac12\sum_{ij} F_{ij}v_iv_j |f_i/v_i+f_j/v_j|^2+
+ \sum_i (1-(Fv)_i/v_i)|f_i|^2.\]
+The last sum is nonnegative and the first controls the squared norm using complete blocks as in Chapter 2. The same nearly invariant vector argument as there proves the Euclidean bound for $I-D F$. To pass to the maximum norm solve $x=y_0+\operatorname{diag}(m^2)Vx$. The second term has maximum norm at most $C\|x\|_2/\sqrt W\le C'\|y_0\|_\infty$ by $W\ge c_* N$. The equation (26) in the form $m+(z+Vm)^{-1}=0$ now admits continuation to $y=0$ for small enough fixed initial $y$. Indeed the Lipschitz bound on its derivative in a fixed small sup ball is uniform by the bounds on $m$ and the row sums. Freeze the inverse derivative at the initial solution and iterate the corresponding Newton map. On a fixed smaller ball its Lipschitz constant is below $1/2$ and its displacement of the center is $O(y)$. Choose the ball to preserve half the imaginary lower bound.
+
+Fix this small $y>0$. For completeness, at fixed height the diagonal resolvent of the original matrix is close to (26) with very high probability for each energy in a bounded deterministic finite set. Write $G=(H-z)^{-1}$, $g_i=G_{ii}$. Schur complementation gives
+\[ -1/g_i=z+(Vg)_i+o(1)\]
+uniformly in the sites. Conditional on the minor, the removed row is an independent Gaussian vector with variance $1/(2W)$ on its allowed sites except the diagonal. Its quadratic form in the minor resolvent differs from its conditional trace by $o(1)$ with very high probability. In detail diagonalize the real and imaginary parts of the restricted minor resolvent separately. Each real centered quadratic form is a sum of independent centered squares times weights of size $O_y(1/W)$ with sum of squares $O_y(1/W)$. The Gaussian exponential formula at threshold $W^{-1/4}$ gives tails at most $C_y e^{-c_y\sqrt W}$. The diagonal entry itself is negligible. The minor traces differ from the full weighted diagonal sum by $O_y(1/W)$ by the rank-one resolvent identity and $\sum_j |G_{ij}|^2=\Im g_i/y$. This proves the display.
+
+To justify stability at fixed height, $\max |g_i|,\max|m_i|\le1/y$ and the imaginary parts are bounded below in terms of $y$ on the high probability norm event. Divide the absolute difference equation by $\sqrt{b_i\Im g_i}$. The row contraction factor in this norm is at most
+\[ |g_i m_i|\sqrt{(V b)_i(V\Im g)_i}/\sqrt{b_i\Im g_i}\]
+by Cauchy--Schwarz. The two imaginary-part equations make it at most $1-c_y$ for large $N$, since the denominators in the corresponding ratios include the additive $y$. This proves the claimed closeness.
+
+Take a deterministic mesh of spacing at most $y$ on $[-C_*,C_*]$, with $C_*$ chosen to contain the spectrum with very high probability by the block norm estimate. Call an energy bad if it fails the real condition (2) with the uniform constants obtained by the continuation argument. At each bad energy the mean imaginary part of the deterministic solution at height $y$ is below $\theta$. The resolvent comparison can be applied directly at \textbf{one deterministic bad point in each mesh interval meeting the bad set}, chosen before sampling $H$. At that point the empirical mean imaginary part is at most $2\theta$ with very high probability. Every eigenvalue in the interval contributes at least $1/(2Ny)$ to this mean. Thus at most $4\theta Ny$ eigenvalues are in that interval. With a uniform mesh of at most $2C_*/y+2$ intervals the total bad fraction is bounded by $C\theta$. Take $\theta$ sufficiently small in terms of $\rho$ before choosing $y$. The regular-energy estimate of Chapter 1 applies to all other eigenvectors. This proves the typical conclusion for the remaining bandwidths.
+
+\clearpage
+
+\section{The lower end of the localization regime}\label{small_width}
+
+We use the original variance convention of \href{https://arxiv.org/pdf/2206.06439#page=1}{Chen--Smart \S{}1.1} in this chapter. For $(\log N)^2\le W\le N^{1/2-\epsilon}$ use the proposed triangular-block localization proof in the previous review, reproduced in the next chapter. The following fills the small-width range with a simpler scalar rescaling. It bears no relation to the deterministic Dyson change of variables used in Chapters 1--7.
+
+\textbf{Claim.} For $1\le W\le(\log N)^2$ and any fixed $A,D>0$, except on an event of probability at most $N^{-D}$ for large $N$, every normalized eigenvector obeys
+\[ |u(x)u(y)|\le N^{-A}\quad\text{for } |x-y|\ge C_{A,D}(\log N)^{25}.\]
+
+Use the Schur pivots and conditioning in Sections 1 and 5 of the triangular-block note, writing $n=N$ there. Put $L=\log N$. With any prescribed polynomial confidence all block norms are at most $C\sqrt L$, by the same Gaussian net argument and a union bound. Thus a deterministic energy window $|E|\le C'\sqrt L$ suffices. Work at each fixed energy in that window. For a full pivot $D_j$ the diagonal spectral averaging estimate conditional on all preceding blocks and the coupling into $j$ gives
+\[\Pr(\|D_j^{-1}\|>L^5\mid\text{past})\le C W^{3/2}L^{-5}=O(L^{-2}).\]
+This uses independent diagonal randomness in $A_j$. By iterated conditioning, the chance that any specified $k$ pivots are bad is bounded by $(C/L^2)^k$. Thus in any interval of $m$ eligible indices the probability of more than half being bad is at most $2^m(C/L^2)^{m/2}$. Call an index good if its inverse meets the bound and the two needed block norms are at most $C\sqrt L$. No direction estimates are needed.
+
+On each such fiber use $B\mapsto(1\pm\delta)B$ with $\delta=L^{-11}$. The full triangular Jacobian exponent is $W(W+1)/2$. For clarity this deformation needs no condition on the coordinates of $v$. In polar coordinates of the \textbf{entire triangular block} the direction constraints depend only on its angular part. One may condition on this angular part as well as the pivots. Conditional independence of the radial variables follows directly from the product densities given the pivots. The product of the two Jacobians including radial powers is bounded below by $\exp(-C W^2\delta^2)$. The $B$ term in the density costs $O(W\delta^2\|B\|_F^2)$. In the notation of the next chapter
+\[ \|Q\|_F\le \sqrt W\,\|B\|^2\|D_j^{-1}\|\le C L^7,\qquad
+ \|A_{j+1}\|_F\le C L^{3/2}.\]
+The perturbed diagonal blocks are $A_{j+1}+(\pm2\delta+\delta^2)Q$. The cost of the \textbf{product} of density ratios is bounded in its negative log by
+\[C W\delta^2(\|B\|_F^2+\|Q\|_F^2+\|A_{j+1}\|_F\|Q\|_F)\le C'.\]
+These Jacobian and density bounds apply also for $W=1$. Given the directions of the blocks, the directions of the Green columns are determined by the pivots and right variables independently of the radial coordinates by the recursion.
+
+It follows exactly as in Sections 2 and 5 of the next chapter that the moment estimate there holds with the exponential factor replaced by $\exp(-c m L^{-22})$. The conditional probability that too few indices are good is controlled by Markov from the preceding unconditional estimate and the block norm event. For $m\ge C_{A,D}L^{23}$ the exponential factor is smaller than any prescribed inverse power by taking the constant large. Multiplying by $W\le L^2$ gives the stated site scale. The enlarged energy grid costs only an additional factor of order $\sqrt L$ in the polynomial union bounds. Taking a maximum site where $|u(x)|\ge1/\sqrt N$ and increasing the prescribed power gives arbitrary polynomial smallness of the mass outside this polylogarithmic scale. The same conclusion on the scale $C W^2(\log N)^2$ in the remaining subcritical range follows from the next chapter.
+
+\clearpage
+
+\section{A triangular change of variables for the hard band}\label{hard_band}
+
+Private proof draft for the localization direction of \href{https://arxiv.org/pdf/2206.06439#page=1}{Chen--Smart \S{}1.1}. This is a proposed extension of \href{https://arxiv.org/pdf/2508.05802}{Drogin's scalar fluctuation argument}, whose \S{}1 discussion explicitly lists triangular off-diagonal blocks as outside the stated theorem. The proof below is new work to be audited, not a claim that the published block hypothesis includes the triangular case.
+
+\textbf{Claim.} Let $H$ be the real symmetric $n$ by $n$ Gaussian matrix with independent upper entries of variances $1/W$ for $0<|i-j|\le W$, $2/W$ on the diagonal and zero elsewhere. Suppose $(\log n)^2\le W\le n^{1/2-\epsilon}$ with fixed $\epsilon>0$. For every fixed $A,D>0$, except on an event of probability at most $n^{-D}$ for all large $n$, every normalized eigenvector has
+\[|\psi(x)\psi(y)|\le n^{-A}\quad\text{if}\quad |x-y|\ge C_{A,D} W^2(\log n)^2.\]
+Thus each is concentrated up to arbitrary polynomial accuracy about a maximum site, with sublinear radius in the stated regime. This does not prove the opposite delocalization direction or an optimal exponential profile.
+
+\subsection*{1. Conditioning}
+
+Use consecutive blocks of size $W$, with a possibly shorter last block. Write $A_j$ for diagonal blocks and $B_j$ for blocks in position $(j,j+1)$. The square $B_j$ have precisely the lower triangular entries random, including the diagonal. Fix real $E$ in a bounded interval. We use the usual left Schur pivots
+\[D_1=A_1-E,\qquad D_{j+1}=A_{j+1}-E-B_j^T D_j^{-1} B_j.\]
+All inverses used at a fixed energy exist almost surely by continuous diagonal randomness.
+
+For a target block $b$ and unit coordinate vector $w$ there, the block column of $G=(H-E)^{-1}$ satisfies
+\[G_{j,b}w=-D_j^{-1}B_j G_{j+1,b}w\quad(j<b).\]
+The terminal vector $G_{b,b}w$ is determined by $D_b$ and the blocks to the right of that cut including $B_b$. Condition on these right variables and all pivots up to $b$. The remaining $B_j$, $j<b$, are conditionally independent with densities on their allowed entries proportional to
+\[F_j(B)=\exp\left(-\tfrac W2\|B\|_F^2-\tfrac W4\|D_{j+1}+E+B^TD_j^{-1}B\|_F^2\right).\]
+This is the triangular substitution in the $A$ variables with unit Jacobian.
+
+Also condition on each normalized direction $v_j$ of $G_{j+1,b}w$, $j<b$, and on the direction of $G_{1,b}w$. Use actual signed unit vectors. They exist almost surely, since square triangular blocks are nonsingular and the last rectangular block has full column rank. Given the rightward direction and pivots, the next direction fixes the ray of $B_jv_j$. Conditional independence survives, by disintegrating successively from right to left: each kernel for the new direction and the remaining block coordinates depends on earlier revealed data only via the input direction. Denote the final conditioning by $\mathcal F$. For square blocks used below the linear map $B\mapsto Bv_j$ is onto whenever the first entry of $v_j$ is nonzero. Polar coordinates in this image give the conditional measure on the ray fiber, with density proportional to $\|Bv_j\|^{W-1} F_j(B)$ against linear fiber volume. The polar constant is independent of $B$. We only perturb indices with $j+1<b$ and both blocks full size.
+
+\subsection*{2. A deformation of controlled cost}
+
+Fix one such index, abbreviating $B=B_j$, $v=v_j$, $D=D_{j+1}$, $Q=B^T D_j^{-1}B$. Define a lower triangular matrix $R$ with positive diagonal by
+\[R^TR=I+D^2.\]
+This is Cholesky factorization in reverse coordinate order. It is determined by $\mathcal F$. Put $p_i=\sum_{a\le i}v_a^2$, where subscripts on $v$ in this calculation denote coordinates. Form the lower triangular matrices
+\[Y_{ia}=(Rv)_i v_a/p_i\quad(a\le i),\qquad C=R^{-1}Y.\]
+Then $Cv=v$ and
+\[\|C\|_F^2+\|DC\|_F^2=\|Y\|_F^2=\sum_i (Rv)_i^2/p_i.\]
+The case $v_1=0$ has probability zero by the argument below.
+
+Call an index good if $\|B\|,\|A_{j+1}\|,\|Dv\|\le K$, $|v_1|\ge n^{-K'}$, $p_k\ge c_0$ for $k=\lfloor W/8\rfloor$, and $\|R_{1:k,1:k}\|\le K$. Here the constants will be fixed below. For $i\le k$, $\sum_{a\le i}(Rv)_a^2\le K^2 p_i$ by triangularity. Partial summation thus bounds the first $k$ terms by
+\[K^2\left(1+\sum_{i<k}(p_{i+1}-p_i)/p_{i+1}\right)\le K^2(1+\log(1/p_1)).\]
+The rest is bounded by $(1+K^2)/c_0$. In particular on the good event
+\[\|C\|_F+\|QC\|_F+\|BC\|_F\le C_1\sqrt{\log n},\]
+since $Q=A_{j+1}-E-D$. The crucial point is that the deformation matrix $C$ is fixed on the conditional fiber even though goodness itself may depend on $B$.
+
+Set $\delta=c_1/\sqrt{W\log n}$ for a small fixed constant, and $T_\pm B=B(I\pm\delta C)$. The transformations preserve the triangular support and scale $Bv$ by $1\pm\delta$. On a fiber containing a good point they are invertible for large $n$. The full triangular-space determinants are $\prod_i(1\pm\delta C_{ii})^{W-i+1}$ by considering each row. The normal quotient transverse to the ray fiber has dimension $W-1$ and is scaled by $1\pm\delta$. Thus restriction divides the Jacobian by $(1\pm\delta)^{W-1}$, which cancels the radial density factor. The product of the two remaining determinants is bounded below by $\exp(-2W\delta^2\|C\|_F^2)$.
+
+For the density estimate let $A=A_{j+1}$, $L=C^TQ+QC$, $J=C^TQC$. The two new $A$ blocks are $A\pm\delta L+\delta^2 J$. We have $\|L\|_F\le 2\|QC\|_F$ and both $\|J\|_F$ and its trace norm are at most $\|C\|_F\|QC\|_F$. The sum of the two squared Frobenius norms minus twice the old one is
+\[2\delta^2\|L\|_F^2+4\delta^2\operatorname{tr}(AJ)+2\delta^4\|J\|_F^2.\]
+Use $|\operatorname{tr}(AJ)|\le\|A\|\|J\|_1$ with trace norm. For the $B$ term the corresponding difference is $2\delta^2\|BC\|_F^2$. Multiplication by $W$ still gives a constant upper bound. Therefore the product of the two pullback-density ratios is bounded below by a fixed positive constant at every good point.
+
+For $\alpha_j=\log\|D_j^{-1}B_jv_j\|$ this implies
+\[\sup_a\Pr(|\alpha_j-a|\le\delta/4\mid\mathcal F)\le1-c\,\Pr(j\text{ good}\mid\mathcal F).\]
+Indeed, on the good portion of the interval one of the two ratios is bounded below; partition according to the sign, and use injectivity and the fact that both shifts $\log(1\pm\delta)$ have magnitude greater than $\delta/2$. This argument needs no exact symmetry of the logarithmic shifts.
+
+\subsection*{3. Why the leading triangular factor is bounded}
+
+All constants here may depend on the bounded energy interval. With failure probability $O(n^{-M})$ for any preassigned $M$, all diagonal and off-diagonal blocks have bounded norm, by Gaussian tails and the net argument. The same argument applies to triangular blocks because each fixed bilinear form has variance at most $1/W$. Since $W\ge(\log n)^2$, an exponential-in-$W$ exception suffices for any polynomial union bound.
+
+For each small fixed $\eta>0$ one can choose $\tau>0$ so every full pivot $D_j$ has at most $\eta W$ eigenvalues in $[-\tau,\tau]$ except with exponentially small probability. Condition on its independent shift and use \href{https://arxiv.org/pdf/2206.06439}{Chen--Smart Lemma 2.1} for the expected GOE count, then Gaussian concentration for the trace of a Lipschitz cutoff supported on $[-2\tau,2\tau]$. Its Lipschitz constant in Frobenius norm is at most $\sqrt W/\tau$. The exceptional bound is uniform in the shift. The analogous assertion holds for Schur pivots taken from the right.
+
+Let $S$ be the near-zero spectral space of $D_j$. We need a uniform lower bound on the projection of each unit vector of $S$ onto the last three quarters of the coordinates. To obtain it first use the preceding count with a \textbf{separate fixed threshold} $\tau_0$ and fraction $1/32$ at the preceding pivot. The independent shift in $D_j$ is a bounded matrix plus a matrix of rank at most $W/32$. Project away this rank term on the output.
+
+We use this elementary rectangular Gaussian observation repeatedly. If an input subspace has dimension at most $\alpha W$ and an output projection has rank at least $\beta W$, with fixed $\alpha<\beta$, then a rectangular matrix of independent $N(0,1/W)$ entries plus a bounded deterministic matrix is bounded below between these spaces by a positive constant except with probability $e^{-cW}$. Indeed the small-ball probability at a fixed unit input, after projection, is at most $(C_\beta t)^{\beta W}$ for a ball of radius $2t$, by the maximal Gaussian density and volume. Use a $t/K$-net of cardinality at most $(3K/t)^{\alpha W}$ on the input and restrict to the event that the bounded part plus Gaussian has norm at most $K$. Take $t$ small after $K$. The same proof works when the full output is Gaussian and each unit input has covariance bounded below by $c I/W$, with an exponential upper norm bound.
+
+Take $l=\lfloor W/4\rfloor$. For the map from the first $l$ coordinates to the remaining coordinates of $D_j$, project orthogonally off the range of the rank term restricted to these remaining coordinates. The GOE cross block is independent of the shift and has independent entries. Thus this projected map is bounded below on the first $l$ coordinates by some $\gamma>0$. On all inputs the projected full pivot has bounded norm, say $K_0$. For unit $u\in S$ it follows that
+\[\gamma\|u_{1:l}\|\le\tau+K_0\|u_{l+1:W}\|.\]
+Choose $\tau<\gamma/4$ also small enough to guarantee $\dim S\le W/64$. This proves $\|u_{l+1:W}\|\ge c$ uniformly.
+
+Now $B_j$ is independent of $D_j$. On $S$ the map $u\mapsto (B_j^Tu)_{k+1:l}$ has independent Gaussian coordinates of variance at least $c^2/W$ for each fixed unit input, since all rows beyond $l$ are available. The observation above bounds its least singular value below uniformly. Taking the adjoint, for every head $x\in\mathbb R^k$ there is a tail correction supported on coordinates $k+1,\ldots,l$ producing a vector $z$ with head $x$, $\|z\|\le C\|x\|$ and $B_jz\perp S$. Thus
+\[\|D_{j+1}z\|\le (\|A_{j+1}\|+|E|+\|B_j\|^2/\tau)\|z\|.\]
+Since the head of $Rz$ is exactly $R_{1:k,1:k}x$, the required leading factor bound follows. At $j=1$ the earlier rank term is zero.
+
+\subsection*{4. Neither the head nor the first coordinate disappears}
+
+At $j+1<b$, eliminate left and right sections about the $(j+1)$st block. The vector $v_j$ is the direction of
+\[X=(A_{j+1}+T)^{-1}b_0,\]
+where $T$ and the unit source $b_0$ are independent of $A_{j+1}$. In detail the two self-energies in $T$ use the left and right cut inverses, and the right source is the normalized off-block coupling times the right cut Green column. Full column rank of the couplings and invertibility of the cut pivots give a nonzero source. Conditioning on all variables outside $A_{j+1}$ makes both data fixed. The two pivot counts with sufficiently small fixed thresholds give $T=T_0+T_1$ with $T_0$ bounded and $\operatorname{rank} T_1\le W/512$, outside exponentially small exceptions. If the rightmost block is short, a cut pivot on a short block can be handled as follows. If its size is below $W/1024$, discard the entire term as low rank. Otherwise GOE rescaling by a factor bounded in terms of 1024 gives the same count argument at a smaller threshold. Use fractions $1/1024$ of $W$ for the two ranks.
+
+Write $v_j=(x,y)$ in head of dimension $k$ and remaining tail. Let $A=A_{j+1}$, $M=A+T_0$, and $S_0$ be the span of the image of $T_1$ and $b_0$. Then $M(x,y)\in S_0$. First reveal the tail diagonal block $M_{tt}$. Except with exponentially small probability it has at most $W/512$ eigenvalues of modulus below a fixed $\tau_1>0$ by the same count estimate. Let $V$ be the sum of that spectral space and the image of the tail projection of $S_0$ under the truncated inverse of $M_{tt}$ (inverse set to zero on the small spectral space). Thus $\dim V\le W/256+1$. The tail equation implies
+\[\operatorname{dist}(y,V)\le \|M_{th}\|\|x\|/\tau_1.\]
+The independent cross block $M_{ht}$ from tail to head, projected off the head projection of $S_0$, is bounded below on $V$ by the rectangular observation. The head equation gives the norm of this projected image of $y$ at most $\|M_{hh}\|\|x\|$. Combining the two estimates with the bounded norms forces $\|y\|\le C\|x\|$, proving $p_k\ge c_0$.
+
+For the first entry a polynomial lower bound suffices. At each fixed energy all cut inverses needed in $T$, the full inverse defining $X$, and the inverse $L$ of its principal minor after deleting the first coordinate have polynomial norm except with probability $O(n^{-M})$. This follows by scalar diagonal spectral averaging, conditionally on the shifts, with density bounded by $C\sqrt W$. Thus $\|T\|,\|X\|$ are polynomially bounded too. In the first-row Schur formula for $X_1$ the denominator is polynomially bounded in absolute value. The numerator is
+\[b_{0,1}-(T_{1,*}+g)^T h,\qquad h=L b_{0,2:W},\]
+where $T_{1,*}$ denotes the off-diagonal row as a column and $g$ is an independent Gaussian row of variance $1/W$. If $\|h\|\ge n^{-C}$, the conditional Gaussian density gives a lower bound in absolute value $n^{-C'}$ with the prescribed polynomial confidence, by choosing $C'$ large enough. Otherwise choose $C$ larger than the exponents bounding the matrix norms. The minor applied to $h$ gives a tiny $b_{0,2:W}$, so $|b_{0,1}|\ge1/2$ and the row term is tiny on the norm event. These estimates justify $|(v_j)_1|\ge n^{-K'}$ for a suitable $K'$. All exceptional estimates here are unconditional after integrating the indicated conditioning. We have not conditioned the Gaussian row on the norm event in the density estimate.
+
+\subsection*{5. From the fiber estimate to localization}
+
+Take any $a<b$ at a large block distance and fix the column $G_{a,b}w$. With arbitrary polynomial confidence every condition for goodness other than $\|D_{j+1}v_j\|\le K$ holds simultaneously in $a\le j\le b-2$. For this last condition use Drogin's adjacent-index observation. If the norm exceeds $K$ and $\|A_{j+1}\|,\|B_j\|$ are bounded by $K_1$, then $\|Qv_j\|\ge K-K_1-|E|$, so $\|D_j^{-1}B_jv_j\|\ge(K-K_1-|E|)/K_1$. Hence
+\[\|D_jv_{j-1}\|\le K_1^2/(K-K_1-|E|)<K\]
+for sufficiently large $K$. Consequently at least a fixed fraction of the indices in the interval are good. By conditional expectation, the sum of their conditional good probabilities is at least a fixed fraction of $b-a$ with the same arbitrary polynomial confidence (apply Markov to the conditional probability of the exceptional event).
+
+Here are details to avoid any need for a uniform exponential tail in the number of blocks. Fix $q=1/8$. For a random variable $\alpha$ and $Z=\exp(q\alpha)$, let $m=E Z$. If $\alpha$ has concentration at most $1-cp$ on every interval of radius $\delta/4$, then with probability at least $cp$ one has $|Z-m|\ge c' q\delta m$, by centering at $(\log m)/q$. Therefore
+\[(E Z)^2\le e^{-c''p\delta^2} E Z^2.\]
+Apply this conditionally and multiply over the independent factors. Include the unperturbed terminal and last factors by ordinary Cauchy--Schwarz. For $Y=\|G_{a,b}w\|$, averaging and one further Cauchy--Schwarz give
+\[E Y^q\le (E Y^{2q})^{1/2}
+\left(Cn^{-M}+\exp[-c(b-a)/(W\log n)]\right)^{1/2}.\]
+The moment $E Y^{2q}$ is polynomially bounded by the diagonal Wegner estimate. In particular the conditional moments used here exist almost surely, by positivity, the product identity and conditional independence. All constants including $c$ may depend on $M$. Take $M$ large first, then the block separation large enough compared with $W(\log n)^2$. The moment is smaller than any prescribed inverse polynomial, uniformly at a fixed bounded energy. This applies also when one endpoint block is short, as the last coupling was never perturbed.
+
+Finally the required spectral averaging inputs have elementary forms. For a finite real symmetric matrix with independent diagonal variables of densities bounded by $L$, condition on everything except those variables. Single-site spectral averaging yields $E N_I\le nL|I|$ for the number of eigenvalues in an interval. By interlacing after deleting site $i$, $N_I-1\le N_I^{(i)}$. Multiply by the $i$th diagonal element of the spectral projection, sum, average first in the deleted variable and apply the first bound on the minor. This gives $E[N_I(N_I-1)]\le n^2 L^2 |I|^2$. These are the usual \href{https://arxiv.org/abs/0804.3202}{Wegner and Minami estimates}. The inverse moment follows by integrating the first bound for an interval of radius $1/t$. Here $L=O(\sqrt W)$. A bounded energy window contains the spectrum with exponentially high probability in $W$ by the block norm bounds. Cover it with overlapping intervals of length $2n^{-B}$ to exclude gaps below $n^{-B}$ with probability loss $O(n^2 W n^{-B})$. Choose $B>D+6$.
+
+Take a deterministic energy grid of spacing $n^{-B-A-4}$ in a slightly larger window. The moment estimate, Markov's inequality and a polynomial union bound give $|G_{xy}(E)|\le1$ simultaneously at all grid energies and all sufficiently separated sites with the required probability. The constants can be chosen in order: first the gap and grid powers, then the moment confidence $M$, finally the spatial constant. At a grid point nearest an eigenvalue, multiply the spectral expansion by the distance to the pole. The contribution of all other eigenvalues is at most $2n^B n^{-B-A-4}$ by Cauchy--Schwarz and the gap event. The desired eigenvector product estimate follows. All energies and choices of coordinate source in the probability estimates were deterministic before applying the union bound.
+
+\textbf{Scope and review.} This argument uses Gaussian independence and the hard cutoff at exactly $W$, so the adjacent block has the lower triangular support used above. The earlier separate review did not treat the upper-bandwidth direction. See Chapters 1 through 7 of this booklet for the new argument. The proposed localization extension requires independent expert review, especially the conditional disintegration and uniform estimates in Sections 3--4. No numerical simulation serves as proof.
+
+\end{document}

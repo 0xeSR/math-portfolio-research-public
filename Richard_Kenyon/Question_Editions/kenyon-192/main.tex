@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Partial pairing probabilities for planar groves},
+pdfsubject={Kenyon research questions, no. 192}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Partial pairing probabilities for planar groves}\\[0.4em]
+\large Kenyon research questions, no. 192}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In the ensemble of groves pairing $2n$ boundary nodes we give an exact response-matrix algorithm for the marginal of $k$ prescribed endpoints. The procedure uses $6^{2n/3}n^{O(k+1)}$ field operations and allows arbitrary intervening unmarked nodes.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Compute marginal probabilities for pairings in groves~\cite{QuestionSource}.
+
+The response Pfaffian is formed in commuting variables. Only after taking its coefficients do we send the ordered monomials to differential operators. The identity $DX-XD=1$ removes possible internal chords on an unmarked arc. Grouping three successive symbols reduces eight coordinates to six. The double-dimer case supplies the common inversion.
+
+\section{The marked-node problem}
+Number $2n$ nodes in cyclic order. A specified collection of disjoint pairs is to occur in the random planar pairing, with all other connections arbitrary. The number of specified endpoints is $k$. We may return zero at once if prescribed pairs cross. In the double-dimer problem use the alternating colors and superposition of \cite[Section~2]{KW}. In the grove problem restrict to spanning forests in which each component meets the boundary in exactly two of the given nodes, weighted by products of conductances as in \cite[Section~3]{KW}. In both cases assume a nonzero normalizing partition function. The question concerns the finite probabilities in Sections~2.3 and~3 of that paper. No scaling limit is taken.
+
+\begin{theorem}\label{thm:pair}
+Given the signed boundary measurement matrix for double dimers, all marginals on a specified set of $k$ nodes can be computed in $n^{O(k+1)}$ field operations. Given the electrical response matrix for groves, the corresponding probabilities can be computed in $6^{2n/3}n^{O(k+1)}$ field operations. The bounds concern exact arithmetic in characteristic zero.
+\end{theorem}
+We first identify two multilinear polynomials. Both will be reduced to the same list of chord types, without listing the possible completions of the desired pairs.
+
+\section{The two boundary polynomials}
+\subsection{Double dimers}
+Use the convention
+\[
+ M_{ij}=(-1)^{(|i-j|-1)/2}X_{ij}
+ \quad (i\ {\rm odd},\,j\ {\rm even})
+\]
+of \cite[Section~2.1]{KW}, with the two index lists in increasing order. Let $p_\pi$ denote the probability of a planar pairing $\pi$. We claim
+\begin{equation}\label{eq:double}
+ \frac{\det[M_{ij}(z_i-z_j)]}{\det M}
+     =\sum_{\pi}p_\pi
+                  \prod_{i\ {\rm odd}}(z_i-z_{\pi(i)}).
+\end{equation}
+Every planar chord joins opposite parities. To verify \eqref{eq:double} it suffices to use the confining-subset identities of that paper. We give the argument to specify the signs.
+
+A product of differences associated with an arbitrary pairing is a linear combination of the analogous planar products. For four cyclically ordered indices the identity is
+\[
+ (z_a-z_c)(z_b-z_d)=(z_a-z_b)(z_c-z_d)+(z_a-z_d)(z_b-z_c).
+\]
+Orienting a difference in reverse multiplies it by $-1$. Resolve a crossing in a small disk in a drawing with finitely many transverse crossings. The two reconnections have fewer crossings. They can be redrawn by straight chords with no increase, since every alternating endpoint pair has to cross. This proves the span assertion and applies also to the determinant expansion.
+
+For a Dyck set $T$ of $n$ indices, meaning the up steps of a Dyck word, extract the coefficient of $\prod_{i\in T}z_i$. In an odd-first planar product this is $(-1)^{|\{i\in T:i\ {\rm even}\}|}$ if $T$ contains one endpoint of each chord, and zero otherwise. These tests distinguish all elements of the span. Indeed orient each planar chord instead from smaller to larger endpoint. The lexicographically leading monomial uses the set of smaller endpoints. This is a Dyck set, and uniquely determines the pairing by a stack. Thus one can eliminate in descending lexicographic order using only these coefficients.
+
+For the determinant coefficient the same sign multiplies the determinant with entries zeroed unless exactly one endpoint belongs to $T$. Put $S=(T\cap{\rm odd})\cup(T^c\cap{\rm even})$. It is the confining subset associated with $T$ in \cite[Section~1]{KW}. The surviving entries are exactly the pairs both in $S$ or both in $S^c$. Dividing by $\det M$ gives $D_S/D_\varnothing$. The identity of \cite[Section~2.1]{KW} is exactly the required coefficient equality after the common sign is restored. This proves \eqref{eq:double}.
+
+\subsection{Grove pairings}
+Write $L$ for the response matrix with the off-diagonal sign of \cite[Section~3]{KW} and give every node a pair of commuting indeterminates $(d_i,x_i)$. Write $[i,j]=d_i x_j-x_i d_j$. In the Pfaffian below the entries form a skew matrix. Let $g_\pi$ denote the weight of the pairing groves of type $\pi$ divided by the weight of the singleton boundary partition. Then
+\begin{equation}\label{eq:grove}
+          \operatorname{Pf}\!\big[L_{ij}[i,j]\big]
+               =\sum_\pi g_\pi \prod_{(i,j)\in\pi,\ i<j}[i,j].
+\end{equation}
+Here the brackets are oriented from earlier to later endpoints, independently of parity.
+
+Indeed select the $d$ variables on a set $T$ of size $n$ and the $x$ variables on its complement. Move $T$ to the front, preserving both relative orders. The coefficient in the Pfaffian is the sign of this shuffle times $(-1)^{n(n-1)/2}\det L_{T,T^c}$, by the off-diagonal block Pfaffian formula. Apply the response minor identity recalled in \cite[Section~3]{KW}. Only planar pairings joining $T$ to $T^c$ contribute. For each, the shuffle sign times the displayed sign times the connection permutation sign is the product of the signs from reversing any chords that start in $T^c$. To see this, compute the exterior-algebra sign of the ordered pairs: in increasing-endpoint orientation the sign is $+1$ for every noncrossing pairing. Moving the starting endpoints to the front takes $n(n-1)/2$ transpositions and the ending endpoints are then sorted by the connection permutation. This proves the coefficient identity. Ratios of sums of $g_\pi$ give the desired probabilities.
+
+\section{The external chord data}
+Cut the boundary at any fixed gap, making a list of intervals called blocks. Use one singleton for each marked endpoint and maximal runs of unmarked nodes for the others. There are at most $2k+1$ blocks. A chord with both ends in one block is internal. If it encloses any nodes, they lie in that block and are paired among themselves. Thus removal of all internal chords can be performed by deleting adjacent pairs, and it leaves a planar matching on the external endpoints in their original order.
+
+A type records the number $l_b$ of internal chords in each block $b$, and the external matching on the remaining ordered endpoints. In a block of size $m_b$ there remain $s_b=m_b-2l_b$ endpoints. All chords closing from earlier blocks occur there before any chords opening to later ones, since the opposite order would force a crossing. Consequently the opening counts $o_b$ determine the type given the $s_b$. To reconstruct, close $s_b-o_b$ chords by taking the most recently opened ones from the stack, then push $o_b$ copies of the current block. Discard instructions that would underflow the stack or leave it nonempty. This proves both uniqueness and a polynomial bound on the number of types at fixed $k$. The type specifies every marked-to-marked chord. A singleton cannot lose an endpoint to internal deletion.
+
+\section{Substitution for double dimers}
+Give block $b$ two variables $y_b,t_b$. Set $z_i=y_b+t_b$ at odd sites and $z_i=y_b$ at even sites of this block. An internal chord contributes $t_b$. The other endpoints in the block retain their original alternating parities starting with the parity of its first site, because the removed internal pieces have even size. Therefore every pairing of a given type contributes the same polynomial, which can be formed by multiplying its explicit linear factors.
+
+The part of least total degree in the $t$ variables of the polynomial of one type is, up to a known sign,
+\[
+                  \prod_b t_b^{l_b}
+                  \prod_{a<b}(y_a-y_b)^{m_{ab}},
+\]
+where $m_{ab}$ is the number of chords from $a$ to $b$. The sign is negative once for each chord whose earlier endpoint is even. At this degree the $t$ exponents identify the internal counts. In descending lexicographic order on the $y$ variables the leading exponent vector is $(o_b)_b$ with coefficient of absolute value one. Hence, at the least remaining total $t$ degree, choose any appearing $t$ monomial and its largest $y$ monomial. Recover its type by the stack rule. Divide the observed coefficient by the known leading sign, record this type mass, and subtract its full polynomial. Repeat. If some masses are zero their types can be omitted, since leading terms for different types never coincide under this order.
+
+The substituted determinant can be computed by interpolation on a grid in at most $4k+2$ variables with degree at most $n$ per variable. A division-free determinant calculation over the polynomial ring also works. At fixed block count both this calculation and the elimination are polynomial in $n$.
+
+\section{Ordered products for groves}
+In \eqref{eq:grove} a direct identification of all variables in a block would annihilate its internal chords. Instead apply a linear map to the site-multilinear space after expansion. In increasing site order replace a monomial's letter $d_i$ by $D_b$ and $x_i$ by $X_b$ in block $b$. Different blocks commute. Within one block use the operators on polynomials in one variable given by differentiation $D$ and multiplication by the variable $X$. Thus
+\[
+                            DX-XD=1 .
+\]
+The original Pfaffian is formed with commuting variables. The ordered substitution is a linear map applied to its expansion, and is not a ring homomorphism.
+
+An adjacent internal chord becomes $DX-XD$ and disappears with coefficient one, even between two arbitrary fixed words. Starting with innermost chords deletes every internal chord. The result depends only on the ordered external matching. Write the operator in normal form with $X_b$ before $D_b$, using $DX=XD+1$. These monomials are independent, as is seen by applying the operators to formal exponentials in the underlying variables with independent parameters. Each commutator correction lowers the degree by two in that block. Thus the highest total degree part for a type is the commuting product of its external brackets.
+
+In a monomial of this highest part the total degree in block $b$ is $s_b$, determining $l_b$. The lexicographically highest vector of $D_b$ exponents within these block degrees is $(o_b)_b$ with coefficient one. This gives the same reconstruction as before, taking greatest total degree first. Subtract the entire normal form of each identified type. Its computation is polynomial in $n$ at fixed $k$: split a nonempty external pairing at the chord of its first endpoint. If the two blocks of that chord are $a,b$, and the already evaluated inside and subsequent expressions are $U,V$, the result is
+\[
+                  (D_a U X_b-X_a U D_b)V.
+\]
+Normal products use $D^jX^i=\sum_h\binom jh i(i-1)\cdots(i-h+1) X^{i-h}D^{j-h}$ over $0\le h\le\min(i,j)$. The number of normal monomials with degrees bounded by $2n$ is polynomial at fixed block count.
+
+\subsection{A bound on the initial operator evaluation}
+It remains to obtain this initial normal form efficiently from the Pfaffian. In each block group consecutive sites into disjoint triples, leaving at most two sites. For a triple the eight words of length three, considered as operators, satisfy
+\[
+  DDX-2DXD+XDD=0,\qquad DXX-2XDX+XXD=0 .
+\]
+Keep the surrounding letters in their original positions. The two relations follow by taking a further commutator with $DX-XD=1$. Thus a linear combination of the eight words can be evaluated from six scalar data: the pure coefficients, the sums in each of the two mixed triples of words, and the differences of the outer coefficients within those triples. For example if $a,b,c$ are the coefficients of $DDX,DXD,XDD$, its image is
+\[
+                  (a+b+c)DXD+(a-c)D .
+\]
+The corresponding formula for $DXX,XDX,XXD$ uses $XDX$ and $X$.
+
+The four data ignoring order are obtained by setting the three spinors equal and interpolating a binary cubic using four evaluations, including the two coordinate vectors. Write $e_D=(1,0)$ and $e_X=(0,1)$. For the first difference use the coefficient of $t$ in the evaluation on
+\[
+           (e_D-t e_X,\ e_D,\ e_D+t e_X).
+\]
+For the second difference use $(e_X+t e_D,\ e_X,\ e_X-t e_D)$. Each constant term is already among the four symmetric evaluations.
+
+To perform these differences on many triples using only six choices per triple, use the \emph{same} indeterminate $t$ in every perturbed evaluation. To request differences on $b$ triples, take the alternating sum replacing any subcollection by the corresponding unperturbed evaluation. Each difference of local evaluation functionals is divisible by $t$, so the coefficient of $t^b$ is exactly the tensor product of the desired first differences. The alternating sums for all choices can be performed by successive six-by-six linear transformations in the separate triple slots, or the required local transforms with coefficient extraction after the constant subtractions. This costs a polynomial times the total table size, without an additional exponential factor. A Pfaffian with linear spinors in $t$ has degree at most $2n$ and is evaluated by ordinary polynomial interpolation.
+
+Consequently the number of scalar Pfaffian evaluations is at most a polynomial times $6^{2n/3}$ times a factor depending only on the number of blocks. Each of the resulting tensor coordinates gives a product of specified short operator words which can be put in normal form in polynomial time at fixed block count. This proves Theorem~\ref{thm:pair}. The bound is exponential for groves. Further improvement would be useful.
+
+\section*{Verification scope}
+The accompanying \texttt{ArcWords} Lean module checks the bracket resolution, the internal cancellation with arbitrary factors on either side, the two triple relations, and coefficient arithmetic. The combinatorial inversion and the algorithms are proved in the text. The reference implementation \texttt{chord\_tests.py} uses a polynomial determinant calculation for double dimers. For the small grove tests it expands the response minors directly instead of applying the accelerated triple algorithm. It compares the recovered type distribution with enumeration of pairing groves on wheels and double-dimer superpositions in square grids. In total 513 four-endpoint tests include crossing requests, used as zero checks.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ArcWords.exchange}, \texttt{ArcWords.tripleCoordinates}, \texttt{ArcWords.reconstruction} and \texttt{ArcWords.sixSmaller} check the operator identities, coefficient recovery and numerical comparison. The Pfaffian expansion and complexity bound are given in the text.\par}
+
+The accompanying \texttt{Kenyon192.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KW} R.~W.~Kenyon and D.~B.~Wilson, \emph{Double-dimer pairings and skew Young diagrams}, Electron.\ J.\ Combin.\ \textbf{18} (2011), P130, \href{https://arxiv.org/abs/1007.2006v2}{arXiv:1007.2006v2}, Sections~1--3.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1007.2006v2\#page=21}{Double-dimer pairings and skew Young diagrams, End of \S{}3, immediately before the references}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

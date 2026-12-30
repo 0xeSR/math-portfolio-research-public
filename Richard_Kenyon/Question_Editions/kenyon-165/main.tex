@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Counting Enharmonic Solutions by a Compact Volume},
+pdfsubject={Kenyon research questions, no. 165}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Counting Enharmonic Solutions\\by a Compact Volume}\\[0.4em]
+\large Kenyon research questions, no. 165}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For distinct rational boundary data, the conductance preimage of the unit energy cube $[1,2]^m$ lies in an explicit compact box. Integrating logarithmic volume there and rounding gives a terminating procedure for the number of compatible orientations.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can volume preservation of the logarithmic energy map be used to compute the number of enharmonic solutions?~\cite{QuestionSource}
+
+Decomposing a descending current into boundary paths bounds every conductance from above, while the maximum principle gives the lower bound. This supplies the missing finite integration domain for the logarithmic Jacobian argument.
+
+\section{Notation and questions}
+We consider the questions of Abrams and Kenyon \cite[Section~7]{AK}, with the question numbering of the cited version. Let a finite connected graph have $m$ edges, $p$ interior vertices and at least two boundary vertices. Each edge is on a simple path between distinct boundary vertices. Suppose first that the prescribed boundary values $u$ are distinct. For positive real edge energies $E_e$ the equations are
+\[
+             \sum_{w\sim v}\frac{E_{vw}}{h_v-h_w}=0
+                  \qquad(v\text{ interior}),\qquad h|_{\partial}=u .
+\]
+All edge drops are required to be nonzero. We count parallel edges separately. Orient the edges arbitrarily and denote the interior rows of the signed incidence matrix by $B$. Column signs are chosen to give the drop from the positive to the negative endpoint. The edge-drop vector $\delta$ has the form $\delta_0+B^T h_{\rm int}$, where $\delta_0$ is the boundary contribution. The matrix $B$ has row rank $p$ by connectedness. Write $d=m-p$ and choose the rows of a $d$ by $m$ matrix $D$ as a basis of $\ker B$. Put $b=D\delta_0$.
+
+\section{Counting by a compact volume}
+Let the distinct boundary values be real rationals with range $U$ and smallest positive separation $g$. Let $R$ be the conductance preimage of $[1,2]^m$ under the energy map of \cite{AK}. For an edge in this preimage write $c$ for its conductance and $d_0$ for its positive voltage drop in descending orientation. The current $c d_0$ lies on an acyclic flow between boundary vertices. Decompose it into descending boundary paths. Each path drops by at least $g$, while total power is at most $2m$. Thus every edge current is at most $2m/g$. It follows that
+\[
+              1/U^2\le c \le (c d_0)^2\le 4m^2/g^2 .
+\]
+The logarithmic Jacobian has absolute determinant one by \cite[Section~3]{AK}. Each compatible orientation supplies exactly one sheet over the cube. Thus their number is
+\[
+                   (\log 2)^{-m}\int_R \prod_e dc_e/c_e.
+\]
+This is a terminating algorithm. Solve the linear harmonic equations to express the drops as rational functions of conductances. Subdivide the explicit enclosing box and bound the integral on each small box using extrema of the density and inside or outside tests for the cleared inequalities. Mixed boxes can be bounded between zero and the full box upper bound. Real quantifier elimination suffices for exact tests on rational boxes. The boundary is semialgebraic of measure zero, so the normalized enclosures eventually contain only one integer. The argument makes no polynomial-time claim.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ShortConsequences.conductanceBounds} and \texttt{ShortConsequences.logVolume} check the bounds and normalization arithmetic. The orientation and Jacobian theorems are cited from Abrams and Kenyon. The flow and integration arguments are in the text.\par}
+
+The accompanying \texttt{Kenyon165.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AK} A.~Abrams and R.~Kenyon, \emph{Fixed-energy harmonic functions}, \href{https://arxiv.org/abs/1505.05785v3}{arXiv:1505.05785v3}. See also \href{https://arxiv.org/abs/1505.05785v1}{version 1}, Section~7.
+\bibitem{QuestionSource} Aaron Abrams, Richard Kenyon, \href{https://arxiv.org/pdf/1505.05785v3\#page=20}{Fixed-energy harmonic functions, \S{}7, item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

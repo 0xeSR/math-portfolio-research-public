@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amsfonts}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A 72-round fixed-edge contraction bound\\for parallel periodic Ruppert refinement}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We sharpen the 81-round constant in Spielman--Teng--\"Ung\"or's original fixed-edge analysis of periodic Ruppert refinement to 72. The original two-disk area argument can exclude a central disk from the surviving final empty circle. We also treat the literal 2002 formulation when the larger final radius is that of a good triangle.
+\end{abstract}
+\section{Source and geometry}
+The 2002 preprint \cite[Section 4.1.4, Algorithm 3 and Lemma 10]{short} gives the number 81 and names it in the discussion. The author's longer draft dated July 10, 2003 \cite[Section 4.1.4, Lemmas 4--5, pp.19--21]{long} supplies the proof and its earlier-bucket invariant. Set $\beta=\sqrt2$. In a fixed edge class $[a,\beta a)$, candidates are circumcenters of bad triangles whose shortest length belongs to that class. A triangle is bad if its radius exceeds $\beta$ times the shortest side. Each round inserts a maximal independent subset, with conflict meaning mutual center containment. The established earlier-bucket invariant excludes bad triangles with shortest length below $a$.
+
+\begin{theorem}
+For any edge $pq$ in a fixed class $[a,\beta a)$ whose two initial incident circles have radii at most $R>0$, after 72 rounds either that edge has disappeared, both incident triangles are good, or the larger incident radius is at most $3R/4$. All legal maximal-independent selections are allowed.
+\end{theorem}
+
+The empty circles through a surviving edge have centers on the dual Voronoi edge, the segment between the centers of the two initial incident circles. This follows from the standard duality of a bounded periodic Voronoi tessellation and the Delaunay triangulation. The prior earlier-bucket invariant applies also to an empty triple in a cocircular face: the minimum chord between circular boundary sites is adjacent in their cyclic order, and any triangulation has a bad triangle at least as short as that chord if its radius violates the threshold. Thus such a candidate center is independent of tie triangulation.
+
+Suppose a final bad triangle $pqz$ has radius $r$ and center $o$. Before every round there is a candidate circle through $p,q$ with radius at least $r$. If $z$ already exists, use the same final circle, which was empty at the earlier stage. Its shortest edge length is at most $d=\|p-q\|<\beta a$ and the earlier-bucket invariant makes it eligible. Otherwise $z$ is a later inserted center with distances to all earlier sites exceeding $\beta a>d$. Then $pq$ is the final shortest side and $r>\beta d$. The earlier dual segment contains the final center; convexity of distance to $p$ gives an endpoint circle with radius at least $r$. Its triangle through $p,q$ is bad and eligible.
+
+By maximality, each round selects this circle or a conflicting circle centered at $w$. If $c$ is the earlier candidate, emptiness of its circle and a site touching the conflicting circle imply $r_c\le2r_w$. Hence in either case $r_w\ge r/2$, and also $r_w>\beta a$ by the source bucket threshold. The selected center lies in the disk of $c$.
+
+Let $u,v$ be the two initial centers, radii at most $R$. If an earlier empty circle through $p$ has center $c=tu+(1-t)v$, then for any $x$,
+\[
+ \|x-c\|^2-\|p-c\|^2
+ =t(\|x-u\|^2-\|p-u\|^2)
+ +(1-t)(\|x-v\|^2-\|p-v\|^2).
+\]
+Thus its disk lies in the union of the two initial disks. All selected centers and the entire final disk lie in that union.
+\section{The final empty hole}
+Every selected center is in the final point set and at distance at least $r$ from $o$. Two centers chosen in different rounds have separation at least the radius of the later circle, by emptiness.
+
+If $r>3R/4$, put disjoint disks of radius $3R/16$ about the 72 selected centers. They lie in the union of the two disks of radius $R+3R/16$ about $u,v$ and are disjoint from the central disk of radius $9R/16$ about $o$, also in the union. Area comparison permits at most
+\[
+ \left\lfloor\frac{2(19/16)^2-(9/16)^2}{(3/16)^2}\right\rfloor
+ =\left\lfloor641/9\right\rfloor=71
+\]
+centers, contradicting 72. This strengthens the original long proof by subtracting the central empty disk.
+
+For the literal short-version largest-radius formulation, suppose one final triangle is bad and the larger (good) final radius $r_g>3R/4$. Goodness and the common edge give $3R/4<r_g\le\beta d<2a$. Since $\beta>4/3$, we get $\beta a>R/2$. Every chosen circle and the final bad circle have radius greater than $R/2$. The same two-disk argument, placing disks of radius $R/4$ and excluding the central disk of radius $R/4$, allows at most
+\[
+ \frac{2(5/4)^2-(1/4)^2}{(1/4)^2}=49
+\]
+centers. Again contradiction. The theorem follows.
+\section{Formal verification and scope}
+Four new modules prove actual Lebesgue disk packing, empty triple and affine dual-segment coverage, actual $\sqrt2$ bucket and maximal-independent updates, later-point separation, old/new final third-site argument, and final endpoint \texttt{Ruppert72.actual\_Ruppert\_72}. Common ChewPacking and ChewSource dependencies are reused, not new count. Explicit prior interfaces are \texttt{FullSpan}/\texttt{EdgeFrame} and \texttt{PreviousClear}, classical dual edge geometry and the published earlier-bucket invariant. The original method is credited. Targeted priority searches had found no matched same-rule numeric improvement; no exhaustive guarantee or sharpness is claimed. These restored files reproduce the previously accepted proof from surviving conversation; byte-identical full original package restoration is not asserted.
+\paragraph{Disclosure.} AI assistance was used in source screening, derivation, Lean formalization and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{short} D. A. Spielman, S.-H. Teng, A. \"Ung\"or. Parallel Delaunay refinement: algorithms and analyses. 2002. \url{https://arxiv.org/pdf/cs/0207063v1}.
+\bibitem{long} D. A. Spielman, S.-H. Teng, A. \"Ung\"or. Coauthor's long version dated July 10, 2003. \url{https://www.cise.ufl.edu/~ungor/papers/parDelRef_long.ps}.
+\end{thebibliography}
+\end{document}

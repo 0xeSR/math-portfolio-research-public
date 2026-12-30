@@ -1,0 +1,7 @@
+# R179 manuscript update receipt
+
+- Deliverables R179_Nonsmooth_Tight_Fans_Scoped_v2.tex/.pdf (four pages). Author Sai Suhas Rangineeni, generic AI disclosure. Earlier path/fan/product and tightness proofs unchanged. Near-axis proposition explicitly uses local closed normalized-gradient segments with endpoint derivative condition, distinct from boundary-to-boundary calibrated curves. Direct real proof now covers both y signs, constant-speed normalization, actual open neighborhood, reflections and reversed coordinate interchange.
+- Prior reviewed PDF/TeX copied into prior_reviewed and compared byte-for-byte to Yale_Professor_Master_Staging/Manuscripts_and_Verification/R179 originals. Historical package untouched.
+- Latest exact source Master_Deadline_Dec28/formalization_waves/R179_Smart_Lean; SCOPE.md and root receipt ALL 11 MODULES PASS, 102 theorem declarations. Principal R179Aronsson.all_axes_open_fan_collapse_normalized and unnormalized counterpart: actual signed cube roots, actual scalar and planar derivatives, continuous local arcs, explicit time normalization, axis join and open-neighborhood constancy for finite-coordinate labels. No arbitrary local-to-global boundary extension, named Mathlib real ODE, standard real path-integral/analysis and prior regularity/viscosity library replays. 
+- Two successful final pdflatex passes; one minor underfull line on final verification page is visually harmless. All four final rendered pages individually inspected, no clipping, overlap, or stray artifacts.
+- Staged only; no publication or external delivery.

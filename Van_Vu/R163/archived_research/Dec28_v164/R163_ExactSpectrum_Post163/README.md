@@ -1,0 +1,1 @@
+Clean strict Lean 4.33.0 plus independent leanchecker passes five source modules, with exact even_fin_exact/odd_fin_exact over arbitrary Field K and constructive triangular eigenvectors. This does not formalize the characteristic polynomial multiplicity or named Mathlib Complex implementation.

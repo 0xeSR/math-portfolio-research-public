@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Scalar Summaries Do Not Characterize Nonnegative Dictionary Identifiability},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb{R}}
+\title{Scalar Summaries Do Not Characterize Nonnegative Dictionary Identifiability}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\linespread{0.97}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit counterexamples to the scalar-summary formulation of MAIS-O3 (the identifiability of superposition). Two four-atom dictionaries share the entire support law, coherence, sparsity, noise and coefficient parameters, yet exhibit opposite population recovery and merging behavior. A six-atom construction fixes all listed scalar statistics and lies in the exact population-recovery regime, while no finite sample bound in those statistics guarantees recovery. Exact rational finite cores and the arbitrary-sample finite support obstruction are checked in independent Lean 4.33 reconstructions. The compactness argument over the real dictionary class and original pinned-library replay are distinct.
+\end{abstract}
+\section{Problem and radial lower bound}
+We use the nonnegative coding model and estimator of MAIS-A3, Problem 4.3 \cite{agenda}, associated with Levine's survey \cite{survey}. A candidate dictionary $\Psi=(u_j)$ has unit columns and for datum $y$ uses nonnegative codes $z_j$ to minimize
+\[
+ f_\lambda(y,\Psi)=\min_{z_j\ge0}\left(\frac12\left\|y-\sum_j z_j u_j\right\|^2+\lambda\sum_j z_j\right),
+ \qquad F_\lambda(\Psi)=\mathbb E f_\lambda(y,\Psi).
+\]
+The scalar criteria requested in the agenda cannot characterize this class. The following results do not rule out refinements with additional geometric or distributional assumptions.
+
+\begin{lemma}
+For a datum $y=rd$, $\|d\|=1$, if all used atoms satisfy $d\cdot u_j\le s$ for $s>0$, then
+\[
+ \frac12\left\|y-\sum_jz_ju_j\right\|^2+\lambda\sum_jz_j
+ \ge \frac{\lambda r}{s}-\frac{\lambda^2}{2s^2}.
+\]
+For a unit datum and $0<\lambda<1$, the lower bound at $s=1$ is attained exactly when some positively used unit atom equals $d$, with appropriate optimal code.
+\end{lemma}
+\begin{proof}
+Write $v=y-\sum_jz_ju_j$ and $a=\lambda/s$. Completing the square gives $\|v\|^2/2\ge a\,d\cdot v-a^2/2$, which proves the claimed bound. At $r=s=1$ the gap is
+\[
+ \frac12\|v-\lambda d\|^2+\lambda\sum_jz_j(1-d\cdot u_j)\ge0.
+\]
+If equality holds, the all-zero code is impossible, since its cost $1/2$ exceeds $\lambda-\lambda^2/2$. A positive code weight must therefore have $d\cdot u_j=1$, hence $u_j=d$. A dictionary containing $d$ attains equality using its coefficient $1-\lambda$.
+\end{proof}
+On a finite distribution whose nonzero data are the distinct $m$ unit rays of the true dictionary, each with positive probability, this proves that every population optimum with $m$ columns recovers the dictionary up to permutation. Zero data have cost zero. The radial bound extends a bound in the agenda and is not itself claimed novel.
+
+\section{Opposite recovery and merging with identical summaries}
+Set $n=2$, $m=M=4$, $k=2$, zero noise and coefficient law $\nu=\delta_1$. Define
+\[
+ e=(1,0),\quad e_2=(0,1),\quad v=(-7,24)/25,\quad
+ r=(7,24)/25,\quad w=(3,4)/5.
+\]
+Compare $\Phi^+=(e,-e,e_2,-e_2)$ and $\Phi^-=(e,v,r,-r)$.
+Both have four unit atoms and coherence one, and the identical support law: singleton $\{3\}$ has probability $1/100$; singletons $\{1\},\{2\},\{4\}$ each have probability $49/300$; pair $\{1,2\}$ has probability $1/2$. Thus all listed statistics coincide, including the entire support law and positive marginals and solo probabilities.
+
+For $\Phi^+$ the joint datum is zero. The four solos are distinct unit rays, so the lemma proves exact recovery by every global optimum for $0<\lambda<1$. It has no $(\epsilon,\delta)$-merge for $\epsilon<1$ and $\delta>0$: any recovered atom is a true ray. If it is a proposed parent, the bound on parent inner product fails; otherwise both parents have inner product at most zero with it, so every positive combination is at distance at least one.
+
+For $\Phi^-$ the joint datum is $e+v=(6/5)w$. Use $\Psi^*=(e,v,w,-r)$.
+The solos other than $r$ have exact singleton codes, $r=(14/25)e+v$ and the joint datum has code mass $6/5$ on $w$. Thus
+\[
+ F_\lambda(\Psi^*)\le\lambda(49/100+39/2500+3/5)=691\lambda/625.
+\]
+If every used atom in a minimizing code of the joint datum had $w$-projection at most $19/20$, the lemma on all solos and the joint datum would give
+\[
+ F_\lambda\ge\frac{\lambda-\lambda^2/2}{2}
+ +\frac12\left(\frac{(6/5)\lambda}{19/20}-\frac{\lambda^2}{2(19/20)^2}\right)
+ >\frac{691\lambda}{625}
+\]
+for $0<\lambda\le1/100$, by exact rational comparison.
+Every optimum therefore has a live atom $u$ with $u\cdot w>19/20$ and $\|u-w\|^2<1/10<1/9$.
+Its parent coordinates in the cone on $e,v$ are $b=25u_y/24$ and $a=u_x+7b/25$. As $u_x>4/15$ and $u_y>7/15$, both exceed $1/20$. Also $u\cdot e,u\cdot v\le3/5+1/3<19/20$. Hence this is an exact positive-span merge, satisfying the $(\epsilon,1/20)$ criterion for every positive $\epsilon$.
+
+If a dictionary $1/20000$-recovers $\Phi^-$, the bijective matching implies each atom is at distance at most $1/100$ from an original atom. Since $\max_i w\cdot\Phi^-_i=117/125$, every atom then has $w$-projection at most $117/125+1/100<19/20$, a contradiction.
+Global minima exist in the real model: jointly minimize over unit columns and the finitely many nonnegative codes. On the sublevel of the all-zero code, all coefficients are bounded because every support weight and $\lambda$ are positive; this is a compact set with continuous objective.
+
+Thus identical scalar summaries permit exact recovery and no merge in one model, and forced merging and failure of $1/20000$ recovery in the other. Allowing Gram information to identify \emph{which} pair merges does not fix scalar-only decisions of \emph{whether} merging occurs.
+
+\section{No finite uniform sample budget}
+Let $n=5$, $m=M=6$, $k=4$, and designate the six distinct unit rays
+\[
+ t=e_1,\quad nt=-e_1,\quad f=\tfrac12(-1,1,1,1,0),\quad
+ h=\tfrac12(1,1,1,1,0)=t+f,\quad a=e_5,\quad b=-e_5.
+\]
+Fix zero noise, $\nu=\delta_1$, $0<\lambda<1$ and $0<p<3/20$. Use the following support law:
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\text{support}&\text{probability}&\text{support}&\text{probability}\\\hline
+\{t,nt,a,b\}&3/20-p&\{a,b\}&3/20-p\\
+\{t,a,b\}&p&\{nt,a,b\}&p\\
+\{t,f\}&1/5&\{nt\}&1/10\\
+\{f\}&1/10&\{h\}&1/5\\
+\{a\}&1/20&\{b\}&1/20
+\end{array}
+\]
+The weights sum to one. The marginal rates in the displayed atom order are
+\[ (7/20,1/4,3/10,1/5,7/20,7/20);\]
+conditional solo rates are $(0,2/5,1/3,1,1/7,1/7)$. These and coherence one are independent of $p$.
+The maximum pairwise cooccurrence ratio is exactly $6/7$ from $a,b$, since their variable event masses total $3/10$ and each marginal is $7/20$; other ratios are at most $2/3$. The parameters, including the penalty, are fixed.
+
+The first two table entries give zero data; $\{t,a,b\}$ gives $t$, $\{nt,a,b\}$ gives $nt$, and $\{t,f\}$ gives $h$. All other events give the five displayed singleton rays. Every true ray occurs with positive probability for $p>0$, so the radial lemma forces exact population recovery.
+If $N$ independent samples miss $\{t,a,b\}$, with probability $(1-p)^N$, replacing $t$ by a duplicate of $nt$ contains every observed nonzero ray and attains the empirical lower bound. This is a global empirical minimizer, and all its atoms have inner product with $t$ at most $1/2$. It fails every recovery threshold $\epsilon<1/2$.
+For arbitrary finite $N$, take $p=1/[10(N+1)]$. Bernoulli's inequality gives $(1-p)^N\ge1-Np>9/10$. Thus no finite bound that depends only on the listed scalar parameters guarantees success probability $3/4$, even in the exact population-recovery region.
+
+For a growing-$m$ comparison with all solo rates positive, take rays $e_1,-e_1,e_2,\ldots,e_{m-1}$, pair $\{1,2\}$ of probability $1/2$, solo $-e_1$ of probability $2^{-m}$, and share the remaining mass equally among other solos. Marginals are at least $1/(4m)$. Population optima are exact, but when $N\le2^{m-2}$, the rare ray is absent with probability at least $3/4$ and a duplicated-column empirical minimizer fails recovery.
+
+\section{Formal verification and limits}
+The owner-supplied Mathlib 4.19 packet preserves its original real proof and historical receipts. Fresh independent Lean 4.33/Std source-only reconstructions include
+the theorem \texttt{exact\_rational\_countermodels} in namespace R166Merging2D, proving the literal rational recovery case and a feasible bad level set with forced exact merge and failed recovery, and
+the theorem \texttt{no\_uniform\_sample\_bound} in DictionarySample, proving the actual six-ray support, fixed statistics, all population optimizers' recovery, finite product-sample miss probability and explicit bad empirical optimizer over an ordered-field framework.
+The fresh rational result does not establish real compactness or rational minimum attainment in the bad case. The real compactness bridge is the written proof above.
+
+These constructions use the class as stated, including antipodal unit atoms, correlated finite support, zero noise, fixed positive coefficients, and in the six-ray example a zero solo rate for one feature. Full signed Gram matrices, full support probabilities, quantitative separation margins, or stronger geometric hypotheses may permit other positive results.
+
+Exhaustive priority confirmation remains pending.
+
+\begin{thebibliography}{2}
+\bibitem{survey}
+L. Levine, \emph{Math for AI safety: an invitation for mathematicians},
+\href{https://arxiv.org/abs/2609.15289}{arXiv:2609.15289} (2026), MAIS-O3.
+\bibitem{agenda}
+Math for AI Safety, \emph{The geometry and identifiability of superposition},
+MAIS-A3, Definitions 2.1--2.2 and Problem 4.3,
+\href{https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A3}{agenda source}.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}
+

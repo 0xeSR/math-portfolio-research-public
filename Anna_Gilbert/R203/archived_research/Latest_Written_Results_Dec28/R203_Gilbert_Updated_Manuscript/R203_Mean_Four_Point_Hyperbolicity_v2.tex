@@ -1,0 +1,43 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Mean four-point hyperbolicity of bounded-degree expanders}}
+\title{Mean four-point hyperbolicity of bounded-degree expanders}
+\author{Sai Suhas Rangineeni}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite nonempty connected simple graph with $n$ vertices, maximum degree at most $d$, and edge expansion $\alpha>0$ has mean four-point hyperbolicity at most $3|E|/(n\alpha)\le3d/(2\alpha)$. The mean is over four independent uniform vertices with replacement, and the defect is half the difference between the largest and second largest opposite-pair sums. This answers the bounded-degree four-point version of the question of Gilbert and Yim. It makes no assertion about mean slimness or minsize.
+\end{abstract}
+\section{Statement and conventions}
+Let $G=(V,E)$ be a finite nonempty connected simple undirected graph and write $n=|V|$. Its unweighted shortest-path metric is $\rho$. Suppose $|\partial_E A|\ge\alpha\min\{|A|,n-|A|\}$ for all $A\subseteq V$, where $\partial_E A$ counts crossing edges once and $\alpha>0$. For $x,y,z,w\in V$, let $S_1\ge S_2\ge S_3$ be the decreasing rearrangement of $\rho(x,y)+\rho(z,w)$, $\rho(x,z)+\rho(y,w)$, $\rho(x,w)+\rho(y,z)$. Put $\delta(x,y,z,w)=(S_1-S_2)/2$.
+\begin{theorem} If $G$ has maximum degree at most $d$, then
+\[\frac1{n^4}\sum_{x,y,z,w\in V}\delta(x,y,z,w)\le \frac{3|E|}{n\alpha}\le\frac{3d}{2\alpha}.\]
+\end{theorem}
+Gilbert and Yim~\cite[Sec.~6.3]{gy} ask about expanders in their average-case framework. The theorem is for the four-point definition only; it neither controls the worst quadruple nor resolves the mean slimness or minsize versions.
+\section{A row-wise concentration estimate}
+Fix $x\in V$ and define $B_r=\{y:\rho(x,y)\le r\}$ for integers $r\ge0$. Let $f(x)$ be the least $r$ such that $2|B_r|\ge n$. For an integer-valued distance, the threshold identity gives
+\[\sum_{y\in V}|\rho(x,y)-f(x)|=\sum_{r\ge0}\min\{|B_r|,n-|B_r|\}.\]
+For $r<f(x)$ the summand is $|B_r|$, and for $r\ge f(x)$ it is $n-|B_r|$. Applying expansion to each threshold cut gives
+\[\alpha\sum_y|\rho(x,y)-f(x)|\le\sum_{r\ge0}|\partial_E B_r|\le |E|.\]
+Indeed, an edge $uv$ crosses a threshold cut only when the integer distances $\rho(x,u),\rho(x,v)$ straddle that threshold. Their difference has magnitude at most one, by adjacency and the triangle inequality. Thus each undirected edge contributes to at most one threshold. All sums are finite because $G$ is connected.
+\section{Centering the four-point sums}
+Set $a(x,y)=\rho(x,y)-(f(x)+f(y))/2$. Symmetry of $\rho$ and the triangle inequality yield
+\[\frac1{n^2}\sum_{x,y}|a(x,y)|\le\frac1{n^2}\sum_{x,y}|\rho(x,y)-f(x)|\le\frac{|E|}{n\alpha}.\]
+Replacing every distance in the three opposite-pair sums by $a$ subtracts the same number $(f(x)+f(y)+f(z)+f(w))/2$ from each sum. Their order and differences are unchanged. The largest-minus-second-largest difference is bounded above by the sum of absolute values of the two corresponding centered pair sums, which is no greater than the sum of the six absolute centered distances. Hence
+\[\delta(x,y,z,w)\le\frac12\sum_{1\le i<j\le4} |a(x_i,x_j)|,\quad (x_1,x_2,x_3,x_4)=(x,y,z,w).\]
+Averaging over ordered quadruples gives the first theorem inequality; the second follows from $2|E|\le nd$. The argument also covers repeated vertices and $n=1$.
+\paragraph{Formal verification.} The independent Lean 4.33.0 reconstruction (commit \texttt{d8b1897}, complete hash in the replay manifest) checks the complete finite inequality over a generic ordered field, using actual finite connected simple undirected graphs, finite minimal-walk distances, and ordered uniform quadruple sums. The earlier \texttt{GilbertQ8Sharp.lean} endpoints \path{expander_bound_incidence} and \path{expander_avg_fp_half} prove the incidence and maximum-degree forms.
+
+Three additional fresh Std-only modules (37 named declarations, including 27 theorems) now connect the literal cardinalities in the displayed manuscript theorem to that verified chain. \path{R203EdgeLists} constructs duplicate-free actual unordered edge and crossing-edge lists with exact membership and subset/neighbor cardinalities, and proves the handshake identity between total degree and twice the literal unordered edge count. \path{R203LayerCuts} proves the disjointness and exact total-count bound for the boundary lists of distinct distance-ball thresholds. \path{R203CardinalityPrincipal} proves equivalence of the symmetric cardinality expansion hypothesis in the statement to the earlier small-cut formulation and establishes the principal endpoint \path{R203Cardinality.manuscript_full_chain}: the actual ordered mean defect is at most $3|E|/(n\alpha)$, and that literal edge-count expression is at most $3d/(2\alpha)$. Thus both inequalities in the manuscript are compiled for actual finite simple graphs, not merely for an assumed incidence proxy.
+
+The three new modules and their four copied dependencies pass strict compilation and official kernel replay under standard Lean foundations only. The earlier original pinned Mathlib environment and named Mathlib real-field instance were not freshly replayed; no claim is made about mean slimness or minsize. The factor $3d/(2\alpha)$ improves an earlier internal coefficient, not a coefficient previously asserted by Gilbert and Yim. Historical publication priority is unconfirmed.
+\paragraph{AI assistance.} I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\begin{thebibliography}{9}
+\bibitem{gy} A.~C. Gilbert and J.-H. Yim, \emph{Hyperbolicity, slimness, and minsize, on average}, 2024, \href{https://arxiv.org/abs/2412.05746}{arXiv:2412.05746}, Sec.~6.3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}
+\title{Non-real edge weights with real dimer probabilities\\ on a planar graph}
+\author{[Author name]}\date{23 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Kenyon showed that on a nondegenerate bipartite graph the positive edge weights, modulo gauge, are
+determined by the edge probabilities of the random dimer cover, and asked whether the other
+complex preimages of a real point are always real. We give a planar graph with 12 vertices and 20 edges
+where they are not: the edge probabilities of the \emph{uniform} dimer cover are also produced by explicit
+weights in $\Z[\sqrt{-5}]$ which are not gauge equivalent to real weights.
+\end{abstract}
+
+\section{The question}
+Let $G$ be a finite connected bipartite graph and let $w:E\to\C^*$ be edge weights. A dimer cover $m$ has weight
+$w(m)=\prod_{e\in m}w_e$; put $Z(w)=\sum_m w(m)$ and, when $Z(w)\neq0$, let
+\[p_e(w)=\frac1{Z(w)}\sum_{m\ni e}w(m).\]
+A gauge transformation multiplies all weights at a vertex by a constant; it does not change the $p_e$.
+Call $G$ nondegenerate if the polytope of fractional matchings has dimension $|E|-|V|+1$. Kenyon
+\cite[Theorem~2]{K} proves that for such $G$ the map $\Psi:w\mapsto(p_e)$ is a diffeomorphism from positive weights modulo gauge
+to the interior of this polytope. Of the other preimages of a point under the complex map, he writes that ``it is not clear that these are always real,
+although they are in the small examples we tried'' \cite[Section~3]{K}.
+
+\section{The example}
+Let $G$ be three nested squares joined by spokes. Its vertices are $(r,i)$ with $r=0,1,2$ (inner, middle, outer) and
+$i\in\Z/4$. Its edges are $(r,i)(r,i+1)$, called the edge of square $r$ at position $i$, and the spokes $(r,i)(r+1,i)$.
+Colour $(r,i)$ white if $r+i$ is even and black otherwise.
+Put $\omega=\sqrt{-5}$ and define weights $w$ by Figure~\ref{fig}: every spoke has weight $2$, and around each square two values alternate,
+the first one on the edges at positions $i=0,2$ and the second at $i=1,3$:
+\[\text{inner: } -1-\omega,\ 1-\omega;\qquad \text{middle: } 1,\ -1;\qquad \text{outer: } -1+\omega,\ 1+\omega .\]
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=.92,every node/.style={font=\footnotesize}]
+\foreach \r/\s in {0/1.15,1/2.45,2/3.85}{\foreach \i/\x/\y in {0/-1/-1,1/1/-1,2/1/1,3/-1/1}{\coordinate (v\r\i) at (\x*\s,\y*\s);}}
+\foreach \r in {0,1,2}{\draw (v\r0)--(v\r1)--(v\r2)--(v\r3)--cycle;}
+\foreach \i in {0,1,2,3}{\draw (v0\i)--(v1\i)--(v2\i);}
+\foreach \r/\i in {0/0,0/2,1/1,1/3,2/0,2/2}{\filldraw[fill=white] (v\r\i) circle (2.6pt);}
+\foreach \r/\i in {0/1,0/3,1/0,1/2,2/1,2/3}{\filldraw[fill=black] (v\r\i) circle (2.6pt);}
+\tikzset{l/.style={fill=white,inner sep=1.2pt}}
+\node[l] at (0,-1.15){$-1-\omega$};\node[l] at (0,1.15){$-1-\omega$};\node[l,rotate=90] at (1.15,0){$1-\omega$};\node[l,rotate=90] at (-1.15,0){$1-\omega$};
+\node[l] at (0,-2.45){$1$};\node[l] at (0,2.45){$1$};\node[l] at (2.45,0){$-1$};\node[l] at (-2.45,0){$-1$};
+\node[l] at (0,-3.85){$-1+\omega$};\node[l] at (0,3.85){$-1+\omega$};\node[l,rotate=90] at (3.85,0){$1+\omega$};\node[l,rotate=90] at (-3.85,0){$1+\omega$};
+\foreach \x/\y in {-1/-1,1/-1,1/1,-1/1}{\node[l] at (\x*1.8,\y*1.8){$2$};\node[l] at (\x*3.15,\y*3.15){$2$};}
+\end{tikzpicture}
+\caption{The graph $G$ and the weights $w$, where $\omega=\sqrt{-5}$. The vertex $(0,0)$ is the bottom left corner of the inner square.}\label{fig}
+\end{figure}
+
+\begin{theorem}\label{main}
+The weights $w$ satisfy $Z(w)=512\ne0$, and $p_e(w)=p_e(\mathbf 1)$ for every edge $e$, where $\mathbf 1$ denotes the weights all equal to $1$:
+both give $3/8$ on the edges of the inner and outer squares and $1/4$ on all other edges.
+The weights $w$ are not gauge equivalent to real weights.
+\end{theorem}
+
+\begin{proof}
+Give the inner, middle and outer squares alternating weights $(a,b)$, $(c,d)$, $(e,f)$ and all spokes weight $x$.
+Let $S$ and $T$ be the sets of positions of the inner and outer spokes used by a dimer cover. The rest of the inner square must be matched along the square,
+so $S$ is empty, a pair of neighbouring positions, or everything; the same is true for $T$, and $S\cap T=\emptyset$.
+If $S=\{i,i+1\}$, the inner square uses its edge at position $i+2$, which has the same weight as the one at position $i$. Listing the cases gives
+\begin{align*}
+Z={}&AC E+2x^2\bigl(A(ce+df)+E(ac+bd)\bigr)+2x^4(ae+bf)+x^4(A+E),\\
+&A=a^2+b^2,\quad C=c^2+d^2,\quad E=e^2+f^2 .
+\end{align*}
+With all weights $1$ this is $8+16+4+4=32$. For $w$ we have
+\[A=E=-8,\quad C=2,\quad ce+df=ac+bd=-2,\quad ae=bf=6,\quad x^2=4,\]
+hence $Z(w)=128+256+384-256=512$.
+
+Rotation by $180^\circ$ preserves the weights and exchanges the two edges in each class, so an edge of class $a$ has probability $\tfrac{1}{2Z}\,a\,\partial Z/\partial a$, and similarly for the other classes. For $w$,
+\begin{align*}
+a\,\partial_aZ&=2a^2CE+2x^2\bigl(2a^2(ce+df)+acE\bigr)+2x^4ae+2x^4a^2=-32a^2-64a+32ae\\
+&=(128-64\omega)+(64+64\omega)+192=384,\\
+c\,\partial_cZ&=2c^2AE+2x^2(A\,ce+E\,ac)=128-64(a+e)=256 .
+\end{align*}
+In the same way $b\,\partial_bZ=-32b^2+64b+32bf=384$ and $d\,\partial_dZ=128+64(b+f)=256$. Complex conjugation together with exchanging the inner
+and outer squares preserves $w$, which gives $e\,\partial_eZ=f\,\partial_fZ=384$. So the edges of the inner and outer squares have
+probability $384/1024=3/8$ and those of the middle square $256/1024=1/4$. The probabilities at each vertex add up to $1$, so all spokes have
+probability $1/4$. For the weights $\mathbf 1$ the same formulas give $a\,\partial_aZ=24$ and $c\,\partial_cZ=16$ with $Z=32$, so the probabilities are again $3/8$, $1/4$, $1/4$.
+
+Finally, the alternating product of weights around a cycle is gauge invariant. Around the face with corners $(0,0),(0,1),(1,1),(1,0)$ it is
+$ac/x^2=-(1+\omega)/4$, which is not real.
+\end{proof}
+
+Every edge of $G$ lies in a dimer cover, so $G$ is nondegenerate, and the point $p(\mathbf 1)$ lies in the interior of the polytope. So Theorem~\ref{main} answers the
+question in the negative, already for planar graphs.
+
+\begin{corollary}
+There is a non-empty open set of points $p$ in the matching polytope of $G$ which have a non-real preimage.
+\end{corollary}
+\begin{proof}
+The derivative of $\Psi$ at $w$, in the logarithms of the weights, is the matrix with entries $\sum_{m\ni e,e'}w(m)/Z-p_ep_{e'}$. An exact computation over
+$\mathbb{Q}(\sqrt{-5})$ gives rank $9=|E|-|V|+1$. So $\Psi$ is a local biholomorphism near $w$, and nearby real points have preimages near $w$, which are not gauge equivalent to real weights.
+\end{proof}
+
+\section{Remarks}
+\begin{remark}
+If the graph need not be planar there is a smaller example. On $K_{3,3}$ the weights $w_{jk}=\zeta^{jk}$, $\zeta=e^{2\pi i/3}$, $j,k\in\{0,1,2\}$, have $Z=-3$ and all edge probabilities $1/3$,
+as do the weights all equal to $1$; the invariant $w_{11}w_{22}/(w_{12}w_{21})=\zeta$ is not real.
+\end{remark}
+\begin{remark}
+Numerical continuation found only real preimages, at 25 random points each, for the cube, the hexagonal, octagonal and decagonal prisms, and the
+$3\times4$, $4\times4$, $4\times5$ and $4\times6$ grids. This is evidence only, and the search may have missed preimages. We do not know which planar graphs have only real preimages.
+\end{remark}
+
+\section*{Verification and disclosure}\sloppy
+Theorem~\ref{main} has been checked in the Lean~4 proof assistant with Mathlib; see the theorem \texttt{main} in the accompanying file. The exceptions are the numerical values $3/8$ and $1/4$ and the planarity of $G$, which is visible in Figure~\ref{fig}. The script \texttt{check.py} repeats the verification in exact arithmetic by listing the 32 dimer covers, and computes the rank used in the Corollary.
+The example, the proof, the formalization and this text were produced by an AI system (Claude, Anthropic) at the author's request. [Author: state here what you checked yourself.]
+
+\begin{thebibliography}{9}
+\bibitem{K} R.~Kenyon, \emph{Some combinatorial problems arising in the dimer model}, \href{https://arxiv.org/abs/2401.01876}{arXiv:2401.01876}.
+\end{thebibliography}
+\end{document}

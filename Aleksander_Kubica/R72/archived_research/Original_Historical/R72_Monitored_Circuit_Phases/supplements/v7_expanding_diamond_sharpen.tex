@@ -1,0 +1,41 @@
+
+\subsection{Sharper linear-time storage for local replacement averages}
+\label{sec:v7-expanding}
+Suppose in the finite-range periodic model of Theorem~\ref{thm:v7-D-linear-vanishing} the averaged channel of \emph{every} disjoint local support is the exact replacement by its product maximally mixed state (there are no identity idle supports unless they too reset in average). This includes ordinary independent Haar pair gates followed by unital site projective instruments, as each pair gate averages to full pair replacement. The stronger hypothesis is essential for the following improvement and is not generic unitality.
+
+\begin{corollary}[Expanding-diamond rate]\label{cor:v7-expanding-rate}
+Let \(h=h_\infty>0\), \(T_L=\lfloor\alpha L\rfloor\), \(0<\alpha<1/(2r)\), \(f_\alpha=(1-2r\alpha)^{D_{\rm sp}}\), in bits per site. Every positive rate
+\[
+ R<h-(1-f_\alpha)\log_2d
+ \tag{20}\label{eq:v7-expand-rate}
+\]
+admits exact heralded recovery with survival \(1-o(1)\) and ordinary diamond error \(o(1)\) with final complete-record decoding. In ordinary one-dimensional Haar brickwork this is \(R<h-2\alpha\log_2d\), strictly sharper than \eqref{eq:v7-D-linear-rate} for \(h>0,\alpha>0\).
+\end{corollary}
+\begin{proof}
+Use the line (or full lattice) support pattern in the fundamental cube \(A\) of the torus. Put \(A_{T_L+1}=A\) and, backwards for \(t=T_L,\ldots,1\), let \(A_t\) be the union of layer-\(t\) disjoint supports wholly within \(A_{t+1}\). Retain these supports and their complete branch labels at layer \(t\), omitting every other support, including wrap supports. The region \(A_t\) contains the inner cube of side \(L-2r(T_L+1-t)\), by the same diameter argument as in Theorem~\ref{thm:v7-D-linear-vanishing}. For the one-dimensional brickwork final matching one can align the fundamental interval and retain it entirely, giving \(|A_1|\ge L-2(T_L-1)\). Each omitted operation at time \(t\) is disjoint from every earlier retained support and from its own layer's retained supports. Therefore move omitted branches \emph{backwards}, preserving their mutual order, to obtain a single initial shell instrument on \(S=A\setminus A_1\), followed by the retained expanding diamond. Write \(s_0=d^{|S|}\); then \(|S|/V\le1-f_\alpha+o(1)\).
+
+As a proof ensemble, take the incoming torus state to be \(\tau_{A_1,\infty}(X)\otimes I_S/s_0\), with \(X\) the entire genuine infinite stationary earlier record. Its mean is precisely \(I_A/d^V\). Let \(a\) include the omitted fresh controls and outcomes of the reordered initial shell instrument. Write \(R_a={\cal E}_a(I_S/s_0)\), \(q_a=\operatorname{Tr}R_a\), using the product control/reference outcome measures in the instrument notation. Then
+\[
+ \int R_a\,da=I_S/s_0,\quad \int q_a\,da=1,\quad
+ R_a\le q_a I_S=s_0q_a(I_S/s_0).
+ \tag{21}
+\]
+The first identity uses the unital averaged shell maps. The prior \(q_a\) is independent of \(X\), since the shell input is product with \(A_1\). No independence of omitted and retained outcomes is assumed.
+
+Now consider the true infinite-lattice circuit with past \(X\), retaining only its expanding-diamond labels. Averaging the omitted controls and outcomes is exact replacement on every omitted support; this traces its input and inserts a product mixed state. Since retained and omitted supports in a layer are disjoint, after each layer the omitted exterior is product mixed and independent of the conditional retained state. At the next layer every newly introduced site therefore enters the retained operation in an independent mixed state. This holds even with initial entanglement between \(A_1\) and its exterior, because the first omitted replacement traces all exterior inputs. Consequently the coarse terminal posterior on \emph{all of \(A\)} is exactly the output of the retained instrument on \(\tau_{A_1,\infty}(X)\otimes I_S/s_0\). This includes sites of \(A\) not in \(A_{T_L}\): their true coarse state is mixed product by the final omitted replacements, just as in the retained torus circuit. Equivalently the coarse output is the conditional expectation of the stationary terminal restriction \(\tau_{A,\infty}\) given \(X\) and retained labels \(z\). All identities can first be read on finite cylinders and then passed to the conditioning limits of Lemma~\ref{lem:v7-D-stationary}.
+
+Writing \({\cal D}_z\) for the retained branch, let \(\bar B_z={\cal D}_z(\tau_{A_1,\infty}(X)\otimes I_S/s_0)\) and \(B_{a,z}={\cal D}_z(\tau_{A_1,\infty}(X)\otimes R_a)\). Complete positivity and (21) imply
+\[
+ \int B_{a,z}\,da=\bar B_z,\qquad B_{a,z}\le s_0q_a\bar B_z.
+ \tag{22}
+\]
+For fixed positive \(w_z=\operatorname{Tr}\bar B_z\) put \(\sigma=\bar B_z/w_z\), \(C_a=B_{a,z}/w_z\), and \(p_a=\operatorname{Tr}C_a\). Thus \(C_a/p_a\) is the full-record conditional state with \(X\) retained, and its conditional likelihood is \(p_a\). We have \(\int C_a da=\sigma\). Take \(\lambda=2^{-(h-\epsilon)V}\). The full-cube stationary AEP and convexity of \(F_\lambda\) give \(\mathbb EF_\lambda(\sigma)=o(1)\) under the coarse law. Let \(P=\mathbf1_{\sigma\le2\lambda}\), \(Q=I-P\); \(e=\operatorname{Tr}Q\sigma\le2F_\lambda(\sigma)\). For \(\Pi_a=\mathbf1_{C_a/p_a>b}\) on nonzero branches, rank at most \(1/b\), the low contribution satisfies
+\(\operatorname{Tr}\Pi_a P C_a P\le2s_0q_a\lambda/b\) by (22). The high contribution averaged over \(a\) is at most \(\operatorname{Tr}Q\sigma=e\). Applying positivity block Cauchy--Schwarz then Minkowski over \(a\), precisely as in \eqref{eq:v7-D-shell}, gives
+\[
+ \int p_a\,\operatorname{Tr}(\Pi_a C_a/p_a)\,da
+ \le\left(\sqrt{2s_0\lambda/b}+\sqrt e\right)^2.
+\]
+Choose a rate \(R<R'<h-(1-f_\alpha)\log_2d\), \(\epsilon>0\) sufficiently small, and \(b=2^{-R'V}\). The first term tends exponentially to zero and \(\mathbb E e=o(1)\); hence \(\mathbb E F_b(C_a/p_a)=o(1)\). Forget \(X\) using conditional Jensen and the affine mixture whose incoming mean is exactly maximally mixed. The actual torus spectral mass above \(2b\) tends to zero. Apply the same exact heralded spectral theorem as in Corollary~\ref{cor:v7-D-linear-heralded}; the strict rate gap proves survival tending to one and ordinary diamond error tending to zero.
+
+The distinction from the previous shrinking geometry is that the entire final cube, rather than just an interior fraction, has a coarse stationary posterior. It requires exact replacement of the omitted local supports, not merely unital averaged instruments. No extension to horizons beyond the positive-width expanding cone, nor any exponential lifetime, is inferred.
+\end{proof}

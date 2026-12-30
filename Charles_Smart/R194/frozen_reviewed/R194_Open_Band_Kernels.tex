@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Reversible Resolvent Kernels for Open Gaussian Band Profiles}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish deterministic estimates for the resolvent of a reversible finite-range Markov kernel on an open interval. A cut-flux argument gives uniformly bounded local median fluctuations and consequently a pointwise diffusive-scale bound. An energy cutoff and two-scale averaging give exponential pointwise spatial decay without a logarithmic loss. A uniform phase gap yields exponentially decaying twisted kernels. These estimates apply to the reversible normalization of a regular solution of the hard open-band vector Dyson equation. We also prove existence of such a regular real-energy solution uniformly in the bulk in the large-width, sufficiently long-interval regime. The results are deterministic; they do not establish a random-matrix local law, localization, or delocalization.
+\end{abstract}
+\section{Reversible kernels}
+Write $[N]=\{1,\ldots,N\}$ with ordinary, not periodic, distance. Throughout $N\ge2$, $1\le W\le N$. Suppose $P$ is row-stochastic, reversible with respect to $d_i\in[d_-,d_+]$ and satisfies
+\[
+ P_{ij}=0\quad (|i-j|>W),\qquad
+ c_-/W\le P_{ij}\le c_+/W\quad (|i-j|\le W)
+\]
+for fixed positive constants. Put $c_{ij}=d_iP_{ij}=c_{ji}$.
+\begin{theorem}\label{thm:kernel}
+For $0\le t<1$, let $\eta=1-t$, $L=\min(W/\sqrt\eta,N)$ and
+\[
+ R=P(I-tP)^{-1},\quad g_x(y)=R_{xy}/d_y,\quad F_x(y)=(1+|x-y|/L)^{-1}.
+\]
+Then $g_x\ge0$, $\sum_y d_yg_x(y)=1/\eta$, and
+\[
+ g_x(y)\le \frac{C}{L\eta},\qquad
+ |g_x(y)-g_x(z)|\le C\frac{W+|y-z|}{W^2}.
+\]
+For a dimensionless $c>0$ one has $g_x(y)\le C(L\eta)^{-1}e^{-c|x-y|/L}$. For each fixed $p>0$,
+\begin{align*}
+g_x(y)&\le \frac{C_p(1+\log N)^p}{L\eta}F_x(y)^p,\\
+|g_x(y)-g_x(z)|&\le C_p(1+\log N)^p
+ \frac{W+|y-z|}{W^2}(F_x(y)^p+F_x(z)^p).
+\end{align*}
+Constants depend only on the displayed comparability parameters and, where applicable, $p$.
+\end{theorem}
+\begin{proof}
+The Neumann series $R=\sum_{k\ge1}t^{k-1}P^k$ gives positivity, mass and reversibility. With $g_i=g_x(i)$ and $S_{ix}=P_{ix}/d_x$,
+\begin{equation}\label{eq:balance}
+\eta d_i g_i+t\sum_j c_{ij}(g_i-g_j)= d_i S_{ix}=: f_i.
+\end{equation}
+Here $f\ge0$ has sum one and vanishes outside distance $W$ from $x$. Also $P^k_{ij}\le c_+/W$ for every $k\ge1$, by row stochasticity and the bound on the final factor. Thus $g_i\le C/(W\eta)$.
+
+Assume first $t\ge1/2$. Sum \eqref{eq:balance} over any upper level set $U$ of $g$ (ties can be divided in any way). Cancellation of internal edges gives
+\[
+ t\sum_{i\in U,j\notin U}c_{ij}(g_i-g_j)
+ =\sum_{i\in U} f_i-\eta\sum_{i\in U}d_i g_i\le1.
+\]
+All summands on the left are nonnegative. In any interval $I$ of length $m$ comparable to $W$ and at most $W+1$, split sorted values into upper and lower halves $A,B$, with median $\mu$ between them. A global upper level set can include $A$ and exclude $B$. Therefore
+\[
+ \frac{d_-c_-}{W}\sum_{i\in A,j\in B}(g_i-g_j)\le2.
+\]
+The sum is exactly
+\[
+ |B|\sum_{i\in A}(g_i-\mu)+|A|\sum_{j\in B}(\mu-g_j).
+\]
+Taking $m\ge2$ yields $\sum_{i\in I}|g_i-\mu|\le C$. If two such intervals overlap in at least $cW$ sites their medians differ by at most $C/W$, by summing the triangle inequality on the overlap.
+
+A window of radius $3W$, truncated at the endpoints, can be covered by a bounded number of intervals of length $m=\max(2,\lceil W/2\rceil)$, with consecutive overlap at least $\lfloor m/2\rfloor$. Here $m\le N$ after taking the minimum with $N$; moreover $m\le W+1$. Start at the left endpoint and advance by at most $\lfloor m/2\rfloor$, shifting the final interval to end at the right endpoint. The median estimates give a common $\mu\ge0$ for which the sum of deviations over the window is at most $C$. For any $z$ within distance $W$ of its center all neighbors of $z$ are in the window. The row equation yields
+\[
+ g_z-\mu=S_{zx}-\eta\mu+t\sum_jP_{zj}(g_j-\mu).
+\]
+The crude bound implies $\eta\mu\le C/W$, and the row bound and deviation sum bound the last term by $C/W$. Thus any two points at distance at most $W$ differ by $C/W$. Chaining proves the stated oscillation bound. For $t<1/2$ the crude bound already proves it.
+
+Choose a maximizing site and an interval containing it of length at least $cL$, within distance $L$ of that site. Averaging the oscillation bound and using total mass gives
+\[
+ \max g\le \frac{C}{L\eta}+\frac{C(W+L)}{W^2}
+ \le \frac{C'}{L\eta},
+\]
+because $W\le L$ and $L^2\eta\le W^2$.
+
+For the tail estimate, test \eqref{eq:balance} against $\chi_i^2g_i$, where $\chi$ vanishes on the support of $f$. Symmetry and the identity
+\[
+ (g_i-g_j)(\chi_i^2g_i-\chi_j^2g_j)
+ =(\chi_i g_i-\chi_jg_j)^2-g_ig_j(\chi_i-\chi_j)^2
+\]
+give
+\[
+ 2\eta\sum_i d_i\chi_i^2g_i^2
+ \le t\sum_{i,j}c_{ij}g_i^2(\chi_i-\chi_j)^2,
+\]
+using $2g_ig_j\le g_i^2+g_j^2$. If $L<N$, choose $\chi=0$ at distance at most $r+W$ from $x$, equal to one beyond distance $r+W+L$, and linear between. A nonzero cutoff difference involves two sites of distance at least $r$ from $x$, and its square is at most $W^2/L^2=\eta$. Since $\sum_j c_{ij}=d_i$, the squared weighted tail beyond $r+2L$ is at most half the squared tail beyond $r$. The total squared mass is at most $C/(L\eta^2)$. Put $A=(L\eta)^{-1}$. Iterating the halving inequality shows that the squared mass beyond radius $r$ is at most $CA^2 L\exp(-2b r/L)$ for a constant $b>0$. Let $d=|x-y|>3L$, since smaller $d$ is covered by the global bound, and put $R=L\exp(-a d/L)$ with $a=b/2$ (decrease $b$ harmlessly if necessary). If $R\ge W$, average over an interval around $y$ truncated at the endpoints, of length comparable to $R$ and all sites within distance $R$ of $y$. Its average is at most $CA\sqrt{L/R}\exp(-bd/L)$ by Cauchy--Schwarz and the tail bound (since $R\le L$). The oscillation estimate makes $g_x(y)$ at most this average plus $C(W+R)/W^2\le CA R/L$, using $L^2\eta=W^2$. Both terms are at most $CA\exp(-ad/L)$. If $R<W$, the source term vanishes at $y$, so the exact row relation gives $g_x(y)=t\sum_zP_{yz}g_x(z)$. The row has Euclidean norm $O(W^{-1/2})$, all its support is at least distance $d-W$ from $x$, and the tail estimate bounds the value by $CA\sqrt{L/W}\exp(-bd/L)\le CA\exp(-ad/L)$. For $L=N$ the exponential factor is bounded below, so the global estimate suffices. This proves the exponential pointwise statement. In the case $L<N$, $\eta>(W/N)^2\ge N^{-2}$, so the same bound also gives $g_x(y)\le N^{-D}$ beyond $C_D L\log(2N)$, with constants enlarged to cover small $N$. For nearer sites the pointwise and oscillation bounds suffice after multiplying by $(1+\log N)^p F_x(y)^p$. For pairs with both sites farther than this threshold, use the sum of two $N^{-D}$ estimates, taking $D>p+3$ and using $L\eta\le N$, $W\le N$, and $F_x\ge(1+N)^{-1}$. If either site is nearer, the bare oscillation bound suffices. When $L=N$ all decay factors are bounded below by constants. This proves both spatial estimates.
+\end{proof}
+\section{Twisted phases}
+\begin{theorem}\label{thm:twist}
+In the same setting let $D$ be a complex diagonal matrix with $|D_{ii}|=1$ and $|1-D_{ii}|\ge s>0$ for every $i$. Then, uniformly in $0\le t<1$,
+\[
+ |[PD(I-tPD)^{-1}]_{ij}|\le \frac{C_s}{W}e^{-c_s|i-j|/W}.
+\]
+\end{theorem}
+\begin{proof}
+On $\ell^2(d)$ the kernel $P$ is self-adjoint and a contraction, the latter by Jensen's inequality and stationarity. There is a uniform $\gamma>0$ with $I+P\ge\gamma I$. Indeed,
+\[
+ \langle h,(I+P)h\rangle_d=\frac12\sum_{i,j}c_{ij}|h_i+h_j|^2.
+\]
+Partition the interval into contiguous blocks of comparable size $W$ and length at most $W+1$, for instance by dividing as evenly as possible into $\lceil N/W\rceil$ blocks. For each block of size $m$,
+\[
+ \sum_{i,j\text{ in block}}|h_i+h_j|^2
+ =2m\sum_i|h_i|^2+2\left|\sum_i h_i\right|^2.
+\]
+The lower conductance bound proves the claim. The spectral theorem now gives
+\[
+ \|(I-P)h\|_d^2\le (2/\gamma)(\|h\|_d^2-\|Ph\|_d^2).
+\]
+Set $U=PD$. For $\|h\|_d=1$ and $\varepsilon=\|(I-tU)h\|_d<1/4$, we have both $t\ge1-\varepsilon$ and $\|Uh\|_d\ge1-\varepsilon$. Consequently,
+\[
+ s\le\|(D-I)h\|_d
+ \le 2\sqrt{\varepsilon/\gamma}+2\varepsilon.
+\]
+The first term bounds $(I-P)Dh$ and the second bounds $Uh-h$. This gives a uniform positive lower bound on $\varepsilon$, including the case $\varepsilon\ge1/4$, and hence a uniform inverse norm.
+
+Conjugate $U$ by the diagonal with entries $e^{\alpha i/W}$, for either sign of sufficiently small $\alpha$. Entrywise the difference is at most $C|\alpha|P_{ij}$; its operator norm on $\ell^2(d)$ is at most $C|\alpha|$ by the contraction on absolute values. The perturbed inverse is uniformly bounded by the Neumann criterion. In $U+tU(I-tU)^{-1}U$ the conjugated outer rows and columns have norm at most $C/\sqrt W$ by bandwidth, entry bounds and weight comparability. Cauchy--Schwarz gives a conjugated entry bound of $C/W$; choosing the sign of $\alpha$ proves the result.
+\end{proof}
+\section{Hard open-band Dyson equation}
+Consider $V_{ij}=(2W)^{-1}\mathbf{1}_{|i-j|\le W}$. This is the variance-profile operator; at the real Gaussian matrix level the diagonal covariance convention has the usual additional diagonal factor. It is not a normalized periodic profile: row sums vary at the endpoints. Suppose at real $E$ that
+\[
+ -1/m_i=E+(Vm)_i,\qquad b_i=\Im m_i\ge c,\quad |m_i|\le C.
+\]
+Put $q=Vb$, $Q=\operatorname{diag}(q)$, $S=Q^{-1}VQ^{-1}$ and $M_i=q_i m_i$. The imaginary equation gives
+\[
+ d_i=|M_i|^2=\Im M_i=q_i b_i,\qquad Sd=\mathbf1.
+\]
+Since $q$ is bounded above and below, so is $d$. Thus $P=S\operatorname{diag}(d)$ satisfies exactly the hypotheses of Theorem~\ref{thm:kernel}, with reversible conductances $V_{ij}b_i b_j$. The diagonal phases $D_i=M_i^2/|M_i|^2$ satisfy $|1-D_i|^2=4d_i$, so Theorem~\ref{thm:twist} applies. Moreover, for the vector characteristic
+\[
+ Z_t=-M^{-1}-tSM=E Q^{-1}\mathbf1+(1-t)SM
+\]
+one has $\Im Z_t=(1-t)\mathbf1$. The imaginary smoothing parameter is scalar even near the open endpoints.
+\begin{theorem}\label{thm:regular}
+For each $0<\kappa<2$ there are positive constants $c_\kappa,C_\kappa,W_\kappa,K_\kappa$ such that if $W\ge W_\kappa$, $N/W\ge K_\kappa$, and $|E|\le2-\kappa$, the equation at $E+iy$, $0<y\le1$, has a solution in the upper half-plane. Every such solution satisfies
+\[
+ c_\kappa\le |m_i|\le C_\kappa,\qquad\Im m_i\ge c_\kappa.
+\]
+In particular there exists a regular real-energy solution as above.
+\end{theorem}
+\begin{proof}
+Existence for $y>0$ follows from Brouwer's theorem on the product of closed upper half-disks of radius $1/y$: the negative reciprocal map is continuous there, has positive imaginary part and modulus at most $1/y$.
+
+Write $b=\Im m$ and $v_i=b_i/|m_i|$. The symmetric nonnegative matrix $A=\operatorname{diag}(|m|)V\operatorname{diag}(|m|)$ satisfies $Av=v-y|m|<v$. Its spectral radius is strictly below one by the weighted supremum contraction, so its Euclidean operator norm is below one. For any contiguous block $B$ of length at most $W+1$, test on $|m|$ supported on $B$. This gives $(\sum_B|m|^2)^2/(2W)\le\sum_B|m|^2$, hence $\sum_B|m|^2\le2W$. Any row support is a union of at most three such blocks; Cauchy--Schwarz bounds $|Vm|$ uniformly. The equation therefore gives a uniform positive lower bound on $|m_i|$. Row-support differences and the same block estimates also give
+\[
+ |m_i^{-1}-m_j^{-1}|\le C\sqrt{|i-j|/W}\quad (|i-j|\le W).
+\]
+At a site minimizing reciprocal modulus $a>0$, there is a one-sided segment of length at least $\lfloor W/2\rfloor$. At distance $\ell$ its entries satisfy $|m_j|^2\ge(2a^2+C'\ell/W)^{-1}$. The block bound, after division by $W$ and lower comparison with a decreasing integral over a fixed positive interval, implies $\log(1+c/a^2)\le C$. This proves a uniform upper modulus bound. Multiplying reciprocal differences by two bounded moduli gives the same square-root continuity for $m$.
+
+For the imaginary lower bound, suppose instead a sequence in this regime has $b_{i_*}\to0$. The imaginary equation forces $y\to0$ and $(Vb)_{i_*}\to0$. The continuity estimate propagates this to uniform smallness on the half-width neighborhood: if some $b_j\ge\delta>0$ there, an adjacent segment of order $\delta^2 W$ contained in the row support has $b\ge\delta/2$, contradicting the small average. Along any bounded-width subsequence the same statement follows directly from the positive individual row weights. Iterating gives uniform convergence to zero on every fixed multiple of $W$ about $i_*$. Since $|m|$ has a positive lower bound, all real parts in such a contiguous neighborhood are bounded away from zero and have the same sign once $W_\kappa$ is large enough that successive-site continuity prevents a sign flip.
+
+Choose a contiguous interval $J$ of length $KW$ within distance $(K+1)W$ from $i_*$, for a fixed large integer $K$, assuming $N/W\ge K+3$. Its row-neighbor region has the same real sign and uniformly vanishing imaginary parts. With $r_i=|\Re m_i|$, the real equation there implies
+\[
+ |E|=1/r_i+(Vr)_i+o(1)\quad(i\in J),
+\]
+uniformly. Indeed the absolute value of $E$ is the sum of positive terms up to a uniformly vanishing error. For columns in $J$ farther than $W$ from its ends the mass over $J$ is $(2W+1)/(2W)\ge1$; all other columns make nonnegative contributions and $r$ is uniformly bounded. Therefore the average of $Vr$ over $J$ is at least the average of $r$ minus $C/K$. Since $r+1/r\ge2$, averaging gives $|E|\ge2-C/K-o(1)$. Choose $K$ with $C/K<\kappa/2$. This contradicts the bulk hypothesis. The uniform bounds follow, and at each fixed $N,W,E$ compactness as $y\downarrow0$ supplies the stated real-energy solution.
+\end{proof}
+\section{Scope, prior work and formal verification}
+The kernel arguments are elementary finite-dimensional estimates. Their relevance is to the open, hard-profile normalization, not a claim of historical priority for diffusion estimates or vector Dyson equation methods. Erd\H{o}s and Riabov~\cite{er} prove a bulk random-band local law by a diffusion-based strategy under normalized variance-profile and admissibility hypotheses. In particular their Definition 2.1 imposes row sum one; the unnormalized profile above does not meet that hypothesis at the ends. This distinction alone does not show their methods cannot be extended. The one-dimensional block localization results of Chen and Smart~\cite{cs} and Drogin~\cite{drogin} also distinguish block models from proper scalar band profiles, including the triangular adjacent-block issue discussed by Drogin. The present deterministic estimates do not establish a random local law or a localization length.
+
+A fresh Lean 4.33.0 Std-only development checks finite sum and ordered-field identities over explicit arithmetic interfaces. The six modules establish the following finite endpoints.
+\begin{itemize}
+\item \texttt{BandSum} and \texttt{BandDyson}: normalized squares, phase-gap identity, row sum, detailed balance, and scalar imaginary part.
+\item \texttt{BandFlux}: cut balance, cut flux bound, median cross lower bound and median bound.
+\item \texttt{BandEnergy}: exact edge identity, symmetric testing, Caccioppoli and tail halving.
+\item \texttt{BandNorm}: reversible contraction, complete-block form, phase residual bound, row reconstruction and peak averaging.
+\item \texttt{BandBulk}: block bound, inverse AM--GM and finite selected-set bulk average.
+\end{itemize}
+The two-scale exponential pointwise upgrade, spatial covering, exponential conjugation, real/complex spectral theorem, Brouwer existence, logarithmic integral, and compactness arguments are supplied as written proofs. Their actual analytic-library realization is not asserted as kernel verified. No probabilistic local-law or eigenvector conclusion is included in the formal claim.
+\begin{thebibliography}{9}
+\bibitem{er} L. Erd\H{o}s and V. Riabov, \emph{The Zigzag Strategy for Random Band Matrices}, arXiv:2506.06441 (2025).
+\bibitem{cs} N. Chen and C. K. Smart, arXiv:2206.06439 (2022).
+\bibitem{drogin} B. Drogin, \emph{Localization of One-Dimensional Random Band Matrices}, arXiv:2508.05802 (2025).
+\end{thebibliography}
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}
+

@@ -1,0 +1,8 @@
+# R189 manuscript update receipt
+
+- Deliverables R189_Certified_Walk_Truncations_v2.tex/.pdf, five pages, author Sai Suhas Rangineeni, generic AI disclosure. Original finite truncation proofs retained; explicit correction to global absolute summability added, and verification section refreshed.
+- Prior PDF/TeX copied into prior_reviewed and byte-compared to Yale_Professor_Master_Staging/Manuscripts_and_Verification/R189 originals. Historical package unchanged.
+- Fresh root source Master_Deadline_Dec28/formalization_waves/R189_Smart_Lean. Final root receipt ALL 12 MODULES PASS, 138 named theorem/lemma declarations including 13 global-divergence module statements.
+- Exact scope: actual finite iid signed-coordinate walk and vector masses, projection atom-square bound with 4d (weaker than manuscript's stronger 2d), finite duplicate-free orthogonal projection fiber, actual monotone restricted coefficient sums and inradius identity under ordered completeness and exponential model. InradiusGlobalDivergence.actual_global_divergence proves actual coefficient full-box sums unbounded below using finite walk support/full mass and harmonic doubling. Named real Fourier identification, exp/log realization, sharper quantitative infinite truncation constants and unrestricted inradius interpretation outside fresh Lean. No claim of new inradius formula or new spanning-tree evaluation.
+- Two final warning-free pdflatex passes. All five final rendered pages individually inspected, no clipping or layout defects. Source, PDF, logs, receipt and prior files hashed.
+- Staging only; no publication or external delivery.

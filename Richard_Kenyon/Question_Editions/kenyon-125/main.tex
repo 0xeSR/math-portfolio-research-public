@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Mixed Volumes for the Integrals of Miquel Dynamics},
+pdfsubject={Kenyon research questions, no. 125}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Mixed Volumes for the\\Integrals of Miquel Dynamics}\\[0.4em]
+\large Kenyon research questions, no. 125}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Every fixed-homology matching sum of the toroidal circle pattern is a Laurent coefficient of a mixed volume of boxes built from the lifted center distances. We give the gauge normalization and the sign needed to recover each spectral coefficient.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Find geometric interpretations of the Miquel integrals~\cite{QuestionSource}.
+
+Join adjacent centers, mark their lengths by the two seam crossings, and assign one box to each black vertex. Multilinear coefficient extraction counts exactly the matchings. An alternating-cycle argument on disks and annuli shows why a single representative sign suffices for each nonempty sector.
+
+\section{Geometry of marked partition functions}
+
+Use the center embedding and seam convention of \href{https://arxiv.org/pdf/1810.05616}{Kenyon, Lam, Ramassamy and Russkikh, \S{}\S{}4 and 5.5}. Each primal edge has an associated center-to-center segment in the lift. Give the segment its length multiplied by $x^a y^b$, where $a,b$ are its two signed seam crossings and $x,y>0$. For a subset $S$ of black vertices erase their incident segments. Make a box with one perpendicular axis for each white vertex. Its side in that direction is the sum of remaining marked lengths at the white vertex. Sum the volumes with sign $(-1)^{|S|}$. Boxes125.lean proves that the result gives the complete marked generating function. Extracting powers selects the corresponding winding sectors. The proof cancels every assignment missing a black vertex. This is a geometric use of Ryser's permanent identity.
+
+The proof uses one entry per white-black pair, with zero for missing edges. Parallel edges can first be summed as marked lengths, using distributivity. The geometric gauge matters. In the paper's Coulomb gauge the center difference is the original signed weight times the two vertex factors and the seam monomial. Taking absolute values, vertex factors contribute one common product, as checked in the gauge theorem. Seam moduli rescale the two variables. Divide out this factor and undo the two rescalings when comparing different gauges. The correspondence and conservation under Miquel dynamics are inputs from the paper. Lean proves the geometric rewriting, not the paper's dynamics theorem.
+
+
+\section{Mixed volumes}
+
+Fix positive values of the two seam variables in the marked-length formula. With $n$ vertices of each color let $w_{ij}$ be the sum of marked lengths on edges from white $i$ to black $j$, including zero when absent. Associate to black vertex $j$ the coordinate box $B_j=\prod_i[0,w_{ij}]$. The matching partition sum in this geometric gauge is
+\[
+n!\,V(B_1,\ldots,B_n),
+\]
+where the mixed volume convention is $V(B,\ldots,B)=\operatorname{vol}(B)$.
+
+Indeed $\operatorname{vol}(\sum_j t_j B_j)=\prod_i\sum_j t_j w_{ij}$ for $t_j\ge0$, including degenerate boxes. The coefficient of $\prod_j t_j$ chooses one summand for each white vertex and uses every black vertex exactly once. It is the permanent by direct expansion and $n!$ times the mixed volume by definition. Keeping the marked lengths as functions of the seam variables and extracting their Laurent coefficients gives the sector sums. The earlier common gauge normalization still applies.
+
+This also implies monotonicity under inclusion of the individual coordinate boxes at fixed seam variables, immediately from the nonnegative permanent. Lean checks the product expansion and the characterization of the choices using each label once.
+
+
+\section{Recovering the signed spectral coefficients}
+Choose a real Kasteleyn signing of the bipartite torus graph, fix orders of both colors and use the two seams of the volume formula. The coefficient of a nonempty sector in the corresponding determinant is its volume coefficient times the sign of any one matching in that sector, including its permutation sign. Thus one representative suffices. Changing the reference matching translates the exponent lattice. The common gauge product and seam rescalings are as above.
+
+To see the sign assertion, compare two matchings with the same winding numbers. Their symmetric difference consists of disjoint alternating cycles. Contractible cycles bound disks. Essential simple cycles on a torus are primitive, and disjoint ones are parallel. The equality of winding numbers implies that there are evenly many essential cycles, so pair neighboring ones to bound annuli. For each disk or annulus the vertices strictly inside are matched among themselves. Indeed all the boundary vertices use boundary edges and no matching edge can cross a boundary.
+
+Let $E$ count edges off the boundary in the chosen region, $2V$ its interior vertices, $F$ its faces, $b$ its boundary cycles and $2L$ their total length. Multiplying the Kasteleyn relations for the faces gives the product of edge signs on the boundary as $(-1)^{E+L+F}$, since the sum of the half-degrees is $E+L$. The permutation sign changes by $(-1)^{L-b}$. Euler's relation gives $2V-E+F=\chi$ and $\chi+b=2$. Consequently the two sign factors multiply to one. Multiplication over cycles and pairs proves the assertion. Holonomy factors for a complex geometric gauge are constant within a fixed sector, so they can be restored after the same computation.
+
+\section{Individual coefficients and normalization}
+
+The entire construction can be made in one formal
+polynomial, even in the presence of parallel edges.
+Let $v_e$ be the lifted center vector of an edge and
+$d_e$ its pair of integral seam crossings. Write
+$X^d=X_1^{d_1}X_2^{d_2}$. For each edge from white
+$i$ to black $j(e)$ retain the contribution of that
+particular lift. The coefficient
+\[
+ Z_s=[t_1\cdots t_n X^s]\prod_i
+        \left(\sum_{e\text{ at }i}
+               t_{j(e)}\|v_e\|X^{d_e}\right)
+\]
+is the required positive-weight sector sum. A repeated
+black endpoint would have exponent at least two.
+Thus precisely the bijective choices contribute.
+The coefficient identity extends without change to
+any additive group of marks, with $X^a X^b=X^{a+b}$.
+Under a replacement $d_e\mapsto d_e+u_i+v'_j$ every
+sector translates by $\sum_i u_i+\sum_j v'_j$. A
+multiplicative character on the marks rescales the
+sector by the absolute value of the character at $s$.
+
+Suppose the positive support spans the plane. Align
+the labels and choose three noncollinear reference
+sectors $o,p,q$. With $[ijk]=\det(j-i,k-i)$ define
+\[
+     R_t=(Z_t/Z_o)^{[opq]}\,
+              (Z_o/Z_p)^{[otq]}\,(Z_o/Z_q)^{[opt]} .
+\]
+These quantities give complete invariants of the
+positive coefficients up to a common positive factor
+and positive rescalings of the two seam variables.
+Indeed taking logarithms cancels any affine function
+of the label. Conversely the difference of two log
+tables with the same invariants agrees at every
+sector with the affine interpolant of its three
+reference values by the displayed area formula.
+Exponentiating proves the assertion. This comparison
+removes exactly the indicated normalizations of the
+coefficient table. It makes no assertion that the
+table determines a unique circle pattern.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Boxes125.marked}, \texttt{Boxes125.gauge} and \texttt{MinkowskiBoxes.allUsed} check the marked sum, rescaling and use of every vertex. \texttt{Sector125.face\_sign} and \texttt{Sector125.sector\_sign} verify the parity calculation. The center correspondence and conservation law come from the source. \texttt{SectorBoxes.mixed} verifies the coefficient in the multivariate volume polynomial, including parallel lifts. \texttt{SectorBoxes.change}, \texttt{SectorBoxes.seamShift} and \texttt{SectorBoxes.rescale} verify the gauge, label and character changes. \texttt{SectorRatios.complete} proves the reference-sector criterion on logarithms.\par}
+
+The accompanying \texttt{Kenyon125.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S123} Richard Kenyon, Wai Yeung Lam, Sanjay Ramassamy, Marianna Russkikh, \href{https://arxiv.org/pdf/1810.05616}{\emph{Dimers and Circle patterns}}.
+\bibitem{QuestionSource} Richard Kenyon, Wai Yeung Lam, Sanjay Ramassamy, Marianna Russkikh, \href{https://arxiv.org/pdf/1810.05616v2\#page=28}{Dimers and Circle patterns, \S{}5.5, geometric interpretation}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

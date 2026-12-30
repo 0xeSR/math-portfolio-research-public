@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\author{Sai Suhas Rangineeni}\date{30 December 2026}
+\title{\textbf{A two-site obstruction to origin labels in the open exclusion process}\\[0.3em]\large Principal finite formal edition}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a finite obstruction for an origin-preserving refinement of the open asymmetric exclusion process. In a two-site model at a common rate $t>3/5$, the required projected right hop together with label preservation forces more stationary incoming mass than the proposed target mass. An explicit finite-state kernel impossibility is formalized in Lean.
+\end{abstract}
+\section{An exact finite obstruction}
+A label has two bits, color and side of entry. A state is an ordered pair of labels. For equal rates, we model the staircase-tableau border weights by multiplicities of the single optional off-diagonal box, which may be empty or one of four labels when the two diagonal labels permit it. The state $a=(\alpha,\beta)$ has multiplicity $m(a)=5$, and $b=(\beta,\alpha)$ has $m(b)=1$.
+\begin{theorem}
+Let $t>3/5$. There is no nonnegative matrix $P$ on the 16 two-label states such that (i) the stationary equations $\sum_x m(x)P(x,y)=m(y)$ hold, (ii) the projected black-to-white right hop out of $a$ has total probability $t/3$, and (iii) this projected hop may only be realized by the origin-preserving state $b$.
+\end{theorem}
+\begin{proof}
+From (ii) and (iii), $P(a,b)=t/3$. By the stationary equation for $b$ and nonnegativity,
+\[1=m(b)=\sum_x m(x)P(x,b)\ge m(a)P(a,b)=5t/3>1,\]
+a contradiction. This is valid, for example, at the interior rate $t=3/4$.
+\end{proof}
+Corteel and Williams ask in Problem 8.3 for a refined exclusion process with labels tracking the particles' side of entry, projection to the ordinary ASEP, and border-weight stationary masses. Under the literal physical origin-preserving interpretation, an interior hop retains both labels and gives the conditions above when all rates are equal. The uniform common factor in the border weights cancels from stationarity. This article asserts the exact two-site kernel incompatibility, not the existence or nonexistence of general relabeling lifts or other expanded models.
+\section{Exact formal coverage}
+The accompanying finite model defines the state space as pairs of bit labels, the legal choices of the optional box, multiplicity, stationary equations, projected hop and preservation. \texttt{OriginFlux.five}, \texttt{one}, \texttt{projection}, \texttt{bottleneck}, \texttt{impossible}, and \texttt{interior} prove the numerical obstruction with no additional physical axioms beyond the stated finite-model conditions. The same Lean 4.37 source was freshly compiled with trust zero and independently kernel-replayed on Lean 4.34.1, Mathlib commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}. All eight reports depend only on standard axioms. The physical identification of the finite labels with the source's birth-certificate convention is explained in the article; a general ASEP formalization is not claimed.
+\section*{Reference}
+S. Corteel and L. K. Williams, \emph{Combinatorics of the asymmetric exclusion process}, arXiv:0910.1858v3, Problem 8.3 and Definition 2.1. \url{https://arxiv.org/abs/0910.1858}.
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here. Historical priority and external mathematical review remain unconfirmed.
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=22mm}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{The sharp finite-sample confidence ceiling for unrestricted potential outcomes}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Harshaw, Sävje, Spielman and Zhang identify the construction of finite-sample-valid average treatment effect confidence intervals as an open issue, because their oracle tail bound depends on unobserved potential outcomes. We determine the exact maximum guaranteed coverage of any finite-ended data-only interval over unrestricted real finite-population schedules. It equals the smallest observation probability of any potential outcome, hence precisely $1/2$ for the uniform-marginal Gram--Schmidt Walk design. A simple bounded interval attains the ceiling and may be centered at the Horvitz--Thompson estimate. Even if infinite endpoints are permitted, a uniformly valid $95\%$ interval must equal the whole real line with probability at least $80\%$ at every fixed potential-outcome schedule.
+\end{abstract}
+\section{Finite-population model}
+Fix $n\geq1$, fixed covariates and real potential outcomes $x_{it}$ for $i\in[n],t\in\{0,1\}$. A fixed experimental design draws $Z\in\{0,1\}^{n}$ from an arbitrary known distribution, independently of the potential-outcome schedule. Write $Y_i=x_{i,Z_i}$ and
+\[
+\tau(x)=\frac1n\sum_i (x_{i1}-x_{i0}),\qquad
+q_{it}=\Pr(Z_i=t),\qquad \rho=\min_{i,t}q_{it}.
+\]
+The analyst observes the assignment and $Y$, not the missing outcomes, and can use all fixed covariates and design details. We allow any data-only interval procedure with measurable auxiliary randomization; the finite-seed proof is given first, followed by its full measurable extension. A finite-ended interval $I(Z,Y)$ is valid at level $c$ if its coverage is at least $c$ for every real table $x$. There is no known bounded range, moment bound or constant-effect constraint.
+
+\section{Exact bounded-confidence limit}
+\begin{theorem}
+Among all data-only finite-ended interval procedures, the supremum of the infimum coverage over real potential-outcome tables is exactly $\rho$. If every unit has treatment probability $1/2$, as in the original GSW design, it equals $1/2$ for every sample size.
+\end{theorem}
+\begin{proof}
+Fix any procedure and coordinate $(i,t)$, and let $u_j(0)$ be its finite upper endpoint under the zero observed vector. Choose $M>\max_j u_j(0)$ over finite assignment/seed labels. Construct a table that is zero except at $(i,t)$, whose value is $nM$ if $t=1$ and $-nM$ if $t=0$. Its true average effect is $M$. If the coordinate is not observed, the outcome vector remains zero and the interval misses $M$. Thus coverage is at most $q_{it}$; minimize over coordinates.
+
+Conversely, report $I_*=[-2\|Y\|_\infty,2\|Y\|_\infty]$. Choose a coordinate attaining the largest absolute potential outcome $M_x$. Since $|\tau(x)|\leq 2M_x$, the interval covers whenever that coordinate is observed. Its coverage is at least $q_{it}\geq\rho$. Because each $q_{i0}+q_{i1}=1$, this proves the result.
+\end{proof}
+A data-only estimate $T$, including the source Horvitz--Thompson estimate, can be used as center with radius $|T|+2\|Y\|_\infty$ to retain this guarantee, since the resulting interval contains $I_*$. This is a sharp coverage ceiling, not a claim of practical low-confidence inference.
+
+\section{High confidence forces unbounded endpoints}
+\begin{theorem}
+If an implementable extended interval with endpoints $L,U$ has coverage at least $c$ uniformly over every real table, then at every fixed table $x$,
+\[
+\Pr_x(U=+\infty)\geq 2c-1,\quad
+\Pr_x(L=-\infty)\geq 2c-1,\quad
+\Pr_x(I=\mathbb R)\geq 4c-3.
+\]
+\end{theorem}
+\begin{proof}
+At a baseline table $x$, choose a potential outcome coordinate and let $E$ be its observation event. Let $A$ be the event that the upper endpoint computed on baseline observations is infinite. Alter that coordinate (with sign appropriate to treatment) to make the true average effect greater than all finite baseline upper endpoints. On $E^c$ the observed data do not change, so the altered table is missed on $E^c\cap A^c$. Validity gives $c\leq\Pr(E)+\Pr(E^c\cap A)$. Repeating with the other outcome of that unit, whose observation event is $E^c$, gives $c\leq\Pr(E^c)+\Pr(E\cap A)$. Add to get $\Pr(A)\geq2c-1$. Reflect outcomes and endpoints for the lower bound. The intersection of the two infinite-endpoint events has probability at least $4c-3$.
+\end{proof}
+At $95\%$ confidence, each endpoint must be infinite with probability at least $90\%$ and the whole real line reported with probability at least $80\%$ at every fixed schedule.
+
+Arbitrary measurable independent auxiliary randomization does not change the bounds: replace the finite maximum in each spike proof by $M\to\infty$. The baseline finite upper endpoint exceeds $M$ on an event whose probability tends to zero by continuity from above; only the infinite endpoint event remains. The resulting bound holds for the infimum of coverage.
+
+\section{Source, verification and priority}
+The explicit source issue is v5 Section 6.2, PDF p.34, of Harshaw et al. \cite{gsw}; in v7 Section 8.2 the authors clarify why their finite-sample tails with unknown oracle ridge loss do not yield implementable finite-sample-valid confidence intervals. This claim concerns unrestricted real finite-population tables, not bounded or constant-effect models, nor asymptotic intervals. Rigdon--Hudgens \cite{rigdon} gives binary-outcome exact intervals; Aronow et al. \cite{aronow} Proposition 3 addresses bounded-binary i.i.d. data and notes general-outcome difficulties. These are adjacent prior; the exact finite-design ceiling with attaining rule and quantitative every-table extended-endpoint bounds are the contribution. Priority is provisional.
+
+All seven source modules passed a fresh Lean 4.34.1 trust-zero replay and independent final kernel checking. In addition to the finite source model, the new module proves the exact ceiling on arbitrary probability spaces using continuity from above, measurability of the attaining event, the one-half uniform-marginal endpoint, and all three extended-confidence bounds. Its eight principal declarations use only standard axioms. The verification archive supplies the full source and reproduction instructions.
+
+
+\begin{thebibliography}{9}
+\bibitem{gsw} C. Harshaw, F. Sävje, D. A. Spielman, P. Zhang, \emph{Balancing Covariates in Randomized Experiments with the Gram--Schmidt Walk Design}, arXiv:1911.03071v5, v7. \url{https://arxiv.org/abs/1911.03071}.
+\bibitem{rigdon} J. Rigdon, M. G. Hudgens, \emph{Randomization inference for treatment effects on a binary outcome}, Stat. Med. (2015). \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4459717/}.
+\bibitem{aronow} P. M. Aronow et al., \emph{Nonparametric identification is not enough, but randomized controlled trials are}, Observational Studies (2025). \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12139723/}.
+\end{thebibliography}
+\paragraph{AI disclosure.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

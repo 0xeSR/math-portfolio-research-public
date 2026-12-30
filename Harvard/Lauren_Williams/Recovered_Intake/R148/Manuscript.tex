@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setcounter{MaxMatrixCols}{20}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Nonrationality of a Single Positive Inverse Canonical Form}
+\author{Sai Suhas Rangineeni}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a counterexample to the single-positive-inverse identification in Conjecture 7.11 of Even-Zohar et al. for an injective amplituhedron tile of parameters $(k,m,n)=(3,4,11)$. An earlier exact algebraic boundary re-entry certificate and a new positive-branch Jacobian certificate lead to incompatible regularity and pole requirements for a hypothetical rational target form. This is not a disproof of all-branch rational pushforwards or of the existence of a separate positive-geometry canonical form. Independent Lean replay verifies the finite integer matrix identities, their polynomial extension over commutative rings, and an abstract source-divisor obstruction; the geometric and analytic bridges remain written arguments and cited inputs.
+\end{abstract}
+\section{Statement and source chart}
+\begin{theorem}[Single inverse]
+For the injective positive tile described below, the form obtained by the single positive inverse in Definition 7.10 of \cite{companion} is not rational. Thus the identification asserted in their Conjecture 7.11 fails, under the cited positive geometry and injectivity inputs and the earlier exact re-entry certificate \cite{reentry}.
+\end{theorem}
+\begin{proof}
+Use the positive parameterization of Akhmedova, Lam and Yost-Wolff \cite{aly}, with parameters
+\[
+p=(a_1,a_3,a_5,b_5,b_8,b_9,c_1,c_3,c_9,r,s,t).
+\]
+The matrix in normalized pivot gauge is
+\[
+C(p)=\begin{pmatrix}
+a_1&ra_1&a_3&1&a_5&sa_5&0&0&0&0&0\\
+0&0&0&0&b_5&sb_5&1&b_8&b_9&tb_9&0\\
+c_1&rc_1&c_3&0&0&0&0&0&c_9&tc_9&1
+\end{pmatrix}.
+\]
+Here the domain is all twelve positive parameters with $a_3c_1>a_1c_3$. The $c_3=0$ slice with the remaining eleven parameters positive is a genuine irreducible divisor, approached by positive points. In the supplied exact sparse-polynomial certificate, of the 165 maximal minors on the slice, 104 have positive coefficients and 61 vanish identically. The positive slice is a single lower positroid stratum. The pivot columns 4,7,11 are the identity, so normalization is unique. The nine singleton coordinates are matrix entries; the remaining three are recovered as ratios $C_{12}/C_{11}$, $C_{16}/C_{15}$ and $C_{2,10}/C_{2,9}$. This chart is algebraically smooth wherever those denominators are nonzero. By the canonical positive-geometry theorem and residue definition in \cite{companion}, the source canonical top form $\Omega$ is regular on the positive open cell and has a genuine simple pole along the irreducible source boundary $c_3=0$.
+
+\section{Exact regularity at a positive re-entry point}
+Set $Z_{j\ell}=j^{\ell-1}$ for $1\le j\le11$, $1\le\ell\le7$, with positive maximal minors by Vandermonde. Let
+\[
+p(x)=(1,12,1,5,x,5,1,5,2,7,2,7),\qquad x>0.
+\]
+Define
+\begin{align*}
+f(x)={}&483996873338510x^3-1225625317032641427x^2\\
+&-29601084185443455972x-130038508668455975411.
+\end{align*}
+The exact endpoint values are $-850823928540590292755$ and $2342716704593483270292$ at 2556 and 2557 respectively. Choose a root $\alpha\in(2556,2557)$. The separate re-entry certificate \cite{reentry} produces a normalized face point $p'$ with $c'_3=0$, all required chart denominators nonzero, and an invertible row map $L$ such that $C(p')Z=L C(p(\alpha))Z$. Write their common target as $Y_0$. Both source points map regularly in the first-three-column target chart.
+
+Put $A=CZ=[F\mid G]$, where $F$ consists of the first three columns. At $p(x)$,
+\[
+d=\det F=33166x+972668>0,\quad H=\operatorname{adj}(F)G,\quad
+W=dZ_{\rm tail}-Z_{\rm head}H.
+\]
+The target affine chart is $V=F^{-1}G$. Differentiating $FV=G$ in the direction $h$ yields
+\[
+F(dV_p[h])=(dC_p[h])(Z_{\rm tail}-Z_{\rm head}V)
+=(dC_p[h])W/d.
+\]
+Thus invertibility is equivalent to invertibility of the twelve-dimensional map sending $h$ to the flattened matrix $(dC_p[h])W$. The literal linear term of the multi-affine matrix $C$ yields a $12\times12$ matrix $J(x)=J_0+xJ_1$ in row-major target order.
+The finite certificate gives a matrix $K(x)=\sum_{i=0}^3 K_i x^i$ and the identity
+\[
+J(x)K(x)=g(x)I_{12},
+\]
+where
+\[
+g(x)=604800(16583x+486334)
+(2175325620580x^2+53433879875089x+189547359721921).
+\]
+All five integer coefficient identities are verified in the accompanying independent Lean reconstruction, and the product is strictly positive for $x>0$. The coefficient gates link $J_0,J_1$ to the supplied derivative matrices and $W_0,W_1$; the written differentiation above identifies them with the chart. Thus $dV$ is invertible at $p(\alpha)$. By the inverse function theorem and positive injectivity, the single positive inverse extends regularly near $Y_0$.
+
+\section{The pole contradiction}
+Suppose the candidate were a rational top form $\omega$ on the complex target. Its pullback equals $\Omega$ on the positive image. This equality holds in the rational function field because cross multiplication gives polynomial identities on a nonempty real open subset of the irreducible affine chart. The regular positive inverse and regularity of $\Omega$ imply that the coefficient of $\omega$ extends analytically near $Y_0$. A reduced rational function analytic near $Y_0$ has no polar divisor through $Y_0$: a generic smooth point of such a divisor in the neighborhood with nonzero numerator would contradict analyticity. Hence it is regular in the local algebraic ring there.
+
+At the algebraic face point $p'$ the map is regular and has image $Y_0$, so the pullback of $\omega$ is regular at $p'$. But the source coefficient has a factor $c_3$ in its reduced denominator, and cannot be regular at any point of that divisor. Indeed if $P/(c_3Q)=R/S$ with $S(p')\ne0$ and $c_3\nmid P$, then $PS=c_3QR$. Restricting to $c_3=0$ gives a product of two nonzero polynomials equal to zero, impossible in the integral domain. The contradiction proves the theorem.
+\end{proof}
+
+\section{Reproducibility and scope}
+The independent Lean 4.33 reconstruction has 29 named declarations across two modules, verified in strict mode and by the independent kernel checker. The coefficient identities, actual integer derivative-column gates, generic polynomial matrix inverse and factorization, and abstract divisor argument with multiplicative restriction into a domain are formalized. The previously supplied Lean 4.19 Mathlib project is preserved byte-for-byte in the original archive; its compatible dependency cache is unavailable and it has not been freshly replayed. The geometry, actual affine projection and derivative interpretation, source-facet argument, inverse function theorem, and rational identity/local ring bridges are written or cited dependencies, not a fresh full Lean proof. In particular the conclusion uses the earlier separate re-entry result, not a second count of that theorem. The included original exact verifier was replayed separately at intake.
+
+Neither the rational algebraic pushforward obtained by summing over branches nor the weaker assertion that the tile admits some other canonical rational form is contradicted. The earlier re-entry, published tile, and positive injectivity are credited inputs; novelty of the new regularity/pole combination awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{companion} Even-Zohar, Lakrec, Parisi, Sherman-Bennett, Tessler and Williams, \emph{A cluster of results on amplituhedron tiles}, Section 7.2, Theorem 7.8, Definition 7.10 and Conjecture 7.11. \url{https://people.math.harvard.edu/~williams/papers/AmpCompanion.pdf}.
+\bibitem{aly} Akhmedova, Lam and Yost-Wolff, arXiv:2611.05216v2, Theorem 1.3 and Section 2. \url{https://arxiv.org/abs/2611.05216}.
+\bibitem{reentry} S. S. Rangineeni, \emph{Williams--Yan Conjecture 9.7 boundary re-entry certificate}, companion technical package, December 2026, supplied dependency, not independently newly replayed in Lean.
+\end{thebibliography}
+\section*{AI disclosure}
+AI tools contributed to mathematical exploration, proof development, formalization, verification scripts and manuscript preparation. The author attribution does not imply unaided derivation. The exact formal and written proof scopes are distinguished above.
+\end{document}

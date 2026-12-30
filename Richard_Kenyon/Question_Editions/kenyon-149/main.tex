@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The Unique Optimal Order for the Black-Red-Black-Red Card Game},
+pdfsubject={Kenyon research questions, no. 149}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{The Unique Optimal Order for the\\Black-Red-Black-Red Card Game}\\[0.4em]
+\large Kenyon research questions, no. 149}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For 26 black and 26 red cards the unique optimal color order has $30\,877$ winning hands out of $270\,725$. The order in Figure~2 of the source has exactly one fewer. A finite maximization over one integer gives every optimizer for arbitrary color totals.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Does the depicted 52-card arrangement maximize the probability of a black-red-black-red subsequence?~\cite{QuestionSource}
+
+The code of a deck records how many black cards precede each red card. Fixing the sum via a quadratic identity separates the optimization into one-variable concave quadratics. The eighth and thirteenth red positions distinguish the optimizing code from the plotted one.
+
+\section{The exact answer}
+Given a fixed word in black and red cards, choose four positions uniformly without replacement and retain their relative order. A win is a subsequence spelling $\mathrm{BRBR}$. We address the finite question in \cite[p.~2]{K}, where the limiting optimization is also studied.
+
+\begin{theorem}\label{thm:deck}
+With 26 cards of each color, the maximum winning probability is
+\[
+               \frac{30\,877}{\binom{52}{4}}=\frac{30\,877}{270\,725}
+                \simeq 0.114053006 .
+\]
+The unique maximizing color word has the following code, where entry $j$ counts black cards preceding the $j$th red card:
+\[
+  (10,10,11,11,12,12,13,13,14,15,16,17,18,20,22,24,
+                 \underbrace{26,\dots,26}_{10}).
+\]
+\end{theorem}
+In Figure~2 of version~1 of \cite{K} the eighth and thirteenth entries are respectively 14 and 19. All others agree. Swapping each of these two red cards with the immediately preceding black card increases the total from $30\,876$ to $30\,877$. The two probabilities agree when rounded to three decimal places.
+
+\section{All finite color counts}
+Suppose there are $b$ black and $r$ red cards, with $b+r\ge4$. A code
+$0\le x_1\le\cdots\le x_r\le b$ specifies the color word, by successive differences and the final run of $b-x_r$ black cards. The case $r=0$ has just the all-black word. Write $m=\sum_j x_j$ and $w_j=2(r-j)+1$. If $H$ counts winning hands then
+\[
+       H=\sum_{j<k}x_j(x_k-x_j),\qquad
+       2H=m^2-\sum_{j=1}^r w_j x_j^2 .
+\]
+Indeed, with the two red cards fixed, there are $x_j$ choices before the first and $x_k-x_j$ between them. Expanding the square of the sum proves the second identity.
+
+\begin{theorem}
+For integers $0\le t\le br$ put
+\[
+ x_j(t)=\min\left(b,\left\lfloor\frac{t+r-j}{2(r-j)+1}\right\rfloor\right),
+ \qquad
+ U(t)=-t^2+\sum_{j=1}^r\big(2t x_j(t)-w_j x_j(t)^2\big).
+\]
+The optimal count is $\frac12\max_t U(t)$. Its complete list of optimal codes is $x(t)$ at maximizing arguments $t$. Each maximizing argument satisfies $\sum_j x_j(t)=t$ and occurs just once in this list.
+\end{theorem}
+\begin{proof}
+For each code, $m^2=\max_t(2tm-t^2)$ over the indicated integers, with equality only at $t=m$. Interchange the two finite maxima. For fixed $t$ the $j$th summand is strictly concave with vertex $t/w_j$. Its nearest integer is unique since $w_j$ is odd. Capping by $b$ gives the displayed formula. The values are nondecreasing in $j$, so imposing the order does not lower the maximum. Equality in each step gives the assertions about all optimizers.
+\end{proof}
+Thus the search uses at most $(br+1)r$ evaluations of single-coordinate quadratics. Reversing the word and interchanging colors preserves the target pattern and permits taking $r$ to be the smaller count.
+
+\section{A certificate for the standard deck}
+For $b=r=26$ and integer $\lambda$ define
+\[
+ B(\lambda)=\sum_{j=1}^{26}\max_{0\le k\le26}
+                    \{\lambda k-w_j k^2\},
+\]
+where $k$ is integral. For any code, $2H\le m^2-\lambda m+B(\lambda)$. On $a\le m\le c$, the quadratic on the right lies below or on the line segment between its endpoint values, by $(m-a)(c-m)\ge0$. The following table lists the needed bounds. Each entry in the fourth column can be checked by rounding $\lambda/(2w_j)$ and capping at 26.
+\[
+\begin{array}{rrr|r|rr}
+a&c&\lambda&B(\lambda)&a^2-\lambda a+B&c^2-\lambda c+B\\ \hline
+0&377&375&60992&60992&61746\\
+378&475&850&239877&61461&61752\\
+476&494&969&296400&61732&61750\\
+495&498&989&306272&61742&61754\\
+499&501&1000&311752&61753&61753\\
+502&528&1030&326808&61752&61752\\
+529&676&1202&417239&61222&61663
+\end{array}
+\]
+Only $m=498$ can attain $2H=61\,754$. At this value use $\lambda=996$. The bound $B(996)=309\,758$ gives equality only at the unique maximizers $x_j(498)$ of all 26 summands. These are exactly the entries of Theorem~\ref{thm:deck}, with sum 498. Substitution proves attainment and uniqueness.
+
+\section*{Verification}
+The Lean file \texttt{BRBR} defines the subsequence count by choosing or skipping successive positions. Its theorem \texttt{full\_bound} proves both claims for every binary list with 26 cards of each color. The files \texttt{FigureTwo} and \texttt{DeckCheck} check the scores of the two explicit lists and the connection with the maximizing code. The identification of the first list with the printed plot is external to Lean. When supplied with the original PDF and the \texttt{pypdf} library, the accompanying script \texttt{figure\_two.py} reads the vector path of Figure~2 of the version cited below, rescales each axis from the start to the endpoint, and checks the grid coordinates before decoding. It also directly tests every four-position hand in both words. For one to nine cards of each color, the general optimization rule agrees with exhaustive enumeration including every tie.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{BRBR.full\_bound} proves the optimum and its uniqueness over every binary list with the specified counts. \texttt{FigureTwo.counterexample} and \texttt{DeckCheck.plot} check the explicit comparison. The figure extraction is an independent calculation on the source PDF.\par}
+
+The accompanying \texttt{Kenyon149.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, \emph{Patterns in sequences}, \href{https://arxiv.org/abs/2601.04078v1}{arXiv:2601.04078v1} (2026), Figure~2 and the preceding paragraph.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2601.04078v1\#page=2}{Patterns in sequences, Figure 2 and preceding paragraph}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

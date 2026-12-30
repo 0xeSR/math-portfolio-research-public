@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={An enumeration of isometry-tiling expansion constants},
+pdfsubject={Kenyon research questions, no. 293}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{An enumeration of isometry-tiling\\expansion constants}\\[0.4em]
+\large Kenyon research questions, no. 293}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We describe the set of complex expansion constants of marked inflationary tilings with isometric placements. It is an effective union of finite sets of algebraic numbers computed from finite diagrams by real quantifier elimination. Every accepted expansion has a finite witness, without a prescribed bound on witness size. The address rigidity argument is given for similarity subdivisions in all dimensions at least two.
+
+\end{abstract}
+
+\section{The set of expansions}
+
+Kenyon \cite[Section~6, item 2]{K} asks for the
+expansions of inflationary isometry tilings. Here
+is an effective list, using finite geometric data
+instead of a condition on algebraic conjugates
+alone. In particular its witnesses do not require
+presenting a fractal prototile as part of the input.
+We work with marked tiles and with direct isometries,
+or with the full isometry group if specified. Keep
+the same choice throughout a test. The expansion
+$E$ is multiplication by a complex number $\gamma$,
+$\lambda=|\gamma|>1$.
+
+\begin{theorem}\label{spectrum}
+Run the finite diagram enumeration of Section~2.
+For every feasible diagram output the expansion
+constants obtained by projecting its real conditions
+onto $(\operatorname{Re}\gamma,\operatorname{Im}\gamma)$.
+Each output has at most two members, all algebraic.
+The union of the outputs is exactly the desired set.
+One can take all numerical witnesses algebraic.
+\end{theorem}
+
+This characterizes membership by the existence of
+a finite certificate. The search may continue
+indefinitely for a number outside the set. In
+particular the assertion is stronger than testing
+one prescribed library of polygons and orientations,
+and does not decide all negative instances in
+bounded time.
+
+\section{The enumeration}
+Here are the instructions to generate the list.
+All paths used as witnesses are finite and their
+lengths are part of the discrete enumeration.
+The numerical parameters are variables for a
+real closed field calculation.
+\begin{enumerate}[leftmargin=1.5em]
+\item Choose a finite primitive directed multigraph,
+with parallel edges distinguished. Require its
+incidence matrix $A$ to satisfy
+$A v=\lambda^2 v$ for some strictly positive
+vector $v$. Choose for each edge $e:i\to j$ a
+similarity $f_e$ of ratio $1/\lambda$ with the
+allowed orthogonal part. In a placement $g$ of
+type $i$ the child is $(E g f_e,j)$. Its frame
+is automatically an isometry.
+\item Choose a ball $B$ about zero with
+$f_e B\subset\operatorname{int} B$ for all edges.
+Use closed balls. For a nonnegative integer $l$
+let $B_i$ be the union of $f_w B$ over words of
+length $l$ starting at $i$, composing leftmost
+maps on the outside.
+\item Choose finitely many ordered relative pairs
+$(i,j,h)$. Include inverse rows and exclude
+$(i,i,1)$. Supply two different equal-length
+paths $u,w$ with common starting vertex and ends
+$i,j$ for each row, requiring $h=f_u^{-1} f_w$.
+For distinct sibling edges $e,f$ test the candidate
+$(t(e),t(f),f_e^{-1}f_f)$, where $t$ denotes
+terminal vertex. From each listed pair also
+test all $(t(e),t(f),f_e^{-1} h f_f)$ with
+$e,f$ leaving $i,j$. For each test record a
+specific successor row or a separation exit.
+In the latter case require $B_a\cap kB_b$
+empty for the candidate $(a,b,k)$.
+\item Take a nonempty subset of a level list
+$\{(f_w,t(w))\}$ with common start and length
+and apply a common similarity frame to obtain
+a seed $P$ of isometric placements. Record for
+each seed occurrence a child of a seed occurrence
+which equals it as a marked tile. For each
+$(g,i)\in P$ and row $(i,j,h)$ for which
+$(gh,j)\notin P$ and $0\in ghB_j$, require a
+$(k,a)\in P$ with
+\[
+ kB_a\cap ghB_j\ne\varnothing,\qquad
+          (a,j,k^{-1}gh)\ \text{absent from the table}.
+\]
+\end{enumerate}
+
+Enumerate the discrete choices by increasing total
+description length. Each test, including equality
+and inequality of placements and ball comparisons,
+is semialgebraic over the rationals. Inverses
+can equivalently be additional variables with
+inverse equations. Both admissible orientations
+of $E$ as a complex number are checked through
+its real matrix, with no a priori restriction
+on $\arg\gamma$.
+
+\subsection{Verification of coverage}
+The finite geometric criterion in \cite{N} applies
+with $m=q=1/\lambda$. We recall its main steps.
+The compact template $K_i$ is the set of limiting
+points of infinite paths from $i$. The outer sets
+$B_i$ contain uniform collars of them and nest
+under the edge maps. Thus every pair of level
+occurrences with intersecting outer sets must be
+recorded, by induction from siblings. At any
+point the level multiplicity of the outer sets
+is at most one plus the number of rows. Indeed
+relative to any one occurrence all other
+placements are distinct rows, since coincident
+marked tiles are excluded. The sum of level
+volumes of the outer sets is bounded below by
+a positive constant using $A v=\lambda^2 v$.
+They lie in shrinking neighborhoods of the
+templates, proving positive template area.
+
+The Perron left vector forces equality in the
+area cover inequalities, so different cylinders
+of one level overlap only on null sets. At a
+density point and scale $\lambda^{-n}$ the
+number of meeting level pieces is bounded by
+area packing. Magnify to unit scale and pass
+to a convergent list of isometric placements.
+They cover the unit ball by density. Thus some
+template has interior, and all are regular closed
+by primitivity and shrinking. Every listed pair
+is now known to have disjoint interiors by its
+witness.
+
+By the marked inclusion the seed support contains
+zero. Place the seed in the interior of a larger
+level list, possible by primitivity and shrinking.
+If the seed did not cover a neighborhood of zero
+an additional tile would contain zero, violating
+the last test. The iterated seeds therefore cover
+the plane by nested patches. They give a locally
+finite fixed tiling, with finitely many stars by
+the table. Primitivity and occurrence inside
+one level give recurrence of every patch.
+Uniform count bounds on all admitted tilings
+follow from the finitely many physical shapes
+up to isometry, by ordinary area packing. Hence
+the full-space condition in \cite{N} is automatic.
+
+Conversely in an inflationary isometry tiling
+every finite patch occurs in a high subdivision
+of every type, by quasiperiodicity applied in
+an expanding interior ball. This gives primitivity,
+the witnesses and a legal seed of tiles incident
+at zero. Use the actual touching pairs for the
+table. Disjoint candidates pass the exit tests
+at large enough $l$ by compactness, since there
+are only finitely many. A fresh tile containing
+zero must overlap some member of the seed in
+its interior, and that pair cannot be listed.
+Candidates missing zero eventually miss it in
+the outer approximation as well. This proves
+coverage in both directions.
+
+\section{Why an incidence diagram fixes the spectrum}\label{rigidity}
+
+Here we prove the rigidity statement also for
+similarity placements in dimension $d\ge2$.
+In that case use changes of units to make the edge
+ratios lie between constants $0<m\le q<1$.
+Use the positive mass vector in the finite tests
+with entries $M_{ij}=\sum_{e:i\to j} r_e^d$.
+We need the geometric tests only. A condition on an
+ambient space of tilings is unnecessary in this
+rigidity argument.
+
+\begin{lemma}\label{rigid}
+For two realizations of the same finite diagram
+the maps identifying corresponding addresses on
+the tile types are affine. The two linear expansions
+are linearly conjugate.
+\end{lemma}
+\begin{proof}
+First consider two infinite addresses from the
+same vertex. After the first difference follow
+the successive pair transitions in the table.
+They define the same point exactly when there is
+never a separation exit. Indeed equality implies
+intersection at every finite level. Conversely
+the relative translations of all pairs that stay
+in the table are bounded in the first tile frame.
+The first prefix ratio tends to zero. With bounded
+templates this forces the two limiting points to
+agree. Thus the equivalence relation of addresses
+is identical for the two realizations. Continuous
+surjections from compact address spaces to Hausdorff
+attractors are quotient maps, so corresponding
+addresses give homeomorphisms $F_i:K_i\to K'_i$.
+They satisfy
+\[
+                      F_i f_w=f'_w F_{t(w)}
+\]
+on the appropriate templates.
+
+We give the metric detail since the ratios need
+not be constant on different edges. By invariance
+of domain the interiors correspond. Fix
+$x\in\operatorname{int}K_i$ and an address for $x$.
+Write $s_n,t_n$ for the ratios of its length-$n$
+prefixes in the two systems. For sufficiently large
+$n$ we have uniform constants $a,A,a',A'>0$ with
+\begin{align*}
+ F_i(B(x,a s_n))&\subseteq B(F_i x,A t_n),\\
+ F_i^{-1}(B(F_i x,a't_n))&\subseteq B(x,A's_n).
+\end{align*}
+Take $a$ smaller than the uniform collar of the
+outer sets in the first system. Any cylinder covering
+a point of this ball either is the chosen cylinder
+or has an intersecting outer set with it. In the
+latter case the corresponding pair is recorded,
+and the same row in the second system bounds the
+distance by a constant times $t_n$. For the second
+inclusion interchange the systems. Use the actual
+upper and lower ratio bounds common to both.
+
+For a small radius $r$ take $n$ with
+$a s_{n+1}<r\le a s_n$. Choose a fixed $k$ with
+$A'q^k<am$. A point on the radius-$r$ sphere has
+image distance at most $A t_n$ and at least
+$a't_{n+k}\ge a'm^k t_n$, by the inverse inclusion.
+At equality in the upper inclusion use continuity.
+This gives a uniform bound on the linear dilatation.
+In the constant common ratio case $s_n=t_n$ it even
+gives local bi-Lipschitz bounds.
+
+By the metric quasiconformal mapping theorem in
+dimension at least two, the map has a point of
+differentiability with nonsingular derivative on
+an interior ball \cite{QC}. One may compose with
+a reflection if necessary. In the bi-Lipschitz
+case Rademacher's theorem suffices. Fix such a
+point $x$, and write $D$ for its derivative.
+For every terminal type $j$ there are cylinders
+$f_{w_n}K_j$ near $x$ of ratios $s\to0$, all
+lying within $O(s)$ of $x$. Indeed extend the
+chosen prefixes by a bounded number of edges to
+reach $j$. Write $t$ for the corresponding target
+ratio. On each such cylinder differentiability
+gives
+\[
+ F_i(f_{w_n}y)=F_i(x)+D(f_{w_n}y-x)+o(s)
+                    \quad(y\in K_j)
+\]
+uniformly. Using two fixed distinct points of
+$K_j$ and nonsingularity gives $t\ge c s$ for
+a fixed $c>0$ along this sequence. Applying
+$(f'_{w_n})^{-1}$ now expresses $F_j$ as a uniform
+limit on $K_j$ of affine maps with error $o(s)/t$.
+This limit is affine, since its values on an
+affine basis in $K_j$ determine the limits everywhere
+by affine interpolation. The linear part is
+nonsingular since $K'_j$ has interior.
+
+Finally, on two corresponding placed tiles
+$(g,j),(g',j)$ use $g' F_j g^{-1}$. All these
+maps on a level of one witnessing supertile are
+restrictions of the same affine map by the address
+identity. This applies to the seed and every
+successive enlarged patch. The marked inclusions
+in the diagram identify the same old tiles in the
+two nested sequences. The affine maps therefore
+agree on a set with interior and coincide on the
+whole space. Call their common extension $F$.
+The child correspondence gives $FE=E'F$ on every
+tile, hence everywhere. Both expanding similarities
+have unique fixed point zero, so $F(0)=0$, proving
+linear conjugacy.
+\end{proof}
+
+The argument also shows that the characteristic
+polynomial of the expansion in an individual
+geometric diagram, including the recorded transitions
+and seed identifications, is uniquely determined.
+
+\section{Extraction of the numbers}
+Apply Lemma~\ref{rigid} to the accepted isometry
+diagrams. The characteristic polynomial is
+\[
+                  X^2-2(\operatorname{Re}\gamma)X+\lambda^2.
+\]
+Thus only a conjugate pair or a real singleton
+is possible per diagram. Real quantifier
+elimination computes this finite set, whose
+coordinates are real algebraic. Conversely every
+point of the projected set has numerical data
+over the real algebraic numbers by transfer
+between real closed fields. This proves
+Theorem~\ref{spectrum}. The argument also yields
+the familiar necessary condition that
+$|\gamma|^2$ be a Perron number. The list includes
+the integers $k\ge2$, for example by the regular
+square grid with $k$ by $k$ subdivision and
+a vertex as expansion center.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TileRigidity.distortion}, \texttt{TileRigidity.lowerScale}, \texttt{TileRigidity.rescale} and \texttt{TileRigidity.affineLimit} check the distortion, linearization and interpolation steps. \texttt{TileRigidity.samePolynomial} checks matrix conjugacy. \texttt{TileContacts.propagate} and \texttt{TileSeed.protect} verify the central finite-table implications. The Euclidean geometry, differentiability theorem and elimination over the reals are in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon293.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, \href{https://doi.org/10.1007/BF02564481}{Inflationary tilings with a similarity structure}, Comment.\ Math.\ Helv.\ \textbf{69} (1994), 169--198, Sections 2, 4 and 6.
+\bibitem{N} S.~S.~Rangineeni, \emph{Neighbor tables for inflationary similarity tilings}, companion paper 292, Sections 2--6.
+\bibitem{QC} J.~V\"ais\"al\"a, \emph{Lectures on $n$-Dimensional Quasiconformal Mappings}, Lecture Notes in Mathematics 229, Springer, 1971. See also M.~Kapovich, \href{https://www.math.ucdavis.edu/~kapovich/EPR/pc_lectures7.pdf\#page=27}{Lectures on quasi-isometric rigidity}, Lecture 3.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

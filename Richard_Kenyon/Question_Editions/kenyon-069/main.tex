@@ -1,0 +1,852 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={All-order dimer expansions and a parity gap for polygonal regions},
+pdfsubject={Kenyon research questions, no. 69}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{All-order dimer expansions and a\\parity gap for polygonal regions}\\[0.4em]
+\large Kenyon research questions, no. 69}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We derive an even inverse-power expansion of the log partition function for the exact polygon in Kenyon's Figure~16 and a family of cut hexagons. We also give a family of exactly dilated honeycomb regions with a rhombic hole for which a single series fails. Both parity classes admit all-order expansions, and the difference of their constant terms is an explicit, strictly negative logarithm.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can one determine the full partition asymptotics of a polygonal dimer region, including the example in Figure~16?~\cite{QuestionSource}
+
+There is a coefficient recursion for the displayed example. In general one must specify what mesh dependence is allowed in the coefficients. We show how this issue arises without rounding any vertices.
+
+\section{The polygon in the question}
+
+\href{https://arxiv.org/pdf/0910.3129\#page=54}{Kenyon, Lectures on dimers, Section 12, question 2} asks for an asymptotic series, with \href{https://arxiv.org/pdf/0910.3129\#page=43}{Figure 16} as the example. We give an expansion for that precise polygon, including a recursion with error estimates. It applies to a family of polygons with a rectangular indentation. An arbitrary polygon can have a different spectral problem.
+
+\section{The result}
+
+Use lattice coordinates with unit edges $(1,0),(0,1),(1,1)$. For fixed rational $R\ge3$, let $n$ tend to infinity with $Rn$ integral. In $[-2n,(R-1)n]^2$ take the region $|x-y|\le2n$ and delete the corner square $[-2n,-n]^2$, retaining the boundary of the remaining polygon. The removed square in these coordinates is a rhombus in the triangular lattice.
+
+For $R=3$ this is literally the region in the paper. Reading the $6875$ lozenge paths on page 43 of the cited PDF with \texttt{figure69.py}, cancelling shared edges and dividing the $300$ remaining unit steps by $25$ in suitable lattice coordinates gives the successive corners
+\[
+(-1,-1),(-1,-2),(0,-2),(2,0),(2,2),(0,2),(-2,0),(-2,-1).
+\]
+Thus the drawing is at $n=25$, and the mesh on the displayed unit-coordinate polygon is $\epsilon=1/n$.
+
+Write $Z_n$ for the number of lozenge tilings. There are real coefficients specified below such that for each $J\ge0$,
+\[\mathfit{\log Z_n
+ =n^2 F(R)-\tfrac16\log n+C(R)
+     +\sum_{j=1}^J c_j(R)n^{-2j}+O_{R,J}(n^{-2J-2}).
+ \qquad\mathrm{(1)}}\]
+
+Exponentiating the finite power series gives the ordinary expansion multiplying $e^{n^2 F+C}n^{-1/6}$. For Figure 16 the first two coefficients, by numerical quadrature of the formulas below, are
+\[
+F(3)\simeq2.84624615261488,\qquad C(3)\simeq-0.1958992037464 .
+\]
+These decimals are diagnostic values. The exact coefficients are the integrals in this note.
+
+\section{Exact reduction}
+
+Complete the indentation with parallel lozenges. This is the boxed plane partition in a $2n$ by $2n$ base of height $(R-1)n$, with the last $n$ by $n$ base square empty. In the projection $(i,j,k)\mapsto(k-i,k-j)$ the missing square is on the floor, so fixing its floor tiles is equivalent to this restriction. The diagonal partition $\lambda$ has at most $n$ nonzero parts. Conversely this diagonal condition forces the empty square by monotonicity. Slicing on either side of the diagonal gives two freely chosen interlacing patterns with top row $\lambda$, padded with zeros to length $2n$. Each has count $s_\lambda(1^{2n})$ by the Gelfand--Tsetlin dimension formula.
+
+Set $D(k)=\prod_{j=0}^{k-1}j!=G_{\rm B}(k+1)$ with $G_{\rm B}$ the Barnes function. Write $k_i=\lambda_i+n-i$ and $W(k)=(k+1)\cdots(k+n)$. The Vandermonde factors in that dimension formula give
+\[\mathfit{Z_n=\frac{D(n)^2}{D(2n)^2}\sum_{0\le k_n<\cdots<k_1<Rn}
+      \Delta(k)^2\prod_i W(k_i)^2 .
+ \qquad\mathrm{(2)}}\]
+
+Replacing the exponent 2 by 1 \textbf{inside the sum} gives $D(2n)$ times MacMahon's box product for $n,2n,(R-1)n$. Indeed one of the two interlacing patterns now has length $n$, with dimension $\Delta(k)/D(n)$.
+
+Put $h=1/n,\ x_i=(k_i+1/2)h$, and
+\[
+\phi_h(z)=h\sum_{j=1}^n\log(z+(j-\tfrac12)h),\qquad
+ \phi(z)=(z+1)\log(z+1)-z\log z-1.
+\]
+For $1/2\le s\le1$ use the probability proportional to
+$\Delta(k)^2\prod W(k_i)^{2s}$.
+Define $G_h(z)=h\sum_i(z-x_i)^{-1}$, and $\mu_h=h\sum_i\delta_{x_i}$. Differentiating the log normalization in $s$ gives exactly
+\[\mathfit{\log Z_n=n^2\log n+\log B_n+2n^2\int_{1/2}^1
+     \mathbb E_s\int\phi_h\,d\mu_h\,ds,
+\quad
+ B_n=\frac{D(n)^3D((R-1)n)D((R+2)n)}
+ {D((R+1)n)D(Rn)D(3n)} .
+ \qquad\mathrm{(3)}}\]
+
+The elementary $n^2\log n$ is from splitting the powers of $n$ off $W$. For the list $(c,\alpha_c)=(1,3),(R-1,1),(R+2,1),(R+1,-1),(R,-1),(3,-1)$, add contributions with multiplicities. Their moments of degree $0,1,2$ are $2,0,-2$, respectively. Thus the \href{https://dlmf.nist.gov/5.17}{Barnes expansion, DLMF Section 5.17} gives
+\[\mathfit{n^2\log n+\log B_n\sim n^2\left(\tfrac32+\tfrac12\sum_c\alpha_c c^2\log c\right)
+ -\tfrac16\log n+2\zeta'(-1)-\tfrac1{12}\sum_c\alpha_c\log c+
+ \sum_{j\ge1}\frac{B_{2j+2}}{4j(j+1)n^{2j}}\sum_c\alpha_c c^{-2j}.
+ \qquad\mathrm{(4)}}\]
+
+Here $B_k$ without the normalization subscript $n$ in (3) denotes a Bernoulli number.
+
+\section{Equilibrium at every point of the deformation}
+
+The empirical measure maximizes in the limit
+\[
+{\cal L}(\mu)=\iint\log|x-y|\,d\mu(x)d\mu(y)+2s\int\phi\,d\mu
+\]
+over probability densities between zero and one on $[0,R]$. We first give and verify its solution. The signs at the two ends will also control the discrete error.
+
+Choose $A,D>0$, write $T=A+D,\ U=sD,\ K=\cosh T-\cosh A$, and impose
+\[
+R K=\cosh A+\cosh U,\qquad
+ (1+s)K=\sinh U+s(\sinh T-\sinh A).
+ \qquad\mathrm{(5)}
+\]
+These parameters exist uniquely. In coordinates $M=A+D/2,D$, the first equation reads
+\[
+R=\tfrac12\coth M\coth(D/2)-\tfrac12+
+ \frac{\cosh(sD)}{2\sinh M\sinh(D/2)} .
+\]
+At fixed $D$ this is strictly decreasing in $M$, hence for $M\ge D/2$ the value of $D$ never exceeds the value $D_0$ at $A=0$. Indeed with $A=0$ the ratio $(1+\cosh(sD))/(\cosh D-1)$ decreases strictly from infinity to a limit at most one, by its logarithmic derivative. At $R\ge3$ this gives $\cosh D_0\le2$. For $D\le D_0$,
+$2s\tanh(sD)\tanh(D/2)\le 2(\cosh D-1)/\cosh D\le1$.
+Thus the last term is nonincreasing in $D$, and the first term strictly decreasing. Starting at $M=D_0/2$ the solution $D(M)$ decreases continuously, tending to $\log(1+1/R)>0$.
+
+The second equation divided by $K$ asks for
+\[
+s\coth M+\frac{\sinh(sD)}{2\sinh(D/2)\sinh M}=1+s.
+\]
+The left side decreases strictly with $M$ along this branch, since the ratio $\sinh(sD)/\sinh(D/2)$ is nondecreasing in $D$ for $s\ge1/2$ (differentiate using that $x\coth x$ increases). It tends to $s$. Initially it exceeds $1+s$ because $\sinh(sD)\ge\sinh(D/2)$, $\sinh(D/2)^2\le1/2$, and $\coth(D/2)\ge\sqrt3$. Existence, uniqueness and continuous dependence follow. In particular $A,D,U$ stay in compact subsets of $(0,\infty)$ for fixed $R$.
+
+Put $d=1/K,\ m=d\cosh A,\ a=m-d,\ b=m+d$, so $0<a<b<R$ and $R-m=d\cosh U$. Set
+\[
+X(z)=\sqrt{(z-a)(z-b)}\sim z,\quad
+ y=(z-m+X)/d,\quad g(z)=(z/(z+1))^s.
+\]
+The candidate Stieltjes transform is
+\[\mathfit{G(z)=2s\log\frac{1+e^{-A}/y}{1+e^{-T}/y}
+       +\log\frac{1-e^{-U}/y}{1-e^U/y},
+ \qquad\mathrm{(6)}}\]
+
+with branches from infinity. Its coefficient of $1/z$ is $d[s(e^{-A}-e^{-T})+\sinh U]=1$ by (5). The only cut is $[a,R]$. On $a<x<b$ take $y=e^{i\theta}$ on the upper lip. The real part of $G_+$ is $\log g(x)$, using $x=d(\cosh A+\cos\theta)$ and $x+1=d(\cosh T+\cos\theta)$. Writing $\eta(q)=\arg(1+qe^{i\theta})$,
+\[
+-\Im G_+=\pi-\theta+2\eta(-e^{-U})+
+     2s[\eta(e^{-A})-\eta(e^{-T})].
+\]
+This lies strictly between 0 and $\pi$. The negative angle is strictly larger than $(\theta-\pi)/2$, and the positive difference is strictly below $\theta/2$. Both endpoint deviations from the limiting values are of first order in the angular distance, by the same strict bounds on angular derivatives at the endpoints. Explicitly the coefficient at $0$ in $\pi+\Im G_+$ is
+$1+2e^{-U}/(1-e^{-U})-2s[e^{-A}/(1+e^{-A})-e^{-T}/(1+e^{-T})]>0$.
+The coefficient at $\pi$ in $-\Im G_+$, as a multiple of $\pi-\theta$, is
+$(1-e^{-U})/(1+e^{-U})+2s[e^{-A}/(1-e^{-A})-e^{-T}/(1-e^{-T})]>0$.
+On $b<x<R$ the negative imaginary part is $\pi$, and on $0<x<a$ it is zero. Cauchy's formula therefore identifies (6) as the transform of a probability density $\rho_s=-\Im G_+/\pi$.
+
+For the inequality off the band, let $P_q(y)=(1+q/y)/(1+qy)$. Direct substitution of $z=m+d(y+y^{-1})/2$ gives on the two real complementary intervals
+\[\mathfit{\exp(\Re G_+-\log g)=
+  \left(\frac{P_{e^{-A}}(y)}{P_{e^{-T}}(y)}\right)^s
+       \left|\frac{y-e^{-U}}{1-e^{-U}y}\right|.}\]
+
+On $-e^A<y<-1$ both factors exceed one. On $1<y<e^U$ the ratio of the $P$'s exceeds $1/y$, and the last factor exceeds $y$. Consequently
+$L(x)=\int\log|x-t|\rho_s(t)\,dt+s\phi(x)$
+is strictly increasing up to the band, constant on it, then strictly increasing in the saturated region. Thus $L$ is smaller than the band value in the void and greater in the saturated region. This verifies the constrained maximum. For uniqueness, the log quadratic form is strictly negative on nonzero bounded, compactly supported signed densities of mass zero, by integrating $-|\widehat\nu(t)|^2/t$ on the positive half-line (regularize by $e^{-\delta t}$ and let $\delta\downarrow0$).
+
+We will need a holomorphic, nonvanishing factor. Write
+\[
+A_0=(R-z)g^2e^{-G},\qquad B_0=(R-z)e^G,\quad
+ S=A_0+B_0,\qquad H=(B_0-A_0)/X.
+\]
+On the band the two terms interchange across the cut. On $(b,R)$ the jumps of $G$ are multiples of $2\pi i$, and at $R$ its exponential has a simple pole cancelled by $R-z$. Hence $S,H$ are holomorphic near any interval $[l,R]$, $0<l<a$. At $a,b$ use the square-root expansions from the angles above. These expansions, the strict density bounds, the complementary inequalities and the nonzero pole coefficient at $R$ imply $H\ne0$ throughout the interval. By compactness one can choose $0<l<\min_s a(s)/3$ and a single sufficiently thin complex neighborhood of $[l,R]$ on which these facts hold uniformly.
+
+\section{Why the left cutoff is harmless}
+
+All estimates in what follows are uniform on the closed $s$-interval. The empirical measures concentrate exponentially on the above equilibrium, at speed $n^2$ outside any fixed weak neighborhood. Here are details to avoid an assumption about a rate of convergence. The number of subsets is $\exp(O_R(n))$, and any subsequential limit satisfies the density bound by the lattice spacing. The uniform convergence $\phi_h\to\phi$ even at the left edge follows by elementary integral comparison. The log kernel may be truncated at distance $\delta$ and then untruncated uniformly in distinct-site configurations. For each particle there are at most two others at each lattice distance $jh$, giving normalized error at most $2h\sum_{1\le j\le\delta/h}\log(\delta/(jh))=O(\delta)$ for the omitted pairs. The truncated diagonal is negligible for fixed $\delta$. A lower approximation is obtained by rounding the mass-midpoint quantiles of $\rho_s$ down to site cells. The spacing before rounding is at least $h$. The energy limit and uniqueness now give concentration by compactness, also along varying $s$ by passing to a convergent subsequence.
+
+In fact any particle below $2l$ has probability exponentially small in $n$. On a typical configuration remove such a particle and put it at an unused site of a compact subinterval of the open band. Such sites exist by the strict density bound. Uniformly over all eligible sites the sum of log distances to the other particles divided by $n$ is uniformly close to its equilibrium integral. Use exactly the preceding truncation estimate for a single site, then uniform continuity of the truncated functions. This applies at the removed site too. The gain in $L$ is bounded below by a positive constant. Hence the new weight is at least $e^{cn}$ times the old one, with at most $O(n^2)$ preimages for a specified new configuration. A finite cover in $s$ permits uniform choices of the subintervals and gaps. This proves the assertion including atypical configurations by the $n^2$ bound.
+
+From now on impose the hard cutoff $k\ge\lceil nl\rceil$, so that even at its first site occupancy is exponentially unlikely. Expectations of bounded statistics change by $O(e^{-c'n})$. This observation is used for the real-axis statistic in (3), before passing to contour integrals.
+
+\section{Exact equations and error control}
+
+The following is a centered version of the discrete loop equation in \href{https://arxiv.org/pdf/1505.03760\#page=28}{Borodin, Gorin and Guionnet, Section 4}. We give the insertion rule and the argument for all orders explicitly.
+
+On a contour surrounding $[l,R]$ inside the above neighborhood write
+\[\mathfit{D_h(z)=\sum_i\log\frac{z-x_i+h/2}{z-x_i-h/2},\quad
+ Y(z)=G_h(z)-G(z),\qquad
+ M_j(z_1,\ldots,z_j)=\mathbb E\prod_{i=1}^jY(z_i),\quad M_0=1.}\]
+
+Take finitely many insertion points $w_i$ strictly outside that contour, denoting their list by $I$. The expectation
+\[\mathfit{(R-z)\mathbb E\left[
+    g^2e^{-D_h}\prod_{i\in I}Y(w_i)
+   +e^{D_h}\prod_{i\in I}\left(Y(w_i)+
+        \frac{h^2}{(w_i-z)^2-h^2/4}\right)\right]
+ \qquad\mathrm{(7)}}\]
+
+extends holomorphically inside, up to an exponentially small simple-pole term. Indeed at $z=jh$ pair the first summand with the configuration having a particle at $z+h/2$ with the second having it at $z-h/2$, all other particles the same. The weight ratio is $g^{-2}$ for the moved one-body factor, and the square Vandermonde cancels the remaining product ratios. In case of collision the residue vanishes. The rational shift in (7) is just the change of $G_h(w_i)$ under that move. Distinct lattice sites imply simple poles. The factor $R-z$ kills the right endpoint residue. The unmatched left residue is exponentially small by the cutoff estimate and the bound $\prod_{i=1}^n(1+1/i)=n+1$ on its product factor. The inserted functions are bounded there. These facts also apply with repeated insertion points. Expanding on any fixed such contour gives
+\[
+D_h=\sum_{p\ge0}\frac{h^{2p}}{2^{2p}(2p+1)!}\,G_h^{(2p)} .
+ \qquad\mathrm{(8)}
+\]
+The convergent expansion has uniform remainders because the contour is separated from the sites.
+
+\textbf{Exterior inversion.} For boundary data $f$ write
+\[\mathfit{{\cal E} f(z)=\frac{1}{2\pi i}\oint_\Gamma \frac{f(t)}{z-t}\,dt,
+ \qquad z\ \text{outside }\Gamma ,}\]
+
+with counterclockwise orientation. It kills holomorphic interior terms and recovers exterior functions vanishing at infinity. Thus if the equation says $HX\,M_j+T$ is holomorphic inside in its first variable, the answer is
+\[
+M_j(z,\ldots)=-X(z)^{-1}{\cal E}(T/H)(z).
+ \qquad\mathrm{(9)}
+\]
+Indeed $XM_j$ is holomorphic outside and vanishes at infinity, since $Y=O(z^{-2})$ there. A uniformly small error in the equation gives an error of that order on any slightly larger contour, with all fixed derivatives by Cauchy's estimate. For the initial estimate we also use boundedness of the exterior projection in $L^2$ on the same smooth contour. To see it, parametrize a smooth simple regular contour by the unit circle. Its Cauchy kernel with the integration Jacobian differs from the circular kernel by a bounded function by Taylor expansion along the diagonal. On the circle the exterior projection just selects the negative Fourier modes.
+
+\textbf{Initial bounds.} The discrete ensemble is a rank-$n$ orthogonal projection process. Indeed the square of the determinant of the first $n$ orthonormal polynomials times the square roots of site weights gives the subset probabilities by Cauchy--Binet. Thus for real Lipschitz $f$ the variance of $\sum f(x_i)$ is
+\[\mathfit{\tfrac12\sum_{x,y}|f(x)-f(y)|^2|K_n(x,y)|^2
+ \le {\rm Lip}(f)^2\,\|(1-K_n)xK_n\|_{\mathrm{HS}}^2
+ \le R^2{\rm Lip}(f)^2.}\]
+
+For the last step multiplication by the coordinate leaves degrees at most $n-2$ inside the projection, giving rank at most one in the off-diagonal block. The same bound holds after multiplying the weights by $\exp(t f(x))$ for arbitrary real $t$. Twice integrating the resulting bound on the second derivative of the log moment generating function gives uniform sub-Gaussian centered moments. Use real and imaginary parts of the resolvent and its fixed derivatives. Consequently $G_h-\mathbb E G_h$ has every fixed $L^k$ norm $O(h)$ away from the interval.
+
+It remains to center at $G$. Write $m_h=\mathbb E G_h-G$. By concentration $m_h=o(1)$ uniformly on a fixed contour. In (7) with no insertions, (8), Taylor's formula, boundedness of all resolvents on that contour and the variance bound give
+\[
+S+HX\,m_h+O(|m_h|^2+h^2).
+\]
+The whole expression has zero exterior projection up to the exponentially small pole. Apply (9) in $L^2$, using that $X,H$ are bounded away from zero on the contour. This gives
+$\|m_h\|_2\le C(\|m_h\|_\infty\|m_h\|_2+h^2)$.
+Absorb the first term. On every slightly larger contour $m_h=O(h^2)$ uniformly by Cauchy's formula. Starting with any slightly smaller contour gives the estimate on every contour needed below. Hölder's inequality now gives $M_j=O(h^j)$, also for products involving any fixed derivatives of $Y$.
+
+\textbf{Coefficient algorithm and induction.} Define $m_{j,k}$ by $M_j\sim\sum_{k\ge0}h^k m_{j,k}$. Start with $m_{0,0}=1,\ m_{0,k}=0$ for $k>0$, and $m_{j,k}=0$ for $j>k$. At each $k\ge1$, in descending order $j=k,\ldots,1$, use (7) with $j-1$ insertions.
+
+\medskip\noindent\textbf{1.}\quad Expand $D_h-G$ by (8) using $G_h=G+Y$. Expand the two exponentials after removing $e^{\pm G}$, and expand each rational shift in even powers of $h$.
+\medskip\noindent\textbf{2.}\quad Replace expectations of products of $p$ copies of $Y$ by $M_p$, taking derivatives in distinct slots before coinciding their arguments. In the coefficient of $h^k$, retain $HX m_{j,k}$ as the only unknown. Call the rest $T_{j,k}$. For $j=1$ the constant $S$ is holomorphic. For $j>1$ the term $S M_{j-1}(I)$ is holomorphic in $z$ regardless of its value, so discard it exactly.
+\medskip\noindent\textbf{3.}\quad Set $m_{j,k}=-{\cal E}(T_{j,k}/H)/X$.
+
+This is triangular. Terms with explicit positive powers use earlier $k$. Among terms with no explicit power the constant has been discarded, the linear term is the unknown, and all the others involve $p>j$. Truncating Taylor series after degree $k$ in $Y$ costs $O(h^{k+1})$ by the moment bounds, since the variables are uniformly bounded on fixed contours and the coefficient functions are analytic. Explicit powers can likewise be truncated. To justify the induction rigorously, suppose the expansions through order $k-1$ are known with error $O(h^k)$. In descending $j$, all $p>j$ have already been expanded through $k$ with error $O(h^{k+1})$ or satisfy the initial bound $p>k$. All lower-order terms in the projected equation agree by the previous steps. Subtract them and apply (9) to the remaining equation. The error at exterior points is $O(h^{k+1})$. The contours can be nested finitely many times inside any prescribed positive distance from the interval. In particular the estimates are locally uniform on exterior product sets and hold on diagonals, since the inserted points need only be separated from the integration contour. This proves the induction including derivatives. Odd coefficients vanish by the same descending recursion, since all explicit powers are even.
+
+\section{The coefficients and two direct checks}
+
+Use the midpoint Euler--Maclaurin expansion on a contour in $\Re z>0$,
+\[\mathfit{\phi_h\sim\phi+\sum_{p\ge1}h^{2p}\phi_{2p},\qquad
+ \phi_{2p}(z)=\frac{B_{2p}(1/2)}{(2p)!}
+     \left[\partial_t^{2p-1}\log(z+t)\right]_{t=0}^{1},}\]
+
+where $B_j(x)$ is the Bernoulli polynomial. The derivative bounds on a fixed contour give uniform errors to every finite order. The complete rule for (1) is to add to (4) the coefficients of
+\[\mathfit{2h^{-2}\int_{1/2}^1\oint
+ \left(\phi+\sum_{p\ge1}h^{2p}\phi_{2p}\right)
+ \left(G+\sum_{q\ge1}h^{2q}m_{1,2q}\right)\frac{dz}{2\pi i}\,ds.
+ \qquad\mathrm{(10)}}\]
+
+Indeed the contour identity for the empirical law is exact after the exponentially harmless cutoff. Expanding through degree $2J+3$ before multiplication by $h^{-2}$ and using vanishing of odd terms gives the error in (1). No unknown limiting free-energy constant is needed.
+
+For example the leading coefficient adds $2\int_{1/2}^1\int\phi\,\rho_s\,dx\,ds$ to the $n^2$ coefficient of (4). For the constant the recursion gives
+\[\mathfit{m_{2,2}(z,w)=\frac{(z-m)(w-m)-d^2-X(z)X(w)}
+                    {2(z-w)^2X(z)X(w)},\qquad
+ m_{2,2}(z,z)=\frac{d^2}{4X(z)^4},}\]
+
+\[
+m_{1,2}=-\frac1X\,{\cal E}\left(
+   X\,G''/24+\frac{S}{2H}\frac{d^2}{4X^4}\right).
+\]
+To check the first formula, the insertion term in (7) is $B_0/(w-z)^2$. Its quotient by $H$ differs from $X(z)/(2(w-z)^2)$ by an interior holomorphic function. Apply (9) and differentiate the divided difference of ${\cal E}X=X-z+m$. The identity
+$(uv-d^2)^2-(u^2-d^2)(v^2-d^2)=d^2(u-v)^2$
+gives the diagonal limit. In the mean equation the two inhomogeneous terms are the first correction in (8) and the quadratic term of the exponential. For quadrature, reversing contours in $\oint\phi m_{1,2}\,dz/(2\pi i)$ replaces the outer integral by the analytic kernel
+\[
+J(v)=\frac1\pi\int_0^\pi
+ \frac{\phi(m+d\cos t)-\phi(v)}{m+d\cos t-v}\,dt.
+\]
+This follows by first subtracting $\phi(v)$, whose contribution divided by $X(z)(z-v)$ integrates to zero, then shrinking onto the cut. The remaining midpoint contribution integrates to $(G(-1)-G(0))/24$.
+
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$R$&$F(R)$&$C(R)$&Absolute error at $n=25$\\
+\midrule
+3&2.846246152615&$-0.195899203746$&0.000020515\\
+4&3.620526609814&$-0.208247470090$&0.000021348\\
+5&4.232598221812&$-0.214078466738$&0.000021796\\
+\bottomrule
+\end{tabular}
+\end{center}
+The error compares $n^2 F-\log(n)/6+C$ with $\log Z_n$.
+
+heart69.py tests (2) against exact finite determinants of the actual honeycomb adjacency matrix. The unsigned determinant in absolute value counts tilings because all bounded faces are hexagons. The program checks nine polygons, both integer-weight residue identities with a nonconstant insertion, and the MacMahon normalization for 30 parameter choices. For $R=3$ the counts for $n=1,2,3$ are $14,64260,91160455958$. coefficients69.py uses NumPy and SciPy for a separate quadrature of (10) through the constant and compares with the exact integer determinants through size 25. Its reported errors are numerical comparisons.
+
+\section{Lean scope}
+
+Poles69.lean verifies the centered ratios, insertion, residue cancellation and endpoint product bound. Endpoints69.lean proves the initial mass inequality, the absorption estimate and the two Barnes cancellations. Band69.lean proves both real inequalities for the branch factors and the parameter identities. Cov69.lean verifies the algebra for the covariance, diagonal value and variance comparison. The proof of the all-order estimate, in particular the holomorphic and probabilistic arguments, is given in prose.
+
+
+\section{The finite part without the bulk coefficient}
+
+For the Figure 16 polygon and fixed rational $R$ in the expansion, use admissible sizes $n$ so $Rn$ is integral. Define
+\[
+C_n=\frac{4\log Z_n-\log Z_{2n}}{3}+\frac{\log n}{6}-\frac{\log2}{18}.
+\]
+This estimates the finite part $C(R)$ without calculating the leading free energy. Substitution gives
+\[
+C_n=C(R)+\sum_{j=1}^J\frac{4-4^{-j}}3 c_j(R)n^{-2j}+O_{R,J}(n^{-2J-2}).
+\]
+In particular $2^{-1/6}\sqrt n\,Z_n^4/Z_{2n}\to e^{3C(R)}$.
+
+For any fixed desired order, set $C_n^{(0)}=C_n$ and repeat
+\[
+C_n^{(j)}=\frac{4^j C_{2n}^{(j-1)}-C_n^{(j-1)}}{4^j-1}\quad(j\ge1).
+\]
+The leading remaining $n^{-2j}$ term cancels at each step, so the error is $O_{R,j}(n^{-2j-2})$. This uses only $j+2$ partition values on a geometric sequence. It is an asymptotic acceleration. A numerical confidence interval would additionally require an explicit bound on the original remainder.
+
+Lean checks the initial cancellation and general extrapolation identity. The all-order expansion is an input.
+
+The last identities are checked in \texttt{ScaleEstimates.lean} from the expansion hypothesis. The finite determinant calculations and elimination of the extensive term do not by themselves establish the all-order remainder.
+
+\section{Why a polygon need not have a single series}\label{sectors}
+
+There are exact dilations of a fixed polygonal lozenge domain whose
+finite part has two limits. We give a recursion to \emph{all orders}
+for both limits. This is a different issue from rounding a vertex.
+All vertices below are integral at every scale.
+
+Fix a sufficiently large integer $K$, put $m=Kn$ and use
+$A=2m-n$, $B=2m+n$. In the coordinates of the first example take
+\[
+ [-B,A]^2\cap\{|x-y|\le B\},\qquad
+ \text{with the interior of }[-m-n,-n]\times[-n,m-n]\text{ removed}.
+\]
+The rhombic hole lies strictly inside. Let $Z_n^\circ$ count the
+tilings with no constraint on the height of the hole. The domain
+is the exact $n$-fold dilation of its $n=1$ version.
+
+\begin{theorem}\label{thm:two}
+For this family and every $J\ge0$,
+\[
+ \log Z_n^\circ
+  =m^2 F_*-\tfrac13\log m+C_{n\bmod2}
+       +\sum_{j=1}^J c_{j,n\bmod2}m^{-2j}
+       +O_{K,J}(m^{-2J-2}).
+\]
+For the single interval $[a,b]\subset(1/4,9/4)$ specified below,
+\[
+ C_1-C_0=\tfrac12\log
+       \frac{\sqrt b-\sqrt a}{\sqrt b+\sqrt a}<0.
+\]
+In particular there is no expansion with one constant term in
+powers and logarithms of the mesh. This failure occurs with uniform
+weights and tileability at every integer scale.
+\end{theorem}
+
+The connection between filling fractions, holes and oscillating
+discrete Gaussian laws is developed by
+\href{https://arxiv.org/html/2601.16377v1}{Borot, Gorin and Guionnet},
+especially Chapters 9--11. A fluctuation law for the filling does not
+by itself fix the absolute normalization. We use the reflected
+moment determinant to retain that normalization. The proof below
+only needs the elementary lozenge slice count, and gives the
+parity difference without assuming a multi-interval expansion.
+
+\subsection{The count and its two blocks}
+
+Use the section $y-x=m$. In increasing diagonal order the $r=m+n$
+lozenge locations lie in $1,\ldots,3m$. Location $\ell$ denotes
+the unit square with lower corner $(\ell-1-B,\ell-1-r)$.
+The two trapezoid counts, by the interlacing dimension formula,
+are
+\[
+ \frac{\Delta(E)}{D(r)},\qquad
+ \frac{\Delta(E\cup U\cup V)}{D(r+2m)},\quad
+ U=[1-m,0]_{\mathbb Z},\quad V=[3m+1,4m]_{\mathbb Z}.
+\]
+Here $E$ is the set of section locations and $\Delta$ is the
+positive Vandermonde in increasing order. For the short side
+successive section lengths decrease by one down to zero. On
+the long side pad the section at each end by the $m$ forced
+locations, one forced triangular array per end, to get decreasing
+lengths from $r+2m$. Consecutive entries in each padded block force
+the row above between them. Removing those triangles recovers
+the original side. This is also the section construction in
+\href{https://arxiv.org/html/2601.16377v1}{the preceding reference},
+Lemmas 11.3 and 11.5, with $B=C$ and $\mathfrak t=3m+n$.
+
+Requiring $H=[m+1,2m]_{\mathbb Z}\subset E$ forces the rhombus
+since a run of consecutive locations forces the shorter runs on
+both sides. Conversely the hole can be filled uniquely by its
+parallel lozenges. Write $S=[1,m]_{\mathbb Z}\cup[2m+1,3m]_{\mathbb Z}$,
+$X=E\setminus H$ and $(v)_m=\prod_{j=0}^{m-1}(v+j)$. Then
+\[
+ Z_n^\circ=P_{m,n}\sum_{\substack{X\subset S\\ |X|=n}}
+ \Delta(X)^2\prod_{\ell\in X}
+   (\ell)_m(3m+1-\ell)_m(m+1-\ell)_m^2,
+\]
+\[
+ P_{m,n}=\frac{D(m)^6D(5m)D(3m)^3}
+ {D(4m)^2D(2m)^4D(m+n)D(3m+n)} .
+\]
+Indeed each cross product between two consecutive blocks of length
+$m$ separated by $d$ unused sites is
+$D(d+2m)D(d)/D(d+m)^2$. The three cross products of the fixed
+blocks have gaps $m,m,3m$.
+
+Set $x_j=(j+1/2)/m$ for $0\le j<m$, $u(x)=(3/2-x)^2$, and
+\[
+ W_m(x)=\prod_{j=0}^{m-1}(x+x_j)(3-x+x_j)(1-x+x_j)^2.
+\]
+After translating the full row to its center and scaling by $m$,
+the two sites $\pm\sqrt{u(x_j)}$ have identical weight $W_m(x_j)$
+after a factor $m^{4m}$ is extracted. Cauchy--Binet for the
+monomials of degree $0$ through $n-1$, with measure of mass
+$W_m(x_j)/m$ at each site, now gives exactly
+\[
+ Z_n^\circ=P_{m,n}m^{n^2+4mn}
+            H_{0,\lceil n/2\rceil}H_{1,\lfloor n/2\rfloor},\qquad
+ H_{e,k}=\det\left[\frac{2}{m}\sum_{j=0}^{m-1}
+ W_m(x_j)u(x_j)^{p+q+e}\right]_{p,q=0}^{k-1}.
+\]
+The splitting is by even and odd monomials, since every odd
+moment vanishes. The exponent $n^2$ incorporates $n(n-1)$ for
+the squared differences and $n$ for the measure.
+
+
+\subsection{An exponentially accurate quadrature at low density}
+
+On $0\le x\le1$ let
+\[
+ f(x)=\int_0^1\log\big[(x+s)(3-x+s)(1-x+s)^2\big]\,ds .
+\]
+It is strictly concave with derivative tending to $+\infty$ at
+zero and $-\infty$ at one. Thus it has a unique nondegenerate
+maximum $x_*$ in the interior. Write $u_*=u(x_*)$ and
+$V(u)=-f(3/2-\sqrt u)$. Fix a small closed interval $I$ about
+$u_*$ such that $V$ is analytic and strictly convex on a
+neighborhood. It can be shortened in what follows. Put $h=1/m$.
+Midpoint Euler--Maclaurin on any sufficiently small complex
+neighborhood of $I$ gives, with all fixed derivatives,
+\begin{equation}\label{Ve}
+ V_{e,m}(u)=-h\log W_m(3/2-\sqrt u)-h(e-\tfrac12)\log u
+ \sim V(u)-h(e-\tfrac12)\log u+\sum_{j\ge1}h^{2j}V_{2j}(u).
+\end{equation}
+Here the logarithms are continued from their positive real arguments.
+Each $V_{2j}$ is minus the midpoint correction to the integral
+in $f$, namely $-B_{2j}(1/2)/(2j)!$ times the difference of
+the $(2j-1)$st derivatives of its integrand at one and zero.
+This formula also specifies all the input coefficients.
+
+\begin{lemma}\label{quad69}
+For $e=0,1$ and $k/m$ sufficiently small,
+\[
+ \log H_{e,k}
+ =\log\det\left[\int_I u^{p+q}e^{-mV_{e,m}(u)}\,du
+                     \right]_{p,q=0}^{k-1}+O(e^{-c m})
+\]
+with $c>0$ independent of $k,m$.
+\end{lemma}
+
+\begin{proof}
+Compare quadratic forms on real polynomials $p$ of degree less
+than $k$, so no estimate of a monomial matrix condition number
+is needed. First $m^{-1}\log W_m\to f$ uniformly on $[0,1]$.
+For the factors possibly vanishing at an endpoint, monotonicity
+bounds the midpoint error after the first cell by
+$O(\log(m+1)/m)$ uniformly, and scaling the first cell gives
+$O(1/m)$. Consequently outside $I_x=u^{-1}(I)\cap[0,1]$ the
+discrete weights lose a fixed exponential factor relative to
+$e^{mf(x_*)}$.
+
+Here are details of the quadrature inside $I_x$. Change its
+endpoints by $O(1/m)$ to integer multiples of $1/m$, leaving
+the same midpoint sites, breaking any tie in either direction.
+On the resulting interval use the analytic integrand
+\[
+ F(z)=2W_m(z)u(z)^e p(u(z))^2.
+\]
+On a fixed thin rectangle over this interval,
+$\log |W_m(z)|\le m(f(\Re z)+C|\Im z|^2)+O(1)$
+by Taylor expansion and reality on the real line.
+Thus the vertical sides retain a fixed loss relative to the
+maximum. On the horizontal sides of height $\pm\delta$ the
+quadrature kernel gives a loss $2\pi\delta-C\delta^2>0$
+for small fixed $\delta$.
+Explicitly integrate $-\pi\tan(\pi m z)F(z)/(2\pi i)$
+counterclockwise around the rectangle. Its residues sum to
+the midpoint sum with mesh factor $1/m$. On the horizontal
+sides $-\pi\tan(\pi m z)$ equals $\mp i\pi+O(e^{-2\pi m\delta})$.
+The constant parts give the integral on the real interval up
+to vertical connectors. The tangent is bounded on the vertical
+sides since their real parts are integer mesh points. This
+also controls the error of returning to the fixed endpoints.
+
+The total error is at most
+$C e^{m(f(x_*)-\eta)}\sup_{u\in Q}|p(u)|^2$ with fixed
+$\eta>0$ and a fixed compact $Q$ containing $u([0,1])$ and
+the complex images just used. Choose a smaller interval
+$I_0\subset I$ about $u_*$ where $-V\ge f(x_*)-\eta/3$.
+The integral form is bounded below by
+$c e^{m(f(x_*)-\eta/3)}\int_{I_0}|p|^2$ by \eqref{Ve}
+and $2\,|dx|=du/\sqrt u$ with positive orientation in $u$.
+On $Q$ we have
+$\sup|p|^2\le C_1^{k+1}\int_{I_0}|p|^2$.
+For instance expand in orthonormal Legendre polynomials on
+$I_0$ and use their three-term recurrence, whose coefficients
+are bounded after affine rescaling. Taking $k/m$ sufficiently
+small makes the relative error exponentially small. Conjugate
+both forms by the inverse square root of the integral form.
+All eigenvalues for the discrete form are then $1+O(e^{-c m})$.
+Summing their logarithms only changes $c$.
+\end{proof}
+
+\subsection{The continuous determinant with its normalization}
+
+For $t=k/m$ in a compact subinterval of a sufficiently small
+positive interval and a real analytic potential $U$ near $V$,
+put
+\[
+ \mathcal H_k(U)=\frac1{k!}\int_{I^k}\Delta(u)^2
+                   \prod_i e^{-mU(u_i)}du_i,
+\]
+\[
+ F_U(t)=\max_{\mu(I)=t}
+   \left\{\iint\log|u-v|\,d\mu(u)d\mu(v)-\int U\,d\mu\right\}
+\]
+over positive measures. The determinant of Lemma~\ref{quad69}
+is $\mathcal H_k(V_{e,m})$ by expanding two Vandermondes.
+
+\begin{lemma}\label{cont69}
+Uniformly on a small analytic neighborhood of $V$ (real on $I$)
+there are smooth coefficient functions of $U,t$ such that
+\[
+ \log\mathcal H_k(U)\sim
+  m^2F_U(t)+k\log(2\pi)-\tfrac1{12}\log m+
+  C_U(t)+\sum_{j\ge1}m^{-2j}C_{U,j}(t).
+\]
+Here smoothness in $U$ includes Taylor expansion to any fixed
+order in the analytic norm on a fixed larger neighborhood.
+\end{lemma}
+
+\begin{proof}
+We supply the recursion to make explicit the uniformity needed
+when both $U$ and $t$ change with $m$. Deform from the Gaussian
+$U_0(u)=V(u_*)+V''(u_*)(u-u_*)^2/2$ by
+$U_s=(1-s)U_0+sU$. Shorten $I$ at the outset if necessary.
+The curvatures are uniformly positive, and all minima lie
+strictly inside a common smaller interval. In this proof write
+$Q=U_s$.
+
+\textbf{Equilibrium.} With $\langle g\rangle$ the average of
+$g(c+d\cos\theta)$ over $0\le\theta\le\pi$, determine $c,d$ by
+\[
+ \langle Q'\rangle=0,\qquad
+ \langle (u-c)Q'(u)\rangle=2t,\qquad a=c-d,\quad b=c+d .
+\]
+At $t=0$ take $c$ the minimum and $d=0$. In variables $(c,d^2)$
+the Jacobian there is triangular with diagonal $Q''(c),Q''(c)/2$.
+Thus these parameters depend smoothly on the potential and mass,
+with $d^2=4t/Q''(c|_{t=0})+O(t^2)$. For small fixed positive
+$t$, $[a,b]$ is well inside $I$. Put
+\[
+ X(z)=\sqrt{(z-a)(z-b)}\sim z,\qquad
+ S(z)=\left\langle\frac{Q'(z)-Q'(u)}{z-u}\right\rangle .
+\]
+The average of divided differences is positive on $I$ and
+nonzero on a common complex neighborhood. The equilibrium
+measure and its Cauchy transform are
+\[
+ d\mu(u)=\frac{S(u)}{2\pi}\sqrt{(b-u)(u-a)}\,
+       \mathbf1_{[a,b]}\,du,\qquad
+ G(z)=\tfrac12(Q'(z)-S(z)X(z)).
+\]
+Indeed $\langle1/(z-u)\rangle=1/X(z)$, so the last expression
+extends outside the cut as
+$X(z)\langle Q'(u)/(z-u)\rangle/2$, with leading term $t/z$.
+The jump gives the density. The derivative of
+$2\int\log|u-v|d\mu(v)-Q(u)$ vanishes inside the band and
+is $-S(u)X(u)$ outside. Thus its maximum is the band and the
+Euler inequalities hold. Strict concavity of logarithmic energy
+at fixed mass gives uniqueness.
+
+To see weak concentration directly, truncate the log kernel below
+at $-M$, bound the exponent above by the resulting continuous
+energy times $m^2$ with diagonal error $kM$, then send $M$ to
+infinity. A matching lower bound follows by integrating over
+intervals of radius $m^{-3}$ around mass quantiles spaced by
+$1/m$. The uniformly bounded density gives quantile gaps at
+least $c/m$, so close pairs cost at most
+$O(\delta|\log\delta|)m^2+o(m^2)$ at separation below $\delta$.
+The volume and factorial cost $O(m\log m)$ in the logarithm.
+Compactness and uniqueness give uniform convergence in probability
+of the empirical measure of mass $t$ to $\mu$. Uniformity follows
+also by taking subsequences of the analytic potentials on a smaller
+neighborhood and of the masses.
+
+\textbf{Boundary terms.} The one-point density at either endpoint of
+$I$ is exponentially small. It is
+\[
+ e^{-mQ(v)}\sup_{\deg p<k}
+       \frac{|p(v)|^2}{\int_I |p|^2 e^{-mQ}},
+\]
+where the supremum excludes zero. This is the reproducing kernel
+formula from orthogonal polynomials. Use the inner interval
+estimate in Lemma~\ref{quad69} with the uniform loss in $-Q$ at
+the endpoints. Decrease the allowable $k/m$ once more. The same
+proof compares the truncated Gaussian with the full Gaussian
+determinant to exponential relative accuracy. For the unbounded
+tails the Legendre recurrence adds a factor
+$(C(1+|u|))^{2k+2}$, absorbed by the Gaussian loss there.
+
+
+\textbf{Loop equation.} Let $L=m^{-1}\sum_i\delta_{u_i}$,
+$G_m(z)=\int(z-u)^{-1}dL$, $Y=G_m-G$, and for a list $W$
+write $P_W=\prod_{w\in W}Y(w)$. Integrating the sum of the
+$u_i$ derivatives of $(z-u_i)^{-1}P_W$ times the density and
+dividing by $m^2$ gives
+\begin{align*}
+ &\mathbb E\left[
+   \left(G_m(z)^2-\int\frac{Q'(u)}{z-u}\,dL(u)\right)P_W\right]\\
+ &\hspace{1cm}+h^2\sum_{w\in W}\mathbb E\left[
+    P_{W\setminus w}\int\frac{dL(u)}{(z-u)(w-u)^2}\right]
+       =O(e^{-c m}).
+\end{align*}
+Each occurrence of $w$ is removed separately. The derivative
+of the pole supplies the diagonal of the square and the pairs
+from the Vandermonde supply its off-diagonal. Bounded insertions
+away from $I$ preserve the boundary estimate.
+
+Write the first parenthesis as
+\[
+ G_m^2-Q'G_m+
+     \int\frac{Q'(z)-Q'(u)}{z-u}\,dL(u).
+\]
+The integral is holomorphic in $z$ on the interior of a contour
+surrounding $I$. So is $G^2-Q'G=(S^2X^2-(Q')^2)/4$.
+Consequently, modulo these holomorphic terms, the equation
+has linear term $-S X\,\mathbb E[Y(z)P_W]$ and the rest is
+$\mathbb E[Y(z)^2P_W]$ plus the displayed $h^2$ insertions.
+Divide the rest by $S$, apply the exterior projection of (9)
+and divide by $X$ to obtain the desired moment. The insertions
+are divided differences and derivatives of $G_m$ since
+\[
+ \int\frac{dL(u)}{(z-u)(w-u)^2}
+   =-\partial_w\frac{G_m(z)-G_m(w)}{w-z}.
+\]
+Use a slightly inner contour for $z$ so all other arguments
+are exterior.
+
+For completeness the estimates closing the recursion are identical
+in strength to those preceding (9). The continuous joint density is
+the squared orthogonal-polynomial determinant divided by $k!$.
+The variance bound by the Hilbert--Schmidt norm works with the
+integral kernel, since multiplication by the coordinate again
+has off-diagonal rank at most one. The same holds under every
+real exponential tilt of the weight by a bounded Lipschitz test.
+Thus the centered resolvent and all fixed derivatives have
+$L^p$ norms $O(h)$ on fixed exterior contours. For the mean error
+$w=\mathbb E Y$ the no-insertion equation gives
+$\|w\|_2\le C(\|w\|_\infty\|w\|_2+h^2)$ on the contour. Weak
+concentration gives $\|w\|_\infty=o(1)$. Absorb and move to a
+slightly larger contour to get $w=O(h^2)$. The product moments
+of $j$ factors of $Y$ are therefore $O(h^j)$.
+
+At order $h^p$ compute these moments for $j=p,p-1,\ldots,1$.
+The quadratic term uses the already computed $j+1$ moment at
+the same order, and the divided differences use order $p-2$.
+The $j>p$ moments have zero coefficient. Project as above.
+At each step the error after subtracting lower orders is
+$O(h^{p+1})$ because this is true of the quadratic term by
+descending induction and of the insertion terms by their $h^2$
+factor. Nested contours, as for (9), give all derivatives and
+allow coalescing arguments. Thus only even powers occur.
+
+\textbf{Integration.} The derivative with respect to $s$ of the
+logarithm is $-m^2\mathbb E\int(U-U_0)\,dL$. Use the contour
+integral of the mean resolvent to expand it and integrate
+$s$ from zero to one. The leading coefficient is the derivative
+of $F_{U_s}$ by the variational inequalities, or differentiation
+at its unique maximizer. With $q=V''(u_*)$ the starting determinant
+on the whole line is
+\[
+ e^{-mk V(u_*)}(2\pi)^{k/2}D(k)(mq)^{-k^2/2}
+\]
+by the monic Hermite norms. Its Barnes expansion contributes
+$k\log(2\pi)-(\log m)/12$ outside the leading and even terms.
+The leading term equals $m^2F_{U_0}(t)$ by the same concentration
+calculation. All coefficient operations are smooth in $t$ and
+in $U$ by the implicit equations, averages and contour integrals
+on fixed neighborhoods. The estimates are uniform for all the
+interpolations in question. This proves the lemma.
+\end{proof}
+
+\subsection{Extracting the difference}
+
+Set $t=1/(2K)$, $d=0$ for even $n$ and $d=1/2$ for odd $n$.
+Choose $K$ large enough for the two preceding lemmas, with
+$t\pm dh$ in a common compact interval of allowed masses for
+large $n$. This choice is made once, independently of expansion
+order. The two determinants have masses $t+dh,t-dh$ and
+potentials \eqref{Ve} with $e=0,1$ respectively. Changing the
+sign of $h$ interchanges the two formal inputs. Thus their
+smooth terms sum to even powers after the displayed linear
+and logarithmic normalizations have been removed.
+
+Here is the full coefficient rule. For each pair $(v,\alpha)$ in
+\[
+ (1,6),\ (5,1),\ (3,3),\ (4,-2),\ (2,-4),\
+ (1+1/K,-1),\ (3+1/K,-1)
+\]
+add $\alpha\log D(vm)$ by the Barnes expansion. Add
+$(n^2+4mn)\log m$ and the two expansions of Lemma~\ref{cont69}
+by Taylor substitution. The three moments $\sum\alpha$,
+$\sum\alpha v$, $\sum\alpha v^2$ are $2,-2/K,-8/K-2/K^2$.
+They give cancellation of $m^2\log m$ and the linear term,
+leaving the claimed $-\tfrac13\log m$. In particular
+\[
+ F_*=2F_V(t)+
+    \sum_{(v,\alpha)}\alpha v^2\big(\tfrac12\log v-\tfrac34\big).
+\]
+Use two extra orders before multiplication by $m^2$ and one more
+odd order before cancellation for the asserted remainder.
+
+Write $J(t)=\int\log u\,d\mu_t(u)$ for the mass-$t$ equilibrium
+at $V$. The potential derivative of $F$ in direction $R$ is
+$-\int R\,d\mu_t$. The terms involving $d$ in the order-one
+coefficient are therefore exactly
+\[
+ d^2 F_V''(t)-d J'(t).
+\]
+Indeed the two first potential corrections to $F$ are
+$-hJ(t+dh)/2$ and $hJ(t-dh)/2$. The second potential corrections
+and $C_U$ contribute equally to the two parities.
+
+For clarity, the mass derivative of $\mu_t$ is the arcsine
+probability measure on $[a,b]$. Differentiate the Cauchy
+transform in the equilibrium calculation. Its derivative has
+opposite boundary values across the band, at most inverse square
+root growth at the endpoints and leading term $1/z$ at infinity.
+Multiplication by $X$ makes it entire with limit one, hence
+the derivative is $1/X$. Differentiation of the constant
+Euler value $F_V'(t)$ at a fixed interior point now yields
+\[
+ F_V''(t)=2\log\frac{b-a}{4},\qquad
+ J'(t)=2\log\frac{\sqrt a+\sqrt b}{2}.
+\]
+The first formula is the logarithmic potential of the arcsine
+law on its interval, computed also by taking the endpoint
+limit and integrating $\log(1-\cos\theta)$. For the second,
+factor $c+d_0\cos\theta$ with $c=(a+b)/2$, $d_0=(b-a)/2$ as
+$|(\sqrt b+\sqrt a)/2+e^{i\theta}(\sqrt b-\sqrt a)/2|^2$
+and average. Taking $d=1/2$ proves Theorem~\ref{thm:two}.
+
+\textbf{Finite checks.} The accompanying \texttt{hole69.py}
+compares the cut formula and the even and odd Gram blocks for
+all $1\le n\le m\le6$. For $m\le4$ it also builds every triangle
+of the punctured polygon and takes the absolute determinant of
+its bipartite adjacency. The inherited honeycomb signs work
+because every tiling extends by the same fixed tiling of the
+hole. For instance $(m,n)=(2,1),(2,2)$ give $34\,944$ and
+$47\,424$. These integer checks concern the finite identities.
+The large-$K$ error control is the argument above.
+
+\section{A simply connected check on the square lattice}
+
+For comparison, a single series also fails for a rectangle of
+dominoes with no holes. The parity dependence is classical, see
+\href{https://doi.org/10.1063/1.1705162}{Ferdinand} and the
+\href{https://arxiv.org/abs/1904.05123}{even-by-even expansion
+of Izmailian, Papoyan and Ziff}. We include a short all-order
+derivation for one exact dilation, so the role of the mesh is explicit.
+
+Take the $2n$ by $n$ rectangle of unit squares with free boundary,
+and put $h=(2n+1)^{-1}$, $s=(-1)^n$, $v_j=j+1/2$ and
+$A(x)=\operatorname{arsinh}(\sin\pi x)$. Its partition function
+is
+\[
+ Z_n^\square=\prod_{j=0}^{n-1}
+  \frac{\exp((n+1)A(hv_j))+s\exp(-(n+1)A(hv_j))}
+       {2\cosh A(hv_j)} .
+\]
+Indeed give the horizontal edges weight one and the vertical edges
+weight $i$ in the square-grid Kasteleyn matrix. The alternating
+face ratio is $-1$ and the absolute determinant of the full
+symmetric weighted adjacency matrix is the square of the count.
+Diagonalize in the horizontal sine basis. The eigenvalues of the
+horizontal path occur in opposite pairs $\pm2\sin(\pi h v_j)$,
+giving vertical tridiagonal determinants of equal absolute value.
+At $r=\exp A(hv_j)$ the positive one has diagonal $r-r^{-1}$ and
+off-diagonal $i$. Its length-$k$ determinant has initial values
+$1,r-r^{-1}$ and recursion
+$D_{k+2}=(r-r^{-1})D_{k+1}+D_k$.
+Solving it gives the product above.
+
+In its logarithm, the smooth sum
+\[
+ \sum_{j=0}^{n-1}\big[(n+1)A(hv_j)
+          -\log(2\cosh A(hv_j))\big]
+\]
+has a common expansion to every order by midpoint Euler--Maclaurin
+on $[0,(1-h)/2]$ followed by Taylor expansion of the moving upper
+endpoint. The remaining sum consists of the terms
+\[
+ b_{s,j}(h)=\log\big(1+s\exp(-(1+h)v_j B(hv_j))\big),
+ \qquad B(x)=A(x)/x,\quad B(0)=\pi .
+\]
+On $[0,1/2]$ the function $B$ is smooth and bounded below by a
+positive constant. For $0\le w\le h$ and $j<n$, derivatives of
+order $p$ of $b_{s,j}(w)$ are bounded by
+$C_p(1+v_j)^{2p}e^{-c v_j}$, including for the minus sign since
+$v_j\ge1/2$. Taylor's theorem therefore permits termwise expansion
+with a summable remainder at every order. Extend the resulting
+coefficient sums to infinity with exponentially small error.
+The corrections at order one are
+\[
+ \sum_{j\ge0}\log(1+s e^{-\pi(j+1/2)}).
+\]
+They have opposite strict signs. Hence a single mesh-independent
+finite part is impossible even here. This calculation uses the
+square lattice. The preceding two families use the honeycomb
+lattice. The results provide recursions in the stated cases and
+a counterexample to unrestricted mesh independence. They do not
+classify the possible expansions on every simply connected
+honeycomb polygon.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Heart69.cancellation} and \texttt{Heart69.telescope} check the residue and product identities. \texttt{Heart69.params}, \texttt{Heart69.twoPoint} and \texttt{Heart69.barnes} check equilibrium, covariance and normalization algebra. \texttt{HoleSectors.pairMoment}, \texttt{HoleSectors.barnes}, \texttt{HoleSectors.polePair} and \texttt{HoleSectors.gap} check the even and odd splitting, normalizations, loop cancellation and strict finite-part discrepancy. \texttt{RectangleModes.recur} and \texttt{RectangleModes.tail} verify the rectangle recurrence and factorization. The uniform analytic estimates and recursions are proved in the text.\par}
+
+The accompanying \texttt{Kenyon069.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129}{\emph{Lectures on Dimers}}.
+\bibitem{BGG} A. Borodin, V. Gorin and A. Guionnet, \emph{Gaussian asymptotics of discrete $\beta$-ensembles}, \href{https://arxiv.org/abs/1505.03760}{arXiv:1505.03760}.
+\bibitem{D} NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/5.17}{Section 5.17}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129v1\#page=54}{Lectures on Dimers, \S{}12, item 2, pp. 54--55}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

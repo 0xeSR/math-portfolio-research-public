@@ -1,0 +1,1 @@
+20 transitive source files, 13 byte-identical to previously independently rebuilt canonical GSW008 prior proof, 7 new independently fresh root rebuilds with standard axioms. Published Lemma S2.5 calculus fully discharged, actual constrained concentration and ridge endpoint no unproved monotonicity premise. Rebuild all using replay.sh.

@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The complexity of fair EF1 necklace bisection}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the computational complexity question in Section~6.5 of Alon, Grabarz, Grytczuk and Wi\k{e}c\l awska (arXiv:2612.09956v1). Given an explicitly represented necklace with $k$ colours of even multiplicities and nonnegative binary rational bead values, finding a fair, envy-free-up-to-one-bead bisection using at most $k+1$ cuts is PPA-complete. PPA-hardness holds even for valuations in $\{0,1\}$. The upper bound uses polynomial-time recovery from a high-precision approximate consensus-halving solution.
+\end{abstract}
+\begin{theorem}
+For the explicit bit model described in the abstract, the fair EF1 bisection search problem with at most $k+1$ cuts is PPA-complete under polynomial-time search reductions.
+\end{theorem}
+\begin{proof}
+For hardness, take an ordinary two-thief necklace splitting instance with $k$ colours of even multiplicities. Give every original bead value zero and append four consecutive beads of a single new colour, with values $0,0,1,1$. The allowed cut count is now $k+2$. Every fair split divides those four beads two-two. At most one internal cut would have to occur at their midpoint and put both unit-valued beads on the same side; such a split is not EF1. Thus at least two cuts are internal to the appended block. Restricting any solution to the original beads yields a fair ordinary bisection with at most $k$ cuts. The reduction adds only four beads, and ordinary two-thief necklace splitting is PPA-complete~\cite{FG2}.
+
+For membership, clear rational denominators by multiplying all values by their product. The bit length of this scaling factor is polynomial. Let $w_i$ be the resulting nonnegative integers, $W=\sum_iw_i$, $M=W+1$, and $n$ the number of beads. If $W=0$, ordinary necklace splitting suffices. Empty colours and an empty word are harmless. Represent beads by unit intervals of $[0,n]$. Each occurring colour defines a normalized measure uniform on intervals of that colour, and one further measure has density $w_i/W$ in bead interval $i$. Use approximate consensus halving with accuracy
+\[
+\epsilon=\frac1{2(W+nM+1)}.
+\]
+Its normalized rational step-function description and binary precision have polynomial size; this search is in PPA~\cite{FG1}. The at-most-$k+1$-cut solution defines fractions $x_i\in[0,1]$ assigned to the plus part. If colour $c$ has $N_c=2h_c$ beads, then
+\[
+\left|\sum_{i:c_i=c}x_i-h_c\right|\leq\epsilon N_c/2<1,
+\qquad
+\left|\sum_iw_ix_i-W/2\right|\leq\epsilon W/2.
+\]
+
+Fix wholly assigned beads and only round fractional beads to labels present in their cell. For a colour, let $a$ be the number wholly plus and $U$ the fractional set; the error below one forces $0\leq r=h_c-a\leq|U|$. The minimum-value quota-rounding selects the $r$ smallest fractional weights, whose set is $S$; choose a threshold $z\in[0,M]$ separating selected from unselected weights. The pointwise inequality
+\[
+ (\mathbf1_S(i)-x_i)w_i\leq z(\mathbf1_S(i)-x_i)
+\]
+gives minimum value minus fractional value at most $M|r-\sum_{i\in U}x_i|$. The maximum-value rounding has the reverse bound by the same threshold argument. Thus the minimum plus total $L$ and maximum $H$ satisfy
+\[
+ L\leq W/2+\epsilon(W+nM)/2,\qquad
+ H\geq W/2-\epsilon(W+nM)/2.
+\]
+Since $L,H,W$ are integers and the error is strictly less than $1/2$, $L\leq W/2\leq H$.
+
+Transform the minimum selection to the maximum by exchanging a chosen fractional bead $a$ outside the target plus set with an unchosen bead $b$ of the same colour inside the target. There are at most $n$ such exchanges. Take the first crossing of half the total weight. At equality the division is envy-free. Otherwise, the plus values $s<W/2<s'$ before and after the crossing satisfy $s'=s+w_b-w_a$. The two deficits $W-2s$ and $2s'-W$ sum to $2(w_b-w_a)\leq2w_b$. At least one is at most $w_b$. In both configurations the richer side contains bead $b$ (before the exchange it is the minus side, after it is the plus side). Hence the corresponding configuration is EF1.
+
+All chosen labels have positive measure inside their original bead cell. Choosing an interior representative point of that label in each cell yields ordered points; every label change must contain a distinct original cut strictly between consecutive representatives. Therefore the rounding does not increase cuts. Sorting, computing fractions and at most $n$ same-colour exchanges use polynomial bit time. This establishes membership.
+\end{proof}
+\paragraph{Scope of verification.} The accompanying Lean sources prove the finite reduction maps, quantitative rounding, quota-preserving swap path, and cut preservation. The two complexity-class facts used here are established external theorems, not newly formalized Turing-machine metatheorems. The original question is from \cite{AGGW}; its EF1 existence result and the usual crossing argument are prior ingredients.
+\begin{thebibliography}{9}
+\bibitem{AGGW} N. Alon, Z. Grabarz, J. Grytczuk, and M. Wi\k{e}c\l awska, \emph{Fair splitting of necklaces with valued beads}, \href{https://arxiv.org/abs/2612.09956}{arXiv:2612.09956v1}, Section 6.5, 2026.
+\bibitem{FG1} A. Filos-Ratsikas and P. W. Goldberg, \emph{Consensus halving is PPA-complete}, \href{https://arxiv.org/abs/1711.04503}{arXiv:1711.04503}, Definition 1 and PPA containment, 2017.
+\bibitem{FG2} A. Filos-Ratsikas and P. W. Goldberg, \emph{The complexity of splitting necklaces and bisecting ham sandwiches}, \href{https://arxiv.org/abs/1805.12559}{arXiv:1805.12559}, 2018.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

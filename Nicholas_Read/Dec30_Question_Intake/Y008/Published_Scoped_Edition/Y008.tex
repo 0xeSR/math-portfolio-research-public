@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Uniqueness of the ground-state pair in a one-dimensional Gaussian spin glass},
+pdfsubject={Convergence of rung energies throughout the summable range}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Uniqueness of the ground-state pair in a one-dimensional Gaussian spin glass}\\[0.4em]
+\large Convergence of rung energies throughout the summable range}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+On the integer line let the couplings be independent centered Gaussians with standard deviations uniformly comparable to $|i-j|^{-\sigma}$. For every $\sigma>1$ we prove that almost surely there are exactly two infinite-volume ground states, exchanged by global spin reversal. Both one-sided regularizations of Read's rung energies converge at every cut. The main estimate compares Gaussian processes on near-maximizers with independent fluctuations inside shorter blocks. A boundary estimate retaining the width of a narrow interaction strip then bounds the deficit of every ground-state restriction relative to the free maximum. This permits cuts of arbitrarily small energy uniformly over the set of ground states. No stationarity of a selection rule is needed.
+\end{abstract}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\GS}{\mathcal G}
+\newcommand{\wt}{\widetilde}
+\newcommand{\defi}{\mathcal D}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ls}[1]{\ell(#1)}
+\section{Statement and strategy}
+
+For integers $i<j$ put $J_{ij}=w_{ij}g_{ij}$, where the $g_{ij}$ are independent standard normal variables. Assume that for two fixed positive constants $c_0,C_0$,
+\begin{equation}\label{eq:weights}
+ c_0(j-i)^{-\sigma}\le w_{ij}\le C_0(j-i)^{-\sigma},
+ \qquad \sigma>1 .
+\end{equation}
+We write $J_{ji}=J_{ij}$. A spin configuration $s\in\{-1,1\}^{\Z}$ belongs to $\GS(J)$ if for every finite $A\subset\Z$ its cost of flipping $A$ satisfies
+\[
+ L_s(A)=2\sum_{i\in A,\,j\notin A}J_{ij}s_i s_j\ge0.
+\]
+Indeed $\sum_{j\ne i}|J_{ij}|<\infty$ almost surely at every vertex. Our sign convention is that the favored configurations maximize sums of $J_{ij}s_i s_j$.
+
+For $s,t\in\GS(J)$ put $B=\{x:s_x\ne t_x\}$. At the cut between $q$ and $q+1$, set
+\begin{align}
+ P_q(m)&=\sum_{\substack{i\le q< j\le q+m\\ i,j\in B}}J_{ij}s_i s_j,
+ &
+ Q_q(m)&=\sum_{\substack{q-m<i\le q< j\\ i,j\in B}}J_{ij}s_i s_j .
+ \label{eq:prefix}
+\end{align}
+We suppress the pair $(s,t)$ in this notation. The rung energies in \cite[(20),(21)]{Read} have a factor two and use $m=R+1$. The unrestricted cut sums use $B=\Z$.
+
+\begin{theorem}\label{th:main}
+Under \eqref{eq:weights}, with probability one the following assertions hold.
+\begin{enumerate}[label=(\roman*),topsep=2pt,itemsep=2pt]
+\item At every cut, both sums in \eqref{eq:prefix} converge as $m\to\infty$, uniformly over ground-state pairs, to the same limit for each pair.
+\item There is a configuration $s$ with $\GS(J)=\{s,-s\}$.
+\end{enumerate}
+In particular in the power-law model every spin-flip symmetric ground-state metastate is the uniform law on that pair.
+\end{theorem}
+
+Read \cite[Sec.~IV]{Read} used a bound uniform over arbitrary spins to obtain metastate triviality and uniqueness for $\sigma>3/2$. Section IV.B predicts convergence for ground states down to $\sigma>1$. Our proof keeps the optimizing property of the spins inside the estimate. It allows arbitrary boundary behavior of an infinite-volume ground state. In particular, the conclusion includes states that might have been missed by sampling from a translation-covariant law. For comparison, Pei \cite{Pei} treats uniqueness of a stationary law for one sample in the nearest-neighbor Edwards--Anderson model. That question and the number of ground states are distinct.
+
+Write $\alpha=\sigma-1$, $a_R=R^{-\alpha}$ and $\ell(R)=1+\log R$. Lengths called dyadic are positive integer powers of two, including $1$. Constants in inequalities may depend on \eqref{eq:weights} and may change from line to line. Consider the bonds across a fixed cut whose lengths belong to $[R,2R)$. For fixed spins their contribution has standard deviation $O(a_R)$. A maximum over all spins costs up to a factor of order $\sqrt R$. To avoid this loss we do three things.
+\begin{enumerate}[topsep=2pt,itemsep=2pt]
+\item We put independent auxiliary Gaussian energies inside smaller blocks. Up to reversing each block, their canonical distances control those of the field under study. A comparison on level sets of the energy deficit converts this control into an estimate at near-maximizers.
+\item To bound the cost of adding these fields we first solve an auxiliary problem with an arbitrary deterministic preference on a finite spin space. Gaussian regression makes the cost quadratic in the amplitude. The resulting recursion contracts precisely because $\sigma>1$.
+\item The free deficit on an interval is bounded by the actual signed interaction with its exterior. For long bonds this interaction uses only a narrow strip of the square of possible pairs. Retaining the width in the comparison gives a summable estimate at all scales after a finite iteration. A weak-cut argument then proves uniqueness.
+\end{enumerate}
+
+\section{A finite Gaussian comparison with an energy penalty}
+For a centered finite Gaussian family $Z$ on a label set $\Omega$ let
+\[
+ d_Z(x,y)=\big(\E|Z(x)-Z(y)|^2\big)^{1/2},
+ \qquad w_Z(A)=\E\max_{x\in A} Z(x).
+\]
+Let $\nn_Z(A,r)$ be the smallest number of closed balls of radius $r$ with centers in $A$ covering $A$. All sets used in covering estimates are nonempty.
+
+\begin{lemma}\label{lem:penalty}
+Suppose $\log|\Omega|\le C_1 N$, $N\ge2$, and $\max_x(\E Z(x)^2)^{1/2}\le u$ with $u>0$. Let $Y$ be another centered Gaussian family. Suppose for all $A\subseteq\Omega$ and all $r>0$ that
+\begin{equation}\label{eq:net}
+ \log\nn_Z(A,r)\le H+\log\nn_Y(A,r/C_2),\qquad H\ge1.
+\end{equation}
+For $D:\Omega\to[0,\infty)$ deterministic with minimum zero,
+\begin{equation}\label{eq:layer}
+ \E\max_{x}\{Z(x)-D(x)/2\}
+ \le C u\sqrt H + \tfrac1{16}\E\max_x\{\theta Y(x)-D(x)\},
+ \qquad \theta=C_3\ell(N).
+\end{equation}
+Here $C,C_3$ depend only on $C_1,C_2$.
+\end{lemma}
+
+\begin{proof}
+First we show that
+\begin{equation}\label{eq:width}
+ w_Z(A)\le C u\sqrt H+C'\ell(N) w_Y(A).
+\end{equation}
+Use nets for $d_Z$ in $A$ at radii $r_j=2u\,2^{-j}$ from $j=0$ to $j=\lceil\log_2 N\rceil$. The zeroth net consists of a single label. Approximate each point by one net point at each level. Consecutive approximations are at distance at most $3r_j$ for $j\ge1$. The expected maximum over $m$ centered Gaussian variables of standard deviation at most $v$ is at most $v\sqrt{2\log m}$ by the exponential moment bound. Apply this to the successive increments, whose number at stage $j$ is at most $\nn_Z(A,r_j)^2$. The final step to the actual labels costs $O(u/\sqrt N)$ by the cardinality bound. The constant initial term has expectation zero.
+
+Sudakov's minoration \cite[Thm.~11.12]{Tropp} gives
+$r\sqrt{\log\nn_Y(A,r)}\le C w_Y(A)$, also for a pseudometric by identifying identical coordinates. Using \eqref{eq:net} in the increment estimates and summing gives \eqref{eq:width}.
+
+Write $W=\E\max_x(\theta Y(x)-D(x))\ge0$ and put $A_j=\{D\le(j+1)u\}$ for integers $j\ge0$. We have $\theta w_Y(A_j)\le W+(j+1)u$. Choose $C_3\ge16C'$ in \eqref{eq:width}. The expected maximum of $Z$ on $A_j$ is at most $C u\sqrt H+(W+(j+1)u)/16$.
+
+For clarity, any maximum of these Gaussian linear forms is $u$-Lipschitz in standard Gaussian coordinates, with upper tail above its mean at most $\exp(-t^2/4)$ at distance $tu$, $t\ge0$. One quick verification uses the midpoint Pr\'ekopa--Leindler inequality \cite{Gardner}. For a $u$-Lipschitz function $F$ and standard Gaussian density $\phi$, the geometric mean of
+$e^{vF(x)}\phi(x)$ and $e^{-vF(y)}\phi(y)$ is bounded by
+$\phi((x+y)/2)e^{v^2u^2/2}$, since
+$|v|u|x-y|/2-|x-y|^2/8\le v^2u^2/2$.
+Integration gives $\E e^{vF}\E e^{-vF}\le e^{v^2u^2}$. Jensen's inequality and exponential Markov give the asserted tail.
+
+On the layer $ju\le D<(j+1)u$, subtract at least $ju/2$. A union bound over the layers now bounds the probability of exceeding
+$Cu\sqrt H+W/16+u/16+tu$ by $\sum_{j\ge0}e^{-(t+j/4)^2/4}$. Integration over $t\ge0$ proves \eqref{eq:layer}.
+\end{proof}
+
+
+\subsection{Block orientations}
+
+For a set $U$ of $L$ sites, define the flat field
+\[
+ X_U(s)=L^{-\sigma}\sum_{\{i,j\}\subset U}g^U_{ij}s_i s_j .
+\]
+Each copy uses its own independent standard normals, indexed by unordered pairs of distinct sites. Fields on different sets in an auxiliary construction are independent, including when the sets are nested. The field for $L=1$ is zero.
+
+Consider $p=1$ or $2$ spin patterns on a set $I$ of $N$ sites and an additional label $\zeta$ from a set of size at most $C N^c$ for fixed $C,c$. Partition $I$ into $b$ blocks $U$ of lengths $L_U$. Suppose
+\begin{equation}\label{eq:local}
+ Z(s^1,\ldots,s^p,\zeta)
+ =\sum_{\{i,j\}\in E}g_{ij}\,c_{ij}(s^1_i,s^1_j,\ldots,s^p_i,s^p_j,\zeta)
+\end{equation}
+where the $g_{ij}$ are independent standard normals, $|c_{ij}|\le M$, and every site in $U$ is incident to at most $d_U$ edges of $E$. Put
+\begin{equation}\label{eq:aux}
+ \tau_U=M\sqrt{d_U}\,L_U^{\sigma-1/2},\qquad
+ Y=\sum_{\nu=1}^p\sum_U \tau_U X'_{U,\nu}(s^\nu)
+\end{equation}
+with fresh independent fields. We allow $d_U=0$.
+
+\begin{lemma}\label{lem:blocks}
+These families satisfy \eqref{eq:net} with $H=C'(b+\ell(N))$ and absolute radius factor $C_2$. One may take $u=M\sqrt{|E|}$ when the edge set is nonempty and $M>0$.
+\end{lemma}
+\begin{proof}
+Between any two labels, flip one pattern separately on each block and in each copy to minimize the Hamming distances $h_{\nu U}\le L_U/2$. Such flips preserve the auxiliary field. Exactly $h_{\nu U}(L_U-h_{\nu U})$ bond products in that block change. Hence
+\[
+ d_Y^2
+ =4\sum_{\nu,U}\tau_U^2 L_U^{-2\sigma}h_{\nu U}(L_U-h_{\nu U})
+ \ge2M^2\sum_{\nu,U}d_U h_{\nu U}.
+\]
+Now align a net center with the target as above, also giving the center the target's value of $\zeta$. The squared $d_Z$-distance from this variant of the center to the target is at most
+$4M^2\sum_{\nu,U}d_U h_{\nu U}$.
+Indeed, each changed coefficient has a changed endpoint and changes by at most $2M$. This argument also covers singleton blocks.
+
+Each center in a $Y$-net therefore gives at most $2^{pb} C N^c$ centers in the ambient label set, with radii enlarged by $\sqrt2$. To obtain centers in $A$, replace each ball meeting $A$ by a ball of twice its radius around a point of the intersection. This proves \eqref{eq:net}, even if $A$ has no symmetry. The variance bound is immediate.
+\end{proof}
+
+\section{The cost of auxiliary Gaussian fields}
+
+For $N=2^k$ form a hierarchy on an interval of $N$ sites by recursively halving it down to singletons. Put an independent flat field on each nonsingleton node of this tree. Let $\mathcal H_N$ be their sum and let $X_N$ be its top field. Define $G(1)=0$ and
+\[
+ G(N)=\sup_f \E X_N(s_*),\qquad
+ s_*\in\mathop{\rm argmax}_{s\in\{-1,1\}^N}\{f(s)+\mathcal H_N(s)\}.
+\]
+Here $f$ is an arbitrary deterministic real function on the spin space. This quantity is finite by the maximum over all spin patterns. It is nonnegative by comparing with a maximizer chosen before drawing $X_N$. Use a deterministic ordering to resolve ties. The top field separates any two patterns with different pair products almost surely.
+
+\begin{lemma}\label{lem:cost}
+Use a partition as in Lemma~\ref{lem:blocks} with dyadic block lengths. Suppose the objectives have the form
+\[
+ f_\nu(s)=f_\nu^0(s)+\lambda\sum_U\mathcal H_U(s|_U),\qquad
+ D=\sum_{\nu=1}^p(\max f_\nu-f_\nu(s^\nu)),
+\]
+where $\lambda>0$. The hierarchies on different blocks are independent. The preferences $f_\nu^0$ can be random and dependent on one another but are independent of the hierarchies. Copies of the objective can share their hierarchies. Suppose the Gaussians in \eqref{eq:local} are independent of all objectives. Then for every $\rho>0$,
+\begin{equation}\label{eq:price}
+ \E\max_{s^1,\ldots,s^p,\zeta}(Z-\rho D)
+ \le C u\sqrt{b+\ell(N)}
+  +\frac{C\ell(N)^2}{\rho\lambda}\sum_U\tau_U^2 G(L_U).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition on the objectives and use Lemmas~\ref{lem:penalty} and \ref{lem:blocks}, with the penalty variable in Lemma~\ref{lem:penalty} equal to $2\rho D$. The remaining maximum of $\theta Y-2\rho D$ splits into a sum over copies. For one copy let $S$ maximize
+\[
+ 2\rho f(s)+\theta\sum_U \tau_U X'_U(s).
+\]
+The gain over $2\rho\max f$ is at most $\theta\sum_U\tau_U X'_U(S)$. To evaluate its expectation, fix a nonsingleton block. Its original top field $X_U$ and its fresh field $X'_U$ appear in the objective only through
+$c X_U+t X'_U$ with $c=2\rho\lambda$ and $t=\theta\tau_U$. For every bond the orthogonal coordinate $c g' -t g$ is independent of $c g+t g'$ and of the remaining ingredients. Since $S$ is selected from the combined objective, regression gives
+\begin{equation}\label{eq:reg}
+ \E[t X'_U(S)]=\frac{t^2}{c}\E X_U(S).
+\end{equation}
+
+To bound the right side, now condition on \emph{all fresh fields}, the preferences and the original hierarchies outside $U$. Divide the objective by $c$ and maximize over spins outside $U$ for each fixed pattern inside. This produces an arbitrary preference on $U$ independent of the entire original hierarchy inside $U$, which still enters with coefficient one. Consequently $\E X_U(S)\le G(L_U)$. These are two separate conditioning steps. In particular, no estimate on a hierarchy with an enlarged top variance is needed. Summing \eqref{eq:reg} and applying \eqref{eq:layer} proves \eqref{eq:price}.
+\end{proof}
+
+\begin{proposition}\label{prop:top}
+For some integer $k$ depending only on $\sigma$,
+\begin{equation}\label{eq:top}
+ G(N)\le C a_N\ell(N)^k
+\end{equation}
+for all dyadic $N$.
+\end{proposition}
+\begin{proof}
+In the definition of $G(N)$ let $F$ include the preference and the entire hierarchy strictly below the root. Write $D=\max F-F(s)$, choose $s_0$ maximizing $F$ before drawing $Z=X_N$, and let $S$ maximize $F+Z$. Then
+\[
+ D(S)\le Z(S)-Z(s_0),\qquad
+ \E Z(S)\le2\E\max_s\{Z(s)-D(s)/2\}.
+\]
+Take $b\ge2$ a dyadic divisor of $N$, and $L=N/b$. In $F$ the $b$ hierarchies rooted at length $L$ enter with coefficient one. All other terms are independent of them. The parameters of Lemma~\ref{lem:cost} can be taken to be $p=1$, $\rho=1/2$, $u=a_N$, $d_U=N$, $M=N^{-\sigma}$, $\tau_U=b^{1/2-\sigma}$. Thus
+\[
+ G(N)\le C a_N\sqrt{b+\ell(N)}
+       + C \ell(N)^2 b^{2-2\sigma}G(N/b).
+\]
+For $g(N)=G(N)/a_N$, division gives
+\begin{equation}\label{eq:recur}
+ g(N)\le C\sqrt{b+\ell(N)}
+     + C\ell(N)^2 b^{1-\sigma}g(N/b).
+\end{equation}
+Choose an integer $k\ge1$ with $k(\sigma-1)>1$, and for sufficiently large $N$ take the least dyadic $b\ge\ell(N)^{2k}$. Then $2\le b\le N/2$, and the coefficient of $g(N/b)$ is at most $1/2$. Strong induction gives $g(N)\le C'\ell(N)^k$ upon increasing $C'$ for the finitely many initial scales.
+\end{proof}
+
+
+\section{An estimate for all ground states at once}
+
+We allow a modification that will be needed to find weak cuts. Fix any cut $q_*$, prescribe the values on any finite set $\mathcal F$ of bonds crossing $q_*$ with $\sum_{e\in\mathcal F}|J_e|\le1$, and leave the remaining independent Gaussians as in \eqref{eq:weights}. All bounds in this section are uniform in this modification, including $\mathcal F=\varnothing$. Write $\sup_{\rm law}$ for the supremum over allowed laws.
+
+For an interval $I$ of $N$ sites define
+\[
+ H_I(s)=\sum_{\{i,j\}\subset I}J_{ij}s_i s_j,\qquad
+ U_I=\sup_{s\in\GS(J)}\big(\max_{z} H_I(z)-H_I(s)\big),\qquad
+ D_N=\sup_{\rm law}\sup_{|I|=N}\E U_I .
+\]
+Here and below the maximum without a ground-state constraint runs over all spin patterns in the indicated finite set.
+
+On the event of absolute summability at all sites, all finite flip costs are continuous on the compact spin space. Ground states exist by taking a subsequential limit of free maximizers in boxes increasing to $\Z$. Indeed for each fixed finite flip, the outgoing terms omitted by the box tend uniformly to zero. The set of ground states is compact. Its intersection with a fixed cylinder is nonempty exactly when every finite subcollection of the flip inequalities is feasible there. For a finite subcollection this is a measurable event, since the maximum on the cylinder of the minimum of its finitely many continuous costs can be evaluated as a supremum over a countable dense set. This also proves measurability for the suprema of finite-window statistics below.
+
+\begin{lemma}\label{lem:boundary}
+For every $s\in\GS(J)$,
+\begin{equation}\label{eq:boundary}
+ 0\le\max_z H_I(z)-H_I(s)
+ \le\sum_{i\in I,j\notin I}J_{ij}s_i s_j .
+\end{equation}
+In particular $D_N\le C N$.
+\end{lemma}
+\begin{proof}
+Keep the exterior of $s$ and insert whichever orientation of a free maximizer has nonnegative interaction with the exterior. Optimality of $s$ under the finite change gives the inequality. For the linear bound sum absolute expected interactions incident on $I$ and allow one additional unit for the prescribed bonds.
+\end{proof}
+
+\subsection{Narrow interaction strips}
+
+At an arbitrary cut $q$, let $I=[q-2R+1,q+2R]$ for dyadic $R$. Use $A$ for the first $\min(n,2R)$ sites adjacent to the cut on either one of the two sides and $V$ for all $2R$ sites on the opposite side. Let $E$ consist of unprescribed edges from $A$ to $V$ with lengths in $[R,2R)$. For $s,t\in\GS(J)$ consider sums
+\begin{equation}\label{eq:observable}
+ Z_0=\sum_{\{i,j\}\in E}J_{ij}s_i s_j\,\xi_{ij}(s,t),
+\end{equation}
+where we may use all endpoints or keep just the pairs in $B\times B$, and may further restrict to an initial segment adjacent to the cut on either side. The target is $T(R,n)$, the supremum over the allowed laws, cut and side of the expectation of the maximum of $|Z_0|$ over these labels and \emph{all} $s,t\in\GS(J)$. There are only $O(R)$ extra choices including the sign. Put $v=\min(n,R)$ and $h=\sqrt{v/R}$.
+
+\begin{proposition}\label{prop:strip}
+For some integer $K$, all $0<\rho\le1$ and positive integers $n$,
+\begin{equation}\label{eq:strip}
+ T(R,n)\le C\ell(R)^K\left(h a_R+\rho^{-1} h^2 a_R\right)
+            +2\rho D_{4R}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $X(z)=\sum_{\{i,j\}\in E}J_{ij}z_i z_j$ and $f=H_I-X$. In particular $f$ is independent of the normals on $E$. Choose $z_0$ maximizing $f$ from $f$ alone. For every $s\in\GS(J)$ we have
+\[
+ \max f-f(s)\le U_I+X(s)-X(z_0),
+\]
+by using $z_0$ as a competitor for $\max H_I$. Put $D=2\max f-f(s)-f(t)$. For a choice of sign $\varepsilon$ define
+\[
+ Z=\varepsilon Z_0+\rho X(s)+\rho X(t).
+\]
+Pointwise for every ground-state pair,
+\begin{equation}\label{eq:restore}
+ \varepsilon Z_0 \le
+   \max_{\text{all patterns and labels}}(Z-\rho D)
+       +2\rho U_I-2\rho X(z_0).
+\end{equation}
+The last term has mean zero. This restores the deleted interactions in the comparison and accounts for the fact that optimizers use the random bonds being measured. In the first term $Z$ is of the form \eqref{eq:local} with $M=3C_0R^{-\sigma}$ and $u=C h a_R$, since $|E|\le 4vR$.
+
+To expose the hierarchies in $f$, partition $I$ into $A,V$ and the inactive interval, additionally cutting at $q_*$ if it lies inside any of them. Break each resulting interval into blocks of dyadic lengths using the binary expansion of its length. This gives $b=O(\ell(R))$ blocks. No pair internal to one block is prescribed, and no pair in $E$ is internal. For each block $U$ we may put a copy of $\lambda\mathcal H_U$ into $f$ with
+\[
+ \lambda=\tfrac12 c_0\sqrt{1-2^{-2\sigma}}.
+\]
+In fact, at distance $d$ the variance required on a bond is at most
+$\lambda^2\sum_{2^j\ge d}2^{-2\sigma j}\le c_0^2d^{-2\sigma}$.
+The contributions use independent normals on different bonds. Adding independent Gaussian residuals therefore realizes exactly the law of $f$. The residual terms, the interblock terms of $f$ and the prescribed values are independent of the hierarchies.
+
+Use $d_U=2R$ on $A$, $d_U=2v$ on $V$, and $d_U=0$ elsewhere. Proposition~\ref{prop:top} yields
+\begin{align*}
+ \sum_U\tau_U^2G(L_U)
+ &\le C\ell(R)^k R^{-2\sigma}\sum_U d_U L_U^\sigma\\
+ &\le C\ell(R)^k R^{-2\sigma}(R v^\sigma+v R^\sigma)
+ \le C\ell(R)^k h^2 a_R.
+\end{align*}
+Indeed the lengths on the two sides sum to at most $2v$ and $2R$, respectively, and $v\le R$. The last inequality is where the strip width enters with a full power in the quadratic cost. Apply Lemma~\ref{lem:cost} in \eqref{eq:restore} with two copies of the same $f$ to prove \eqref{eq:strip}. Empty edge sets contribute zero.
+\end{proof}
+
+\subsection{Closing the boundary estimate}
+
+\begin{theorem}\label{th:bootstrap}
+There is a uniform bound $\sup_{m\ge0}D_{2^m}<\infty$. In particular,
+\begin{equation}\label{eq:tail}
+ T(R,2R)\le C\ell(R)^K R^{-\alpha/2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For an interval of length $n$, group the two exterior interactions in \eqref{eq:boundary} by distance in $[R,2R)$, $R=2^j$. The prescribed terms contribute at most one in total. The inner endpoint of each remaining edge lies in the adjacent strip used above. Therefore
+\begin{equation}\label{eq:boundary-rec}
+ D_n\le 1+2\sum_{j\ge0}T(2^j,n).
+\end{equation}
+The grouping is valid by absolute summability at the $n$ sites. For fixed $n$ the series of expectations is also finite by summing absolute expected edge weights.
+
+Suppose $D_n\le C_\gamma n^\gamma$ at dyadic lengths, $0\le\gamma\le1$. This holds initially with $\gamma=1$. In \eqref{eq:strip} take $\rho=h R^{-(\alpha+\gamma)/2}\le1$. Then
+\begin{equation}\label{eq:step}
+ T(R,n)\le C_\gamma'\ell(R)^K h R^{(\gamma-\alpha)/2}
+          \le C_\gamma'' h R^{\gamma/2-\alpha/4}.
+\end{equation}
+For $R\le n$ we have $h R^{\gamma/2}\le n^{\gamma/2}$. For $R>n$ the same inequality follows from
+$\sqrt{n/R}\,R^{\gamma/2}=n^{\gamma/2}(n/R)^{(1-\gamma)/2}$.
+Thus the sum in \eqref{eq:boundary-rec} is bounded by
+$C_\gamma'' n^{\gamma/2}\sum_{j\ge0}2^{-j\alpha/4}$. This proves the estimate with exponent $\gamma/2$.
+
+After finitely many halvings $\gamma<\alpha/2$. Now use only $h\le1$ in the last bound in \eqref{eq:step}. The series converges uniformly in $n$, which gives the uniform bound. Using $\gamma=0$ in the first bound in \eqref{eq:step} gives \eqref{eq:tail}.
+\end{proof}
+
+
+\section{Weak cuts and uniqueness}
+
+For the original law let $S_R(q)$ be the maximum absolute value in \eqref{eq:observable} across $q$ with $n=2R$, over every allowed label and ground-state pair. Its expectation is bounded by \eqref{eq:tail}. Almost surely,
+\[
+ \sum_{j\ge0} S_{2^j}(q)<\infty
+ \quad\text{at every }q\in\Z .
+\]
+For fixed $m$ the sums \eqref{eq:prefix} are absolutely convergent, and on each finite shell the two prefixes eventually include all terms. The displayed domination therefore gives part (i) of Theorem~\ref{th:main} and the common limit, uniformly over pairs. In particular, the same domination works for unrestricted cut sums.
+
+\begin{lemma}\label{lem:weak}
+Almost surely, for every $\epsilon>0$ there are cuts arbitrarily far to the left and to the right at which
+\[
+  |P_q(m)|,\ |Q_q(m)|\le\epsilon
+   \quad\text{for every }m\ge1\text{ and every }s,t\in\GS(J).
+\]
+\end{lemma}
+\begin{proof}
+Fix $0<\epsilon<1$ and $0<\delta<1$. Choose a dyadic $R_0$ so large that the sum of the right sides of \eqref{eq:tail} for dyadic $R\ge R_0$ is at most $\epsilon\delta/2$. At a cut $q$ impose the local event $A_q$ that the sum of the absolute values of crossing bonds shorter than $R_0$ is at most $\epsilon/2$. Its probability is bounded below by a number $p>0$ independent of $q$ because the number of bonds is fixed and their standard deviations are uniformly bounded. Conditional on any such short-bond values the law is an allowed modification with $q_*=q$. All shells $R\ge R_0$ consist of unprescribed bonds. Consequently
+\[
+ \Prob\left(\sum_{R\ge R_0,\, R\text{ dyadic}}S_R(q)>\epsilon/2\ \middle|\ A_q\right)
+ \le\delta.
+\]
+Here the maximum defining $S_R$ uses the ground states for the actual conditioned disorder. This is why the uniformity in the prescribed values was needed.
+
+Take $m$ cuts separated by more than $2R_0$ in any chosen half-line. Let $M$ count the events $A_q$ that occur, and $F$ count those among them for which the tail exceeds $\epsilon/2$. The events $A_q$ are independent, so $a=\E M\ge mp$ and $\E(M-a)^2\le a$. Also $\E F\le\delta a$, without independence of the tail events. If there is no good cut on the half-line then $M=F$, and hence
+\[
+ \ind_{\{\text{no good cut}\}}\le (M-a)^2/a^2+2F/a .
+\]
+The probability is at most $1/(mp)+2\delta$. First let $m\to\infty$ and then $\delta\downarrow0$. Intersect the resulting events over integer half-lines and a countable sequence $\epsilon\downarrow0$.
+\end{proof}
+
+\begin{lemma}\label{lem:flex}
+Almost surely there is a ground state $s$ such that for each nearest-neighbor bond $e$ there exists a number $\delta_e>0$ with $L_s(A)\ge\delta_e$ whenever the finite flip of $A$ changes the spin product at $e$.
+\end{lemma}
+\begin{proof}
+In a free box containing $e$, the maximal interaction sums constrained to product $+1$ and $-1$ at $e$ have the form $u+J_e$ and $v-J_e$, with $u,v$ independent of $J_e$. Their gap in absolute value is
+$2|J_e-(v-u)/2|$. Its probability of being less than $x$ is at most $Cx$ uniformly in the box and $e$, by \eqref{eq:weights} and bounded Gaussian density.
+
+Assign positive weights $b_e$ summing to one to the nearest-neighbor bonds. For each $t>0$, a union bound shows that with probability at least $1-Ct$ every such gap inside a given box is at least $tb_e$. The event that this holds for infinitely many boxes of an increasing exhaustion has probability at least $1-Ct$, by taking the intersection of the unions over the tails of the sequence. Thus almost surely this occurs for some $t$ in a sequence decreasing to zero. Take a convergent subsequence of free maximizers along those boxes. Its limit is a ground state, and every fixed flip changing the product on $e$ costs at least $tb_e$ in the limit by absolute summability at the flipped sites. This proves the simultaneous assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, part (ii)]
+Take $s$ from Lemma~\ref{lem:flex} and any $t\in\GS(J)$. For $i<j$ put $A=B\cap(i,j]$. On the edges from $A$ to $B^c$ the two flip costs cancel. On the edges to $B\setminus A$ they add. Hence
+\begin{equation}\label{eq:cancel}
+ L_s(A)+L_t(A)=4\big(P_i(j-i)+Q_j(j-i)\big).
+\end{equation}
+All terms here involve a finite set of flipped sites, so this identity requires no change of order in conditionally convergent sums.
+
+Suppose $s$ and $t$ give different products on $e=\{k,k+1\}$. Then exactly one of $k,k+1$ belongs to $B$. Use Lemma~\ref{lem:weak} with $\epsilon<\delta_e/8$ to choose $i<k$ and $j\ge k+1$. The flip of $A$ changes the product on $e$. The left side of \eqref{eq:cancel} is at least $\delta_e$ and the right side at most $8\epsilon$, a contradiction. Agreement on all nearest-neighbor products on the connected line gives $t=s$ or $t=-s$. Both are ground states.
+\end{proof}
+
+\section{A sharper estimate after uniqueness}
+
+\begin{corollary}\label{cor:sharp}
+For the original Gaussian law,
+\[
+ \sup_q \E S_R(q)\le C\ell(R)^K R^{1-\sigma}.
+\]
+In particular at each cut the expected supremum of the error of either regulated sum over all prefix lengths $m\ge M$ and ground-state pairs is at most $C\ell(2M)^K M^{1-\sigma}$ for $M\ge1$.
+\end{corollary}
+\begin{proof}
+Take a free box containing the interval of $4R$ sites and let $s$ be a maximizer there. In \eqref{eq:restore} use the deficit for the whole box, which is zero at $s$. More explicitly, for each pattern on the $4R$ sites maximize the sum of the exterior and connecting terms over the spins elsewhere in the box. Add this random function to the internal objective. It is independent of every internal bond. Apply \eqref{eq:restore} and Lemma~\ref{lem:cost} with $\rho=1$ to that objective and the pair $s,-s$. This bounds the expected maximum of the unrestricted absolute prefixes in the shell by $C\ell(R)^K a_R$, independently of the box.
+
+As the boxes exhaust the line all subsequential limits are ground states. By uniqueness up to sign their products on the fixed shell agree. All masked sums are either zero or the unrestricted sums. Fatou's lemma gives the first assertion. Shells with $2R\le M$ are complete at every prefix length $m\ge M$. Summing twice the bound over the other dyadic shells gives the second assertion.
+\end{proof}
+
+\section*{Finite consistency checks}
+
+The companion program tests signs, endpoints and normalization independently of the Gaussian estimates. It represents a finite interval by the closed index range $[a,b]$, so the two cuts in \eqref{eq:cancel} are $a-1$ and $b$. On six sites, with one fixed integer interaction array, it checks the two costs against the two boundary sums for all $2^{12}$ ordered pairs and all $21$ nonempty intervals. The $86\,016$ tests include the two constant relative orientations. On blocks of one through eight sites it checks $87\,380$ pairs against the exact count $h(L-h)$.
+
+In a further $35$ finite integer samples the program maximizes over every spin pattern. It checks $420$ constrained product gaps and $2\,435$ window and nonempty shell comparisons, including the sign in \eqref{eq:restore}. The seed and the complete enumeration are included with the source. These calculations test the deterministic identities. The proof of the probabilistic bounds uses the Gaussian law throughout.
+
+
+
+\section*{Formal verification}
+The accompanying Lean project checks the orientation, metric and covering calculations (\texttt{BlockMetric}), the layer inequality, rotation and scale recursion (\texttt{ScaleRecursion}), and the boundary and shell restoration inequalities (\texttt{GroundWindow}). The theorem \texttt{StripBound.uniform} proves the iteration from the response bound and the boundary recurrence. \texttt{WeakCuts} proves almost-sure summability, convergence of regulated sums under domination and the estimate for unsuccessful cuts. \texttt{RungRigidity} checks the cancellation per edge, its finite sums, the transition gap and rigidity on $\Z$ under the cut and margin hypotheses. The Gaussian comparison, the model-specific derivation of the hypotheses, the compactness argument and the assembly of these results are given in the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Read} N.~Read,
+\href{https://doi.org/10.1103/PhysRevE.97.012134}{Triviality of the ground-state metastate in long-range Ising spin glasses in one dimension},
+Phys.\ Rev.\ E \textbf{97}, 012134 (2018).
+See \href{https://arxiv.org/pdf/1709.05270v3\#page=11}{arXiv:1709.05270v3}, pp.~6 and 11.
+\bibitem{Pei} Y.~R.~Pei,
+\href{https://doi.org/10.5281/zenodo.25126003}{A unique stationary law for the couplings and one spin sample in the Edwards--Anderson model}, preprint, 12 December 2026.
+\bibitem{Tropp} J.~A.~Tropp,
+\href{https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf}{Probability in High Dimensions}, Caltech ACM 217, Winter 2023, Theorem~11.12.
+\bibitem{Gardner} R.~J.~Gardner,
+\href{https://sites.stat.washington.edu/jaw/COURSES/520s/523/HO.523.20/Gardner.BullAMS.02.pdf}{The Brunn--Minkowski inequality}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{39} (2002), 355--405.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

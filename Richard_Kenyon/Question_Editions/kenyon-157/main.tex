@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Typical and expected diameter of two glued polygon triangulations},
+pdfsubject={Kenyon research questions, no. 157}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Typical and expected diameter\\of two glued polygon triangulations}\\[0.4em]
+\large Kenyon research questions, no. 157}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The graph diameter after gluing two independent uniform triangulations of an $n$-gon has exponent $1/d_{\sqrt2}>1/4$ in probability and in every fixed positive moment norm. We also obtain the expected diameter exponent for a time interval of the mated-CRT map at $\gamma=\sqrt2$.
+
+\end{abstract}
+
+\section*{Question and result}
+
+What is the typical or expected graph diameter after gluing two independent uniform triangulations of an n-gon along their boundaries?~\cite{QuestionSource}
+
+A pair of tree walks encodes the primal chords. For the upper bound, excursions of one Brownian coordinate bypass the times identified with the exterior by the other. A block estimate then upgrades control of finitely many locations to bounds on arbitrarily high moments. Running minima give the lower bound even when paths may use the rest of the polygon.
+
+\section{Statement}
+Let $D_n$ be the graph diameter of the sphere triangulation obtained by identifying the boundaries of two independent uniform triangulations of a labelled $n$-gon having no internal vertices. Parallel edges do not affect distance. We answer both the typical and the expected diameter alternatives in Kenyon's question \cite[Problem 5, p.~2131]{K}.
+
+\begin{theorem}
+With $d_\gamma$ the Liouville quantum gravity dimension exponent of \cite{DG},
+\[
+             \frac{\log D_n}{\log n}
+              \ \xrightarrow{\mathbb P}\ \frac1{d_{\sqrt2}}>\frac14 .
+\]
+For every fixed $q>0$ we also have
+\[
+        \lim_{n\to\infty}\frac{\log\mathbb E[D_n^q]}{q\log n}
+                       =\frac1{d_{\sqrt2}}.
+\]
+At each positive exponent tolerance the probability of exceeding the upper power bound decreases faster than any fixed inverse power of $n$.
+\end{theorem}
+The strict inequality follows from strict monotonicity and $d_{\sqrt{8/3}}=4$ in \cite[Theorems 1.2 and 1.6]{DG}. The lower bounds on moments follow by restriction to the typical lower event. To control the upper tail we first bypass the times at which a Brownian cell interval is identified with its exterior. We then use independence of the subinterval graphs to bound every fixed diameter moment.
+        
+\section{A walk for the primal edges}
+Put $N=n-1$. Root at the side joining 0 to $N$ and number the other sides $1,\ldots,N$. The triangle at the root splits the list into the leaf sets of two ordered children. Recursing, with a single side as a leaf, gives the standard bijection with full binary plane trees with $N$ leaves. Reversing the order for one polygon if necessary keeps its law uniform. In preorder, write $a_i$ for the number of internal vertices immediately before leaf $i$, counting back to the preceding leaf or the beginning. Put $S_0=0$ and
+\[
+                S_j=\sum_{i=1}^j(a_i-1).
+\]
+The open slot count is $1+S_j$. Thus $S_j\ge0$ before step $N$ and $S_N=-1$, and these conditions suffice by filling slots from the left. Equivalently $a_i$ are independent with probability $2^{-k-1}$ at $k\ge0$, conditioned on this first passage. All admissible lists have the same mass. We take two such walks independently.
+
+For $l+1<j$, the edge $(l,j)$ belongs to the triangulation exactly when
+\begin{equation}\label{e:chord}
+                S_l\le S_j+1\le \min_{l<i<j}S_i .
+\end{equation}
+In fact a node with first leaf $l+1$ starts at a preorder height $h$ between $S_l$ and $S_{l+1}$ inclusive. Its subtree ends at the first subsequent fall to $h-1$. Conversely (\ref{e:chord}) supplies this node with $h=S_j+1$. In particular the root side is included. Consecutive vertices are always joined.
+
+We use the same rule on a subinterval of an unconditioned pair of walks, joining consecutive vertices and taking the union over the two coordinates. Denote this graph by $H$. It uses only increments in that interval. Two features will be important.
+\begin{enumerate}
+\item For $l<j$ list in increasing order the indices $i\in[l,j]$ with $S_i\le\max(S_l,S_j)$. Successive listed indices are joined. Across a gap the last step drops by at most one, so the right endpoint is at the threshold, and (\ref{e:chord}) applies.
+\item If an edge leaves a window $[a,b]$ to the right, its endpoint $l$ in the window satisfies $S_l=\min_{[l,b]} S$ in one coordinate. For a left exit, $S_j=\min_{[a,j]} S$ at the endpoint $j$. These statements include the consecutive exits.
+\end{enumerate}
+
+\section{The restriction to interior windows}
+Fix $0<\delta<1/4$, put $a=\lfloor\delta N\rfloor$ and $b=N-a$. On increments numbered $a+1$ through $b$ the conditioned law has density at most $C_\delta$ with respect to the unconditioned law. Indeed for one walk started from height $u\ge0$, the first-passage probability at step $k$ to $-1$ is
+\[
+        \frac{u+1}{k}\,\mathbb P(S_k=-1-u)
+\]
+by the cyclic ballot lemma for downward steps bounded by one. It vanishes for $u+1>k$. The negative binomial mass in this formula is
+\[
+       2^{-2k+1+u}\binom{2k-2-u}{k-1}.
+\]
+Stirling's bounds, or central binomial bounds followed by successive mass ratios, give at most $C k^{-1/2}e^{-c u^2/k}$. Hence the first-passage probability is at most $C/k$ uniformly, and at $u=0$ it is comparable to $k^{-3/2}$. The initial survival probability to step $a$ is $O(a^{-1/2})$ by summation, since the centered walk hits $-1$ almost surely. For any middle increments multiply this survival bound by the largest final first-passage probability over possible end heights and divide by the probability of first passage at $N$. This proves the claim, and the two densities multiply.
+
+\section{Comparison to the Brownian cells}
+For the unconditioned pair use the strong coupling and the Brownian low-level visit event of \cite[Section 2, (2.5)--(2.8) and Lemma 2.2]{GHS}. The increments have variance two in each coordinate, zero correlation and exponential moments near zero. Divide them by $\sqrt2$ for this comparison. On a window of order $N$ steps the walk and the matching Brownian pair, after a common choice of origins, differ by $O(\log N)$ at integer times. The oscillation within every unit Brownian interval is at most $O(\log N)$. Uniformly over pairs of integer times with endpoint heights within $C\log N$ of the intervening Brownian minimum, at most $O_C(\log^3 N)$ unit intervals in between have minimum within $C\log N$ of that minimum. These properties hold simultaneously with probability tending to one, allowing enlargement of any fixed constants in the last estimate.
+
+Take the vertices $a+1,\ldots,b$ to correspond to the Brownian unit intervals ending at those indices. An edge of the mated-CRT graph occurs when, in either coordinate, the larger of the two endpoint-cell minima is at most the minimum over the intervening segment \cite[(1.2)]{GHS}. The walk and Brownian graphs restricted to these vertices have distances comparable in both directions up to $O(\log^3 N)$ on the event just described. Here are details avoiding any convention about strict comparisons in the walk.
+
+For a Brownian edge $(l,j)$ both walk endpoint heights are near the Brownian interval minimum, by the within-cell oscillation and the coupling. The list in the first observation after (\ref{e:chord}) therefore costs at most $O(\log^3 N)$ edges. Conversely, for a walk chord the heights $S_l,S_j$ are near the intervening minimum. Indeed $S_{l+1}\ge S_j+1$ and the maximum step is $O(\log N)$. In the Brownian coordinate list all cells from $l$ to $j$ whose minima are no larger than the larger of the endpoint-cell minima. Their number is $O(\log^3 N)$ by the same event. Consecutive listed cells are adjacent by the Brownian rule. Both comparisons stay between the endpoints. Working with vertices $a+1,\ldots,b$ costs no extra increments. If needed at the first cell, use the coupling including the increment from $a$.
+
+\section{Two local metric facts}
+Here we give the details that allow the use of infinite-volume geometry on a finite window. By \cite[Theorem 1.9 and Lemmas 8.14--8.15]{DMS} and \cite[Section 1.2]{GHS}, the Brownian graph is the graph of consecutive equal quantum-area cells of a whole-plane space-filling curve $\eta$ on a $\gamma$-quantum cone. The parameters satisfy
+\[
+          -\cos(\pi\gamma^2/4)=0,\qquad \gamma=\sqrt2,\qquad
+          \kappa'=16/\gamma^2=8 .
+\]
+Use the circle average embedding with $\eta(0)=0$. The two Brownian coordinates are independent, up to a common deterministic scaling which does not affect any minimum comparison. We can couple the walks to the rescaled Brownian pair on this surface in each size by conditioning the strong coupling on its Brownian marginal.
+
+\paragraph{No switching of the two minimum relations.}
+Almost surely there is no time which is a one-sided minimum over a nontrivial interval for both Brownian coordinates. The two sides may be chosen independently. Choose rational endpoints around the time and consider each of the four possible choices of sides. Running Brownian motion minus its running minimum from one end is distributed as reflected Brownian motion, and the same holds running backwards from the other end. In a compact inner subinterval a time-reversed reflected Brownian path has a law absolutely continuous with respect to a forward reflected Brownian path with positive initial density. This follows from symmetry of the reflected heat kernel, with the change of law given by the endpoint density ratio. The two paths come from independent coordinates. The absence of simultaneous zeros follows because a point is polar for planar Brownian motion. A countable union covers all choices. In one coordinate the weak minimum relation $B_s=B_t=\min_{[s,t]}B$ is already transitive by joining the intervals. Thus whenever $\eta(s)=\eta(t)$ with $s<t$, the weak minimum relation holds in a single coordinate. Conversely the endpoints of a strict excursion of either coordinate have identical images. Here the right-coordinate excursion test uses $R$ at both endpoints, as in the proof of \cite[Lemma 8.14]{DMS}. Also almost surely a deterministic time, in particular zero, has no other representative.
+
+\paragraph{Cell distances.}
+Write $a_* = 1/d_{\sqrt2}$ and let $\varepsilon$ be the time mesh. For each fixed $\zeta>0$ we use two consequences of \cite[Propositions 4.4 and 4.6, Lemma 4.2]{DG}.
+\begin{enumerate}
+\item For a fixed small disk about zero, reaching its boundary from the origin cell takes at least $\varepsilon^{-a_*+\zeta}$ steps with probability tending to one, up to immaterial fixed factors.
+\item For a deterministic compact connected set $K$ inside a connected open set $U$ compactly contained in the punctured unit disk, the cells meeting $K$ can be joined using only cells in $U$ in at most $\varepsilon^{-a_*-\zeta}$ steps, with probability tending to one, allowing a small thickening of $K$ inside $U$.
+\end{enumerate}
+For the second assertion the cone field on a compact subdomain of the punctured disk is locally absolutely continuous with respect to the whole-plane field of Proposition 4.4. Inside the unit disk the difference in law is the deterministic logarithmic singularity, which can be smoothly cut off outside a neighborhood of the subdomain. The unparametrized curve is independent. For locality use first the flexible covers by curve segments of quantum mass at most $\varepsilon$ inside an intermediate open set. This test uses the field only there. Lemma 4.2 of \cite{DG} converts these to the fixed mesh inside $U$ with a constant loss. The cell containment condition holds with probability tending to one by properness of the whole-plane curve and uniform continuity on bounded time intervals. One may use interior points of the specified cells in a thickening of $K$. Fixed factors are absorbed by decreasing $\zeta$ first.
+
+These assertions apply on events where suitable compact sets and neighborhoods exist at random. To be precise, use concentric rational radii for the first assertion and finite connected unions of closed rational disks with slightly larger open neighborhoods for the second. They form countable choices, of which finitely many cover all but arbitrarily small probability of the event. No estimate conditional on a random domain is needed.
+
+\section{Paths inside a prescribed time interval}
+
+The following argument gives an upper bound with no conditioning of either walk. Its purpose is to construct paths confined to the available vertices. Unrestricted distances in the infinite graph alone would allow shortcuts outside that set.
+
+\begin{lemma}\label{lem:internal}
+For $\gamma=\sqrt2$ and deterministic $0<s<t<\tau$, the points $\eta(s)$ and $\eta(t)$ can almost surely be joined by a continuous path in
+\[
+       V=\mathbb C\setminus\eta\big((-\infty,0]\cup[\tau,\infty)\big).
+\]
+The path can be taken inside $\eta([s,t])$.
+\end{lemma}
+\begin{proof}
+Work on the full probability event of the minimum relations above. For each coordinate $X=L,R$ mark the closed subset of $[s,t]$ where
+\[
+       X(u)=\min_{[0,u]}X
+             \quad\hbox{or}\quad X(u)=\min_{[u,\tau]}X .
+\]
+Every time in $[s,t]$ mapping outside $V$ is marked in at least one coordinate. Indeed an identification with an exterior time gives a weak minimum over the whole intervening interval. The two marked sets are disjoint since no time is a one-sided minimum in both coordinates. They miss the deterministic endpoints almost surely. Hence we may enclose them in disjoint open neighborhoods inside $(s,t)$.
+
+At a time $u$ marked for $L$, the other coordinate $R$ has arbitrarily close strictly lower values on both sides of $u$. Take one on each side so close that the closed interval between them stays inside the selected neighborhood. Choose a level strictly below $R(u)$ but above both lower values. The component $(a,b)$ of the strict superlevel set through $u$ has $R(a)=R(b)$ and strict inequality throughout its interior. Thus $\eta(a)=\eta(b)$ by the excursion identification \cite[Lemmas 8.14--8.15]{DMS}. Both endpoints are one-sided minima for $R$, so neither is marked for $L$. Neither is marked for $R$ either, by the choice of neighborhood. The same construction with the coordinates interchanged covers the other marked set.
+
+Take a finite subcover of the two compact marked sets by these open excursion intervals. Intersecting excursions for a single coordinate are nested, since they are components of nested superlevel sets. Intervals from the two separate constructions are disjoint. Discard intervals contained in larger ones. The remaining interiors are disjoint, cover all marked times, and have unmarked endpoints. Replace $\eta$ by the constant common endpoint value on each such closed interval. This finite replacement is continuous, leaves the two specified endpoints unchanged, and takes only values of $\eta$ at unmarked times. These values all belong to $V$.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+Consider the induced graph on $m$ consecutive Brownian cells or on $m$ consecutive vertices in the unconditioned walk model. For any fixed finite collection of deterministic vertex indices with relative positions tending to points in $(0,1)$, the maximum distance between them \emph{in that induced graph} is at most $m^{a_*+\zeta}$ with probability tending to one, for every $\zeta>0$.
+\end{proposition}
+\begin{proof}
+In the Brownian case use scaling to realize the cells at time mesh $\varepsilon=\tau/m$ on $(0,\tau]$ for a fixed small $\tau>0$. Their law as an induced graph does not depend on $\tau$. By continuity at zero choose $\tau$ so that the probability of $\eta([0,\tau])$ leaving the unit disk is arbitrarily small. On the remaining event apply Lemma~\ref{lem:internal} between limiting positions, connecting the finite list inside $V$ by a compact connected set in the unit disk. Equal limiting positions need just a single image point. Properness of $\eta$ implies $V$ is open. Also $0\notin V$. Thicken the compact connected set inside $V$ and the punctured disk. As explained above, countably many rational choices suffice and one can restrict to finitely many at arbitrarily small probability cost. The chosen cells lie in this thickening for all large $m$ by continuity. The upper cell-distance estimate, with exponent loss $\zeta/2$, connects them through cells contained in $V$. Every such cell has time inside $(0,\tau)$, so all vertices of these paths belong to the induced graph. Let the exceptional probabilities decrease to zero. For the walk graph use the comparison to Brownian cells with an additional reduction in the exponent loss. It uses no vertices outside the compared interval.
+\end{proof}
+
+\section{From a finite set of locations to all diameter moments}
+
+The following estimate upgrades Proposition~\ref{prop:fixed} without a rate for its exceptional probabilities. For either of the two unconditioned models write $X_m$ for one plus the diameter on $m$ successive vertices. The induced graphs in disjoint consecutive blocks are independent, since each uses only increments inside its block. In the Brownian case use the increments over the full time cells, with the common starting height removed separately in each block.
+
+\begin{proposition}\label{prop:mom}
+For positive integers $p,L$ satisfying $L>1$ and $L/p>a_*$ there is $C=C(p,L)$ such that
+\[
+                        E_m:=\mathbb E X_m^p\le C m^L .
+\]
+\end{proposition}
+\begin{proof}
+Fix an integer $K\ge3$ so large that
+\[
+             2\cdot3^p(2^p K+1)2^L\le K^L .
+\]
+Split $m\ge K$ consecutive vertices into $K$ contiguous blocks as evenly as possible. Write $X_i'$ for the corresponding one-plus-diameters, $M$ and $R$ for their largest and second largest values counting ties, and $H=\max_i\mathbb E(X_i')^p$. Choose the middle vertex of each block deterministically. Let $F$ be the event that the distance within the full $m$-vertex interval between some two chosen vertices exceeds $m^{L/p}$. Proposition~\ref{prop:fixed} gives $\Pr(F)\to0$ for this fixed $K$.
+
+On success any two vertices can use the two middle vertices of their blocks, at additional cost at most $2M-2$. Even on failure the consecutive edges connect the blocks, so $X_m\le\sum_i X_i'\le M+K R$. In particular
+\[
+             X_m\le m^{L/p}+2M+K R{\bf1}_F .
+\]
+The largest block may be correlated with failure. The second largest has a useful extra moment, since
+\[
+    \mathbb E M^p\le KH,\qquad
+    \mathbb E R^{2p}\le
+       \sum_{i\ne j}\mathbb E[(X_i')^p(X_j')^p]\le K^2 H^2 .
+\]
+Only independence of distinct blocks was used. For all sufficiently large $m$ we have $K^{2p+2}\Pr(F)\le1$. Cauchy--Schwarz then gives
+$K^p\mathbb E[R^p{\bf1}_F]\le H$.
+Bounding a sum of three nonnegative terms by three times their maximum yields
+\[
+                E_m\le 3^p\{m^L+(2^p K+1)H\}.
+\]
+Choose $C\ge 2\cdot3^p$ to cover all smaller exceptional sizes. By induction $H\le C\lceil m/K\rceil^L\le C(2m/K)^L$. The choice of $K$ bounds each of the two terms by $Cm^L/2$, proving the proposition.
+\end{proof}
+
+For the induced mated-CRT graph, the first cell at time mesh $1/m$ contains the origin. A cell at a fixed interior time, say $1/2$, stays outside a sufficiently small fixed disk about the origin except with arbitrarily small limiting probability, by uniqueness of the preimage of zero. The lower cell-distance estimate therefore gives the matching lower bound $m^{a_*-\zeta}$ in probability. Taking $p\to\infty$ with $L=\lfloor pa_*\rfloor+1$ in Proposition~\ref{prop:mom} and using monotonicity of moment norms shows that the induced-interval exponent $\chi$ of \cite[Theorem 1.12]{DIST} equals $1/d_{\sqrt2}$ at this parameter. This establishes the $\gamma=\sqrt2$ case of the equality in \cite[Conjecture 1.13]{DIST}.
+
+\subsection{Transfer to the finite polygon}
+For the two independent walks the event that both first hit $-1$ at time $N$ has probability at least $cN^{-3}$ by the ballot computation above. On this event the graph on $1,\ldots,N$ has exactly the chord rule of the two polygons restricted to those vertices. Restoring vertex zero increases the diameter by at most one, since it is adjacent to $1$. Thus $D_n\le X_N$ on the conditioning event. For $p,L$ as in Proposition~\ref{prop:mom},
+\[
+       \mathbb E D_n^p\le C' N^{L+3},\qquad
+       \Pr(D_n>N^{a_*+\zeta})\le C' N^{L+3-p(a_*+\zeta)} .
+\]
+For any desired polynomial decay choose $p$ sufficiently large and $L=\lfloor pa_*\rfloor+1$. Likewise for any fixed $q>0$, take $p\ge q$ and then let $p$ increase in the bound on the $L^q$ norm to obtain the upper moment exponent $a_*$.
+
+\section{The lower bound}
+Fix $\delta=1/5$ and the window from $a+1$ to $b$. Place time zero at index $\lfloor N/2\rfloor$ and take mesh $1/N$. In either unconditioned walk mark indices attaining the minimum from the left end of the window up to that index, or from that index through the right end. Include both endpoints. With probability tending to one the center has walk distance inside the window at least $N^{a_*-\zeta}$ from every marked index.
+
+Indeed neither Brownian coordinate has zero as a one-sided minimum on the interval from zero to either end. Almost surely, on each side there is a time strictly between zero and that end with value strictly below the value at zero, in each coordinate. By continuity and the coupling this excludes all marked indices within a random fixed time distance of zero. Explicitly one can choose a positive deterministic distance and margin for this statement outside an event of arbitrarily small probability, using rational witnesses. The image of the remaining compact time set stays a positive distance from the origin almost surely, since zero has a unique preimage. Choose a small fixed rational spatial disk witnessing this outside another event of arbitrarily small probability. Uniform continuity takes care of the widths of cells. Any path from the center to a marked cell must reach that disk boundary. The first cell-distance assertion and the walk comparison now prove the claim, with $\zeta/2$ used before absorbing logarithms.
+
+Transfer by the same bounded density estimate. Every path from the center to a vertex outside the window must first reach a marked index by the second observation after (\ref{e:chord}). Thus allowing the rest of the finite map cannot defeat the lower bound. The two estimates for every $\zeta>0$ prove the theorem.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{PolygonMating.subtree} and \texttt{PolygonMating.leavingRight} check chord and exit tests. \texttt{Bypass157.bypass} and \texttt{Bypass157.collapse} prove the excursion and finite replacement lemmas. \texttt{Block157.runner}, \texttt{Block157.rare}, \texttt{Block157.all\_sizes} and \texttt{Transfer157.powers} check the moment recursion and conditioning estimates. The Brownian, geometric and probabilistic inputs are justified in the text. The enumeration checks all 23713 triangulations through twelve vertices.\par}
+
+The accompanying \texttt{Kenyon157.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, Problem 5 in \href{https://publications.mfo.de/handle/mfo/3305}{Discrete Differential Geometry}, Oberwolfach Report 34/2012, p.~2131.
+\bibitem{GHS} E.~Gwynne, N.~Holden and X.~Sun, \href{https://arxiv.org/abs/1711.00723}{\emph{A mating-of-trees approach to graph distances in random planar maps}}.
+\bibitem{DMS} B. Duplantier, J. Miller and S. Sheffield, Liouville quantum gravity as a mating of trees, \href{https://arxiv.org/abs/1409.7055}{arXiv:1409.7055}.
+\bibitem{DG} J. Ding and E. Gwynne, The fractal dimension of Liouville quantum gravity: universality, monotonicity, and bounds, \href{https://arxiv.org/abs/1807.01072}{arXiv:1807.01072}.
+\bibitem{DIST} E.~Gwynne, N.~Holden and X.~Sun, \href{https://arxiv.org/abs/1606.01214}{\emph{A distance exponent for Liouville quantum gravity}}, Theorem 1.12 and Conjecture 1.13.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://publications.mfo.de/bitstream/handle/mfo/3305/OWR_2012_34.pdf?isAllowed=y&sequence=1\#page=55}{Discrete Differential Geometry, 2012, Open problem session, Problem 5, attributed to Rick Kenyon}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

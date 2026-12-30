@@ -1,0 +1,259 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Wide Quadratic Networks Need Not Have Single-Frequency Most-Singular Exact Fits},
+  pdfauthor={Sai Suhas Rangineeni},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Wide Quadratic Networks Need Not Have Single-Frequency
+Most-Singular Exact Fits}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A counterexample for modular addition}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+
+\linespread{0.96}
+\begin{document}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\maketitle
+\begin{abstract}
+In the finite-input quadratic modular-addition model, we prove that at
+sufficiently large hidden width every exact fit has local learning
+coefficient at least the half dimension of the output table, and
+construct an exact fit with active nonsinusoidal hidden units attaining
+this lower bound inside the prescribed ball. The key estimate integrates
+inverse powers of independent feature-block determinants; an explicit
+feature basis supplies the matching regular fit and mixed unit pair.
+This refutes the universal wide-network Fourier-purity conjecture
+without resolving the narrow-width case. We give fresh scoped Lean
+verification of the finite construction and explicit analytic
+interfaces.
+\end{abstract}
+
+\section*{Statement}\label{statement}
+\addcontentsline{toc}{section}{Statement}
+
+For the exact finite-input quadratic modular-addition model, let
+\(p\ge3\) be odd, \(N=p^2\), and let \(H\) be the hidden width. Write
+\(u_j=(u'_j,u''_j)\in\mathbb R^{2p}\) and \(V_j\in\mathbb R^p\); set \[
+F(u,V)_{a,b,c}=\sum_{j=1}^H(V_j)_c(u'_j(a)+u''_j(b))^2,
+\qquad K= (2N)^{-1}\|F-T\|_2^2
+\] where \(T_{a,b,c}=1_{c=a+b\bmod p}\). The local learning coefficient
+is the local sublevel-volume exponent specified in MAIS-A6, with powers
+of logarithms ignored.
+
+\textbf{Theorem.} If \(H\ge p^2(2p^3+1)\), every exact fit has local
+learning coefficient at least \(p^3/2\). For every odd \(p\ge5\), there
+is an exact fit of width \(H\) inside the ball of radius
+\(R_p=1+\|w^F\|\) with local learning coefficient \(p^3/2\) and active
+hidden units that are not single-frequency. Thus the universal
+conjecture MAIS-O6 / MAIS-A6 Conjecture 4.9 is false. In particular
+\(p=5,H=6275\) suffices. This does not adjudicate the narrower question
+\(H=2p-1\).
+
+\section{Explicit basis of feature
+vectors}\label{explicit-basis-of-feature-vectors}
+
+For \(j=(r,s)\), use lookups \(u'_j=e_r,u''_j=e_s\). The feature matrix
+\(A_0\) has entries \[
+(A_0)_{(a,b),(r,s)}=1_{a=r}+1_{b=s}+2 1_{(a,b)=(r,s)}.
+\] It acts by \((A_0x)_{a,b}=2x_{a,b}+\sum_s x_{a,s}+\sum_r x_{r,b}\).
+The quadratic form is
+\(2\|x\|_2^2+\sum_a(\sum_b x_{a,b})^2+\sum_b(\sum_a x_{a,b})^2\), so
+\(A_0\) is invertible. This also proves the feature span claim already
+noted in A6 Remark 4.8. This explicit matrix is useful for the
+determinant argument.
+
+\section{Compact inverse-moment
+lemma}\label{compact-inverse-moment-lemma}
+
+Let \(P\) be a nonzero homogeneous real polynomial of positive degree
+\(d\). On every bounded box, \(|P|^{-\alpha}\) is Lebesgue integrable if
+\(0<\alpha<1/d\), and its zero set is null.
+
+Choose a direction \(e\) such that \(P(e)\ne0\), and decompose
+coordinates as \(y+te\) with \(y\) in a complementary hyperplane. The
+polynomial \(t\mapsto P(y+te)\) has degree exactly \(d\), leading
+coefficient \(c=P(e)\ne0\), independent of \(y\), by homogeneity. For
+each \(y\), including multiple-root cases, factor over the complex
+numbers, \(P(y+te)=c\prod_{j=1}^d(t-r_j)\). Outside the finitely many
+real root projections, \[
+|P(y+te)|^{-\alpha}
+\le |c|^{-\alpha}\sum_{j=1}^d |t-\Re r_j|^{-d\alpha}.
+\] Every factor's magnitude is at least its real-coordinate distance,
+and their product is bounded below by the minimum of those
+real-coordinate distances raised to \(d\). If \(\beta=d\alpha<1\), the
+integral of \(|t-r|^{-\beta}\) over a bounded interval is uniformly
+bounded over \(r\in\mathbb R\). Split at \(|t-r|\le1\): the first
+contributes at most \(2/(1-\beta)\) and the complement at most the
+interval length. The null zero set and bounded integral then follow from
+Fubini and linear change of coordinates. The roots need not be chosen
+measurably; the bound holds uniformly for each slice, while the original
+integrand is measurable.
+
+\section{Independent input blocks force the full output
+exponent}\label{independent-input-blocks-force-the-full-output-exponent}
+
+Partition \(NB\) neurons into \(B=2p^3+1\) blocks of \(N\) neurons. The
+determinant \(D_b(u_b)\) of the feature columns in block \(b\) is a
+nonzero homogeneous polynomial of degree \(d=2N\). The explicit
+direction in Section 1 gives \(D_b(e)=\det A_0\ne0\). Since \(d p/B<1\),
+Section 2 gives, on every bounded input box, \[
+\int |D_b(u_b)|^{-p/B}\,du_b<\infty.
+\] There is no training or probability assumption: these are ordinary
+Lebesgue integrals over independent block coordinates. Let
+\(M(u)=\max_b|D_b(u_b)|\). For almost every \(u\), \[
+M(u)^{-p}\le \prod_{b=1}^{B}|D_b(u_b)|^{-p/B}.
+\] The right side is integrable on the product box by Tonelli. If
+\(H>NB\), integrate the remaining bounded input coordinates as well.
+
+Fix lookups \(u\) with \(M(u)>0\). Choose a block with determinant of
+magnitude \(M(u)\); there is no need for a measurable choice because the
+estimate holds for each such \(u\). For fixed other output weights, the
+map from the \(Np\) output weights of the chosen block to the total
+output residual is invertible affine. In each of the \(p\) output
+coordinates its linear part is the same \(N\times N\) feature matrix.
+Its absolute determinant is therefore \(M(u)^p\). The condition
+\(K\le\varepsilon\) implies each residual coordinate has magnitude at
+most \(\sqrt{2N\varepsilon}\). The full preimage of this cube has volume
+\[
+(2\sqrt{2N})^{Np}\varepsilon^{Np/2}M(u)^{-p}.
+\] Intersecting it with any box for the selected output weights cannot
+enlarge it. Integrate over all other output weights in their bounded
+boxes. Then integrate over the input weights by the inverse-moment
+bound. Thus \[
+\mathrm{Vol}\{(u,V)\in Q : K(u,V)\le\varepsilon\}
+\le C_Q\varepsilon^{Np/2}
+\] for every bounded parameter box \(Q\) and all \(\varepsilon>0\).
+Every small neighborhood of an exact fit lies in such a box. Any
+\(\lambda<Np/2\) is incompatible with this upper bound, even allowing
+any fixed logarithmic factor. Therefore \(\lambda(w)\ge Np/2=p^3/2\)
+throughout parameter space.
+
+\section{Mixed-frequency minimizer in the prescribed
+ball}\label{mixed-frequency-minimizer-in-the-prescribed-ball}
+
+Take the Fourier exact fit from A6 Lemma 4.2 of width \(2p-1\) and pad
+to width \(H\). Add \(N\) neurons with lookups \(\eta e_a,\eta e_b\) at
+zero output weights. Their feature matrix is \(\eta^2 A_0\), hence
+invertible whenever \(\eta\ne0\). Add two further neurons with identical
+lookups \(u'=\eta e_0,u''=0\), and output columns
+\(\eta e_0,-\eta e_0\). Their contributions cancel exactly; each is
+individually active. The added norm tends to zero with \(\eta\); the
+resulting exact fit lies strictly inside the prescribed ball for
+sufficiently small positive \(\eta\). For \(p=5\), \(\eta=1/100\)
+increases squared norm by exactly \(54\eta^2\).
+
+The delta lookup at residue zero is not constant plus a single real
+sinusoid when \(p\ge5\). For real \(a,c,u,v\), the function
+\(g(t)=c+u\cos(at)+v\sin(at)\) obeys \[
+g(3)-(1+2\cos a)g(2)+(1+2\cos a)g(1)-g(0)=0.
+\] But \((\eta,0,0,0)\) violates this recurrence when \(\eta\ne0\). The
+definition permits the constant term, which the recurrence includes.
+
+At this exact fit, changing the \(Np\) output weights of the zero-output
+basis neurons gives an invertible derivative onto the full output space.
+It is a regular fit (submersion). Its local learning coefficient is
+exactly \(Np/2\): in local coordinates consisting of output residual and
+remaining parameters, the inverse function theorem gives a nonvanishing
+continuous Jacobian, so small sublevels have volume bounded above and
+below by positive constants times \(\varepsilon^{Np/2}\). Equivalently
+the invertible block solves for selected output weights as a continuous
+affine function of other parameters and residual. A sufficiently small
+common box of other parameters and residual is mapped inside the given
+local ball; the direct cube-volume calculation in Section 3 supplies the
+lower bound. Section 3 proves this fit attains the global minimum over
+the prescribed ball despite its active mixed-frequency units. No
+numerical estimation is used.
+
+\section*{Formal verification and
+scope}\label{formal-verification-and-scope}
+\addcontentsline{toc}{section}{Formal verification and scope}
+
+The owner packet preserves the original pinned Lean 4.19/Mathlib 4.19
+proof and independent replay receipts. The fresh Lean 4.33/Std proof
+reconstructs the all-order finite feature inverse, actual network and
+padding, mixed active-unit construction, prescribed norm radius, exact
+output-coordinate slice and inverse-moment algebra. The terminal theorem
+in namespace WideHeadline (headline\_counterexample) establishes the
+global learning-coefficient comparison under explicitly stated volume
+bounds and log/exp interfaces, with the prior Fourier exact fit and
+sampled sinusoidal recurrence. The underlying real Lebesgue/Fubini,
+polynomial integrability and local volume estimates are the written
+analytic argument above and the original owner proof; those named
+analytic toolchain modules were not freshly replayed here. The prior A6
+Fourier exact fit and submersion mechanism are credited; the wide-width
+global lower bound is the key additional claim. The narrow-width problem
+remains open.
+
+Exhaustive priority confirmation remains pending.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+Lionel Levine, \emph{Math for AI safety: an invitation for
+mathematicians},
+\href{https://arxiv.org/abs/2609.15289}{arXiv:2609.15289}, 2026,
+MAIS-O6.
+
+Math for AI Safety, \emph{Does geometric simplicity force a legible
+mechanism? Singular geometry of modular addition},
+\href{https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A6}{MAIS-A6},
+Lemma 4.2, Remark 4.8 and Conjecture 4.9.
+
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

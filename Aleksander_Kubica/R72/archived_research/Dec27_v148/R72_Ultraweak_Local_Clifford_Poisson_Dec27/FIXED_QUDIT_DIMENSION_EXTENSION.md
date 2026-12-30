@@ -1,0 +1,15 @@
+# Fixed local dimension and architecture conditions
+
+The arbitrary-CPTP ultraweak proof ALL_QUBIT_CPTP_ULTRAWEAK_PROFILE.md extends to every fixed local dimension d>=2, with normalized Choi impurity p_n=1−λ_max(J(N_n)), a=ln1/p_n, D=d^n, q=D². All profiles replace ln4 by 2 ln d. In particular entropy cutoff depth is 2 ln d/S(J(N_n)). The precise joint scale assumptions and resonance caution remain unchanged. Local dimension fixed independently of n.
+
+Here are the only modifications:
+
+* BHH arXiv:1208.0692 Lemmas17–18 fixed second-moment spectral gap applies at arbitrary fixed local d. The same alternating even/odd orthogonal-projection proof gives polynomial fresh-stretch length L=C_d n² for moment op norm error q^-2. Haar traceless adjoint sector has dimension q−1 as before. R_0=(qRτ−Id)/(q−1) is CPTP because its normalized Choi is Π0/(q−1) with both marginals τ; it may also be constructed as uniform nonidentity generalized Weyl conjugation. No qubit Pauli machinery needed in general CPTP proof.
+* Identity/traceless Kraus decomposition uses c_i=Tr K_i/d. Normalized traceless CP T has Tr(T†I)/d=Tr(T(I))/d=1, so both positive operators <=d I. Cross C bound sqrt(d) by Cauchy-Schwarz. Thus one-copy concentration tolerances and active Choi sample norm bound dR change only d-dependent constants. One full matching of independent local exact 1-designs still averages all operators to global normalized trace times identity.
+* Canonical dominant Kraus polar carrier Q has Tr Q/d=p, ||Q||<=d p. Jump trace square sum O_d(p³), amplified fault map δ=n^-3 still CP for large n, approximation ||N'−N_tilde||diamond=O_d(δ p), effective fault θ=δ+O_d(δ²). All telescoping and small errors remain.
+* Local traceless Kraus vector space dimension d²−1, so heavy path span rank <=(r_h+1)[(d²−1)nt]^r_h. Its additional r_h ln(d²−1) cost remains O_d(r_h), negligible under same scaling. Comparator low-spectrum cutoff uses D=d^n, q=d^(2n). Normalized Choi entropy S=h(p)+p H(remaining normalized at most d²−1 weights)=p[ln1/p+O_d(1)].
+* Matrix Chernoff failure q exp(−4n²) and one-copy D exp(−c_d m ε²) still vanish, bin count and all dimension-free CP conversion unaffected.
+
+Architecture abstraction: The proof only uses two gate-law conditions beyond independence of disjoint time stretches: each layer's averaged conjugation is exact global 1-design, and every fresh stretch of polynomially many layers has its averaged two-copy representation within q^-2 of global Haar projector in Euclidean operator norm. Full-site matching by exact local designs implies first condition; periodic alternating nearest-neighbor full matching plus BHH gap proves second. Therefore same profiles hold for ANY specific independent gate architecture satisfying these two properties with polynomial stretch length uniformly over start times; count bin width and error estimates absorb any fixed polynomial exponent. This is a conditional architecture extension, not a claim every local architecture satisfies both estimates. No arbitrary graph mixing asserted without separate proof. The concrete periodic 1D theorem unconditional.
+
+AI-assisted mathematical research.

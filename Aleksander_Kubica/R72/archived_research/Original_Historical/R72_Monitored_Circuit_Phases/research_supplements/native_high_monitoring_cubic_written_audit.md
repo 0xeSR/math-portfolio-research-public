@@ -1,0 +1,7 @@
+# Independent written audit: native high-monitoring cubic temporal-root coefficient
+
+PASS, December 24, 2026. Agent 326 independently reviewed the entire Sections 1–6. Mathematical written review only, no Lean or external peer review.
+
+Complete irreducible width patterns for two excess edges, directed/nondirected n4 counts, n5 directed trees and diamonds, n6/n7 trees, and k1 measured-incidence multiplicities passed. Analytic counting is independently corroborated by the included exact integer-set enumeration; all five assertions executed successfully. Tree subtree complete instruments, source/sink Haar absorption, nonmonotone path reshaped-vector multipliers and actual Born homogeneity are valid. Diamond split is actual single two-qudit Haar, product effects arise from the middle rail gates, and arbitrary-rank-two merge multiplier is exact. Norm upper bounds on effect ratios prove strict positive cubic coefficient in all finite dimensions, without numerical integral evaluation. Taylor extraction uses the previously audited analytic barrier renewal.
+
+The claimed sign is von Neumann and hence all frozen orders α≥1 via the separately audited fixed-q Rényi theorem. No claim about α<1 cubic sign in this version, measurement-induced transition location, low-monitoring positive-phase lifetime, or historical priority of the classical Hartley special case. The finite-dimensional quantum coefficient is a written theorem candidate with internal independent verification; external novelty remains unconfirmed.

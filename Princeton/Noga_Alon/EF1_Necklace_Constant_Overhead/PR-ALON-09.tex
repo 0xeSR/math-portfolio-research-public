@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=blue!60!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\title{Fair EF1 necklace splitting with constant additive cut overhead}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer affirmatively the first part of Question 6.1 of Alon--Grabarz--Grytczuk--Wi\k{e}c\l{}awska, \emph{Fair splitting of necklaces with valued beads} (arXiv:2612.09956v1). For any number $t$ of thieves there is a constant $C_t$ such that every colored necklace with color multiplicities divisible by $t$ and common nonnegative real additive valuation admits an exactly color-fair, envy-free-up-to-one-bead splitting with at most $(t-1)(k+1)+C_t$ cuts. A bounded collection of same-color rounds is reserved before an approximately fair split; assigning these rounds in reverse load order then enforces EF1. We give an explicit constant and an end-to-end Lean formalization. This is the additive-overhead question, not the stronger zero-overhead Conjecture 1.2.
+\end{abstract}
+
+\section{Statement and input}
+For an ordered finite necklace, a splitting is \emph{fair} if every owner receives the same number of beads of each color. It is EF1 for a common nonnegative additive valuation $v$ if for any two bundles $B_i,B_j$,
+\[
+ v(B_i)\ge v(B_j)-\max_{x\in B_j}v(x),
+\]
+with the maximum of an empty bundle taken as zero. The number of cuts is the number of adjacent pairs with different owners.
+
+\begin{theorem}
+Let $t\ge1$, put $K=2t$,
+\[
+ L=4t^2(3K+1)+10tK+4t+1,\qquad C_t=2tL.
+\]
+Every finite necklace with $k$ colors and color multiplicities divisible by $t$, with arbitrary common nonnegative real bead values, has a fair EF1 splitting into $t$ bundles with at most $(t-1)(k+1)+C_t$ cuts.
+\end{theorem}
+
+We use the previously established approximate splitting theorem (the second part of Question 6.1): under the same hypotheses, there is a fair splitting with at most $(t-1)(k+1)$ cuts and pairwise value difference at most $2t\max_x v(x)$. Its full formal proof, including the classical discrete necklace splitting theorem as a previously verified dependency, is included in the source packet. Subtracting the minimum value of each color from every bead of that color preserves all differences between fair bundle totals. The approximate result consequently also holds with $R$ in place of $\max_x v(x)$, where $R$ is the largest within-color value range (zero for an empty color).
+
+\section{A balancing lemma}
+A round is a collection of $t$ gifts assigned bijectively to $t$ agents. In reverse-load order, larger gifts are assigned to smaller current loads (ties can be broken arbitrarily).
+
+\begin{lemma}
+Suppose $t$ agents start with nonnegative additive loads of spread at most $KR$, and receive $L$ rounds of nonnegative gifts, each of spread at least $R\ge0$. Process the rounds in nondecreasing spread order and each round in reverse-load order. If
+\[
+ L>4t^2(3K+1)+10tK+4t,
+\]
+the final loads satisfy EF1, with each agent's maximum item taken over its initial items and its gifts.
+\end{lemma}
+
+\begin{proof}
+Suppose two agents $A,B$ violate EF1 at the end. Write $\Delta>0$ for their final load gap, with $A$ richer, so every gift received by $A$ is strictly less than $\Delta$. The pair must have $A>B$ at every stage: otherwise, at the last crossover from $A\le B$ to $A>B$, its new gap is at most the gift to $A$; for subsequent rounds, the gap cannot increase, by reverse-load ordering. This would contradict the violation. Hence their positive gap is nonincreasing and always at least $\Delta$, and $\Delta\le KR$. This is already impossible when $R=0$.
+
+Assume $R>0$. In each round, define
+\[
+ a=g_A-\min_i g_i,\qquad b=\max_i g_i-g_A,
+\]
+where $g_i$ is the gift to agent $i$. Thus $a,b\ge0$ and $a+b=\sigma$, the spread of the round. For an agent $i$, let $d_i$ be the current load of $A$ minus that of $i$. Say $i$ is deep if $d_i\ge\Delta$. A deep agent receives at least the gift to $A$, hence its deficit is nonincreasing. No agent can enter the deep set: if $0<d_i<\Delta$, reverse-load ordering makes $d_i$ nonincreasing; if $d_i\le0$, its new deficit is at most $g_A<\Delta$. Agent $B$ is always deep, and every deep deficit is at most $KR$.
+
+Put $P=\sum_i\pos{d_i-\Delta}$. This potential never increases, and initially $P\le tKR$. A poorest agent (chosen to receive a largest gift) is deep and its deficit decreases by $b$. If this agent remains deep, $P$ decreases by at least $b$. Otherwise the deep set loses an agent. There are at most $t$ such exceptional rounds.
+
+By the round order, those with $\sigma\le(2K+1)R$ form a prefix. In that prefix each exceptional round contributes at most $(2K+1)R$ to $b$, and all other contributions are bounded in sum by initial $P$. Consequently
+\[
+ \sum_{\mathrm{prefix}} b\le t(3K+1)R.
+\]
+In particular the number of prefix rounds with $b\ge R/2$ is at most $2t(3K+1)$.
+
+For the prefix rounds with $b<R/2$, we have $a>R/2$. Use the second potential
+\[
+ S=\sum_i\pos{-d_i+R/4}.
+\]
+It is nonnegative, initially at most $t(K+1/4)R$. In any round, each term increases by at most $b$, since the relative surplus of $i$ over $A$ increases by at most $b$. If $b<R/2$, a richest agent receiving the smallest gift has nonnegative surplus over $A$, and this surplus decreases by $a>R/2$. Its potential term therefore decreases by at least $R/4$. Thus in these rounds $S'\le S+tb-R/4$, and in all rounds $S'\le S+tb$. Telescoping shows that the number of small-$b$ prefix rounds is at most
+\[
+ 4t(K+1/4)+4t^2(3K+1).
+\]
+Adding the two counts bounds the prefix length by $4t^2(3K+1)+10tK+3t$.
+
+In every subsequent round, $\sigma>(2K+1)R$ but $a\le g_A<\Delta\le KR$. Hence $b>(K+1)R$, exceeding any deep deficit $KR$. A poorest agent receiving a largest gift leaves the deep set, permanently. There are at most $t$ such rounds. The total count is therefore at most $4t^2(3K+1)+10tK+4t$, contrary to the hypothesis. No violating pair exists.
+\end{proof}
+
+\section{From rounds to necklace splits}
+\begin{proof}[Proof of Theorem 1]
+For $t=1$ there is nothing to prove. Otherwise a color round is a set of $t$ beads of one color. If the necklace contains fewer than $L$ rounds in total, partition it into complete color rounds and process them by reverse-load ordering starting at zero. The last-crossover argument in Lemma 2 proves EF1; fairness is immediate, and the entire necklace has fewer than $tL$ beads, hence at most $C_t$ cuts.
+
+Otherwise reserve $L$ color rounds as follows. At each step choose a remaining color with largest within-color range, and remove $t$ of its beads including a minimum-value and a maximum-value bead. Such a choice is possible because every remaining nonempty color has multiplicity divisible by $t$. After removal, all remaining color quotas are still divisible by $t$. Let $R$ be their largest within-color value range. Each removed round has spread at least $R$, because removals cannot increase within-color ranges.
+
+Apply the approximate splitting theorem to the remaining ordered subsequence, after subtracting each color minimum. Restore the original values. The initial fair bundle loads have spread at most $2tR=KR$, and the remaining subsequence uses at most $(t-1)(k+1)$ cuts. Assign one bead per thief from each reserved color round, processing the rounds in nondecreasing spread and using reverse-load ordering. Lemma 2 guarantees EF1 (if no beads remain, all starting loads are zero and the same argument applies). Every round preserves exact color fairness. Reinsert the reserved beads into their original places. Each reinserted bead increases the number of cuts by at most two. The total budget is therefore at most
+\[
+ (t-1)(k+1)+2tL=(t-1)(k+1)+C_t.
+\]
+This proves the first question.
+\end{proof}
+
+\section*{Formal verification}
+The accompanying Lean 4.33 source proves \texttt{AlonReserveAdapter.alon\_question\_6\_1\_first}. The theorem quantifies over all finite necklaces, all positive $t$, all color counts divisible by $t$, and arbitrary nonnegative real bead values. Its EF1 conclusion is formulated using an actual bead in the richer owner's bundle when the respective pair has positive envy. No conditional balancing or rounding assumption remains. The core potential, reserve partition, approximate-split adapter, greedy assignment, and physical cut accounting are all formalized. The classical splitting theorem and previously proved approximate result appear as explicit prior source dependencies.
+
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, Z. Grabarz, J. Grytczuk and M. Wi\k{e}c\l{}awska, \emph{Fair splitting of necklaces with valued beads}, arXiv:2612.09956v1 (December 2026), Section 6.2, Question 6.1. \url{https://arxiv.org/abs/2612.09956}.
+\bibitem{classical} N. Alon, Splitting necklaces, \emph{Advances in Mathematics} 63 (1987), 247--253.
+\bibitem{formal} L. Viennot, verified discrete necklace splitting theorem, Lax archive lax-131068 (December 2026), source and provenance included in the verification packet.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

@@ -1,0 +1,29 @@
+# R141 — independent source-to-endpoint audit
+
+Source assertion: Van Vu, Central limit theorems for random polytopes in a smooth convex set, Advances in Mathematics 207 (2006), 221–243, arXiv:math/0503559, Conjecture 1.1 (page 1), https://arxiv.org/pdf/math/0503559. The source chooses a convex set K of unit volume and independent uniform points, and asks for a bound tending to zero on the standardized volume CDF error relative to the normal CDF.
+
+Checked declaration: R141CapBorel.actual_uniform_fixed_convex_body_clt in R141ActualFinalUnconditional.lean. Fresh strict Lean 4.29.0-rc4, printed axioms [propext, Classical.choice, Quot.sound], independent leanchecker exit 0 (R141_actual_final_lane/independent-kernel-receipts.txt). This audit read the actual final theorem and dependent definitions; it did not rerun the compiler or mutate proof files.
+
+## Exact mathematical statement suitable for manuscript
+
+For every fixed integer d≥2 and every η>0 there exists an integer N_0=N_0(d,η) such that for every compact convex K⊂R^d with Lebesgue volume one and every m≥N_0, if X_1,…,X_m are independent uniform points of K and V_m=vol_d(conv(X_1,…,X_m)), then Var(V_m)>0 and for every real z,
+   |P((V_m−E V_m)/sqrt(Var V_m)≤z)−Φ(z)|≤η.
+The threshold is independent of K and z. Equivalently the Kolmogorov error converges to zero uniformly over all such K. This establishes the standardized-volume assertion of Conjecture 1.1 for every fixed dimension d≥2, with a uniform-over-container quantifier. The theorem is not a statement about dimensions growing with m; the dimension-one case is excluded because it has a non-Gaussian endpoint-gap limit. The volume-one normalization is the source's own; positive-volume bodies can be reduced to this normalization by ordinary dilation (this last reduction is a separate elementary written observation, not part of this exact final declaration).
+
+## No hidden model assumptions
+
+- Dimension: the Lean parameter n:Nat with 0<n gives d=n+1. Threshold ∃N≥32 appears before ∀K, so N depends on d and η only.
+- Body: K is an actual Mathlib Set (Fin d → ℝ). Hypotheses are Convex ℝ K, IsCompact K, (volume : Measure (Fin d→ℝ)).real K=1. This is ordinary finite-dimensional Lebesgue geometry and positive volume. No finite facet, boundary regularity, geometric model, centroid axiom or assumed wet-part asymptotic appears in the theorem statement.
+- Representation: actual_convex_body_halfspace_representation proves the intersection of all valid affine halfspaces equals K via point separation for compact/closed convex sets. actual_compact_body_bound derives a coordinate bounding cube from compactness. boundedAffineModel_volume identifies the model's volume with the actual measure.real. The proof does not assume a representation or a cube normalization supplied by the caller.
+- Wet ratio: actual_uniform_wet_ratio_diverges establishes, for every fixed d≥2 and V_0, a positive threshold τ independent of K such that |Wet_K(t)|/t≥V_0 for 0<t≤τ. The final theorem uses natural N≥τ⁻¹, so the previously conditional CDF threshold is discharged within the proof.
+- Uniform distribution: R141ContinuousExpectation.bodyUniform μ K = (μ K)⁻¹ • μ.comap Subtype.val. bodyUniform_preimage proves event mass (μ K)⁻¹ μ(A∩K), and bodyUniform_probability proves probability under a measurable positive finite-volume body, discharged in the conditional specialization.
+- Independence: R141ActualIid.tupleMeasure μ m = Measure.pi (fun _ : Fin m => μ). This is the actual finite product of the identical one-point laws, not an abstract expectation interface or sequence surrogate.
+- Hull volume: R141ContinuousExpectation.hullVolume = (volume (convexHull ℝ (Set.range (fun i => (x i).val)))).toReal. The hull's measurability and bounded volume are proved (via literal_hull_measurable_bounded and literal_hull_volume_eq_actual), so the Bochner integral and variance are genuine.
+- Standardization: mean is ∫ f dμ; var is ∫ f² dμ−mean²; theorem returns var>0; the real expression uses Real.sqrt var and inverse, not a model root.
+- CDF: μ.real {xs | ...≤z} is the real probability of the measurable event under finite product measure; the other term is (ProbabilityTheory.gaussianReal 0 1).real (Iic z), the actual standard normal lower-tail probability. Neither is an uninterpreted CDF. R141ActualNormalCDF proves the exact normal mean/CDF and half-line interval interfaces, with strict and independent kernel verification.
+
+## Manuscript and priority scope
+
+The existing written v2 manuscript additionally claims Poissonized CLT, quantitative Wasserstein rates and matching wet-part variance order. Do not imply that the precise final named-real declaration itself checks those separate claims: it checks the unconditional fixed-count standardized-volume uniform CDF assertion and positive variance. Retain any separately justified written auxiliary results with their own scope, but anchor the formalization claim to the above exact theorem. A suitable title is “A uniform central limit theorem for the volume of random polytopes in arbitrary convex bodies.” A suitable verification sentence is: “The fixed-sample uniform central limit theorem is formalized over actual Mathlib real Lebesgue measure, finite i.i.d. product measures, convex hull volume, expectation and variance, and the standard Gaussian measure. The principal declaration passed a fresh strict Lean replay and an independent kernel check, using only propext, Classical.choice and Quot.sound.”
+
+Pardon, arXiv:1003.4209, already proves the uniform arbitrary planar case; explicitly credit it. Earlier smooth and polytopal results likewise remain prior art. Focused primary-source searches did not locate the exact unrestricted higher-dimensional fixed-count uniform volume theorem, but they are not an exhaustive mathematical-priority guarantee. Independent specialist review and priority assessment remain separate from formal correctness.

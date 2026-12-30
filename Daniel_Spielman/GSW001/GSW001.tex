@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[OT1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb R}
+\title{True covariance is not a subgaussian proxy for the Gram--Schmidt Walk design}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a two-unit counterexample to replacing the Gram--Schmidt Walk's deterministic covariance upper bound by its actual covariance in the subgaussian inequality. No universal finite multiplicative relaxation suffices. The same design also disproves the corresponding true-variance tail bound for the Horvitz--Thompson estimator. The obstruction is a rare imbalance of fixed size whose probability decreases only linearly in the design parameter. Both statements are formalized in Lean; the supplied source replay receipts accompany the proof.
+\end{abstract}
+\section{The question}
+Section~8 of the fifth preprint of Harshaw, S\"avje, Spielman and Zhang \cite{question} asks whether concentration under the Gram--Schmidt Walk design can be instance-optimal in terms of the covariance of the augmented covariate imbalance, rather than its deterministic upper bound. Section~2.8 of Harshaw's dissertation \cite{thesis} makes the intended substitution explicit for the Horvitz--Thompson estimator: use its true variance in place of its upper bound in the subgaussian tail inequality. The valid upper-bound theorems \cite{question,jasa} are not at issue.
+\begin{theorem}\label{t}
+Let $Y=Bz$ be the augmented imbalance under the uniform-marginal Gram--Schmidt Walk and let $\Sigma=\Cov(Y)$. For every $C>0$ there is a legal two-unit instance and a vector $w$ with $\E w^\top Y=0$ and
+\[
+ \E\exp(w^\top Y)>\exp\{Cw^\top\Sigma w/2\}.
+\]
+For every $C>0$ a two-unit instance and legal potential outcomes also violate
+\[
+ \Pr(|\widehat\tau-\tau|\ge2)\le 2\exp\{-2^2/(2C\Var(\widehat\tau))\}.
+\]
+\end{theorem}
+\section{Exact law of the two-unit walk}
+Give both units the same scalar covariate $1$. Fix $0<\phi<1$. The augmented columns are $b_1=(\sqrt\phi,0,\sqrt{1-\phi})^\top$ and $b_2=(0,\sqrt\phi,\sqrt{1-\phi})^\top$. With the initial fractional assignment zero, let $p$ be the first pivot, and let $q$ denote the other unit. For $u_p=1$, the design minimizes
+\[
+ \|Bu\|^2=\phi(1+u_q^2)+(1-\phi)(1+u_q)^2.
+\]
+The unique minimizer is $u_q=\phi-1$. Since $|u_q|<1$, the pivot hits the boundary at step $+1$ or $-1$, each with probability $1/2$. If the first sign is $b$, the nonpivot is now at $s=b(\phi-1)$. The only remaining direction has entry $1$ there and zero at the frozen pivot. Its maximal steps are $1-s$ and $-(1+s)$; the mean-zero rule gives terminal sign $+1$ with probability $(1+s)/2$. In particular, conditional on $b$, the second sign equals $b$ with probability $\phi/2$, independent of which pivot was chosen. Thus $S=z_1+z_2$ satisfies
+\begin{equation}\label{law}
+ \Pr(S=2)=\Pr(S=-2)=\phi/4,\quad \Pr(S=0)=1-\phi/2,
+ \quad \E S=0,\quad \Var(S)=2\phi .
+\end{equation}
+\section{Failure of the covariance and variance substitutions}
+For the first claim fix $C>0$, put $m=24(C+1)$, and choose $\phi=m^{-3}$. Test with $w=(0,0,m/\sqrt{1-\phi})^\top$. Then $w^\top Y=mS$ and $Cw^\top\Sigma w/2=C/m\le1$. But the single positive atom and the fourth Taylor term of the exponential give
+\[
+ \E e^{mS}\ge(\phi/4)e^{2m}\ge(\phi/4)(2m)^4/4!=m/6>4>e.
+\]
+This gives the first strict violation.
+    
+For the second claim set both potential outcomes of each unit to $1$. The true treatment effect is $0$ and the inverse-probability Horvitz--Thompson estimator, averaging two contributions at probability $1/2$, equals $S$. By \eqref{law} the true probability at threshold $2$ is $\phi/2$, while the proposed upper bound is $2e^{-1/(C\phi)}$. An explicit choice for all $C$ is $m=4(C+1)$ and $\phi=m^{-2}$. Since $m^2/C\ge 4m$ and $e^{4m}\ge (4m)^2/2>4m^2$, the proposed upper bound is strictly smaller than $1/(2m^2)=\phi/2$. This proves Theorem~\ref{t}.
+
+For $C=1$ one can instead take $\phi=1/8$: the actual tail probability is $1/16$, whereas the proposed bound is $2e^{-8}<1/16$. The example does not preclude bounds with an instance-dependent scale beyond the covariance, restrictions keeping $\phi$ away from zero, or fixed-instance subgaussian parameters. It is distinct from questions about the asymptotic normality of the estimator.
+\section*{Verification and disclosure}
+The source package contains a four-module Lean proof, including the exact two-step path law, centered $3\times3$ covariance entries, their quadratic form, and the estimator and tail event. All four modules passed a fresh source-only replay with Lean 4.34.1 at trust level zero and independent kernel checking. The two principal endpoints depend only on the standard axioms of Lean. A targeted literature check did not locate a previous resolution of these specific substitutions; this is not a guarantee of priority.
+
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{question} C. Harshaw, F. S\"avje, D. A. Spielman and P. Zhang. Balancing covariates in randomized experiments with the Gram--Schmidt Walk design. \href{https://arxiv.org/pdf/1911.03071v5\#page=36}{arXiv:1911.03071v5, Section 8, PDF p.~36}.
+\bibitem{thesis} C. Harshaw. \emph{Algorithmic Advances for the Design and Analysis of Randomized Experiments}. PhD dissertation, 2021, \href{https://www.chrisharshaw.com/wp-content/uploads/2021/09/main.pdf\#page=58}{Section 2.8}; see also Theorems 2.19--2.20.
+\bibitem{jasa} C. Harshaw, F. S\"avje, D. A. Spielman and P. Zhang. Balancing covariates in randomized experiments with the Gram--Schmidt Walk design. \emph{J. Amer. Statist. Assoc.} 119 (2024), 2934--2946. \href{https://doi.org/10.1080/01621459.2023.2285474}{doi:10.1080/01621459.2023.2285474}.
+\end{thebibliography}
+\end{document}

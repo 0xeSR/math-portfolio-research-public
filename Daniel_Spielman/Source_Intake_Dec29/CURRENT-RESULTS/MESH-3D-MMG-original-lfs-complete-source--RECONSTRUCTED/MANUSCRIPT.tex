@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An original-feature-size obstruction for the Murphy--Mount--Gable conforming Delaunay transformation}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+Spielman, Teng and Üngör asked whether the conforming Delaunay transformations of Murphy et al. and Cohen-Steiner et al. admit polynomial output bounds in input size and local feature size. We give a negative answer for the stated Murphy--Mount--Gable algorithm, whose initial arbitrary face triangulation can introduce a tiny nonincident feature separation even when the original input feature size is uniformly bounded below. A fixed first-vertex fan suffices. The proof does not address the other transformation, bounds measured after triangulation, or existence of better triangulations.
+\end{abstract}
+\section{Source problem and result}
+In the long version of their parallel Delaunay refinement paper, Spielman--Teng--Üngör leave open the polynomial output-size question for the two prior transformations. Their local feature size of the original PLC at a point is the least radius of a closed ball centered there touching two disjoint input features. Murphy--Mount--Gable (MMG), \S3.2, expressly allows arbitrary triangulation of nontriangular faces before the algorithm chooses global nonincident-feature distance $\delta$. Its protection radii and planar refinement spacing are then bounded by $\delta/3$. We treat this stated order of operations and its allowed triangulation choices.
+\begin{theorem}
+There are original PLCs with eight vertices, nine edges, three faces, diameter at most $5$, and local feature size at least $1/24$ everywhere, and a fixed first-vertex fan choice, such that every conforming output of MMG after that choice has at least $2^m$ vertices for arbitrary $m\ge0$. In particular there is no uniform polynomial bound in original input complexity and original feature spread on all runs permitted by the stated transformation.
+\end{theorem}
+\section{The original input and fixed triangulation}
+Put $d=1/(64\cdot2^m)$. At height $3$, use the convex quadrilateral with cyclic vertices
+\[
+ p=(0,0,3),\quad r=(1,d,3),\quad q=(2,0,3),\quad s=(1,-1,3).
+\]
+Add two triangles below it, $ABC$ and $ABD$, where $A=(0,0,0)$, $B=(1,0,0)$, $C=(0,1,0)$, and $D=(0,0,-1)$. They meet exactly along $AB$ and are otherwise disjoint. Original features consist of the vertices, edges and three closed faces. These form a valid PLC; in particular the quadrilateral is a convex planar face.
+ 
+The quadrilateral face is described by $0\le x\le2$, $-1\le y\le d$, $-x\le y$, $x-2\le y$, $y\le dx$, $y\le d(2-x)$ at height $3$. A fan at the first vertex $p$ divides it into triangles $pqr$ and $pqs$ by the new diagonal $pq$. The two triangles are exactly the intersections of the quadrilateral with $y\ge0$ and $y\le0$; they meet along $pq$. Barycentric coordinates for the upper one are $z=y/d$, $t=(x-z)/2$, $1-t-z$; those for the lower are $z=-y$, $t=(x+y)/2$, $1-t-z$. All coefficients are nonnegative and sum to one. This is a fixed legal triangulation convention, not a choice adapting to a desired lower bound.
+ 
+The formerly nonincident vertex $r$ and the newly inserted diagonal $pq$ are disjoint, and the distance from $r$ to $(1,0,3)\in pq$ is $d$. Thus the posttriangulation global nonincident-feature distance is $\delta\le d$.
+\section{Original feature size}
+Disjoint original quadrilateral cells have disjoint vertex masks. Their distance is at least $1/2$: compare horizontal coordinate intervals for opposite vertices and edges and use the equations for the upper and lower edges. For example, for the disjoint pair $pr,qs$ both coordinate differences cannot be smaller than $1/2$, because points of $pr$ have $y\ge0$ and $x\le1$, whereas on $qs$ one has $y=x-2$. The other disjoint pairs follow from the same coordinate inequalities, checked exhaustively in the finite formal enumeration.
+ 
+For the two lower triangles, index their four vertices $A,B,C,D$ by $0,1,2,3$. A feature is a nonempty subset of $\{0,1,2\}$ or $\{0,1,3\}$; its points have the form $(w_1,w_2,-w_3)$ where the weights are nonnegative, sum to one, and vanish outside the feature subset. Disjoint feature sets have disjoint masks because every shared label gives a shared original vertex. If points in disjoint cells were less than $1/12$ apart, the differences of each of weights $1,2,3$ would have magnitude below $1/12$, and the difference for weight $0$ below $1/4$. Disjoint supports then imply every one of the four weights of the first point is below $1/4$, contradicting their sum. Thus disjoint lower features are at distance at least $1/12$. A lower feature and a quadrilateral feature have height separation at least $3$.
+ 
+A ball touching two disjoint original features consequently has radius at least $1/24$ by the triangle inequality. This is the actual original-feature radius infimum, not a surrogate edge-length ratio. The input lies in the box $[0,2]\times[-1,1]\times[-1,3]$, whose diameter is $\sqrt{24}<5$.
+\section{The MMG output lower bound}
+By the source's vertex, edge and Chew spacing rules, the buffer about the original triangle $ABC$ is contained in the $d$-neighborhood of its boundary; every point outside that buffer lies in a retained triangle of circumradius at most $d$. More precisely the vertex cap is $\delta/3$, edge cap $d_e\le\delta/3$, and the successive face spacings satisfy $h''\le h'\le h\le\delta/3$. The coverage of an outside point is actual barycentric containment in a triangle whose vertices belong to the final output. These are established source algorithm properties, explicit in the checked interface. The subsequent outer tetrahedron or additional Steiner points cannot remove the required conforming face triangulation.
+ 
+Choose the $2^m$ test points $(1/4+i/(4\cdot2^m),1/4,0)$ for $0\le i<2^m$. Their distance from the boundary exceeds $1/8>d$, so each is covered by one of the bounded-radius triangles. If all triangle vertices are within radius $d$ of its circumcenter, the first coordinate of every vertex differs from that of its barycentric point by at most $2d$. Hence each sample has an output vertex with first coordinate within $2d$ of its own. The samples' distinct first coordinates are separated by $1/(4\cdot2^m)=16d>4d$, so distinct samples require distinct retained vertices. This gives $2^m$ output vertices. Since original complexity and feature spread remain bounded independently of $m$, no polynomial can uniformly bound these outputs.
+\section{Scope, prior work and verification}
+The earlier input-size-only obstruction from near-separated features does not settle a polynomial dependence on feature spread. Here the small feature separation is created by the allowed face triangulation, rather than present in the original PLC. This is one MMG-specific negative result against the original-feature-size uniform bound, not a second count for an input-only bound. It does not bound the best triangulation, a particular different triangulation rule, or the Cohen-Steiner algorithm. The original problem and MMG's arbitrary triangulation statement are the precise source gates. Targeted searches had not located the same fixed-fan original-feature counterexample; no exhaustive priority assertion is made.
+ 
+The restored historical modules verify the output covering lower bound. The newly reconstructed modules check actual disjoint original-feature distances, the local feature radius infimum and diameter, the legal fan barycentric representation, the actual posttriangulation nonincident feature witness and the full output coverage bridge. The two exact endpoints are\begin{quote}\small\ttfamily source\_original\_lfs\_negative\\no\_joint\_polynomial\end{quote} They use only standard Lean axioms when replay succeeds. No implementation of the prior MMG transformation is asserted.
+ 
+\noindent\textbf{Disclosure.} AI assistance was used in source screening, proof derivation, formalization and drafting. This package was reconstructed after environment loss; byte-identical recovery of the earlier accepted package is not asserted.
+\begin{thebibliography}{9}
+\bibitem{stu} D. A. Spielman, S.-H. Teng, A. Üngör. Parallel Delaunay refinement: algorithms and analyses. Long author draft, \S2.2--3. \url{https://www.cise.ufl.edu/~ungor/papers/parDelRef_long.ps}
+\bibitem{mmg} M. Murphy, D. M. Mount, C. W. Gable. A point-placement strategy for conforming Delaunay tetrahedralization. \emph{International Journal for Computational Geometry and Applications}, 11 (2001), 669--693, \S3.2.
+\end{thebibliography}
+\end{document}

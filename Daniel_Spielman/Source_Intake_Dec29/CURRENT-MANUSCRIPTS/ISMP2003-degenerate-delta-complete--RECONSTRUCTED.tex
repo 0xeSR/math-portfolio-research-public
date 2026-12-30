@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{\textbf{A Uniform Termination Threshold for Degenerate Linear Programs}}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Spielman and Teng's linear programming termination accuracy parameter is defined for programs with unique primal and dual optima. We provide a deterministic extension beyond uniqueness. For an arbitrary feasible finite-dimensional linear program with bounded objective, a sufficiently near-optimal feasible point can be rounded to an exact optimum by checking at most one affine projection per distinct slack value, plus the empty prefix. The positive objective-gap threshold is uniform over all feasible approximate points, including when the optimal face is unbounded. The geometric and rounding arguments, as well as attainment and existence of the dual certificate, are formalized in Lean. The smoothed behavior of the extended threshold is a separate issue.
+\end{abstract}
+
+\section{Problem and theorem}
+In their analysis of linear programming termination, Spielman and Teng \cite{st} discuss a deterministic positive accuracy threshold $\delta$ below which their exact-rounding phase recovers the optimum. Their definition assumes uniqueness of the primal and dual optima; the authors anticipate an extension to degenerate linear programs. We construct such an extension using a finite family of affine projections, rather than selecting a unique active basis.
+
+Let $E$ be a finite-dimensional real inner-product space, let $A:E\to\mathbb{R}^m$ and $c:E\to\mathbb{R}$ be linear, and let
+\[
+ P=\{x\in E: Ax\le b\}.
+\]
+The slack vector is $s(x)=b-Ax$. All component inequalities, including nonnegativity if appropriate, are included among the rows of $A$. The slack space $\mathbb{R}^m$ is equipped with its maximum norm, and $\|A\|$ is the corresponding operator norm from $E$.
+
+Suppose $P$ is nonempty and $c$ is bounded above on $P$. We first explain the rounding argument assuming an optimal dual certificate $\lambda\ge0$ with $c(x)=\lambda^TAx$ and optimum value $v^*=\lambda^Tb$. Section 4 proves that such a certificate exists from these assumptions, with no external linear-programming duality premise. The certificate is proof data, not an input to the rounding algorithm.
+
+\begin{theorem}\label{thm:main}
+If $P$ is nonempty and $c$ is bounded above on $P$, there exists a positive number $\delta$ depending on the program, and a rounding rule depending only on $A,b,c$ and the given point $x$, such that every $x\in P$ satisfying $v^*-c(x)<\delta$ is rounded to a point $z\in P$ with $c(z)=v^*$. The rule checks at most $m+1$ affine projections and includes $x$ itself as a candidate. No primal or dual uniqueness or bounded optimal face is required. The optimum is attained and no dual certificate is required as an algorithm input.
+\end{theorem}
+
+\section{The rounding rule and its geometry}
+For the slack vector $s=s(x)$, consider the family $\mathcal{T}(x)$ consisting of the empty set and the prefix sets
+\[
+ T_j=\{i:s_i\le s_j\}\qquad (1\le j\le m).
+\]
+Identical prefixes are counted once, so $|\mathcal{T}(x)|\le m+1$. For each $T$ determine whether the affine system $A_Tz=b_T$ is consistent. If it is, compute the Euclidean orthogonal projection of $x$ onto its solution set. Discard infeasible projected points. Of the surviving points and $x$, choose any one with largest original objective value. This is a finite, certificate-independent rule. Finding the projection requires only rank determination and a linear system on independent rows (normal equations); the number of such systems is polynomial in the number of constraints. We do not assert a bit-complexity or floating-point bound.
+
+\begin{lemma}\label{lem:geometry}
+There are constants $\eta,C>0$, depending only on $A,b$, such that for every coordinate subset $T$ and every point $x$, if $\|s_T(x)\|_\infty<\eta$, the affine system $A_Tz=b_T$ is consistent and its nearest-point projection satisfies
+\begin{equation}\label{eq:projection}
+ \|z-x\|\le C\|s_T(x)\|_\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the masked linear map into the full slack space with coordinates outside $T$ set to zero. Its image is a closed subspace by finite-dimensionality. For each inconsistent system the masked right-hand side therefore has strictly positive distance from this subspace. For each consistent system, the linear map onto its image admits a bounded linear right inverse (choose a complement of its kernel). Applying the right inverse to the residual constructs a solution within the right-hand side of \eqref{eq:projection} with a constant $C_T$. The orthogonal projection is at least as close as this constructed solution. Since there are finitely many subsets, take a positive minimum of all inconsistent-system distances (or one if none exist), and a positive maximum of all the right-inverse bounds. This makes both constants uniform in $T$ and $x$.
+\end{proof}
+
+\section{Proof of the positive threshold}
+Take $\gamma>0$ at most every positive coefficient of the optimal dual certificate $\lambda$ (take one if there are none). Using the constants from Lemma~\ref{lem:geometry}, set
+\[
+ K=\|A\|C+2>1,\quad r=\frac{\eta}{2K^{m+1}},\quad \delta=\gamma r.
+\]
+For every feasible point,
+\begin{equation}\label{eq:gap}
+ v^*-c(x)=\lambda^T s(x)=\sum_i\lambda_i s_i(x),
+\end{equation}
+where each summand is nonnegative. In particular, if the gap is less than $\delta$, each coordinate with $\lambda_i>0$ has slack below $r$.
+
+Among the $m+1$ disjoint intervals
+\[
+ (rK^j,rK^{j+1}],\qquad j=0,\ldots,m,
+\]
+one contains none of the $m$ slack values. Let $t=rK^j$ use such an interval and set $T=\{i:s_i\le t\}$. It belongs to the candidate family: it is either empty or equals the prefix defined by the largest slack at most $t$. It includes all coordinates with positive dual multiplier. Moreover $t\le\eta/(2K)<\eta$, hence Lemma~\ref{lem:geometry} yields a projection $z$ with $\|z-x\|\le Ct$ that makes the slacks in $T$ exactly zero.
+
+For every $i\notin T$, the empty interval guarantees $s_i>Kt$. The change of the corresponding slack has magnitude at most $\|A\|\,\|z-x\|\le\|A\|Ct<Kt$. It follows that $z\in P$. Every positive multiplier has support within $T$, so equation \eqref{eq:gap} for $z$ yields $v^*-c(z)=0$. This exact optimal point is included among the candidates. Every feasible candidate has objective at most $v^*$ by weak duality, so the maximum-objective selection returns an exact optimal point. This proves Theorem~\ref{thm:main}. \hfill\(\square\)
+
+The proof never estimates the distance between $x$ and a particular optimum. The uniformity of the constants over all affine systems is essential for feasibility of the projection, even if approximate feasible iterates wander along an unbounded optimal face.
+
+\begin{corollary}\label{cor:delta}
+Write $\mathcal{R}(x)$ for the rounding rule with a fixed choice among maximizing candidates. The threshold
+\[
+ \delta_{\mathrm{ext}}=\sup\{d\in[0,1]:\ \forall x\in P,\ 
+ v^*-c(x)<d\Rightarrow \mathcal{R}(x)\in P,\ c(\mathcal{R}(x))=v^*\}
+\]
+is positive, at most one, and every feasible point with gap strictly below it can be rounded to an exact optimum.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} gives a positive admissible $d$ after clipping it at one. The set is bounded above by one. Any gap strictly below its supremum lies below some admissible $d$, which proves the assertion at the claimed threshold. No continuity of the rounding rule or attainment of the supremum is needed.
+\end{proof}
+
+\section{Attainment and the dual certificate}
+The same finite-interval argument proves a uniform repair property for the polyhedron. For any requested distance $h>0$, there exists $r>0$ such that all $x$ with $s_i(x)\ge-r$ admit a feasible point within distance $h$. Indeed, choose $r$ small enough that $CK^m r<h$ and $K^m r<\eta$; select an empty geometric interval as before. The prefix defined by the corresponding $t$ now includes all negative slacks as well as the small nonnegative ones, and $\|s_T(x)\|_\infty\le t$ because $t\ge r$. The projection is feasible by the same separation inequality. This argument does not use a bound on $\|x\|$.
+
+Let $v^*=\sup_{x\in P}c(x)$, finite by hypothesis. Append $-c(x)\le-v^*$ to the defining inequalities. The augmented system is arbitrarily closely feasible: take feasible points with objective values approaching $v^*$. Applying the uniform repair property of that augmented system shows it has an actual feasible point $x^*$, so the optimum is attained.
+
+At $x^*$ write $I_0$ for the rows with zero slack. There is no $d$ with $A_i d\le0$ for all $i\in I_0$ and $c(d)>0$, since a sufficiently small positive multiple of $d$ would improve the objective while retaining feasibility of the other rows. For some $r>0$, the relaxed system $A_i d\le r$ for $i\in I_0$ together with $-c(d)\le-1$ is infeasible: otherwise approximate improving directions for arbitrarily small $r$ could be repaired, by the same uniform correction on the active tangent inequalities, to directions with strictly positive objective. This contradicts optimality.
+
+Apply the weak affine infeasibility alternative to the relaxed system. This alternative follows by separating the affine residual image from the open positive orthant: there are nonnegative multipliers, not all zero, annihilating the free linear variable and making their dot product with the right-hand side nonpositive. Write $\mu_i$ for the active-row multipliers and $\mu_0$ for the multiplier of $-c(d)\le-1$. Then
+\[
+ \sum_{i\in I_0}\mu_i A_i-\mu_0 c=0,\qquad
+ r\sum_{i\in I_0}\mu_i-\mu_0\le0.
+\]
+In particular $\mu_0>0$. Normalize by $\mu_0$ and set inactive coordinates to zero to obtain a nonnegative dual certificate $\lambda$ with $c=\lambda^TA$. Since each positive multiplier is attached to a tight inequality at $x^*$, $c(x^*)=\lambda^Tb$. This supplies exactly the certificate used above. The formal proof includes the finite-dimensional separation argument, attainment, and multiplier construction; no strong-duality axiom is postulated.
+
+\section{Prior work, scope, and verification}
+Projection onto a guessed optimal face is a well-established interior-point termination method, including the work of Ye \cite{ye}. In particular, that work treats degenerate and unbounded optimal faces and discusses sequences approaching strictly complementary points. Our result is not a first method for degenerate LPs: it establishes a uniform guarantee for every feasible point below a positive objective-gap threshold, with a polynomial-size family of slack prefixes and no convergence assumption. The full older theorem comparison remains subject to independent prior-art review. The geometric result is proved by closed range and bounded linear right inverses rather than by invoking a general error-bound theorem. The optimal witness and attainment are derived by the uniform repair and separation arguments of Section 4. No bound is claimed here for the smoothed distribution of $\delta_{\mathrm{ext}}$.
+
+The restored seven-module Lean proof checks the masked affine geometry, positive uniform correction, finite threshold pigeonhole argument, true projection and actual maximum-objective selection. In particular the declarations \path{actual_degenerate_LP_termination} and \path{extended_delta_correct} check the conclusion, and the final declaration \path{extended_delta_bounded_feasible} removes the dual witness and attained optimum premises. The seven extracted modules and a reconstructed eighth source wrapper passed fresh replay using Lean 4.29.0-rc4 and pinned Mathlib, with only standard printed axioms. The source wrapper checks the actual nonnegative-variable program with rows $Ax\le b$ and $-x\le0$, Euclidean projections, and every maximizing tie choice among at most $m+n+2$ candidates (including the original point). The project archive identifies the exact sources, theorem types, logs, and build instructions. The arithmetic cost interpretation is mathematical, not a formalized machine-time measure.
+
+\section*{Reproducible source identification}
+Historical precursor packet \emph{ISMP2003-degenerate-unconditional-termination}, SHA-256:
+\par\noindent{\small\ttfamily e6116e6a1c43eece476ccc60cacc2a33ff0473f656ac5b82512e9a98436cbd8b}\par
+The package was reconstructed from surviving precursor sources after environment deletion. Historical byte identity of the new complete package is not asserted. Independent mathematical and literature review remains appropriate.\par
+\begin{samepage}
+\noindent\textbf{AI assistance.} I directed the research project and relied heavily on OpenAI's AI systems for mathematical exploration and drafting, the Lean formalization, and verification and literature checks. Independent review remains necessary.\par
+\end{samepage}
+\begin{thebibliography}{9}
+\bibitem{st} D. A. Spielman and S.-H. Teng. Smoothed analysis of termination of linear programming algorithms. \emph{Mathematical Programming}, 97(1--2):375--404, 2003. \href{https://cs-www.cs.yale.edu/homes/spielman/PAPERS/ismp.pdf#page=8}{Author manuscript, p.~8, remark preceding Section~4}.
+\bibitem{ye} Y. Ye. On the finite convergence of interior-point algorithms for linear programming. \emph{Mathematical Programming}, 57:325--335, 1992. \href{https://doi.org/10.1007/BF01581087}{doi:10.1007/BF01581087}.
+\end{thebibliography}
+\end{document}

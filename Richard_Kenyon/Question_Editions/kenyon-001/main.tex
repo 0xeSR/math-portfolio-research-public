@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={An exact minimum for square tilings of an integer rectangle},
+pdfsubject={Kenyon research questions, no. 1}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{An exact minimum for square\\tilings of an integer rectangle}\\[0.4em]
+\large Kenyon research questions, no. 1}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A finite list of effective resistances determines the minimum even for real tile sizes. A second decision procedure eliminates all real tile coordinates. We verify its optimality and both numerical examples in Lean.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Minimum squares for a rectangle~\cite{QuestionSource}.
+
+The two inequalities must run in opposite directions. The voltage construction sends each tiling to a planar network. A horizontal slice through the inverse construction counts a unit interval exactly once, even when zero-current edges are present. In the enumeration reject any word for which the marked edge is a loop. Ordinary loops can be discarded. The slice bound applies only after all full-width tiles have been removed.
+
+\section{The minimum square count}
+Divide the sides by their greatest common divisor and sort them as $a\le b$. This preserves the minimum $f$ by similarity. Write $b=qa+r$, $0\le r<a$.
+
+For each $k\ge1$ construct a finite set $\mathcal R_k$ of fractions, independent of the input. Read all length-$2(k+1)$ words in two types of brackets, round and square, beginning with an opening square bracket. Each type separately must be balanced with no negative prefix balance. Match brackets within each type.
+
+\begin{enumerate}
+\item Start at a root. On an opening round bracket add a new child, join it to the current vertex and move to it. On closing, return to its parent.
+\item Each square bracket pair adds an edge between the vertices current at its two ends. Reject a loop at the marked position. Ignore any remaining loops. Allow parallel edges. Mark the edge of the first bracket pair starting at position one.
+\item Delete the marked edge and call its endpoints $s,t$. Let $L$ be the Laplacian of the remaining multigraph, counting each edge once. Let $L_{-S}$ denote deletion of rows and columns in $S$. Include in $\mathcal R_k$ the fraction
+\[
+        \frac{\det L_{-\{s,t\}}}{\det L_{-\{t\}}}.
+\]
+Use the value one for an empty determinant.
+\end{enumerate}
+
+\begin{theorem}
+If $r=0$, then $f=q$. Otherwise
+\[
+\boxed{ f=q+\min\left\{e\in\{1,\ldots,a\}:
+\begin{array}{l}
+\exists j\in\Z,\quad 0\le j\le \min(q,\lfloor(ae-4r)/(3a)\rfloor),\\
+j+r/a\in\mathcal R_{j+e}
+\end{array}\right\}.}
+\]
+\end{theorem}
+
+For example $\mathcal R_1=\{1\}$ and $1/2\in\mathcal R_2$, so $f(2,3)=3$. For $5$ by $6$, the candidates $e=1,2,3$ allow only $j=0$ and $1/5$ does not occur with at most three edges. At $e=4$ the ratio $6/5$ occurs with five edges, giving $f(5,6)=5$. The same test gives $f(5,5{,}000{,}001)=1{,}000{,}004$.
+
+\section{Proof of the square formula}
+\textbf{Planarity.} The words describe connected plane multigraphs with a marked edge whose deletion leaves a connected graph. Thicken the round-bracket tree on the sphere to a disc. Its contour visits the specified corners in order. In the complementary disc the matched square brackets form disjoint chords, since they do not interlace. Conversely, choose a spanning tree avoiding the marked edge. Tour its contour starting at an end of that edge. The tree tour gives the round brackets and the other edges give noncrossing square brackets, proving completeness.
+
+\textbf{From a tiling to a fraction.} Tiles sharing a boundary segment have identical edge directions up to quarter turns. Paths through the rectangle avoiding the finitely many tile vertices show that this adjacency graph is connected. The outside boundary fixes the directions. Thus all squares are axis aligned.
+
+Make a vertex from each maximal connected horizontal segment formed by tile sides. Through each square draw an edge between its bottom and top segments. Contract the segments and add a marked edge outside between the top $s$ and bottom $t$. Descending edges give connectivity before adding the edge. For height $H$ and width $A$, assign each vertex its actual height. In the unmarked graph each unit-conductance edge carries its tile's side length. At every interior vertex the widths above and below agree. Grounding $t$, the system has right-hand side $A$ at $s$ and zero elsewhere. The grounded Laplacian is positive definite by connectivity. Cramer's rule gives $H/A$ equal to the stated fraction.
+
+\textbf{From a fraction to a tiling.} Send one unit from $s$ to $t$ in the unmarked graph, grounding $t$. The voltage at $s$ is the fraction $H$. All potentials are in $[0,H]$ by the maximum principle. Direct edges downhill with flow equal to the potential drop, choosing either orientation on ties. Return one unit along the marked edge from $t$ to $s$.
+
+This circulation gives a coordinate $X$ on faces with $X(\text{left})-X(\text{right})$ equal to each oriented flow. Indeed the increment around a simple dual circuit is the signed net flow across a cut and is zero. Integration is therefore path independent. Set the right and left coordinates of the marked edge to $0,1$. For each ordinary positive flow use the two face coordinates and two endpoint potentials as the horizontal and vertical bounds of a square.
+
+At any $0<y<H$ avoiding vertex potentials, sum over vertices above $y$. At a vertex count $\ind_{x\ge X(\text{right})}-\ind_{x\ge X(\text{left})}$ on outgoing edges and its negative on incoming edges. The cyclic sum telescopes. Internal edges cancel in pairs. All ordinary crossing edges are outgoing and the marked edge contributes $-\ind_{[0,1)}(x)$. Thus the squares cover exactly once on each such section using half-open intervals. Closure gives the full rectangle with disjoint interiors, using at most $k$ tiles.
+
+\textbf{Optimality.} Area gives $f\ge\lceil b/a\rceil$, attained when $r=0$. Otherwise remove $q-j$ full-width squares from an optimum of size $q+e$ and stack the remaining strips. On a generic section the widths $u_i$ sum to $a$ with at least two terms, so $\sum 1/u_i\ge 4/a$. Integrating counts each square once, giving $j+e\ge4(j+r/a)$. The remaining tiling gives the required fraction. Conversely a matching word and $q-j$ full squares suffice. The Euclidean algorithm uses at most $a$ more squares after the first $q$. Indeed its quotient sum on $(a,r)$ is at most $a$ by induction, using $\lfloor a/r\rfloor+r\le a$ when $r\nmid a$. This proves the formula.
+
+\textbf{Running time.} By \href{https://arxiv.org/abs/math/9411215}{Kenyon's Theorem 1}, the first success has $e\le 1+C\log_2 a$ for an absolute $C$. Each tested $k=j+e$ is at most $4e/3$. At most $16^{k+1}$ words are needed per $k$. Exact determinant computation takes polynomial time in $k$ and the input bit length, since all minors have polynomial bit length. The algorithm is therefore pseudopolynomial, polynomial in the reduced short side and input bit length. No value of $C$ is needed to run it. This bound is a theoretical one and word enumeration grows rapidly.
+\section{Rigidity and stability in the square-count search}
+The finite procedure in the first section removes the full-width squares and rescales the remaining stack to width one and height $H=j+r/a$. Let $s_1,\ldots,s_N$ be the remaining tile sides. A generic horizontal slice meets $k(y)\ge2$ squares. There is an exact decomposition
+\[
+N-4H=\sum_{i=1}^N(1-2s_i)^2+4\int_0^H(k(y)-2)\,dy .
+\]
+
+Indeed $\sum_i s_i^2=H$ by area and $\sum_i s_i=\int k$ by counting. Thus at most $(N-4H)/(4\delta^2)$ tiles can deviate from side $1/2$ by at least $\delta$. The portion of height with three or more tiles in a slice is at most $(N-4H)/5$, since $\sum 1/s_i\ge k^2$ on a slice and the integral of these reciprocal sums is $N$.
+
+When $N=4H$, all squares have side $1/2$, so $2H$ is integral by slicing vertically. In the nonintegral residual case, equality in the original pruning inequality $3j\le e-4r/a$ is possible only at $r/a=1/2$. This eliminates equality candidates at $1/4$ and $3/4$.
+
+A finite verification uses graphs with up to seven edges. All 99 rectangles with $1\le a\le11$ and $a\le b\le14$ agree with the independent skyline search for integer-sided tilings. All three previously skipped cases are included in this computation. These checks are finite. The proof above treats all dimensions.
+
+
+\section{An independent verified minimum over real coordinates}
+
+Here we give a second algorithm with a proof of optimality in
+Lean. This algorithm prioritizes a short specification. Its
+Boolean formulas can grow rapidly. The resistance method is
+preferable for explicit searches.
+
+For each $k=0,\ldots,ab$ use $3k$ real variables, the lower
+left coordinates $l_i,b_i$ and the positive side $s_i$ of
+each square. For a point $(x,y)$ let
+\[
+ C_i(x,y)=[l_i\le x<l_i+s_i]\ \wedge\
+              [b_i\le y<b_i+s_i].
+\]
+Require at every real point that at least one $C_i$ holds
+exactly when $0\le x<a$ and $0\le y<b$. Also require that
+no two different indices cover the same point. This is the
+usual half-open convention. It is equivalent to a closed
+axis-parallel tiling with disjoint interiors. In a closed
+tiling, move a point a sufficiently small positive amount
+in both coordinates to avoid the finitely many supporting
+lines. Its owner is exactly the half-open owner of the original
+point. Conversely taking closures covers the closed rectangle
+and overlapping interiors would violate uniqueness. The
+alignment argument in the first proof supplies the passage
+from arbitrary square dissections.
+
+\begin{theorem}
+The function \texttt{MinimumSquares.minimum} returns the least
+$k$ for which the real conditions above are satisfiable.
+\end{theorem}
+
+\begin{proof}
+Use Boolean combinations of strict affine tests with integral
+coefficients, expressing weak inequalities by negation. To
+eliminate one existential variable $t$, write each test
+$at+b>0$, where $a$ is an integer and $b$ depends affinely
+on the other variables. Test the full formula in the interval
+before all roots, at every root with nonzero slope, and
+immediately to its right. Take the disjunction. In the first
+case a nonzero slope is accepted exactly when negative, and
+zero slopes keep their original constant test. At the root of
+$ct+d$ the sign is the sign of
+$\operatorname{sgn}(c)(cb-ad)$, since this multiplies the value
+by $|c|$. Immediately to the right a zero is accepted precisely
+when $a>0$. The new tests still have integral coefficients.
+
+For each fixed assignment of the other variables the finite root
+set divides the real line into the listed points and intervals.
+Each right-hand test is realized by a common sufficiently small
+positive displacement, including at coincident roots. A point
+in an open interval has the same truth values as its representative.
+This proves both directions of elimination. Universal tests follow
+by double negation around an existential quantifier. Thus the two
+point coordinates and then all the tile variables can be removed.
+The remaining formula is evaluated by integer comparisons.
+The unit grid passes at $k=ab$, so the first successful index
+exists and gives both attainability and the lower bound.
+\end{proof}
+
+\subsection{Small witnesses without formula expansion}
+
+Suppose a $w$ by $h$ rectangle has $h>qw$ for $q$ a nonnegative
+integer. On any fixed vertical line inside the half-open
+rectangle the $q+1$ points at heights $0,w,\ldots,qw$ require
+different squares. If there are only $q+1$ squares every
+one meets every vertical line, hence has side $w$. The bottom
+of the square covering the $j$th sample must then be $jw$
+by induction from the bottom, so $h\ge(q+1)w$. For $w=2,h=3$
+this rules out two squares. A square of side two with two unit
+squares above it suffices.
+
+For $w=5,h=6$, suppose there are at most four squares. If one
+has side greater than $19/4$, every other square has side at
+most $5/4$ since their interiors must be separated along at
+least one axis. On a horizontal line outside the large square,
+the four points of abscissas $0,5/4,10/4,15/4$ require four
+further squares. Thus all sides are at most $19/4$.
+
+Now sample the four points of $\{0,19/4\}\times\{0,5\}$.
+They require four distinct squares and exhaust the list.
+The two on each sampled row have total side at most five.
+On each sampled column only the two corresponding squares
+can occur, since the others already meet the opposite column.
+They must cover height six, giving total side at least six.
+Summing gives at most ten and at least twelve for the same
+four side lengths, a contradiction. Two stacked squares of
+side three beside three stacked squares of side two suffice.
+
+Both optimum comparisons use explicit real-coordinate witnesses
+and the preceding inequalities. They do not require evaluating
+the general elimination procedure on these inputs.
+
+\section{Removing the alignment assumption in the decision theorem}
+
+The formal minimum statement also holds with closed
+squares specified by centers, positive half-sides and
+arbitrary orthonormal frames. Here is an alternative
+way to check alignment that extends to cubes.
+
+If any squares lack a horizontal side, let $b$ be
+the infimum of the heights of points strictly inside
+such squares. Choose a point $x$ inside one of them
+just above $b$, below every horizontal upper side
+strictly above $b$. Require also that the vertical
+projection to height $b$ avoid all nonhorizontal
+supporting lines. This removes finitely many horizontal
+coordinates from a nonempty open choice set. On the
+vertical line through $x$, any square covering a
+point sufficiently close to $b$ from above contains
+the point at $b$, by closedness and finiteness.
+Such a square has a horizontal side, since otherwise
+the point at $b$ satisfies all its defining inequalities
+strictly. Its vertical side constraints are strict
+at $x$, and its lower and upper sides lie strictly
+below and above $x$. This violates disjointness of
+interiors.
+
+The formal proof repeats the statement for both axes,
+then identifies the half-open and closed conventions
+by translation through a sufficiently small positive
+amount in both coordinates. Thus the numerical lower
+bounds also hold against all rotated competitors.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{MinimumSquares.real\_result} proves attainability and minimality for positive axis-aligned real squares under the half-open convention. \texttt{TilingLogic.tileable} and \texttt{LinearElimination.decideReal} verify the geometric encoding and decision procedure. \texttt{SquareWitness.optimum23} and \texttt{SquareCorners.optimum56} verify the two examples. The faster network formula is proved in the text. \texttt{SquareMatch.minimum} and \texttt{SquareMatch.examples} give the minimum and both examples for closed squares with arbitrary orientations. The proof uses \texttt{AlignCubes.align}, \texttt{ClosedCubes.exact} and the two-coordinate equivalence \texttt{SquareMatch.tileable}.\par}
+
+The accompanying \texttt{Kenyon001.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard Kenyon, \href{https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html}{Open problems, Archived Yale list, item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

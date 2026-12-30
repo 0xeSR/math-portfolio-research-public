@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Diagonal sign resilience from clean-span and conditional-atom estimates},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Pp}{\mathbb P}
+\title{Diagonal sign resilience from clean-span and conditional-atom estimates}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a short deduction of the diagonal-sign resilience conjecture stated by Vu (Conjecture 11.6), using Xie's recent clean-span and rectangular-dependence theorems together with the conditional-normal estimate proved by Hu, Song and Wu and the almost-constant estimate of Jain, Sah and Sawhney. The key is that the residual prefix event is measurable with respect to the exposed columns, permitting multiplication of the clean-span failure probability by a pointwise conditional atom bound. The cited analytic probability inputs and their instantiation in the real matrix model are external to that reconstruction. No new singularity or anti-concentration mechanism is claimed.
+\end{abstract}
+\begin{theorem}[Diagonal resilience]\label{main}
+Let \(M_N\) have independent fair entries in \(\{-1,1\}\). Then
+\[
+ \Pp(\text{every diagonal-sign switch of }M_N
+       \text{ is nonsingular})\longrightarrow1.
+\]
+\end{theorem}
+This is precisely Vu's stubborn-matrix formulation \cite[Conjecture 11.6]{Vu}. It does not concern arbitrary-site rank resilience.
+
+\section{Three prior probability estimates}
+Let \(V_N=\{-1,1\}^N\). Two cube vectors are signed twins if one equals the other up to sign. Expose the first \(N-1\) columns \(A\) of \(M_N\), and let \(v\in V_N\) denote the remaining independent uniform column.
+
+First, Xie's rectangular dependence estimate \cite[Theorem 7]{Xie} gives
+\[
+ \Pp(\operatorname{rank}A<N-1,\ A\text{ has no signed column twins})
+ =O(2^{-N}e^{-cN}+N^4 4^{-N})
+ =o(2^{-N}).
+ \tag{1}
+\]
+Indeed, the leading term of the dependence probability is
+\(2\binom{N-1}{2}2^{-N}\). The union of signed-pair events differs from this leading term by at most \(O(N^4 4^{-N})\), by the two-event Bonferroni bound: distinct signed-pair constraints on independent columns either are inconsistent or constrain two independent column relations, each with probability \(2^{-N}\). Every signed twin pair makes the prefix dependent.
+
+Second, define the bad-span event \(B\) that \(A\) is dependent or its column span contains any cube vector besides the signed copies of its columns. Xie's clean-span theorem \cite[Theorem 3]{Xie}, with \(r=N-1\), gives
+\[
+ \Pp(B)\le C N^{-99}.
+ \tag{2}
+\]
+
+Third, let \(\operatorname{Comp}(\delta,\nu)\) be the unit vectors within Euclidean distance \(\nu\) of vectors supported on at most \(\lfloor\delta N\rfloor\) coordinates. Choose fixed positive \(\delta,\nu\) as in Hu--Song--Wu \cite[Lemma 5.1 and proof of Theorem 1.1]{HSW}. For any deterministic unit normal \(Y(A)\) to the columns of \(A\), they prove the following prefix-measurable estimate in the argument immediately preceding their Eq.~(5.6). With \(L\) fixed and \(t_N=(N+1)^{1+\varepsilon}2^{-N}\), where \(0<\varepsilon<1\), define
+\[
+ \tau(y)=\sup\{u\in(0,1]:{\cal L}(\langle v,y\rangle,u)>Lu\},
+\]
+where \({\cal L}(W,u)=\sup_a\Pp(|W-a|\le u)\) for a random variable \(W\). Then
+\[
+ \Pp(Y(A)\notin\operatorname{Comp},\,\tau(Y(A))>t_N)\le4^{-N}.
+ \tag{3}
+\]
+Their Eq.~(5.2) bounds the concentration function by \(Lu\) for \(u\ge\tau(y)\). Hence, outside the exceptional event in (3), an incompressible normal has zero-atom probability at most \(Lt_N\). In particular, for all sufficiently large \(N\), the number of cube vectors orthogonal to that normal is at most \(D N^{90}\) for a fixed \(D\); the exponent \(90\) is loose but convenient for the verified assembly.
+
+We also need the compressible case. Jain--Sah--Sawhney \cite[Theorem 1.5]{JSS} bound the probability of an almost-constant right-null unit vector by
+\[
+ 2\binom N2 2^{-N}+O(2^{-N}e^{-c'N})
+\]
+for fair signs at zero residual. Their class contains the signed support-two null vectors and, by the choice of \(\delta,\nu\) in \cite[Lemma 5.1]{HSW}, contains the compressible class. To see the latter directly, if a unit vector is within distance \(\nu\) of a vector supported on \(\delta N\) entries, at most \((\delta+\nu^2/\rho^2)N\) of its coordinates can exceed \(\rho/\sqrt N\) in absolute value; the remaining coordinates lie near the common value zero. Choose the coordinate radius to be half the fixed almost-constant pairwise tolerance and choose the sparse fraction and approximation radius so that the displayed exceptional fraction is within the theorem's tolerance. Subtract the ordinary signed-column-twin union, again using the pair intersection bound; its event is contained in the almost-constant null-vector event. Thus the probability of a compressible right-null vector with no signed column twins is \(o(2^{-N})\). By transposition,
+\[
+ \Pp(M_N\text{ has a compressible left-null unit vector,
+              no signed row twins})=o(2^{-N}).
+ \tag{4}
+\]
+This subtraction is also used in Xie's proof of Theorem 7. Equations (1)--(4) are applications of prior theorems, not new analytic estimates.
+
+\section{The residual and the all-mask union}
+Let \(T_*\) be the event that signed row or column twins can occur after some diagonal mask. It is invariant under every diagonal switch. A potential signed row pair \(i,j\) requires agreement up to the same sign at all \(N-2\) coordinates other than \(i,j\); the same argument applies to columns. Conversely, agreement at the unaffected positions permits choosing the two diagonal signs to satisfy the remaining two comparisons. Thus this condition is exactly the possible-twin event. A union bound gives
+\[
+ \Pp(T_*)\le4\binom N2 2^{-(N-2)}=o(1).
+ \tag{5}
+\]
+Within \(T_*^c\) there are no ordinary signed row or column twins. Write \(R=\{M_N\text{ singular}\}\cap T_*^c\). We claim
+\[
+ \Pp(R)=o(2^{-N}).
+ \tag{6}
+\]
+
+Split \(R\) into cases. If \(A\) is dependent, use (1). Otherwise its orthogonal complement is one-dimensional; let \(Y(A)\) be a unit normal, chosen deterministically on the finite prefix space. The completion is singular exactly when \(\langle v,Y(A)\rangle=0\). If the chosen normal is compressible, it is also a left-null vector of the full matrix, and (4) applies. If it is incompressible but has \(\tau(Y(A))>t_N\), use (3).
+
+It remains that \(A\) is independent, \(Y(A)\) is incompressible, and the prefix satisfies the pointwise small-atom property. If a singular completion has no twin columns then \(A\) must belong to \(B\): otherwise its independent span contains no cube vectors besides signed copies of its prefix columns, so \(v\) would be such a copy. Conditional on any prefix satisfying all these conditions, the probability of singular completion is at most \(DN^{90}2^{-N}\). The prefix predicates are measurable before \(v\) is sampled, so multiplication by (2) gives
+\[
+ \Pp(R\text{ in the remaining case})\le
+ DN^{90}2^{-N}\Pp(B)
+ \le CD N^{-9}2^{-N}.
+\]
+No independence of the two prefix properties is required. Adding the four bounds proves (6).
+
+For each mask \(s\in\{0,1\}^N\) the switched matrix \(M_N^s\) has the same uniform independent-sign law as \(M_N\); and \(T_*\) is invariant. Therefore
+\[
+\begin{split}
+ \Pp(\exists s:\ M_N^s\text{ singular})
+ &\le \Pp(T_*)+
+ \sum_s\Pp(M_N^s\text{ singular},\,T_*^c)\\
+ &=\Pp(T_*)+2^N\Pp(R)=o(1).
+\end{split}
+\]
+This proves Theorem \ref{main}. \(\square\)
+
+\section{Formal verification and exact scope}
+The independently replayed Lean 4.33.0 file \path{lean} verifies the actual Boolean sign-array and prefix enumeration, real-model algebra in a generic ordered field, and mask counting. In particular \path{all_masks_bound} proves the literal finite all-mask union inequality for an arbitrary event \(P\); \path{stable_count} bounds the count of possible signed twins; \path{singular_last_in_span} proves the last-column span implication using nontrivial kernels; and \path{clean_span_excludes_residual} proves that a clean independent prefix and singular completion force a possible twin. These are the exact combinatorial and linear-algebra steps above. \path{conditional_count} and \path{normalized_bound} prove the partition and normalized failure bound, conditional on the event-coverage and pointwise completion-count premises. The final \path{conditional_limit90} proves convergence of the failure bound from the separately supplied exponentially scaled rare-event limits and the explicit \(N^{-99}\) clean-span and \(N^{90}\) completion-count premises, over an Archimedean ordered field. The finite singular predicate is a nonzero kernel predicate; the equivalence with vanishing determinant in the named real model is standard written linear algebra, not a freshly replayed Mathlib theorem.
+
+For exact correspondence with the formal normalized count, take \(N=n+1\), \(P(M)\) the kernel-singularity predicate, \(\mathrm{comp}(M)\) the compressible-left-null event with no ordinary row twins, \(\mathrm{rect}(A)\) the dependent-prefix event with no ordinary signed column twins, \(\mathrm{large}(A)\) the exceptional incompressible prefix in (3), and \(\mathrm{spanB}(A)=B\). The two coverage and fiber premises are precisely the four-case decomposition following (6). For example, a dependent prefix outside \(\mathrm{rect}\) forces an ordinary signed column twin, hence cannot occur outside \(\mathrm{pairStable}\). The formal cardinality bound uses the slightly looser \(16N^2/2^N\) in place of (5); its four remaining terms are, respectively, \(2^N\Pp(\mathrm{comp})\), \(2^N\Pp(\mathrm{rect})\), \(2^N\Pp(\mathrm{large})\), and \(\Pp(B)L_N\), with \(L_N=\lceil DN^{90}\rceil\). These vanish by (4), (1), (3) and (2). The written choice of predicates and their prior probability bounds are not supplied as named real instances in the fresh Lean module.
+
+The archived finite certificate, independently rebuilt from the source closure for this note, comprises 70 named declarations, with strict compilation and separate kernel replay recorded. Its exact source dependency closure consists of \path{SmartTight.lean}, \path{GilbertRail.lean}, \path{GilbertSix.lean}, and \path{lean}, compiled in that order or any topologically valid order using the pinned Lean 4.33.0 toolchain. The last module's nine endpoint axiom reports list only propositional extensionality, classical choice and quotient soundness. The prior probabilistic estimates (1)--(4), their named real probability-space realization, the explicit coverage and completion-count premises, and the determinant-to-kernel bridge are not discharged in this fresh finite reconstruction. The proof above discharges the premises mathematically by the cited primary inputs; it is not a fresh unconditional kernel-checked real-probability endpoint.
+
+A separate original owner-supplied Lean 4.35.0 packet records the full single-toolchain endpoint \path{Vu.StubbornCompleteModule435.fully_solved}; its source, attribution, pinned Mathlib manifest and historical compilation receipts are preserved. Its dependency closure and archive hashes have been independently checked, but the pinned full elaboration has not been independently replayed in the present pass. The earlier Lean 4.19.0 conditional packet is also preserved. This note uses only the primary mathematical inputs and the fresh finite conditional assembly, not the un-replayed full analytic certificate.
+
+The anti-concentration, almost-constant and clean-span theorems are explicitly prior work. The contribution of this note is their short combination with mask counting, together with a conditional formal reconstruction of the finite deduction. No first-solution priority is asserted without external review.
+
+
+\section*{Formal verification and reproducibility}
+A Lean reconstruction independently verifies the finite sign-array, mask-counting, clean-span/kernel and conditional asymptotic assembly.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Vu} V.~H. Vu, \emph{Recent progress in combinatorial random matrix theory}, Probability Surveys 18 (2021), 179--200; arXiv:2005.02797.
+\bibitem{Xie} X.~Xie, \emph{Boolean threshold functions, neuron capacity, and memory retrieval}, arXiv:2609.29756v2 (2026), Theorems 3 and 7.
+\bibitem{HSW} X.~Hu, Z.~Song and X.~Wu, \emph{Sharp singularity asymptotics for discrete random matrices}, arXiv:2609.39463v2 (2026), Section 5.
+\bibitem{JSS} V.~Jain, A.~Sah and M.~Sawhney, \emph{Singularity of discrete random matrices}, Geom. Funct. Anal. 31 (2021), 1160--1218; arXiv:2010.06554v2, Theorem 1.5.
+\end{thebibliography}
+
+\end{document}

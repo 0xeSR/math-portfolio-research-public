@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Trace Positivity for Periodic Honeycomb Connections},
+pdfsubject={Kenyon research questions, no. 130}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Trace Positivity for Periodic\\Honeycomb Connections}\\[0.4em]
+\large Kenyon research questions, no. 130}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+With the stated periodic cilia on all finite balanced honeycomb subgraphs, the eigenvalue alternative gives the exact positivity criterion. The additional triangular alternative fails on a twelve-cycle. The normalized commutator trace has the sharp lower bound eighteen. Every normalized simple cycle of perimeter $p$ in the positive class contributes at least $2+(p-2)^2$, with a complete characterization of equality.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Classify connections giving positive traces for every 2-web in H~\cite{QuestionSource}.
+
+The cycle surrounding a deleted vertex tests a sign that would disappear if the local cilia were reassigned. Two infinite families of embedded cycles force the three relative trace inequalities. Matching those traces with a model connection gives a direct sufficiency proof.
+
+Take the quantifiers of \href{https://arxiv.org/pdf/2312.03087\#page=35}{Kenyon and Ovenhouse, Higher-rank dimer models, Theorem 6 and Conjecture 1}. The graph may be \textbf{any finite balanced subgraph} of the honeycomb. Keep the periodic cilia, including when unused edges are removed. All vertices have multiplicity two. This choice matters for a cycle surrounding a missing vertex.
+
+\section{Result}
+
+The eigenvalue alternative alone is necessary and sufficient. First all three original determinants must be positive, by testing a single doubled edge in each direction. Normalize each real direction matrix by its positive square root of determinant and take one direction as the identity. Call the others $A,B$. The exact test is
+\[\mathfit{x=\mathrm{tr}\,A,\qquad y=\mathrm{tr}(BA^{-1}),\qquad z=\mathrm{tr}\,B,
+\qquad |x|,|y|,|z|\ge2,\quad xyz<0.}\]
+
+The gauge fixing uses a common determinant-one basis change at one color. Scaling the directions by positive numbers never changes the sign. Below, products are read along a walk in row convention, or equivalently with the input edge matrices transposed. These choices give the same three traces after gauge fixing.
+
+\textbf{Counterexample to the additional triangular case.} Set every matrix equal to the identity. Use just the outside cycle of the three hexagons meeting at one vertex. It has 12 vertices and hence is balanced. Each elementary face contains two cilia by periodicity. Of the six cilia pointing into the three faces, one belongs to the deleted central vertex. The other five point into the cycle. Each of the two alternating colorings therefore contributes $-1$. The trace is $-2$. This also explains why a restriction to cycles fillable by a perfect matching inside would change the problem.
+
+\section{Sign of a cycle}
+
+A 2-multiweb splits into doubled edges and disjoint simple cycles. For a cycle with $k$ inward cilia, its contribution after determinant normalization is $(-1)^k$ times the trace of the product along it, using inverses on reverse traversals. Indeed take all cilia outside first. Ordering the two half edges oppositely at black and white gives the usual trace, by contracting the alternating forms in pairs, using $J M^{\mathsf T}J^{-1}=M^{-1}$ for the two-dimensional alternating form and determinant one. At identity both alternating colorings have positive sign. Each reversal of local order negates the contraction. Equivalently, for a cycle of length $2\ell$ one has $k\equiv \ell+1\bmod 2$. In the full lattice each enclosed hexagon contributes two cilia. Remove the cilium of every strictly interior vertex. Euler's formula, or the face-edge count, gives $2F=V_{\rm int}+\ell-1$.
+
+\section{Two families force the test}
+
+Use black sites in $\mathbb Z^2$, with white neighbors offset by $0,e_1,e_2$ labeled $I,A,B$ respectively. For the algebra set
+\[\mathfit{X=A,\quad D=B,\quad Y=BA^{-1},\quad Z=B^{-1},\quad R=A^{-1},
+\qquad K=\mathrm{tr}(XDRZ).}\]
+
+Then $YX=D$, $YXZ=I$ and $K=x^2+y^2+z^2-xyz-2$. Put $s_0=0,s_1=1,s_{n+2}=x s_{n+1}-s_n$. For every $n\ge0$ the two tests are
+\[
+\begin{aligned}
+0 &< \mathrm{tr}(X^{n+1}DR^{n+1}Z)
+    =2+(K-2)s_{n+1}^2,\\
+0 &> \mathrm{tr}(X^{n+2}Y^2 R^n Z^2)
+    =K+yz(K-2)s_{n+1}s_{n+2}.
+\end{aligned}
+\]
+Here the first circuit goes east $n+1$, north one, west $n+1$ and south one in black coordinates. Cancel the immediate backtrack on the identity edge at the northeast corner. The result is the perimeter of a strip of $n+1$ hexagons, length $4n+6$. The second circuit goes east $n+2$, northwest twice, west $n$ and south twice. It has length $4n+12$. The intermediate white coordinates run through $(1,0),\ldots,(n+2,0)$, then $(n+2,1),(n+1,2)$, then $(n,2),\ldots,(1,2)$, then $(0,2),(0,1)$. There are no repeated vertices, even at $n=0$. Both cycles can themselves be the chosen subgraph. The two signs follow from the parity just computed. Relabeling the three directions gives the same tests for cyclic permutations of $x,y,z$, since these are the three unoriented relative traces.
+
+The identities follow by substituting $X^{n+1}=s_{n+1}X-s_n I$ and the same formula for $R$. In particular $K>0$. The second family requires all successive products $s_{n+1}s_{n+2}$ to be nonzero of constant sign. Replacing $x$ by $|x|$ gives strictly positive $s_j$ for all $j>0$. If $|x|<2$, successive differences decrease by $(2-|x|)s_j$. A negative difference would force eventual negativity, so all differences must be nonnegative. This gives $s_j\ge1$, forcing a negative difference anyway. Thus each absolute trace is at least two. Now $|s_j|\ge j$ by the recurrence. The first family forces $K\ge2$, and the second at $n=0$ forces $xyz<0$.
+
+\section{Direct proof of sufficiency}
+
+Theorem 6 supplies sufficiency. Here is also a check avoiding an inverse spectral construction. A closed walk uses each direction equally often forward and backward, by its total displacement and the bipartition. Hence arbitrary independent sign changes of the three matrices preserve every cycle weight. Arrange for all relative traces to be negative, possible since their product is negative.
+
+Define
+\[
+T=\begin{pmatrix}0&-1\\1&1\end{pmatrix},
+\quad E(a)=\begin{pmatrix}0&-a\\1/a&0\end{pmatrix},
+\quad L_i=T^i E(a_i)T^i,\quad i=0,1,2.
+\]
+We have $T^3=-I$, $E(a)^{-1}=-E(a)$. The relative traces are $-(a_i a_j+1/(a_i a_j))$, by cyclicity. For any desired magnitude $v\ge2$ take $t=(v+\sqrt{v^2-4})/2$. Prescribe the three positive products $a_i a_j=t_{ij}$ independently, taking $a_0=\sqrt{t_{01}t_{20}/t_{12}}$ and solving for the other two. The resulting matrices give the same trace on every cycle. Indeed fix the base direction in each system. The traces of all words in two unimodular generators and their inverses depend only on the three relative traces. The four traces of $W,AW,BW,ABW$ update linearly under prepending any letter by the two-dimensional Cayley--Hamilton identity. This argument also works at repeated eigenvalues.
+
+Label directions counterclockwise. Order the black half edges by increasing labels and the white ones by decreasing labels. A different periodic starting cut changes an even number of signs since the total count in any one direction is even. In the cyclic trace product each transition from label $i$ to $j$ gives a factor $E(a_i)T^d$ with $d=i-j$ at white and $d=j-i$ at black. Pull out an additional minus sign for each backward traversal. For $d=1,2$ the factor is entrywise nonpositive with strictly negative diagonal. For $d=-1,-2$ it is entrywise nonnegative with strictly positive diagonal. Thus the trace has sign $(-1)^{\ell+\#\{d>0\}}$. For a counterclockwise circuit the incoming label precedes the outgoing one in local order exactly when $d>0$. This happens at black vertices with an inward cilium and at white vertices with an outward one. The exponent has the parity of $k$. The contraction sign cancels it. Products of the sign-corrected matrices have positive diagonal, proving strict positivity.
+
+\section{Verification}
+
+Honey130 checks the identity sign count and recurrence. Traces130 proves the two matrix formulas. Growth130 proves the inequalities for all lengths. Turns130 checks the transfer matrices, parameter fit and positive trace of arbitrary products. Character130 checks equality of traces for every word. The lattice embedding, the contraction convention and their translation to the algebra above are in prose. The conclusion is for the stated periodic cuts. It makes no claim about resetting all cilia to point out of each finite subgraph.
+
+
+\section{Gap for commutators}
+
+Use the normalized honeycomb connection, with $A,B$ of determinant one and $x=\operatorname{tr}A$, $y=\operatorname{tr}(BA^{-1})$, $z=\operatorname{tr}B$. Under the stated all-subgraphs positivity criterion,
+\[
+\operatorname{tr}(ABA^{-1}B^{-1})=x^2+y^2+z^2-xyz-2\ge18 .
+\]
+For the identity replace $A^{-1}$ by $xI-A$ and $B^{-1}$ by $zI-B$ using Cayley--Hamilton. Taking traces and using $\operatorname{tr}(AB)=xz-y$ gives the displayed polynomial. Each squared trace is at least four and $-xyz\ge8$. Equality occurs exactly when all three absolute traces are two under the given sign condition.
+
+The lower bound is attained. Take $A$ upper unitriangular with upper entry two and $B$ lower unitriangular with lower entry two. Then $(x,y,z)=(2,-2,2)$. In particular every such positive connection has a hyperbolic commutator and cannot preserve a common complex line, since simultaneously triangular matrices of determinant one would give a unipotent commutator. Lean checks the numerical gap from the three trace inequalities. The trace identity and realization use the indicated two-by-two calculations.
+
+
+
+
+\section{A sharp perimeter bound}
+
+Normalize the three determinants to one and retain
+the periodic cuts. The following estimate strengthens
+the strict positivity criterion for a single component.
+
+\begin{theorem}
+Suppose the three relative traces pass the test above.
+For every simple honeycomb cycle of perimeter $p$, its
+signed trace contribution $W$ satisfies
+\[
+                         W\ge 2+(p-2)^2.
+\]
+Equality holds precisely for a straight strip of
+hexagons with all three absolute relative traces
+equal to two. This includes a single hexagon.
+\end{theorem}
+
+\begin{proof}
+Use the model connection just constructed and
+write $D(a)=\operatorname{diag}(a,a^{-1})$. After
+absorbing the signs into successive factors, the
+matrices at turns are
+\[
+  D(a_i)U,\qquad D(a_i)V,\qquad
+  U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+  V=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+Here $U$ is used for transition exponent $d=1,-2$
+and $V$ for $d=-1,2$, in the notation of the
+sufficiency proof. These formulas follow by multiplying
+the four possible $E(a_i)T^d$ and correcting their
+signs. The trace is therefore a Laurent polynomial
+with nonnegative coefficients in the $a_i$. Replacing
+all $a_i$ by their reciprocals preserves the three
+relative traces, hence the trace of this word.
+Averaging the two expressions and applying
+$(u+u^{-1})/2\ge1$ to each monomial gives
+\[
+                      W(a)\ge W(1,1,1).
+\]
+This comparison holds for every reduced closed word
+with the same direction counts on the two parities.
+Equivalently, entrywise Cauchy--Schwarz propagates
+the geometric mean comparison through multiplication
+of nonnegative matrices and then through their trace.
+This latter proof is used in Lean.
+
+Read the cyclic word in $U,V$ at unit parameters.
+At a white vertex the signed turn of the geometric
+path is $+\pi/3$ for $U$ and $-\pi/3$ for $V$, up to
+a common reflection of the picture. At a black vertex
+the signs are interchanged. Hence consecutive geometric
+turns alternate within a run of equal letters and
+agree across a run break. A simple closed polygon has
+total signed turn $\pm2\pi$. Each run contributes at
+most one unit of $\pi/3$, so there are an even number
+$r\ge6$ of runs. Write the run lengths as $1+x_i$,
+$x_i\ge0$, with $p=r+\sum x_i$. Throughout a run the
+$2+x_i$ associated edges alternate between two headings
+making angle $\pi/3$. Their projections onto the
+bisector all equal $\sqrt3/2$ in unit edge lengths.
+The adjacent edge at either end has zero projection
+because the turn is repeated there. Each remaining
+edge has projection at least $-\sqrt3/2$. Closure gives
+\begin{equation}\label{run130}
+                            2x_i+6\le p .
+\end{equation}
+
+Rotate the word to begin with a $U$ run. Put
+\[
+                  C(x)=\begin{pmatrix}1+x&1\\1&0\end{pmatrix}.
+\]
+Since $U^{1+x} V^{1+y}=C(x)C(y)$, the trace is
+$\operatorname{tr}\prod_{i=0}^{r-1}C(x_i)$.
+For $r\ge8$ use Fibonacci numbers $F_0=0,F_1=1$.
+The constant term is $F_{r+1}+F_{r-1}$, the linear
+coefficients are $F_r$, and the coefficient of $x_ix_j$
+at cyclic separation $d$ is $F_dF_{r-d}$. Indeed
+$C(x)=C(0)+x e_1 e_1^{\mathsf T}$, and the upper
+left entry of $C(0)^h$ is $F_{h+1}$. All higher
+coefficients are nonnegative. In particular the
+quadratic coefficients are at least four. The bounds
+\[
+    F_r\ge3r-10,\qquad
+    F_{r+1}+F_{r-1}>2+(r-2)^2
+\]
+follow by the Fibonacci recurrence starting at eight
+and nine. Put $s=\sum x_i$. Inequality \eqref{run130}
+gives $2\sum x_i^2\le(p-6)s$, so
+\[
+ W(1,1,1)>2+(r-2)^2+(3r-10)s+2s^2-(p-6)s
+                        =2+(p-2)^2 .
+\]
+
+It remains to treat six runs. All six must be odd,
+and their signed net turns agree. The headings at
+the ends of the runs therefore follow a regular
+hexagon. Replacing each run by its first turn leaves
+one copy of the six successive edge directions.
+The remaining $x_i$ edges are $x_i/2$ copies of the
+two headings of run $i$. Their bisectors occur at
+successive angles $\pi/3$. Thus in a basis of the
+first two unit bisectors closure says that
+\[
+   X=x_0+x_5-x_2-x_3=0,\qquad
+   Y=x_1+x_2-x_4-x_5=0.
+\]
+The same expansion as before gives
+\[
+ \begin{aligned}
+ W(1,1,1)&-\{2+(p-2)^2\}+X^2+XY+Y^2\\
+   &\ge4\sum_{i\bmod6} x_i x_{i+1}
+             +x_0x_2x_4+x_1x_3x_5 .
+ \end{aligned}
+\]
+Indeed the constant and linear terms cancel. The
+quadratic coefficients of the trace at separations
+one, two and three are $5,3,4$ respectively. The
+squared displacement contributes the diagonal squares
+and cross coefficients $1,-1,-2$. This leaves exactly
+the indicated adjacent products. Each of the two
+displayed cubic coefficients is $F_2^3=1$, and
+discarded coefficients are nonnegative.
+
+In case of equality $x_0-x_3=x_2-x_5=x_4-x_1$
+must be zero, since either strict sign would make
+one of the cubic terms positive. At most one opposite
+pair can be positive by the adjacent products.
+These are precisely straight strips. Indeed a
+one-hexagon cyclic word has six single runs and
+attaching each next hexagon in a fixed direction
+extends the two opposite zigzags by two edges each.
+The run lengths and a starting turn determine the
+drawing up to a lattice symmetry. Conversely for
+the strip of $n+1$ hexagons the earlier formula gives
+$2+(K-2)s_{n+1}^2$, with $p=4n+6$. Equality requires
+$K=18$ since $|s_{n+1}|\ge n+1$. The formula for $K$
+forces all three absolute traces to be two, and then
+$|s_{n+1}|=n+1$ as required.
+\end{proof}
+
+As a consistency check, \texttt{python3 -B circuits130.py 30}
+enumerates $382{,}602$ simple cycles through perimeter
+thirty with the initial oriented edge fixed, evaluating
+the two integer shear matrices. The equality counts
+at perimeters $6,10,14,18,22,26,30$ are respectively
+$2,10,14,18,22,26,30$. At all other tested perimeters
+the inequality is strict.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Honey130.necessary} checks the inequalities from the cycle tests. \texttt{Honey130.words} and \texttt{Honey130.closed} check the trace transfer and positivity of sign-corrected products. \texttt{DualFamilies.fricke} checks the gap. The cycle embeddings and conventions for planar contractions are in the text. \texttt{CycleCriterion.criterion} and \texttt{CycleCriterion.complete} verify equivalence with the two families of tests and sufficiency for all balanced reduced words. \texttt{HoneyMinimum.minimum} proves the unit comparison. \texttt{LoopLength.perimeter} derives the sharp bound subject to the stated geometric conditions, with \texttt{RunBound.long} and \texttt{SixRuns.equality} covering the strict and extremal cases.\par}
+
+The accompanying \texttt{Kenyon130.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard Kenyon, Nicholas Ovenhouse, \href{https://arxiv.org/pdf/2312.03087v1\#page=35}{Higher-rank dimer models, Conjecture 1, after the question on p. 32}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

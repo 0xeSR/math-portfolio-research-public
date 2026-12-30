@@ -1,0 +1,966 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A proposed uniform central limit theorem for the volume of random polytopes in arbitrary convex bodies}
+\author{Sai Suhas Rangineeni}
+\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A proposed uniform central limit theorem for the volume of random polytopes in arbitrary convex bodies}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose a uniform central limit theorem for the volume of random polytopes in each fixed dimension $d\ge2$, with no smoothness or polyhedral restriction on the convex container. The candidate has matching wet-part variance order and a quantitative normal approximation for both Poisson and fixed independent samples. The principal geometric mechanism is a weighted multiplicity bound for enlarged caps, derived by polar incidence, actual symmetric slice lift and dimension induction. A finite-intensity Poisson identity and de-Poissonization transfer the bound to normal approximation. The accompanying Lean development checks an actual uniform CDF endpoint over a complete ordered-field model with explicit ordinary geometric and probability interfaces, including recursive cap moments and the normal-test transfer. The named real/Lebesgue/Gaussian implementation has not been compiled, and independent specialist review and historical priority remain pending.
+\end{abstract}
+\paragraph{Verification convention.} This is a written resolution candidate, not an externally established resolution or a fully kernel-checked theorem about named real Lebesgue probability. The appended construction gives the exact checked generic endpoint, the corrected model hypotheses, and a written ordinary-real realization audit. The actual clean source-only replay is documented separately. Classical geometric and probabilistic source theorems are credited.
+\section{Statement}
+Let $K\subset\mathbb R^d$ be compact convex with interior and volume $|K|=1$. A cap is the intersection of $K$ with a closed half-space. Set
+\[
+ v_K(x)=\min\{|A|:A\text{ cap},\ x\in A\},\quad K(t)=\{x:v_K(x)\le t\},\quad
+ V=V_K(n)=n|K(1/n)|.
+\]
+The minimum exists by compactness of directions and continuity of cut volumes. Let $F_n=1-|\operatorname{conv}(X_1,\dots,X_n)|$ for independent uniform points in $K$; write $F_n^P$ for the same variable with independent Poisson count of mean $n$. Empty hulls have volume zero. Let $d_W$ be the Wasserstein distance for real 1-Lipschitz tests and $Z$ standard normal.
+\begin{theorem}[Candidate]
+For each fixed $d\ge2$, let $\epsilon_d=4^{-d}$, $p_d=2+\epsilon_d$ and $c_d=1/2-1/p_d$. For all sufficiently large integers $n$, uniformly over volume-one convex containers, both $F=F_n,F_n^P$ satisfy
+\[
+ \Var F\asymp_d n^{-2}V,\qquad
+ d_W\left(\frac{F-\E F}{\sqrt{\Var F}},Z\right)\le C_d V^{-c_d}.
+\]
+\end{theorem}
+Reflection gives the corresponding hull-volume statement. Affine scaling handles arbitrary positive volume. Dimension one is excluded: on the interval, scaled left and right end gaps converge jointly to independent exponentials since their fixed-count joint survival function is $(1-(a+b)/n)^n$, so missed length has a gamma limit, not a normal one.
+
+The target is the higher-dimensional unrestricted-container volume CLT, as distinguished from known smooth, polytopal and planar cases \cite{vu,pardon,thaele}. The upper variance order matches the conjectured order in B\'ar\'any--Reitzner \cite{brvar}. The claimed proof uses a weak but dimension-uniform summable power, not the stronger planar rate.
+
+\section{Cap nets}
+Throughout geometric arguments the body $L$ need not have unit volume. Constants in $\lesssim,\gtrsim,\asymp$ depend only on the dimension. Put
+\[
+ M_L(x)=L\cap(2x-L)=x+S_x,\quad M_L(x,\lambda)=x+\lambda S_x,
+ \quad w_L(x)=|M_L(x)|.
+\]
+Thus $w_L(x)\le2v_L(x)$. For a cap $A=\{y\in L:H(y)\le h\}$, $H$ affine, nonnegative with minimum zero, let $A^\lambda$ replace $h$ by $\lambda h$ for $\lambda\ge1$. Convex interpolation toward any minimizing point $p$ gives
+\[
+ A^\lambda\subset p+\lambda(A-p),\qquad |A^\lambda|\le\lambda^d|A|,
+ \qquad x\in A\Rightarrow M_L(x)\subset A^2.\tag{1}
+\]
+More generally $L\cap M_L(x,\lambda)\subset A^{1+\lambda}$. For a symmetric body $B$ about zero, $|\operatorname{conv}(B\cup\{y\})|\le R|B|$ implies $y\in C_d R B$ by affine normalization and the cone from $y$ to the perpendicular central unit disk. The same normalization gives $|B^\circ|\asymp1/|B|$ for its polar.
+
+We use
+\[
+ |L(t)|\lesssim |L|(t/|L|)^{1/d},\qquad
+ |K(t)|\gtrsim t(\log(1/t))^{d-1}\quad(|K|=1).\tag{2}
+\]
+For the first, normalize the body between the unit ball and $d$ times that ball. Points in $(1-u)L$ are centers of contained balls of radius $u$, and any cap through such a point contains half that ball. The remaining layer has relative volume at most $du$. The lower bound is the classical wet-part theorem \cite{survey,barany}. In particular
+\[
+ (\log n)^{d-1}\lesssim V\lesssim n^{1-1/d}.\tag{3}
+\]
+
+For any family of caps with volumes in $[s/2,s]$ choose their John ellipsoid centers $g$. Each cap lies in $g+d S_g$ and $|S_g|\asymp |A|$: the ellipsoid belongs to $M_L(g)$ and at least half this symmetry region lies in the cap. Choose greedily a maximal subfamily $A_i$ whose $M_L(g_i,1/2)$ are disjoint; selection terminates since each region has volume $\gtrsim s$. Set $D_i=A_i^{5d+6}$. Subfamilies retain the separation property.
+\begin{lemma}
+The original caps have disjoint parts of volumes $\gtrsim s$, $|D_i|\asymp s$, and for each $i$ there is a bounded list of symmetric test bodies $B_{i,q}\subset L$ of volumes $\gtrsim s$ such that every input cap admits $B_{i,q}\subset A\subset D_i$ for some pair $(i,q)$.
+\end{lemma}
+\begin{proof}
+Intersect the disjoint half-regions with their caps; symmetry retains at least half. For any input cap with center $g$, choose intersecting selected half-region centered $g_i$. At their common point the values of any nonnegative supporting affine height of $L$ lie between half and three halves of the corresponding center values. Thus the two center heights are within a factor three. The supporting inequalities $|\nabla H\cdot u|\le H(g)$ defining $S_g$ give $S_g\subset3S_{g_i}$ and conversely. The common point also gives $g-g_i\in2S_{g_i}$. Hence $A\subset g_i+(2+3d)S_{g_i}$ and its intersection with $L$ lies in $D_i$ by (1).
+
+Choose $p\in S_g$ maximizing the linear part of cap height. Then $g-p/2+S_g/2\subset A$, containing a translate of $S_{g_i}/6$ centered in $g_i+4S_{g_i}$. Cover this latter set by boundedly many translates of $S_{g_i}/12$ using an affine normalized grid. Keep the translates contained in $L$. One grid center is within $S_{g_i}/12$ of $g-p/2$, so its test body belongs to $A$.
+\end{proof}
+\section{Polar multiplicity}
+For a separated family as above, possibly a subfamily, write $N(x)=\sum_i1_{D_i}(x)$.
+\begin{lemma}
+For $d\ge2$ and $w_K(x)>0$,
+\[
+ N(x)\lesssim (s/w_K(x))^{\alpha_d},\qquad \alpha_d=1-1/d.
+\]
+\end{lemma}
+\begin{proof}
+For $s$ a fixed dimensional fraction of $|K|$ the disjoint parts give the bound directly. Otherwise no $D_i$ fills $K$. Translate $x$ to zero and restrict to caps containing zero. Write $D_i=\{y\in K:n_i\cdot y\le a_i\}$, with unit normal, height $h_i$, and $0\le a_i\le h_i$. Define
+\[
+ u_i=\frac{n_i}{a_i+h_i},\quad D_i^*=\{y\in K:u_i\cdot y\le3\},\quad
+ P=\{p:p\cdot y\ge-2\text{ for all }y\in K\},
+\]
+\[
+ E_i=\{p:|(p-u_i)\cdot y|\le1/4\text{ for all }y\in D_i^*\}.
+\]
+We have $u_i\cdot y\ge-1$ on $K$, $D_i^2=\{u_i\cdot y\le1\}\cap K$, and $D_i^*\subset D_i^6$, hence $|D_i^*|\lesssim s$. The body $P$ is contained in $2M_K(0)^\circ$, so $|P|\lesssim1/w_K(0)$. The set $E_i-u_i$ is one quarter of the polar of $\operatorname{conv}(D_i^*\cup(-D_i^*))$. The latter is contained in $D_i^*-D_i^*$, of volume $O(s)$ by affine normalization. Thus $|E_i|\gtrsim1/s$.
+
+For $p\in E_i$, $p\cdot y\ge-5/4$ on $D_i^*$, and elsewhere $p\cdot y>0$ by scaling toward zero to level three. Hence $E_i\subset P$. If $p\in E_i\cap E_j$, every $y\in D_j$ satisfies $p\cdot y\le5/4$. If $u_i\cdot y>2$, scaling to level two gives evaluation at least $7/4$, impossible. Thus $D_j\subset D_i^*$; their disjoint parts show that the $E_i$ have bounded multiplicity.
+
+Let $b_i+B_i$ be the John ellipsoid of $D_i^2$. Each $E_i$ lies in the cap of $P$ given by $p\cdot b_i\le2$. Every $p$ in that cap has $p\cdot(b_i\pm v)\ge-2$ for $v\in B_i$, so $p\in4B_i^\circ$ and the cap volume is $O(1/s)$. Each $E_i$ is therefore in the wet part of $P$ at that scale. Apply (2) to $P$:
+\[
+ N(0)/s\lesssim\left|\bigcup_i E_i\right|
+ \lesssim |P|^{1-1/d}s^{-1/d}
+ \lesssim w_K(0)^{-(1-1/d)}s^{-1/d}.
+\]
+\end{proof}
+\section{Lifting a symmetric section}
+\begin{lemma}
+Let $D$ be a cap of $K$ and $H$ a horizontal plane strictly between its extreme heights. Let $h$ be the distance to the nearer extreme, $S=D\cap H$, $a=|S|_{d-1}$. For $x\in S$, put $b=w_{K\cap H}(x)$. Then $w_K(x)\gtrsim h b^2/a$.
+\end{lemma}
+\begin{proof}
+Assume $b>0$ and translate $x$ to zero. Let $B=M_{K\cap H}(0)$. Since $S$ is a cap or whole section through zero, $B\subset S^2$ and $|\operatorname{conv}(S\cup B)|\lesssim a$. The cone comparison in the plane gives $S\subset(Ca/b)B$. Choose $r=c b/a\le1$ with $-rS\subset B$. Take points $u,v\in D$ at levels $h,-h$. Their midpoint $w$ belongs to $S$ and $z=-rw\in B$. Then
+\[
+ p=\frac{ru+z}{1+r},\qquad -p=\frac{rv+z}{1+r}
+\]
+are both in $K$. Thus the symmetric hull $\operatorname{conv}(B,\{p,-p\})$ lies in $M_K(0)$. Its two cones have total volume $2bhr/[d(1+r)]\gtrsim hb^2/a$.
+\end{proof}
+\section{Weighted induction}
+\begin{theorem}
+Let $\epsilon_d=4^{-d}$. In every dimension $d\ge1$, for a separated family of $m$ caps at scale $s$,
+\[
+ \int_K N(x)^2(s/w_K(x))^{\epsilon_d}\,dx\lesssim m s.
+\tag{4}
+\]
+\end{theorem}
+\begin{proof}
+On intervals there are boundedly many end caps by disjoint pieces and the endpoint power weight is integrable. Induct on $d$. Fix one vertical-width group $W\le W_i<2W$, with $m$ now its count. Prove a stronger weight exponent $e=2\epsilon_d$. At height $z$ let $K_z$ be the section of $K$. Classify nonempty $S_i=D_i\cap H_z$ by half-open dyadic classes
+\[
+ \delta W/2<h_i\le\delta W,\qquad a/2<|S_i|_{d-1}\le a,
+ \qquad a=r s/W .
+\]
+Here $h_i$ is distance to nearer extreme of $D_i$. Both $\delta,r\lesssim1$: cones to both extreme levels give $|D_i|\ge W_i |S_i|/d$. For fixed class, if $n_z$ counts its sections,
+\[
+ \int n_z\,dz\lesssim m\delta W
+\tag{5}
+\]
+since each index occurs in at most two end intervals of lengths $O(\delta W)$.
+
+At fixed height take a net of the class's caps in $K_z$, retaining labels of repeated sections. Assign each to an enlarged net cap and one of its test bodies from Lemma 1. The center of a test body lies in every assigned section, so its slice symmetry volume is $\gtrsim a$. The lift lemma gives ambient $w_K\gtrsim\delta W a$ there. Each assigned section corresponds to an original enlarged cap containing this point, hence polar multiplicity bounds the load per net cap by an integer $B_0\lesssim(\delta r)^{-\alpha_d}$, including the bounded test-body list.
+
+Let $b(x)=w_{K_z}(x)$ and $N_z=\sum_i1_{S_i}$ over the class. The lift lemma gives
+\[
+ (s/w_K(x))^e\lesssim(\delta r)^{-e}(a/b(x))^{\epsilon_{d-1}}
+\tag{6}
+\]
+whenever $N_z(x)>0$, because $2e=\epsilon_{d-1}$. Number assignments at each net cap consecutively. Let $F_j$ sum the indicators of enlarged net caps with a $j$th assignment, and $m_j$ count these caps. Then $N_z\le\sum_{j\le B_0}F_j$ and $\sum_jm_j=n_z$. Finite Cauchy--Schwarz, (6) and the lower-dimensional theorem for each subfamily give
+\[
+ \int_{K_z}N_z^2(s/w_K)^e
+ \lesssim (\delta r)^{-e}B_0\sum_j\int F_j^2(a/b)^{\epsilon_{d-1}}
+ \lesssim (\delta r)^{-e-\alpha_d} a n_z.
+\]
+Only the numeric bound is integrated in $z$, so no measurable choice of nets is needed. By (5) the integrated class bound is $O(ms(\delta r)^{1-\alpha_d-e})$. This exponent is $1/d-2\cdot4^{-d}>0$. Minkowski in weighted $L^2$ sums the square roots over the two dyadic indices. Finite partial sums and monotone convergence justify the countable sum.
+
+Finally let $N_W$ count each vertical-width group. At any point in $D_i$ with $w=w_K(x)>0$, let $L$ be the vertical width of $M_K(x)$. The hull of $M_K(x)$ with $D_i$ is contained in $D_i^2$ of volume $O(s)$, so the cone comparison gives $W_i\lesssim(s/w)L$. Conversely $M_K(x)\subset D_i^2$ and dilation about a support point gives $L\le2W_i$. Thus at most $O(\log(2+Cs/w))$ groups are active at $x$. Since $s/w\gtrsim1$ there, Cauchy--Schwarz with the extra power weight yields pointwise
+\[
+ N^2(s/w)^{\epsilon_d}\lesssim\sum_W N_W^2(s/w)^{2\epsilon_d}.
+\]
+Integrate and sum group counts to finish induction.
+\end{proof}
+\begin{corollary}
+With $p=2+\epsilon_d$ and $q=2,p$ one has $\int_KN^q\lesssim ms$ and
+$\max_i\sum_k|D_i\cap D_k|\lesssim s m^{1/p}$.
+\end{corollary}
+\begin{proof}
+The polar bound controls $N^{p-2}$ by $C(s/w)^{\epsilon_d}$ on the support. Apply (4); for the row sum use $\int_{D_i}N$ and H\"older's inequality.
+\end{proof}
+\section{Finite Poisson normal approximation}
+Let $\Pi$ be a Poisson process of finite diffuse intensity measure $\mu$. For bounded functionals define $D_xG=G(\xi+\delta_x)-G(\xi)$, $D^2_{x,z}G=D_zD_xG$. Let $P_uH$ be expectation after independent thinning with probability $u$ and addition of an independent process of intensity $(1-u)\mu$. It contracts $L^q$ by Jensen and preserves Poisson law. Put $T_xG=\int_0^1P_uD_xG\,du$.
+\begin{lemma}
+\[
+ \Cov(G,H)=\int\E[D_xH\,T_xG]d\mu(x),\qquad
+ \int(\E D_xG)^2d\mu\le\Var G\le\int\E(D_xG)^2d\mu .
+\tag{7}
+\]
+\end{lemma}
+\begin{proof}
+Take independent $A,B,C$ with intensities $u\mu,(1-u)\mu,(1-u)\mu$. Differentiate $\E[H(A+B)G(A+C)]$ in $u$. The absolutely convergent Poisson series permits termwise differentiation of bounded expectations on compact intensity intervals. Single differences cancel and leave $\int\E[D_xH(A+B)D_xG(A+C)]d\mu$. Condition on $A+B$ and integrate $u$ from zero to one. For $H=G$, contraction gives the upper bound; conditioning instead on $A$ gives a conditional-mean square, hence the lower bound by Jensen.
+\end{proof}
+\begin{lemma}
+If $G$ is bounded, centered, with variance one and $\|D_xG\|_4\le A(x)$, $\|D^2_{x,z}G\|_4\le B(x,z)\le A(x)$, then for $2<p\le3$,
+\[
+ d_W(G,Z)\lesssim\left\|\int A(x)B(x,\cdot)d\mu(x)\right\|_{L^2(\mu)}
+       +\int A(x)^p d\mu(x).
+\tag{8}
+\]
+\end{lemma}
+\begin{proof}
+For smooth 1-Lipschitz tests the normal Stein solution $g'$ minus $wg$ equal to the centered test has uniformly bounded $g,g',g''$. Indeed for nonnegative $w$ use $g(w)=-\int_0^\infty H(w+t)e^{-wt-t^2/2}dt$ and $|H(w)|\le w+\E|Z|$. For $w\ge1$, the equation and integration by parts show
+\[
+ g'(w)=H(w)\int_0^\infty t e^{-wt-t^2/2}dt
+        -w\int_0^\infty[H(w+t)-H(w)]e^{-wt-t^2/2}dt=O(1/w).
+\]
+Use the differential equation on $[0,1]$, then reflection; $g''=g+wg'+h'$ is bounded. Smooth approximation suffices.
+
+Let $U=\int D_xG\,T_xG\,d\mu$, with $\E U=1$ by (7). Apply covariance identity to $G,g(G)$. The Taylor remainder of the add-one difference of $g(G)$ is bounded by $C\min(|D_xG|^2,|D_xG|)$. Since $\|T_xG\|_q\le\|D_xG\|_q$, its integrated contribution is bounded by $C\int\min(A^3,A^2)d\mu\le C\int A^p d\mu$. The other error is $O(\sqrt{\Var U})$. An extra point is retained with probability $u$, so $D_zT_xG=\int_0^1uP_uD^2_{x,z}G,du$ has fourth norm at most $B(x,z)$. Product difference, Minkowski and H\"older give $\|D_zU\|_2\le\int (2AB+B^2)d\mu(x)$. Apply (7) to $U$ and use $B\le A$.
+\end{proof}
+\section{Empty caps and scale bounds}
+Return to volume one, $t=1/n$, $\mu=n\,dx$, and $F(\xi)=1-|\operatorname{conv}\xi|$. If $y$ enters the hull on inserting $x$, any empty cap containing $y$ before insertion contains $x$. If the second difference at $y$ is nonzero, some empty cap contains $x,y,z$. To prove the latter, the four missed-point indicator values have baseline one, both-inserted zero, and equal single-inserted values. If both are zero every empty cap through $y$ contains both inserted points. Otherwise choose separating affine functionals $\ell_0,\ell_1$ negative on $\xi$, nonnegative at $y$, with $\ell_0(x)=-a<0$, $\ell_1(z)=-d<0$. Necessarily $\ell_1(x)=b\ge0$, $\ell_0(z)=c\ge0$. Every nonnegative nonzero linear combination must be nonnegative on at least one of $x,z$ since $y$ enters their combined hull. If $ad>bc$, the combination with coefficients $b+d,a+c$ is negative on both, contradiction. Hence $ad\le bc$; the combination with coefficients $d,c$ is nonnegative at both, and strictly negative on $\xi$. Its nonnegative half-space defines the empty cap. This exact finite-algebra argument also avoids a continuity step. For empty $\xi$ the whole body is an empty cap.
+
+For $s_j=2^jt$, take the cap net at scale $s_j$ for $0\le j\le J$, largest $J$ with $s_J\le1/2$. Write $D_{ji},B_{jiq},m_j,N_j$ for enlarged caps, test bodies, count and multiplicity. We have $m_0\asymp V$ and $m_j\lesssim2^jV$: the wet part $K(t)$ is covered by scale-zero enlarged caps, while each $D_{ji}$ contains a smaller cap of volume at least $t/2$ and at most $t$, so
+\[
+ m_jt/2\le\int_{K(t)}N_j\,dx\le |K(t)|^{1/2}(C m_j s_j)^{1/2}
+\tag{9}
+\]
+by Corollary 1. For $j\ge1$ let $\Omega_{ji}$ mean some test body at $ji$ is empty, with $\Omega_{0i}$ certain and $\Omega_\infty$ union of the events at top level. For Poisson and uniform samples of size at least $n/2$,
+\[
+ \Pr(\Omega_{ji})\lesssim e^{-c2^j},\quad \Pr(\Omega_\infty)\lesssim e^{-cn}
+\]
+since test volumes $\gtrsim s_j$ and $m_J=O(1)$. Empty caps larger than top scale contain empty caps of top volume; caps below $t/2$ can be enlarged without requiring emptiness. Integrating the deterministic localization over $y$ gives
+\[
+ |D_x F|\le1_{\Omega_\infty}+\sum_{j,i}|D_{ji}|1_{\Omega_{ji}}1_{D_{ji}}(x),
+\quad
+ |D^2_{x,z}F|\le1_{\Omega_\infty}+\sum_{j,i}|D_{ji}|1_{\Omega_{ji}}1_{D_{ji}}(x)1_{D_{ji}}(z).
+\]
+The fourth norms are therefore dominated by
+\[a(x)=\varepsilon+\sum_j\theta_jN_j(x),\quad b(x,z)=\varepsilon+\sum_{j,i}\theta_j1_{D_{ji}}(x)1_{D_{ji}}(z),\]
+with $\theta_j=Ct2^je^{-c2^j}$ and $\varepsilon=Ce^{-cn}$. In particular $b\le a$. Let $B$ be the integral operator of $b$ in $L^2(\mu)$. Corollary 1 and (9) give
+\[
+ \|a\|_{L^q(\mu)}\lesssim t V^{1/q}\ (q=1,2,p),\qquad
+ \|B\|_{2\to2}\lesssim t V^{1/p}.
+\tag{10}
+\]
+Indeed $\int N_j^q d\mu\lesssim2^jm_j$, and sum the exponentially weighted norm bounds. For the operator, each scale is $\theta_j S_jS_j^*$, with $S_j$ taking basis vectors to enlarged-cap indicators. Its norm equals the Gram norm, at most the maximal row sum $C2^jm_j^{1/p}$ by Corollary 1. Sum as before; the constant kernel contributes $n\varepsilon$.
+\section{Variance and de-Poissonization}
+The Poisson upper variance follows from (7),(10). For the matching lower, take an original scale-zero cap $A$. In affine coordinates its John ellipsoid is the unit ball with center zero and cut plane $y_d\le a$, $a\ge1$; volume conversion is $\asymp t$. Take a small ball $U$ about $-e_d/4$ and $d$ small balls $U_i$ around vertices of a regular $(d-1)$-simplex of circumradius $1/4$, centered at zero in the plane $y_d=0$. All lie inside $B/2$ and are disjoint, with dimensional radii less than $1/32$. For $x\in U,b_i\in U_i$, the simplex with these vertices has bounded-below volume in affine coordinates. Its copy scaled by $1/4$ about $x$ lies below $y_d=-1/8$. The event of exactly one sample point in each $U_i$ and none elsewhere in $A$ has probability $e^{-n|A|}\prod_i n|U_i|\gtrsim1$. The old hull lies above $y_d=-1/8$, while inserting $x$ adds this entire scaled simplex. Thus $-\E D_xF\gtrsim t$ on $U$ by monotonicity. Distinct original caps have disjoint such balls inside the selected half-Macbeath regions, with $\mu$-measure uniformly bounded below. The lower variance bound in (7) gives $\sigma^2=\Var F^P_n\gtrsim t^2V$. Together with the upper, $\sigma^2\asymp t^2V$.
+
+Apply (8) to the normalized variable using $A=a/\sigma$ and kernel $b/\sigma$. By (10),
+\[
+ d_W((F_n^P-\E F_n^P)/\sigma,Z)
+ \lesssim \|B\|\|a\|_2/\sigma^2+\|a\|_p^p/\sigma^p
+ \lesssim V^{1/p-1/2}+V^{1-p/2}\lesssim V^{-c_d}.
+\]
+Couple fixed sample and Poisson sample using the same independent sequence and independent $J\sim\operatorname{Pois}(n)$. Write $\Delta_r=F_r-F_{r+1}\ge0$. For $n/2\le r<r'$, the add-one fourth-norm bounds imply $\E\Delta_r^2\lesssim\int a^2dx\lesssim t^3V$, and $\E\Delta_r\Delta_{r'}\lesssim(\int a dx)^2\lesssim t^4V^2$: condition on both added points, use empty-test events of the first $r$ points for both since later events shrink, then Cauchy--Schwarz and integrate. Sum over increments between $n$ and $J$, using $\E|J-n|\le\sqrt n$, $\E(J-n)^2=n$ and the exponentially small lower tail (missed volume is bounded by one). Thus
+\[
+ \E(F_J-F_n)^2\lesssim n^{-5/2}V+n^{-3}V^2,\qquad
+ \frac{\|F_J-F_n\|_2}{\sigma}\lesssim n^{-1/4}+\sqrt{V/n}
+ \lesssim n^{-1/4}+n^{-1/(2d)}.
+\]
+Centering contracts $L^2$ and the standard deviations differ by at most $\|F_J-F_n\|_2$. This gives matching fixed-size variance and the standardized variables differ in $L^2$ at most twice the displayed ratio, by inserting the centered fixed variable divided by $\sigma$. Since $V\le n$, $c_d\le1/(2d)$, the Wasserstein rate follows from the Poisson rate and (3) gives uniform convergence.
+\section{Additional analytic details and comparison with the original conjecture}
+The arguments above can be applied to all compact convex bodies with interior in a fixed dimension, and all constants in the geometric lemmas depend only on dimension. Here are details of the measure-theoretic and probability bridges.
+
+\paragraph{Geometric measurability and induction.}
+The boundary of a convex body has Lebesgue measure zero; the symmetry volume
+\(w_L(x)=\int 1_L(y)1_L(2x-y)\,dy\)
+is continuous (by continuity of translations in \(L^1\)) and is positive in the interior. In the polar argument, the assumption that \(x=0\) is interior means \(P=-2K^\circ\) is a compact convex body with interior. Since \(M_K(0)\subset K\) is symmetric, \(P\subset 2M_K(0)^\circ\). The volume estimates for the polars follow by applying an invertible affine-linear normalization of a centrally symmetric John ellipsoid and then taking reciprocal determinants. For a nonsymmetric body \(D\) with interior, John normalization also gives \(|D-D|\le (2d)^d|D|\). If \(P\) has volume smaller than \(C/s\), the asserted wet-volume upper bound remains valid by using the trivial bound \(|P|\); hence no assumption about the relative cap scale is needed when applying (2) to \(P\).
+
+For clarity, throughout the weighted induction a cap of the entire sectional body is allowed: a defining half-space may simply contain it. Its enlargement is again the whole sectional body. Sectional heights are restricted to those strictly between the extremes of each \(D_i\); the finitely many exceptional planes have zero ambient measure. Positive section volumes are continuous at these heights, as follows from convex interpolation to two fixed points above and below the section (or the usual concavity of the \((d-1)\)-dimensional volume root). Each dyadic class therefore defines a measurable function of height with finitely many indicators. In (6), for each point counted by the class, choose any section containing that point; the symmetry volume \(b=w_{K_z}(x)\) is positive almost everywhere in \(K_z\), and the same lift bound holds for every section in the class. Write
+\[
+ \gamma=1-\alpha_d-e=\frac1d-2\cdot4^{-d}>0.
+\]
+For dyadic \(\delta,r\) bounded by dimensional constants, the sum of \((\delta r)^{\gamma/2}\) is finite. Thus weighted Minkowski and monotone convergence apply even to all countably many nonempty classes. The final pointwise sum over width groups uses explicitly
+\[
+ \#\{W:N_W(x)>0\}\le C_d[1+\log(2+C_ds/w_K(x))]
+ \le C'_d(s/w_K(x))^{\epsilon_d}
+\]
+on the support, where \(s/w_K(x)\ge c_d>0\) by (1). Every cap has positive vertical width. The bound is invariant under arbitrary orientation of the chosen slicing axis; no regularity of the boundary or comparison with a polytope is needed.
+
+\paragraph{Poisson bridge.}
+For a finite measure \(\mu\), let \(M=\mu(K)\). For bounded measurable \(f\), the expectation under a Poisson process of intensity \(v\mu\) is
+\[
+ e^{-vM}\sum_{k=0}^\infty\frac{v^k}{k!}
+ \int f(\delta_{x_1}+\cdots+\delta_{x_k})
+ \,d\mu(x_1)\cdots d\mu(x_k).
+\]
+The series and its derivative converge absolutely and uniformly on each bounded interval of nonnegative \(v\), by the exponential series and its derivative. Consequently its derivative is \(\int\E D_xf\,d\mu(x)\), with one-sided derivatives at zero. The corresponding product series for three independent processes is differentiable by the same bound. With intensities \(u\mu,(1-u)\mu,(1-u)\mu\), varying the common process produces
+\[
+ D_x(HG)=D_xH\,G+H\,D_xG+D_xH\,D_xG,
+\]
+where \(H\) and \(G\) are evaluated on their respective configurations. Varying the two separate processes with derivative \(-1\) cancels the first two contributions. Conditioning on the union of the common process and the first separate process leaves a thinning of that union at rate \(u\) and an independent process of intensity \((1-u)\mu\); this follows directly from the independent Poisson counts and their conditional binomial splitting. Thus the derivative integrated from zero to one gives (7), with Fubini justified by boundedness and finite \(\mu\). For the lower bound, condition instead on the common process: the integrand when \(H=G\) becomes the squared conditional expectation of \(D_xG\); Jensen gives the square of its unconditional mean.
+
+The random variable \(U\) in the Stein proof is itself bounded when \(G\) is bounded and \(\mu\) finite, so the same covariance inequality applies to it. Let \(Y=D_xG\), \(Q=T_xG\). Contraction of the thinning operator gives \(\|Q\|_4\le A(x)\), whence
+\[
+ \E\bigl[|Q|\min(|Y|^2,|Y|)\bigr]
+ \le\min\{\|Q\|_4\|Y\|_{8/3}^2,\|Q\|_2\|Y\|_2\}
+ \le\min(A(x)^3,A(x)^2).
+\]
+Here the first inequality uses H\"older exponents \(4,4/3\). The discrete product expansion of \(D_z(D_xG\,T_xG)\) has exactly three terms: \(D^2_{x,z}G\,T_xG\), \(D_xG\,D_zT_xG\), and \(D^2_{x,z}G\,D_zT_xG\). Their second norms are bounded by \(BA,AB,B^2\), respectively. Measurability holds for the hull-volume functional (continuous on each fixed finite tuple, with the empty tuple treated separately) and all the finite cap indicators used in the estimates. Thus neither the covariance identity nor the normal approximation requires an assumption about a separate infinite-intensity limit.
+
+\paragraph{Fixed-size coupling.}
+For \(r<r'\), condition on the inserted locations \(X_{r+1}=x,X_{r'+1}=z\). The first \(r\) points remain independent uniform points. Every empty-test event used to bound the later increment is contained in the corresponding empty-test event for those first \(r\) points, by deletion monotonicity. Write \(L_r(x)\) for the right-hand side of the first deterministic localization bound using these \(r\) points. Both increments are nonnegative and their product is at most \(L_r(x)L_r(z)\). Cauchy--Schwarz in the first \(r\) sample points, followed by integration in the independent \(x,z\), gives
+\[
+ \E\Delta_r\Delta_{r'}\le
+ \int\!\!\int\|L_r(x)\|_2\|L_r(z)\|_2\,dx\,dz
+ \le \left(\int a(x)\,dx\right)^2 .
+\]
+For each \(r\ge n/2\), the constants in the empty-cap estimates and hence in \(a\) apply uniformly. Since the independent Poisson count satisfies \(\Pr[J<n/2]\le e^{-cn}\), the exceptional configurations contribute at most \(e^{-cn}\) to the coupled squared error. On the complementary count event, summing the diagonal and off-diagonal estimates gives the stated transfer bound. In particular the difference in centered \(L^2\) norms is controlled, and the fixed-size variance is positive for all sufficiently large \(n\), uniformly in \(K\).
+
+\paragraph{The original Kolmogorov formulation.}
+Vu's Conjecture 1.1 in \cite{vu} is formulated in Kolmogorov rather than Wasserstein distance. For any real variable \(Y\) and \(h>0\), bound the indicator of \((-\infty,u]\) above by its continuous linear ramp to zero over \([u,u+h]\), and below by the corresponding ramp over \([u-h,u]\). Both ramps are \(1/h\)-Lipschitz. Since a standard normal has density bounded by \(1/\sqrt{2\pi}\),
+\[
+ d_{\rm Kol}(Y,Z)\le h^{-1}d_W(Y,Z)+h/\sqrt{2\pi}.
+\]
+Taking \(h=\sqrt{d_W(Y,Z)}\) for positive distance (or a limit when distance is zero) gives \(d_{\rm Kol}\lesssim d_W^{1/2}\). Thus the candidate theorem implies a uniform Kolmogorov rate \(O_d(V^{-c_d/2})\), which by the lower wet-part bound is at most \(O_d((\log n)^{-(d-1)c_d/2})\). This addresses exactly the volume conjecture, not every face-number functional. Th\"ale's planar argument \cite{thaele}, Section 1 and Sections 2.4--3, uses cyclic angular ordering and second-order Poisson Poincar\'e estimates to obtain a sharper planar rate; the present candidate replaces that planar ordering by the dimension-inductive weighted cap inequality. The original source for the uniform wet lower bound is Theorem 6.3 in \cite{survey}. The additional details here are written mathematical arguments, not a claim of new formal verification or external peer review.
+
+
+\paragraph{An explicit finite-mark approximation bridge.}
+The probability argument admits a second presentation aligned with the finite-mark Lean endpoints. Fix \(K\), the sample intensity \(n\) and the finite cap nets used in (10); the approximation parameter below is independent of \(n\). Partition \(K\) into finitely many Borel cells of diameter at most \(\delta\), for example by a half-open Euclidean grid, and choose one representative in each positive-volume cell. Let \(Q_\delta\) map a point to its representative, with an arbitrary measurable nearest-point convention on null cells. The finite mark probabilities are the cell volumes \(p_i\), summing to one. Conditional on the Poisson count, map every point independently by \(Q_\delta\). The resulting configuration \(\Pi_\delta\) is exactly a finite-mark Poisson process with probabilities \(p_i\) and total intensity \(n\); its state can be represented by a finite multiset of marks, with commuting insertions.
+
+For any finite configuration \(\xi\), nonempty hulls of \(\xi\) and \(Q_\delta\xi\) have Hausdorff distance at most \(\delta\), since corresponding convex combinations differ by at most \(\delta\). Volume is uniformly continuous on the compact Hausdorff space of nonempty compact convex subsets of a fixed compact convex body (the Blaschke selection theorem and continuity of convex-body volume, including lower-dimensional sets). Thus there is \(\omega_K(\delta)\to0\) such that
+\[
+ |F(Q_\delta\xi)-F(\xi)|\le\omega_K(\delta).
+\]
+The empty configuration gives equality. This bound is independent of the number of sample points. In particular it holds for every realization and for every configuration obtained by inserting one or two fixed representatives \(r_i,r_j\). If \(\Delta_i^\delta= D_{r_i}F(\Pi_\delta)\), and \(\Delta_{ij}^\delta=D^2_{r_i,r_j}F(\Pi_\delta)\), then in the same coupling
+\[
+ |\Delta_i^\delta-D_{r_i}F(\Pi)|\le2\omega_K(\delta),\qquad
+ |\Delta_{ij}^\delta-D^2_{r_i,r_j}F(\Pi)|\le4\omega_K(\delta).
+\]
+The same estimates hold with \(r_i=Q_\delta x,r_j=Q_\delta z\) and the unquantized add-one locations \(x,z\), since the augmented hulls are still at Hausdorff distance at most \(\delta\).
+
+For the finite-mark variance inequalities, apply the finite upper Poincar\'e and lower first-chaos inequalities and pass to the limit. The preceding uniform bounds give convergence of both variance and add-one moments; the integration over the additional mark is exactly integration of its pullback by \(Q_\delta\). This recovers both sides of (7) without a separate continuous-intensity differentiation proof. Likewise the bounded-covariance expectations for shared Poisson components converge uniformly in the thinning parameter: couple each component with its quantized version, and use the same uniform volume estimate. More generally, for bounded functionals approximated on each fixed tuple, dominated convergence of tuple integrals followed by the uniform finite-count Poisson tail proves the same limit, as in the formal finite-to-limit theorem.
+
+For the finite-mark Stein inequality, put \(\sigma_\delta^2=\Var F(\Pi_\delta)\). Because \(F\) is bounded and converges uniformly in the coupling, \(\sigma_\delta\to\sigma>0\), where \(\sigma\) is the positive standard deviation already proved. Use the exactly centered and standardized variable \(G_\delta=(F(\Pi_\delta)-\E F(\Pi_\delta))/\sigma_\delta\). The finite fourth-moment bounds can be taken to be
+\[
+ A_\delta(i)=\frac{a(r_i)+4\omega_K(\delta)}{\sigma_\delta},\qquad
+ B_\delta(i,j)=\frac{b(r_i,r_j)+4\omega_K(\delta)}{\sigma_\delta}.
+\]
+Indeed the coupling and Minkowski give the required bounds from (10)'s preceding pointwise estimates. These nonnegative budgets satisfy \(B_\delta(i,j)\le A_\delta(i)\). For each \(x,z\) outside the finitely many cap-boundary hyperplanes, their pullbacks converge respectively to \(A(x)=a(x)/\sigma\) and \(B(x,z)=b(x,z)/\sigma\), since \(Q_\delta x\to x\). The bounds are uniformly finite for sufficiently small \(\delta\); dominated convergence gives both the \(p\)-moment budget and the integral of the squared second-order budget, including the terms \(B_\delta^2\). Explicitly the latter integrand on the limiting mark \(z\) is
+\[
+ \left[\int_K (2A(x)B(x,z)+B(x,z)^2)\,d\mu(x)\right]^2 .
+\]
+The finite probability-weighted formulation has the identical expression after multiplying its inner sum by \(n\) and its outer sum by \(n\). The universal multiplicative constants of the finite-mark estimate are therefore preserved. Since \(B\le A\), this is bounded by nine times the squared integral kernel appearing in (8).
+
+For each smooth 1-Lipschitz normal test \(h\), take \(H=g(G_\delta)\), \(J=g'(G_\delta)\) for the bounded Stein solution already constructed above. All hypotheses of the finite-mark normal-test inequality hold: \(G_\delta\) has variance exactly one, the pointwise Stein equation holds, the two Taylor bounds follow from the universal bounds on \(g',g''\), and one can take \(\mathrm{Pow}_\delta(i)=A_\delta(i)^p\) because \(2\le p\le3\). The test is bounded on the uniformly bounded range of the standardized variables at this fixed \(n\). The coupled standardized variables converge in \(L^1\), so their test expectations converge. Passing to the limit in the finite inequality proves (8) for this geometric hull functional, uniformly over smooth 1-Lipschitz tests. Approximating an arbitrary 1-Lipschitz test by smooth Lipschitz tests gives the asserted Wasserstein estimate. Taking this finite-mark limit for each fixed \(K,n\) introduces no new constant into the subsequent uniform \(n\)-asymptotic inequalities.
+
+This approximation is a written realization of the interfaces in \texttt{R141PoissonFiniteLimitTransfer} (with source file in the replay package), including the principal finite-mark expectation convergence and normal-bound limit endpoints; the exact declaration names are in the replay manifest. The finite theorem has arbitrary finite weights and commuting insertion and therefore applies to the finite multiset model described here. The real convex-body Hausdorff/volume continuity, Lebesgue cell probabilities, tuple integration and Gaussian Stein realization are mathematical arguments in this manuscript, not named end-to-end Lean proofs. The principal real random-polytope theorem remains HOLD for independent complete formal and specialist review.
+
+
+
+\appendix
+\section{Updated generic proof and ordinary-model verification}
+\subsection{The exact result}\label{the-exact-result}
+
+Let \(K\subset\mathbb R^d\) be compact convex, with nonempty interior
+and volume one. Write \[
+ t=1/n,\quad K(t)=\{x:\text{some closed cap of }K\text{ containing }x\text{ has volume }\le t\},
+ \qquad V=|K(t)|/t.
+\] Let \(H_n=|\operatorname{conv}(X_1,\ldots,X_n)|\) for independent
+uniform points in \(K\), with empty hull volume zero.
+
+The intended application is a uniform central limit theorem in every
+fixed \(d\ge2\) and a matching variance estimate. The exact newly
+verified generic theorem is the following: for every \(d>0\) and
+\(\varepsilon>0\), there are \(N_d(\varepsilon)\ge32\) and
+\(V_d(\varepsilon)\ge1\), depending only on dimension and tolerance,
+such that for every volume-one body and legitimate ordinary model data
+specified in Section 9, if \(n\ge N_d(\varepsilon)\), \(nt=1\),
+\(|K(t)|=tV\), and \(V\ge V_d(\varepsilon)\), then \[
+ \alpha_d^2 t^2V\le4\operatorname{Var}H_n,
+ \qquad \operatorname{Var}H_n\le4B_d^2t^2V,
+\] and for every threshold \(z\), \[
+ \left|\Pr\!\left((H_n-\mathbb EH_n)/\sqrt{\operatorname{Var}H_n}\le z\right)-\Phi(z)\right|
+ \le\varepsilon.
+\] Here \(\alpha_d>0\) and \(B_d\) are explicit dimension-only
+functions. The theorem is pointwise in \(z\) and therefore implies a
+uniform CDF bound in an ordinary real interpretation. Its exact Lean
+declaration is
+\textbf{{\ttfamily\small R141\allowbreak{}Uniform\allowbreak{}Actual\allowbreak{}Threshold.\allowbreak{}uniform\_\allowbreak{}actual\_\allowbreak{}fixed\_\allowbreak{}hull\_\allowbreak{}cdf}}.
+It is uniform in the body and model objects, not a claim that all
+ordered fields possess such model objects.
+
+The checked finite theorem
+\textbf{{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Model\allowbreak{}Fixed\allowbreak{}CLT.\allowbreak{}fixed\_\allowbreak{}clt\_\allowbreak{}from\_\allowbreak{}actual\_\allowbreak{}model}} uses
+\(n\ge32,V\ge1\) and the condition \(4E\le\alpha_d^2\), where \[
+ E=A_d^2/\sqrt n+C_d^2tV+2\cdot64^4t^2.
+\] It yields the variance bounds above and the following estimate for
+every one-Lipschitz test \(h\), with
+\(\sigma_n^2=\operatorname{Var}H_n\) and \(Z\) standard normal: \[
+ |\mathbb E h((H_n-\mathbb EH_n)/\sigma_n)-\mathbb Eh(Z)|
+ \le L_d V^{-1/[2(2\cdot4^d+1)]}+2\sqrt E/\alpha_d. \tag{1}
+\] The exact constants are the dimension-only definitions familyA,
+familyB, familyAlpha, familyVarUpper, familyRate, and familyRateCoeff.
+Here \(A_d\) is familyA, \(C_d\) familyB, \(B_d\) familyVarUpper, and
+\(L_d\) familyRateCoeff. Lean uses posRoot rather than named real powers
+and Bound for two-sided inequalities. No cap cover, L\textsuperscript{2} or higher-moment
+numerical bound is supplied to these final theorems.
+
+The uniform lower wet-part estimate of Bárány and Larman gives
+\(V\gtrsim_d(\log n)^{d-1}\) for sufficiently large \(n\), uniformly in
+the body, when \(d\ge2\). That established result supplies precisely the
+lower-growth prerequisite \(V\ge V_d(\varepsilon)\). Its actual formal
+proof has not been included; neither has the named real-model
+instantiation. Consequently the final machine-checked theorem retains
+the lower threshold and explicitly typed model hypotheses. Dimension one
+is excluded from the unconditional conclusion: interval endpoint gaps
+have a gamma, not Gaussian, missed-length limit. Missing volume
+\(1-H_n\) is equivalent to hull volume by reflection; face-number CLTs
+are not claimed.
+
+Put \(p_d=2+4^{-d}\) and \(c_d=1/2-1/p_d=1/[2(2\cdot4^d+1)]\). The
+written consequence \(V\lesssim_d n^{1-1/d}\) from the uniform upper wet
+bound makes the extra term of (1) \(O_d(V^{-c_d})\): because \(V\le n\),
+\(n^{-1/2}\le V^{-2c_d}\), \(t^2\le V^{-2c_d}\), and
+\(tV\lesssim_d n^{-1/d}\le O_d(V^{-2c_d})\) as \(2c_d\le1/d\). This
+comparison is now also a strict checked generic declaration:
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Rate\allowbreak{}Comparison.\allowbreak{}family\_\allowbreak{}fixed\_\allowbreak{}rate\_\allowbreak{}same\_\allowbreak{}power}. The verified
+CDF theorem directly proves the uniform threshold as well. The explicit
+same-power coefficient is familyTotalRateCoeff.
+
+\subsection{Actual geometric net}\label{actual-geometric-net}
+
+For a bounded convex body \(L\), not necessarily volume one, put \[
+ w_L(x)=|L\cap(2x-L)|,\qquad S_x=(L-x)\cap(x-L).
+\] A cap is \(C(L,u,b)=\{x\in L:u\cdot x\le b\}\), including full-body
+caps. A separated family at scale \(s>0\) consists of finitely many caps
+\(D_i\) of volume at most \(hs\) with disjoint measurable parts
+\(P_i\subset D_i\) of volume at least \(\ell s\), for fixed
+\(\ell,h>0\). Write \(N_D(x)=\sum_i1_{D_i}(x)\). The arbitrary ratios
+are essential to the induction.
+
+For each \(s<|L|\) construct an actual net of the input caps of volumes
+in \([s/2,s]\). The formal construction uses cap centroids and a
+determinant-maximal affine frame, replacing the original draft's
+informal John-ellipsoid choices. Centered convex-volume estimates and
+the frame give uniform containment and volume comparisons for the
+symmetric region at a cap centroid. Select greedily until the half-shape
+regions intersected with their original caps exhaust the packing. Each
+such part has positive mass bounded below by a fixed multiple of \(s\),
+and their disjoint union lies in \(L\), so the selection is finite.
+Intersecting half-shapes give the uniform symmetric-body comparison used
+in covering. The actual net supplies enlarged caps \(D_i=C(L,u_i,b_i)\)
+with actual support minimizers, and finitely many symmetric test bodies
+per cap. Every original input cap contains one test body and is
+contained in its associated enlarged cap. Filter the coordinate grid to
+tests contained in the body; padding any shorter list with the body
+itself preserves the covering choice and lower mass.
+
+Exact constants are \[
+ k_d=2^{-d},\quad r_d=2/k_d,\quad U_d=(3r_d+3)^d,\quad
+ c_d^{\rm test}=12^{-d}k_d(2r_d^d)^{-1},\quad \ell_d^{\rm part}=k_d/(4r_d^d).
+\] The enlarged cap masses are at most \(U_ds\), disjoint parts at least
+\(\ell_d^{\rm part}s\), and padded test masses at least
+\(c_d^{\rm test}s\). There are at most \(97^d\) tests per selected cap,
+with exact padding to \(97^d\).
+
+Principal formal sources include {\ttfamily\small R141\allowbreak{}Centroid\allowbreak{}Outline},
+{\ttfamily\small R141\allowbreak{}Centroid\allowbreak{}Symmetric\allowbreak{}Core}, {\ttfamily\small R141\allowbreak{}Affine\allowbreak{}Frame}, {\ttfamily\small R141\allowbreak{}Greedy\allowbreak{}Cap\allowbreak{}Net},
+{\ttfamily\small R141\allowbreak{}Cap\allowbreak{}Part\allowbreak{}Volume}, {\ttfamily\small R141\allowbreak{}Cap\allowbreak{}Translate\allowbreak{}Grid}, {\ttfamily\small R141\allowbreak{}Complete\allowbreak{}Cap\allowbreak{}Net\allowbreak{}Given\allowbreak{}Outline},
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Cap\allowbreak{}Families},
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Cap\allowbreak{}Metadata\allowbreak{}V2.\allowbreak{}actual\_\allowbreak{}scale\_\allowbreak{}family\_\allowbreak{}with\_\allowbreak{}metadata}, and
+{\ttfamily\small R141\allowbreak{}Padded\allowbreak{}Cap\allowbreak{}Families}. The actual parts used in subsequent weighted and
+moment theorems are these half-shape--original-cap intersections, not
+new hypothesized pieces.
+
+\subsection{Pointwise polar incidence, slice lift, and vertical
+width}\label{pointwise-polar-incidence-slice-lift-and-vertical-width}
+
+\textbf{Polar incidence.} Translate an interior point to the origin and
+restrict to the caps containing it. The actual normalized nonzero
+supporting functional has minimum at least \(-1\). The expanded cap and
+its associated star set have volumes \(O(s)\) by literal convex
+interpolation and dilation. In the polar body
+\(P=\{p:p\cdot y\ge-2,\ y\in L-x\}\) construct a neighborhood \(E_i\) of
+each normalized cap direction. Affine-volume product estimates from
+determinant-maximal frames yield \(|E_i|\gtrsim s^{-1}\) and
+\(|P|\lesssim w_L(x)^{-1}\). Each \(E_i\) lies in a polar cap of mass
+\(\lesssim s^{-1}\). Its simultaneous membership with other \(E_j\)
+implies containment of the corresponding caps in a common expanded cap;
+the disjoint parts thus give bounded multiplicity. Applying the uniform
+upper wet-volume inequality to the polar body yields \[
+ N_D(x)^d\le C(d,\ell,h)(s/w_L(x))^{d-1}. \tag{2}
+\] The exact constant polarMultiplicityConstant and actual
+filtered-family theorem
+{\ttfamily\small R141\allowbreak{}Pointwise\allowbreak{}Multiplicity.\allowbreak{}actual\_\allowbreak{}pointwise\_\allowbreak{}polar\_\allowbreak{}bound} prove this,
+including preservation of part separation under translation. The upper
+wet-volume inequality is derived using centroid-centered containment and
+affine volume scaling. The polar volume agreement is restricted to sets
+in the bounded union of a centered body and its polar
+(LocalPolarVolumeAgreement), not to all sets.
+
+\textbf{Symmetric slice lift.} At height \(z\) strictly between the
+extrema of a cap, let \(a>0\) be the cap-sectional area,
+\(b=w_{L_z}(x)>0\), and \(h_0\) a positive lower bound on its distances
+to both extreme heights. The central symmetric slice body \(B\) is
+contained in the doubled slice cap; their convex union has area
+\(O(a)\). Cone comparison contains the slice cap in \(C(a/b)B\).
+Connecting two actual cap points at heights \(\pm h_0\) through convex
+interpolation creates antipodal points in the ambient symmetric region
+at heights \(\gtrsim h_0b/a\). A symmetric prism lower estimate, using
+horizontal Fubini, gives \[
+ w_L(x)\gtrsim h_0b^2/a. \tag{3}
+\] The actual points and volume comparison are constructed by
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Section\allowbreak{}Geometry.\allowbreak{}actual\_\allowbreak{}cap\_\allowbreak{}slice\_\allowbreak{}lift} and
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Slice\allowbreak{}Data.\allowbreak{}actual\_\allowbreak{}slice\_\allowbreak{}point\_\allowbreak{}lift\_\allowbreak{}ratio}, not assumed.
+
+\textbf{Width and area.} Let \(W_i\) be the actual vertical width of
+\(D_i\) and \(L_x\) the vertical width of \(S_x\). The doubled cap
+contains \(S_x\) and cone comparison puts \(D_i\) inside a dilation of
+\(S_x\). Hence on its positive-symmetry support, \[
+ L_x\le2W_i,\qquad W_i\le C(d,h)(s/w_L(x))L_x. \tag{4}
+\] The width extrema are attained by ordinary bounded-body compactness;
+the symmetric inner box ensures positive \(L_x\). To obtain a section
+area bound, choose the more distant cap extreme. Along the interval from
+the given section toward that extreme, of length at least \(W_i/4\)
+before the midpoint, convexity gives translated copies scaled by at
+least \(1/2\). Therefore ordinary horizontal Fubini gives \[
+ |D_i|\ge (W_i/4)2^{-(d-1)}|D_i\cap H_z|_{d-1}. \tag{5}
+\] These are the checked actual statements
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Width\allowbreak{}Geometry.\allowbreak{}actual\_\allowbreak{}active\_\allowbreak{}width\_\allowbreak{}compare},
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Weighted\allowbreak{}Geometry.\allowbreak{}actual\_\allowbreak{}cap\_\allowbreak{}extrema}, and
+{\ttfamily\small R141\allowbreak{}Section\allowbreak{}Area\allowbreak{}Bound.\allowbreak{}cap\_\allowbreak{}width\_\allowbreak{}section\_\allowbreak{}bound}. A positive-volume cap
+has positive width by nullness of coordinate hyperplanes. A cap with
+zero normal and positive mass is the full body; its nonzero
+coordinate-normal representation is constructed using the body's true
+support maximum (nonzero\_cap\_representation).
+
+\subsection{Actual weighted induction}\label{actual-weighted-induction}
+
+Let \(q_d=4^d\). For arbitrary positive \(\ell,h,s\), the induction
+proves \[
+ \int N_D(x)^2(s/w_L(x))^{1/q_d}\,dx
+ \le C_d(\ell,h)ms. \tag{6}
+\] The integral is initially over a bounded cutoff of the
+positive-symmetry part. The exact theorem
+{\ttfamily\small R141\allowbreak{}Weighted\allowbreak{}Recursive.\allowbreak{}recursive\_\allowbreak{}actual\_\allowbreak{}weighted\_\allowbreak{}bound} has conclusion
+GeneralSeparatedBound, quantified over all finite caps and all
+measurable disjoint parts satisfying the two volume ratios. Its
+WeightedModelTree hypothesis contains ordinary volume/measure data at
+every recursive section, not the inequality or an external
+lower-dimensional induction hypothesis.
+
+\textbf{Base dimension one.} An interval \([a,b]\) has symmetry length
+\(2\min(x-a,b-x)\). A cap of length at most \(hs\) lies in one of its
+two endpoint intervals of length \(hs\), even for the full interval. The
+disjoint parts give \(m\le2h/\ell\). Integrating the endpoint power
+weights by a geometric decomposition gives (6), with coefficient \[
+ C_1(\ell,h)=16h^2\ell^{-1}(h^{-1})^{1/4}.
+\] The part count uses ordinary full measure restricted to the base body
+(or its finite bounding interval), and the weighted integral uses the
+cutoff measure. This separation is essential because the cutoff can omit
+a separated part. The corrected LineVolumeModel explicitly requires each
+part to be contained in BodySupport, tied to the actual body by
+OrdinaryBaseData; it does not assert full-volume agreement on arbitrary
+unbounded unions of intervals.
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Interval\allowbreak{}Base.\allowbreak{}actual\_\allowbreak{}interval\_\allowbreak{}separated\_\allowbreak{}bound} and
+{\ttfamily\small R141\allowbreak{}Interval\allowbreak{}Restricted\allowbreak{}Base.\allowbreak{}interval\_\allowbreak{}weighted\_\allowbreak{}caps\_\allowbreak{}restricted} supply
+the exact base.
+
+\textbf{Step.} In dimension \(d\ge2\), split into actual finite width
+groups \(\rho W_j<W_i\le W_j\), \(W_j=W\rho^j\), \(\rho=2^{-q_d}\). The
+sum of group counts is exactly \(m\). Enlarge the nominal scale from
+\(s\) to \(Ts\) with \[
+ T=1+4h(2^{-(d-1)}2^{-q_d})^{-1}.
+\] The new mass ratios \(\ell/T,h/T\) satisfy
+\(h/T\le 2^{-(d-1)}\rho/4\). Inequality (5) then gives slice area
+\(\le Ts/W_j\) in that width group. The original weight is bounded by
+the rescaled one pointwise, with constant \(T\) accounted for. Denote
+the rescaled scale again by \(s\).
+
+Within one width group, tag sections by the nearer extreme and slice
+area. Put \(\gamma=2^{-dq_d}\), and select the actual geometric bins \[
+ \gamma^{i+1}<h_0/W_j\le\gamma^i=\delta,\quad
+ \gamma^{k+1}<aW_j/s\le\gamma^k=r,\quad a_*=rs/W_j.
+\] {\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Slice\allowbreak{}Tags} proves these inequalities from distances and
+areas. Sections having zero area or at extreme height, and points with
+zero slice symmetry, are excluded. At any positive ambient-symmetry
+point strictly inside a cap's inequality an actual small contained cube
+gives positive slice area/symmetry and strict vertical interior.
+Conversely (3) gives positive ambient symmetry for an active slice
+point. Thus on the positive-symmetry domain the exclusions change counts
+only on the union of cap-defining hyperplanes.
+{\ttfamily\small R141\allowbreak{}Cap\allowbreak{}Boundary\allowbreak{}Agreement.\allowbreak{}cap\_\allowbreak{}boundary\_\allowbreak{}energy\_\allowbreak{}agreement} proves the
+precise pointwise agreement away from those hyperplanes and uses
+ordinary hyperplane-null integration. It does not assume the energy
+equality.
+
+At fixed height \(z\) let \(n_z\) denote the number of selected sections
+in a class. Each original index can occur only in one of two end
+intervals of length \(\delta W_j\), so \[
+ \int n_z\,dz\le2m_j\delta W_j. \tag{7}
+\] The selected finite list preserves all labels, including repeated
+sections. Build a fresh slice cap net for masses between \(\gamma a_*\)
+and \(a_*\). Assign each section to an enlarged slice-net cap and one of
+its symmetric tests. The test center is in every assigned section and
+has slice symmetry \(\gtrsim a_*\). Equation (3) gives ambient symmetry
+\(\gtrsim\delta W_j a_*\) there. Applying the actual polar incidence (2)
+bounds the load per slice test, hence per net cap (including the finite
+tests), by \(C(\delta r)^{-(d-1)/d}\). For every point in the active
+class (3) implies \[
+ (s/w_L(x))^{2/q_d}\lesssim
+ (\delta r)^{-2/q_d}(a_*/w_{L_z}(x))^{1/q_{d-1}}. \tag{8}
+\] The exponent identity is \(2(2/q_d)=1/q_{d-1}\).
+
+Expand integer loads into layers: a slice-net cap of load \(k\) appears
+in precisely \(k\) layers. Write \(F_l\) for the sum of enlarged
+indicators in layer \(l\), \(m_l\) for its cap count, and \(N_z\) for
+the class count. Then \(N_z\le\sum_l F_l\) and \(\sum_lm_l=n_z\).
+Cauchy--Schwarz and the lower-dimensional inequality for each separated
+slice-net subfamily imply \[
+ \int_{L_z} N_z^2(s/w_L)^{2/q_d}
+ \lesssim(\delta r)^{-2/q_d-(d-1)/d}\,a_* n_z. \tag{9}
+\] This actual slice certificate is
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Slice\allowbreak{}Certificate.\allowbreak{}actual\_\allowbreak{}slice\_\allowbreak{}net\_\allowbreak{}certificate}, with
+{\ttfamily\small R141\allowbreak{}Class\allowbreak{}Net\allowbreak{}IH.\allowbreak{}layer\_\allowbreak{}energy\_\allowbreak{}from\_\allowbreak{}separated} and
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Class\allowbreak{}Assembly.\allowbreak{}actual\_\allowbreak{}class\_\allowbreak{}slice\_\allowbreak{}from\_\allowbreak{}family}. Empty
+selected lists use a zero-count certificate, not fictitious centers.
+Integrating (9) uses the numeric bounds only; no measurable choice of
+slice nets is needed.
+
+Equations (7) and (9) yield the class energy bound
+\(O(m_js)(\delta r)^{1/d-2/q_d}\). The square roots of the coefficients
+have a summable geometric double series because \(1/d-2/q_d>0\). Sum
+finite rectangles in weighted L\textsuperscript{2} and use monotone convergence of the
+finite-label counts. Exact checked assembly is
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Width\allowbreak{}Family.\allowbreak{}actual\_\allowbreak{}width\_\allowbreak{}family\_\allowbreak{}certificate} and the
+weighted-dyadic modules.
+
+At an active point put \(X=s/w_L(x)\). Equation (4) constrains active
+group widths to a range of ratio \(O(X)\), so their number is
+\(O(X^{1/q_d})\). By Cauchy--Schwarz, \[
+ N_D^2 X^{1/q_d}\lesssim\sum_jN_j^2X^{2/q_d}.
+\] This ratio bound is needed \textbf{only where at least one group is
+active}; the global version need not hold where the count is zero.
+{\ttfamily\small R141\allowbreak{}Width\allowbreak{}Absorption\allowbreak{}Active.\allowbreak{}width\_\allowbreak{}group\_\allowbreak{}root\_\allowbreak{}absorption\_\allowbreak{}active} makes
+that split explicitly. Integrate and sum exact group masses
+({\ttfamily\small R141\allowbreak{}Width\allowbreak{}Grouping.\allowbreak{}grouped\_\allowbreak{}count\_\allowbreak{}sum} and grouped\_mass\_sum).
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Weighted\allowbreak{}Step.\allowbreak{}actual\_\allowbreak{}weighted\_\allowbreak{}step} assembles the geometry;
+{\ttfamily\small R141\allowbreak{}General\allowbreak{}Weighted\allowbreak{}Step.\allowbreak{}arbitrary\_\allowbreak{}scale\_\allowbreak{}separated\_\allowbreak{}step} handles the
+rescaling and arbitrary \(\ell,h\); {\ttfamily\small R141\allowbreak{}Weighted\allowbreak{}Recursive} recursively
+discharges all slice inequalities with the explicit coefficient
+recursiveConstant. This establishes (6) without supplied analytic
+multiplicity or induction assumptions.
+
+\subsection{Uncut moments and actual multiscale
+budgets}\label{uncut-moments-and-actual-multiscale-budgets}
+
+Use increasing cutoffs \(E_k=\{x\in L:w_L(x)\ge1/(k+1)\}\). This avoids
+the erroneous assumption that the unbounded singular weight belongs to a
+domain of integrable functions closed under all products. Geometric
+cap/part volumes remain full volume; weighted integration uses
+restricted finite measure. Every descendant section inherits the cutoff.
+If \(S\) is a centered symmetric convex set in a cube of radius \(2R\),
+each section \(S_z\) has a translated half copy in its central section:
+take the midpoint of a point of \(S_z\) with the negative of one fixed
+point in the same section. Consequently \[
+ |S_z|\le2^{d-1}|S_0|,\qquad |S|\le4R\,2^{d-1}|S_0|. \tag{10}
+\] The central section of \((L-x)\cap(x-L)\) is precisely the symmetric
+region of the actual horizontal slice through \(x\).
+{\ttfamily\small R141\allowbreak{}Cutoff\allowbreak{}Slice\allowbreak{}Boundedness.\allowbreak{}cutoff\_\allowbreak{}symmetry\_\allowbreak{}propagates} proves this
+exact bound from ordinary Fubini. On each inherited cutoff the ambient
+and descendant symmetry volumes stay bounded below. Thus all weighted
+functions and their required products are essentially bounded with
+respect to the restricted finite measure, including the endpoint weights
+in the interval base.
+
+A doubled cap containing \(x\) also contains its centered symmetry
+region, so on the support \(X=s/w_L(x)\ge(2^dh)^{-1}>0\). Equation (2)
+then implies \(N_D\le C X\). Therefore pointwise \[
+ N_D^2\le C'N_D^2X^{1/q_d},\qquad
+ N_D^{2+1/q_d}\le C''N_D^2X^{1/q_d}.
+\] Integrate on each cutoff; ordinary monotone convergence transfers the
+\textbf{bounded count moments} to the whole positive-symmetry set.
+Body-boundary nullness and zero count outside the body remove this
+restriction. The exact module
+{\ttfamily\small R141\allowbreak{}Cutoff\allowbreak{}Moments.\allowbreak{}actual\_\allowbreak{}separated\_\allowbreak{}multiplicity\_\allowbreak{}moments} proves \[
+ \int N_D^2\le B_2(d,\ell,h)ms,\qquad
+ \int N_D^{p_d}\le B_p(d,\ell,h)ms. \tag{11}
+\] The constants are secondMomentConstant and higherMomentConstant. For
+the actual cap net, use \(\ell=\ell_d^{\rm part}\) and \(h=U_d\);
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Family\allowbreak{}Moments.\allowbreak{}actual\_\allowbreak{}family\_\allowbreak{}moments} gives the actual
+familySecond and familyHigher.
+
+For \(t=1/n\), the actual dyadic level theorem chooses \(J\) with
+\(1/4<t2^J\le1/2\) (the checked statement allows weak lower inequality).
+At every scale \(s_i=t2^i\), construct the actual net and its padded
+tests. The scale-zero enlarged caps cover \(K(t)\), so \(m_0\ge V/U_d\).
+Each original scale-\(i\) cap contains a smaller cap of volume exactly
+\(t/2\) by actual cut-volume continuity, hence a subset of \(K(t)\).
+Cauchy--Schwarz and (11) give \[
+ m_i t/2\le\int_{K(t)}N_i\le |K(t)|^{1/2}(B_2m_i s_i)^{1/2},\qquad
+ m_i\le4B_2V2^i.
+\] {\ttfamily\small R141\allowbreak{}Padded\allowbreak{}Cap\allowbreak{}Families.\allowbreak{}actual\_\allowbreak{}wet\_\allowbreak{}scale\_\allowbreak{}count\_\allowbreak{}local} proves this
+with actual local agreement and cap resizing. Use \(H_d=4B_2+1>0\). The
+actual base family supplies the selected centroid, inner symmetric box,
+disjoint parts, and cap masses required for the variance event. The
+entire finite cap certificate, including \(q=97^d\), covers, masses,
+both moments, and selected count, is constructed in
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Flat\allowbreak{}Budgets.\allowbreak{}actual\_\allowbreak{}flat\_\allowbreak{}budget}. The geometric numeric
+premises have been removed from the final normal theorem.
+
+\subsection{Poisson identities and normal approximation for actual
+hulls}\label{poisson-identities-and-normal-approximation-for-actual-hulls}
+
+The continuous hull functional is treated via finite marks and the
+literal finite-tuple volumes. In the finite mark model with arbitrary
+positive or zero real probability weights and commuting insertions, the
+bounded Poisson count series is differentiated directly; the
+forward-difference derivative, uniform quadratic Taylor remainder and
+integrability of the shared-component covariance derivative are proved.
+Integrating the actual derivative yields the covariance representation
+and \[
+ \int(\mathbb ED_xF)^2\,d\mu\le\operatorname{Var} F\le\int\mathbb E(D_xF)^2\,d\mu.
+\] Finite mark thinning and shared/private component identities follow
+by finite sum interchanges. They yield an elementary second-order
+normal-test estimate: for normalized \(F\), fourth-norm envelopes
+\(a(x)\), \(b(x,z)\le a(x)\) for the first and second insertion
+differences give a universal combination of \[
+ \left[\int\left(\int a(x)b(x,z)\,d\mu(x)\right)^2d\mu(z)\right]^{1/2},
+ \qquad \int a(x)^{p_d}\,d\mu(x).
+\] The scalar Gaussian Stein solution and its Taylor bounds are
+constructed by actual improper-integral identities; no normal
+approximation theorem is a supplied field. See
+{\ttfamily\small R141\allowbreak{}Poisson\allowbreak{}Covariance\allowbreak{}Integral}, {\ttfamily\small R141\allowbreak{}Poisson\allowbreak{}Finite\allowbreak{}Marked},
+{\ttfamily\small R141\allowbreak{}Poisson\allowbreak{}Finite\allowbreak{}Poincare}, {\ttfamily\small R141\allowbreak{}Poisson\allowbreak{}Finite\allowbreak{}Expectation\allowbreak{}Variance},
+{\ttfamily\small R141\allowbreak{}Poisson\allowbreak{}Coupled\allowbreak{}Poincare}, {\ttfamily\small R141\allowbreak{}Poisson\allowbreak{}Finite\allowbreak{}Second\allowbreak{}Order\allowbreak{}Stein},
+{\ttfamily\small R141\allowbreak{}Gaussian\allowbreak{}Integral}, {\ttfamily\small R141\allowbreak{}Gaussian\allowbreak{}Stein\allowbreak{}Solution} and
+{\ttfamily\small R141\allowbreak{}Finite\allowbreak{}Marked\allowbreak{}Gaussian\allowbreak{}Normal}.
+
+For each fixed finite cap net, refine a fine coordinate grid by the
+\textbf{complete cap/test membership signature} and choose a
+representative inside each nonempty refined atom. This preserves every
+relevant membership indicator exactly, including boundary decisions. The
+displacement is uniformly small. Corresponding convex combinations give
+uniformly close hulls for every count; coordinate-slice Fubini gives a
+literal volume error independent of count. The pushforward marks have
+atom masses, and finite tuple expectations converge by uniform
+approximation and the bounded count-series tail. Standardization is
+stable once the positive variance lower bound is established. This
+replaces the earlier manuscript's boundary-sensitive convergence of
+nearby cap evaluations. Main checked sources: {\ttfamily\small R141\allowbreak{}Hull\allowbreak{}Volume\allowbreak{}Continuity},
+{\ttfamily\small R141\allowbreak{}Hull\allowbreak{}Quantization}, {\ttfamily\small R141\allowbreak{}Cap\allowbreak{}Signature\allowbreak{}Quantization},
+{\ttfamily\small R141\allowbreak{}Exact\allowbreak{}Signature\allowbreak{}Budgets}, {\ttfamily\small R141\allowbreak{}Quantized\allowbreak{}Mark\allowbreak{}Integral},
+{\ttfamily\small R141\allowbreak{}Poisson\allowbreak{}Finite\allowbreak{}Limit\allowbreak{}Transfer}, {\ttfamily\small R141\allowbreak{}Standardized\allowbreak{}Hull\allowbreak{}Limit},
+{\ttfamily\small R141\allowbreak{}Continuous\allowbreak{}Hull\allowbreak{}Normal}, and {\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Signature\allowbreak{}Mesh}. The named
+continuous uniform mark measure remains an ordinary-model interface.
+
+Literal finite-hull separating functionals show that any nonzero first
+or second insertion change lies in an empty cap containing the changed
+point and insertion points; the second-order case combines two
+separating affine functionals. For the chosen multiscale net the small
+cap lies in an actual enlarged cap. Above level zero its test body is
+empty; oversized caps contain top-scale empty caps. Exact independent
+Poisson or fixed-count Bernoulli empty-event probabilities give
+exponential weights in \(2^i\). A fourth-moment union/gated bound gives
+envelopes \(a,b\). Using (11) and the actual count bounds, the
+integrated multiscale estimates bound the first, second, \(p_d\) and
+mixed-row moments with the required intensity powers. The formal proof
+uses a summable dyadic majorant for the exponential weights; it does not
+assume a tail bound or Gram operator norm.
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Flat\allowbreak{}Integrals.\allowbreak{}actual\_\allowbreak{}flat\_\allowbreak{}integrated\_\allowbreak{}budgets} and
+{\ttfamily\small R141\allowbreak{}Integrated\allowbreak{}Poisson\allowbreak{}CLT.\allowbreak{}actual\_\allowbreak{}uniform\_\allowbreak{}poisson\_\allowbreak{}normal\_\allowbreak{}test}
+establish the literal count-tuple Poisson bridge with the cap inputs now
+constructed by the preceding sections. Its normal-test error is
+\(L_dV^{-c_d}\).
+
+\subsection{Matching variance, fixed-size transfer, and uniform
+limit}\label{matching-variance-fixed-size-transfer-and-uniform-limit}
+
+The Poisson upper variance follows from the first insertion Poincaré
+inequality and integrated second moment. The lower variance uses an
+actual small affine simplex event in each selected scale-zero cap. At
+its centroid, the contained symmetric region supplies an affine frame
+with a quantitative determinant and uniform dimension-only volume
+conversion. Place \(d\) disjoint vertex cells and an insertion cell in
+the cap's selected part, with heights ensuring a fixed fraction of the
+simplex lies below the existing hull. The event of exactly one point in
+each vertex cell and none elsewhere in the cap has a positive
+dimension-only probability. Every insertion point in the insertion cell
+adds at least a positive multiple of \(t\). The insertion cells are
+disjoint across selected caps, so the first-chaos lower variance
+inequality gives \(\operatorname{Var}F\gtrsim t^2m_0\gtrsim t^2V\). The
+determinant/simplex event is checked using the literal Laplace-recursion
+determinant perturbation. Sources include {\ttfamily\small R141\allowbreak{}Local\allowbreak{}Volume\allowbreak{}Variance}
+(corrected local agreement), {\ttfamily\small R141\allowbreak{}Cap\allowbreak{}Variance\allowbreak{}Cells},
+{\ttfamily\small R141\allowbreak{}Reachable\allowbreak{}Mark\allowbreak{}Bounds}, {\ttfamily\small R141\allowbreak{}Body\allowbreak{}Volume\allowbreak{}Variance}, and variance signature
+quantization. The exact positive lower coefficient is capAlpha, with
+\(\kappa=U_d^{-1}\).
+
+For fixed size couple the independent sequence and an independent
+Poisson count \(J\). For \(r\ge n/2\), actual fixed-count empty-event
+estimates and gated moments imply \[
+ \mathbb E(F_{r+k}-F_r)^2\le kA_d^2 t^3V+k^2(C_dt^2V)^2.
+\] The cross term does not assume a product of unconditional increment
+expectations: bound both increments using the common earlier sample's
+empty events, condition on the two new marks and integrate.
+{\ttfamily\small R141\allowbreak{}Fixed\allowbreak{}Hull\allowbreak{}Growth} proves the literal finite result;
+{\ttfamily\small R141\allowbreak{}Continuous\allowbreak{}Fixed\allowbreak{}Growth} and {\ttfamily\small R141\allowbreak{}Flat\allowbreak{}Fixed\allowbreak{}Growth} transfer by the
+signature mesh and nested independent tuples. The sequence law supplies
+only the exact required hull-cylinder laws. Poisson count moments and
+lower-tail estimates give the squared coupled transfer error at most
+fixedErrorSq, which satisfies \[
+ \Delta^2\le t^2V(A_d^2/\sqrt n+C_d^2tV+2\cdot64^4t^2)=t^2VE.
+\] For \(4E\le\alpha_d^2\) this preserves variance comparability and
+transfers standardized normal tests as in (1). Exact checked modules
+include {\ttfamily\small R141\allowbreak{}Uniform\allowbreak{}Fixed\allowbreak{}Rates.\allowbreak{}normalized\_\allowbreak{}error\_\allowbreak{}threshold},
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Integrated\allowbreak{}Fixed\allowbreak{}CLT.\allowbreak{}fixed\_\allowbreak{}clt\_\allowbreak{}with\_\allowbreak{}actual\_\allowbreak{}budget}, and
+{\ttfamily\small R141\allowbreak{}Actual\allowbreak{}Model\allowbreak{}Fixed\allowbreak{}CLT.\allowbreak{}fixed\_\allowbreak{}clt\_\allowbreak{}from\_\allowbreak{}actual\_\allowbreak{}model}.
+
+The centroid upper wet estimate proves \(tV\le C_d't^{1/d}\) using
+actual whole-body centroid data (actual\_wet\_root\_upper). Thus the
+normalized error \(E\) tends to zero uniformly with \(n\). Choose a
+dimension-and-tolerance-only threshold \(N_d\) making
+\(4E\le\alpha_d^2\) and \(2\sqrt E/\alpha_d\le\eta/2\); choose
+independently \(V_d\ge1\) making \(L_d V^{-c_d}\le\eta/2\). These are
+the exact scalar thresholds family\_uniform\_thresholds.
+
+A Lipschitz ramp sandwich for CDF indicators gives \[
+ |\Pr(Y\le z)-\Phi(z)|\le R/h+h
+\] when the discrepancy on every one-Lipschitz test is at most \(R\), by
+the elementary density upper bound one derived from Gaussian improper
+integrals. Take \(R=\varepsilon^2/4\), \(h=\varepsilon/2\).
+{\ttfamily\small R141\allowbreak{}Kolmogorov\allowbreak{}Bridge.\allowbreak{}actual\_\allowbreak{}tuple\_\allowbreak{}kolmogorov\_\allowbreak{}bound} and the final
+{\ttfamily\small R141\allowbreak{}Uniform\allowbreak{}Actual\allowbreak{}Threshold.\allowbreak{}uniform\_\allowbreak{}actual\_\allowbreak{}fixed\_\allowbreak{}hull\_\allowbreak{}cdf} prove the
+stated uniform CDF conclusion. The classical lower wet estimate supplies
+\(V\ge V_d\) uniformly for all fixed \(d\ge2\) and large \(n\) in the
+intended real setting. The named specialization remains uncompiled.
+
+\subsection{Verification provenance and exact
+scope}\label{verification-provenance-and-exact-scope}
+
+The original owner PDF is preserved unchanged; the new sources
+constitute a fresh complete-ordered-field development with explicit
+ordinary models. Strict Lean 4.33 compilation reports the final
+theorem's dependencies only as propext, Classical.choice, Quot.sound. A
+subsequent independent adversarial audit detected and corrected an
+overbroad base-coordinate full-volume agreement (the old Q0 was finite
+but compared all bounded intervals, including arbitrarily large ones).
+The worker reran the corrected entire concatenated 12-module chain
+through the final CDF endpoint and cutoff propagation: strict exit zero,
+all 14 named axiom reports standard only. The separate corrected
+module-by-module root kernel replay remains separately documented. The
+old source remains preserved as superseded evidence, not a valid
+ordinary model. The root package should include fresh warning-as-error
+compilation and separate kernel-checker logs for the exact source and
+dependency closure, including {\ttfamily\small R141\allowbreak{}Uniform\allowbreak{}Actual\allowbreak{}Threshold}. Older
+broad-domain statements are not silently substituted or counted as extra
+results. A successful generic theorem is not a proof of every typed
+model hypothesis. No external referee has confirmed the claimed new
+high-dimensional result or historical priority.
+
+\subsection{Named ordinary real-model audit
+(uncompiled)}\label{named-ordinary-real-model-audit-uncompiled}
+
+The models in the exact theorem are not numerical black boxes: the
+following are their legitimate ordinary mathematical realizations. Their
+named Lean instances have not been compiled. Preserve this distinction
+in any abstract or communication.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Field and body geometry.} Use ordinary real numbers with
+  field/order and least-upper-bound property SupExists. Vectors are
+  finite-coordinate real functions. A compact convex body is represented
+  by all its supporting closed half-spaces (ordinary finite-dimensional
+  separation); support attainment and determinant-maximal frames are
+  proved generically. A named Real/typeclass adapter and the identity
+  between the generic exponential series and ordinary real exp are
+  required.
+\item
+  \textbf{Affine and linear measure.} For AffineVolumeModel take valid
+  sets to be bounded Borel sets, with finite Lebesgue volume. This scope
+  guarantees all horizontal sections are Borel at every height, unlike
+  arbitrary Lebesgue-completed measurable sets. The axioms are
+  monotonicity, nonnegativity, difference/additivity, and translation,
+  reflection and dilation scaling. LinearVolume is determinant change of
+  variables. HorizontalVolume and HorizontalUpperVolume are ordinary
+  Fubini lower/upper estimates. PositiveCubeVolume and hyperplane-null
+  interfaces are the usual finite-dimensional Lebesgue facts.
+  VolumeCentroid is normalized Lebesgue integration on a positive-volume
+  cap; ordinary compact convexity gives its inner symmetric box.
+  PolarBodyData uses the bounded centered body/polar and their ordinary
+  volumes; LocalPolarVolumeAgreement is restricted to the bounded union
+  of body and polar. Wet sets are measurable via continuous cap cuts and
+  compact support directions. These named instances remain uncompiled.
+\item
+  \textbf{Coordinate span and local volume.} SliceVolumeModel for radius
+  \(R\) uses the finite outer volume of the set clipped to \([-R,R]^d\)
+  to ensure monotonicity even on arbitrary sets. On bounded convex sets,
+  each coordinate line intersects in an interval with length equal to
+  its span; integrate over the \((d-1)\)-dimensional base box on the
+  coordinate hyperplane. Convex sets are Lebesgue measurable even with
+  arbitrary boundary choices, and the section lengths are Lebesgue
+  measurable; ordinary Fubini yields equality. SliceAgreement is only
+  required on the bounded valid convex sets. The enlarged hull box uses
+  radius \(R+d\). Named instances and measurable span facts remain
+  uncompiled.
+\item
+  \textbf{Cutoff recursion.} Use finite measure restricted to
+  \(E_k=\{w_L\ge1/(k+1)\}\), with a domain of essentially bounded
+  measurable functions. The algebra closure under constants, addition,
+  multiplication and scaling is legitimate. Every descendant measure is
+  restricted to the inherited actual horizontal section of the cutoff.
+  Equation (10), now checked generically, guarantees reciprocal symmetry
+  weights and all powers remain essentially bounded even on descendants.
+  Full affine cap and part volumes remain uncut. At each vertical
+  decomposition, the height measure is restricted to a fixed bounding
+  interval and the slice measure inherits the actual cutoff; ordinary
+  Fubini supplies the FiberIntegral equality for the bounded class
+  integrands. Near-end/area tags are unique geometric bins, hence
+  measurable from actual distances and sectional volumes. Empty fibers
+  have zero restricted measure. MonotoneVolume uses only
+  eventual-constant nonnegative finite-label partial sums; CutoffVolume
+  is integration of a bounded measurable moment times the cutoff
+  indicator followed by monotone convergence. The BodyBoundaryAE and
+  HyperplaneAE agreements are ordinary null-boundary facts. The
+  corrected interval base takes Q0 as Lebesgue measure restricted to the
+  actual line body {[}a,b{]} (empty if a\textgreater b), and P0 as the
+  coordinate pushforward of the inherited cutoff. It compares part
+  volumes only for sets contained in that body. The VerticalVolume
+  interface requires only an upper interval-length bound, consistent
+  with either restriction. The tree is mathematically consistent under
+  these choices; the named construction of WeightedModelTree,
+  OrdinaryStepData, OrdinaryBaseData, bin measurability and
+  cutoff/Fubini adapters remains uncompiled.
+\item
+  \textbf{Uniform marks and sequence.} Pmark integrates against
+  normalized Lebesgue measure on the body subtype. Since volume is one,
+  indicator masses equal geometric volumes. Use domains of essentially
+  bounded measurable functions. Literal finite hull volume is continuous
+  in each finite tuple jointly by the checked coordinate expansion
+  inequality; its squares, growth squares, standardized Lipschitz tests
+  and CDF indicators are bounded measurable. Product-measure Fubini
+  supplies the required tupleAdmissible and iterated integrals.
+  HullCylinderLaw is restricted to exact hull mean, square, growth and
+  normal-test laws for the iid infinite sequence. It is not the false
+  claim that arbitrary separately measurable functions have
+  interchangeable iterated integrals. pClosure is the ordinary validity
+  of the bounded rational-root power of a bounded measurable function.
+  The independent finite count laws and convergence have already been
+  derived; the named continuous mark and sequence probability
+  construction remains uncompiled.
+\item
+  \textbf{Gaussian scalar model.} TailIntegral is the improper integral
+  on \([0,\infty)\) for functions properly Riemann integrable on every
+  compact interval and absolutely integrable on the tail. This domain is
+  closed under sums and scalar multiples; ordinary FTC holds for
+  derivatives in this domain with antiderivative tending to zero. Every
+  needed Gaussian kernel, polynomial-weighted Gaussian,
+  shifted/reflected centered Lipschitz test times Gaussian, and
+  piecewise constant CDF indicator times Gaussian belongs to this
+  domain. TailPieces is ordinary finite segment integration and
+  translated/reflected tail identities. HalfLineIntervals gives ordinary
+  interval lengths. No Stein identity, anti-concentration or normal
+  approximation is a field. The generic proof derives those statements,
+  but the named improper integral adapters and Gaussian-validity proofs
+  remain uncompiled.
+\item
+  \textbf{Classical lower wet volume.} The only additional numerical
+  geometric input for the unconditional real uniform limit is the
+  established bound \(|K(t)|\gtrsim_d t(\log(1/t))^{d-1}\). It is cited,
+  not new, and its formal proof is not included. The exact generic final
+  theorem leaves the resulting \(V\) threshold explicit.
+\end{itemize}
+
+Thus no remaining supplied cap-count, cap covering, weighted induction,
+second/higher moment, variance, Stein bound, de-Poissonization, or CDF
+numerical inequality stands between the generic actual-model theorem and
+the intended conclusion. The remaining work is the named ordinary
+real/measure/field/probability/scalar implementation and formal use of
+the established lower wet theorem. It is inappropriate to advertise a
+fully end-to-end named real theorem until that work passes.
+
+\begin{thebibliography}{99}
+\bibitem{barany} I. B\'ar\'any, Random polytopes, convex bodies, and approximation, in Stochastic Geometry, LNM 1892, Springer (2007), 77--118.
+\bibitem{survey} I. B\'ar\'any, Random points and lattice points in convex bodies, Bull. Amer. Math. Soc., Theorem 6.3 (uniform wet-volume bounds); \texttt{https://www.renyi.hu/~barany/cikkek/113.pdf}.
+\bibitem{bl} I. B\'ar\'any and D. G. Larman, Convex bodies, economic cap coverings, random polytopes, Mathematika 35 (1988), 274--291.
+\bibitem{brvar} I. B\'ar\'any and M. Reitzner, On the variance of random polytopes, Adv. Math. 225 (2010), 1986--2001.
+\bibitem{brpoisson} I. B\'ar\'any and M. Reitzner, Poisson polytopes, Ann. Probab. 38 (2010), 1507--1531.
+\bibitem{last} G. Last and M. Penrose, Lectures on the Poisson Process, Cambridge University Press (2017), Chapter 20.
+\bibitem{stein} G. Last, G. Peccati and M. Schulte, Normal approximation on Poisson spaces: Mehler's formula, second order Poincar\'e inequalities and stabilization, PTRF 165 (2016), 667--723.
+\bibitem{pardon} J. Pardon, Central limit theorems for random polygons in an arbitrary convex set, Ann. Probab. 39 (2011), 881--903; Central limit theorems for uniform model random polygons, JTP 25 (2012), 823--833.
+\bibitem{vu} V. Vu, Central limit theorems for random polytopes in a smooth convex set, Adv. Math. 207 (2006), 221--243.
+\bibitem{thaele} C. Th\"ale, Uniform Berry--Esseen bounds for random polygons, arXiv:2612.00369v1, 30 November 2026.
+\end{thebibliography}
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here. Historical priority and external mathematical review remain unconfirmed.
+\end{document}

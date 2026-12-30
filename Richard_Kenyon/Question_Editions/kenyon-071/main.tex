@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Whole-plane double-dimer loops and a sharp two-copy comparison},
+pdfsubject={Kenyon research questions, no. 71}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Whole-plane double-dimer loops\\and a sharp two-copy comparison}\\[0.4em]
+\large Kenyon research questions, no. 71}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Goel's whole-plane convergence theorem identifies the nested conformal loop ensemble of parameter four. The limiting loops have Hausdorff dimension $3/2$. We prove a sharp two-sample total variation bound from a local likelihood-ratio estimate.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Goel and Beffara~\cite{G,B}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Scaling law and dimension of double-dimer loops~\cite{QuestionSource}.
+
+We use the slope-zero full-plane model in \cite[Theorem 2]{G}. The conclusion about dimension concerns individual limiting loops. The finite comparison improves the error incurred when transferring window events to two independent samples. The entire curve convergence assertion relies on the cited preprint, including its localization estimates.
+
+\section{The full-plane limit reported in the literature}
+
+\href{https://hexagonmath.org/pdf/2612.03269v2\#page=5}{Goel, Theorem 2} reports full-plane nested $\mathrm{CLE}_4$ convergence for the canonical maximal-entropy square-grid law. This is a recent preprint. Local transfer uses \href{https://arxiv.org/pdf/2210.13398\#page=25}{Bannier--Laslier, Lemma 5.5}, the \href{https://github.com/openai/math/tree/main/preprints/The-curve-scaling-limit-of-half-plane-double-dimers-September-23-2026}{half-plane curve theorem}, and \href{https://arxiv.org/pdf/1402.2433\#page=13}{Kemppainen--Werner, Proposition 4 and Section 3.2}. For bounded tests of loops contained in a fixed window, compare the two independent dimer configurations with those in a far-shifted half-plane. The single-copy likelihood-ratio estimate gives a total variation bound twice its tolerance. Replacing one independent copy at a time doubles this bound. At fixed shift take the half-plane limit, then send the shift away. Loops71.lean checks the finite comparison inequalities and limiting argument. The global topology and localization estimates are external. Individual limiting loops have Hausdorff dimension 3/2 by \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v176-n3-p08-p.pdf\#page=12}{Sheffield--Werner} and \href{https://arxiv.org/abs/math/0211322}{Beffara}. This concerns the limiting loops, distinct from the finite lattice paths.
+
+
+This concerns the whole-plane loop question in \cite{K}. The convergence result is credited to \cite{G} in its stated topology. The finite comparison proved here controls only observables measurable in the chosen window. Passing to an ensemble of entire curves also requires localization and tightness.
+
+\section{The optimal finite bound}
+
+The \href{https://hexagonmath.org/pdf/2612.03269v2\#page=5}{whole-plane convergence preprint, Theorem 2} uses a local comparison. For two finite window laws $p,q$, take the common good set $G$ of \href{https://arxiv.org/pdf/2210.13398\#page=25}{Bannier--Laslier, Lemma 5.5}. Suppose $p(G),q(G)\ge1-\varepsilon$ and $(1-\varepsilon)q\le p\le(1+\varepsilon)q$ on $G$, with $0<\varepsilon<1$. Then
+\[\mathfit{d_{\rm TV}(p^{\otimes2},q^{\otimes2})\le
+1-(1-\varepsilon)^2(1-\varepsilon/2-\varepsilon^2/4).}\]
+
+This improves the earlier $4\varepsilon$ estimate to leading coefficient $5/2$. It controls every event measurable from the pair inside the window.
+
+\textbf{Proof.} For $A,B\ge0$, the graph of $\min(Ar,B)$ on $[1-\varepsilon,1+\varepsilon]$ lies above its endpoint chord $ar+b$. Both coefficients are nonnegative, since the function is increasing and concave and vanishes at zero. Hence
+\[\mathfit{\sum_{i\in G}\min(Ap_i,Bq_i)\ge
+\frac{1-\varepsilon}{2}
+\left[\min(A(1-\varepsilon),B)+\min(A(1+\varepsilon),B)\right].}\]
+
+Apply this once to each coordinate of the common mass $\sum_{i,j}\min(p_i p_j,q_i q_j)$ and subtract from one. This argument also works for any fixed number $k$ of copies. The overlap is at least $(1-\varepsilon)^k$ times the average of $\min(1,\prod_{j=1}^k(1+\varepsilon \sigma_j))$ over independent uniform signs.
+
+\textbf{Sharpness for these hypotheses.} Give $q$ two good atoms of mass $(1-\varepsilon)/2$ each and give $p$ the same masses multiplied by $1-\varepsilon,1+\varepsilon$ respectively. Put the remaining $\varepsilon$ of each measure on separate bad atoms. Only all-good tuples overlap, with equality at every chord endpoint. This is a probability comparison, with no assertion that an extremizer is a dimer law. To require common support one can split the bad masses as $(\varepsilon-\delta,\delta)$ and its reversal and let $\delta$ decrease to zero.
+
+Lean checks the affine minorant, single-coordinate overlap and two-copy bound on the good square. The identification with total variation, extremal example and extension to $k$ are in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Loops71.bridge} checks the limiting implication from comparison hypotheses. \texttt{ReplicaBounds.minorant} and \texttt{ReplicaBounds.pair} check the two-copy estimate. The global loop theorem and the SLE dimension theorem are literature inputs.\par}
+
+The accompanying \texttt{Kenyon071.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129}{\emph{Lectures on Dimers}}.
+\bibitem{G} D. Goel, \emph{Double-dimer loops break the smooth-boundary barrier from jagged hole-free shapes to the sphere}, \href{https://hexagonmath.org/pdf/2612.03269v2\#page=5}{Hexagon preprint 2612.03269, version 2}, Theorem 2.
+\bibitem{BL} A. Bannier and B. Laslier, \href{https://arxiv.org/abs/2210.13398}{arXiv:2210.13398}, Lemma 5.5.
+\bibitem{B} V. Beffara, \emph{The dimension of the SLE curves}, \href{https://arxiv.org/abs/math/0211322}{arXiv:math/0211322}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129v1\#page=55}{Lectures on Dimers, \S{}12, item 4}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

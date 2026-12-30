@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Totally Real Fields from a Minimal Star},
+pdfsubject={Kenyon research questions, no. 232}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Totally Real Fields from a Minimal Star}\\[0.4em]
+\large Kenyon research questions, no. 232}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Every totally real field of degree $d$ is realized by a star with $d+1$ distinct rational boundary values and positive integer energies. The number of leaves is minimal among stars.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Abrams and Kenyon~\cite{AK}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Can every totally real number field be realized by an enharmonic function with rational data?~\cite{QuestionSource}
+
+Abrams and Kenyon proved the unrestricted realization in the later version of the source. Interlacing identifies all residues explicitly. At the minimum number of leaves, fixing the generator and boundary values forces a unique energy vector after normalization.
+
+\section{Interlacing}
+
+\href{https://arxiv.org/pdf/1505.05785v3\#page=5}{Abrams and Kenyon, version 3, Theorem 6} answers the unrestricted field question from version 1. The degree-$d$ case needs just a star with $d+1$ boundary leaves.
+
+Let $p$ be the monic minimal polynomial of a primitive element of a totally real number field. Choose increasing rationals $a_0,\ldots,a_d$ strictly interlacing its roots, with a rational on each exterior side. Put $Q(X)=\prod_i(X-a_i)$. The required rational energies have the direct formula
+\[
+e_i=\frac{p(a_i)}{Q'(a_i)}.
+\]
+The two signs agree by interlacing. Partial fractions give $p/Q=\sum_i e_i/(X-a_i)$. Comparison at infinity gives $\sum e_i=1$. Therefore the central enharmonic equation has exactly the desired real roots. Clearing denominators makes all the energies positive integers and preserves the same roots.
+
+Lean verifies invariance under rescaling the energies. The number of leaves grows with the degree, so this alone leaves the fixed-boundary question open.
+
+
+\section{Minimality and uniqueness}
+Suppose a star has $m$ distinct rational boundary values $a_i$ and positive rational energies $e_i$. Its central value $X$ solves $\sum e_i/(X-a_i)=0$. Clearing denominators gives a polynomial of degree $m-1$, since the leading coefficient is the positive sum of the energies. Thus no solution has algebraic degree greater than $m-1$. Coincident boundary values may first be combined by adding their energies. Hence $d+1$ distinct leaves in the construction are necessary as well as sufficient for a star.
+
+At equality fix the primitive generator and normalize the energies to sum to one. The cleared polynomial has degree $d$, is monic and vanishes on that generator. It must equal its minimal polynomial. Substituting each $a_i$ gives exactly the residue formula. Thus the energies are unique after normalization. Their positivity requires the indicated interlacing as well, because the rational function decreases strictly from positive to negative infinity across each consecutive gap and has no exterior zero. Clearing all denominators and dividing by the common divisor yields a unique vector of relatively prime positive integer energies. Every resulting root generates an isomorphic copy of the prescribed field, since they are conjugates.
+
+The lower bound is specific to a single interior vertex. It imposes no such bound on the number of boundary values in larger networks.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{AddedTheorems.star} checks invariance under common energy rescaling. Interlacing, partial fractions, degree minimality and the connection to the field realization are in the written argument.\par}
+
+The accompanying \texttt{Kenyon232.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S232} Aaron Abrams, Richard Kenyon, \href{https://arxiv.org/pdf/1505.05785v1\#page=4}{\emph{Fixed-energy harmonic functions}}.
+\bibitem{AK} A.~Abrams and R.~Kenyon, \href{https://arxiv.org/pdf/1505.05785v3\#page=5}{\emph{Fixed-energy harmonic functions}}, version 3, Theorem 6.
+\bibitem{QuestionSource} Aaron Abrams, Richard Kenyon, \href{https://arxiv.org/pdf/1505.05785v1\#page=4}{Fixed-energy harmonic functions, Version 1, paragraph on totally real fields before Theorem 5}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Vertices at distance two from a stable set\\ in triangle-free graphs of large chromatic number}
+\author{Sai Suhas Rangineeni}\date{December 2026}
+\hypersetup{pdftitle={Vertices at distance two from a stable set in triangle-free graphs of large chromatic number},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Let $G$ be a triangle-free graph, let $A$ be a stable set, and let $B$ be a set of vertices disjoint from $A$, each with a neighbour in $A$. Scott and Seymour asked in 2016 whether, if $G[B]$ has huge chromatic number, there is a set $X\subseteq A$ such that the vertices of $B$ at distance two from $X$ induce a graph of large chromatic number. We show that the answer is no: the chromatic number of $G[B]$ can be arbitrarily large while each of these sets induces a bipartite graph.
+\end{abstract}
+\noindent The question is Problem 19 of \cite{B}.
+\begin{theorem}
+For each $k$ there are a triangle-free graph $G$ and a partition $V(G)=A\cup B$ such that $A$ is stable, each vertex in $B$ has exactly one neighbour in $A$, $\chi(G[B])\ge k$, and for every $X\subseteq A$ the set of vertices in $B$ with distance two from $X$ induces a bipartite graph.
+\end{theorem}
+\begin{proof}
+Let $n>2^{2^{k-1}}$ and $A=\{1,\dots,n\}$. Let $B$ be the set of triples $(i,j,\ell)$ with $1\le i<j<\ell\le n$. Let $(i,j,\ell)$ be adjacent to $(j,\ell,m)$ for all $i<j<\ell<m$, and let $(i,j,\ell)$ be adjacent to the vertex $j$ of $A$. There are no other edges.
+
+The graph $G[B]$ is the shift graph of triples, and it is well known that $\chi(G[B])\ge\log_2\log_2n>k-1$ \cite{EH}. The middle entries of adjacent vertices $(i,j,\ell)$, $(j,\ell,m)$ of $B$ are different, so no triangle contains a vertex of $A$. In a triangle in $B$ two of the vertices would be $(i,j,\ell)$ and $(j,\ell,m)$, and the third would have its first two entries or its last two entries in common with each of them in the way required; its middle entry would be larger than $\ell$ or smaller than $j$ by adjacency to one of them, and then it is not adjacent to the other. So $G$ is triangle-free.
+
+Let $X\subseteq A$, and let $D$ be the set of vertices in $B$ with distance two from $X$. Let $v=(i,j,\ell)\in D$. Then $j\notin X$, because $v$ is not adjacent to $X$. The neighbours of $v$ in $B$ have middle entries $i$ or $\ell$. So $i\in X$ or $\ell\in X$. Let $(j,\ell,m)$ be a neighbour of $v$ that is also in $D$. Then $\ell\notin X$, and hence $i\in X$; and $j\notin X$, and hence $m\in X$. So every edge of $G[D]$ joins a vertex whose last entry is not in $X$ to a vertex whose last entry is in $X$. Therefore $G[D]$ is bipartite.
+\end{proof}
+\noindent\textbf{Remark.} Let $f(v)$ be the neighbour in $A$ of $v\in B$. In a graph where each $v\in B$ has one neighbour in $A$ and also a neighbour in $B$, choose $X$ at random, each vertex of $A$ with probability $\frac12$. Then each $v\in B$ is at distance two from $X$ with probability at least $\frac14$. So if the chromatic numbers in question are at most $k$ for all $X$, the fractional chromatic number of $G[B]$ is at most $4k$. This is why shift graphs, which have bounded fractional chromatic number, are natural here.
+
+\section*{Verification and provenance}
+\noindent The theorem, including the bound for the chromatic number of the shift graph, is completely verified in Lean 4 (version 4.37, with Mathlib): theorem \texttt{answer\_is\_no} in \texttt{DistanceTwo.lean}. For $n\le11$ the claim on $D$ was checked by computer for all sets $X$.  
+\noindent The accompanying source package preserves the supplied Lean project and its original reported check results. The project uses Lean 4.37.0 and Mathlib v4.37.0. This preparation of the preprint did not rerun the Lean project.
+
+\begin{thebibliography}{9}\small
+\bibitem{B} \emph{Open problems for the Barbados Graph Theory Workshop 2016}, \href{https://web.math.princeton.edu/~pds/barbados2016/openproblems.pdf}{web.math.princeton.edu/$\sim$pds/barbados2016/openproblems.pdf}.
+\bibitem{EH} P.~Erd\H os, A.~Hajnal, \emph{On chromatic number of infinite graphs}, in: Theory of Graphs (Proc. Colloq., Tihany, 1966), Academic Press, 1968, 83--98.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

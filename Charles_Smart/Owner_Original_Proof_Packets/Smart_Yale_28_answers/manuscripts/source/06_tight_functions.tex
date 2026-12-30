@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\title{Four questions on tight Lipschitz extensions}
+\author{}\date{Draft of 27 December 2026. Not for circulation.}
+\begin{document}\maketitle
+\begin{abstract}
+Sheffield and Smart introduced tight functions as optimal Lipschitz extensions with values in $\R^m$, and ended their paper with five questions. We give a simple sufficient condition for tightness that needs no regularity. With it we answer Question 5.2 (fans of non-smooth infinity harmonic functions, such as Aronsson's function), we answer Question 5.5 (examples where all sets $S_k$ have interior), and we answer Question 5.4 for maps with a principal direction: their images are the ruled surfaces. For Question 5.3 we describe the behaviour at an interface between a conformal phase and a principal phase. Along the way we show that every infinity harmonic function in the plane is tight. Question 5.1, on existence and uniqueness, is not treated.
+\end{abstract}
+
+\section{A path criterion}
+Let $U\subset\R^n$ be bounded and open and let $u\in C(\overline U,\R^m)$ be Lipschitz. As in \cite{SS}, $Lu(x)=\inf_{r>0}\operatorname{Lip}(u,U\cap B_r(x))$. If $u=v$ on $\partial U$ and
+\[\sup\{Lu:Lv<Lu\}>\sup\{Lv:Lv>Lu\},\]
+then $v$ is \emph{tighter} than $u$. The function $u$ is \emph{tight} if there is no tighter $v$. The function $Lu$ is upper semicontinuous, and $Lu=|Du|$ (operator norm) if $u\in C^1$.
+
+\begin{lemma}\label{path}
+Suppose that for each $x\in U$ with $Lu(x)>0$ there is a curve $\gamma:[0,\ell]\to\overline U$, parametrised by arclength, with $\gamma(0),\gamma(\ell)\in\partial U$ and $\gamma((0,\ell))\subset U$, that passes through $x$ and satisfies
+\[Lu(\gamma(s))\ge Lu(x)\ \text{ for }0<s<\ell,\qquad |u(\gamma(\ell))-u(\gamma(0))|\ \ge\int_0^\ell Lu(\gamma(s))\,ds .\]
+Then $u$ is tight.
+\end{lemma}
+\begin{proof}
+Let $v$ be tighter than $u$, and let $M'=\sup\{Lv:Lv>Lu\}$ (with $M'=0$ if the set is empty). There is an $x\in U$ with $Lv(x)<Lu(x)$ and $Lu(x)>M'$. Take $\gamma$ for this $x$. At each point of $\gamma$ in $U$ we have $Lu\ge Lu(x)>M'$. So $Lv>Lu$ is impossible there, and $Lv\le Lu$ along $\gamma$. Since $Lv$ is upper semicontinuous, there is a number $c<Lu(x)$ with $Lv<c$ near $x$, so $Lv<Lu$ on a piece of $\gamma$ of positive length. The function $v\circ\gamma$ is Lipschitz and $|(v\circ\gamma)'|\le Lv(\gamma)$ almost everywhere. Therefore
+\[|v(\gamma(\ell))-v(\gamma(0))|\le\int_0^\ell Lv(\gamma)\,ds<\int_0^\ell Lu(\gamma)\,ds\le|u(\gamma(\ell))-u(\gamma(0))| .\]
+This contradicts $u=v$ on $\partial U$.
+\end{proof}
+
+\section{Fans of non-smooth functions (Question 5.2)}
+Sheffield and Smart proved that smooth fans $u=fb+c$ are tight. Here $f$ is infinity harmonic, $b$ (a unit vector field) and $c$ are constant on the flow curves of $f$, and $Df$ is a principal direction. They asked what happens if one fans out a non-smooth function like Aronsson's
+\[A(x,y)=|x|^{4/3}-|y|^{4/3}.\]
+
+\begin{lemma}\label{flow}
+Let $f$ be infinity harmonic and $C^1$ in a bounded open set $U\subset\R^n$, and Lipschitz on $\overline U$. (By Savin's theorem \cite{Sa}, $f\in C^1(U)$ is automatic if $n=2$.) Let $Df(x)\ne0$. Then there is a curve $\gamma$ in $\overline U$ from $\partial U$ to $\partial U$ through $x$, parametrised by arclength, with $\gamma'=Df/|Df|$ in $U$, such that $|Df(\gamma)|$ does not decrease when one moves away from $x$ in either direction.
+\end{lemma}
+\begin{proof}
+For small $\delta$ let $x_0=x$ and let $x_{j+1}$ be a maximum point of $f$ in the closed ball $\overline B_\delta(x_j)$; it lies on the sphere. By the increasing slope estimate of Crandall, Evans and Gariepy \cite{CEG}, $|Df(x_j)|\le\frac{f(x_{j+1})-f(x_j)}\delta\le|Df(x_{j+1})|$. On a compact subset of $U$ the gradient is uniformly continuous, and here $|Df(x_j)|\ge|Df(x)|>0$. So $x_{j+1}-x_j=\delta\,(Df(x_j)/|Df(x_j)|+o(1))$ uniformly as $\delta\to0$. A subsequence of the polygons converges to a $C^1$ curve with $\gamma'=Df/|Df|$, and $|Df(\gamma)|$ is nondecreasing. Along $\gamma$ the function $f$ grows at least at the rate $|Df(x)|$. Since $f$ is bounded, the curve has finite length and can be continued until it reaches $\partial U$. The same construction for $-f$ gives the other half.
+\end{proof}
+A curve as in Lemma \ref{flow} is called a \emph{flow curve} through $x$.
+
+\begin{theorem}\label{fan}
+Let $f$ be as in Lemma \ref{flow}.
+\begin{enumerate}
+\item[(a)] $f$ is tight. In particular every Lipschitz infinity harmonic function in a bounded planar domain is tight.
+\item[(b)] Let $u=fb+c$ be Lipschitz on $\overline U$ with $Lu=|Df|$ in $U$, where $|b|=1$, and suppose that through each $x$ with $Df(x)\neq0$ there is a flow curve on which $b$ and $c$ are constant. Then $u$ is tight.
+\item[(c)] Let $V\subset\R^n\times\R^k$ be bounded and open, with $k\geq1$ and projection to $\R^n$ contained in $U$. Then $u(x,w)=(f(x),w)$ is tight on $V$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is (b) with $b=1$, $c=0$. For (b), take the flow curve. We have $|u(\gamma(\ell))-u(\gamma(0))|=f(\gamma(\ell))-f(\gamma(0))=\int_0^\ell|Df(\gamma)|ds=\int_0^\ell Lu(\gamma)ds$, so Lemma \ref{path} applies. For (c), note that $Lu(x,w)=\max\{|Df(x)|,1\}$. Let $(x,w)\in V$. If $|Df(x)|\le1$, take the component containing $(x,w)$ of the intersection of $V$ with a line parallel to $\R^k$. On it $Lu=1$, and $u$ is an isometry. If $|Df(x)|>1$, take $s\mapsto(\gamma(s),w)$ with $\gamma$ from Lemma \ref{flow}, up to the first exit from $V$ in each direction. On it $Lu=|Df|$ does not decrease away from $(x,w)$, and $|u(\text{end})-u(\text{start})|=\int|Df|$. Lemma \ref{path} applies in both cases.
+\end{proof}
+
+So the fan $(x,y,w)\mapsto(A(x,y),w)$ of Aronsson's function is tight on each bounded domain of $\R^3$, although it is not $C^2$. Inside the plane the situation is different.
+
+\begin{proposition}\label{aron}
+Let $U\subset\R^2$ be open, and let $u=Ab+c$ in $U$, where $b$ and $c$ are continuous and constant on each flow curve of $A$ in $U$. If $I\subset U$ is an open interval on a coordinate axis that does not contain the origin, then $b$ and $c$ are constant in a neighbourhood of $I$. So near $I$ the image of $u$ lies on a line.
+\end{proposition}
+\begin{proof}
+Let $I$ lie on the positive $x$-axis. The other cases are the same, with $A$ replaced by $-A$ for the $y$-axis. For $y>0$ the solutions of $x'=\frac43x^{1/3}$, $y'=-\frac43y^{1/3}$ satisfy $x^{2/3}=x_0^{2/3}+\frac89t$ and $y^{2/3}=y_0^{2/3}-\frac89t$. They reach the axis at the time $t=\frac98y_0^{2/3}$ and then move along it. So each flow curve that starts close enough to $I$ joins $I$ inside $U$. The interval $I$ is itself part of a flow curve, so $b$ and $c$ are constant on $I$, and hence on all flow curves that join it.
+\end{proof}
+In short: a planar fan of $A$ is one-dimensional near the axes, where $A$ is not $C^2$. Off the axes $A$ is smooth and the theorem of \cite{SS} applies. With extra variables the fan of $A$ is tight.
+
+\section{The interface between two phases (Question 5.3)}
+For $n=m=2$, smooth tight functions have a conformal phase and a principal phase. In the principal phase there is a unit vector field $a$ spanning the principal eigenspace of $Du^tDu$, and by \cite[Theorem 1.5]{SS}
+\begin{equation}\label{el}(u_a)_a=D^2u(a,a)+Du(a_a)=0,\qquad v_a:=Dv\,a .\end{equation}
+The flow curves of $a$ are mapped to straight lines with constant speed $|Du|$. The question is what can be said about $u\in C^2$ along a smooth interface. We identify $\R^2$ with $\C$.
+
+\begin{theorem}\label{inter}
+Let $u\in C^2(U,\C)$, $U\subset\C$ open. Let $\Gamma\subset U$ be a smooth curve that separates $U$ into $U_1$ and $U_2$, such that $u$ is analytic in $U_1$ and, in $U_2$, has a principal direction field $a\in C^1$ with \eqref{el}. Let $z_0\in\Gamma$ with $u'(z_0)\ne0$ and $u''(z_0)\neq0$, where the derivatives are taken from $U_1$. Then, as $z\to z_0$ in $U_2$,
+\[a(z)\to\pm a_0,\qquad a_a(z)\to\nabla\log|u'|(z_0),\]
+where $a_0$ is the unit tangent at $z_0$ of the level curve $\{|u'|=|u'(z_0)|\}$. So the principal flow curves near $z_0$ are almost tangent to the level curves of $|Du|$ of the conformal side, they bend towards larger $|Du|$, and their curvature tends to $|u''/u'|(z_0)$.
+\end{theorem}
+\begin{proof}
+Since $|a|=1$, $a_a=\kappa\, ia$ for a real function $\kappa$. The vectors $Du\,a$ and $Du(ia)$ are orthogonal, because $a$ is an eigenvector of $Du^tDu$. So \eqref{el} gives $D^2u(a,a)\cdot Du\,a=0$ in $U_2$. Let $a_*$ be a limit point of $a(z)$ as $z\to z_0$. By continuity of $Du$ and $D^2u$ in $U$, $Du(z_0)h=u'(z_0)h$ and $D^2u(z_0)(h,h)=u''(z_0)h^2$. Hence
+\[0=\operatorname{Re}\bigl(u''a_*^2\,\overline{u'a_*}\bigr)=|u'|^2\operatorname{Re}\bigl(g'a_*\bigr),\qquad g=\log u',\quad g'=u''/u' .\]
+As a complex number, $\nabla\log|u'|=\overline{g'}$, so $\operatorname{Re}(g'a_*)=\nabla\log|u'|\cdot a_*=0$. This leaves only $a_*=\pm a_0$. By \eqref{el}, $a_a=-(Du)^{-1}D^2u(a,a)\to-g'a_0^2$. Now $g'a_0=i\tau$ with $\tau$ real, so $\overline{g'}=\overline{i\tau\,\overline{a_0}}=-i\tau a_0=-g'a_0^2$.
+\end{proof}
+\begin{corollary}
+In the situation of Theorem \ref{inter}, suppose that a flow curve of $a$ in $U_2$ ends at $z_0\in\Gamma$. Then its tangent line there is the tangent line of the level curve of $|Du|$ on the conformal side. So $|Du|$ is constant along both curves, and together they form a $C^1$ curve or a cusp. If an arc of $\Gamma$ is itself a level curve of $|u'|$, then the principal direction $a(z)$ tends to the tangent direction of $\Gamma$ on this arc.
+\end{corollary}
+\begin{example}\label{logex}
+Let $U=\{re^{i\theta}:\frac12<r<2,\ 0<\theta<1\}$ and $u(re^{i\theta})=\phi(r)+i\theta$ with $\phi\in C^\infty$, $\phi(r)=\log r$ for $r\le1$ and $0<\phi'(r)<1/r$ for $r>1$. Then $u$ is smooth, $u=\log z$ for $r\leq1$, and for $r>1$ the principal direction is $ie^{i\theta}$. The arcs $r=\text{const}$ satisfy the conditions of Lemma \ref{path} with $Lu=1/r$, so $u$ is tight. The interface $r=1$ is a level curve of $|u'|$, and the flow curves are circles of curvature $1/r=|u''/u'|$.
+\end{example}
+The conditions of Theorem \ref{inter} are necessary. Sufficient conditions are given in a separate draft of the same project, \emph{Tight maps at the interface between conformal and principal regions}.
+
+\section{Images and examples (Questions 5.4 and 5.5)}
+\begin{theorem}\label{ruled}
+\textup{(a)} Let $u\in C^3(U,\R^m)$, $U\subset\R^2$, be tight with a principal direction field $a\in C^2$. Then $u(U)$ is a union of straight segments, the images of the flow curves of $a$.
+
+\textup{(b)} Let $b,c\in C^2([0,T],\R^m)$ with $|b|=1$, let $\rho_0<\rho_1$ and
+\[S=\{c(t)+\rho\,b(t):0<t<T,\ \rho_0<\rho<\rho_1\} .\]
+There are a bounded open $U\subset\R^2$ and a tight $u:\overline U\to\R^m$ with a principal direction field such that $u(U)=S$.
+\end{theorem}
+\begin{proof}
+(a) is the geometric meaning of \eqref{el}, noted in \cite{SS}. (b) Let $h(t)=\int_0^tb\cdot c'$ and $\tilde c=c-hb$. Since $b\cdot b'=0$, we get $b\cdot\tilde c'=0$. For $K>0$ let
+\[U=\{(x,y):0<y<KT,\ \rho_0+h(y/K)<x<\rho_1+h(y/K)\},\qquad u(x,y)=\tilde c(y/K)+x\,b(y/K).\]
+Then $u(U)=S$. Moreover $u_x=b$ and $u_y=K^{-1}(\tilde c'+xb')$ are orthogonal, and $|u_y|<1$ if $K$ is large. So $Lu=1$ and the direction of the $x$-axis is principal. Each horizontal segment in $U$ goes from $\partial U$ to $\partial U$ and is mapped isometrically. By Lemma \ref{path}, $u$ is tight.
+\end{proof}
+So, in the principal phase, the surfaces in Question 5.4 are the ruled surfaces, in the sense of (b): bounded strips with a regular parametrization. We do not consider the global realization of unbounded or singular ruled surfaces. For the conformal phase see the separate draft \emph{Images of tight maps from the plane}.
+
+\medskip
+Question 5.5 asks for non-trivial tight functions such that each set $S_k$ has interior, where $S_k$ is the set of points at which the largest eigenvalue of $Du^tDu$ has multiplicity $k$. For $n=2$, Example \ref{logex} is a smooth one in which $|Du|$ is not constant: $S_2\supset\{r<1\}$ and $S_1=\{r>1\}$. For all $n$ there is the following family.
+\begin{proposition}
+Let $\phi_2,\dots,\phi_n\in C^\infty(\R)$ with $|\phi_i'|\le1$, such that $\{|\phi_i'|=1\}$ and $\{|\phi_i'|<1\}$ both have interior points in $(0,1)$. Then $u(x)=(x_1,\phi_2(x_2),\dots,\phi_n(x_n))$ is tight on $(0,1)^n$, and each of $S_1,\dots,S_n$ has nonempty interior.
+\end{proposition}
+\begin{proof}
+$Du^tDu$ is diagonal with entries $1,\phi_i'(x_i)^2$. So $Lu=1$, and the multiplicity of the eigenvalue $1$ at $x$ is $1+\#\{i:|\phi_i'(x_i)|=1\}$. Segments parallel to the $x_1$-axis satisfy the conditions of Lemma \ref{path}.
+\end{proof}
+If the largest eigenvalue should not be constant for $n\geq3$, one can use Theorem \ref{fan}(c): the function $(A(x,y),w)$, $w\in\R^{k}$, has $S_1\supset\{|DA|>1\}$ and $S_k\supset\{|DA|<1\}$.
+
+\paragraph{Use of AI.} The results and proofs were found and written by an AI system (Claude, Anthropic) at the request of the author. They have not been refereed. For maps with $Lu\le1$ and straight segments, the criterion of Lemma~\ref{path} was checked in Lean~4, and so was a smooth example for Question 5.5 in every dimension: a tight map of the open unit cube for which all sets $S_1,\dots,S_n$ have interior. The rest was not checked in this way. The search for earlier answers was short.
+
+\begin{thebibliography}{9}
+\bibitem{CEG} M.~G. Crandall, L.~C. Evans, R.~F. Gariepy, \emph{Optimal Lipschitz extensions and the infinity Laplacian}, Calc. Var. Partial Differential Equations 13 (2001), 123--139.
+\bibitem{Sa} O. Savin, \emph{$C^1$ regularity for infinity harmonic functions in two dimensions}, Arch. Ration. Mech. Anal. 176 (2005), 351--361.
+\bibitem{SS} S. Sheffield, C.~K. Smart, \emph{Vector-valued optimal Lipschitz extensions}, Comm. Pure Appl. Math. 65 (2012), 128--154. arXiv:1006.1741.
+\end{thebibliography}
+\end{document}

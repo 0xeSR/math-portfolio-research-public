@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,95,99}
+\definecolor{ink}{RGB}{23,43,67}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}
+\raggedbottom
+\makeatletter
+\def\ps@custom{\def\@oddhead{\rightmark\hfill}\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{custom}
+\newcommand{\opening}[2]{\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH DRAFT\hfill 15 DECEMBER 2026}\par
+\vspace{4pt}\hrule height .6pt\vspace{14pt}
+{\noindent\color{ink}\LARGE\bfseries #1\par}
+\vspace{9pt}
+{\noindent\large #2\par}\vspace{12pt}}
+
+\hypersetup{pdftitle={Thermal spin memories without thermal initialization of the code}}
+\markright{\small\sffamily\color{sea} THERMAL SPIN MEMORIES \quad / \quad RESOLUTION AND LIFETIME}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\low}{F}
+\newcommand{\dif}{\mathrm d}
+\begin{document}
+\opening{Thermal spin memories without thermal initialization of the code}{A bath-size-independent storage bound and a separation between smooth and fully resolved thermal dynamics}
+
+\noindent\textbf{Main question.}
+Can the ordinary code encoder be used with a thermal environment while retaining the full logical register? We give two sufficient conditions, motivated by Sections 76--82 of S. S. Rangineeni's \emph{Universal Compatibility and Information Loss}, revision v15 [1]. In both cases the input is a bare codeword with the usual fixed compiler auxiliaries, potentially entangled with any reference. The proofs use an energy estimate in an intermediate band of correctable errors.
+
+\begin{enumerate}
+\item \textbf{A static bath of arbitrary finite size.} A local spin bath starts in a cold Gibbs state. Only its energy \emph{decrease} needs a tail bound. The dimension cost can be charged entirely to the memory. This removes the bath-volume ceiling of [1, Theorem 80.4] under a revised temperature condition.
+\item \textbf{Smooth thermal dynamics.} For the explicit generator of [1, Section 82] we remove the restricted Gibbs syndrome preparation of its Theorem 82.4. The entire source code can be retained at a sufficiently low fixed temperature. A general version allows time-dependent Gibbs-preserving generators with controlled spectral filters.
+\item \textbf{A limitation.} On an arbitrarily small local perturbation of the same device, fully frequency-resolved Davies noise can reduce the entanglement fidelity of \emph{every} $K$-dimensional memory to at most $1/K+\exp(-cNT)$ in generator time. This is a statement about the exact secular model. Its physical validity at exponentially fine frequency resolution is a separate issue.
+\end{enumerate}
+
+\noindent For the first two models the recovered half diamond error is bounded by $C(1+T)e^{-cn}$ with $c>0$. This implies exponentially long storage at exponentially small error. The application to unit-strength Heisenberg graphs is conditional on the source-code and compilation estimates of [1]. No spatial embedding, practical operating temperature or laboratory lifetime is inferred.
+
+\vfill
+\noindent{\small\color{sea}Research draft prepared with AI assistance for Sai Suhas Rangineeni. Analytic results for independent verification.}
+\newpage
+\section{The memory assumptions}
+Work in fixed decoded coordinates on $N\le C_N n$ spins, $n$ of them data. For a distance-$d$ stabilizer code let $P_j$ project onto the span of all errors of weight at most $j$ applied to the code, tensored with the entire auxiliary space. Write $\pi_j=P_j-P_{j-1}$, $P_{-1}=0$, $\Delta=\sum j\pi_j$. The raw encoder uses a fixed ancillary state. Fix $q=O(1)$ at least one and $u<t$ with $t-u=\Omega(n)$ and $2t+q<d$.
+
+\smallskip
+\noindent\textbf{Correctability.} On $P_t$ identify the system with the logical factor times a syndrome space. The smaller $P_j$ preserve this factorization. Every sum of terms with data support at most $q$ compresses to $I_{\rm log}\otimes A$ and has bandwidth $q$ in the shells. Indeed products $E^\dagger O F$ with both errors of weight at most $t$ have scalar code compression by distance. Taking the Gram quotient of error labels gives the identification simultaneously for every smaller span. Multiplication by $O$ increases error weight by at most $q$, and likewise for its adjoint. This is [1, Lemma 77.1]. Fix a recovery decoding this entire subsystem.
+
+\smallskip
+\noindent\textbf{Energy.} After a scalar shift assume the memory Hamiltonian $H$ has data locality $q$, bounded support and bounded incident norm sums, with
+\[
+ \norm H\le hn,\qquad P_t H P_t\ \succeq\ P_t(a\Delta-bn)P_t,\qquad
+ \lambda_n=a(u+1)/n-b\ge\lambda>b .
+\]
+Enlarge $h$ to exceed $\lambda$. For some $b<f<\lambda$ require uniformly on raw encoded states $\rho$ that
+\[
+             \Tr(\rho\,\id_{(fn,\infty)}(H))\le e^{-c_0 n}.                 \tag{1}
+\]
+Here and below the density matrix can be the physical marginal of an entangled input.
+
+\smallskip
+\noindent\textbf{How to instantiate these premises.}
+Equations (M3)--(M4) of [1] supply $a=s\sigma$, $b=s\xi$ before static errors. A weak static perturbation of norm $\eta n$ can be included in $H$ by increasing $b$ by $\eta$. Keep fixed bounded support, occurrence and strength for this application. The raw mean is then at most $bn$. The centered even moment estimate of [1, Theorem 79.2] gives $(Cpn)^{p/2}$ for sufficiently small even $p=\Theta(n)$, using the bounded-degree dependency graph including the fixed auxiliary blocks. Dividing by $[(f-b)n]^p$ proves (1). Choose the compiler error and perturbation small relative to $a(u+1)/n$. All constants are fixed before $n$ grows.
+\newpage
+\section{A power bound inside the correctable region}
+Let $r=\lfloor(t+u)/2\rfloor$, $C=P_t-P_u$ and $R_j$ the sum of shell projectors of indices within $(j+1)q$ of $r$. Choose $m=\Theta(n)$ so $R_m\le C$. Denote by $F_e=\id_{(-\infty,en]}(H)$ a spectral projector of the \emph{full} memory.
+
+\begin{lemma}[Interior bound]\label{bar}
+For $e<\lambda$,
+\[
+                 \norm{R_0F_e}\le\left(\frac{h-\lambda}{h-e}\right)^m .
+                                                                    \tag{2}
+\]
+No lower bound on $H$ outside $P_t$ is needed beyond the norm bound.
+\end{lemma}
+\begin{proof}
+Put $K=hI-H/n\succeq0$. Then $0\preceq CKC\preceq(h-\lambda)C$. Since $R_jK=R_jKR_{j+1}$ for $j<m$ and each of these projectors lies in $C$, successively inserting them gives $R_0K^m=R_0(CKC)^m$. The inverse $L$ of $K$ on $F_e$, extended by zero, satisfies $\norm L\le1/(h-e)$ and $K^mF_eL^m=F_e$. Take norms.
+\end{proof}
+
+\noindent The middle cut is useful because confinement is available on both sides of it. A low-energy state far outside the code need not be excluded by (2). Any evolution escaping through this cut by local interactions must encounter its boundary.
+
+\begin{lemma}[Test at the cut]\label{cut}
+Let $O$ be a Hermitian contraction on logical system and reference. Extend $X=P_r(O\otimes I_{\rm syn})P_r$ by zero. For a data-$q$-local sum $A$ with no reference action,
+\[
+      [X,A]=R_0[X,A]R_0,\qquad
+      \norm{[X,A]F_e}\le2\norm A\,\norm{R_0 F_e}.
+\]
+The same support statement holds for the two off-diagonal blocks of $A$ at $P_r$, even for coefficients acting on a bath.
+\end{lemma}
+\begin{proof}
+The inside compression of $A$ acts trivially on the logical factor. Its outside compression has zero product with $X$ in either order. Every crossing has endpoints within $q$ of $r$ and $X$ preserves the shell labels.
+\end{proof}
+
+If the probability above $en$ is at most $p$ in a state $\rho$, then
+$\norm{R_0\rho^{1/2}}_2\le\norm{R_0F_e}+\sqrt p$ by splitting at $F_e$. This estimate has no reference-dimension factor.
+\newpage
+\section{A static thermal environment of unbounded size}
+Let $B$ be any finite spin Hamiltonian with fixed support bound and uniformly bounded incident sums of interaction norms. Start it independently in $e^{-\beta B}/Z_B$. The total generator is $G=H_0+V$, $H_0=H+B$ with identities implicit. The Hermitian interaction has fixed total support per term, data locality at most $q$, $\norm V\le vn$ and a sum of term norms at most $\kappa n$ after scalar removal. Bath-only bulk terms belong in $B$. The bath volume can depend arbitrarily on $n$.
+
+\begin{theorem}[Uniform thermal bound]\label{bath}
+Suppose there are constants $L>0$ and $e$ with
+\[
+       f+L+2v<e<\lambda,\qquad \beta L>C_N\log 2 .                 \tag{3}
+\]
+Let $G_c=P_rGP_r+(I-P_r)G(I-P_r)$. On raw inputs including the initial Gibbs bath, the channels of $G$ and $G_c$, keeping the entire output, differ in half diamond norm by at most $C'|T|e^{-c n}$. Thus ordinary recovery achieves this error uniformly in bath size, with no intermediate intervention.
+\end{theorem}
+\begin{proof}
+Label an eigenbasis of $B$ by $i$ with energies $E_i$. Let $P_{ij}$ be the transition probability from bath vector $i$ to $j$ under $U=e^{-\ii TG}$, with the same memory marginal at input. For fixed $j$, summing over $i$ replaces the bath input by identity. Since the memory density is bounded by identity, unitarity gives $\sum_iP_{ij}\le 2^N$. Hence
+\[
+ \Pr(E_{\rm in}-E_{\rm out}\ge Ln)
+ \le Z_B^{-1}\sum_j e^{-\beta(E_j+Ln)}\sum_i P_{ij}
+ \le \exp(N\log 2-\beta Ln).                                     \tag{4}
+\]
+These energy labels only compute probabilities. The initial Gibbs mixture and the final memory energy marginal are unchanged by the bookkeeping.
+
+For completeness the bare energy has the following uniform transfer estimate. For small fixed $s>0$,
+\[
+       \norm{e^{sH_0} U e^{-sH_0}}\le\exp\{n(2vs+C_1s^2)\}.       \tag{5}
+\]
+Indeed $\norm{\ad_{H_0}^j(V)}\le\kappa n\, c_*^j j!$ for $j\ge1$. If bare terms have support $\le k$ and incident norm sum $\le g$, and interaction terms support $\le k_V$, each successive commutator costs at most $2g(k_V+\ell(k-1))$ at step $\ell+1$. Take $c_*\ge\max(1,2g\max(k_V,k-1))$.
+\newpage
+\noindent
+For $s\le1/(2c_*)$ the norm of $e^{sH_0}Ve^{-sH_0}$ is at most $n(v+C_1s)$ with $C_1=2\kappa c_*$. Now $Y(s)=e^{sH_0}e^{-sG}$ obeys $Y'=-e^{sH_0}Ve^{-sH_0}Y$. Integration bounds both $Y$ and $Y^{-1}$ by $\exp(n(vs+C_1s^2/2))$. Since $U$ commutes with $G$, $YUY^{-1}=e^{sH_0}Ue^{-sH_0}$, proving (5).
+
+Conditionally on $i$ the initial component outside $H_0\le E_i+fn$ has norm at most $e^{-c_0n/2}$ in a purification. By (5) the transfer norm from below that threshold to $H_0\ge E_i+(e-L)n$ is at most
+\[
+              \exp[-n\{s(e-L-f-2v)-C_1s^2\}] .
+\]
+Choose $s$ small using (3). A final memory energy above $en$ entails this latter event or a bath decrease of at least $Ln$. Square the sum of the two amplitude bounds before adding (4). This gives $\Pr(H>en)\le C'e^{-c'n}$ uniformly for all times, for the actual evolution.
+
+Only $H+V$ crosses the cut, so $G-G_c$ has norm at most $2(h+v)n$ and both endpoints in $R_0$. Lemma~\ref{bar} therefore gives $\norm{(G-G_c)\psi_T}\le C'' n e^{-c''n}$ for every purification of the evolving input. Use
+\[
+ (e^{-\ii TG}-e^{-\ii TG_c})\psi_0
+  =-\ii\int_0^T e^{-\ii(T-s)G_c}(G-G_c)e^{-\ii sG}\psi_0\,ds .
+\]
+The bound on vector distance controls half trace distance after any partial trace, uniformly including a reference. Absorb the polynomial in the exponent. The cut evolution stays inside $P_r$ and acts trivially on the logical factor there.
+\end{proof}
+
+\noindent\textbf{Limits and resource accounting.}
+Only $\log\dim\mathcal H_{\rm memory}$ enters (4). A bath with extremely large total initial energy is allowed. The norm and support budgets at the interface remain essential. If finite-volume reduced memory channels converge for each fixed $n,T$, the same recovered bound passes to that limit by continuity in fixed dimension. This is a conditional limit statement. Replacing the environment repeatedly by fresh states can inject work and requires separate control.
+
+Theorem~\ref{bath} compares at a different cut and with a different temperature margin from [1, Theorem 80.4]. We retain the original efficient raw endpoints, conditional on the same compiler and source decoder.
+\newpage
+
+\section{Smooth thermal dynamics from the raw encoder}
+For a finite complex measure $\mu$ write
+\[
+ \Phi_\mu(A)=\int e^{\ii sH}A e^{-\ii sH}\,\dif\mu(s),\quad
+ M_\mu=\int(1+|s|)\,\dif|\mu|(s).
+\]
+Form operators by starting with bounded local contractions of data support at most $q$, applying such filters, adjoints, products and linear combinations. Require fixed expression depth. Bound the cost of an expression by assigning leaves cost one, multiplying costs under products, preserving them under adjoints, summing with absolute coefficients for linear combinations and multiplying by $\max(1,M_\mu)$ for filters. Integrals of sums are allowed with the corresponding total cost.
+
+\begin{theorem}[Filtered generators]\label{open}
+Let a piecewise continuous Lindblad generator at each time have Hamiltonian $H+B_t$ and jumps $L_{\ell,t}$, and annihilate $e^{-\beta H}$. Suppose $B_t$ and the jumps are expressions as above with cost of $B_t$ plus the sum or integral of squared jump costs at most $e^{o(n)}$ uniformly. If
+\[
+                         \beta(\lambda-f)>C_N\log2,               \tag{6}
+\]
+then raw encoding and fixed recovery on the \emph{whole} code have half diamond error at most $C(1+T)e^{-cn}$ for $T\ge0$. The constants can depend on expression depth and local bounds.
+\end{theorem}
+
+\begin{proof}
+Choose $f<e<\lambda$ with $\beta(e-f)>C_N\log 2$. First establish, uniformly for the tests $X$ of Lemma~\ref{cut}, that an expression $A$ of cost $w$ satisfies
+\[
+ \norm A\le w,\qquad
+ \norm{[X,A]F_e}\le w\,O(e^{-c n}),\qquad
+ \norm{(I-F_{e'})AF_e}\le w\,O(e^{-c n})                         \tag{7}
+\]
+for any fixed $e<e'<\lambda$. Constants may depend on these fixed cutoffs. For a leaf use Lemma~\ref{cut} and the nested-commutator calculation on page 4 for $H$ and a single local term, giving $\norm{e^{sH}Ae^{-sH}}\le2$ for fixed small $s>0$. Inserting the weights bounds the last expression by $2e^{-s(e'-e)n}$.
+
+Push adjoints to leaves, conjugating filter measures and reversing products. Sums are linear. For a product split the output of its right factor on $F_e$ at an intermediate cutoff. The high part is exponentially small. On the low part use the left factor's transfer bound. For the commutator expand $[X,AB]=[X,A]B+A[X,B]$ and make the same split. Fixed depth leaves a positive cutoff spacing throughout.
+\newpage
+\noindent
+Conjugation by $U_s=e^{\ii sH}$ preserves the transfer bound. By Duhamel and Lemma~\ref{cut},
+\[
+      \norm{[X,U_s]F_{e'}}\le |s|\norm{[X,H]F_{e'}}
+                \le 2hn|s|\,\norm{R_0F_{e'}} .
+\]
+Expand $[X,U_s A U_s^\dagger]$. In the term $[X,U_s]A U_s^\dagger F_e$, split after $A$ at $F_{e'}$ and use $\norm{[X,U_s]}\le2$ on the high part. The other two terms use (7) for $A$ and the displayed unitary bound. Integrating costs at most the first absolute moment plus mass, times a polynomial absorbed by the exponential. This proves (7).
+
+For the state argument, clip the raw joint state $\rho$ to $\widetilde\rho=F_f\rho F_f$, leaving the reference untouched. By (1) the trace norm cost is at most $2e^{-c_0n/2}$ by purification. This clipping is only in the proof. Its physical marginal satisfies
+\[
+      \widetilde\rho_S\preceq F_f\preceq e^{\beta fn}e^{-\beta H}.
+\]
+Positivity and Gibbs stationarity preserve the last domination for every time. Consequently $\Tr[(I-F_e)\widetilde\rho_S(T)]\le 2^N e^{-\beta(e-f)n}$, exponentially small. No factor for the logical or reference dimension is required.
+
+Write $\sigma$ for the clipped joint state at any time. Equations (7) and the last tail bound imply $\norm{[X,A]\sigma^{1/2}}_2\le w\,O(e^{-c n})$ by splitting at $F_e$. For a jump $L$ the Heisenberg dissipator on $X$ is
+\[
+                       (L^\dagger[X,L]+[L^\dagger,X]L)/2 .
+\]
+Cauchy--Schwarz bounds its expectation in absolute value by $\norm L\norm{[X,L]\sigma^{1/2}}_2$. Use the analogous single commutator for $B_t$ and Lemma~\ref{cut} for $H$. Summing and integrating gives change at most $CTe^{-cn}$. Undo the clipping at the two endpoints by contractivity.
+
+With $O=I$ this bounds final mass outside $P_r$ by $\delta=C(1+T)e^{-cn}$. For general $O$ it bounds the recovered expectation on the $P_r$ block. Discarding other blocks costs at most $2\sqrt\delta$ in trace norm by purification, even for a recovery with cross terms. Taking the supremum over tests and inputs proves the theorem after decreasing $c$.
+\end{proof}
+
+\noindent This argument also applies to any prefix family of channels preserving the same Gibbs weight and admitting the displayed generator estimates. A Gibbs-preserving endpoint alone gives no such control over intermediate states.
+\newpage
+\section{Two direct applications}
+\subsection*{The specified smooth KMS model}
+Use the jumps of [1, (82.10)--(82.13)]. For $O(n)$ local Hermitian contractions $A_a$, shifts $u\in[-1,1]$ with probability measure $\dif u/2$, define
+\begin{align*}
+ L_{a,u}&=\int f_\beta(s-u)e^{\ii sH}A_a e^{-\ii sH}\,\dif s,\quad
+ f_\beta(s)=\frac{\sqrt2}{\beta\sqrt\pi}e^{-2s^2/\beta^2}e^{\ii s/\beta},\\
+ R&=\sum_a\int L_{a,u}^\dagger L_{a,u}\,\dif u/2,\qquad
+ B=\frac{\ii}{2}\tanh\left(\frac{\beta}{4}\ad_H\right)(R).
+\end{align*}
+At fixed $\beta>0$ the jump cost is bounded uniformly. With the positive-exponential Fourier convention $\widehat f_\beta(\omega)=e^{-(\beta\omega+1)^2/8}$, so $L\rho_\beta^{1/2}=\rho_\beta^{1/2}L^\dagger$ for $\rho_\beta\propto e^{-\beta H}$, including the shift. The dissipator on $\rho_\beta$ has entries $-(\sqrt{p_i}-\sqrt{p_j})^2R_{ij}/2$ in its energy basis, $p_i$ being its eigenvalues. The correction $-\ii[B,\rho_\beta]$ cancels these exactly.
+
+Multiply the multiplier defining $B$ by $\chi(\omega/(2hn+1))$ where $\chi$ is smooth compactly supported and one on $[-1,1]$. This changes no physical frequency. The multiplier and its first three derivatives have $L^1$ norms $O(n+1)$ at fixed $\beta$. Bound its inverse transform directly for $|s|\le1$ and by three integrations by parts otherwise. This gives filter cost $O(n+1)$, as in [1, Section 82.4]. Theorem~\ref{open} now applies without preparing any thermal syndrome, including for physical single-spin Pauli couplings in the compiler frame. It also allows subexponentially growing filter moments subject to the stated total cost and stationarity.
+
+\subsection*{Fresh energy-conserving contacts}
+Prepare successive independent ancillary systems in Gibbs states at the same $\beta$. Within each contact let the interaction commute with the sum of bare memory and ancilla Hamiltonians at every time. Then the entire joint Gibbs weight is preserved and the memory marginal obeys the same domination throughout, by tensoring at entry and tracing at exit. For data-$q$-local interface terms, Lemma~\ref{cut} directly bounds the derivative of the tested observable. If their total instantaneous norm is at most polynomial in $n$, the same recovered bound follows for any finite sequence, with $T$ the total duration. No entropy cost per contact accumulates. Exact energy conservation is restrictive and may preclude useful local contacts for generic interacting spectra.
+\newpage
+\section{What exact frequency resolution can destroy}
+The next statement is independent of the compiler. Assume a simple spectrum $E_i$ of $H$ on $N$ spins and set
+\[
+ r_*=\max_{\omega\ne0}\#\{(j,i):E_j-E_i=\omega\}.
+\]
+Use fully resolved Davies jumps for each single-site Pauli $P$ separately,
+\[
+ L_{P,\omega}=\sqrt{\gamma_P(\omega)}
+ \sum_{E_j-E_i=\omega}\ket j\bra j P\ket i\bra i .
+\]
+Suppose $\norm{[H,P]}\le J$ uniformly. Take $W>\sqrt3J$ positive and rates bounded below by $\gamma_*>0$ for $0<|\omega|\le W$. These assumptions allow detailed balance at any fixed finite temperature, for example $\gamma_P(\omega)=\min(1,e^{-\beta\omega})$. Zero-frequency terms may be included.
+
+\begin{theorem}[Loss of entanglement under full resolution]\label{neg}
+After any encoding of a $K$-dimensional system into these spins, storage without active correction, and any final recovery from the spins, the entanglement fidelity for the maximally mixed input obeys
+\[
+       F_e(T)\le a+(1-a)e^{-\gamma_* NT},
+       \qquad a=\min(1,r_*/K).
+\]
+No noiseless side memory is allowed.
+\end{theorem}
+\begin{proof}
+For energy vector $i$ at each site,
+$\sum_{P=X,Y,Z}\sum_{j\ne i}|\bra jP\ket i|^2
+=3-\sum_P|\bra iP\ket i|^2\ge2$
+by the one-spin Bloch ball. For a fixed Pauli the second moment of the frequency weights is $\norm{[H,P]\ket i}^2\le J^2$. Thus more than one unit per site remains at $0<|\omega|\le W$. Since each $L_{P,\omega}^\dagger L_{P,\omega}$ is diagonal by simplicity, their sum over nonzero frequencies is at least $\gamma_* N I$.
+
+Separate out the gain maps of all nonzero jumps in the Lindblad equation. Evolution with those gains removed is completely positive and trace decreasing, as follows by the usual no-jump expansion retaining zero-frequency gains. Its trace derivative is at most $-\gamma_* N$ times its trace. Thus paths without a nonzero jump have mass at most $e^{-\gamma_* NT}$. Each other path contains a Kraus operator of rank at most $r_*$. Even after encoding and recovery every resulting pure branch has Schmidt rank at most $r_*$ across the reference cut. Its normalized squared overlap with a maximally entangled state is at most $r_*/K$ by Cauchy--Schwarz on Schmidt coefficients. Sum the two bounds.
+\end{proof}
+This can rule out quantum storage even with very slow classical mixing. One resolved transition can already destroy entanglement.
+\newpage
+\section{Comparing two models on the same perturbed spins}
+Nondegenerate ordered gaps are generic for local spin chains [2]. Here is a self-contained argument that makes explicit the allowed perturbation directions. Include arbitrary one-site terms and two-site terms on a path visiting the $N$ spins, allowing extra edges of degree at most two over the original graph. For each finite $N$ there are arbitrarily small perturbations along these directions for which $r_*=1$.
+
+\begin{proof}
+First build a path Hamiltonian with simple spectrum, distinct ordered nonzero gaps and distinct expectations of the last $Z$ in all eigenstates. A single $Z$ suffices initially. Append $h Z_{\rm new}$, choosing $h>0$ to avoid finitely many energy collisions and coincidences between gap classes with different coefficients of $h$. Add
+\[
+                \epsilon (2I+Z_{\rm last})\otimes(Z_{\rm new}+X_{\rm new}).
+\]
+For product eigenlabel $(i,s)$, $s=\pm1$, the first energy derivative at zero is $s a_i$ with $a_i=2+\bra iZ_{\rm last}\ket i$ positive and distinct. A repeated nonzero gap is either an old ordered gap duplicated at opposite signs or a pure new-spin flip at different old labels. The former has derivatives $\pm(a_i-a_j)$, the latter $\pm 2a_i$ at fixed orientation. Both split. The derivative of the new $X$ expectation is $s a_i/h$ by first-order perturbation, since only the opposite sign with the same old label contributes. All are distinct. For small positive $\epsilon$ rotate that last axis to $Z$ and proceed.
+
+The product of squared energy differences and squared differences between all distinct ordered off-diagonal gap labels is symmetric in the eigenvalues, hence polynomial in matrix entries. It is homogeneous and nonzero on the constructed path Hamiltonian. Along its direction from any fixed background the leading coefficient is therefore nonzero. Only finitely many amplitudes are excluded. Choose the amplitude as small as necessary, including an $N$-dependent bound on each local coefficient.
+\end{proof}
+
+\noindent\textbf{Separation.}
+Choose such a weak static perturbation within the margin on page 2. Theorem~\ref{open} applies to the perturbed memory under the smooth generator formed from that perturbed Hamiltonian. For the very same spins and temperature, Theorem~\ref{neg} applies to the exact resolved generator with the displayed rates. In the latter, even a single logical qubit has $F_e\le(1+e^{-\gamma_*NT})/2$. The perturbation may break spin symmetry. The negative statement does not assert simple spectrum for the unperturbed isotropic graph. Nor does a generator time of order $1/N$ establish a laboratory time of that order when the weak-coupling limit itself depends on size.
+\newpage
+\section*{Checks, context and open engineering questions}
+\noindent\textbf{Proof dependencies.}
+The interior bound, thermal energy decrease estimate and resolved-generator obstruction can be read independently of the graph construction. The positive memory results use correctability, energy confinement on $P_t$, and the raw tail (1). They do not require global confinement, a nonzero thermodynamic gap, or preparation of the memory Gibbs state. The bath in Theorem~\ref{bath} must itself start thermal. The positive results leave open the constants, layout and cooling burden of any useful device.
+
+\medskip
+\noindent\textbf{Formal checks.}
+The accompanying Lean 4 file proves the normed-ring path and power inequalities underlying (2), given the step, inverse and norm premises. It checks the weighted finite sum in (4) given the column bound and a scalar Gibbs-population inequality. The quantum domination argument uses positive operator order and spectral projectors. It does not replace coherent evolution by a classical transition matrix. The Hamiltonian hypotheses, compiler, semigroup estimates and resolved-generator argument have not been formalized end to end.
+
+\medskip
+\noindent\textbf{A measurable distinction.}
+A finite system could compare tunable spectral selectivity at fixed local couplings and temperature, using a reference entangled with the encoded register and measuring recovered entanglement. Frequency resolution alone does not specify a channel. Rates, coherent corrections and finite bandwidth must be characterized together. Theorems~\ref{open} and~\ref{neg} leave a wide intermediate regime, particularly when the required filter times grow exponentially. The analysis provides no sharp crossover or finite-size performance estimate.
+
+\subsection*{Sources}
+\begin{enumerate}
+\item S. S. Rangineeni, \emph{Universal Compatibility and Information Loss}, revised research edition v15 (15 December 2026), supplied manuscript, Sections 76--83. The present application takes its same-family Tanner estimate, compiler and raw moment theorem as inputs. Its Section 83 already cautions about exact frequency resolution.
+\item Y. Huang, \emph{Extensive entropy from unitary evolution}, \arx{2104.02053}. Generic nondegenerate gaps in local Hamiltonians.
+\item J. Liu et al., \emph{Robust Quantum Memory in Thermal Equilibrium}, \arx{2611.36879}. Related work on local dynamics in thermal equilibrium, including perturbed four-dimensional toric codes. Here the initial encoded state is specified separately.
+\end{enumerate}
+\noindent These comparisons identify nearby results for review. They do not establish research priority. The switched exchange module in the companion paper addresses active gates in a different model. No composition of those gates with this passive memory has been established.
+\end{document}

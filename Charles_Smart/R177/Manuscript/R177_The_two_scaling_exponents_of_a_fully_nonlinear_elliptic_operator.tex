@@ -1,0 +1,143 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\tr}{\operatorname{tr}}\newcommand{\F}{\widetilde F}
+\newcommand{\al}{\alpha^*(F)}\newcommand{\alt}{\alpha^*(\widetilde F)}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={The two scaling exponents of a fully nonlinear elliptic operator}}
+\title{The two scaling exponents of a fully nonlinear elliptic operator}
+\author{Sai Suhas Rangineeni}\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Armstrong, Sirakov and Smart attached to each uniformly elliptic, positively homogeneous operator $F$ on $\R^n$, $n\ge2$, a scaling exponent $\al>-1$. It is the rate of growth or decay of the fundamental solution. They asked whether the exponents of $F$ and of its dual $\F(M)=-F(-M)$ can both be negative. We show that they cannot. With $k=(n-2)\lambda/\Lambda$ we prove $\al>k-1$ and
+\[(1+\al-k)(1+\alt-k)\ \ge\ 1 .\]
+So $\max\{\al,\alt\}\ge k$, which was known when both fundamental solutions are radial. The proof uses the logarithm of a two-vector Gram determinant, a common elliptic matrix for two lower jets, and a correlated positive semidefinite test matrix. The finite algebraic and projected-jet deduction is checked in Lean~4 over a complete ordered field with explicit analytic interfaces.
+\end{abstract}
+
+\section{Introduction}
+Let $S^n$ be the space of real symmetric $n\times n$ matrices and $n\ge2$. We consider $F:S^n\to\R$ such that, for some $0<\lambda\le\Lambda$,
+\begin{itemize}
+\item[(H1)] $\lambda\tr N\le F(M-N)-F(M)\le\Lambda\tr N$ for all $M,N\in S^n$ with $N\ge0$;
+\item[(H2)] $F(tM)=tF(M)$ for all $t\ge0$ and $M\in S^n$.
+\end{itemize}
+The model is $F(M)=-\tr M$. Solutions are viscosity solutions. Armstrong, Sirakov and Smart \cite[Theorem 3]{ASS} proved that there is a non-constant solution $\Phi$ of $F(D^2\Phi)=0$ in $\R^n\setminus\{0\}$ that is bounded below in $B_1$ and bounded above in $\R^n\setminus B_1$, that $\Phi$ is unique up to $\Phi\mapsto a\Phi+b$ with $a>0$, and that it can be normalised so that for all $t>0$
+\begin{equation}\label{hom}
+\Phi(x)=\Phi(tx)+\log t\qquad\text{or}\qquad \Phi(x)=t^{\alpha^*}\Phi(tx),\quad \alpha^*\Phi>0 ,
+\end{equation}
+with a number $\alpha^*=\al\in(-1,\infty)\setminus\{0\}$ in the second case. In the first case put $\al=0$. The dual operator $\F(M)=-F(-M)$ satisfies (H1) and (H2) with the same constants. If $\widetilde\Phi$ is its fundamental solution, then $-\widetilde\Phi$ is the second type of solution of $F(D^2u)=0$ with an isolated singularity.
+
+For the Laplacian both exponents are $n-2$. A concave operator can have $\al<0$. Armstrong, Sirakov and Smart ask in \cite[Section 4, following (4.2)]{ASS} whether both scaling exponents can be negative. The question was also explicitly noted in Lian and Zhang (2024) \cite[p.~4]{LZ}. Armstrong, Sirakov and Smart show that there is none when both fundamental solutions are radial, since then $\max\{\al,\alt\}\ge\frac\lambda\Lambda(n-2)$ \cite[Proposition 4.3]{ASS}.
+
+\begin{theorem}\label{main}
+Let $n\ge2$, let $F$ satisfy \textup{(H1)} and \textup{(H2)}, and let $k=\frac\lambda\Lambda(n-2)$. Then $1+\al>k$, $1+\alt>k$ and
+\begin{equation}\label{ineq}
+\bigl(1+\al-k\bigr)\bigl(1+\alt-k\bigr)\ge1 .
+\end{equation}
+\end{theorem}
+\begin{corollary}
+For every $F$ as above, $\max\{\al,\alt\}\ge\frac\lambda\Lambda(n-2)$. So $\al$ and $\alt$ are never both negative. If $n\ge3$, at least one of them is positive.
+\end{corollary}
+The corollary follows because two positive numbers smaller than $1$ have a product smaller than $1$.
+
+
+\begin{remark}[Sharpness]
+Equality holds in \eqref{ineq} for the Laplacian and for $F_1(M)=-\Lambda(\mu_1+\mu_n)-\lambda\sum_{1<i<n}\mu_i$, where $\mu_1\le\dots\le\mu_n$ are the eigenvalues of $M$. By \cite[Remark 4.4]{ASS}, $F_1=\F_1$ and $\alpha^*(F_1)=k$. For the Pucci extremal pair, with $r=\lambda/\Lambda$, the exponents are $r(n-1)-1$ and $r^{-1}(n-1)-1$, and the left side of \eqref{ineq} is $(n-1)-r^2(n-2)\ge1$.
+\end{remark}
+
+\section{Proof of Theorem \ref{main}}
+Write $\alpha=\al$ and $\tilde\alpha=\alt$.
+
+\paragraph{Logarithmic form.} There is a continuous $L:\R^n\setminus\{0\}\to\R$ with
+\[L(tx)=L(x)+\log t\quad(t>0),\qquad \Phi=\psi_\alpha(L),\qquad \psi_\alpha(l)=\tfrac1\alpha e^{-\alpha l}\ (\alpha\neq0),\quad\psi_0(l)=-l .\]
+This is \eqref{hom}. In the same way $\widetilde\Phi=\psi_{\tilde\alpha}(\widetilde L)$. We write $J^{2,-}$ for second-order subjets (test functions touching from below) and $\overline J^{2,-}$ for their closure.
+
+\begin{lemma}\label{lin}
+Let $(p,X)\in\overline J^{2,-}L(x)$ and $(q,Y)\in\overline J^{2,-}\widetilde L(y)$ with $x,y\neq0$. There is a symmetric matrix $a$ with $\lambda I\le a\le\Lambda I$ such that
+\[\tr(aX)\le\alpha\,p\cdot ap,\qquad \tr(aY)\le\tilde\alpha\,q\cdot aq .\]
+\end{lemma}
+\begin{proof}
+We first prove the operator inequalities for ordinary lower jets. The standard smooth-test characterization of these jets (or a smooth test with an arbitrarily small quadratic perturbation of the Hessian, followed by a limit) justifies using a touching function. The resulting inequalities pass to closed jets because uniform ellipticity implies continuity of $F$ and the gradients and Hessians converge. If $\varphi$ touches $L$ from below at $x$, then $\psi_\alpha(\varphi)$ touches $\Phi$ from above at $x$, because $\psi_\alpha$ is decreasing. Its Hessian is a positive multiple of $-X+\alpha p\otimes p$, so $F(-X+\alpha p\otimes p)\le0$. In the same way $\F(-Y+\tilde\alpha q\otimes q)\le0$, that is, $F(Y-\tilde\alpha q\otimes q)\ge0$. Put $\hat X=X-\alpha p\otimes p$, $\hat Y=Y-\tilde\alpha q\otimes q$, and for $\kappa\ge0$ let $N=\hat X+\kappa\hat Y$. By (H1), applied to the positive and negative parts of $N$, and by (H2),
+\[\min_{\lambda I\le a\le\Lambda I}\tr(aN)\ \le\ F(\kappa\hat Y-N)-F(\kappa\hat Y)\ =\ F(-\hat X)-\kappa F(\hat Y)\ \le\ 0 .\]
+The set $S=\{(\tr(a\hat X),\tr(a\hat Y)):\lambda I\le a\le\Lambda I\}$ is compact and convex. If it did not meet the closed negative quadrant, strict separation would give $r,s\ge0$, not both zero, and $c>0$ with $r u+s v\ge c$ for all $(u,v)\in S$. If $r>0$, set $\kappa=s/r$ in the preceding inequality, a contradiction. If $r=0$, then $v\ge c/s$ on $S$; since $u$ is bounded below, sufficiently large $\kappa$ again contradicts that inequality. Thus $S$ meets the negative quadrant, yielding the claimed common matrix.
+\end{proof}
+
+\paragraph{The functional.} For linearly independent $x,y\in\R^n$ let
+\[E(x,y)=L(x)+\widetilde L(y)-\varphi(x,y),\qquad \varphi(x,y)=\log|x\wedge y|=\tfrac12\log\bigl(|x|^2|y|^2-(x\cdot y)^2\bigr).\]
+$E$ does not change when $x$ or $y$ is multiplied by a positive number. It is continuous and tends to $+\infty$ when the angle between the lines $\R x$ and $\R y$ tends to $0$. So $E$ has a minimum, at some $(x,y)$, which we fix.
+
+Let $\Pi$ be the plane spanned by $x$ and $y$, let $P_\perp$ be the orthogonal projection onto $\Pi^\perp$, and let $p,q\in\Pi$ be the dual basis: $p\cdot x=q\cdot y=1$ and $p\cdot y=q\cdot x=0$. Then
+\begin{equation}\label{dual}
+|p|=\frac{|y|}{|x\wedge y|},\qquad |q|=\frac{|x|}{|x\wedge y|} .
+\end{equation}
+We expand $\varphi$ at $(x,y)$. Write $\xi=c_1x+\sigma y+\eta_1$ and $\zeta=\tau x+c_2y+\eta_2$ with $\eta_1,\eta_2\in\Pi^\perp$. Then
+\[(x+\xi)\wedge(y+\zeta)=\bigl((1+c_1)(1+c_2)-\sigma\tau\bigr)\,x\wedge y+(x\wedge\eta_2-y\wedge\eta_1)+R,\]
+where $R$ is of second order and orthogonal to $x\wedge y$, and $x\wedge\eta_2-y\wedge\eta_1$ is orthogonal to $x\wedge y$. Hence $D_x\varphi=p$, $D_y\varphi=q$ and
+\begin{equation}\label{hess}
+D^2\varphi\,[(\xi,\zeta)]^2=-c_1^2-c_2^2-2\sigma\tau+\frac{|x|^2|\eta_2|^2+|y|^2|\eta_1|^2-2(x\cdot y)\,\eta_1\cdot\eta_2}{|x\wedge y|^2}.
+\end{equation}
+Note that $c_1=p\cdot\xi$, $\sigma=q\cdot\xi$, $\tau=p\cdot\zeta$, $c_2=q\cdot\zeta$.
+
+\paragraph{Second-order condition.} Let $A=D^2\varphi(x,y)$. Apply the theorem on sums \cite[Theorem 3.2]{CIL} to the upper semicontinuous functions $-L,-\widetilde L$ at the maximum of $-L-\widetilde L+\varphi$, with test function $-\varphi$. The functions are continuous, and the Gram determinant is positive at the minimizing pair, so small product neighborhoods of that pair are contained in the open set where the test is smooth. Negating the resulting closed upper jets and their matrix inequality shows that for each $\varepsilon>0$ there are $X,Y$ with $(p,X)\in\overline J^{2,-}L(x)$, $(q,Y)\in\overline J^{2,-}\widetilde L(y)$ and
+\[\begin{pmatrix}X&0\\0&Y\end{pmatrix}\ \ge\ A-\varepsilon A^2 .\]
+Let $a=a_\varepsilon$ be the matrix of Lemma \ref{lin}. Let $t>0$ and let $Z$ be an $n\times n$ matrix such that $C=\begin{pmatrix}a&Z\\Z^T&t^2a\end{pmatrix}\ge0$. Taking the trace of the last inequality against $C$ and using the lemma, we get
+\begin{equation}\label{pair}
+\alpha\,p\cdot ap+t^2\tilde\alpha\,q\cdot aq\ \ge\ \tr(AC)-\varepsilon\tr(A^2C).
+\end{equation}
+The matrix $A$ does not depend on $\varepsilon$. We choose
+\[Z=-t\,\frac{(aq)(ap)^T}{\sqrt{A_1A_2}},\qquad A_1=p\cdot ap,\quad A_2=q\cdot aq .\]
+Then $Z=ta^{1/2}Oa^{1/2}$, where $O=-uv^T$ with the unit vectors $u=a^{1/2}q/\sqrt{A_2}$ and $v=a^{1/2}p/\sqrt{A_1}$. So $C\ge0$. Compactness of the ellipticity interval gives a sequence $\varepsilon\downarrow0$ with $a_\varepsilon\to a$. The sequence of matrices $a_\varepsilon$ does not depend on $t$. For every fixed $t>0$, $Z$ is continuous in $a$ because $A_1,A_2>0$ uniformly by ellipticity. The error is at most $\varepsilon\|A\|^2 n\Lambda(1+t^2)$, since $C$ is positive semidefinite. Thus \eqref{pair} holds for the same limit $a$, all $t>0$ and this $Z$, without the last term.
+
+By \eqref{hess}, if $C$ is the covariance of a random vector $(\xi,\zeta)$, then $\tr(AC)$ is the mean of the right side of \eqref{hess}. The mean of $\sigma\tau=(q\cdot\xi)(p\cdot\zeta)$ is $q\cdot Zp=-t\sqrt{A_1A_2}$. With $T=\tr(P_\perp a)$, $w_1=P_\perp ap$, $w_2=P_\perp aq$ and \eqref{dual} we get
+\begin{equation}\label{five}
+(1+\alpha)A_1+t^2(1+\tilde\alpha)A_2\ \ge\ 2t\sqrt{A_1A_2}+\bigl(|p|^2+t^2|q|^2\bigr)T+2t\,\frac{x\cdot y}{|x\wedge y|^2}\,\frac{w_1\cdot w_2}{\sqrt{A_1A_2}} .
+\end{equation}
+
+\paragraph{The last term.} If $e\in\Pi^\perp$ is a unit vector, then $e\cdot ap=e\cdot(a-\lambda I)p$. By the Cauchy--Schwarz inequality for $a-\lambda I\ge0$,
+\[(e\cdot ap)^2\le\bigl(e\cdot(a-\lambda I)e\bigr)\bigl(p\cdot(a-\lambda I)p\bigr)\le\bigl(e\cdot(a-\lambda I)e\bigr)A_1 .\]
+For $w_1\neq0$, extend $e=w_1/|w_1|$ to an orthonormal basis of $\Pi^\perp$ and sum the nonnegative remaining diagonal terms of $a-\lambda I$. This gives $T\ge(n-2)\lambda+|w_1|^2/A_1$, which also holds if $w_1=0$. In the same way $T\ge(n-2)\lambda+|w_2|^2/A_2$. So
+\[\bigl(|p|^2+t^2|q|^2\bigr)T\ \ge\ (n-2)\lambda\bigl(|p|^2+t^2|q|^2\bigr)+2t|p||q|\frac{|w_1||w_2|}{\sqrt{A_1A_2}} .\]
+By \eqref{dual}, $|x\cdot y|/|x\wedge y|^2\le|p||q|$. So the last term of \eqref{five} is compensated. Since $A_1\le\Lambda|p|^2$ and $A_2\le\Lambda|q|^2$, we obtain
+\[(1+\alpha-k)A_1+t^2(1+\tilde\alpha-k)A_2\ \ge\ 2t\sqrt{A_1A_2}\qquad\text{for all }t>0 .\]
+Put $s=t\sqrt{A_2/A_1}$. Then $(1+\alpha-k)+s^2(1+\tilde\alpha-k)\ge2s$ for all $s>0$. The limits $s\to0$ and $s\to\infty$ show that both brackets are nonnegative. None of them can be zero, since then the left side would be smaller than $2s$ for small or for large $s$. The choice $s^2=(1+\alpha-k)/(1+\tilde\alpha-k)$ gives \eqref{ineq}. \qed
+
+\section{Formal verification and scope}
+
+The generic principal statement is
+\begin{center}
+\small\texttt{SmartCanonicalWedge.}\\[-2pt]
+\texttt{source\_scaling\_exponents\_canonical}.
+\end{center}
+It specializes the earlier \texttt{SmartFundamentalLog.source\_scaling\_exponents} to a literal canonical matrix Hessian. Here the dimension is $n=l+2$, so the formal conclusion is precisely the two strict positive factors and the product lower bound in Theorem~\ref{main}. The foundation is a generic ordered field, with a least-upper-bound interface and explicitly supplied scalar logarithm and exponential data. Continuous homogeneous normalized fundamental functions and the upper viscosity test property are hypotheses. The second-order test formulation uses actual smooth-test directional Taylor data and projected closed lower jets. It does not require the closed-jet sequence itself to record its basepoint convergence: the ordinary closed subjet supplied by the theorem on sums is a sufficient realization of this weaker projected condition.
+
+For clarity, the canonical Hessian blocks are
+\[
+ D=-pp^T+|p|^2P_\perp,\quad G=-qq^T+|q|^2P_\perp,\quad
+ B=-qp^T-\frac{x\cdot y}{W}P_\perp,\quad B^T,
+\]
+where $W=|x\wedge y|^2$. The projector is defined coordinatewise as $P_\perp e_j=e_j-(p\cdot e_j)x-(q\cdot e_j)y$. The checked declarations \texttt{proj\_canonical}, \texttt{canonical\_blocks} and \texttt{canonical\_hessian} identify these blocks independently of the orthonormal basis used later in the trace estimate. The error in the theorem on sums is expressed as the literal squared Euclidean norm of the block matrix applied to $(\xi,\zeta)$. This follows because the block matrix is symmetric. Thus the external block inequality is the standard one, not an assumption of the desired trace inequality or a choice of transverse basis.
+
+The previous checked source chain establishes normalized logarithmic homogeneity and continuity, decreasing scalar composition of tests, the common diffusion matrix from symmetric ellipticity, the wedge-energy minimum, orthonormal complement and Hessian identities, covariance realization, transverse compensation, uniform squared-block error bounds, a compact subsequence of elliptic matrices, and the final positive-factor product inequality. The new canonical module imports \texttt{SmartFundamentalLog}; its archived dependency chain is supplied as source with the verification records. Lean 4.33.0 (Std) checks the stated generic endpoint; its axiom report contains only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The real foundational existence and normalization theorem of Armstrong--Sirakov--Smart, the real theorem on sums of Crandall--Ishii--Lions, and their instantiation through the named real smooth-function and viscosity definitions have not been independently implemented in the kernel. Their precise use is given in the preceding written proof. Thus the paper is a written real theorem derived from these named inputs, accompanied by a checked generic reduction; it is not a claim of end-to-end formalization of real PDE theory. The historical priority of the nonradial estimate needs independent literature and specialist review. The separate planar Legendre-transform identity and global inverse-gradient regularity are not claimed or formalized in this manuscript.
+
+
+
+
+
+The author is responsible for the statements and their scope. This manuscript has not been peer reviewed.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ASS} S.~N. Armstrong, B. Sirakov, C.~K. Smart, \emph{Fundamental solutions of homogeneous fully nonlinear elliptic equations}, Comm. Pure Appl. Math. 64 (2011), 737--777. arXiv:0910.4002.
+\bibitem{CIL} M.~G. Crandall, H. Ishii, P.-L. Lions, \emph{User's guide to viscosity solutions of second order partial differential equations}, Bull. Amer. Math. Soc. 27 (1992), 1--67. arXiv:math/9207212.
+\bibitem{LZ} Y. Lian and K. Zhang, \emph{Asymptotic behavior for fully nonlinear elliptic equations in exterior domains}, arXiv:2401.05829 (2024).
+\end{thebibliography}
+\end{document}
+
+

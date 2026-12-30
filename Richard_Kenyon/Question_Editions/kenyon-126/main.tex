@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Random and deterministic limits of boxed five-vertex paths},
+pdfsubject={Kenyon research questions, no. 126}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Random and deterministic\\limits of boxed five-vertex paths}\\[0.4em]
+\large Kenyon research questions, no. 126}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In a homogeneous cube with free endpoint directions the limiting surface has a uniform random shift for $0<r<1/3$ and is deterministic for $1/3\le r<1$. With fixed opposite endpoint directions the limit is deterministic for all $0<r<1$. When the path count divided by the step count tends to $c_0>0$, the free threshold becomes $c_0/(2+c_0)$.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Limit randomness in the coexistence region~\cite{QuestionSource}.
+
+The source asks whether the coexistence region retains macroscopic randomness. The answer depends on both the weight and the microscopic endpoints. A last-passage representation leaves one unweighted slack variable. Above the free threshold an interlacing-array argument determines the incoming data, and comparison of variational minimizers selects a unique limit.
+
+\href{https://arxiv.org/pdf/2101.04195\#page=26}{Kenyon and Prause, Section 5} ask about macroscopic randomness in the coexistence region, giving the boxed plane partition as the example. \href{https://arxiv.org/pdf/1812.11934\#page=3}{De Gier, Kenyon and Watson, Figure 1.3 and Sections 2, 7.5.2} discuss the homogeneous problem and the threshold $1/3$ for its variational geometry. We solve the selection problem for the homogeneous cube, $0<r<1$. The microscopic convention matters even with identical limiting Dirichlet data.
+
+\section*{Result}
+
+Use $n$ paths, each with $n$ north and $n$ west steps, from $(n+k,k)$ to $(k,n+k)$ for $k=1,\ldots,n$. Require vertex disjointness. The weight is $r$ per turn between successive steps, with no charge at a path's two endpoints. Empty-vertex factors in the homogeneous model are constant since all lengths and endpoints are fixed. The hexagon after division by $n$, up to a change of origin, is $D=\{0\le x,y\le2,\ |x-y|\le1\}$.
+
+\textbf{Free directions at the fixed endpoints.} Put $u=r/(1-r)$. If $r<1/3$, the entire random height converges in law, uniformly on $D$, to
+\[\mathfit{H_J(x,y)=
+ \max\left(0,x-1,y-1,\ 
+     \min\left(x,y,1,\frac{J+u(x+y)}{1+2u}\right)\right),
+ \qquad J\sim{\rm Unif}[0,1-2u].
+ \qquad\mathrm{(1)}}\]
+
+In particular the center height is uniform between $2r/(1+r)$ and $(1-r)/(1+r)$. At $r=1/3$ the same formula holds with $J=0$. For $1/3<r<1$ the rescaled height also converges uniformly in probability to a deterministic function, including in the variational coexistence region. The proof specifies the selection by boundary data and a comparison property. It does not require explicit evaluation of the liquid region.
+
+\textbf{Opposite fixed directions.} If every path starts north and ends west, or every path starts west and ends north, the rescaled height has a deterministic limit throughout $0<r<1$. Below and at the threshold these two selections are given by the ordinary geometric last-passage shape and its rotated complement, in the coordinates explained below.
+
+Thus nonuniqueness of the macroscopic variational problem alone does not force macroscopic randomness. The statements above concern the specified ensembles. They do not assert universality for periodic inhomogeneous weights or for arbitrary microscopic prescriptions of boundary steps.
+
+\section{A direct bijection and the weight of the origin}
+
+Unshift path $k$ by $(-k,-k)$. Let $\lambda_j(k)$ be the number of west steps preceding its $j$-th north step. The $n$ widths on each level are nondecreasing. They are nonincreasing in $k$, by disjointness of the original paths. For example at the same step number the two original paths are on the same line of constant $x-y$, and their distinct integer positions cannot reverse order. Conversely the weak ordering of the unshifted paths gives strict separation after the shifts. Equivalently we have a weakly increasing integer array $F(i,j)$, $1\le i,j\le n$, valued in $[0,n]$, where
+\[
+F(i,j)=\#\{k:\lambda_j(k)\ge n+1-i\}.
+\]
+At a level $k$, the occupied cells $F\ge k$ form a right-justified diagram with row widths $\lambda_j(k)$. This is an invertible encoding.
+
+Put zero values just before the first row and column. Set
+\[
+X_{ij}=F(i,j)-\max(F(i-1,j),F(i,j-1)).
+\]
+These numbers are nonnegative. Conversely, recover $F$ by this recursion, so $F(i,j)$ is the maximum sum of the $X$'s along an up-right path from $(1,1)$ to $(i,j)$, including both endpoints. The box condition is just $F(n,n)\le n$.
+
+At level $k$ every positive increase in row width, starting with width zero, accounts for one west-to-north turn. Such a turn occurs at a cell whose value is at least $k$ and whose two preceding neighbors are below $k$. Hence the total number of these turns is $\sum X_{ij}$. A word with $p$ such turns has $2p+1-\mathbf1_{\{\mathrm{first\ W}\}}-\mathbf1_{\{\mathrm{last\ N}\}}$ turns in all. The two indicator sums are $F(n,1),F(1,n)$.
+
+Write $J_n=X_{11}$, $U=\sum_{i>1}X_{i1}$, $V=\sum_{j>1}X_{1j}$ and $S=\sum_{i,j>1}X_{ij}$. Put $q=r^2$. The weight is exactly
+\[
+r^{2(J_n+U+V+S)+n-(J_n+U)-(J_n+V)}
+  = r^n q^S r^{U+V}.
+ \qquad\mathrm{(2)}
+\]
+In particular the origin has fugacity \textbf{one}. Use $\operatorname{Geom}(p)$ for the law $(1-p)p^k$, $k=0,1,\ldots$. Initially set $X_{11}=0$, draw the other first-row and first-column variables independently with parameter $r$, the bulk independently with parameter $q$, and let $L$ denote the resulting last-passage array. Bias this sample by
+$(n-L(n,n)+1)_+$. Then choose $J_n$ uniformly among the integers from 0 through $n-L(n,n)$, and put $F=J_n+L$. This is exactly (2). The complement $F^\dagger(i,j)=n-F(n+1-i,n+1-j)$ has the same law by rotating and reversing the paths.
+
+For the north-first, west-last prescription, remove those two steps. The unshifted middle words have $n-1$ steps of each kind. Adding the ends back gives exactly $2p+1$ turns when the middle word has $p$ west-to-north turns. This gives $q^{\sum X_{ij}}$ on an $(n-1)$-square array with cap $n$, i.e. i.i.d. geometric weights conditioned below the cap. The opposite prescription is its rotated complement. The removed steps have vanishing scaled length. These calculations show why an $O(n)$ change in log weight at the boundary can matter.
+
+\section{From last-passage values to physical height}
+
+In scaled coordinates a value $t$ belongs below the surface at $x,y$ if $0\le t\le\min(1,x,y)$ and the point $(i,j)=(x-t,y-t)$ is in the superlevel set of the scaled array at height $t$. Extend that set past the upper sides of the unit square by including all points with $i>1$ or $j>1$. The physical height is the supremum of such $t$. This is the projection of the level diagrams after translating them by their level. At lattice spacing $1/n$ taking grid floors and the boundary of the diagram costs at most a bounded number of lattice units in the projected coordinates. In particular the projected heights, with linear interpolation, are precompact with slopes in
+$\mathcal N=\{s,t\ge0,\ s+t\le1\}$.
+They lie between $\max(0,x-1,y-1)$ and $\min(1,x,y)$ with matching hexagonal trace.
+
+Two consequences used below follow directly from the projection. A limit of points $(i/n,j/n,t)$ with $t\le F(i,j)/n$ gives $H(x,y)\ge t$ at $x=i/n+t,y=j/n+t$ in limit notation. Conversely any positive height strictly above the lower obstacle can be approached by such points in the array. One may lower the target height by an arbitrarily small amount first, placing the corresponding arguments farther inside the superlevel set. These statements do not require continuity in the array coordinates. If a scaled array converges uniformly to $J+u(i+j)$, solving the scalar inequality for $t$ gives (1).
+
+\section{Geometric estimates}
+
+The stationary geometric recursion has incoming horizontal and vertical increment parameters $p,b$ with $pb=q$, $0<p,b<1$. The map
+\[
+(A,B,C)\mapsto(C+(A-B)_+,\, C+(B-A)_+,\,\min(A,B))
+\]
+is an involution preserving $p^A b^B q^C$. Thus independent incoming geometric increments and an independent bulk weight yield outgoing increments of the same product law, with an independent unused variable. Sweeping the corners of any down-right frontier proves the product increment law there. In particular increments along any one row or one column have the corresponding independent law.
+
+In (2) before biasing, choose $p=b=r$. A boundary sum and a row sum give $L(i,j)=u(i+j-2)+o_{\mathbb P}(n)$ uniformly in the box by geometric tails and a union bound. No independence between the two sums is needed. If $2u<1$ the bias divided by $n$ converges in $L^1$ to $1-2u>0$, so the same law of large numbers holds after biasing. Using an independent uniform variable to select the remaining slack proves (1) for $r<1/3$.
+
+For all $r$, the bias in (2) is decreasing in every non-origin variable. The product-measure correlation inequality therefore gives stochastic domination by the unbiased array. In the fixed-direction independent version the conditioning event is decreasing as well. In either model the largest bulk increment is $o_{\mathbb P}(n)$. Also, uniformly for every up-right path segment entirely off the two input axes, its scaled weight is at most $g(\Delta i,\Delta j)+o_{\mathbb P}(1)$, where the displacements here are scaled and
+\[\mathfit{g(x,y)=c(x+y)+2d\sqrt{xy},\qquad
+ c=\frac{r^2}{1-r^2},\quad d=\frac{r}{1-r^2}.
+ \qquad\mathrm{(3)}}\]
+
+Indeed locally dominate a bulk rectangle by adding nonnegative stationary boundary increments with parameters $p,b$ above. The two row and column sums bound the passage maximum. Take the infimum over $pb=q$ of $xp/(1-p)+yb/(1-b)$. This gives (3) since the two means minus $c$ have product $d^2$. To make the bound uniform take a finite set of parameters for each desired additive tolerance, possible by compactness including the axes, and use exponential concentration over the polynomially many endpoint pairs. If the segment starts on an input axis and immediately leaves it, count its starting weight in the initial height instead of in the segment.
+
+For the i.i.d. model below $1/3$, the geometric last-passage theorem of \href{https://arxiv.org/pdf/math/9903134\#page=3}{Johansson, Theorem 1.1} gives (3) as the limit shape itself. Apply it on a finite grid, use one-dimensional sums along the edges and monotonicity between grid points. Since $g(1,1)=2u<1$, the cap is inactive with probability tending to one. Projection as in Section 2 gives the corresponding deterministic answer. At equality one can also use the critical argument of Section 4.
+
+\section{How the variational principle is used}
+
+We use \href{https://arxiv.org/pdf/2101.04195\#page=20}{Kenyon--Prause, Sections 3.4--4, in particular Theorem 4.1} for the homogeneous surface tension and concentration on minimizers. With the empty-vertex normalization, $\sigma$ is nonnegative and zero on the closed neutral set
+\[
+\mathcal K=\{(s,t)\in\mathcal N: st\ge c(1-s-t)\}.
+\]
+It is strictly convex in the remaining open interior. In particular the zero set is convex. The corner identity is unchanged by constant empty-vertex weights, and endpoint factors of order $\exp(O(n))$ do not affect the speed-$n^2$ variational statement. Alternatively for free endpoints enclose them by prescribed incoming and outgoing edges just outside the hexagon. The boundary displacements are $O(1)$ in mesh units and the two added corner factors per path are bounded above and below by fixed positive constants. The same concentration then follows from the large deviations principle.
+
+For $(s,t)\in\mathcal K,\ x,y\ge0,\ 0\le z\le g(x,y)$ we have
+\[
+s(x+z)+t(y+z)\ \ge\ z .
+ \qquad\mathrm{(4)}
+\]
+In fact $A=s-c(1-s-t)$ and $B=t-c(1-s-t)$ are nonnegative with $AB\ge d^2(1-s-t)^2$. Apply AM--GM to $Ax+By$. This holds for increments of a Lipschitz surface whose slopes belong almost everywhere to $\mathcal K$ in an open neighborhood of the corresponding segment. Mollify locally, integrate, and pass to the limit. Thus no assertion about derivatives on a particular exceptional line is needed.
+
+At $r=1/3$, (1) with $J=0$ has slopes $(1,0),(0,1),(1/4,1/4)$ almost everywhere in the hexagon and has energy zero. Hence all limiting minimizers have neutral slopes. Taking $x=y$ in (4) gives an increase of at least $1/2$ per unit along the diagonal, so every minimizer satisfies $H(x,x)=x/2$ by its two boundary values. In particular $J_n/n\to0$, since any positive limit $J$ would give $H(J,J)\ge J$. The same holds for the rotated slack under the free law. Stochastic domination by the unconditioned stationary model then bounds $F(i,j)/n$ above by $u(i+j)/n+o_{\mathbb P}(1)$ uniformly. The reversed bound agrees with it since $2u=1$. This proves the free critical statement. For the i.i.d. law use the bulk upper estimate (3) on the full rectangle (all entries are dominated by i.i.d. geometrics). Conversely (4) from the origin forces every such projected minimizer above the projection of $g$, by taking increments $(i+g(i,j),j+g(i,j))$ when this point lies in the hexagon and using the lower obstacle elsewhere. The upper bound gives the reverse inequality. Equivalently apply (4) at each projected candidate $z\le g(x-z,y-z)$. This proves the fixed critical assertion.
+
+\subsection{Disagreement of two minimizers}
+
+We need the following precise consequence of convexity. If $H,K$ are two minimizers with these same boundary values, their gradients belong to $\mathcal K$ almost everywhere on the open set where $H\ne K$.
+
+First the graph of $\sigma$ is affine along the segment between the two gradients almost everywhere, by applying equality in the integral midpoint inequality. Unless the gradients are equal or both neutral, that segment lies on one coordinate edge. We explain how to dispose of this possible boundary case as well as unequal heights with equal pure-phase gradients.
+
+Fix an affine $\ell$ with gradient strictly inside both $\mathcal K$ and $\mathcal N$. Write $X=H-\ell,Y=K-\ell$, and for small $\epsilon>0$ consider
+\[
+P_\epsilon=\ell+\tfrac12(X+Y)-\epsilon(X-Y)^2(X+Y).
+\]
+It preserves the trace. Its gradient is a convex combination of $\nabla H,\nabla K,\nabla\ell$, with coefficients
+\[
+a,b=\tfrac12-\epsilon(X-Y)^2\mp2\epsilon(X-Y)(X+Y),\qquad
+ 1-a-b=2\epsilon(X-Y)^2 .
+\]
+Indeed $X,Y$ are bounded, so $a,b$ are nonnegative for sufficiently small $\epsilon$.
+
+To check the edge case, on an open coordinate edge the inward directional derivative of the tension into the slope triangle is minus infinity. For this specific model it follows directly by comparison with uniform lozenges. On $t=0$ the paths are straight, the entropy rate is zero and the cost is $-(1-s)\log(1-q)$. At $(s',t')$ the density of turns is at most $2t'$, since every turn uses a horizontal edge. The uniform lozenge ensemble at these slopes therefore gives
+\[\mathfit{\sigma(s',t')\le -(1-s'-t')\log(1-q)-2t'\log r
+                   -{\cal S}_{\rm lozenge}(s',t').}\]
+
+At $s'=s+O(t')$ and $0<s<1$, the \href{https://arxiv.org/pdf/0910.3129\#page=36}{Lobachevsky entropy formula} gives ${\cal S}_{\rm lozenge}=t'\log(1/t')+O(t')$. Interchange coordinates on the other edge.
+
+If the midpoint of the gradients were on such an open edge on a positive-measure subset of disagreement, the difference quotient of the cost at $P_\epsilon$ from that at $(H+K)/2$ would tend to minus infinity there. Everywhere this quotient is bounded above uniformly by convexity, boundedness of the tension and the displayed coefficients, using the almost-everywhere affine equality. Reverse Fatou contradicts minimality. We are left with equal costs at the two gradients almost everywhere on disagreement. On the equality set the gradients agree almost everywhere. Now convexity bounds the new cost pointwise by $(1-2\epsilon(X-Y)^2)$ times the common cost. Minimality forces this common cost to be zero wherever $X\ne Y$, up to null sets, as claimed.
+
+\section{Selection given the two incoming boundary profiles}
+
+We give the comparison before its boundary input. Assume that along the ensemble the first row and first column of $F/n$ converge in probability to deterministic functions at continuity points, with their monotone one-sided limits. It is enough to have convergence on a common dense set in the open axes. Section 6 proves this for $1/3<r<1$.
+
+Take two possible limiting projected profiles $H,K$ along samples satisfying these boundary convergences, the high probability estimates of Section 3, and variational concentration. Such samples suffice by compactness and passage to subsequences. Suppose $H(x,y)>K(x,y)$ somewhere. This is an interior point above the lower obstacle. Use the approximation in Section 2, obtaining unprojected sites with heights at least a target tending to $H(x,y)$ and projected coordinates tending to $(x,y)$. Follow a discrete maximizing path backward to its \textbf{last} point on either input axis. In forward order let $f$ along this path be the scaled passage value truncated above by the chosen target. At each visited site we have $f\le F/n$, and for each subsegment with endpoints in order its increase is at most its accumulated bulk weight excluding the first vertex. All points after the initial one are off the input axes.
+
+Parametrize by horizontal plus vertical displacement in array coordinates, interpolate, and take a limit. The coordinates $i,j$ are nondecreasing and the continuous limit $f$ satisfies, by (3),
+\[
+0\le f(t)-f(s)\le g(i(t)-i(s),j(t)-j(s)),\qquad s<t.
+\]
+The uniform error tending to zero gives compactness, including when the total length tends to zero. At the projected locations $z(t)=(i(t)+f(t),j(t)+f(t))$ we have $H(z(t))\ge f(t)$. At the initial location $K(z(0))\ge f(0)$ as well, by the shared boundary data. For the latter assertion, bound an approaching axis height above by the common limits at slightly larger axis arguments. Use these as witnesses for the other profile, truncating their heights to the desired value, and then use continuity. Because the terminal point is strictly above the lower obstacle, both terminal array coordinates are strictly less than 1, so these slightly larger arguments are available.
+
+If the final gap $f-K\circ z$ is positive, take the first time it attains that final positive value. At all sufficiently close previous times the projected points and the segment joining them to the hitting point lie in the open set $H>K$. Apply (4) there with $x,y$ the array displacements and $z$ in (4) the increment of $f$. This makes the gap nonincreasing between those times, contradicting first attainment. A zero-length path already contradicts the initial inequality. Hence $H\le K$, and interchanging them proves uniqueness. Since this applies across subsequences with the same boundary data, it yields a deterministic limit in probability.
+
+\section{The boundary input in the constrained regime}
+
+This section uses the Robinson--Schensted--Knuth correspondence (RSK) and the projection theorem for uniform interlacing arrays. We include an edge argument since an empirical law alone would not control the largest particle.
+
+\subsection{RSK and the wall}
+
+For reverse boundary data it is convenient to allow weight
+\[\mathfit{q^{\sum X_{ij}}\, A^{\sum_i X_{i1}}\,B^{\sum_j X_{1j}},
+ \quad F(m,m)\le n,\qquad m=n+O(1).
+ \qquad\mathrm{(5)}}\]
+
+Here the two $A,B$ are constants. The free law has $A=B=1/r$. The rotated complement of the i.i.d. capped law has $A=B=1/q$. To verify the latter, in array size $m$ use (2) without the path-independent factor. The complement preserves the total number of free turns and swaps $F(m,1),F(1,m)$ with $n-F(1,m),n-F(m,1)$. Thus the two weights transform as stated up to a constant. This is also a direct identity from $2S+U+V$ being invariant. In both cases $A,B>1$. The outgoing profiles of (5) give the incoming ones after rotation and complementation.
+
+By ordinary matrix RSK (e.g. \href{https://arxiv.org/pdf/math/9903134\#page=12}{Johansson, Section 2}), (5) is a pair of interlacing arrays with common final partition $\lambda\subset(n^m)$. The first parts of the successive shapes on one side give $F(i,m)$, and on the other give $F(m,j)$. The full shape has weight
+\[
+q^{|\lambda|} s_\lambda(A,1^{m-1})s_\lambda(B,1^{m-1}).
+\]
+The two arrays conditional on the shape are independent. Each has uniform weight tilted by $a^{T(1)}$, where $a=A$ or $B$ and $T(k)$ is the first part of row $k$. This follows from the RSK row and column sum identities. The parameters here are allowed to exceed one because the shape is capped.
+
+Set $\xi_i=(\lambda_i+m-i)/n$, and give these particles mass $1/n$ each. The two extra character factors relative to $s_\lambda(1^m)^2$ change the weight by at most $\exp(O(n))$. The dimension formula shows that the empirical law converges in probability to the unique maximizer $\nu$ of
+\[\mathfit{\iint\log|x-y|\,d\nu(x)d\nu(y)+2\log r\int x\,d\nu(x),
+ \quad 0\le x\le2,\quad 0\le d\nu/dx\le1,\quad \nu([0,2])=1 .
+ \qquad\mathrm{(6)}}\]
+
+For completeness, the number of subsets is $\exp(O(n))$. The mesh gap $1/n$ permits truncation of the log singularity with uniform error $O(\delta)$ at cutoff $\delta$, by summing $2n^{-1}\log(\delta n/j)$ up to $\delta n$ per point. Conversely approximate by rounded quantiles, changing at most a bounded number of sites for the $O(1)$ adjustment of $m$ and the wall. One may first mix in a small uniform density on the full interval, which gives room at both ends and in the spacing bound. Strict concavity follows from the Fourier formula for log energy on signed densities of total mass zero. These facts prove concentration by compactness.
+
+For $r>1/3$ we need two facts:
+\[\mathfit{\sup\operatorname{supp}\nu=2,\qquad
+ \int(2-x)^{-1}\,d\nu(x)=\infty .
+ \qquad\mathrm{(7)}}\]
+
+Here are details. For $U(x)=\int\log|x-y|\,d\nu(y)+x\log r$, first variations transferring mass give a level $\ell$ with $U\ge\ell$ on the support of particles and $U\le\ell$ on the support of available space. Use continuity of the potential for bounded densities. The support has no internal gap because $U$ would be strictly concave on the gap and at least $\ell$ at both ends. It starts at zero since translating it left improves the linear term.
+
+Without the upper wall the right endpoint is $b_*=(1+r)/(1-r)$. To check directly, let
+\[\mathfit{z_-=1/b_*,\quad
+ V(z)=1+q^{-1}+(1-q^{-1})/z,\quad
+ Y(z)=\tfrac12(V(z)-\sqrt{V(z)^2-4/q})}\]
+
+with the square root positive at positive infinity and the cut $[z_-,b_*]$. Then $\log Y(z)\sim 1/z$ is a Stieltjes transform. Indeed on the band $Y$ on the upper lip has modulus $1/r$ and argument strictly between $-\pi$ and zero. Below $z_-$ it is negative with argument $-\pi$, giving density one down to zero, and above $b_*$ it is positive. These boundary values and the expansion give the transform assertion by Cauchy's formula. The derivative of the potential there is $\log|rY|$, zero on the band and negative in both complementary positive intervals. This verifies the variational inequalities for the unconstrained measure. In particular it is the unique optimizer on a sufficiently long interval.
+
+If the constrained support ended strictly before 2, strict concavity on the remaining interval and the variational inequality there would extend $U\le\ell$ to the right indefinitely, contradicting $b_*>2$. If $U(2)>\ell$, the last interval is saturated and (7) follows. Otherwise equality holds. A finite integral in (7) would give a finite right derivative $d_*=U'(2+)$, which must be positive, since a nonpositive derivative would again extend the variational inequality. The left derivative would then agree with it. For this last claim split at $2-y=2h$ for difference quotients of span $h$. The far part is dominated by $2/(2-y)$. On the near part the density after change of variable $s=(2-y)/h$ is bounded by one and has $L^1$ norm $o(1)$ by finite inverse moment. Integrate it against the fixed integrable absolute logarithmic difference on $[0,2]$. This gives $o(1)$. Thus $U(2-h)<\ell$ for all small $h>0$, impossible at the support endpoint. This proves (7).
+
+\subsection{The upper edge of an ordinary interlacing array}
+
+Take a deterministic sequence of top signatures with the limit in (6)--(7), heights bounded by $n$, and ranks $m=n+O(1)$. The same argument works after deleting a single interlacing level. For an \textbf{untilted} uniform interlacing array let the row of length $k\sim\alpha n$, $0<\alpha<1$, have entries $\mu_j$ and positions $x_j=(\mu_j+k-j)/n$. Give each position mass $1/n$. By \href{https://arxiv.org/pdf/1311.5780\#page=14}{Bufetov--Gorin, Theorems 2.7 and 2.9}, the row measure converges in probability to a deterministic $\nu_\alpha$ of mass $\alpha$. In this normalization their quantized projection identity is
+\[\mathfit{G_{\nu_\alpha}^{-1}(t)=G_\nu^{-1}(t)
+                      -\frac{1-\alpha}{1-e^{-t}}
+ \qquad\mathrm{(8)}}\]
+
+for small positive $t$, with $G_\rho(z)=\int(z-x)^{-1}\,d\rho(x)$ on the right of the support. To convert from their probability measure normalization, positions and mass in the projected row are both multiplied by $\alpha$. The regularity hypothesis on the full signatures holds by boundedness and quantile convergence, with a continuous quantile on the interior since the support has no gaps. The harmless $O(1)$ rank change can be absorbed by normalizing by $m$ first. For a varying $k$, interlacing sandwiches its empirical distribution with those for nearby fixed proportions, or one can use the moment formula with $k/m\to\alpha$. For what follows fixed $k=\lfloor\alpha n\rfloor+O(1)$ suffices.
+
+Let $b_\alpha=\sup\operatorname{supp}\nu_\alpha$. We show the largest particle tends to $b_\alpha$. This extra step rules out a finite exceptional row of particles at macroscopic distance from the empirical support. By (7) the right side of (8) is real analytic for every finite $t>0$. The left inverse is analytic on $0<t<G_{\nu_\alpha}(b_\alpha+)$, so equality holds on that interval.
+
+For a row of rank $k$, write
+\[
+C_\mu(t)=\frac{s_\mu(e^t,1^{k-1})}{s_\mu(1^k)} .
+\]
+For $t>0$ the alternant formula gives
+\[\mathfit{C_\mu(t)=
+ \frac{(k-1)!}{[n(e^t-1)]^{k-1}}
+ \frac{1}{2\pi i}\oint\frac{e^{ntz}}{\prod_{j=1}^k(z-x_j)}\,dz .
+ \qquad\mathrm{(9)}}\]
+
+Equivalently this follows by expanding the residues. For the contour integral choose $y_n>\max x_j$ with $\sum (y_n-x_j)^{-1}=nt$. Its value is
+\[
+e^{nt y_n}\,\prod_j(y_n-x_j)^{-1}\, f_n(nt)
+\]
+where $f_n$ is the density of a sum of independent exponential variables of rates $y_n-x_j$. This is Laplace inversion or partial fractions. The observation point is the mean. The density contributes $o(n)$ to the logarithm. Indeed it is bounded above by the maximum rate, uniformly bounded for fixed $t$. For the lower bound, convolution preserves log concavity, so Jensen gives $\log f_n(\mathbb E Y)\ge \mathbb E\log f_n(Y)$ for this sum $Y$. The Gaussian maximum entropy bound and $\operatorname{Var}(Y)\le(nt)^2$ give $f_n(nt)\ge(2\pi e)^{-1/2}/(nt)$.
+
+For a converging row measure, with rightmost point tending to $b'\ge b_\alpha$, and $t$ in the inverse interval above, $y_n\to\max(b',G_{\nu_\alpha}^{-1}(t))$ by the decreasing resolvent equation. The logarithmic integrals converge also when the saddle approaches the edge, since $\sum 1/(n(y_n-x_j))=t$ bounds the contribution of the logarithms at distances below $\delta$ by $t\sup_{0<v<\delta}v|\log v|$. Thus the limiting normalized log character is
+\[\mathfit{\alpha\log\alpha-\alpha-\alpha\log(e^t-1)
+ +t y-\int\log(y-x)\,d\nu_\alpha(x),\qquad
+ y=\max(b',G_{\nu_\alpha}^{-1}(t)).
+ \qquad\mathrm{(10)}}\]
+
+With $b'=b_\alpha$ its derivative is $G_{\nu_\alpha}^{-1}(t)-\alpha/(1-e^{-t})$. By (8) this equals the derivative of the full-row expression at the same $t$. Both expressions tend to zero as $t\downarrow0$, by $G^{-1}_{\nu_\alpha}(t)=\alpha/t+O(1)$. The full row has no outlier since its right edge is the cap.
+
+If a subsequence put probability bounded below on $\max x_j\ge b_\alpha+\epsilon$, take $t$ in the inverse interval with $G_{\nu_\alpha}^{-1}(t)< b_\alpha+\epsilon/2$. Then (10) on the typical empirical-measure event with that outlier is strictly larger than the full-row limit, uniformly by compactness. Indeed the last two terms are strictly increasing in $y$ above their minimizer. This contradicts the exact branching identity $\mathbb E C_\mu(t)=C_\lambda(t)$, obtained by summing the uniform interlacing arrays. Empirical convergence gives the lower edge bound for the largest and also any fixed number of top particles. Hence $\mu_1/n,\mu_2/n$ both converge to $b_\alpha-\alpha$.
+
+\subsection{One distinguished variable}
+
+In a tilted array of final shape $\lambda$, move the distinguished first variable $a$ through the others by successive Bender--Knuth involutions. To recall the elementary row version, between fixed adjacent levels the middle coordinates run independently over integer intervals imposed by interlacing. Reflect each middle entry in its interval, using zero for the missing low endpoint in the sums. The sum of the lower and upper endpoints over all coordinates is the sum of the sizes of the two fixed rows, by pairing the minima and maxima. This exchanges the two consecutive size increments and preserves the other rows. Thus the sequence of involutions carries the tilted measure to the one with $a$ last.
+
+After swapping across positions $1,\ldots,k$, the new row of length $k-1$ interlaces the \textbf{original} row of length $k$. It will never be changed again. Conditional on the penultimate row in the final array, all rows below it now form an untilted uniform array. That penultimate row interlaces the original full shape, has the same limiting empirical measure on scale $n$, and is bounded by the cap. The deterministic-sequence result of Section 6.2 applies in probability by subsequence selection. Thus the original second part at row $k$, between the new first and second parts at row $k-1$, converges after scaling to $b_\alpha-\alpha$. The whole limiting second-line profile is deterministic at continuity points by monotonicity. At full size the first part tends to 1 on scale $n$ by (7).
+
+Given the final shape and all lower lines, the top line $T(k)$ is a nondecreasing sequence with terminal value $\lambda_1$ and $T(k)\ge T_2(k+1)$. These are all its constraints. In reverse order $W_j=\lambda_1-T(m-j)$, $0\le j<m$, has independent geometric increments of parameter $1/a$ conditioned on
+\[
+W_0=0,\qquad W_j\le\lambda_1-T_2(m-j+1),\qquad j\ge1 .
+\]
+This follows from the weight $a^{T(1)}$. Its ceiling is nondecreasing and converges after scaling to a deterministic nondecreasing function at continuity points.
+
+Here are details of the elementary path concentration under that ceiling. Write $p=1/a,\ v=p/(1-p)$ and $H_p(d)=(1+d)\log(1+d)-d\log d+d\log p$ for $d\ge0$. The limiting scaled path is the unique maximizer of $\int_0^1 H_p(w'(s))\,ds$ among paths starting at zero with $0\le w'\le v$ below the limiting ceiling at its continuity points. Existence follows by compactness and upper semicontinuity, using the infimum of the block-average bounds from Jensen. Strict concavity and the initial value give uniqueness.
+
+For the concentration proof, conditioning is decreasing in the independent increments, so every increment sum is stochastically bounded by the unconditioned one. Geometric tails on all intervals show that the scaled paths have subsequential limits with $0\le w'\le v$. On a fixed partition of time the total unnormalized weight of paths with specified block sums $d_i$ over lengths $k_i$ is bounded above by $\prod_i\binom{d_i+k_i-1}{k_i-1}p^{d_i}$. The polynomially many choices of sums do not affect exponential rates. Stirling's formula gives the block-average upper bound. Refine the partition and use compactness to obtain the functional upper bound away from the unique maximizer. For the lower bound choose a finite partition with interior endpoints at continuity points. In each block prescribe its final height to be the height of the desired path at the \textbf{preceding} endpoint, lowered by a fixed small positive amount and truncated at zero, scaled and rounded down. In the first block use zero. Every monotone path with these block sums fits the discrete ceiling eventually, by its monotonicity and convergence at the left endpoints. Thus the same binomial product is a lower bound. Use nearly equal mesh lengths, first send the lowering to zero, then refine the mesh. The delayed slopes converge in $L^1$ to the desired derivative by translation continuity and boundedness, so the lower rate attains the functional. The domination argument excludes violations of the slope bound in probability even under the conditioning. Together these estimates prove concentration. They work for every convergent sequence of ceilings, hence also conditionally along random ceilings converging in probability.
+
+This proves deterministic convergence of the two outgoing top lines of (5), and by complement the required input in Section 5, for both endpoint models. The conclusion for the two opposite fixed directions follows by rotation in the second case.
+
+\section{Recovery from the center}
+
+In the homogeneous box with free endpoint directions take $0<r<1/3$ and $u=r/(1-r)$. The limiting surfaces $H_J$ have $0\le J\le1-2u$. For any two realizations,
+\[
+\|H_J-H_K\|_\infty=|H_J(1,1)-H_K(1,1)|
+ =\frac{|J-K|}{1+2u}.
+\]
+Thus the random surface as a metric-valued variable is isometric to a uniform interval. The interval has length $(1-3r)/(1+r)$. In particular the expected sup distance between two independent samples is $(1-3r)/(3(1+r))$.
+
+\textbf{Proof.} At each point the earlier formula clips the affine height $(J+u(x+y))/(1+2u)$ to bounds independent of $J$. Clipping is monotone and 1-Lipschitz. At $(1,1)$ neither bound removes any part of this parameter range, proving equality. The mean absolute difference of two independent uniform variables on an interval of length $L$ is $L/3$ by integrating over either triangle in the square. Recover the shift by $J=(1+2u)H_J(1,1)-2u$.
+
+
+\section{The transition for a variable number of paths}
+
+There is a corresponding statement for every positive height-to-width ratio. Replace the $n$ paths by $M_n$ paths with $M_n/n\to c_0>0$, still taking $n$ horizontal and $n$ vertical steps per path. Keep the same endpoint translations by the path index. The new threshold for free endpoint directions is
+\[
+                          r_*=\frac{c_0}{2+c_0}.
+\]
+Below it the limiting height is random. At it and above it the limiting height is deterministic. Both opposite fixed-direction ensembles have deterministic limits for the entire range $0<r<1$.
+
+Indeed the exact array cap becomes $M_n$ and the factor $r^n$ in (2) becomes $r^{M_n}$. The remaining weights are unchanged. The hexagon is now
+$0\le x,y\le 1+c_0$, $|x-y|\le1$. The lower obstacle remains $\max(0,x-1,y-1)$ and the upper becomes $\min(c_0,x,y)$. We take convergence on the varying domains by uniform convergence under identification with the limiting hexagon, for example by linear maps on a fixed triangulation from the center to the six sides. The projection and Lipschitz estimates are unchanged, since corresponding points move by $o(1)$.
+
+If $r<r_*$ then $2u<c_0$ for $u=r/(1-r)$, and the slack divided by $n$ tends to $c_0-2u$ before biasing. The same bounded bias argument gives the free limit
+\[
+ H_J(x,y)=\max\left(0,x-1,y-1,
+       \min\left(c_0,x,y,\frac{J+u(x+y)}{1+2u}\right)\right),
+ \quad J\sim{\rm Unif}[0,c_0-2u].
+\]
+For $0\le t\le c_0$ this satisfies $H_J(t,t)=t$ exactly when $t\le J$, which recovers the shift without depending on whether the center clips the affine plane. For independent geometric input the ordinary passage shape still lies strictly below the cap at the far corner.
+
+At $r=r_*$ the same expression with $J=0$ has zero energy. Its nonconstant affine portion has slope $(u,u)/(1+2u)$ on the neutral boundary, and the other positive-area pieces have slopes $(0,1)$ and $(1,0)$. Indeed the constant upper bound can only be reached at the terminal diagonal point. Inequality (4) forces every minimizing diagonal to have height $c_0 x/(1+c_0)$ by its two endpoint values. The critical squeeze from Section 4 applies with $M_n/n\to 2u$ and again gives deterministic limits.
+
+For $r>r_*$ the only change in the constrained proof is the upper wall. It is $1+c_0$ instead of $2$ in (6), with the unrestricted endpoint $b_*=(1+r)/(1-r)>1+c_0$. In the quantile approximation one may mix with the uniform law on $[0,1+c_0]$, whose density is strictly less than one. To allow arbitrary $M_n-c_0n=o(n)$, first compress this mixture into a slightly smaller interval strictly inside the target interval while preserving the density bound, and only then let the mixing amount tend to zero. The support and inverse-moment argument at the wall applies verbatim with $2$ replaced by $1+c_0$, so the last first part divided by $n$ tends to $c_0$. All character and ceiling arguments use just this edge information, bounded scaled heights and the limiting row law. Finally in the comparison of two projected heights the incoming arguments are still strictly less than one whenever the target lies above the lower obstacle. This gives the asserted selections for the new ratio.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Free126.slack}, \texttt{Free126.burke}, \texttt{Free126.noGap} and \texttt{Free126.squeezeSecond} check the slack, geometric involution, comparison and interlacing bounds. \texttt{Aspect126.line} and \texttt{Aspect126.wall} verify recovery and the moving threshold. The variational, asymptotic character and probability arguments are in the text. Enumeration checks all 980 free configurations at size three.\par}
+
+The accompanying \texttt{Kenyon126.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S126} Richard Kenyon, István Prause, \href{https://arxiv.org/pdf/2101.04195}{\emph{The genus-zero five-vertex model}}.
+\bibitem{QuestionSource} Richard Kenyon, István Prause, \href{https://arxiv.org/pdf/2101.04195v3\#page=26}{The genus-zero five-vertex model, \S{}5, Question 1 and the conjecture on p. 21}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

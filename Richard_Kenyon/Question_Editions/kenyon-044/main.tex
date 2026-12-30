@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The infimum of the critical path partition function},
+pdfsubject={Kenyon research questions, no. 44}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{The infimum of the critical\\path partition function}\\[0.4em]
+\large Kenyon research questions, no. 44}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The infimum over rectangular tori at equal critical weights is two. On every finite torus with both periods at least two we give an explicit positive gap. A comparison with the probability of two arrow cycles gives sequences approaching the infimum.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Minimum partition function across aspect ratios~\cite{QuestionSource}.
+
+Each independent arrow map contains at least one cycle. Its subsets of cycles, counted with their multiplicities across arrow maps, give the path normalization. The gap comes from complete parallel rows or columns. For sharpness the disjoint-occurrence bound controls the entire exponential moment using the two-cycle estimate of \cite[Proposition 4]{HK}.
+
+\section{Definitions}
+
+We use the questions in \href{https://arxiv.org/pdf/math/0111199}{Kenyon and Wilson, Section 6} at $a=1$, $b=c=1/2$. Number the periods $n$ horizontally and $m$ vertically, swapping the letters if necessary. Write $N=nm$.
+
+\section{The arrow and path laws}
+
+Choose independent fair outgoing arrows at the vertices, east or north. A directed simple cycle $i$ of length $\ell_i$ has probability $q_i=2^{-\ell_i}$. A family of cycles present in one map is vertex-disjoint, so the joint probability is the product of the individual ones. Conversely disjoint cycles extend to an arrow map. With $X$ the number of cycles and $\mu=\mathbb EX$, the path partition sum is $Z=\mathbb E2^X$, since the sum counts all subsets of the present cycles. See \href{https://arxiv.org/pdf/0806.1236\#page=3}{Hammond and Kenyon, Theorem 1.1}.
+
+The following inequalities keep the two laws distinct. For a chosen path family $T$ under the path weights write $\pi_i=P(i\in T)$. Erasing a marked cycle gives an injection into allowed families and divides its weight by $q_i$. Hence $\pi_i\le q_i$. On the other hand $\mathbb E|T|=\mathbb E[X2^X]/(2Z)\ge\mu/2$, since $X$ and $2^X$ are increasing together. Every arrow map has a cycle, so $2\le Z\le e^{3\mu}$, the upper bound following by expanding $4^X$ over subsets. 
+\section{Finite gaps and a sharp probability comparison}
+
+For the fair arrow representation on a torus of horizontal length $n\ge2$ and vertical length $m\ge2$, the partition function obeys
+\[
+Z\ge2+m(m-1)4^{-n}+n(n-1)4^{-m}.
+\]
+This gives an explicit positive gap at every finite size.
+
+\textbf{Proof.} Write $X$ for the number of arrow cycles, $R$ for the number of rows directed entirely east and $C$ for the number of columns directed entirely north. We have $X\ge1$ and $R+C\le X$. For integers $a\ge1$, $2^a\ge2+a(a-1)$ by induction. Hence $2^X\ge 2+R(R-1)+C(C-1)$. Average using the independence of distinct rows and separately of distinct columns. The probabilities for the two kinds of complete lines are $2^{-n}$ and $2^{-m}$. No independence between a row and a column was used.
+
+One may also keep all higher even terms. Since $R,C$ cannot both be positive, subtracting two from each of $2^{\max(1,R)}$ and $2^{\max(1,C)}$ and adding the results gives at most $2^X-2$. This replaces each quadratic correction by $(1+z)^l+(1-z)^l-2$ for the corresponding line probability $z$ and line count $l$.
+
+Lean checks both the exponential inequality and the joint quadratic bound. The expectation identity and the binomial refinement use the stated arrow law.
+Let $t_j=\mathbb P(X\ge j)$ and $\delta=t_2$, for the independent arrows. We claim
+\begin{equation}\label{linear}
+                   2\delta\le Z-2\le\frac{6\delta}{1-4\delta}
+                             \qquad(4\delta<1).
+\end{equation}
+In fact $t_{j+k}\le t_j t_k$ by the van den Berg--Kesten--Reimer inequality for arbitrary events on a finite product \cite{BKR}. The ordered arrows on the sites of any $j$ distinct cycles already certify $X\ge j$. Any further $k$ cycles have disjoint sets of sites and certify $X\ge k$. Thus the event on the left is contained in the disjoint occurrence of the two events. In particular $t_{2l+1}\le t_{2l}\le\delta^l$. By the tail sum identity,
+\[
+       Z-2=\sum_{j\ge2}2^{j-1}t_j
+       \le\sum_{l\ge1} (2^{2l-1}+2^{2l})\delta^l ,
+\]
+which gives the upper bound. Retaining just $j=2$ gives the lower bound.
+
+For $m=n+\lfloor C\sqrt{n\log n}\rfloor$ and fixed $C>\sqrt2$, Hammond and Kenyon \cite[Proposition 4]{HK} give $\delta\le n^{1/2-C^2/4+\epsilon}$ eventually for every $\epsilon>0$. Taking $\epsilon$ small in \eqref{linear} shows that the infimum two is approached. The finite gap precludes its attainment for $n,m\ge2$. In particular for any prescribed positive power one can choose a fixed $C$ to obtain a faster rate of approach than that inverse power along the resulting sequence.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Arrows44.partition} identifies the path sum, \texttt{RationalPeak.lower} supplies the lower estimate and \texttt{ArrowTail.bound} treats the tail. \texttt{Arrows44.minimum} is the infimum implication with a two-cycle hypothesis. The external probability estimate is applied explicitly.\par}
+
+The accompanying \texttt{Kenyon044.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KW} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/math/0111199}{\emph{Critical resonance in the non-intersecting lattice path model}}.
+\bibitem{HK} A. Hammond and R. Kenyon, \emph{Monotone loop models and rational resonance}, \href{https://arxiv.org/abs/0806.1236}{arXiv:0806.1236}.
+\bibitem{BKR} L. Goldstein and Y. Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267}{arXiv:1508.07267}, for the disjoint-occurrence theorem and references.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/math/0111199v4\#page=24}{Critical resonance in the non-intersecting lattice path model, \S{}6, paragraph 1, minimum across aspect ratios}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

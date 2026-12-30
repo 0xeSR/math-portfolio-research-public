@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Graded state spaces for the positive quantum dimer model},
+pdfsubject={Kenyon research questions, no. 288}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Graded state spaces for the\\positive quantum dimer model}\\[0.4em]
+\large Kenyon research questions, no. 288}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We realize each coefficient of the positive quantum $n$-dimer partition function as the dimension of a graded piece in a direct sum of foam state spaces. The construction preserves the multiplicity of each edge. A signed cycle statistic gives an exact recurrence and shows that, on every fixed graph with at least two matchings, the normalized coefficient distribution has Gaussian fluctuations of order $n^{3/2}$.
+
+\end{abstract}
+
+\section{The coefficient as a dimension}
+
+Let $G$ be a plane bipartite graph as in \cite{D} with $N$
+vertices of each color and at least one perfect matching.
+The question at the end of page~4 of \cite{D} asks for an
+interpretation of the coefficients of $Z^+_{q,n}(G)$. We
+use its positive ciliation and normalization by
+$q^{-N\binom n2}$. Throughout, $q$ is formal.
+
+Choose one auxiliary perfect matching $P$. For each
+multiplicity vector $m$ of an $n$-dimer, form the following
+closed Murakami--Ohtsuki--Yamada (MOY) graph $\Gamma_m$.
+\begin{enumerate}[leftmargin=1.5em]
+\item Keep each positive edge with label $m_e$ and orient it
+from black to white.
+\item Alongside each edge of $P$ run a separate return edge
+of label $n$ from white to black. Use parallel tracks in an
+edge strip, even if the original multiplicity is zero.
+\item In a small vertex disk, split the incoming label $n$
+at a black vertex into the incident labels in their order
+by a planar binary tree. At a white vertex use the reverse
+merge. Suppress bivalent points. The labels in the tree
+are the sums below each split.
+\end{enumerate}
+The return edge supplies a starting point for this order.
+Every interior label belongs to $\{1,\ldots,n\}$. A lone
+strand of label $n$ simply continues.
+
+Write $\mathcal F_n$ for the Robert--Wagner foam functor
+\cite[Theorem~3.30]{RW}, with coefficient ring
+$R_n=\Z[X_1,\ldots,X_n]$. Specialize all variables to zero
+over $\mathbb Q$. For $n\ge2$ set
+\[
+ \mathcal H(G,n)=
+ \bigoplus_m \mathcal F_n(\Gamma_m)\otimes_{R_n}\mathbb Q .
+\]
+The summands are spaces of foams from the empty graph modulo
+the common kernel of all closure evaluations, with the
+specialization taken after that construction. Thus the
+definition does not require the desired coefficient list.
+
+\begin{theorem}\label{main}
+For every integer $d$,
+\[
+ [q^d]Z^+_{q,n}(G)=\dim_{\mathbb Q}\mathcal H(G,n)_d .
+\]
+The corresponding statement holds separately in each
+multiweb degree $m$. The graded dimensions are independent
+of the auxiliary matching and of the binary trees.
+\end{theorem}
+
+At rank one use one copy of $\mathbb Q$ in degree zero for
+each perfect matching. Theorem~\ref{main} also shows that for
+every rank the graded vector space is determined up to
+isomorphism by its graph data. We do not require a canonical
+isomorphism between different constructions.
+
+\section{Checking the grading}
+
+Write $\mathcal M$ for the set of perfect matchings. If
+$A,B\in\mathcal M$, take the alternating cycles in
+$A\triangle B$, following $A$ from black to white and $B$
+from white to black. Let $\omega(A,B)$ be the number of
+clockwise cycles minus the number of counterclockwise
+ones. A two-edge cycle is allowed. In particular
+$\omega(B,A)=-\omega(A,B)$.
+
+An edge coloring of $m$ by pigment sets is equivalent to an
+ordered list $(M_1,\ldots,M_n)$ of perfect matchings with
+sum $m$. A return edge in $\Gamma_m$ carries all pigments,
+so these are exactly the MOY colorings. Internal tree colors
+are forced by disjoint union. Put
+\[
+ D(M_1,\ldots,M_n)=\sum_{i<j}\omega(M_i,M_j).
+\]
+For the pair $i<j$, Robert's rule \cite[Definition~2.5]{R}
+keeps precisely the edges containing one of the pair and
+reverses the smaller pigment. Hence all return edges disappear.
+Within each vertex tree, common initial portions disappear
+and the remaining branches join the two distinct legs,
+or nothing survives if the legs agree. No circle can lie
+wholly in that tree. The resulting oriented circles are the
+above alternating cycles with orientation reversed. Their
+counterclockwise count minus clockwise count is exactly the
+summand of $D$. Robert's theorem \cite[Theorem~2.6]{R}
+therefore gives
+\[
+ \langle\Gamma_m\rangle_n=
+ \sum_{\sum_i M_i=m}q^{D(M_1,\ldots,M_n)}.
+\]
+Reversing the pigment order changes the sign of $D$, so
+the answer is unchanged under the opposite global convention.
+
+We verify directly that this is the normalized dimer trace.
+This step fixes the shift for repeated edges. Use
+\cite[Propositions~3.19 and 3.29, Theorem~3.24]{D}.
+Choose the diagonal identity connection $Q^{a_e}$ on edges
+oriented from black to white, where
+$Q_{ii}=q^{n+1-2i}$. Such integer exponents are obtained by
+the dual tree construction in \cite[Section~3.5.1]{D}.
+For a fixed coloring put $s_i=\sum_{e\in M_i}a_e$.
+The signs are positive term by term, since at $q=1$ the
+sum of the signs equals the number of colorings. The
+normalized exponent is
+\[
+ \sum_e\binom{m_e}2+\sum_v\ell(\sigma_v)
+ +\sum_{i=1}^n(n+1-2i)s_i-N\binom n2 .
+\]
+The first term sums $|M_i\cap M_j|$ over $i<j$. The second
+counts inversions of individual pairs in the linearly
+ordered vertex lists, with pigments on a common edge in
+increasing order. The third term is $\sum_{i<j}(s_i-s_j)$.
+
+Fix a pair and one counterclockwise cycle of length $2L$
+oriented using the smaller pigment from black to white.
+Let $k$ be the number of cilia at its boundary vertices
+pointing inside the cycle. The inversion count on it is $k$.
+Indeed the order at black vertices is counterclockwise
+from the cilium and at white vertices clockwise. With the
+cilium outside, the smaller pigment comes first at either
+color. Moving it inside reverses the pair.
+
+The monodromy exponent around this cycle is $L-1-k$.
+To see this, sum the bounded face exponents
+$\ell_f/2-1-k_f$ from \cite[Definition~3.23]{D}. With $V_0$
+interior vertices, $E_0$ nonboundary edges inside and $F_0$
+faces, this sum is
+\[
+ E_0+L-F_0-(V_0+k)=L-1-k
+\]
+by Euler's formula for the disk. Here we work in the
+connected component of the graph, using the componentwise
+construction for a disjoint union. Shared edges cancel in
+$s_i-s_j$. The common-edge correction leaves $-L$ per
+cycle from the normalization. The total for this cycle is
+$k+(L-1-k)-L=-1$. For clockwise traversal the inversion
+count is $2L-k$ and the monodromy changes sign, giving $+1$.
+Thus the exponent equals $D$ exactly.
+
+Finally \cite[Theorem~3.30 and Remark~3.31]{RW} identify
+the graded rank of the free foam module with the MOY
+evaluation, so specializing the variables gives the
+claimed graded dimensions. This proves Theorem~\ref{main}.
+
+\section{A recurrence and a limit law}
+
+The circle formula also gives a recurrence with no ciliation
+data. For a vector of multiplicities $\alpha=(\alpha_A)_{A\in
+\mathcal M}$ of matching types, let $P_\alpha$ sum $q^D$
+over the distinct orderings of this multiset. Removing the
+first matching gives
+\[
+ P_0=1,\qquad P_\alpha=\sum_{\alpha_A>0}
+ q^{\sum_B\alpha_B\omega(A,B)}P_{\alpha-\mathbf e_A}.
+\]
+Sum over $|\alpha|=n$ for the partition function. For fixed
+$G$ the number of states and the range of exponents are
+polynomial in $n$.
+
+\begin{theorem}
+Let $U,V$ be independent uniform perfect matchings. Define
+\[
+ g(A)=\mathbb E\,\omega(A,V),\qquad
+ a=\mathbb E\,\omega(U,V)^2,\qquad b=\mathbb E\, g(U)^2 .
+\]
+Choose an integer $D_n$ with probability
+$[q^d]Z^+_{q,n}/|\mathcal M|^n$ at $d$. Its mean is zero and
+\[
+ \operatorname{Var}(D_n)=\binom n2 a+2\binom n3 b .
+\]
+If $|\mathcal M|\ge2$, then $b>0$ and
+$n^{-3/2}D_n$ converges in law to $\mathcal N(0,b/3)$.
+\end{theorem}
+\begin{proof}
+Take i.i.d.\ uniform matchings $M_i$ and use the circle
+formula. The kernel
+$h(A,B)=\omega(A,B)-g(A)+g(B)$ has mean zero in either
+argument with the other fixed, by antisymmetry. Thus
+\[
+ D_n=\sum_{i=1}^n(n+1-2i)g(M_i)+\sum_{i<j}h(M_i,M_j).
+\]
+The two sums are orthogonal in $L^2$, and different terms of
+the second are orthogonal even if they share an index.
+The variances are $n(n^2-1)b/3$ and $\binom n2(a-2b)$.
+This proves the formula.
+
+For positivity choose a piecewise linear planar drawing.
+Assign each matching the sum of the integrals $\int x\,dy$
+on its edges directed from black to white. Choose a
+maximizer $A$. For each $B\ne A$ and every individual
+alternating cycle, replacing just that cycle's $A$-edges by
+its $B$-edges is a perfect matching. The integral difference
+is the signed area of the simple cycle, which cannot be zero
+and must be positive by maximality. Hence all cycles for
+$(A,B)$ run counterclockwise and $g(A)<0$. This proves $b>0$.
+
+After the stated scaling the second sum tends to zero in
+$L^2$. The first is a triangular array of independent bounded
+centered variables with maximal absolute summand $O_G(n^{-1/2})$
+and total variance tending to $b/3$. The Lindeberg central
+limit theorem completes the proof.
+\end{proof}
+
+For the $4$ by $4$ vertex grid the supplied
+\texttt{foamgrades.py} checks all 1,296 ordered pairs by
+both signed areas and vertex inversions at a trivial ciliation.
+It reproduces every coefficient displayed in \cite[p.~5]{D}
+for ranks one through four and gives $a=47/27$, $b=35/54$.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{PigmentPairs.splitWeight}, \texttt{PigmentPairs.diskDegree} and \texttt{PigmentPairs.degree} check the exponent identity from the disk and cycle data. \texttt{GradedDimers.coefficient} and \texttt{GradedDimers.glue} verify the dimension identities. \texttt{GradedDimers.dual}, \texttt{GradedDimers.firstStep}, \texttt{GradedDimers.weights} and \texttt{GradedDimers.variance} check the reversal, recursion and moment algebra. The planar interpretation, foam functor and probabilistic limit are treated in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon288.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} D.~C.~Douglas, R.~Kenyon, N.~Ovenhouse, S.~Panitch and S.~Tata,
+\href{https://arxiv.org/pdf/2510.07543v3\#page=4}{A quantum $N$-dimer model}, arXiv:2510.07543v3.
+\bibitem{R} L.-H.~Robert,
+\href{https://arxiv.org/pdf/1512.02370v3\#page=3}{A new way to evaluate MOY graphs}, Definition~2.5 and Theorem~2.6.
+\bibitem{RW} L.-H.~Robert and E.~Wagner,
+\href{https://arxiv.org/pdf/1702.04140\#page=27}{A closed formula for the evaluation of $\mathfrak{sl}_N$-foams}, Theorem~3.30.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

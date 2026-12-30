@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Local Analytic Solutions by Generalized Characteristics},
+pdfsubject={Kenyon research questions, no. 227}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Local Analytic Solutions\\by Generalized Characteristics}\\[0.4em]
+\large Kenyon research questions, no. 227}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Every real-analytic coefficient in $z_x=f(z,\bar z)z_y$ admits an explicit convergent local Cauchy recursion. In the elliptic noncritical case an inverse construction reduces the equation to a linear integral iteration.
+
+\end{abstract}
+
+\section*{Question and result}
+
+For which real-analytic $f$ can one solve $z_x=f(z,\bar z)z_y$ explicitly?~\cite{QuestionSource}
+
+Expanding in the first independent variable determines every next coefficient from the preceding ones. Complexifying the two inverse variables gives a separate characteristic formula in which the data are a single holomorphic germ and its conjugate. This addresses explicit local analytic solutions.
+
+\section{The analytic Cauchy problem}
+
+For local analytic solutions of $z_x=f(z,\bar z)z_y$ every real-analytic $f$ works. Prescribe analytic $z(0,y)$ and recursively set
+\[\mathfit{z_{n+1}(y)=\frac1{n+1}[x^n]f(Z_n,\bar Z_n)\partial_y Z_n,
+ \qquad Z_n=\sum_{j\le n}x^j z_j(y).}\]
+
+The \href{https://encyclopediaofmath.org/wiki/Cauchy-Kovalevskaya_theorem}{analytic Cauchy theorem} gives convergence and uniqueness, including at critical points.
+
+\textbf{Characteristic form.} When $\Im f\ne0$ and the solution is locally invertible, complexify the inverse using $z,w$ in place of $z,\bar z$. Let $g$ extend $\bar f$. For $p=x_z,q=x_w$ solve
+\[
+p_w=q_z=(g_w p-f_z q)/(f-g).
+\]
+Give $p(z,w_0)$ an arbitrary holomorphic germ nonzero at the base point and $q(z_0,w)$ its conjugate. Integrate the right side along the two coordinate segments and iterate. On a small bidisk the operator is a contraction since the coefficients are bounded and segment lengths shrink. Integrate $dx=p\,dz+q\,dw$ and $dy=-gp\,dz-fq\,dw$. Both forms are closed and real on the real slice. The Jacobian $(g-f)pq$ is nonzero there. Invert to recover the solution.
+
+Lean checks compatibility and the inverse identities. These are converging series, with no global or elementary closed-form assertion.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{AnalyticCoordinates.compatibility}, \texttt{AnalyticCoordinates.inverseDet} and \texttt{AnalyticCoordinates.recover} check closure and inverse differentiation. Convergence is justified by the analytic Cauchy theorem and the contraction argument in the text.\par}
+
+The accompanying \texttt{Kenyon227.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard Kenyon, \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2018/ICM-2018-vol4-ver1-eb.pdf\#page=452}{Limit shapes and their analytic parameterizations, \S{}4, item 4, printed p. 3169}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

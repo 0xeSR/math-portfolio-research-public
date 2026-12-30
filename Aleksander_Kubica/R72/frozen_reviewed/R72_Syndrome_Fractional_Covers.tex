@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Syndrome-aware fractional covers for budgeted stabilizer recovery},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Syndrome-aware fractional covers for budgeted stabilizer recovery}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a finite support-allocation problem that retains both the syndrome and logical Pauli class of every error in a stabilizer code. A direct logical support cover yields a fixed randomized syndrome decoder whose worst payoff is bounded by four times the cover cost, without needing to know the error-rate allocation. The finite syndrome optimum, deficit elimination, incidence weak duality and construction of this fixed decoder have independent Lean replays. A separate written argument identifies the sharp infinitesimal minimax recovery coefficient for system-only local Markov generators with the same finite syndrome linear program. This operational identification, strong linear-programming duality and the physical stabilizer realization remain ordinary mathematical proofs, rather than end-to-end formal verification of quantum channels.
+\end{abstract}
+
+\section{Finite support geometry}
+Let \(I\) be a finite site set and \({\cal E}\) a finite list of errors with nonempty supports \(S_e\subset I\). Each error has either a nonzero syndrome \(s(e)\) and color \(g(e)\) in a fixed nonempty finite set of colors \(G\), or zero syndrome. Among zero-syndrome errors distinguish the direct logical errors, denoted \({\cal D}\), from the harmless ones. Assume the following composition property: if \(e,f\) have the same nonzero syndrome but different colors, some \(c\in{\cal D}\) has \(S_c\subset S_e\cup S_f\). The site capacities are \(a_i\ge0\). An allocation consists of rates \(\lambda_e\ge0\) with
+\[
+ \sum_{e:i\in S_e}\lambda_e\le 2a_i,\qquad i\in I .
+ \tag{1}
+\]
+A randomized decoder is a probability vector \(d_{s,\cdot}\) on \(G\) for each nonzero syndrome. Its payoff is
+\[
+ F(\lambda,d)=\sum_{e\in{\cal D}}\lambda_e+
+  \sum_{e:s(e)\ne0}(1-d_{s(e),g(e)})\lambda_e.
+ \tag{2}
+\]
+The factor two in (1) is chosen to match the dissipative norm convention in Section 3.
+
+For \(w_i\ge0\) write \(w(S)=\sum_{i\in S}w_i\). A direct logical cover satisfies \(w(S_e)\ge1\) for \(e\in{\cal D}\). Define
+\[
+ R(a)=\min\left\{\sum_i a_iw_i:w\ge0,\ w(S_e)\ge1\ (e\in{\cal D})\right\}.
+\]
+This minimum exists over the reals: every feasible weight can be clamped to one without violating a cover inequality, and the resulting feasible set is compact.
+
+\begin{theorem}[Finite fixed-decoder cover certificate]\label{finite}
+For every direct logical cover \(w\), there exists a single decoder \(d\), independent of the rates, such that
+\[
+ F(\lambda,d)\le 4\sum_i a_iw_i
+\]
+for all rates satisfying (1). This conclusion, as well as the local color optimum and deficit equivalence in the proof, holds over an arbitrary linearly ordered field with the finite support hypotheses above.
+\end{theorem}
+\begin{proof}
+For a fixed syndrome \(s\), let \(D_{s,g}\) be the minimum of \(w(S_e)\) among errors of color \(g\) in syndrome \(s\); set \(D_{s,g}=1\) for an absent color. If \(g\ne h\) are both present, choose their minimizing representatives. The composition property and nonnegative weights imply
+\[
+ D_{s,g}+D_{s,h}\ge1.
+\]
+The same inequality holds if either color is absent. Thus at doubled weights at most one color has \(2D_{s,g}<1\), and
+\[
+ \sum_g(1-2D_{s,g})_+\le1.
+ \tag{3}
+\]
+In general a probability vector satisfies \(d_g+x_g\ge1\) for every color exactly when \(\sum_g(1-x_g)_+\le1\): necessity follows by summation, and for sufficiency allocate the nonnegative deficits first and put the remaining probability on any one color. Apply this to (3) to construct \(d\). Then \(1-d_{s,g}\le 2D_{s,g}\le2w(S_e)\) for every error of that color. Direct logical errors have unit payoff, also at most \(2w(S_e)\), and harmless errors have zero payoff. Thus finite incidence summation gives
+\[
+ F(\lambda,d)\le2\sum_e\lambda_e w(S_e)
+ =2\sum_i w_i\sum_{e:i\in S_e}\lambda_e
+ \le4\sum_i a_iw_i.
+\]
+No extremizing choice of an error-rate list is used.
+
+For reference, the exact syndrome minimum in (2) for prescribed rates is
+\[
+ \min_{d_{s,\cdot}}\sum_g(1-d_{s,g})\lambda_{s,g}
+ =\sum_g\lambda_{s,g}-\max_g\lambda_{s,g},
+ \qquad
+ \lambda_{s,g}=\sum_{e:s(e)=s,\ g(e)=g}\lambda_e .
+ \tag{4}
+\]
+Indeed the subtracted weighted average is at most the maximum, attained by a point mass at a maximal color. This proves the asserted finite color optimum.
+\end{proof}
+
+\section{The exact real linear program}
+For finite real data define
+\[
+ B(a)=\max_{\lambda\ \text{satisfying }(1)}
+ \left[\sum_{e\in{\cal D}}\lambda_e+
+ \sum_{s\ne0}\left(\sum_g\lambda_{s,g}-\max_g\lambda_{s,g}\right)\right].
+ \tag{5}
+\]
+All supports are nonempty, so \(\sum_e\lambda_e\le2\sum_i a_i\); the feasible set is compact. Formula (5) is a linear program after adjoining a variable \(t_s\ge\lambda_{s,g}\) for each color and replacing the maximum by \(t_s\) in the objective.
+
+\begin{theorem}[Written minimax and covering identity]\label{dual}
+Over the reals,
+\[
+ \begin{split}
+ B(a)&=\min_d\max_{\lambda\text{ satisfying }(1)}F(\lambda,d)\\
+ &=2\min_{w,d}\sum_i a_iw_i ,
+ \end{split}
+ \tag{6}
+\]
+where \(w\ge0\), \(d\) is a decoder, and the constraints in the last minimum are
+\(w(S_e)\ge1\) for all \(e\in{\cal D}\) and
+\(w(S_e)+d_{s(e),g(e)}\ge1\) for all nonzero-syndrome errors. Eliminating \(d\) gives the equivalent constraints
+\[
+ w(S_e)\ge1\ (e\in{\cal D}),\qquad
+ \sum_g(1-D_{s,g})_+\le1\quad(s\ne0).
+ \tag{7}
+\]
+In particular \(2R(a)\le B(a)\le4R(a)\).
+\end{theorem}
+\begin{proof}
+The payoff (2) is bilinear on two finite compact polytopes, so the elementary finite minimax theorem and (4) give the first equality. For fixed \(d\) the maximizing program is a fractional packing with incidence coefficients and capacities \(2a_i\). Its ordinary finite linear-programming dual is exactly the minimum in (6), with nonnegative weights and one inequality per error. The harmless zero-syndrome errors add only trivial inequalities. Minimize jointly over \(d\), which can be chosen once from the known capacities. The deficit equivalence proved above yields (7). Relaxing the syndrome constraints gives the lower bound \(2R(a)\). Theorem \ref{finite} with a minimizing direct cover gives the upper bound. These uses of strong duality and finite minimax are written mathematics; the archived formal incidence theorem establishes the weak-dual inequality directly.
+\end{proof}
+
+\section{A written operational interpretation for stabilizer codes}
+Let \(J:\mathbb C^{2^k}\to(\mathbb C^2)^{\otimes n}\) be a stabilizer encoding isometry, \(k\ge1\). All Pauli errors below are physical Pauli operators modulo scalar phases. Syndromes are commutation outcomes with fixed independent stabilizer generators. For each syndrome choose a physical Pauli representative \(Q_s\), with \(Q_0=I\). Then \(V_s=Q_sJ\) is an isometry onto the syndrome subspace. Every Pauli \(E\) of syndrome \(s\) satisfies
+\[
+ EJ=\text{phase}\cdot V_s p_{g(E)},
+\]
+where \(p_g\) is a logical Pauli. The color of a zero-syndrome error is its ordinary logical Pauli class. Let the finite error set consist of all nonidentity physical Paulis, with a direct logical error when \(s=0\) and \(g\ne I\). Different colors in the same syndrome compose to a nontrivial zero-syndrome logical Pauli with support in the union. This verifies the composition property of Section 1. Changing the representatives \(Q_s\) just permutes the nonzero-syndrome colors.
+
+Let \(\Phi_\varepsilon\) be a system-only time-dependent Markov channel on the fixed physical sites, generated over a unit time interval by a sum of supported GKSL terms
+\[
+ {\cal L}_{S,t}(X)=-i[H_{S,t},X]
+ +\sum_\nu L_{S,t,\nu}XL_{S,t,\nu}^\dagger
+ -\frac12\left\{\sum_\nu L_{S,t,\nu}^\dagger L_{S,t,\nu},X\right\}.
+\]
+Each support \(S\ne\varnothing\); time dependence is integrable, and the adjoint products are summed within the indicated supported row. Define
+\(h_{S,t}=\|H_{S,t}\|\),
+\(g_{S,t}=\tfrac12\|\sum_\nu L_{S,t,\nu}^\dagger L_{S,t,\nu}\|\).
+Impose for every site
+\[
+ \int_0^1\sum_{S\ni i}(h_{S,t}+g_{S,t})\,dt\le\varepsilon a_i .
+ \tag{8}
+\]
+There are no uncharged system Hamiltonian controls or persistent auxiliary systems in this stated model. The norm convention in (8) is the aggregate row norm; the same argument applies to the larger sum-of-squared-jump-norm charge by inclusion and the Pauli lower-bound examples.
+
+\begin{theorem}[Written infinitesimal recovery law]\label{physical}
+For a fixed finite stabilizer code and fixed \(a\), as \(\varepsilon\downarrow0\),
+\[
+ \sup_{\Phi_\varepsilon}\inf_{\cal R}
+ \frac12\|{\cal R}\Phi_\varepsilon\Ad_J-\id\|_\diamond
+ =\varepsilon B(a)+O(\varepsilon^2).
+\]
+The same expansion holds when the order of the two optimizations is reversed: there is one fixed syndrome decoder, depending on the code and \(a\) alone, achieving the upper bound for every allowed channel. The recovery operations in the infima are arbitrary CPTP maps to the logical system.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.}
+For any feasible \(\lambda\) use constant jumps \(\sqrt{\varepsilon\lambda_E}\,E\) with zero Hamiltonian and no other terms. These satisfy (8). Since Pauli conjugations commute, the resulting stochastic Pauli channel has single-error probabilities \(\varepsilon\lambda_E+O(\varepsilon^2)\), with identity probability \(1-\varepsilon\sum_E\lambda_E+O(\varepsilon^2)\). Products of two or more jumps have total probability \(O(\varepsilon^2)\).
+
+For clarity, the optimal entanglement fidelity of a stochastic Pauli channel on a stabilizer code is the sum of its maximal logical-class probabilities in each syndrome, a known syndrome maximum-likelihood fact \cite[Theorem 3]{FSW}. Here is the lower-bound argument including arbitrary recovery. For any recovery \({\cal R}\), its restriction after the isometry \(V_s\) is a CPTP logical map \({\cal R}_s={\cal R}\Ad_{V_s}\) with Kraus operators \(M_{sa}\). At the maximally mixed logical input,
+\[
+ \sum_g F_e({\cal R}_s\Ad_{p_g})
+ =\frac1{K^2}\sum_{g,a}|\Tr(M_{sa}p_g)|^2
+ =\frac1K\sum_a\Tr(M_{sa}^\dagger M_{sa})=1,
+ \qquad K=2^k .
+\]
+This uses the orthogonality of all logical Paulis in the Hilbert--Schmidt inner product. Each syndrome's weighted fidelity contribution is therefore at most its largest class probability, and choosing its most likely logical Pauli correction attains that bound. In the zero syndrome the identity class dominates for small \(\varepsilon\). Thus every recovery has \(1-F_e\ge\varepsilon\min_d F(\lambda,d)-O(\varepsilon^2)\). The trace-distance test against the maximally entangled state gives half diamond error at least \(1-F_e\). Taking a maximizing \(\lambda\) in (5) proves the lower bound. This bound allows realization-dependent recovery.
+
+\emph{Upper bound.}
+Choose the fixed minimizing decoder \(d\) in (6). It measures the syndrome; at nonzero \(s\), identifies the logical space using \(V_s\) and applies the inverse of a randomly chosen logical Pauli of color drawn from \(d_{s,\cdot}\). At zero syndrome use the exact code inverse.
+
+Consider first a support \(S\) for which every supported operator compresses to a scalar on the code. If physical Paulis \(E,F\) on \(S\) have the same syndrome, \(E^\dagger F\) is supported on \(S\) and preserves the code. Its compression is therefore a scalar of modulus one, so \(EJ,FJ\) are proportional. There is only one color available for each syndrome among Paulis supported on \(S\). Choose one representative \(E_{S,s}\) when that syndrome occurs.
+
+Expand each jump on \(S\) in the Pauli basis and project its action on the code to syndrome \(s\). For an appropriate scalar \(\ell_{\nu,s}\) this projected action is \(\ell_{\nu,s}E_{S,s}J\). Orthogonality of syndrome spaces gives
+\[
+ J^\dagger\left(\sum_\nu L_\nu^\dagger L_\nu\right)J
+ =\sum_{\nu,s}|\ell_{\nu,s}|^2 I
+ \le2g_S I .
+\]
+After the syndrome measurement and conditional Pauli correction each jump becomes a stochastic logical Pauli jump, with rates \(d_{s,g}|\ell_{\nu,s}|^2\). The zero-syndrome jump is scalar. For the anticommutator, the measurement retains only the diagonal zero-syndrome part of \(L^\dagger L JXJ^\dagger\) and its adjoint; this is exactly the scalar negative rate sum. The Hamiltonian compression is scalar, and its off-syndrome cross terms are likewise removed by the measurement. The decoded generator on this support thus has half diamond norm at most the sum of unmatched rates
+\(\sum_{\nu,s\ne0}(1-d_{s,g(E_{S,s})})|\ell_{\nu,s}|^2\).
+Assign to each representative \(E_{S,s}\) the physical witness rate \(\sum_\nu|\ell_{\nu,s}|^2\). Its incidence cost at any site is at most \(2g_S\).
+
+For any other support \(S\) there is a nontrivial direct logical Pauli supported on \(S\): expand a nonscalar compressed supported operator in the Pauli basis; a term with nonzero syndrome compresses to zero, and a zero-syndrome stabilizer compresses to a scalar. Hence a nonscalar term must contain a nontrivial logical Pauli. The diamond norm of the completely positive jump map equals the norm of its adjoint on identity, and the left and right multiplication terms are bounded by their operator norms. Therefore half the full supported generator norm is at most \(h_S+2g_S\), also after encoding and recovery. Charge it to the above direct logical Pauli with witness rate \(2(h_S+g_S)\). This artificial witness bounds the actual term; it is not an assumption that the actual noise is Pauli.
+
+Sum the witnesses and integrate in time. Their total normalized rates divided by \(\varepsilon\) satisfy exactly (1) by (8). The triangle inequality bounds the decoded first-order generator by \(\varepsilon\max_\lambda F(\lambda,d)=\varepsilon B(a)\).
+
+Finally, \(\int\|{\cal L}_t\|_\diamond\,dt\le4\varepsilon\sum_i a_i\), since each support is nonempty. The time-ordered integral expansion about identity has remainder bounded by \(e^u-1-u=O(u^2)\), where \(u\) is that integrated norm. Composition with encoding and the fixed decoder is diamond-contractive, and the decoder is the exact inverse at zero noise. Thus the physical error differs from its first-order generator bound by \(O(\varepsilon^2)\), uniformly in the allowed time dependence for the fixed code and capacities. This proves both assertions.
+\end{proof}
+
+\section{Prior results and exact verification scope}
+The disjointness of stabilizer codes introduced by Jochym-O'Connor, Kubica and Yoder \cite{JKY} measures largely nonoverlapping representatives of a logical Pauli. Bostanci and Kubica \cite[Section III.A, Theorem 2]{BK} use fractional packing linear programs for that setting. We do not claim novelty for support packing or its scalar dual. Fletcher, Shor and Win \cite{FSW} supply the optimal Pauli-syndrome likelihood rule; B\'eny \cite{Beny} gives the perturbative Knill--Laflamme criterion, and Beale et al.\ \cite{Beale} analyze syndrome-induced decoherence toward Pauli noise under coherent errors. Our supported-row witness bound is not an assertion that an arbitrary coherent channel is exactly Pauli. The distinct scoped object here is the syndrome-and-color deficit cover for a fixed budget-only decoder, and the written first-order reduction of arbitrary allowed supported system Markov terms to a feasible Pauli-rate witness. We do not claim historical priority for every ingredient.
+
+The archived Lean 4.33.0, Std-only independent replay is
+\path{R72_Syndrome_LP_Exact/lean/}, with the following principal declarations in namespace \texttt{SyndromeLP}:
+\begin{itemize}
+\item \path{exact_syndrome_rate_minimum}: exact finite color minimum and a minimizing point-mass decoder;
+\item \path{decoder_deficit_iff} and \path{doubled_cover_feasible}: exact probability feasibility;
+\item \path{incidence_weak_dual}: finite incidence bound with the capacity factor two;
+\item \path{fixed_decoder_factor_four}, \path{min_color_cover}, and \path{logical_cover_fixed_decoder}: finite representatives including absent colors, composition assumption, and a fixed decoder for all admissible allocations.
+\end{itemize}
+The four modules are \path{lean}, \path{DeficitCover.lean}, \path{IncidenceDual.lean} and \path{LogicalCover.lean}, with archived strict compilation and separate kernel checking. The seven principal endpoints above are among 34 named declarations. The formal result is Theorem \ref{finite} and its explicit finite ingredients. Strong LP duality and minimax equality in Theorem \ref{dual}, the physical Pauli-algebra realization and the full infinitesimal norm statement in Theorem \ref{physical} are written only; no named complex operator formalization is claimed.
+
+In particular there is no assertion of an exact finite-action recovery LP, no finite-temperature lifetime bound, no general nonstabilizer-code theorem, no efficient solution for exponentially many error classes, and no physical experiment. The remainder is not uniform in growing system size or total budget. The separate source research includes a more general reused-bath no-event analysis; it is not included in the operational theorem stated here. External review and historical priority remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{JKY} T.~Jochym-O'Connor, A.~Kubica and T.~J.~Yoder, \emph{The disjointness of stabilizer codes and limitations on fault-tolerant logical gates}, Phys.\ Rev.\ X 8, 021047 (2018); arXiv:1710.07256.
+\bibitem{BK} J.~Bostanci and A.~Kubica, \emph{Finding the disjointness of stabilizer codes is NP-complete}, Phys.\ Rev.\ Research 3, 043192 (2021); arXiv:2108.04738.
+\bibitem{FSW} A.~S.~Fletcher, P.~W.~Shor and M.~Z.~Win, \emph{Structured near-optimal channel-adapted quantum error correction}, Phys.\ Rev.\ A 77, 012320 (2008); arXiv:0708.3658.
+\bibitem{Beny} C.~B\'eny, \emph{Perturbative quantum error correction}, Phys.\ Rev.\ Lett.\ 107, 080501 (2011); arXiv:1102.3809.
+\bibitem{Beale} S.~J.~Beale, J.~J.~Wallman, M.~Guti\'errez, K.~R.~Brown and R.~Laflamme, \emph{Quantum error correction decoheres noise}, Phys.\ Rev.\ Lett.\ 121, 190501 (2018); arXiv:1805.08802.
+\end{thebibliography}
+\section*{AI disclosure}
+AI tools assisted with developing and checking arguments, formalization, and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}

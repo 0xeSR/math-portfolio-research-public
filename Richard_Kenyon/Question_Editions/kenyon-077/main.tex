@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Dyck row sums and the chord-length product},
+pdfsubject={Kenyon research questions, no. 77}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Dyck row sums and the chord-length product}\\[0.4em]
+\large Kenyon research questions, no. 77}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Kim's row formula gives a divisor of $n!$ for the absolute inverse-matrix sum. Comparing the subtree sizes with chord depths gives a coefficientwise product bound and an exact variance gap.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kim~\cite{J}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Inverse matrix row sums via chord lengths~\cite{QuestionSource}.
+
+Fix the lower path $\lambda$. For the skew region of area $a$ and a covering with $t$ tiles, the statistic in \cite[Theorem 1.1]{J} is $(a+t)/2$. It gives precisely the row generating function of \cite{D}. Setting $q=1$ gives $n!/\prod_v s_v$, an integer whose product with the integer denominator is $n!$.
+
+\section{The two sums}
+The inverse of the incidence matrix of the parenthesis reversals in \cite{D} is described, up to signs, by cover-inclusive Dyck tilings. For the fixed lower and upper boundaries we use the two corresponding refinements proved in \cite{J}.
+
+For a Dyck path with $n$ chords, let $s_v$ be the size of the subtree rooted at chord $v$ in the nesting forest, and $h_v$ its depth counting the root as one. These are the chord lengths and heights used in \href{https://dmtcs.episciences.org/3046/pdf\#page=3}{Kim, Theorems 1.1--1.2}. For $[k]=1+q+\cdots+q^{k-1}$ the two refined absolute sums are
+\[
+R(q)=\frac{[n]!}{\prod_v [s_v]},\qquad C(q)=\prod_v [h_v].
+\]
+The refinements use Kim's respective statistics, which need not be the same. Then $R(q)C(q)-[n]!$ has nonnegative integer coefficients. Equality holds exactly when every tree of the forest is a chain. At $q=1$ this bounds the ordinary product below by $n!$ with the same equality cases.
+
+\textbf{Proof.} For integers $i\ge b\ge1$,
+\[
+[i][b+1]-[i+1][b]=q^b[i-b].
+\]
+A transfer of one unit from size $i+1$ to size $b$ therefore increases the product coefficientwise, strictly if $i>b$. The notation $[0]=0$ covers the other case.
+
+Transform subtree sizes to depths recursively in each tree. First transform the forest below its root, leaving the new root size $m+1$ untouched for $m$ descendants. List the descendants in preorder. Their current depths $b_i$ within that forest satisfy $b_i\le i$. Process them in reverse order. When visiting index $i$ the root reservoir has size $i+1$. Give one unit to $b_i$, leaving $i$ in the reservoir. The final sizes are exactly the depths in the enlarged tree. Thus $\prod[h_v]-\prod[s_v]$ is coefficientwise nonnegative. Multiplication by $R$ preserves this, since it counts tilings by Kim's theorem. Every transfer is an equality exactly when the descendants in each preorder form a single chain, with no branching. Each equality forest is an ordered list of chains, giving $2^{n-1}$ equality paths when $n\ge1$.
+
+Lean verifies the transfer identity and the entire reverse induction for one root attachment over a commutative semiring, including $\mathbb N[q]$. The forest interpretation and use of Kim's theorem are in prose. The enumeration tests the comparison and equality criterion through semilength ten.
+
+
+\section{Distributions at unit weight}
+
+For the same Dyck path, sample independent row and column statistics with generating functions $R(q)/R(1)$ and $C(q)/C(1)$ from \href{https://dmtcs.episciences.org/3046/pdf\#page=3}{Kim's formulas}. Let $Z$ be their sum and $I_n$ the inversion count of a uniform permutation. For every convex function $\phi$,
+\[\mathfit{\mathbb E\phi(Z)\le\mathbb E\phi(I_n),\qquad
+\mathbb E Z=n(n-1)/4,\qquad
+\operatorname{Var}(I_n)-\operatorname{Var}(Z)=B/6,}\]
+
+where $B$ counts choices of an ancestor and an unordered pair of its strict descendants incomparable with one another. The variance gap is zero exactly for forests of chains.
+
+\textbf{Proof.} Each normalized $[a]$ represents a uniform variable on $0,\ldots,a-1$. Begin with the row statistic plus independent uniforms of sizes $s_v$. Their combined law has normalized polynomial $[n]!/n!$, hence is $I_n$ by sequential insertion. Apply the transfers above. In a move $(a,b)\mapsto(a-1,b+1)$ with $a\ge b+2$, the coefficient identity adds a unit of mass at every index $b,\ldots,a-2$ before renormalization. The old convolution has constant mass on this inner interval. Its restriction there is uniform and symmetric about the old mean. The remainder is symmetric about the same mean and farther away. Since $\phi(m+x)+\phi(m-x)$ is nondecreasing in $x\ge0$, the inner average is no larger. The normalized new law mixes the old law with that inner average. For $a=b+1$ the move merely interchanges sizes. Independent convolution preserves the convex comparison by conditioning on the other terms.
+
+A uniform of size $a$ has variance $(a^2-1)/12$. Each transfer in the reverse preorder above reduces the variance by $(i-b_i)/6$. Among the $i-1$ preceding descendants exactly $b_i-1$ are ancestors of the current chord inside the forest below the new root. The others are incomparable. Summing over $i$ and over all attached roots gives exactly $B/6$.
+
+Lean checks the transfer, the scalar mixing inequality and the variance difference. The symmetry, convex-order and counting arguments are written. The integer checks cover all 23,713 nonempty paths through semilength ten, including all hinge inequalities for the compared uniform products.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ChordBalance.step} and \texttt{ChordBalance.positive\_coefficients} verify the polynomial transfer. \texttt{ChordBalance.variance\_step} checks the change in variance. The row evaluation is Kim's theorem.\par}
+
+The accompanying \texttt{Kenyon077.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1007.2006}{\emph{Double-dimer pairings and skew Young diagrams}}.
+\bibitem{J} J.~S. Kim, \emph{Proofs of two conjectures of Kenyon and Wilson on Dyck tilings}, \href{https://arxiv.org/abs/1108.5558}{arXiv:1108.5558}.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1007.2006v2\#page=12}{Double-dimer pairings and skew Young diagrams, Conjecture 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

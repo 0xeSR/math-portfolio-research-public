@@ -1,0 +1,328 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in,top=0.82in,bottom=0.82in]{geometry}
+\usepackage[cmex10]{amsmath}\usepackage{amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\emergencystretch=3em
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\begin{document}
+{\small PRIVATE RESEARCH NOTES\hfill 26 DECEMBER 2026}\par
+\hrule
+\vspace{1em}
+{\LARGE\bfseries A nonisolated peak of the triangular sandpile}\par
+AI-assisted draft. Unrefereed and not formally verified. Private review only.\par
+\tableofcontents
+
+\section{The counterexample and its construction}\label{intro}
+
+Identify the triangular lattice with $\mathbb Z^2$ using the unit vectors at angles zero and $120$ degrees. The unoriented nearest steps are $e_1,e_2,e_1+e_2$. Write $\Delta$ for the sum of the six neighbour increments and $Q_P(x)=x^TPx/2$ for a symmetric matrix $P$. Let
+\[\Gamma=\{P:\text{some integer } O\ge Q_P \text{ on the lattice satisfies }\Delta O\le5\},\qquad\mathcal C=\bar\Gamma.\]
+The order on symmetric matrices is positive semidefinite order. A matrix of $\mathcal C$ is maximal if no different member dominates it, and isolated among maxima if it has a neighbourhood containing no other maximal matrix.
+
+\textbf{Theorem.} The triangular set $\mathcal C$ has a nonisolated maximal element. In particular the union of the downsets of isolated maxima is strictly smaller than $\mathcal C$. This answers the suggested equality in \href{https://arxiv.org/pdf/1208.4839#page=25}{Levine--Pegden--Smart, Problem 1} in the negative.
+
+Here is an explicit specification of the matrix. Start with the four vectors
+\[ (0,-1,0),\quad(1,1,2),\quad(1,1,0),\quad(4,1,4) \]
+and repeatedly append twice the sum of the last three minus the fourth from last. If the successive entries are $(k,p,q)$, let $z$ be the limit of $(p+\mathrm i q)/k$. Define
+\[ P_\infty=\frac32\begin{pmatrix}0&1\\1&0\end{pmatrix}
+ +\frac12\left(\begin{pmatrix}2&2001\\2001&0\end{pmatrix}
+ -\begin{pmatrix}\Re z&\Im z\\\Im z&-\Re z\end{pmatrix}\right)^{-1}.\]
+In Euclidean coordinates use $E^{-T}P_\infty E^{-1}$ where $E$ has columns $(1,0)$ and $(-1/2,\sqrt3/2)$.
+
+\subsection*{Plan of proof}
+
+The recursion is a chain in the square Apollonian packing. We need a property of its integer odometers slightly stronger than their usual maximum principle. In the square grid allow some sites to be retained with just the two horizontal neighbours. The direction matters. The tile argument in the next chapter shows that even with this allowance, no nonempty set obeying the local rules fits in a half-plane.
+
+Next transfer each square odometer to a triangular one. A square vertex gives a junction with four straight arms, and each square face gives a large odd square of the triangular lattice. The sites strictly between the junctions on an arm have Laplacian five. A set on which the odometer can be decreased by one must either occupy an entire arm interior or miss it. The precise rule at junctions is what necessitates the directional result in the square grid.
+
+Finally a finite slope argument proves that the matrices of the resulting periodic triangular odometers are maximal. The inverse matrix in the formula arises from transporting a quadratic by the gradient of an indefinite quadratic. Convergence alone would not ensure maximality of the limit. The Descartes recursion supplies approaching directions that exclude every possible strict improvement in positive semidefinite order.
+
+\subsection*{Scope and dependencies}
+
+The main external inputs are the tile and odometer theorems of \href{https://arxiv.org/pdf/1309.3267}{Levine, Pegden and Smart, arXiv:1309.3267v4}. The small finite tables are included with recursions and exact replay scripts. The separate tests of sample periods have no role in the proof. This result concerns the closure and leaves the earlier exact membership tests for the literal set intact. It does not assert that the displayed matrix has an unshifted integer representative.
+
+\clearpage
+
+\section{A directional burning rule on square tiles}\label{square-web}
+
+This chapter gives the square-lattice input to the triangular construction. We use \href{https://arxiv.org/pdf/1309.3267}{Levine, Pegden and Smart, The Apollonian structure of integer superharmonic matrices}, abbreviated LPS. The square graph here has only four neighbours. The directional rule below is weaker than the usual lowerability condition at some sites, so the maximality assertion of LPS alone would not suffice.
+
+\subsection*{The chain of circles}
+
+Write $(c,p,q)$ for the circle of curvature $c$ with complex center $(p+iq)/c$, with the usual line convention. Start with
+\[ C_{-3}=(0,-1,0),\quad C_{-2}=(1,1,2),\quad C_{-1}=(1,1,0),\quad C_0=(4,1,4).\]
+For $n\ge1$ replace the oldest circle in the quadruple by its Descartes reflection,
+\[ C_n=2(C_{n-1}+C_{n-2}+C_{n-3})-C_{n-4}.\]
+In particular $C_1=(12,7,12)$, $C_2=(33,17,30)$ and $C_3=(97,49,92)$. These belong to the band packing of LPS. Curvatures strictly increase starting at $C_{-1}$, by induction. From $C_3$ on, the three parents are distinct with curvatures at least four. For $C_n=(c,p,q)$ put
+\[ A_n=\frac1{2c}\begin{pmatrix}1+p&q\\q&1-p\end{pmatrix}.\]
+Use the integer square odometer $g$ constructed in LPS Lemma 10.1, with its tile decomposition and the periodicity (1.5) of Theorem 1.2. Thus $g-Q_{A_n}$ is affine plus a bounded periodic function. Denote the two coordinate second differences of $g$ by $g_{11},g_{22}$ and its forward mixed difference by $g_{12}$. Write $a=1-g_{11}$, $b=-g_{22}$.
+
+\textbf{Proposition.} For all $n\ge0$ one has $g_{12}\in\{0,1\}$. All pairs $(a,b)$ belong to the following table. If $S$ is a subset of the square grid and at each of its sites the rule in the corresponding row holds, then $S$ is empty or is not contained in any half-plane.
+
+\begin{center}\renewcommand{\arraystretch}{1.18}\begin{tabular}{ll}\hline
+Pair & Required neighbours in $S$\\\hline
+$(0,0)$ & All four\\
+$(1,-1)$ & Both horizontal neighbours\\
+$(1,0)$ & Both horizontal neighbours or at least three neighbours\\
+$(1,1)$ & At least two\\
+$(2,1)$ & At least one\\\hline\end{tabular}\end{center}
+
+The proof follows. A tile includes its grid vertices. Its boundary is its polygonal perimeter, and its strict interior vertices are those incident with four of its unit squares. When discussing an overlap we distinguish the shared unit squares from contact along a path of edges.
+
+\subsection*{Junction orientations}
+
+We need a direction refinement of the geometry in LPS Lemma 7.3. At a touching triple of positive-area tiles, three tiles occupy the four squares at the common vertex. One occupies two successive squares. Call the junction horizontal or vertical according to the straight side of that tile there. The three pairwise shared arcs run on three of the four rays. The two opposite rays have the direction just named. Indeed each pair touches along an edge ending at the junction, so the three incident labels all appear and one is repeated on successive squares. Here and below we use simple paths of contact, as in the definition of touching in LPS Section 7.
+
+For a child $C$ and its parents indexed cyclically in clockwise order, use $i,j,k$ for a cyclic permutation and $\mathrm i$ for the imaginary unit. Set $e_i=v_{kj}$, $t_i=v_{i0}$ with $0$ denoting the child. By LPS Lemma 5.1,
+\[ e_i+e_j+e_k=0,\qquad t_i=e_j-\mathrm i e_k,\qquad v_{0i}=\mathrm i t_i.\]
+Use doubled centers relative to the child center. Its two copies of parent $i$ have centers $\pm d_i$ with $d_i=(1-\mathrm i)e_i$. The following are the triples (T3), (T4), (T5) of LPS. We give the index and doubled center for each tile.
+\[\begin{array}{ll}
+ (T3)&(0,0),(0,2t_i),(0,-2t_j),\\
+ (T4)&(0,0),(0,2t_i),(i,(1+\mathrm i)t_i),\\
+ (T5)&(0,0),(i,(1+\mathrm i)t_i),(j,(1-\mathrm i)t_j).
+\end{array}\]
+When all tiles have positive area, their orientations are respectively \textbf{vertical, vertical, horizontal}. The small cases $C_0,C_1,C_2$ are tabulated below. For the inductive step rotate each triple through a quarter turn, using the 90-degree symmetry of the tile shapes. A touching triple of subtiles, one in each large tile, gives the orientation of the rotated triple, since the four incident squares in the small triple already exhaust the vertex.
+
+For the rotated (T3) take the subtiles with labels $k,j,i$ and centers
+\[ d_k,\quad 2\mathrm i t_i+d_j,\quad -2\mathrm i t_j+d_i.\]
+Denote the three centers by $P_k,P_j,P_i$. Then $P_j-P_i=(1+\mathrm i)e_k$ and the cyclic identities hold. This is (T5) for the largest of the three parents. To see it, start the cyclic list at that parent, say $i$. Its other two parents in the list $j,k$ occur consecutively in its own parent triple in that order, by the successor rule in LPS Section 5.2. Also $e_k=v_{ji}$ and $e_j=v_{ik}=\mathrm i v_{ki}$, so the offsets from $P_i$ are exactly $(1+\mathrm i)v_{ji},(1-\mathrm i)v_{ki}$. For the rotated (T4) take
+\[ P_j=-d_j,\qquad P_k=2\mathrm i t_i-d_k,\qquad P_i=-(1-\mathrm i)t_i.\]
+These satisfy the negatives of the preceding differences, so give the same type up to central inversion.
+
+For the rotated (T5) the two smaller centers are $F_i=-(1-\mathrm i)t_i$ and $F_j=(1+\mathrm i)t_j$. If parent $i$ is larger than $j$, take its other copy at $d_i$ inside the child. Then $F_i-d_i=2e_k$ and $F_j-d_i=(1+\mathrm i)e_k$, of type (T4). If $j$ is larger take its copy at $-d_j$. The displacement from $F_j$ to this copy is $-2\mathrm i e_k$ and from $F_j$ to $F_i$ it is $(1-\mathrm i)e_k$. Since $v_{ij}=-\mathrm i e_k$ this is also (T4). This proves the orientations by induction, reversing the quarter turn.
+
+\subsection*{Boundary second differences}
+
+In the left tiling by translates of the $C_n$ tile, the square Laplacian at every boundary vertex is one by LPS Lemma 10.2. We claim that at a boundary vertex the pair $(a,b)$ is $(1,-1)$ on a straight horizontal part of the individual tile, and $(0,0)$ otherwise. In particular a junction of the left tiling, which is vertical by (T3), has the latter type. By a straight part we mean that exactly two of the four adjacent squares belong to the specified tile and have the given straight side.
+
+Use the three base cases below. For $n\ge3$, choose a pair of left-adjacent tiles meeting at the vertex, across a vertical edge of the boundary network if any such edge is present there. The labels of the three possible periods are all parents of curvature greater than one. By LPS Lemma 9.8 and its boundary-string construction there are two left-adjacent ancestor tiles of the same smaller circle, one in each chosen tile, containing the vertex and covering all four of its neighbours between them. In the proof of that lemma these are copies in the strings of the corresponding parent. Their odometers agree on this cross with the smaller periodic odometer up to a common affine change, by the left-adjacency slope rule. Thus both second differences are inherited.
+
+If the smaller type is $(1,-1)$, the smaller tiling at this point consists of two tiles occupying the upper and lower pairs of squares. A three-tile junction is excluded by the smaller induction hypothesis. Both larger tiles must contain the respective pairs of squares. This is impossible if the larger interface uses a vertical edge at the vertex. Conversely, if the larger interface is straight horizontal, the smaller tiling there cannot have a vertical junction. At such a junction the two corner tiles alone would not cover the full cross, and the straight tile would straddle the horizontal line. Nor can the smaller pair turn a corner, since a three-square tile would straddle the line. Hence the smaller pair also meets along a straight horizontal segment. These arguments establish the claim at every vertex, using the fact that left junctions never have a horizontal through side.
+
+\subsection*{Interior seams}
+
+Consider $n\ge3$. Locally in this paragraph use $T$ for the child, $T_1,T_2,T_3$ for its parent shapes in decreasing size, and $T_4$ for the precursor. The labels now refer to the relative sizes, not the sequence indices. The precursor is smaller than all three parents. We may reflect across a horizontal line to put $1,2,3$ in clockwise order if needed. This preserves both coordinate second differences and the directions of all the paths under discussion. The conjugation symmetry of the tile formulas gives exactly the reflected layout, up to relabeling signs.
+
+We specify the incidence information used from LPS Lemma 7.3 (T6), Claims 7.5--7.7 and Figures 7.1--7.4. Put $A=T_1^+$, $A'=T_1^-$, $B=T_2^+$, $E=T_3^-$, and use the centrally opposite configuration at the other end. The following description is in terms of edges and their endpoints.
+
+\par\textbullet\ The two large tiles $A,A'$ overlap in one copy $R$ of $T_4$. The other four parent tiles have no area overlap with any parent tile.
+\par\textbullet\ At one end the paths $E/A$ and $E/B$ run in from the outer boundary to the same junction $J$. A path $B/A$ joins $J$ to $J'$, the junction of $B,A,A'$. The path $B/A'$ runs from the outer boundary to $J'$. There is a connector from $J'$ to the overlap. Use the half-turn of these statements at the other end.
+\par\textbullet\ The connectors and the footprint of $R$ exhaust the possible common vertices of $A,A'$. Except for the stated junctions the interfaces outside the overlap have no further branching. Every exterior endpoint used here is in more than one parent tile.
+
+For clarity, these paths can be read off by using the replacement $A\setminus R$ from the tiling in Claim 7.7. The contacts are simple edge paths with endpoints at the two incident triples. For the path between the two largest tiles, (T6) places the original intersection inside $R$ and the two contacts $Q_2^+/S_3^-$ and $Q_3^-/S_2^+$ of the double decomposition. The first of these contacts has a touching triple at one end with $B$ and at the other with $R$ by Claim 7.6. The other contact is its half-turn. In this chain $R$ is a smallest subtile inside each of $A,A'$, so it has no area overlap with any of the other subtiles of either one. These observations undo the replacement and give the listed incidences.
+
+Both junctions $J,J'$ have horizontal through direction. Indeed the adjacent copy $Q_2^+$ inside $A$ and the tile $B$ have doubled centers differing by $-2\mathrm i e_1$, taking $B$ as origin. The centers of $E$ and $S_3^-$ relative to $B$ are respectively $(1-\mathrm i)e_1$ and $-(1+\mathrm i)e_1$. These are the shifts in LPS Lemma 7.2, or follow by substituting the $d_i$ above. Thus at each end we have a quarter turn, possibly followed by a half-turn, of a (T4) configuration with the two copies of $T_2$ and one of $T_3$. The four incident squares show that replacing subtiles by their parent does not change the orientation.
+
+Now $g_{12}$ is zero or one everywhere, by the base tables and the fact that every unit square is in a parent tile, where the odometer changes only by an affine term. For the pure differences, any site strictly inside a parent inherits them. At the remaining interior sites, two boundaries give Laplacian one and three give zero by LPS Lemma 10.3. Its exceptional center with two boundaries does not arise, since the precursor has positive area. More explicitly the centered tile $R$ has its center strictly inside and shares the center of $T$. On a two-boundary path a straight horizontal interface has $g_{11}=0$ by the individual boundary rule. A straight vertical interface has $g_{22}=0$. At a bend the three-square side supplies both vertical neighbours and has $g_{22}=0$. At the connector endpoint on the overlap, one of the two largest tiles has three squares at the vertex, since together they contain four and have a shared square there. It gives the same conclusion. At a three-boundary junction the horizontal through tile gives $g_{11}=0$, so also $g_{22}=0$. This proves the asserted list. At a two-boundary site on a shared path, membership in $S$ forces both neighbours on that path, including the two at a turn. At a three-boundary junction, missing any two of the three incident path neighbours rules out membership, because at least one of the missing directions is horizontal.
+
+\subsection*{The finite-tile induction}
+
+We use a statement with a boundary allowance. Suppose a subset of the vertices of one tile obeys the table at every strict interior site of the subset. Its outer boundary sites, if any, must all belong to only one specified parent copy, each belonging to no other copy in the decomposition. Then every occupied strict interior site lies in the \textbf{strict interior of the specified copy}. With empty boundary there are no occupied sites. We do not assert emptiness when some allowed boundary sites actually occur.
+
+The three small cases are checked below. For $n\ge3$ all exterior endpoints of the listed paths are unoccupied, since each belongs to at least two parent copies. Propagate this absence along the two paths into $J$ and use the three-boundary rule there. Continue along the path from $J$ to $J'$ and the exterior path to $J'$, then along the connector up to and including its endpoint on the overlap. Repeat at the opposite end. All the cited path sites are therefore unoccupied.
+
+Each of the four smaller parent copies other than the specified copy, if any, now has empty occupied boundary. Induction rules out occupation in them. Choose one of the two largest copies which is not specified, say $A'$. Its only possibly occupied boundary sites lie strictly inside $A$. At such a site every incident square of $A'$ belongs to the overlap $R$. Consequently this is an exclusive portion of the boundary belonging to its one subtile $R$. Here the absence of area overlap of $R$ with the other subtiles inside $A'$ is important. Apply induction inside $A'$. Its occupied strict interior sites must lie strictly inside $R$, hence strictly inside $A$. Thus no boundary site of $A$ in the strict interior of $A'$ is occupied either. This leaves only the desired strict interior of $A$ if it is the specified tile. If not specified, $A$ has empty occupied boundary and we apply induction to it as well. Restrictions to a subtile are legitimate because the stencil of a strict interior site lies inside that subtile.
+
+Finally if $S$ hits the boundary network of the left tiling, the boundary second differences and the table force all paths on that connected network, which is periodic and not contained in any half-plane. If it misses the network, each tile has empty occupied boundary and the induction gives $S=\varnothing$. This proves the proposition.
+
+\subsection*{Small cases and how to check them}
+
+Here is a finite verification with the data included for reproduction. Coordinates for the tiles in this check are doubled, and tile centers are zero. Start the two unit tiles with a single square centered at zero and form each subsequent set of square centers by the six translates $\pm d_i$ above. The line contributes no square. For $(T3),(T4),(T5)$ use the displayed translated copies and take their common vertex. Counting the four incident squares gives the following strings in parent order, omitting triples with a line. Write $V$ for vertical and $H$ for horizontal.
+\[\begin{array}{c|ccc}
+n&(T3)&(T4)&(T5)\\\hline
+0&VVV&VV&H\\
+1&VVV&VVV&HHH\\
+2&VVV&VVV&HHH
+\end{array}\]
+
+The following arrays give local values up to affine additions. Rows are in decreasing vertical order. A star marks a missing vertex.
+\[\begin{array}{rrr}0&1&2\\0&1&1\\0&0&0\end{array}
+\qquad
+\begin{array}{rrrrr}*&9&12&15&*\\5&7&10&12&15\\3&5&7&9&11\\1&2&4&5&7\\ *&-1&0&1&*\end{array}\]
+\[\begin{array}{rrrrrrrr}
+*&*&-11&-9&-7&*&*&*\\
+*&-9&-8&-6&-5&-3&-1&*\\
+*&-6&-5&-4&-3&-1&0&2\\
+-3&-3&-2&-2&-1&0&1&2\\
+0&0&0&0&0&1&1&2\\
+3&2&2&1&1&1&1&*\\
+*&4&3&2&2&1&1&*\\
+*&*&*&3&2&1&*&*
+\end{array}\]
+
+For a direct check compute the mixed differences $m$ on all squares and the pure second differences $u,v$ on the strict interiors. Assign the proposed boundary pairs $(u,v)$, namely $(0,1)$ on straight horizontal sides, $(1,0)$ elsewhere. Identify vertices modulo $\{z:A_n z\in\mathbb Z^2\}$ in original lattice units. The entries agree on identification. The sums of $u,v,m$ over representatives are respectively $(1,0,2),(4,-3,6),(9,-8,15)$ for the three arrays. All mixed entries are zero or one. With $\nabla_j$ a forward difference and $\nabla_j^-$ the corresponding backward difference, direct substitution gives
+\[ \nabla_2 u=\nabla_1^-m,\qquad \nabla_1 v=\nabla_2^-m.\]
+The value $u+v$ agrees with the LPS Laplacian at every site by Lemmas 10.2 and 10.3, descending into a parent for its strict interior. These tests identify the actual second differences. Indeed $\Delta_\square m=\nabla_1\nabla_2(u+v)$, and the mean agrees with that of the mixed difference of $Q_{A_n}$. Hence the periodic difference from the actual mixed array is harmonic of mean zero and vanishes. The same conclusion for $u,v$ follows from the two displayed identities and their sum and means.
+
+For the boundary allowance calculation retain all strict interior sites and all allowed boundary sites. Repeatedly delete interior sites violating the table. Each deletion is necessary since further deletions cannot repair such a violation. With empty boundary the final interior is empty for all three. For each parent in clockwise order, allowing its entire exclusive boundary portion gives the following counts (boundary sites allowed, interior sites left), the same on opposing copies by central symmetry.
+\[\begin{array}{c|ccc}
+0&(0,0)&(1,0)&(1,0)\\
+1&(3,1)&(1,0)&(1,0)\\
+2&(7,4)&(1,0)&(3,1)
+\end{array}\]
+The survivors are strictly inside the allowed copy. For $n=1$ the lower large copy leaves $(0,-2)$. For $n=2$ the copy centered at $(3,1)$ leaves $(3,-1),(3,1),(3,3),(5,1)$ and the copy centered at $(1,-5)$ leaves $(1,-5)$. These tables are small integer substitutions. The accompanying bases.py implements the same checks and bases.log records their replay.
+
+\clearpage
+
+\section{Transferring the square rule to a triangular odometer}\label{lift}
+
+Take $g$ from the preceding chapter. Write $A$ for its matrix $A_n$ and take the fixed integer $N=1000$. Use square indices $p=(p_1,p_2)\in\mathbb Z^2$ and use $z=(i,j)$ on the triangular lattice with steps $\pm e_1,\pm e_2,\pm(e_1+e_2)$. Put $m=2N+1$ and define the integer function
+\[ D(p)=p_1(p_1-1)+m p_1p_2-2g(p),\qquad
+ B=\begin{pmatrix}2&m\\m&0\end{pmatrix}-2A.\]
+Thus $D-Q_B$ is affine plus periodic, and $D(p)\equiv p_1p_2\bmod 2$. Its coordinate second differences are $2a_p,2b_p$ from the preceding table. Its mixed difference $M_p$ is either $m$ or $m-2$. Define
+\[ c_p=(D(p+e_1)-D(p),D(p+e_2)-D(p)),\quad
+ d_p=c_p-(2a_p,2b_p),\qquad L_p(z)=p\cdot z-D(p).\]
+The following identities will be useful:
+\[\begin{aligned}
+ c_{p+e_1}&=c_p+(2a_{p+e_1},M_p),&
+ c_{p+e_2}&=c_p+(M_p,2b_{p+e_2}),\\
+ d_{p+e_1+e_2}&=c_p+(M_p,M_p).
+\end{aligned}\]
+In particular $z=c_p$ lies at a large positive horizontal displacement from $c_{p-e_2}$ and a large positive vertical displacement from $c_{p-e_1}$. The reversal of these two directions will matter.
+
+\textbf{Proposition.} Write $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The matrix
+\[ P=\tfrac32J+\tfrac12 B^{-1} \]
+has an integer representative $O$ with $\Delta O\le5$ on the triangular graph, differing from $Q_P$ by an affine function and a bounded periodic function. No nonempty lowering set for this representative is contained in a half-plane.
+
+\subsection*{Definition of the surface}
+
+We construct a function $H$ by local formulas. At a square vertex $p$ use coordinates $(X,Y)=z-c_p$ and put
+\[ H(z)=L_p(z)+\max\big\{0,\min(X,Y),\min(-X-2a_p,-Y-2b_p)\big\}.\tag{1}\]
+At the edge from $p$ to $p+e_1$ use $H=\max(L_p,L_{p+e_1})$. At the edge to $p+e_2$ use $H=\max(L_p,L_{p+e_2})$. On the face with southwest square index $p$ use
+\[ H=\min(L_{p+e_1},L_{p+e_2})=L_p+\min(X,Y).\tag{2}\]
+
+Here is a precise choice of regions for these formulas. Interpolate $p\mapsto c_p$ by a continuous piecewise affine map $F$ on the square grid cut by the positive diagonals. Then $F-mJ$ is $10$-Lipschitz by the two edge identities (on each triangle use its orthogonal unit legs). Thus $F$ is bijective and has inverse Lipschitz constant at most $1/(m-10)$. Surjectivity also follows by solving $mJ t=z-(F(t)-mJt)$ by contraction. Write $t=F^{-1}z$ and measure distances in the two coordinates of $t$ in units $1/m$.
+
+\par\textbullet\ Use a vertex formula when both coordinates are within $200$ units of integers.
+\par\textbullet\ Use an edge formula when the coordinate normal to that edge is within $40$ units of the relevant integer and the other lies between the endpoints at distance at least $100$ units from both.
+\par\textbullet\ Use a face formula when each coordinate is at least $20$ units from integers.
+
+These regions cover, with room for every nearest-neighbour test. Indeed one may first use cutoffs $170$, $32$, $120$, $24$, respectively, which still cover, and the moved coordinates change by less than two units per triangular step. Throughout a unit square, $F$ differs from the swapped linear coordinates based at any one vertex by at most $10\sqrt2<15$ in physical units.
+
+To check consistency, near the lower end of a vertical physical edge the large positive $Y$ reduces (1) to $L_p+\max(0,X)$, and near the other end use $d_{p+e_1}$ and the opposite quadrant. The horizontal case exchanges coordinates. A face meeting an edge uses the plane on its own side since the coordinate parallel to the edge is farther from the corner. At the four corners of a face its formula agrees with (1) as follows. In the northeast physical quadrant relative to $c_p$ the expression is (2). At the opposite vertex the southwest formula uses $d_{p+e_1+e_2}$ and
+\[ L_{p+e_1+e_2}=L_p+X+Y-M_p.\]
+At either other vertex we are in a mixed quadrant and the value is the plane of that vertex. All sign decisions in these overlaps have at least $20-15-4>0$ margin when needed. This proves consistency.
+
+Now put
+\[ O(i,j)=ij+\left\lceil\frac{ij+H(i,j)}2\right\rceil.\]
+For each fixed $n$, the relation $z=Bp+O_n(1)$ holds in any region using $p$, by periodicity and the definitions. If $D(p)=Q_B(p)+l\cdot p+O_n(1)$, completing squares gives $H(z)=Q_{B^{-1}}(z-l)+O_n(1)$. In fact for a period $w$ of the remainder of $D$ one has $D(p+w)=D(p)+(Bw)\cdot p+d_w$ for an integer $d_w$, with $Bw$ integral. Then $c_{p+w}=c_p+Bw$ and $H(z+Bw)=H(z)+w\cdot z+w\cdot Bw-d_w$. The ceiling remainder is periodic after doubling these periods, by integrality and parity. This proves the asserted growth and periodicity.
+
+\subsection*{Local heights and the four arms}
+
+The height in a vertex chart is obtained by setting $a=a_p,b=b_p$ and evaluating
+\[ h(X,Y)=2+\Delta\left\lceil\frac{XY+\max(0,\min(X,Y),\min(-X-2a,-Y-2b))}{2}\right\rceil .\tag{3}\]
+Indeed $c_p\equiv(p_2,p_1)\bmod2$, so $ij+L_p-XY$ is even and affine. Call the following four open rays the arms of the chart:
+\[
+\begin{array}{c|c|c}
+\text{bit}&\text{condition}&\text{square direction}\\\hline
+1& X=0,\ Y>0 & e_1\\
+2& Y=0,\ X>0 & e_2\\
+4& X=-2a,\ Y<-2b &-e_1\\
+8& Y=-2b,\ X<-2a &-e_2
+\end{array}\]
+Each has height five. In the quadrant $X,Y>0$, the height is three on the diagonal, zero if the smaller coordinate is odd and the larger even, and four otherwise. Use the very same rule in $X<-2a,Y<-2b$ with coordinates $-X-2a,-Y-2b$. Elsewhere, off the arms, the height is zero for both coordinates odd and four otherwise.
+
+For verification, away from the two corners it suffices to use the single corner $\max(0,\min(X,Y))$, its reflected translate, or zero. The ceiling term in the positive quadrant is $(XY+\min(X,Y)+r)/2$ with $r$ the indicator of smaller odd and larger even. Its parity correction contributes $-3$ at an exceptional site and $+1$ off that parity class away from the diagonal, while at a positive diagonal site tapering the minimum changes the height to three. On an open axis the two positive increments of the minimum normal to the axis yield height five after the parity correction. In the constant region the parity term is half the indicator of odd-odd sites. The two nonconstant pieces cannot both be positive at one site, and neither can change the other's strict interior stencil. For a stencil meeting both pieces it suffices to substitute the allowed five pairs into (3) at the origin or a common neighbour of the two strict quadrants. Equivalently check $|X|,|Y|\le 8$ by (3), outside of which only the single-corner calculations occur. In the edge regions the rule is the same single-axis calculation. In a face use the positive quadrant of (2). Hence $\Delta O\le5$ everywhere.
+
+For the square edge $p,p+e_1$, the open vertical segment runs from $c_p$ to $d_{p+e_1}$, on the line $X=0$. The analogous horizontal segment runs to $d_{p+e_2}$. They have length at least $m-6$. The vertex and edge formulas show that every interior lattice site of each of these segments has height five. In a lowering set $Y_*$, every height-five site must keep all six neighbours. Thus if a segment is occupied at any of its interior sites, it is occupied throughout its interior. Use these occupied segments to mark the edges and their endpoints on the square grid.
+
+\subsection*{What occupation forces at a vertex}
+
+In the next table a mask is the sum of the bits of occupied arms. At a marked square site the following are the only possible masks, with no claim that all are realized.
+\[\begin{array}{c|l}
+(a,b)&\text{possible nonzero masks}\\ \hline
+(0,0)&15\\
+(1,-1)&5,7,13,15\\
+(1,0)&5,7,11,13,14,15\\
+(1,1)&3,5,6,7,9,10,11,12,13,14,15\\
+(2,1)&1,\ldots,15
+\end{array}\]
+If the mask is zero, every site with $\max(|X|,|Y|)\le8$ outside the two strict quadrants $X,Y>0$ and $X<-2a,Y<-2b$ must be absent.
+
+We give a finite arithmetic verification, including the recursion to reproduce the whole table. In $[-16,16]^2\cap\mathbb Z^2$ start with $Z_0$ equal to the arms whose bits are missing. For $j=0,\ldots,25$ put
+\[ Z_{j+1}=Z_j\cup\{v\text{ in the box}: h(v)+\#\{w\sim v:w\in Z_j\}\ge6\}.\]
+Every listed site is absent by induction, since the inequality rules out lowering there. No outside site is assumed absent. For the nonzero masks omitted above, in increasing order of mask within each row, the first step hitting an occupied arm is as follows.
+\[\begin{array}{c|l}
+(0,0)&1,1,1,1,1,2,1,1,2,1,1,1,1,1\\
+(1,-1)&2,3,2,2,3,3,2,2,3,2,2\\
+(1,0)&3,3,3,3,4,4,3,3,3\\
+(1,1)&5,5,5,5\\
+(2,1)&\text{none}
+\end{array}\]
+For mask zero the last required removal within the smaller box is at steps $19,23,23,23,26$, respectively. This is a fixed local calculation, with integer replay and log. No limiting pattern is inferred from examples.
+
+The set of marked square vertices satisfies the rule of the previous chapter, since an occupied incident segment also marks its other endpoint. If $Y_*$ lies in a half-plane, the marked square vertices do too, by $c_p=Bp+O_n(1)$ and invertibility of $B$. Hence there are no marked vertices.
+
+\subsection*{Eliminating the interiors of the faces}
+
+It remains important to exclude sites of $Y_*$ away from the segments. For the face with index $p$ consider the open physical square
+\[ S_p=c_p+(0,M_p)^2.\]
+When all segments are absent, every surviving lattice vertex belongs to one of these squares, and no two neighbouring surviving vertices can have different square indices. The height on the possible survivors is the positive-quadrant rule in their square coordinates.
+
+Here are details for the corners, where the squares need not form a partition. In the vertex chart the four incident open squares, in cyclic order starting in the positive quadrant, have local tests
+\[
+ (X>0,Y>0),\quad (X<0,Y>-2b),\quad
+ (X<-2a,Y<-2b),\quad (X>-2a,Y<0).
+\]
+Their far sides are outside the chart. Gaps and overlaps off the arms are confined to $|X|,|Y|\le4$. A missing arm or the zero-mask test excludes all ambiguity there. In the radius-eight box the only possible survivors are in the first or third quadrant of this list, separated by at least two units in one coordinate since $a\ge0$. The two mixed quadrants can meet or come within one step of each other only inside that same box. Adjacent quadrants in the displayed list are separated by at least two lattice units in the coordinate of their common side. The parity formula for a mixed quadrant agrees with that of its incident square: at the northwest corner, for example, its positive-square coordinates are $(X+M_{p-e_2},Y+2b)$ with the first larger. Since the side is odd, smaller odd and larger even is exactly $Y,X$ both odd. The other mixed quadrant exchanges coordinates. The opposite corner uses the fact that reflection of both coordinates in an odd square interchanges the order and flips both parities.
+
+In a face chart away from the sides we are in its open square. In an edge chart the two open squares lie on opposite sides of the missing segment. These local tests give consistent indices for a surviving site: in inverse coordinates the only possible alternative faces must be incident to a coordinate line within $15/m$ since $F$ differs from the swapped affine coordinates by less than 15 on a unit face. Thus all alternatives have already been checked in a common vertex or edge chart. The same applies to neighbouring sites, using the chart margins stated after (2).
+
+In one square with odd side $M$ write its coordinates as $(i,j)$ starting at zero. All vertices of $Y_*$ there are in $1\le i,j\le M-1$, and outside neighbours in the lowering test may be treated as absent. First exclude all height-four vertices with $i<j$, in order of increasing column $i$. When $i$ is odd the height-four sites have $j$ odd and both left neighbours $(i-1,j),(i-1,j-1)$ are absent by the earlier even column or the side of the square. When $i$ is even, go downwards from $j=M-1$. At least one left neighbour is absent and the neighbour above is absent at each step. Two missing neighbours suffice. Exchange the coordinates for the other half of the square. On the diagonal, two of the four off-diagonal axial neighbours are now absent by parity, and the preceding diagonal neighbour is absent starting at $(1,1)$. This excludes the height-three sites in order. The leftover possible height-zero sites are isolated and cannot be lowered individually. Thus $Y_*=\varnothing$, proving the proposition.
+
+\clearpage
+
+\section{A nonisolated maximal matrix}\label{maximal}
+
+First we give the comparison statement needed for the periodic examples. Write $Q_P(x)=x^TPx/2$. Let $\Gamma$ be the set in \href{https://arxiv.org/pdf/1208.4839#page=25}{Levine--Pegden--Smart (8.1)} in triangular lattice coordinates, and $\mathcal C=\bar\Gamma$. All matrix comparisons below are in positive semidefinite order. A periodic representative of $P$ means an integer function $O$ with $\Delta O\le5$ differing from $Q_P+p_*\cdot x$ by a bounded periodic remainder for some vector $p_*$. A period lattice here always has full rank. Such $P$ belongs to $\mathcal C$ by subtracting any small positive multiple of the identity from $P$ and adding a constant to the representative.
+
+\textbf{Lemma.} Suppose $P$ is rational and has a periodic representative admitting no nonempty lowering set contained in a half-plane. Then $P$ is maximal in $\mathcal C$.
+
+\subsection*{Proof of the lemma}
+
+A lowering set $Y$ means $\Delta(O-{\bf1}_Y)\le5$, or equivalently each $x\in Y$ has at least $\Delta O(x)+1$ neighbours in $Y$. In particular no finite nonempty set can be lowered.
+
+Call $p$ feasible at $P$ if there is an integer $U$ with $\Delta U\le5$ and $U\ge Q_P+p\cdot x-C$ for some finite constant. At any real matrix in $\mathcal C$ at least one slope is feasible. To see this, approximate it by elements of $\Gamma$, translate each witness at a site where its gap above the quadratic is within $o(1)$ of its infimum, subtract its central value, and subtract an integer linear function to put the new slopes in a compact box. We have local lower bounds and central value zero. The upper bounds on the Laplacian give upper bounds on successive neighbours on each fixed ball. A diagonal subsequence of the integer values and the slopes gives the required limiting witness.
+
+Let $\Lambda=\{z\in\mathbb Z^2:Pz\in\mathbb Z^2\}$. In fact $O-Q_P-p_*\cdot x$ is periodic under all of $\Lambda$. For $z\in\Lambda$ the difference $O(x+z)-(Pz)\cdot x-O(x)$ is integer and periodic. If nonconstant, its maximizers are lowerable for the first representative and minimizers for the second. Both obey the half-plane hypothesis by translation. Every connected component of either extreme set must then have period stabilizer of rank two. Indeed the sites of one residue in the component differ by stabilizer periods, so rank at most one puts that component in a bounded strip. Two disjoint rank-two components are impossible. A period path and its repeats in one component form an unbounded crossing confined to a strip about one period direction. The other component contains such a crossing in a nonparallel direction. In a sufficiently large parallelogram these paths cross by planarity. The triangular graph has no edge crossings away from vertices. This contradiction shows the difference is constant, and iteration gives the periodicity assertion. Hence $Q_P(z)+p_*\cdot z$ is integral on $\Lambda$.
+
+We recall the finite slope argument explicitly. Use representatives $x_i$ of $\mathbb Z^2/\Lambda$. For a feasible slope $p$ put
+\[ r_i=\inf_{x\equiv x_i}\{U(x)-Q_P(x)-p\cdot x\}.\]
+Subtract a common constant to fix $r_0=0$. For a directed step $v$ from $i$ to $j$ let $d_{iv}=Q_P(v)+(Px_i+p)\cdot v$. There are integer budgets $b_{iv}$ with
+\[ d_{iv}+r_j-r_i\le b_{iv},\qquad \sum_v b_{iv}\le5.\tag{1}\]
+Indeed take ceilings in the first inequality and evaluate on an infimizing sequence at residue $i$. The additional terms $(P(x-x_i))\cdot v$ are integral and cancel in the row sum. Taking an arbitrarily small error from below leaves each fixed ceiling unchanged. Conversely (1) gives the representative $\lceil Q_P(x)+p\cdot x+r_{\bar x}\rceil$ by the ceiling difference inequality. All such rounded representatives using the same budgets have the same upper bounds on individual directed increments, including the integral correction just mentioned.
+
+For slopes in a bounded box there are only finitely many required budget choices. Dropping the ceilings bounds the quotient Laplacian of $r$ above uniformly and hence below by its zero sum. Pinning one value and using connectedness gives a common bound on all $r_i$. Thus the actual ceilings used above are bounded. For each fixed budget array the feasible slopes form a compact polygon, possibly degenerate, before imposing the box. Indeed the difference inequalities are equivalent to the nonnegativity of all directed cycle sums of $b_{iv}-d_{iv}$, by the shortest path construction. Only simple cycles are needed. Cycles realizing a period basis in both signs bound the polygon.
+
+Every vertex of this polygon satisfies $Q_P(z)+p\cdot z\in\mathbb Z$ for every $z\in\Lambda$. Here is the topological detail. Two tight cycles have independent displacement vectors since we are at a vertex. Each edge inequality on them is an equality, so $Q_P+p\cdot x+r_{\bar x}$ has integral differences on the lifted edges. The cycles meet by the torus intersection pairing and the embedded triangular grid. Their connected union carries the entire integral first homology of the torus. Indeed a small regular neighbourhood retracts to it and has positive genus by the nonzero pairing, hence contains two curves of intersection one. Their ambient classes form a basis. Retract the curves to edge walks and integrate the integral differences, obtaining the claimed congruence on a basis and hence on the lattice.
+
+Suppose $P$ has a strictly different dominator in $\mathcal C$. By downward closure $P+ww^T\in\mathcal C$ for some nonzero $w$. A feasible slope there gives a whole affine line of feasible slopes at $P$ in direction $w$, by absorbing a linear term in the quadratic. Thus some budget polygon has a nontrivial segment from a vertex $p$ to a second point $p+v$. We have $p-p_*\in\Lambda^*=\mathbb Z^2+P\mathbb Z^2$. For the equality, inclusion follows by symmetry and the two sides have the same index over $\mathbb Z^2$ by the kernel formula. Translate the two rounded representatives together and add the same integer linear function so their slopes become $p_*,p_*+v$. Their maximum $F$ still obeys $\Delta F\le5$ since both obey the same bounds on directed increments with row sum at most five. Thus $F-O$ is an integer function equal to $\max(0,v\cdot x)+O(1)$. It has a nonempty set of global minimizers contained in a half-plane. At a minimum, each neighbour outside that set adds at least one to $\Delta F-\Delta O$, so the set is lowerable for $O$. This is the desired contradiction.
+
+\subsection*{The spiralling limit}
+
+Use $P_n=\frac32 J+\frac12 B_n^{-1}$ from the construction, with $B_n=\left(\begin{smallmatrix}2&m\\m&0\end{smallmatrix}\right)-2A_n$. All are rational and maximal by the lemma. We now show explicitly that the limit is maximal too. This does not follow merely from convergence of maximal elements.
+
+Write $k_n$ for the curvature of $C_n$ and $z_n$ for its complex center. Each of $k_n$ and $k_n z_n$ satisfies the fourth-order recurrence with characteristic polynomial
+\[ t^4-2t^3-2t^2-2t+1.\]
+The roots are $\lambda,\lambda^{-1},\omega,\bar\omega$ with $\lambda>1$, $\lambda+\lambda^{-1}=1+\sqrt5$, $|\omega|=1$ and $\omega+\omega^{-1}=1-\sqrt5$. The unit roots are not roots of unity because a conjugate of their sum with their reciprocal is larger than two. Thus the powers of $\omega$ are dense on the circle. Curvature growth gives $k_n\sim c\lambda^n$ with $c>0$. There is a limit $z_\infty$ and
+\[ D_n=k_n(z_n-z_\infty)=u\omega^n+v\bar\omega^n+O(\lambda^{-n}) \]
+for complex $u,v$. External tangency between consecutive circles gives
+\[ |(k_{n+1}/k_n)D_n-D_{n+1}|=1+k_{n+1}/k_n.\]
+Taking all subsequential limits proves
+\[ |(\lambda-\omega)u e^{it}+(\lambda-\bar\omega)v e^{-it}|=\lambda+1 \]
+for every real $t$. The Fourier coefficient of frequency two in the squared identity shows one of $u,v$ is zero. The other has modulus
+\[ R=(\lambda+1)/|\lambda-\omega|>1.\]
+Consequently the limit set of $D_n$ is the entire circle of radius $R$.
+
+Set $A_\infty=\frac12\left(\begin{smallmatrix}\Re z_\infty&\Im z_\infty\\\Im z_\infty&-\Re z_\infty\end{smallmatrix}\right)$. Define $B_\infty,P_\infty$ by the same formulas as for $n<\infty$. All $B$ are nonsingular, for example by the uniform smallness of their deviations from $mJ$ compared to $m$ (the centers in this chain stay in the initial bounded gap). The limit set of $k_n(A_n-A_\infty)$ consists of
+\[ F_t=\tfrac12\begin{pmatrix}1+R\cos t&R\sin t\\R\sin t&1-R\cos t\end{pmatrix}.\]
+The inverse difference identity shows that the limit set of $k_n(P_n-P_\infty)$ consists of $B_\infty^{-1}F_t B_\infty^{-1}$. For each fixed unit vector $e$, some such limit is strictly negative on $e$ since $R>1$. Also $\|P_n-P_\infty\|=O(k_n^{-1})$.
+
+The point $P_\infty$ belongs to $\mathcal C$ by closedness. If a different matrix in $\mathcal C$ dominates it, then $P_\infty+ww^T\in\mathcal C$ for some $w\ne0$. Choose a unit $e\perp w$ and the subsequence giving a strictly negative limit on $e$. In the basis $w/|w|,e$, the difference $P_\infty+ww^T-P_n$ has first diagonal entry tending to $|w|^2$, second entry at least $c'/k_n$ with $c'>0$, and off-diagonal $O(k_n^{-1})$. It is therefore positive definite for all large indices of the subsequence. This contradicts maximality of $P_n$. Thus $P_\infty$ is maximal.
+
+The $P_n$ are distinct since the circles are distinct and the transformation is injective. Hence $P_\infty$ is not isolated among maximal matrices. In particular it cannot lie below any isolated maximal matrix. This supplies the obstruction to dropping the outer closure in the proposed formula for the triangular graph.
+
+\end{document}

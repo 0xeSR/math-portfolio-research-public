@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Whole-plane height tests on periodic isoradial graphs},
+pdfsubject={Kenyon research questions, no. 305}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Whole-plane height tests\\on periodic isoradial graphs}\\[0.4em]
+\large Kenyon research questions, no. 305}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Béatrice de Tilière identified the scaling limit of the critical height on a periodic isoradial graph with bipartite dual. We express her answer in terms of the Dirichlet pairing on compactly supported potentials. The resulting normalization gives a family of exact independence tests for the limiting field.
+
+\end{abstract}
+
+\section{A question about a single height}
+
+The acknowledgment in \cite[preprint, Section 1.3]{D} credits
+Richard Kenyon with proposing the questions answered there. The
+first, stated in Section 1.1.5, concerns the fluctuation law of
+one field on a fixed periodic planar graph.
+
+Use the hypotheses of Theorem~1 in \cite{D}. The primal graph
+$G$ is infinite, simple, planar and isoradial. It is the
+one-skeleton of a simply connected union of faces with only
+finitely many face shapes up to isometry. Vertex degrees are
+at least three. The dual $G^*$ is bipartite and doubly periodic
+with its coloring. Choose the critical dimer model on $G^*$
+in its Gibbs state of minimal free energy per period cell.
+
+With unit circumradius write $2\theta_e$ for the angle of the
+edge rhombus at an endpoint of the dual edge $e$. The weight is
+$2\sin\theta_e$. The white-to-black reference flow assigns
+$\theta_e/\pi$ to $e$. The matching supplies a second unit
+flow, equal to one on occupied edges and zero elsewhere.
+Their difference is divergence free, since the angles at
+each vertex sum to $2\pi$. Integrating across oriented edges
+defines the height on $G$ up to the choice of a base value.
+Use the sign and fixed base convention of \cite[Section 3]{D}.
+
+\section{The limiting law}
+
+Rescale the embedding by $\epsilon$. For a smooth, compactly
+supported test $\varphi$ of integral zero put
+\[
+ H_\epsilon(\varphi)=
+  \epsilon^2\sum_{v\in V(\epsilon G)}
+       a(v^*)\,\varphi(v)h_\epsilon(v),
+\]
+where $a(v^*)$ is the corresponding dual face area in unscaled
+units. The area weights allow for nonequal local cells.
+
+\begin{theorem}[De Tilière {\cite[Theorem 1]{D}}]
+For every finite list of these tests the joint law converges to
+that of the centered planar Gaussian free field divided by
+$\sqrt{\pi}$. In the Green convention
+$g(x,y)=-(2\pi)^{-1}\log|x-y|$ this gives limiting covariance
+\[
+ C(\varphi,\psi)=
+ -\frac1{2\pi^2}\iint \log|x-y|\,
+             \varphi(x)\psi(y)\,dx\,dy .
+\]
+\end{theorem}
+
+The factor $1/\sqrt\pi$ acts twice in the covariance.
+Adding $a(x)+b(y)$ to $g(x,y)$ leaves the pairing unchanged
+whenever the integrals exist, since both tests have zero
+integral. This removes, in particular, an arbitrary constant
+in the whole-plane Green kernel.
+
+\section{Local evaluation by potentials}
+
+\begin{proposition}
+For real $u,v\in C_c^\infty(\R^2)$ the tests
+$\varphi=-\Delta u$ and $\psi=-\Delta v$ are admissible and
+\[
+       C(-\Delta u,-\Delta v)
+          =\frac1\pi\int_{\R^2}\nabla u\cdot\nabla v\,dx .
+\]
+Consequently any finite family with pairwise orthogonal gradients
+in $L^2$ yields independent limiting evaluations.
+\end{proposition}
+\begin{proof}
+Compact support makes the integral of each Laplacian zero.
+The fundamental solution satisfies $-\Delta_y g(x,y)=\delta_x$
+in distributions. Equivalently, integrating its negative outward
+normal derivative around a circle about $x$ gives one, and the
+kernel is harmonic elsewhere. Thus the integral of
+$g(x,y)(-\Delta v)(y)$ in $y$ is $v(x)$. Integrating against
+$-\Delta u$ and integrating by parts proves the formula.
+The joint limit is Gaussian, so zero off-diagonal covariance
+implies independence.
+\end{proof}
+
+For instance, for every nonconstant compactly supported smooth
+$u$, the limiting characteristic function on the test
+$-\Delta u$ at frequency $t$ is
+$\exp(-t^2\|\nabla u\|_2^2/(2\pi))$. Two such potentials with
+disjoint supports give independent limits. This conclusion
+concerns integrated observables and makes no use of a
+pointwise Gaussian height.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{HeightTest.squareScale}, \texttt{HeightTest.kernelNormalization} and \texttt{HeightTest.laplaceCovariance} verify the factors coming from field normalization and the logarithmic kernel. \texttt{HeightTest.constantMode} checks cancellation of one-variable additions for finite zero-sum tests. The scaling theorem is cited. The continuous Green identity and the independence consequence are given in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon305.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} B.~de Tilière,
+\href{https://doi.org/10.1016/j.anihpb.2006.10.002}{Scaling limit of isoradial dimer models and the case of triangular quadri-tilings},
+Ann.\ Inst.\ H.\ Poincaré Probab.\ Statist.\ \textbf{43} (2007), 729--750.
+\href{https://arxiv.org/pdf/math/0512395v1\#page=6}{Earlier version, attribution in Section 1.3}.
+\href{https://www.numdam.org/article/AIHPB_2007__43_6_729_0.pdf}{Journal text}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

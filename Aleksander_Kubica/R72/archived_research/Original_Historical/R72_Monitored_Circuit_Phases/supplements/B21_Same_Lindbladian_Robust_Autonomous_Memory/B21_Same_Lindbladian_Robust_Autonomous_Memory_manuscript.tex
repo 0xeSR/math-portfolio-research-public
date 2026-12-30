@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Exponential and Logarithmic Recorded Quantum Memory\\
+under the Same Rapidly Mixing Local Lindbladian}
+\author{Sai Suhas Rangineeni}
+\date{December 25, 2026\\Research manuscript --- internal audit, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two autonomous local monitored quantum dynamics with exactly the same time-independent, rapidly mixing Lindblad generator and the same maximal permanent exact code rank one, but exponentially different memory times. Every elementary detector is genuinely informative and every observed jump matrix is invertible in both realizations. For an arbitrary bounded-degree stabilizer code family of distance $d_N\gg\log N$, one realization preserves the prescribed encoded state with exponentially small error for times exponential in $d_N$, despite fixed nonzero data and weak noisy syndrome strengths. It uses no intermediate physical correction: a virtual Pauli frame and minimum-weight spacetime history correction are applied at the final receiver. The other realization has vanishing recorded quantum and private capacities by logarithmic time in $N$, with an arbitrary-encoder fixed-logical-size fidelity upper bound. Its proof uses an exact two-copy amplitude expansion with rank-one dominant terms and a connected-component estimate under the actual Born record. Thus positive-rate good quantum LDPC codes give exponential-in-volume memory, and the ordinary two-dimensional toric code gives exponential-in-linear-size memory at fixed logical dimension, contrasted with logarithmic loss on the same local generator. We also exhibit distinct regimes of the \emph{same} physical detector dynamics obtained solely by varying the fraction of accessible event records. These are engineered monitored memories, not thermal self-correcting Hamiltonians or a solution of the ordinary Haar circuit transition. Established error-correction, unraveling, and threshold results are explicitly credited.
+\end{abstract}
+
+\section{Operational statement and relation to prior work}
+The classical record available to a receiver is part of a quantum communication channel. Two instruments with the same unconditioned Lindblad equation need not describe the same recorded channel. This point is established in environment-assisted correction \cite{GW1,GW2} and monitored-dynamics studies. In particular Gullans and Huse \cite{GH}, Section V near equations (34)--(36), discuss mixed and pure phases of different unravelings, including examples permitting nonlocal high-weight measurements, and identify the relation between unravelings and their underlying unrecorded channel as a direction for further work. Different unravelings of one master equation have also been studied through trajectory entanglement and sampling \cite{Deshpande}, optimized unraveling thresholds \cite{Optimized}, and numerical diffusive fermionic quadrature transitions \cite{ELC}. We do not claim the first example of unraveling-dependent trajectories or phases. Our specific result is a rigorous local, autonomous, all-invertible, finite-strength separation of operational memory \emph{times}, with uniform code guarantees and the same fixed-system exact rank, robust to a nonzero fraction of absent records.
+
+Consider an $N$-qubit stabilizer code $\mathcal C_N$ of dimension $2^{k_N}$ and distance $d_N$, with commuting nonidentity Pauli generators $S_a$, $a=1,\ldots,m$. Each generator has support size at most $w$, and at most $v$ generators meet any site, with $w,v$ fixed. One can select an independent subset of a given sparse generator list without increasing weights or incidences, so $m\le N$; redundant lists also work. The interaction graph joins sites sharing a check, and has degree at most $v(w-1)$. Assume $d_N/\ln N\to\infty$, with $k_N\ge1$.
+
+The receiver has the final physical system and the complete observed record, or a specified random thinning of it. No extra protected quantum storage or physical feedback is used during evolution. A final CPTP recovery may use the record, including one ideal syndrome measurement at that final step. The ordinary quantum and private capacities $Q_t,P_t$ are capacities of independent copies of the horizon-$t$ recorded channel, with $t$ fixed during coding. For an efficient fully recorded channel they equal the maximum mean conditional entropy, as in the earlier efficient recorded-capacity theorem (the degradable-channel formula \cite{DS} and its finite public-record approximation). For inefficient records we use only decoder lower bounds and receiver-degradation upper bounds, not a finite-time entropy formula or equality of $Q_t$ and $P_t$.
+
+\begin{theorem}[Same-generator exponential versus logarithmic memory]
+\label{thm:main}
+For the above stabilizer family there are two efficient autonomous Poisson jump instruments, denoted $A_N,B_N$, with fixed positive detector parameters independent of $N$, the following properties holding simultaneously.
+\begin{enumerate}
+\item The same bounded-support, bounded-local-strength Lindbladian generates both unconditioned dynamics, and
+\[
+ \|\Phi_t-\operatorname{Dep}\|_\diamond
+ \le \min(2,2N e^{-\lambda t})
+\]
+for a fixed $\lambda>0$. Detector supports, clock rates and binary outcome counts coincide, and every detector is genuinely informative. All jump matrices of both instruments are invertible.
+\item Both maximal exact correctable ranks equal one at every positive finite horizon. Nevertheless the prescribed code for $A_N$ admits a final record recovery whose logical channel has diamond error
+\[
+ \|\Lambda_{N,t}-\id_{\mathcal C_N}\|_\diamond
+ \le \min(2,CN(1+t)e^{-c d_N})
+\]
+with fixed $C,c>0$, uniformly all inputs and entangled references, for all real $t\ge0$. In particular this error is exponentially small in distance at $t\le \exp(c d_N/2)$. Both $Q_t,P_t$ are at least $k_N-o(1)$ over these horizons.
+\item For $B_N$ after $t\ge C'\ln N$, both $Q_t,P_t=o(1)$ and every arbitrary CPTP encoding and record-dependent recovery of a fixed $K\ge2$ logical maximally entangled state has fidelity at most $1/K+o(1)$. The constants are fixed independent of $N$. These statements are asymptotic in growing size, not finite-horizon zero-capacity statements.
+\item For $A_N$ an eventual upper of order $\exp(C'' N)$ (with a polynomial prefactor) holds: its capacities are $o(1)$ and the same fixed-$K$ fidelity upper holds there. Thus for good quantum LDPC codes with linear distance the lower and upper lifetime scales are exponential in volume. For sublinear distance the upper need not match the lower.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Geometric and positive-rate instances]
+The binary asymptotically good quantum LDPC families of Panteleev--Kalachev \cite[Theorem 2]{PK} have $k_N\ge RN$ and $d_N\ge\delta N$ for fixed $R,\delta>0$ and bounded check weight/incidence. They give extensive recorded rate for exponential-in-$N$ time in $A_N$, but logarithmic loss in $B_N$, on their bounded-degree nongeometric graphs.
+
+The standard toric code on the periodic $L\times L$ square lattice has $N=2L^2$, $k_N=2$, $d_N=L$ and four-edge local checks \cite{DKLP}. It gives two logical qubits reliably retained for $\exp(c' L)$ time versus $O(\ln L)$ fixed-qubit destruction, with both dynamics spatially translation invariant and bounded range on the square lattice. The eventual $A_N$ upper here is $\exp(O(L^2))$, not an upper matching its linear-distance exponent. This corollary does not claim two-dimensional positive-rate local stabilizer codes or passive thermal self-correction.
+\end{corollary}
+
+\section{The jump model and common Lindbladian}
+For each site $i$ put independent Poisson clocks of rate $\lambda$ for $P=X_i,Z_i$. For each check $S_a$ put an independent clock of rate $\gamma>0$. Choose fixed data angles $0<\theta_A,\theta_B<\pi/4$. At a data event with Pauli $P$ and angle $\theta$ use the two Kraus matrices
+\begin{equation}
+ K_0(P)=\frac{\cos\theta I+\sin\theta P}{\sqrt2},\qquad
+ K_1(P)=\frac{-\sin\theta I+\cos\theta P}{\sqrt2}.
+ \label{eq:data}
+\end{equation}
+They are invertible and their effects $\frac12(I\pm\sin(2\theta)P)$ are nonscalar. Their nonselective channel is $(\id+\Ad_P)/2$, independent of angle. Use $\theta_A$ small and $\theta_B$ close to but below $\pi/4$. On every check event in both dynamics use the same weak syndrome Kraus
+\begin{equation}
+ B_y(S)=\sqrt{(I+y\zeta S)/2},\qquad y=\pm1,\quad 0<\zeta<1 .
+ \label{eq:check}
+\end{equation}
+All are invertible and informative. Its summed channel is $(1-h_\zeta)\id+h_\zeta\Ad_S$, where $h_\zeta=(1-\sqrt{1-\zeta^2})/2$, by expanding $B_y=aI+ybS$.
+
+The actual jump matrices are the displayed Kraus multiplied by the square root of the clock rate. Within each detector family, the sum of squared jump effects is that rate times identity. Thus the clock law is independent Poisson even under actual Born trajectories, for arbitrary entangled inputs. Between events the normalized state is unchanged; the no-jump unnormalized drift is scalar. We take no Hamiltonian and no intervention during this autonomous evolution. The common Lindbladian is
+\begin{equation}
+ \mathcal L=\frac{\lambda}{2}\sum_{i,P=X_i,Z_i}(\Ad_P-\id)
+       +\gamma h_\zeta\sum_a(\Ad_{S_a}-\id).
+ \label{eq:GKSL}
+\end{equation}
+It is a local GKSL generator with uniform weight and incidence bounds. Pauli conjugation superoperators commute. The onsite terms give independent binary Pauli flips with biases $e^{-\lambda t}$. Coupling each bit to an unbiased bit costs total variation $e^{-\lambda t}/2$, so coupling all $2N$ bits gives diamond distance at most $2N e^{-\lambda t}$ to the fully depolarizing channel. The additional check channel is unital, commutes, and preserves depolarization. This proves the common rapid mixing.
+
+For any $t>0$ a positive-probability clock event has exactly one onsite $Z$ event per site and no other events, with probability $(\lambda t)^N e^{-(2\lambda N+\gamma m)t}$. The corresponding product effects span the whole diagonal algebra since $\sin(2\theta)>0$. A code of rank at least two exactly correcting this instrument would compress every rank-one computational basis projector to a scalar, necessarily zero, contradicting their sum $I$. Thus exact rank one holds at every positive endpoint for both angles. The no-jump event gives full entropy on maximally mixed input with positive probability, so the efficient finite-horizon capacities are never exactly zero.
+
+\section{Encoding and decoding with only weak asynchronous measurements}
+We prove the lower bound on $A_N$ for an arbitrary bounded-degree stabilizer code. Standard stabilizer distance correction is prior \cite{KL,DKLP}. Related connected-error-chain minimum-weight spacetime threshold arguments already appear for topological codes in \cite{DKLP}; the purpose here is to derive their application to this exact autonomous weak-record instrument, including correlated asynchronous stale readout errors, without assuming intermediate perfect syndromes.
+
+\subsection{Exact virtual Pauli frame and actual Born mixture}
+Write $A_\sigma(P)=(\cos\theta_A I+\sigma\sin\theta_A P)/\sqrt2$, $\sigma=\pm1$, so $K_j=P^j A_{(-1)^j}$. Maintain a classical Pauli frame $F$ from actual labels, initially $I$, representing the physical branch as $F\rho_{\rm vir}F^\dagger$ (also as a subnormalized reference-extended state). If $PF=\chi(F,P)FP$, $\chi=\pm1$, then
+\[
+ K_j(P)F=P^jF A_{(-1)^j\chi(F,P)}(P).
+\]
+Update the frame to $P^jF$ and relabel the weak residual outcome accordingly; no physical Pauli is applied. Similarly functional calculus gives
+\[
+ B_y(S)F=F B_{\chi(F,S)y}(S).
+\]
+Relabel the check sign and keep the frame. These record transformations are sequentially invertible given past frame, and the identities are exact on unnormalized branches, hence preserve actual Born probabilities even with arbitrary logical reference. There is no virtual syndrome correction during evolution; estimate the entire history at the end.
+
+After applying $F^{-1}$ at the final receiver, the decoder can ignore relabeled residual data outcomes, using only relabeled syndrome signs and one final ideal syndrome. In composing the virtual CP maps these unused data labels can be summed exactly:
+\[
+ \sum_{\sigma=\pm1} A_\sigma\rho A_\sigma^\dagger
+ = \cos^2\theta_A\,\rho+\sin^2\theta_A\,P\rho P.
+\]
+In particular coherent cross terms cancel as operator identities, with arbitrary reference. Individual conditioned weak branches need not be stochastic Pauli errors. The averaged virtual instrument is exactly a latent mixture of independent residual Pauli flips, obtained by thinning the independent data clocks at probability $\sin^2\theta_A$. For a particular latent Pauli history, the state is the cumulative Pauli applied to the original encoded state. Every weak check acts as a scalar on its whole syndrome eigenspace, leaving its normalized reference-extended state unchanged. Its sign is the true current syndrome bit flipped with probability $\epsilon_s=(1-\zeta)/2$. These flip bits are independent conditional on clocks and latent Pauli history, and have the same distribution for every history. Thus the latent-error and readout noise process has the independence asserted below, not assumed independence of actual observed weak labels.
+
+\subsection{Time bins and correlated stale syndrome errors}
+Take long bins of fixed length $U$. For each complete bin use the last recorded virtual sign of each check, or the default $+1$ if absent. This is classical processing only, not a physical scheduling change. Let $e_{i,j}\in\mathbb F_2^2$ be the net local Pauli error modulo phase on site $i$ in bin $j$, $e_j$ their vector, $H$ the binary stabilizer syndrome map, $z_j=H\sum_{u\le j}e_u$ the true end syndrome, and $r_j=z_j+m_j$ the noisy list. Initialize $r_0=z_0=m_0=0$.
+
+Two primitive marks control errors. Let $a_{i,j}$ indicate any latent residual data flip on site $i$ in bin $j$. Let $b_{a,j}$ indicate that check $a$ has no event in bin $j$ or its last event readout was flipped. They are mutually independent primitive marks, with respective probabilities bounded by
+\[
+ p_d=1-e^{-2\lambda\sin^2\theta_A U},\qquad
+ p_c=e^{-\gamma U}+(1-e^{-\gamma U})\epsilon_s .
+\]
+Net error $e_{i,j}\ne0$ requires $a_{i,j}=1$. Effective syndrome error $m_{a,j}\ne0$ requires $b_{a,j}=1$ or at least one data mark on the support of $S_a$ in that bin. Indeed if a latest unflipped check exists and no data flip occurred on its support, its sign equals the end sign. This handles stale, asynchronous readout without declaring the effective errors independent.
+
+For any real ending time, let $T$ be the number of complete bins. Ignore weak check signs in the remaining partial bin and append its data errors as bin $T+1$. After frame undo the final receiver measures one exact syndrome, used as $r_{T+1}=z_{T+1}$ with $m_{T+1}=0$. If the horizon is an exact bin boundary the last bin has zero data errors. Partial-bin data probabilities are dominated by $p_d$. Consequently the observed linear constraints are exactly
+\begin{equation}
+ r_j+r_{j-1}=H e_j+m_j+m_{j-1},\qquad j=1,\ldots,T+1 ,
+ \label{eq:constraints}
+\end{equation}
+with initial and terminal measurement-error values fixed zero. No extra virtual waiting time or unobserved perfect syndrome is used.
+
+\subsection{Minimum-weight history correction}
+Choose an estimated history satisfying~\eqref{eq:constraints} and minimizing total number of nonzero local data variables (a nonidentity Pauli counts once) plus nonzero measurement bits. A true history is feasible. Telescoping constraints shows the estimated cumulative Pauli has syndrome $z_{T+1}$, so applying its inverse at the terminal receiver returns to code. No efficiency claim for this finite optimization is needed.
+
+\begin{lemma}[Connected residual certificate]
+If the corrected net Pauli is nontrivial logical, the residual history (actual plus estimated) contains a connected component of at least $d_N$ variables, at least half of which are genuine effective faults.
+\end{lemma}
+\begin{proof}
+Construct a graph on data variables (site,bin) and measurement variables (check,complete bin), joining variables sharing a constraint in~\eqref{eq:constraints}. Its degree is at most $D_g=\max(v,2)(w+1)$. Restrict the residual to any one connected component of its nonzero support. Every constraint's nonzero entries are pairwise adjacent, so that component alone satisfies the homogeneous constraints. Summing over bins shows its net Pauli has syndrome zero. If all components were stabilizers up to phase, so would their product; hence a logical failure requires a component whose net Pauli is a nontrivial logical operator. Its data support alone has at least $d_N$ sites by distance, thus its variable size is at least $d_N$.
+
+Toggling the estimated history on this component by the homogeneous residual replaces precisely those values by their true values and still satisfies every constraint. Minimum cost implies the estimated nonzero count there is no larger than the actual count. At each residual vertex the two values differ, so at least one is nonzero (also true of the four-valued data variable). At least half the component's variables are therefore actual nonzero faults.
+\end{proof}
+
+For a fixed connected set of $\ell$ variables, the primitive marks that can cover its actual effective faults form a deterministic candidate set of at most $(w+1)\ell$ marks. A primitive data mark covers at most $v+1$ effective faults (its own local net error and incident check errors in that bin); a primitive check mark covers one. Hence at least $\ell/2$ effective faults require at least $\ell/[2(v+1)]$ distinct faulty primitive marks. With $p_*=\max(p_d,p_c)$ their probability is at most
+$2^{(w+1)\ell}p_*^{\ell/[2(v+1)]}$ by independence of primitive marks and union bound. This is why the correlation due to stale check signs is harmless here.
+
+Let $\Delta=\max(2,D_g)$. The number of connected vertex sets of size $\ell$ containing a prescribed root is at most $\Delta^{2(\ell-1)}$: choose a spanning-tree depth-first traversal of length $2(\ell-1)$, whose visited set recovers the set. The number of graph vertices is at most $(1+v)N(1+t/U)$. Therefore, setting
+\[
+ b=2^{w+1}\Delta^2 p_*^{1/[2(v+1)]},
+\]
+and taking $b<1$, the probability of a nontrivial logical residual is bounded by
+\begin{equation}
+ f_{N,t}\le \frac{(1+v)N(1+t/U)}{1-b}\,b^{d_N}.
+ \label{eq:failure}
+\end{equation}
+All estimates use the exact latent CP mixture, not a guessed model of the actual record.
+
+Parameters are possible simultaneously: first fix $\gamma$ and the large $\lambda$ required by the rapid-loss proof below; choose $U$ large enough to suppress missing checks; then $\zeta<1$ close enough to one and $\theta_A>0$ sufficiently small to make both primitive rates tiny fixed constants with $b\le1/4$. No size-dependent rates or perfect intermediate detectors.
+
+The recovered logical channel is a Pauli mixture, identity on all successful histories, since the remaining Pauli is in the stabilizer normalizer. Thus its diamond error is at most $2f_{N,t}$. For $t\le\exp(c d_N/2)$ with suitable $c>0$, both $f_{N,t}$ and $Nf_{N,t}$ decay when $d_N/\ln N\to\infty$. The coherent information on the maximally mixed logical input is at least $k_N-h_2(f_{N,t})-2k_N f_{N,t}$, by grouping identity and other logical Pauli labels in the Bell-basis output. Finite channel coding and pre/postprocessing give this quantum rate, and private capacity is at least quantum capacity. This proves the retention bound.
+
+\section{Logarithmic destruction with every detector invertible}
+Here we establish the uniform $B_N$ upper including fixed logical dimension, without singular local measurements. This is a specialization of the two-copy swap and exact component inclusion--exclusion mechanism developed for interacting monitored locality. We provide the precise tensor grouping because treating a doubled conditional amplitude as a trace-preserving evolution would give an incorrect norm estimate.
+
+Put $s=\sin(2\theta_B)$, $\ell=(1+s)/2$, $\nu=(1-s)/2$. For the onsite detector with projectors $\Pi_\pm=(I\pm P)/2$,
+\[
+ K_0=\sqrt\ell\,\Pi_++\sqrt\nu\,\Pi_-,
+ \qquad K_1=-\sqrt\ell\,\Pi_-+\sqrt\nu\,\Pi_+ .
+\]
+Write each as $L_j+R_j$, its dominant and residual rank-one terms. Then
+$\sum_jL_j^\dagger L_j=\ell I$ and $\sum_jR_j^\dagger R_j=\nu I$.
+We use this only as a linear amplitude expansion, retaining cross terms.
+
+\subsection{Shared-record active components}
+Choose short bin duration $u$, initially ending at $t=nu$. Fix an actual input-independent clock pattern. In every site-bin having onsite events, mark its first such event (independent of its outcome). Let $\psi_y$ be the unnormalized output on physical and purifying reference from any normalized initial purification, for shared binary label record $y$ and these clocks. The reference measure is independent clock law and counting measure on all outcomes. Actual Born density is $p_y=\|\psi_y\|^2$. Expand $\psi_y\otimes\psi_y$ at each marked onsite event into the four assignments LL, LR, RL, RR; both copies share the same record, not independent actual outcomes. All unmarked and check tensors remain unmodified.
+
+Call a site-bin clock-active if there is no onsite event in it or any incident check event. For a given assignment it is active if clock-active or its marked assignment is LR, RL or RR. Otherwise it has no touching check and an LL simultaneous rank-one cut with identical factors in both copies. On active vertices use the enlarged graph with vertical neighbors at the same site and all horizontal check-neighbor pairs within a bin. A component is bad if it meets first and last bins, so has size at least $n$.
+
+At each inactive bin the marked LL factor cuts its physical wire, with no horizontal incident tensor. Partition tensor regions by active components, attaching dangling wire pieces of neighboring inactive bins up to but not through those cuts, and keeping unused inactive-only pieces separately. All support wires at check events may deliberately be joined even if this overconnects tensors. A region connecting bottom input to top output would require a bad active component: a clean inactive bin cannot be crossed or exited horizontally. On a region meeting top but not bottom, swapping both-copy internal tensors and top output legs preserves unmarked shared-record paired tensors; the LL boundary factors are separately identical, and at active marked events LR and RL interchange while active status stays fixed. The same action on all top-only regions thus permutes the amplitude summands of a fixed active set. If no bad component exists, the sum for that active set is invariant under whole physical top swap $S_Q$ leaving references unchanged. This is an equality of sums, not necessarily of individual LR/RL terms.
+
+Consequently $(I-S_Q)\psi_y^{\otimes2}$ receives only assignments with a bad component. Apply finite inclusion--exclusion over families of exact bad connected components. An assignment with $k>0$ bad components has total coefficient $\sum_{j=1}^k(-1)^{j+1}\binom kj=1$; with none it is zero. For a selected disjoint family let $U_*$ be the union of its components. Its exact status forces $U_*$ active, its adjacent outside vertices inactive, and \emph{every other site-bin unrestricted}. Incompatible families have zero contribution. This last unrestricted condition permits the following exact resummation.
+
+\subsection{Resummation and weighted component bound}
+Fix a family and clock pattern. At selected vertices that are not clock-active sum only LR, RL, RR; at selected clock-active vertices all choices resum to $K\otimes K$. At forced inactive boundary vertices impose LL (and if any is clock-active there is no contribution). Everywhere else choices are unrestricted and resum to the original $K\otimes K$ before taking norms. Thus no volume factor arises from amplitudes outside the selected family.
+
+For each prescribed pair of single-copy amplitudes, integrate the norm of their tensor product over shared labels by Cauchy--Schwarz and separate single-copy integrated squared norms. Each such norm is the product of scalar factors $\ell$, $\nu$, or $1$ at selected L, R, or unmodified Kraus, by chronological completeness applied backwards through the circuit at fixed clocks; all unmodified local/check instruments are TP. This holds with arbitrary initial entanglement. Summing LR, RL, RR therefore costs
+$V=2\sqrt{\ell\nu}+\nu$
+at a selected cell not clock-active. Forced LL costs at most one. The norm of $I-S_Q$ is at most two. Dropping incompatible clock restrictions only enlarges the upper. Conditional on clocks, the integrated contribution of this family to the swap norm is at most two times the product, over $x\in U_*$, of $g_x=V+(1-V)1_{\{x\ {\rm clock\text{-}active}\}}$.
+
+Choose $\nu>0$ small enough that $V<1$. A clock-active event has probability at most $z=e^{-2\lambda u}+v\gamma u$. Dependency of these events is confined to sites in one bin sharing a check, a graph of degree at most $D_s=v(w-1)$. For any deterministic vertex set $U_*$ there is an independent subset of size at least $|U_*|/(D_s+1)$, whose primitive clock marks are disjoint. Dropping all other factors (each at most one) bounds the clock-averaged product by
+\[
+       \alpha^{|U_*|},\qquad
+       \alpha=(V+z)^{1/(D_s+1)} .
+\]
+No assumption actual outcome independence or unconditional independence of neighboring active cells is used. Let $D=D_s+2$ bound the ambient site-bin graph degree. By the same connected-set DFS count as before, the sum of $\alpha^{|C|}$ over possible bad components is at most
+\[
+ S_n\le N\sum_{j\ge n}(D^2\alpha)^j.
+\]
+Choose $u$ sufficiently small, $\lambda$ sufficiently large, and $\theta_B<\pi/4$ sufficiently close to that endpoint that $D^2\alpha<1/2$. Conditions hold with fixed strictly positive $\nu$; these choices precede the long-bin and small-$\theta_A$ choices in Section 3. Since distinct selected components are disjoint, their weight is a product. Overcounting all nonempty families by every subset of possible components gives the exact bound
+\[
+ \int\|(I-S_Q)\psi_y^{\otimes2}\|\,d\nu(y,\text{clocks})
+ \le2\left(e^{S_n}-1\right),\qquad S_n\le2N(D^2\alpha)^n.
+\]
+
+\subsection{Born-weighted purification and decoder bound}
+For normalized conditional physical density $\rho_y$ the swap identity gives
+\[
+ \|(I-S_Q)\psi_y^{\otimes2}\|^2
+       =2p_y^2(1-\tr\rho_y^2).
+\]
+Since $1-\lambda_{\max}(\rho_y)\le1-\tr\rho_y^2\le\sqrt{1-\tr\rho_y^2}$, the previous norm bound gives uniform actual mean top-one spectral tail
+\[
+ e_t\le\min\{1,\sqrt2(e^{S_n}-1)\}.
+\]
+All inputs have purifications, so this is uniform. Subsequent partial time does not increase mean tail (reference state martingale and Ky Fan concavity), or one can use the capacity/fidelity degradation directly. For $n\ge C\ln N$ sufficiently large, $S_n=O(N^{-3})$, so $e_t=O(N^{-3})$. Entropy grouping with the largest eigenvalue bounds the efficient $Q_t=P_t\le h_2(e_t)+Ne_t=o(1)$.
+
+For an arbitrary CPTP encoder of a $K$-dimensional logical maximally entangled reference, project each physical conditional marginal onto its largest eigenvector, without renormalizing. Average trace error by gentle measurement is at most $2\sqrt{e_t}$. The projected joint state is separable (Schmidt number one), remains so under any conditional decoder, and has overlap with the maximally entangled target at most its mass divided by $K$. Thus fidelity is bounded by $\min(1,1/K+2\sqrt{e_t})$. This proves logarithmic destruction for all fixed logical dimensions, not merely failure at a specified positive rate. All elementary $B_N$ matrices are invertible.
+
+\section{Eventual exponential upper in the retaining model}
+For completeness there is also a uniform all-encoder upper in $A_N$, rather than only a long-lived chosen code. In a fixed time bin of length $h=1$ in fixed units, the independent clock event of one $Z$ per site and no other jump has probability $p_*\ge e^{-C_E N}$, with $C_E=(2\lambda+\gamma v)h-\ln(\lambda h)>0$. Conditional on this event, write $s_A=\sin(2\theta_A)$, and normalize effects against the uniform actual maximally mixed reference,
+$E_y=\prod_i(I+y_i s_A Z_i)$, $y\in\{\pm1\}^N$.
+
+For any rank-two projection $Q$ choose computational projector $P_x$ with $a_x=\tr(QP_x)\ge 2/2^N$. Its traceless compression has squared Hilbert--Schmidt norm $a_x^2/2$. The exact inverse
+\[
+ P_x=\mathbb E_y[c_{xy} E_y],\qquad
+ c_{xy}=\prod_i(1+x_i y_i/s_A)/2,\qquad
+ \mathbb E_y c_{xy}^2=((1+s_A^{-2})/4)^N
+\]
+gives by Cauchy--Schwarz a mean squared traceless compression defect at least $2(1+s_A^{-2})^{-N}$. For arbitrary physical input $\rho$ with eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$, reference purity increases in mean under an efficient record. The exact increase for these effects is
+\[
+ \mathbb E_y\frac{\|\sqrt\rho(E_y-p_y I)\sqrt\rho\|_2^2}{p_y},
+ \quad p_y=\tr(\rho E_y),
+\]
+with zero Born terms omitted. Restrict to the top-two eigenprojection, use $p_y\le2^N$, and subtract the optimal scalar part of compression; gain at least $\kappa_N\lambda_2^2$ with
+$\kappa_N=2[2(1+s_A^{-2})]^{-N}$. Other clock patterns never decrease mean purity. Thus mean gain per bin is at least $p_*\kappa_N\lambda_2^2$. The mean top-one reference tail is nonincreasing by Ky Fan concavity; pointwise it is at most $(2^N-1)\lambda_2$. Summing gains over $n$ bins, total available purity increase at most one, and Jensen yield the uniform actual mean tail
+\[
+ e_t\le\frac{2^N-1}{\sqrt{\lfloor t/h\rfloor p_*\kappa_N}} .
+\]
+At $t\ge 2hN^4 e^{C_E N}[8(1+s_A^{-2})]^N$ this is $O(N^{-2})$, giving $Q=P=o(1)$ and the same fixed-$K$ gentle-separable upper. This is an exponential-in-volume upper, not a proof of a sharp exponent or matching distance upper for toric geometry. Theorem~\ref{thm:main} is proved.
+
+\section{Changing record efficiency alone}
+The same retaining microscopic model can also exhibit opposite memory-time regimes through loss of a fixed positive fraction of records. At each underlying data/check event independently erase its \emph{entire} observed event (time, detector label and outcome) with probabilities $\ell_d,\ell_s>0$. Physics and unconditioned generator do not change. Independent Poisson splitting gives retained and hidden event clocks.
+
+At low loss, update the virtual frame only on retained data outcomes. A hidden data event's CP map is $D_P=(\id+\Ad_P)/2$, which commutes with every known Pauli-frame conjugation, and becomes a virtual Pauli flip of probability $1/2$. Hidden weak check maps act as identity on each latent Pauli-error syndrome state. Thus the unknown event times and labels can be averaged in the same virtual CP representation: independent retained weak residual data flips and hidden Pauli flips combine to per-axis effective rate
+\[
+ \lambda_{\rm eff}=\lambda[(1-\ell_d)\sin^2\theta_A+\ell_d/2].
+\]
+Retained check clocks have rate $\gamma(1-\ell_s)$, and their weak readout flips remain of probability $\epsilon_s$. The primitive marks in Section 3 now have bounds
+\[
+ p_d=1-e^{-2\lambda_{\rm eff}U},\quad
+ p_c=e^{-\gamma(1-\ell_s)U}+(1-e^{-\gamma(1-\ell_s)U})\epsilon_s .
+\]
+They are independent because hidden and retained Poisson families, residual thinning, and scalar conditional check noise are independent in this latent CP representation. Frame changes depend only on retained labels; unknown hidden events are averaged by their local covariant CP maps, not supplied to the decoder. The same stale-error covering and connected-component proof therefore applies. Choose long $U$, fixed small positive $\ell_d,\ell_s$ and small fixed $\theta_A$ to meet $b\le1/4$; feasible despite fixed large $\lambda$. Both capacities have the previous lower via recovered logical Pauli channel, and the same diamond guarantee holds. There is no finite-time equality of inefficient $Q$ and $P$ claimed.
+
+At larger fixed loss $\ell_d\ge1/2$ there is a logarithmic upper for the same microscopic $A_N$. For an enhanced receiver only, refine every \emph{hidden} data event's CP map $D_P$ into projective Kraus $(I\pm P)/2$ and reveal its clock and outcome. Reveal hidden check events with their weak labels as well. This defines a fully efficient auxiliary instrument with precisely the original hidden maps on forgetting the added labels, hence a receiver upgrade, including all subsequent original observed records. Hidden projective cuts now occur at rate $2\lambda\ell_d$ per site. Retained weak data events are onsite only and cannot reconnect a cut. Check tensors remain bounded-support intersite events. A site-bin with at least one cut and no incident check disconnects its vertical wire. If no component connects bottom to top then the conditional amplitude has rank at most one, since disconnected tensor-network components give only output ket, input bra, or scalar factors. Conditional clock activity and the bounded-degree path exploration as above (now using exact rank-one cuts, no residual expansion) give crossing probability at most $C N e^{-ct}$: take short $u$ with $v\gamma u$ small, then choose $\lambda$ initially large enough that $e^{-\lambda u}$ is small for loss at least one half. Noncrossing amplitudes are rank one for every outcome, so efficient mean entropy and arbitrary-decoder fidelity have the same logarithmic upper. Receiver degradation transfers both capacity bounds and fidelity bounds to the original imperfect record. These parameter choices can be imposed before selecting $\theta_A,\ell_d$ for the small-loss regime.
+
+Thus the same constant local Lindbladian and the same microscopic weak detector realization exhibit separated long-lived and short-lived regimes merely through record availability. Further independent erasure gives receiver degradation monotonically. We assert no exact critical loss fraction. Both exact permanent ranks remain one, since deleting record cannot improve exact correction, and the full-record rank was one. The eventual finite-system zero capacity follows also from the separate homogeneous inefficient terminal theorem. This addresses operational robustness, distinct from trajectory entanglement signatures under partial information loss studied, for example, in \cite{Loss}.
+
+\section{Limitations and verification}
+All dynamics are autonomous finite-rate quantum jumps with local Pauli and bounded-weight stabilizer detectors. There is no deterministic syndrome cycle implemented by the physical device; binning and frame updates are classical decoder computations. The final decoder may be nonlocal and computationally expensive (minimum-weight history); one ideal syndrome is allowed only at final recovery. Weak check detectors have fixed nonzero noise and no perfect intermediate syndrome. The all-invertible result does not rely on taking any detector to a singular limit. Both efficient realizations retain positive capacity at each finite $N,t$ due the no-event branch, while their exact correctable ranks are one. The contrast is genuinely about growing-system time scales, and in the positive-rate case the terminal and thermodynamic limits do not commute.
+
+The square-lattice example is monitored, record-assisted, and engineered; it is not a claim of thermal self-correction or stability for arbitrary local Hamiltonians. The positive-rate result uses nongeometric good quantum LDPC graphs. The proof is not a circuit-level fault-tolerance result for arbitrary faulty syndrome extraction and does not determine the critical measurement rate of standard Haar circuits. Prior single-shot decoding of quantum Tanner codes \cite{SingleShot} gives another decoder route but is not required for this arbitrary-distance history proof.
+
+Written proofs were independently checked in internal mathematical review. The full stochastic, coding, and measure-theoretic results have not been formalized in Lean and no external peer review or historical priority is asserted. The manuscript was developed through AI-assisted mathematical research directed by Sai Suhas Rangineeni; AI contributed to discovery, derivation, checking, and manuscript preparation.
+
+\begin{thebibliography}{99}
+\bibitem{GW1} M. Gregoratti and R. F. Werner, \emph{Quantum lost and found}, arXiv:quant-ph/0209025.
+\bibitem{GW2} M. Gregoratti and R. F. Werner, \emph{On quantum error-correction by classical feedback in discrete time}, arXiv:quant-ph/0403092.
+\bibitem{GH} M. J. Gullans and D. A. Huse, \emph{Dynamical purification phase transition induced by quantum measurements}, Phys. Rev. X 10, 041020 (2020), arXiv:1905.05195, especially Sec. V.
+\bibitem{Deshpande} A. Deshpande et al., \emph{Monitoring-induced entanglement entropy and sampling complexity}, Phys. Rev. Research 4, L032021 (2022), arXiv:2201.12672.
+\bibitem{Optimized} \emph{Optimized trajectory unraveling for classical simulation of noisy quantum dynamics}, Phys. Rev. Lett. 133, 230403 (2024), arXiv:2306.17161.
+\bibitem{ELC} M. Eissler, I. Lesanovsky and F. Carollo, \emph{Unraveling-induced entanglement phase transition in diffusive trajectories of continuously monitored noninteracting fermionic systems}, Phys. Rev. A 111, 022205 (2025), arXiv:2406.04869.
+\bibitem{DS} I. Devetak and P. W. Shor, \emph{The capacity of a quantum channel for simultaneous transmission of classical and quantum information}, arXiv:quant-ph/0311131.
+\bibitem{PK} P. Panteleev and G. Kalachev, \emph{Asymptotically good quantum and locally testable classical LDPC codes}, arXiv:2111.03654, Theorem 2.
+\bibitem{KL} E. Knill and R. Laflamme, \emph{Theory of quantum error-correcting codes}, arXiv:quant-ph/9604034.
+\bibitem{DKLP} E. Dennis, A. Kitaev, A. Landahl and J. Preskill, \emph{Topological quantum memory}, arXiv:quant-ph/0110143, including the spacetime minimum-weight threshold analysis and toric-code distance.
+\bibitem{SingleShot} S. Gu, H. Tang, L. Caha, S. Choe, Z. He and A. Kubica, \emph{Single-shot decoding of good quantum LDPC codes}, arXiv:2306.12470.
+\bibitem{Loss} A. Paviglianiti et al., \emph{Breakdown of measurement-induced phase transitions under information loss}, Quantum 9, 1781 (2025), arXiv:2407.13837.
+\end{thebibliography}
+\end{document}

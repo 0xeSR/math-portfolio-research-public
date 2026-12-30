@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\inn}[2]{\left\langle #1,#2\right\rangle}
+\DeclareMathOperator{\supp}{supp}
+\title{Dimension-free sparse near-optimal graphs for the\\Daitch--Kelner--Spielman fitting objective}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Daitch, Kelner, and Spielman (ICML 2009, Section 3) conjectured that their hard and $\alpha$-soft graph-fitting problems admit sparse approximately optimal solutions in arbitrarily high dimension. We establish the stronger statement that for every weighted graph on any $n$ data vectors, preserving the exact weighted degree vector and increasing the squared fitting objective by at most a factor $1+\varepsilon$ requires at most
+$16 n\log(n)/\varepsilon+2n+12n\log(n)+6$ positive edges. We prove attainment for both source programs, so this directly answers the conjecture, including zero optimum. A hypercube example shows that the $n\log n$ dependence at fixed accuracy is necessary for both source objectives. The upper bound uses a Gaussian dual-cone estimate, a triangular half-exponential test, and rounding with exact affine constraints. A Lean formalization accompanies the argument.
+\end{abstract}
+
+\section{The original programs and statement}
+Daitch, Kelner, and Spielman \cite{dks} define a graph-fit objective for vectors $x_1,\ldots,x_n\in\R^d$. Their Section 3 asks whether sparse near-optimal hard and $\alpha$-soft graphs exist independently of the dimension of the data. Their Theorem 3.1 provides an exact optimal solution with at most $(d+1)n$ edges; that bound grows with $d$. We prove a dimension-free, multiplicative guarantee for precisely the original programs, not for the ordinary spectral quadratic form.
+
+For $n\ge1$, write $E=\{\{i,j\}:1\le i<j\le n\}$, and let $w_e\ge0$ for $e\in E$. Set $w_{ii}=0$, $w_{ij}=w_{ji}=w_{\{i,j\}}$. Let $D_i(w)=\sum_j w_{ij}$ and let $L(w)$ be the weighted graph Laplacian. For the matrix $X$ with rows $x_i$, the source objective is
+\[
+ F(w)=\norm{L(w)X}_F^2
+ =\sum_{i=1}^n\norm{\sum_j w_{ij}(x_i-x_j)}^2.
+\]
+Hard feasibility means $D_i(w)\ge1$ for all $i$. For $\alpha\ge0$, soft feasibility is
+\[
+ \sum_{i=1}^n\max(0,1-D_i(w))^2\le\alpha n.
+\]
+The number of edges is the number of strictly positive unordered weights.
+
+\begin{theorem}[Degree-preserving approximation]\label{thm:transfer}
+For all $n\ge1$, $d\ge0$, every such $X$ and $w\ge0$, and every $\varepsilon>0$, there exists $w'\ge0$ with
+\[
+ D_i(w')=D_i(w)\quad(1\le i\le n),\qquad F(w')\le(1+\varepsilon)F(w),
+\]
+and
+\[
+ |\supp(w')|\le 16n\log(n)/\varepsilon+2n+12n\log(n)+6.
+\]
+The total weight is also preserved, since it equals half the sum of degrees.
+\end{theorem}
+
+\begin{theorem}[The source conjecture]\label{thm:source}
+For every $n\ge2$ and every finite dimension, both the hard and every $\alpha$-soft program with $\alpha\ge0$ have a minimizer. Each program admits a feasible solution of score at most $1+\varepsilon$ times the minimum with the edge bound in Theorem~\ref{thm:transfer}. For $0<\varepsilon\le1$, that bound is at most $36 n\log(n)/\varepsilon$.
+\end{theorem}
+No hypotheses of general position, positive minimum, distinct vectors, or uniqueness are needed. The one-vertex hard problem is infeasible because loops are forbidden; for a single vertex the soft problem is feasible exactly when $\alpha\ge1$, and its empty graph is then optimal. The case $n=0$ is empty if included. For $\alpha\ge1$ and any $n$, the soft optimum is zero and the empty graph is optimal.
+
+\section{A Gaussian estimate for graph columns}
+In the Frobenius Euclidean space $H=\R^{n\times d}$ define
+\[
+ A_{ij}=(e_i-e_j)\otimes(x_i-x_j),\qquad
+ b(w)=\sum_{e\in E}w_e A_e=L(w)X.
+\]
+Write $C=\{g\in H:\inn g{A_e}\ge0\text{ for every }e\}$. Let $G$ have standard Gaussian law in $H$, with independent standard normal coordinates. Set $p=\Pr(G\in C)$ and $h=\log(1/p)$.
+
+\begin{lemma}\label{lem:mass}
+$p\ge1/n!$, so $0\le h\le n\log n$. Also the conditional mean $\mu=\E[G\mid G\in C]$ satisfies $\norm\mu^2\le2h$, and $\ell_e=\inn\mu{A_e}\ge0$ for each edge.
+\end{lemma}
+\begin{proof}
+For any $g$, choose a permutation $\sigma$ maximizing $\sum_i\inn{g_{\sigma(i)}}{x_i}$. Comparing it with the permutation that interchanges positions $i,j$ gives
+$\inn{g_{\sigma(i)}-g_{\sigma(j)}}{x_i-x_j}\ge0$.
+Thus the inverse images of $C$ under the $n!$ row permutations cover $H$. Gaussian invariance and the union bound imply $1\le n!p$. Using $n!\le n^n$ proves the entropy estimate.
+
+The conditional law exists since $p>0$ and Gaussian moments are finite. The score $\ell_e$ is nonnegative because its corresponding random variable is nonnegative on $C$. For every $v\in H$, Jensen's inequality and the Gaussian generating function give
+\[
+ e^{\inn v\mu}\le \E[e^{\inn vG}\mid G\in C]
+ \le p^{-1}\E[e^{\inn vG}]=p^{-1}e^{\norm v^2/2}.
+\]
+Take logarithms, and set $v=\mu$.
+\end{proof}
+
+\begin{lemma}[Triangular test]\label{lem:triang}
+Put $f(t)=\mathbf1_{t\ge0}e^{-t}$. If $Z_1,\ldots,Z_r$ are independent standard normal variables and $Y_i=Z_i+\sum_{j<i}c_{ij}Z_j$, then
+$\E\prod_{i=1}^r f(Y_i)\le 2^{-r}$.
+\end{lemma}
+\begin{proof}
+For any real $a$, the density of $Z+a$ is at most $1/\sqrt{2\pi}<1/2$, whereas $\int_\R f(t)\,dt=1$. Thus $\E f(Z+a)\le1/2$. For the triangular system, integrate $Z_r$ first, holding $Z_1,\ldots,Z_{r-1}$ fixed. The other factors do not depend on $Z_r$, so this costs at most $1/2$. The integrand is nonnegative and measurable, allowing Tonelli and iteration.
+\end{proof}
+
+\begin{lemma}[Exceptional span]\label{lem:span}
+There exists an orthonormal family $u_1,\ldots,u_r$ with $r\le6h$ and span $U$ such that
+\[
+ R_e=A_e-P_U A_e,\qquad \norm{R_e}^2\le4\ell_e^2\quad(e\in E).
+\]
+\end{lemma}
+\begin{proof}
+Start with the zero space. If an edge violates the claimed bound in the current space, put $s=\norm{P_{U^\perp}A_e}>2\ell_e\ge0$ and append $u=P_{U^\perp}A_e/s$. The dimension increases; an already selected edge cannot violate the bound again. For the $i$th selection put $a_i=A_{e_i}/s_i$. Then
+\[
+ a_i=u_i+\sum_{j<i}c_{ij}u_j,\qquad
+ \inn\mu{a_i}<1/2,\qquad \inn g{a_i}\ge0\ (g\in C).
+\]
+The process terminates in finite dimension. The variables $Z_i=\inn G{u_i}$ are independent standard normals before restriction to $C$; therefore $Y_i=\inn G{a_i}$ meet Lemma~\ref{lem:triang}. Since all $Y_i\ge0$ on $C$, the product of half-exponentials is $e^{-\sum_iY_i}$ on $C$. By Jensen under the conditioned law,
+\[
+ 2^{-r}\ge\E\prod_i f(Y_i)\ge p\exp\!\left(-\sum_i\inn\mu{a_i}\right)\ge p e^{-r/2}.
+\]
+Consequently $r(\log2-1/2)\le h$. The elementary inequality $\log 2\ge2/3$ gives $r\le6h$. At termination all residual bounds hold.
+\end{proof}
+
+\section{Rounding with affine constraints}
+\begin{lemma}[Capped rounding]\label{lem:round}
+Let $(p_j)_{j\in J}$ be a probability vector on a finite set. Let $B_j\in\R^k$, $V_j$ be vectors in a finite-dimensional Euclidean space with $\norm{V_j}^2\le4$, let $o$ be an offset in that space, and let $t\ge1$ be an integer. There is a probability vector $q$ satisfying
+\[
+ \sum_j q_j B_j=\sum_j p_jB_j,\qquad |\supp(q)|\le t+2(k+1),
+\]
+\[
+ \norm{o+\sum_jq_jV_j}^2\le \norm{o+\sum_jp_jV_j}^2+8/t.
+\]
+\end{lemma}
+\begin{proof}
+Consider the nonempty compact polytope of probability vectors with the desired affine equality and caps $q_j\le\max(p_j,1/t)$. Minimize the potential
+\[
+ \Psi(q)=\norm{o+\sum_jq_jV_j}^2-8\sum_jq_j^2.
+\]
+Let $F$ be the free coordinates where the minimizer is strictly between zero and its cap. If $m=|F|>2(k+1)$, the subspace of directions $v$ supported on $F$ with $\sum_jv_j=0$ and $\sum_jv_jB_j=0$ has dimension $s>m/2$. For an orthonormal basis $(v_a)$ of that subspace, Bessel's inequality gives
+\[
+ \sum_a\norm{\sum_j(v_a)_j V_j}^2\le \sum_{j\in F}\norm{V_j}^2\le4m.
+\]
+Some unit vector $v$ in the subspace thus has $\norm{\sum_j v_j V_j}^2<8$. The two perturbations $q\pm\delta v$ are feasible for small positive $\delta$. Their average potential is $\Psi(q)+\delta^2(\norm{\sum_jv_jV_j}^2-8)$, a contradiction.
+There are therefore at most $2(k+1)$ free coordinates, and at most $t$ positive capped coordinates, each of weight at least $1/t$.
+
+For each coordinate, $q_j^2-p_j^2\le q_j/t$: if $p_j\ge1/t$, then $q_j\le p_j$; otherwise $q_j\le1/t$. Summing and using $\Psi(q)\le\Psi(p)$ gives the score bound.
+\end{proof}
+
+\begin{lemma}[Nonnegative-score normalization]\label{lem:normalize}
+Suppose columns $A_j=\sum_{a=1}^r c_{ja}u_a+R_j$ satisfy
+$\ell_j=\inn\mu{A_j}\ge0$ and $\norm{R_j}^2\le4\ell_j^2$. For arbitrary constraint columns $B_j\in\R^k$, nonnegative $w_j$, and integer $t\ge1$, there exist nonnegative $w'_j$ satisfying
+\[
+ \sum_j w'_j=\sum_jw_j,\quad \sum_jw'_jB_j=\sum_jw_jB_j,\quad
+ |\supp(w')|\le t+2(k+r+2),
+\]
+\[
+ \norm{\sum_j w'_jA_j}^2
+ \le\left(1+8\norm\mu^2/t\right)\norm{\sum_j w_jA_j}^2.
+\]
+\end{lemma}
+\begin{proof}
+Write $b=\sum_jw_jA_j$, $M=\sum_jw_j$, and $\ell=\sum_jw_j\ell_j=\inn\mu b$. If $M=0$, take $w'=0$. Otherwise for any $\delta>0$ let $\ell'_j=\ell_j+\delta$ and $L=\ell+\delta M>0$. The values $p_j=w_j\ell'_j/L$ are a probability vector. Apply Lemma~\ref{lem:round} to
+\[
+ B'_j=(B_j,c_j,1)/\ell'_j\in\R^{k+r+1},\qquad V'_j=R_j/\ell'_j,
+ \quad o=L^{-1}\sum_a(\sum_jw_jc_{ja})u_a .
+\]
+The residual norms squared are at most four. The resulting $w'_j=Lq_j/\ell'_j$ preserve the original constraints, all exceptional-span coefficients, and total mass. The support cap is $t+2(k+r+2)$, and the score error is at most $8L^2/t$.
+
+The set of nonnegative weights preserving the constraints and total mass with this support cap is compact: it is bounded by $[0,M]^J$ and closed, since the support condition is a finite union of closed coordinate faces. It is nonempty by the preceding construction. Its minimum score is at most $\norm b^2+8(\ell+\delta M)^2/t$ for every $\delta>0$. Letting $\delta\downarrow0$ and applying Cauchy--Schwarz to $\ell$ yields the result. No division by zero dual scores or by zero objective has occurred.
+\end{proof}
+
+\section{Proof of the main theorem and attainment}
+Use Lemmas~\ref{lem:mass}--\ref{lem:span} for the edge columns. In Lemma~\ref{lem:normalize}, choose $B_e$ as the $n$-coordinate degree incidence column (one at each endpoint), and set $H_0=n\log n$ and $t=\lceil16H_0/\varepsilon\rceil+1$. Then $8\norm\mu^2/t\le16h/t\le\varepsilon$ by Lemma~\ref{lem:mass}. The support cap satisfies
+\[
+ t+2(n+r+2)\le16H_0/\varepsilon+2n+12H_0+6.
+\]
+This proves Theorem~\ref{thm:transfer}.
+
+For $n\ge2$, the complete unit-weight graph is hard feasible, hence both feasible sets are nonempty. Each is closed. For any bounded-score minimizing sequence,
+\[
+ \sum_{e=\{i,j\}} w_e\norm{x_i-x_j}^2
+ =\inn X{L(w)X}_F\le\norm{X}_F\sqrt{F(w)} .
+\]
+Every edge joining distinct vectors is bounded individually. Cap weights on zero-length edges at $1$; this does not affect $L(w)X$. If an endpoint is incident to a capped edge, its new degree is still at least $1$; other vertices have their previous degrees. Thus all deficits and feasibility are unchanged. The minimizing sequence is now bounded and feasible with identical scores. Compactness and continuity yield a minimum. Applying Theorem~\ref{thm:transfer} to this minimum preserves exactly its feasibility and gives Theorem~\ref{thm:source}. For $0<\varepsilon\le1$, use $n\ge2$ and $\log n\ge2/3$ to check that $2n+12H_0+6\le20H_0/\varepsilon$.
+
+\clearpage
+\section{Sharpness in the number of vertices}
+\begin{theorem}[Hypercube lower bound]\label{thm:cube}
+Let $d\ge1$ and $n=2^d$, with data $X=\{-1,1\}^d$. The hard optimum is $4n/d$. For $0\le\alpha<1$, the soft optimum is $4n(1-\sqrt\alpha)^2/d$. Each is attained by the single-bit hypercube graph with uniform positive weights. Every feasible $(1+\varepsilon)$-approximation for either of these programs, for any $\varepsilon\ge0$, has at least
+\[
+ \frac{n d}{2(1+\varepsilon)}
+ =\frac{n\log_2 n}{2(1+\varepsilon)}
+\]
+positive unordered edges.
+\end{theorem}
+\begin{proof}
+For each vertex $i$ and coordinate $k$, put $M_{ik}=\sum_{j:i_k\ne j_k}w_{ij}$. The residual in that coordinate is $2x_i(k)M_{ik}$, so
+$F(w)=4\sum_{i,k}M_{ik}^2$. Every distinct vertex differs in some coordinate. In particular, $\sum_kM_{ik}\ge D_i$. Also $M_{ik}^2\ge\sum_{j:i_k\ne j_k}w_{ij}^2$ by nonnegativity. Cauchy--Schwarz twice, first over $nd$ coordinate entries and then over the $m$ positive unordered weights, yields
+\[
+ 4(\sum_iD_i)^2\le nd F(w),\qquad
+ F(w)\ge8\sum_e w_e^2,\qquad
+ 2(\sum_iD_i)^2\le m F(w).
+\]
+In the hard program $\sum_iD_i\ge n$; giving each single-bit edge weight $1/d$ sets every $D_i=1$ and every $M_{ik}=1/d$. This attains $4n/d$. The last displayed inequality gives the edge lower bound for all approximations.
+
+For the soft program set $s=1-\sqrt\alpha>0$. Feasibility and Cauchy--Schwarz give
+\[\sum_i\max(0,1-D_i)\le n\sqrt\alpha,\qquad \sum_iD_i\ge ns.\] Assigning weight $s/d$ to every single-bit edge makes each deficit $1-s$ and attains $4ns^2/d$. Substitution gives the same edge lower bound after cancellation of $s^2$. Each reference has exactly $nd/2$ positive edges.
+\end{proof}
+At any fixed relative accuracy, the upper and lower bounds have matching $n\log n$ order. The lower bound applies along the power-of-two subsequence, which suffices to rule out a universal $o(n\log n)$ bound. No claim about best dependence on varying $\varepsilon$, optimal constants, or computational running time is made.
+
+\clearpage
+\section{Formalization and relationship to the literature}
+The Lean endpoints (namespace \texttt{SpielmanFitCone}) are:
+\begin{itemize}
+\item \texttt{FIT002\_hard\_sparse\_optimal};
+\item \texttt{FIT002\_soft\_sparse\_optimal};
+\item {\small\texttt{FIT002\_arbitrary\_dimension\_sparse\_approximation}};
+\item \texttt{sparseBudget\_bigO}.
+\end{itemize}
+The first two compare directly with every feasible graph, using the actual matrix, residual, and constraints. The third is the stronger transfer theorem, and the fourth verifies the edge-budget simplification. The accompanying hypercube modules verify the actual reference optimizer and lower inequalities for both source programs. The full source closure uses the pinned Lean and Mathlib commits in the accompanying replay notes; no Gaussian log-concavity premise is used. See the package for the source and fresh replay logs.
+
+The source's rank argument \cite{dks} preserves the full residual exactly at dimension-dependent support. Musco \cite{musco}, Section 4.1, explicitly identified sparsifying the squared Laplacian as a direction for future work and did not prove the present result. Ordinary spectral sparsification, including the degree-preserving result in \cite{cycles}, concerns the quadratic form $x^{\mathsf T}Lx$, not the original score $\norm{LX}_F^2$ with exact degrees. Approximate conic Carath\'eodory results such as \cite{conic} control angular approximation under a cone-angle condition, rather than our relative score with preserved affine moments for all data. Cheng et al. \cite{oneD} solve the distinct one-dimensional graph-fitting problem by dynamic programming in quadratic time. No exact prior answer was identified in the focused source and forward-literature screen summarized in the companion audit. This is not a claim of exhaustive priority or peer review.
+
+\paragraph{AI disclosure.}
+AI assistance was used to develop the argument, reconstruct and independently replay the Lean formalizations, and prepare this manuscript. The author should independently review the mathematical argument and formal source before external distribution or submission. No external submission has been made.
+\begin{thebibliography}{9}
+\bibitem{dks} S. I. Daitch, J. A. Kelner, and D. A. Spielman, Fitting a graph to vector data, \emph{Proc. ICML}, 2009, 201--208, Section 3. DOI: \href{https://doi.org/10.1145/1553374.1553400}{10.1145/1553374.1553400}. \href{https://icml.cc/Conferences/2009/papers/506.pdf}{Official paper}.
+\bibitem{musco} C. Musco, \emph{Graph construction through Laplacian function optimization}, student research report, 2011, Section 4.1. \href{https://62c651a1d23cf76e6def-d0c0f4c4e59a4f611e6bdb742596748d.r45.cf2.rackcdn.com/personal_site/pdfs/CNMFallThesisAndExtensions.pdf}{Report}.
+\bibitem{cycles} T. Chu, Y. Gao, R. Peng, S. Sachdeva, S. Sawlani, and J. Wang, Graph sparsification, spectral sketches, and faster resistance computation via short cycle decompositions, \emph{SIAM Journal on Computing}, 2023. DOI: \href{https://doi.org/10.1137/19M1247632}{10.1137/19M1247632}.
+\bibitem{conic} G. Van Buskirk, B. Raichel, and N. Ruozzi, Sparse approximate conic hulls, \emph{Advances in Neural Information Processing Systems}, 2017, Theorem 3.4. \href{https://papers.neurips.cc/paper/6847-sparse-approximate-conic-hulls.pdf}{Paper}.
+\bibitem{oneD} S.-W. Cheng, O. Cheong, T. Lee, and Z. Ren, Fitting a graph to one-dimensional data, \emph{Theoretical Computer Science} 867 (2021), 40--49. \href{https://vga.usask.ca/cccg2020/papers/Fitting%20a%20Graph%20to%20One-Dimensional%20Data.pdf}{Earlier conference version}.
+\end{thebibliography}
+\end{document}

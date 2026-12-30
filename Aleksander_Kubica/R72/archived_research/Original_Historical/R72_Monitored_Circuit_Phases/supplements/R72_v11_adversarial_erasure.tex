@@ -1,0 +1,94 @@
+\subsection{Terminal robustness against record-adaptive erasures}
+\label{sec:v11-terminal-adaptive-erasures}
+The full-record spectral theorem implies that a single passive encoder can survive the monitored trajectory and an additional linear number of terminal site erasures chosen using the actual record. This is distinct from the established static approximate erasure-coding setting. For the independent erasure channel, see Bennett--DiVincenzo--Smolin, Phys.\ Rev.\ Lett.\ \textbf{78}, 3217 (1997); for static Haar random approximate codes, see Ma--Tan--Wright, arXiv:2510.07158. The present result uses the actual Born-weighted monitored posterior and one encoder common to all classical record-adaptive choices.
+
+\begin{theorem}[Record-adaptive terminal erasure tolerance]
+For the iid monitored Haar model, let $T=T(L)=o(L)$, and suppose $h_\infty>0$. If $r>0$ and $\delta\geq0$ satisfy
+\[
+ r+2\delta\log_2d<h_\infty,
+\]
+there is an isometric encoder of $\lfloor2^{rL}\rfloor$ dimensions and a family of terminal decoders indexed by the full record $y$ and erased set $A$, such that the decoded channel converges in diamond norm to the identity, uniformly over all measurable classical policies $A=A(y)$ with $|A|\leq\delta L$. The surviving output, record and erased locations are supplied to the decoder. The encoder is common to all policies, including randomized policies with independent auxiliary randomness. The extra erasures occur at the terminal time, not during the monitored evolution.
+\end{theorem}
+\begin{proof}
+Write $D=d^L$, and the efficient-branch Kraus densities as $M_y$, relative to a reference measure $\nu$ satisfying $\int M_y^\dagger M_y\,d\nu=I$. Define $q_y=\operatorname{Tr}(M_y^\dagger M_y)/D$, $W_y=M_y/\sqrt{q_y}$ (ignore null records), and $\Sigma_y=W_yW_y^\dagger/D$. Fix
+\[
+ r<r_0<r'-2\delta\log_2d,\qquad r'<h_\infty,
+\]
+and put $K=\lfloor2^{rL}\rfloor$, $K_0=\lfloor2^{r_0L}\rfloor$, $\lambda=2^{-r'L}$, $P_y=1_{\Sigma_y\leq\lambda}$, $S_y=P_y\Sigma_y P_y$, and $s_y=\operatorname{Tr}S_y$. The full-record spectral theorem gives $\epsilon_L=\int q_y(1-s_y)\,d\nu=o(1)$.
+
+Let $G$ be a $D\times K_0$ matrix of independent circular complex Gaussians of variance $1/D$. Set $J_y=P_y W_yG$ and $\xi_y=(I\otimes J_y)|\Phi_{K_0}\rangle$, with normalized maximally entangled $\Phi_{K_0}$. The columns of $J_y$ are independent Gaussian vectors of covariance $S_y$. For erased $A$, put $B=A^c$ and
+\[
+ x_{y,A}=\left\|\operatorname{Tr}_B|\xi_y\rangle\langle\xi_y|
+                         -\pi_{K_0}\otimes(S_y)_A\right\|_1.
+\]
+Wick contraction gives
+\[
+ {\mathbb E}_G\left\|\operatorname{Tr}_B|\xi_y\rangle\langle\xi_y|
+                  -\pi_{K_0}\otimes(S_y)_A\right\|_2^2
+                   =\operatorname{Tr}(S_y)_B^2.
+\]
+Indeed the diagonal centered and off-diagonal logical blocks each have second moment $K_0^{-2}\operatorname{Tr}(S_y)_B^2$, and there are $K_0^2$ blocks. Since $(S_y)_B\leq d^{|A|}\lambda I$ and $\operatorname{Tr}S_y\leq1$, the expected trace norm is at most $\sqrt{K_0}d^{|A|}\sqrt\lambda$, uniformly exponentially small.
+
+To control all $A$ at once, view $\xi_y$ as a real Gaussian vector of covariance operator norm at most $\lambda/(2K_0)$ and clip it by metric projection onto the radius-$2$ ball. Clipped trace-norm functions are $4$-Lipschitz by the rank-one density difference inequality. Gaussian concentration gives centered MGF at most $\exp(4\lambda t^2/K_0)$. Moreover $\mathbb E\|\xi_y\|^2\leq1$, whence $\Pr(\|\xi_y\|>2)\leq\exp(-K_0/\lambda)$; and $\mathbb E\|\xi_y\|^4\leq2$. The common clipping bias is at most $\sqrt2\exp(-K_0/(2\lambda))$. The exponential-moment maximum bound over at most $2^L$ sets adds only $4\sqrt{\lambda L\ln2/K_0}$ to the maximum clipped mean. Thus
+\[
+ {\mathbb E}_G\int q_y\max_{|A|\leq\delta L}x_{y,A}\,d\nu=o(1).
+ \tag{*}
+\]
+For each $y,A$, Uhlmann's theorem supplies an isometric recovery on $B$ into the $K_0$-dimensional logical system and a sufficiently large ancilla, whose action on $\xi_y$ differs in squared vector norm by at most $x_{y,A}$ from $|\Phi_{K_0}\rangle\otimes|\eta_{y,A}\rangle$, where $\|\eta_{y,A}\|^2=s_y$ and the environment includes $A$. Indeed the optimal squared distance between purifications equals the sum of their squared norms minus twice root fidelity, bounded by trace distance by the Powers--St{\o}rmer inequality. Enlarge the ancillary dimension so the optimizing partial isometry extends to an isometry. Measurable near-optimizers within vanishing additive error suffice, selected from a countable dense set of isometries of each fixed dimension. Let $L_{y,A,j}$ be the resulting Kraus operators for the good branch (normalized relative to $q_y\,d\nu$), with the first environmental basis vector aligned with $\eta_{y,A}$ when nonzero. Define
+\[
+ E_{y,A}=\sum_j(L_{y,A,j}-\sqrt{s_y}\delta_{j0}I)^\dagger
+                        (L_{y,A,j}-\sqrt{s_y}\delta_{j0}I).
+\]
+Then $K_0^{-1}\operatorname{Tr}E_{y,A}\leq x_{y,A}+o(1)$ and
+$0\leq E_{y,A}\leq2F_y+2s_yI$, with $F_y=J_y^\dagger J_y$.
+
+Turn the common Choi estimate into a common operator estimate by an independent second compression. For fixed unit $u$, $u^\dagger F_yu$ is a sum of independent unit-mean exponentials weighted by the eigenvalues of $S_y$, each at most $\lambda$ and totaling at most one. Chernoff at parameter $1/(8\lambda)$ yields $\Pr(u^\dagger F_yu>3/2)\leq\exp(-1/(32\lambda))$. A $1/8$-net of size at most $17^{2K_0}$ gives $\Pr(\|F_y\|>2)=\exp(-\Omega(\lambda^{-1}))$, since $K_0\lambda\to0$. Also $\mathbb E(\operatorname{Tr}F_y)^2\leq2K_0^2$, so the expected contribution of this exceptional event to $\|F_y\|+1$ vanishes uniformly. Off that event all $E_{y,A}\leq6I$.
+
+Choose an independent Haar isometry $U:\mathbb C^K\to\mathbb C^{K_0}$. For fixed $G,y,A$ in the good event, sphere concentration gives
+\[
+ \Pr\left(\left|u^\dagger U^\dagger E_{y,A}Uu-
+             \operatorname{Tr}E_{y,A}/K_0\right|>a\right)
+ \leq C\exp(-cK_0 a^2)
+\]
+for any fixed unit $u\in\mathbb C^K$, with absolute $C,c>0$. Take $a=(K/K_0)^{1/4}+(L/K_0)^{1/4}$, so $a\to0$ and $K_0a^2\gg K+L$. A $1/4$-net of size at most $9^{2K}$ and a union over every $A$ imply simultaneously $\|U^\dagger E_{y,A}U\|\leq2(x_{y,A}+a+o(1))$ except with vanishing probability. On this exceptional event use $6I$; on the first exceptional event use $2F_y+2I$. Integration with (*) gives
+\[
+ {\mathbb E}_{G,U}\int q_y\max_A\|U^\dagger E_{y,A}U\|\,d\nu=o(1).
+ \tag{**}
+\]
+
+The removed spectral mass is paid only once. Set $C_{\rm bad}=\int M_y^\dagger(I-P_y)M_y\,d\nu$, so $0\leq C_{\rm bad}\leq I$ and $\operatorname{Tr}C_{\rm bad}/D=\epsilon_L$. The composite matrix $Z=GU$ is marginally a $D\times K$ independent Gaussian matrix of variance $1/D$. The same quadratic-form Chernoff and net bounds, now with covariance eigenvalues bounded by $1/D$, give $\|Z^\dagger C_{\rm bad}Z\|=o(1)$ and $\|Z^\dagger Z-I\|=o(1)$ with probability tending to one (use deviation $(K/D)^{1/4}$). Select one deterministic pair $(G,U)$ satisfying these properties and (**), and use the polar isometry $V=Z(Z^\dagger Z)^{-1/2}$ as the actual encoder, so $\|V-Z\|=o(1)$.
+
+For any policy $A(y)$, apply the chosen $B$ decoder, followed by the CPTP inverse of $U$ on its image (arbitrary replacement on the orthogonal complement). Compare the actual branch Stinespring fields to the ideal fields implementing $U$ with environment amplitudes $\sqrt{q_y}\,\eta_{y,A(y)}$. Replacing $V$ by $Z$ costs $o(1)$ in integrated vector norm by trace preservation. Inserting $P_y$ before the erased output costs at most $\|Z^\dagger C_{\rm bad}Z\|^{1/2}=o(1)$, since each decoder including erased degrees of freedom is isometric. The remaining squared operator bound is
+\[
+ \left\|\int q_y U^\dagger E_{y,A(y)}U\,d\nu\right\|
+ \leq\int q_y\max_A\|U^\dagger E_{y,A}U\|\,d\nu=o(1).
+\]
+The ideal field has total squared norm $1-\epsilon_L$ and can be normalized at cost $o(1)$. All bounds hold for every logical input with an arbitrary reference, uniformly in the policy. For continuous records one simply integrates the branch trace-norm inequality
+$\||u_y\rangle\langle u_y|-|v_y\rangle\langle v_y|\|_1\leq(\|u_y\|+\|v_y\|)\|u_y-v_y\|$
+and applies Cauchy--Schwarz. Tracing the environments and applying the final CPTP inverse of $U$ preserve the bound. Thus the diamond error tends to zero.
+\end{proof}
+
+\begin{corollary}[Simultaneous cylindrical record loss and terminal erasure]
+Under the assumptions above, the same conclusion holds at every rate
+\[
+ r+(2\delta+s)\log_2d<h_\infty,\qquad s\geq0,
+\]
+when at most $sL$ individual $d$-ary detector outcomes are additionally withheld, with their positions, all controls and masks known. The hiding policy may depend on retained information, but must be cylindrical: for each realized visible record its fine-record preimage is the entire cylinder of hidden histories consistent with the retained labels. In particular, a nonanticipating censor deciding whether to hide an outcome before observing it, and never consulting hidden values, is allowed. The terminal erasure policy uses the visible record. One encoder and decoder family work for all such policies.
+\end{corollary}
+\begin{proof}
+For every fixed potential hidden-index set $J$, let $z_J(y)$ be the corresponding coarse record and $q_z$ its mixed-input density. Conditioned on controls and masks, hidden histories are discrete. Use the common fine spectral projections $P_y$ and define
+\[
+ {\cal J}_z=q_z^{-1/2}\sum_{y:z_J(y)=z} (P_y M_y)\otimes|y_{\rm hid}\rangle.
+\]
+The hidden environment has dimension $m\leq d^{sL}$. The Gaussian covariance $S_z={\cal J}_z{\cal J}_z^\dagger/D$ has physical marginal equal to the conditional mixture of fine $S_y$, hence bounded by $\lambda I$, and trace at most one. For any PSD operator $X_{QE}$, pinching in an environment basis gives $X\leq \dim(E)(\operatorname{Tr}_E X\otimes I_E)$, so $\|S_z\|\leq m\lambda$. The unerased physical marginal is bounded by $d^{|A|}\lambda I$.
+
+Repeat the Wick calculation with complementary system $A$ together with the hidden environment; the expected trace decoupling error is at most
+$\sqrt{K_0}d^{|A|}\sqrt{m\lambda}$.
+Choose $r<r_0<r'-(2\delta+s)\log_2d$ and $r'<h_\infty$. The clipped Gaussian MGF and Gram bounds use $m\lambda$ in place of $\lambda$. At any fixed fine record $y$, all possible pairs $(J,A)$ number at most $2^{LT+L}$; their logarithmic count is $O(LT+L)=o(L^2)$. The superexponential Gaussian tails control even this union: the expected maximum trace error tends to zero, using the maximum MGF bound and summing the negligible clipping biases over all pairs. The simultaneous good Gram event fails with probability at most $2^{LT+L}17^{2K_0}\exp(-c/(m\lambda))$, which vanishes faster than any ordinary exponential in $L$ since $K_0m\lambda\to0$. The exceptional expected norms vanish by the same second-moment and union bounds. The independent second compression uses $a=(K/K_0)^{1/4}+((LT+L)/K_0)^{1/4}$ and gives
+\[
+ \mathbb E_{G,U}\int q_y \max_{J,A}
+ \|U^\dagger E_{z_J(y),J,A}U\|\,d\nu=o(1).
+\]
+For a cylindrical policy each realized coarse record has exactly the full fixed-$J$ cylinder as its preimage, so the displayed coarse branch is precisely its actual truncated branch. The decoded error for the policy is bounded by this integrated maximum, by the pushforward identity of the coarse mixed-input law. The common bad-projection operator is still $C_{\rm bad}$, because distinct hidden histories are orthogonal environmental labels and each fine history is counted exactly once. The learned ideal environment normalization is still $1-\epsilon_L$. The polar correction and branch-vector comparisons thus work without any policy dependence. This proves the corollary.
+\end{proof}
+Neither result asserts exponential persistence of the posterior spectral cutoff, nor does it handle erasure during evolution or hiding that inspects subsequently hidden outcomes. The result is a terminal robustness theorem at the already established cutoff horizons.

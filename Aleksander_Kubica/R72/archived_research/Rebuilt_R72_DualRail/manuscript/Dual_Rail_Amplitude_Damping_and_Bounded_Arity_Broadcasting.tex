@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\AD}{\operatorname{AD}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Deferred Erasure Records under Amplitude Damping:\\ Global Clifford Memory and Two-Site Broadcasting}
+\author{Sai Suhas Rangineeni}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study storage under mandatory independent amplitude damping at every physical site and time layer, with predetermined Clifford controls and an arbitrary final decoder. A dual-rail encoding converts damping exactly to flagged erasure; coherent parity repair, pre/post logical Pauli twirling and noisy classical syndrome banks give deterministic global-block Clifford storage of $\Theta(\log T)$ logical qubits for $T$ layers using $O(T\log^2 T)$ physical qubits at every fixed damping rate $\gamma<1/2$. Antidegradability gives an exact upper boundary at $\gamma\ge 1/2$ for high-fidelity storage. When controls between successive layers are restricted to disjoint one- and two-qubit Clifford gates, a two-layer broadcasting construction gives a strict sub-half damping obstruction, with exact computer-certified damping endpoint $\gamma=369/1000$. We distinguish the analytical proof, exact rational computer certificates for the finite Clifford classes, and a Lean reconstruction of the physical channel identities, independent mask law and sharp two-Bell-projector bound. The complete quantum coding and analytic continuity arguments are written proofs, not end-to-end formal theorems. No exact general bounded-arity memory threshold is claimed.
+\end{abstract}
+
+\section{Model and main statements}
+Put $q=1-\gamma$. Single-qubit amplitude damping $\AD_q$ (see~\cite{nc}) has Kraus operators
+\[
+ K_0=\begin{pmatrix}1&0\\0&\sqrt q\end{pmatrix},\qquad
+ K_1=\sqrt{1-q}\ket0\bra1 .
+\]
+Every physical site is acted on independently by $\AD_q$ at each of $T$ mandatory noise layers. Controls are fixed before the experiment, and there is no intermediate measurement, classical feedback or persistent noiseless bypass. Fresh unused sites are initialized to zero; they too undergo every noise layer. The final decoder is arbitrary. For a logical dimension $K$, $F_e$ denotes entanglement fidelity evaluated on a maximally entangled reference and logical input.
+
+\begin{theorem}[Global-block lower bound and exact high-fidelity boundary]\label{thm:global}
+For fixed $0<\gamma<1/2$ and $0<r_0<1-2\gamma$, there exist predetermined deterministic Clifford controls storing $k=\Theta(\log T)$ logical qubits with $F_e\to1$ as $T\to\infty$, on $N=O_{\gamma,r_0}(T\log^2(T+2))$ noisy sites. For $\gamma\ge1/2$, any circuit with at least one mandatory noise layer, even with arbitrary fixed CPTP interlayer controls and arbitrary decoder, has
+\[
+ F_e\le\frac{1+1/K}{2}.
+\]
+\end{theorem}
+The lower bound is a vanishing-rate construction, not a positive physical-rate capacity theorem or an exact lifetime exponent. Arbitrary global-block Clifford complexity is allowed.
+
+\begin{theorem}[Strict bounded-arity obstruction]\label{thm:local}
+For independent damping with $\gamma\ge369/1000$, any circuit with disjoint one- and two-qubit Clifford gates between mandatory noise layers satisfies
+\[
+ F_e\le \frac1K+\left(1-\frac1K\right)2^{-\lfloor T/2\rfloor}.
+\]
+Fixed additional CPTP maps may be placed between consecutive two-layer sandwiches, not inside the tested sandwiches. The theorem concerns a prescribed noise clock and no noiseless bypass, not arbitrary non-Clifford two-site maps or larger arities.
+\end{theorem}
+
+\section{The dual-rail channel and coherent flags}
+Dual-rail amplitude-damping erasure conversion and concatenated coding have established antecedents~\cite{grassl}. Our proposed contribution is the fully noisy deferred-record construction and its comparison with the bounded-arity noise clock, rather than the erasure conversion itself.
+\begin{lemma}[Exact erasure conversion]\label{lem:rail}
+Let $W\ket0=\ket{01}$ and $W\ket1=\ket{10}$. For every logical operator $X$,
+\[
+ (\AD_q\otimes\AD_q)(WXW^\dagger)=qWXW^\dagger+(1-q)\ket{00}\bra{00}\Tr X.
+\]
+The identity also holds blockwise in arbitrary reference indices. A Clifford parity repair extracts a flag $f$, with $f=0$ on survival and $f=1$ on erasure, and restores the erased rail pair to $\ket{01}$. An independent pre/post logical $X$ twirl replaces the erased logical qubit by $I/2$ and leaves the surviving qubit unchanged. Thus the average output, including flag, is exactly a flagged identity/depolarizer mixture with probabilities $q$ and $1-q$.
+\end{lemma}
+\begin{proof}
+$K_0\otimes K_0$ is $\sqrt q$ times the identity on the odd-parity subspace. The two single-jump Kraus operators map the respective basis vectors independently to $\ket{00}$; the double jump vanishes there. The two one-jump contributions therefore sum to $(1-q)\Tr(X)\ket{00}\bra{00}$, without off-diagonal interference. This is an operator identity, so it holds on each reference matrix block.
+
+Use a fresh zero flag. Apply CNOT from each rail to the flag, then $X$ to the flag. The result is the even-parity bit. A CNOT controlled by that flag on the second rail changes only $\ket{00}$ into $\ket{01}$ on the relevant support. These are fixed Clifford gates, not measurement-controlled operations. Logical $X$ is the product of $X$ on both rails. For a uniformly chosen bit $b$, apply logical $X^b$ before damping and after repair. The survival operation cancels. In the erasure branch the input is traced out, so the final $X^b$ produces $\ket b\bra b$. Averaging yields $I/2$. Since the identity holds for arbitrary reference blocks, repeated application and partial trace show that the flags of any number of independently damped encoded qubits have the product Bernoulli law, including for entangled input.
+\end{proof}
+
+\section{Noisy deferred syndrome construction}
+We use the standard stabilizer/Pauli framework~\cite{gottesman}.
+\begin{lemma}[Outer code with exponentially rare erasure failure]\label{lem:outer}
+For $2(\gamma+\epsilon)+r_0<1$, there is a stabilizer code on $n$ outer qubits encoding $k=\lfloor r_0n\rfloor$ qubits for which independent erasures of rate $\gamma$ fail a sufficient syndrome-injectivity condition with probability at most $e^{-cn}$, for some $c>0$.
+\end{lemma}
+\begin{proof}
+Sample uniformly a binary symplectic isotropic subspace $S\subset\mathbb F_2^{2n}$ of dimension $n-k$. For an erasure set $E$, let $V_E$ be the Pauli-label subspace supported on $E$, of dimension $2|E|$. By symplectic transitivity, for any fixed nonzero Pauli label $v$,
+\[
+ \Pr(v\in S^\perp)=\frac{2^{n+k}-1}{4^n-1}\le 2^{k-n+1}.
+\]
+Consequently, when $|E|\le(\gamma+\epsilon)n$ the union bound gives
+$\Pr(V_E\cap S^\perp\ne\{0\})\le 2^{2(\gamma+\epsilon)n+k-n+1}$.
+The atypical mask probability is exponentially small by the binomial Chernoff bound. Average over codes and select one fixed code. For good masks, syndromes uniquely determine the binary Pauli label on $E$, since a collision would give a nonzero vector of $V_E\cap S^\perp$.
+\end{proof}
+
+\begin{lemma}[Noisy classical record bank]\label{lem:bank}
+A bit can be stored in $m$ noisy computational qubits, with bit zero encoded as $0^m$ and bit one as a nonzero basis string. Before each subsequent noise layer apply an independent uniform invertible binary linear transformation. Conditional on a nonzero bank, the one-step extinction probability is
+\[
+ p_m=\frac{(1+\gamma)^m-1}{2^m-1}
+ \le 2\left(\frac{1+\gamma}{2}\right)^m .
+\]
+\end{lemma}
+\begin{proof}
+Invertible binary transformations act transitively on nonzero strings and are implementable using CNOT and SWAP gates. A string of Hamming weight $w$ is annihilated by independent damping with probability $\gamma^w$. The sum over all binary strings equals $(1+\gamma)^m$; removing the all-zero string gives the numerator. The zero bank remains zero. The stated bound follows from $2^m-1\ge2^{m-1}$ for $m\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:global}]
+Use a code from Lemma~\ref{lem:outer}, encode each outer site into two rails, and perform the fixed local protocol of Lemma~\ref{lem:rail} after each damping layer. In the averaged description, each erased site carries a uniform Pauli and each surviving site carries identity. After repair, extract all $n-k$ stabilizer checks coherently into fresh zero flag qubits using Clifford controlled Pauli gates. Conditional on a Pauli history, the data is in a definite syndrome sector, so recording its syndrome does not change the logical state. No Pauli feedback is applied during storage. Each erasure and syndrome bit receives its own bank of $m$ noisy qubits. Fan out the bit in its bank and apply independent predetermined invertible binary transformations before remaining noise layers. The final decoder reads the accumulated erasure masks and syndrome increments $s_t\oplus s_{t-1}$. On a history on which all masks satisfy Lemma~\ref{lem:outer} and all banks survive correctly, their Pauli labels are identified uniquely and a single final Pauli correction recovers the original logical state exactly.
+
+The union bound gives average entanglement fidelity at least
+\[
+ 1-T e^{-cn}-2T^2(2n-k)\left(\frac{1+\gamma}{2}\right)^m.
+\]
+Choose $n,m$ to be sufficiently large fixed multiples of $\log(T+2)$: the error tends to zero, $k=\Theta(\log T)$ and $N=2n+(T-1)(2n-k)m+O(n)=O(T\log^2 T)$. All noise acts on the data and banks throughout. Averaging over the finite predetermined twirl and scrambler choices gives a fixed deterministic schedule achieving at least the average fidelity with its final decoder; no adaptive random operation is required.
+\end{proof}
+
+\section{Broadcasting and the Bell overlap bound}
+\begin{lemma}[Two-receiver Bell ceiling]\label{lem:bell}
+Let $P_A$ and $P_B$ be the maximally entangled Bell projections on $R,A$ and $R,B$, respectively, acting on a three-party system with each compared space of dimension $K$. Then
+\[
+ P_AP_BP_A=K^{-2}P_A,\qquad P_A+P_B\preceq(1+1/K)I.
+\]
+Any normalized state with equal $RA$ and $RB$ Bell fractions has fraction at most $(1+1/K)/2$.
+\end{lemma}
+\begin{proof}
+For an arbitrary three-index vector $v$, put $a_b=\sum_r v_{rrb}$ and $b_a=\sum_r v_{rar}$. The projectors act as
+$P_Av(r,a,b)=K^{-1}\mathbf1_{r=a}a_b$ and $P_Bv(r,a,b)=K^{-1}\mathbf1_{r=b}b_a$.
+These formulas directly give the product identity. For the quadratic bound set
+$Z(r,a,b)=\mathbf1_{r=a}a_b+\mathbf1_{r=b}b_a$ and $S=\sum_b|a_b|^2+\sum_a|b_a|^2$. Then
+$\langle v,Z\rangle=S$ and
+$\|Z\|^2=KS+2\operatorname{Re}\sum_b\overline{a_b}b_b\le(K+1)S$ by summing $|a_b-b_b|^2\ge0$.
+Expanding $\|(K+1)v-Z\|^2\ge0$ gives $S\le(K+1)\|v\|^2$. Since $P_A+P_B$ equals $K^{-1}Z$ on $v$, the quadratic inequality follows, and taking expectations in a mixed state and using equality of marginals gives the asserted ceiling.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:global}]
+The amplitude-damping Stinespring isometry maps the computational basis by
+\[\ket0\mapsto\ket{00},\qquad\ket1\mapsto\sqrt q\ket{10}+\sqrt{1-q}\ket{01}.\] Its complementary channel is $\AD_{1-q}$. If $q\le1/2$, composing the complement with amplitude damping of survival $q/(1-q)$ (with the trivial endpoint handled directly) simulates the receiver, because amplitude-damping survival probabilities multiply. Tensor products and fixed pre/post CPTP composition preserve antidegradability; the environment can simulate a copy of the receiver and then apply the same later maps and decoder. The two decoded Bell marginals are equal. Lemma~\ref{lem:bell} concludes.
+\end{proof}
+
+For $M$ receiver branches, the analogous bound is $\sum_jP_j\preceq (1+(M-1)/K)I$: write the projectors as $V_jV_j^\dagger$, where $V_j$ inserts a normalized Bell vector on $R,B_j$ and is identity on remaining spaces. The off-diagonal Gram blocks $V_i^\dagger V_j$ have norm $1/K$ by contracting two normalized Bell vectors. The block triangle inequality and $2xy\le x^2+y^2$ bound the Gram quadratic form by $1+(M-1)/K$. Thus equal decoded Bell fractions obey $F_e\le 1/K+(1-1/K)/M$.
+
+\section{Two-layer bounded-arity obstruction}
+For a two-qubit Clifford $U$, consider
+\[
+ \Phi_U(q)=\AD_q^{\otimes2}\circ\operatorname{Ad}_U\circ\AD_q^{\otimes2}.
+\]
+A channel is two-broadcastable if its normalized Choi state admits a positive extension with equal receiver marginals. The input Choi marginal is maximally mixed, so this is equivalent to a channel extension and is stable under fixed composition. At $q=1/2$, each amplitude-damping layer has a symmetric two-receiver isometry. The sandwich therefore has a four-receiver extension by splitting each receiver again after the intervening $U$.
+
+\begin{lemma}[Full-rank interior test]\label{lem:interior}
+A full-rank bipartite density operator admitting a three-receiver extension is interior to the two-extendible cone.
+\end{lemma}
+\begin{proof}
+The cone is closed since bounded-trace positive extensions form a compact set in finite dimension. A dual witness $W$ is characterized by $W_1+W_2\succeq0$, where $W_j$ acts on the common input and receiver $j$. If $\Tr(W\rho)=0$, evaluate the operator $W_i+W_j$ on a three-extension $\Omega$. Its expectation is zero, so its action vanishes on the support of $\Omega$. Combining the three pair equations gives $W_j=0$ on that support. Hence $\Tr(W^2\rho)=0$ and full rank forces $W=0$. No nonzero supporting witness exists, proving interiority.
+\end{proof}
+
+Rank-deficient sandwiches require a relative support argument. For a two-qubit computational vector write $D(q)=\operatorname{diag}(1,\sqrt q,\sqrt q,q)$ and let $L_A$ be a product of lowering matrices on a subset $A$. The Kraus span of the sandwich is, up to nonzero scalar factors,
+\[
+ \operatorname{span}_{A,B} D(q)L_A U L_B D(q).
+\]
+In vectorized reference/receiver coordinates its support is $S(q)=(D(q)\otimes D(q))S_*$, with fixed $S_*$. At $q=1/2$, the four-receiver extension is obtained from an unfiltered Gaussian-integer vector $\psi_*$, using the split matrix whose nonzero entries record disjoint output bitstrings with union equal to the input string. The physical vector has one invertible $D(1/2)$ filter on every index. Averaging the ordered pair partial traces yields a two-extension whose unfiltered support $W_*$ is spanned by the sliced columns of $\psi_*$. The extension is strictly positive on its support.
+
+For nearby $q$, define the filtered extension map using $F(q)=D(q)_R\otimes D(q)_{B_1}\otimes D(q)_{B_2}$ and symmetrize under exchange of the receivers. The unfiltered marginal is a linear map $M_q$ with weights from $D(q)^2$. Its target is the space of matrices supported on $S_*$. If $M_{1/2}$ is surjective onto this target on a suitable subspace of matrices supported on $W_*$, a nonsingular minor gives a continuous right inverse near $1/2$. Correct the unfiltered positive extension by this right inverse applied to the desired marginal difference; the correction tends to zero, and positivity on $W_*$ persists. Taking the Hermitian part of the correction is allowed because the marginal map preserves adjoints. Thus each such sandwich remains two-broadcastable on a neighborhood of $1/2$.
+
+The finite Clifford classes are the 32 double cosets under local phase gates and wire exchange, which commute with damping. Normalize each Clifford matrix by its first nonzero entry. There are 11,520 normalized matrices; their Gaussian-integer products and class coverage are checked exactly. Eighteen representative Choi matrices have full rank, so Lemma~\ref{lem:interior} applies. For the fourteen deficient representatives, the supplied exact finite verifier checks full marginal-image dimension $r^2$ by modular nonzero minors, with target support dimension $r$. One rank-ten representative initially needs an extra product vector $\ket3_R\ket1_{B_1}\ket1_{B_2}$. Its marginal lies in the previous image, checked by exact Gaussian-rational solve; subtract a sufficiently small compensating Hermitian correction from the original positive support and add the product projector. This expands the support preserving its marginal and positivity. The augmented image has exact rank lower bound $100=r^2$. Hence the relative-interior argument applies to all classes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Use the exact endpoint certificates below (or, for the weaker strict sub-half claim, take the minimum of the finitely many positive neighborhoods from the full-rank and deficient classes). One-site Clifford sandwiches are included by padding with an independent dummy site and discarding its two receiver copies. A layer of disjoint one-/two-site gates has a product two-broadcast extension. Group mandatory noise layers into pairs; concatenate virtual broadcasts in each pair independently for every branch. There are $M=2^{\lfloor T/2\rfloor}$ equal branches. Applying the final decoder to each branch and the multi-Bell bound from Section~4 gives the required fidelity estimate.
+\end{proof}
+
+\section{Exact rational endpoint and method limitation}
+\begin{proposition}[Exact endpoint]\label{prop:endpoint}
+Every two-qubit Clifford sandwich $\Phi_U(631/1000)$ is two-broadcastable. Therefore the same holds for every $q\le631/1000$. At $q=1263/2000$, a particular two-qubit Clifford sandwich is not two-broadcastable. This brackets the uniform two-layer broadcasting method, not the actual memory threshold.
+\end{proposition}
+\begin{proof}
+Write $C$ for the Gaussian-integer Clifford representative, with $C^\dagger C=m_0I$. For $0<q<1$, its filtered normalized Choi marginal is the rational matrix
+\[
+ R(q)=\frac1{4m_0}\sum_{A,B}\frac{(1-q)^{|A|+|B|}}{q^{|B|}}
+ \operatorname{vec}(L_A C L_B)\operatorname{vec}(L_A C L_B)^\dagger.
+\]
+Here vectorization orders reference before receiver. The two-receiver unfiltered marginal is the weighted partial trace
+\[
+ \mathcal M_q(Y)=\frac12\operatorname{Tr}_{B_2}\left[(Y+\mathsf S Y\mathsf S)(I\otimes I\otimes D(q)^2)\right],
+\]
+where $\mathsf S$ exchanges the two receiver factors. Exact feasibility means $Y\succeq0$ and $\mathcal M_q(Y)=R(q)$; applying the invertible local filter $F(q)$ to the symmetrized extension yields the physical two-extension.
+
+For the eighteen full-rank representatives, the accompanying exact rational data contain $64\times64$ Hermitian matrices $Y$ with $\mathsf S Y\mathsf S=Y$ and exact marginal equality in every one of the $16\times16$ entries. For each $Y$ an exact rational congruence $BYB^\dagger$ is strictly diagonally dominant with positive diagonal, using $|z|\le |\operatorname{Re}z|+|\operatorname{Im}z|$ for off-diagonal entries. This proves positive definiteness of the congruence and hence of $Y$ (the square matrix $B$ must be nonsingular because the congruence is positive definite). A separately implemented data-only verifier reconstructs the target Choi matrix, verifies the marginal identity and exact congruence inequalities, and covers all 8,640 full-rank normalized Cliffords. For the fourteen deficient classes, the exact verifier constructs a Gaussian-rational basis $V$ of the intersection of marginal support preimages, finds a coefficient matrix $H$ on that basis, and verifies $\mathcal M_q(VHV^\dagger)=R(q)$ on all ambient entries. The symmetric marginal map is used here, so swap averaging is implicit. An exact congruence for $H$ certifies its positivity. The deficient basis, coefficient and congruence matrices are also materialized as rational data, and a separate data-only verifier recomputes the weighted marginal without searching for candidates. These fourteen checks and the full-rank checks cover all 11,520 normalized Cliffords, with no uncovered class. Numerical searches propose candidates but only the exact equalities and strict rational inequalities certify feasibility.
+
+For smaller survival $q$, factor the two damping layers as $\AD_q=\AD_{q/q_0}\circ\AD_{q_0}$ with $q_0=631/1000$. Precomposition and postcomposition preserve two-broadcastability, so all $q\le q_0$ follow. At $1263/2000$, the representative specified by chronological Clifford generators \[CX,H_1,S_1,S_1,H_1,S_2,CX\]
+has an exact Hermitian rational dual witness $Z$ satisfying $\mathcal M_q^*(Z)\succ0$ (verified by the same strict congruence criterion) and $\operatorname{Tr}(ZR(q))<0$. Any positive extension would give nonnegative trace against the adjoint witness, a contradiction. The dual witness and congruence are retained as rational data and independently rechecked without numerical search. The exact negative sign is checked rationally; the approximate decimal is $-2.94525\times10^{-5}$.
+\end{proof}
+As a result, the uniform two-layer sandwich threshold lies in the damping interval $0.3685<\gamma\le0.369$. This is not a proof of a sharp bounded-arity storage threshold; failure of a particular two-broadcast criterion does not imply the existence of a memory protocol. The global Clifford construction and bounded-arity obstruction address different noise clocks.
+
+\section{Verification scope}
+We supply a reconstructed Lean 4.33.0 project for actual finite-dimensional rational matrix identities, with arbitrary rational real/imaginary components and reference blocks. It verifies the two-rail Kraus channel, three-wire parity/repair inverse permutation, flagged twirl, arbitrary-site independent erasure-mask and normalization law, Stinespring receiver/complement channel identities and positive antidegrading simulator weight, both Bell projector identities, the full rational quadratic two-projector bound and symmetric two-extension fidelity bound for finite nonnegative complex-rational ensembles. The proof modules are independently kernel-replayed; the arithmetic does not rely on trusted floating numerical outcomes. The extension to every real amplitude, coding theorem, noisy-bank lifetime analysis, Clifford-group classification of physical unitaries, filtered-support surjectivity proof and continuous extension argument remain written/finite computational support, not a single Lean theorem. Exact finite source/verifier and replay logs for the strict-below-half coset test are supplied separately. The reconstructed endpoint scripts all exited successfully: 18 full-rank classes with separate data-only exact replay, 14 deficient classes and the exact negative dual witness at $1263/2000$, both with separate exact data-only replay. These finite tests are not Lean declarations; their source, logs and all rational certificate data are supplied. No exact general memory threshold follows from the sandwich method alone.
+
+\begin{thebibliography}{9}
+\bibitem{grassl} R. Duan, M. Grassl, Z. Ji and B. Zeng, \emph{Multi-Error-Correcting Amplitude Damping Codes}, arXiv:1001.2356 (2010).
+\bibitem{gottesman} D. Gottesman, \emph{Stabilizer Codes and Quantum Error Correction}, PhD thesis, California Institute of Technology (1997), arXiv:quant-ph/9705052.
+\bibitem{nc} M. A. Nielsen and I. L. Chuang, \emph{Quantum Computation and Quantum Information}, Cambridge University Press (2000).
+\end{thebibliography}
+\paragraph{AI disclosure.} Artificial intelligence assisted in developing, drafting, checking and formally verifying these arguments, and in preparing the computational certificates and manuscript. The named author is responsible for accurate representation of the work and its verification scope. This manuscript is not peer reviewed; external expert evaluation and historical novelty confirmation remain outstanding.
+\end{document}

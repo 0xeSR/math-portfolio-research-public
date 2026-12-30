@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{A formula for Apollonian curves}
+\author{}
+\date{Draft of 27 December 2026. Not for circulation.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Levine, Pegden and Smart asked for a closed-form characterization of the curves that bound the pieces of an Apollonian triangulation. We give a parametrization of these curves by two values of one known function, the distribution function of the Stern measure. The parameter is related to the direction of the tangent by Minkowski's question-mark function. We also show that no simpler kind of formula exists: no polynomial in two variables vanishes on a piece of such a curve, and no piece has a parametrization of class $C^{1,\beta}$ with non-zero derivative, for any $\beta>0$.
+\end{abstract}
+\noindent\emph{Note on methods.} This draft was prepared with substantial help from AI systems. It has not been refereed. The equations \eqref{B} as a consequence of \eqref{G}, and Theorem~\ref{no}(i) for every piece of the curve, were checked in Lean~4; the rest was not.
+
+\section{The curves}
+Apollonian curves are defined in \cite[Sections 5 and 6]{LPS}. We use the following description. Let $P,Q\in\R^2$ and let $C$ be the intersection of the tangents at the two end points; $P,Q,C$ are not collinear. Then:
+\begin{itemize}
+\item[(a)] The curve with the data $(P,C,Q)$ is contained in the triangle $PCQ$ and contains the point $S=\frac13(P+C+Q)$.
+\item[(b)] The tangent at $S$ is parallel to $PQ$. The two parts of the curve from $P$ to $S$ and from $S$ to $Q$ are the curves with the data $(P,C',S)$ and $(S,C'',Q)$, where $C',C''$ are the points at which the line through $S$ parallel to $PQ$ meets the segments $PC$ and $CQ$.
+\end{itemize}
+Problem 2 in \cite[Section 8]{LPS} asks: \emph{Is there a closed-form characterization of Apollonian curves?} The term closed form is not explained there.
+
+Let $D_1,D_2,\dots$ be independent, uniformly distributed on $\{-1,0,1\}$, and let $S(t)$, $0\le t\le1$, be the distribution function of the fractional part of $\sum_jD_j2^{-j}$. This is the \emph{Stern distribution} of Baake and Coons \cite{BC}; it is continuous and strictly increasing, and it is singular. Let ${?}:[0,1]\to[0,1]$ be Minkowski's question-mark function. It is the increasing homeomorphism with ${?}(0)=0$, ${?}(1)=1$ and ${?}\bigl(\frac{a+c}{b+d}\bigr)=\frac12\bigl({?}(\frac ab)+{?}(\frac cd)\bigr)$ for neighbouring Farey fractions $\frac ab,\frac cd$.
+
+\begin{theorem}\label{formula}
+Let $A$ be the matrix with the columns $C-P$ and $Q-C$. The curve with the data $(P,C,Q)$ is
+\begin{equation}\label{f}
+\gamma(t)=P+A\begin{pmatrix}4S(t)-6S(t/2)\\6S(t/2)-2S(t)\end{pmatrix},\qquad0\le t\le1 .
+\end{equation}
+The curve has a tangent at $\gamma(t)$ in the direction $A(a,b)^T$, $a,b\ge0$, $(a,b)\ne0$, if and only if $t={?}\bigl(\frac b{a+b}\bigr)$.
+\end{theorem}
+
+\begin{theorem}\label{no}
+Let $\Gamma$ be a piece of the curve with more than one point.
+\begin{itemize}
+\item[(i)] If a polynomial $F\in\R[x,y]$ vanishes on $\Gamma$, then $F=0$.
+\item[(ii)] For no $\beta>0$ is $\Gamma$ a curve of class $C^{1,\beta}$, that is, near every point the graph of a $C^{1,\beta}$ function in suitable coordinates. In particular no piece of the curve has a real-analytic parametrization that is not constant.
+\end{itemize}
+\end{theorem}
+So the formula has to use functions that are not smooth. The Stern distribution is such a function.
+
+\section{Proof of Theorem \ref{formula}}
+Let
+\[
+L=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad R=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+
+\begin{lemma}\label{sub} The point $S$ is $P+\frac13A(2,1)^T$. The matrices that belong to the data $(P,C',S)$ and $(S,C'',Q)$ are $\frac13AL$ and $\frac13AR$.
+\end{lemma}
+\begin{proof}
+We have $S-P=\frac13\bigl((C-P)+(Q-P)\bigr)=\frac13\bigl(2(C-P)+(Q-C)\bigr)$. The line through $S$ parallel to $PQ$ consists of the points $P+\frac13A(2,1)^T+\mu A(1,1)^T$. It meets $PC$, that is, the points $P+A(x,0)^T$, for $\mu=-\frac13$, and so $C'=P+\frac13A(1,0)^T$. It meets $CQ$, that is, the points $P+A(1,y)^T$, for $\mu=\frac13$, and so $C''=P+A(1,\frac23)^T$. Hence the columns of the first matrix are $C'-P=\frac13A(1,0)^T$ and $S-C'=\frac13A(1,1)^T$, and those of the second matrix are $C''-S=\frac13A(1,1)^T$ and $Q-C''=\frac13A(0,1)^T$.
+\end{proof}
+
+Let $G$ be the distribution function of $Z=\sum_{j\ge1}E_j2^{-j}$ with independent $E_j$ that are uniformly distributed on $\{0,1,2\}$. So $G=0$ on $(-\infty,0]$ and $G=1$ on $[2,\infty)$. Conditioning on $E_1$ we get
+\begin{equation}\label{G}
+3G(x)=G(2x)+G(2x-1)+G(2x-2).
+\end{equation}
+
+\begin{lemma}\label{X} $G$ is continuous and $G(1)=\frac12$. For $0\le t\le1$ let $X(t)=2G(1+t)-1$, $Y(t)=2G(t)$ and $B=(X,Y)^T$. Then $B(0)=0$, $B(1)=(1,1)^T$, and
+\begin{equation}\label{B}
+B\Bigl(\frac t2\Bigr)=\frac13LB(t),\qquad B\Bigl(\frac{1+t}2\Bigr)=\frac13\binom21+\frac13RB(t)\qquad(0\le t\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose that $Z$ has atoms. Let $m$ be the largest mass of an atom, and let $x$ be an atom of mass $m$. By \eqref{G} all three points $2x$, $2x-1$, $2x-2$ are atoms of mass $m$. They lie in $[0,2]$, and so $x=1$. Then $0$ is an atom of mass $m$. But the same argument for the atom $0$ shows that $-2$ is an atom, a contradiction. So $G$ is continuous. The variable $2-Z$ has the law of $Z$, and so $G(1)=\frac12$. This gives the values of $B$ at $0$ and $1$.
+
+By \eqref{G}, $3G(\frac t2)=G(t)$ and $3G(1+\frac t2)=1+G(1+t)+G(t)$. This is the first equation in \eqref{B}. Similarly $3G(\frac{1+t}2)=G(1+t)+G(t)$ and $3G(1+\frac{1+t}2)=2+G(1+t)$. This is the second one.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{f}] Let $\gamma(t)=P+AB(t)$. By Lemma \ref{X} we have $\gamma(0)=P$, $\gamma(1)=Q$, and
+\[
+\gamma\Bigl(\frac t2\Bigr)=P+\frac13AL\,B(t),\qquad\gamma\Bigl(\frac{1+t}2\Bigr)=S+\frac13AR\,B(t).
+\]
+By Lemma \ref{sub} the two halves of $\gamma$ are given by the same construction for the two parts of the curve. By induction $\gamma(j2^{-n})$ are the division points of the curve after $n$ subdivisions. The sums of the absolute values in each column of $L$ and of $R$ are at most $2$. So the triangles after $n$ subdivisions have diameters of at most $c(\frac23)^n$, and the division points are dense in the curve. Since $\gamma$ is continuous, its image is the curve.
+
+It remains to express $B$ by $S$. Replacing $D_j$ by $D_j+1$ changes $\sum D_j2^{-j}$ by $1$ and does not change the fractional part. So $S(t)=G(t)+\bigl(G(1+t)-G(1)\bigr)$ for $0\le t\le1$, that is, $2S(t)=X(t)+Y(t)$. By \eqref{B}, $2S(\frac t2)=\frac13(X+2Y)(t)$. Hence $Y(t)=6S(\frac t2)-2S(t)$ and $X(t)=4S(t)-6S(\frac t2)$.
+\end{proof}
+
+\begin{proof}[The tangents] The tangents at $P$ and $Q$ have the directions $A(1,0)^T$ and $A(0,1)^T$. For a part of the curve with the matrix $cAN$, where $N$ is a product of matrices $L$ and $R$, the directions at the end points are $ANe_1$ and $ANe_2$. The tangent at the division point is parallel to the chord, and so it has the direction $AN(e_1+e_2)$. We assign to the direction $A(a,b)^T$ the number $\frac b{a+b}$. The directions at the two ends of a part are the columns of $N$, which have non-negative integer entries and determinant one. So they correspond to neighbouring Farey fractions, and the division point corresponds to their mediant. On the other side the division point has the parameter $t$ in the middle between the parameters of the end points. This is the rule that defines ${?}$. So the claim holds at the dyadic numbers $t$. By \cite[Theorem 5.5]{LPS} the curve is convex and its tangent direction is continuous. So the direction is a monotone and continuous function of $t$, and the claim follows for all $t$.
+\end{proof}
+
+\section{Proof of Theorem \ref{no}}
+The diameters of the parts tend to zero. So $\Gamma$ contains a complete part, which is a curve with some data $(P,C,Q)$. We may assume that $\Gamma$ is this curve, and after an affine change of coordinates that $P=0$ and $A$ is the identity. The first division points in the subdivisions next to $P$ are, by Lemma \ref{sub},
+\begin{equation}\label{zj}
+z_j=\gamma(2^{-j})=3^{-j}L^j\binom11=3^{-j}\binom{j+1}1,\qquad j=0,1,2,\dots
+\end{equation}
+
+(i) Let $F\ne0$ vanish at all $z_j$. Let $F=\sum_{i=d}^NF_i$, where $F_i$ is homogeneous of degree $i$ and $F_d\ne0$. Since $F(z_j)=0$,
+\[
+F_d(j+1,1)=-\sum_{i=d+1}^N3^{-j(i-d)}F_i(j+1,1)\longrightarrow0\qquad(j\to\infty).
+\]
+But $F_d(\cdot,1)$ is a polynomial in one variable, and it is not zero, because $F_d$ is homogeneous and not zero. A non-zero polynomial with the limit $0$ at the integers $j\to\infty$ does not exist. (If $d=N$ the sum is empty, and the polynomial has infinitely many zeros.)
+
+(ii) Assume that $\Gamma$ is of class $C^{1,\beta}$ near $P=0$. The tangent at $0$ is the $x$-axis. So $\Gamma$ is near $0$ the graph of a function $g$ with $g(0)=g'(0)=0$ and $\abs{g(x)}\le K\abs x^{1+\beta}$. By \eqref{zj} we get $3^{-j}\le K\bigl(3^{-j}(j+1)\bigr)^{1+\beta}$, that is, $3^{\beta j}\le K(j+1)^{1+\beta}$ for all large $j$. This is false. A real-analytic parametrization that is not constant has a non-zero derivative on some interval. There the curve is real-analytic, and this contradicts what we have shown.\qed
+
+\begin{remark}
+The formula \eqref{f} was compared with the subdivision (a), (b) at $2056$ dyadic parameters in exact arithmetic.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BC} M. Baake, M. Coons, \emph{A natural probability measure derived from Stern's diatomic sequence}, Acta Arith. 183 (2018), 87--99; arXiv:1706.00187.
+\bibitem{LPS} L. Levine, W. Pegden, C. K. Smart, \emph{Apollonian structure in the Abelian sandpile}, Geom. Funct. Anal. 26 (2016), 306--336; arXiv:1208.4839.
+\end{thebibliography}
+\end{document}

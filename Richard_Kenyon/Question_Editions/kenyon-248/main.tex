@@ -1,0 +1,476 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Partial pairings and integer relations for annular groves},
+pdfsubject={Kenyon research questions, no. 248}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Partial pairings and integer\\relations for annular groves}\\[0.4em]
+\large Kenyon research questions, no. 248}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A universal linear reduction by actual internalization fails for the two-by-three annulus with nonzero cycle factor. For ordinary groves and literal assignment of omitted nodes a rational reduction exists, and halves are necessary. More generally, for two nodes opposite $m$ we determine the Smith factors of the ordinary measurement matrix at every number of trees. Exactly $\binom{2m-1}{m-3}$ factors are two and the remaining factors are one. Three or more nodes on each boundary preclude linear reduction even over the rationals.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can the reduction to partial pairings be carried out with two nodes on one annular boundary and three on the other?~\cite{QuestionSource}
+
+In the first convention an essential cycle can acquire previously unlisted vertices, creating monomials that cannot be removed consistently. In the second convention an odd cycle on the ten pairs recovers every pair-against-triple weight. A parity obstruction excludes integer coefficients.
+
+\section{Three conventions for five nodes}
+
+The \href{https://arxiv.org/pdf/1107.3377v2\#page=20}{later text after Theorem 6.2} records failure of a reduction at two nodes against three. Sections 4.1 and 4.2 distinguish ordinary groves from cycle-rooted groves. This distinction and the coefficient ring both matter. Here a reduction means a universal linear identity in the \textbf{unoriented} partition sums, with coefficients independent of the edge weights. The graphs are finite. A partial pairing has blocks of size one or two on a subset of the nodes.
+
+\section{Actual internalization with a nonzero cycle factor}
+
+Take a triangle of outer nodes $a,b,c$, two inner nodes $1,2$, an intermediate essential cycle, radial connections from all five nodes to the cycle and the three edges between consecutive outer nodes drawn in an outer collar. Use independent edge variables. The cycle may be subdivided at each spoke. There are no intersections between the radial connections. Inner boundary vertices can connect to the rim even though those edges are omitted in the tests below.
+
+Use the full target $abc|1|2$. Consider the spanning forest consisting of a two-edge path through the outer nodes, the rim with one edge deleted, and one spoke from the outer tree to that rim path. Both inner nodes are isolated. Its monomial has coefficient one in the target. It can occur in a reduced sum only when both isolated nodes are listed singly and a nonempty subset $S$ of size at most two of the outer labels forms a single listed part. Write its coefficient in the asserted linear identity as $c_S$. Thus $\sum c_S=1$.
+
+For any such $S$ construct another spanning subgraph containing the full rim and precisely the outer spokes from labels outside $S$. Join the nodes of $S$ by an outer edge if there are two. Again leave the two inner nodes isolated. This monomial is absent from the full target. When omitted nodes are internal, the cycle component can contain them, but cannot contain any listed label. The monomial contributes its common nonzero cycle weight to the reduced sum for $T|1|2$ exactly when $\varnothing\ne T\subseteq S$. The isolated vertices must both be listed and the tree on $S$ must contain a listed vertex. No other reduced sums contribute. For singleton $S$ we obtain $c_S=0$, then for doubleton $S$ we obtain the same. This contradicts the tree monomial.
+
+\section{Ordinary groves and literal sums over parts}
+
+When noncontractible cycles have zero weight or the deletion operation is defined as assigning each omitted node to a listed part, linear reduction over the rationals is possible. A grove must have at least one listed node per component. The following formulas apply even to nonplanar graphs.
+
+A partition with four or five parts is already a partial pairing. The connected weight needs just one listed node. At three parts the only remaining type has sizes $3,1,1$. Omit one member of the triple and subtract the two possible assignments to singleton parts. The latter partitions have sizes $2,2,1$.
+
+At two parts write $T_{ab}=Z[ab|cde]$ with $c,d,e$ the remaining labels. Listing just $ab|cd$ gives the sum $T_{ab}+T_{cd}$. The graph on pairs joined by disjointness contains the cycle
+\[
+ab,\quad cd,\quad ae,\quad bc,\quad de,\quad ab.
+\]
+Taking its five edge sums with signs $+,-,+,-,+$ gives $2T_{ab}$. Relabeling handles every pair. Finally listing only $ab|c$ gives the weight for $c$ alone against the rest, plus $T_{ab}+T_{cd}+T_{ce}$. This finishes every case using coefficients in $\tfrac12\mathbb Z$.
+
+\section{Why the halves are needed}
+
+A universal integer identity would also be a formal identity of the coefficients on every realizable full partition. To see this, choose a forest with the desired full partition and compare its monomial, adding connecting edges with independent variables if needed. Every two-part partition of this annular placement is realizable by two disjoint trees. Each part occupies a cyclic interval on each boundary where it occurs. If both parts meet both boundaries, draw two disjoint through arcs between the two intervals in the appropriate cyclic order, extending along the respective collars. If only one meets both, use a collar for the other. A split into the two full boundaries is immediate.
+
+On these 15 coordinates, every reduced two-part pairing sum has 2, 4 or 8 unit entries, because at least one node is omitted and each omitted node has two assignments. Sums of other component counts vanish on these coordinates. The sum of all 15 entries of an integer combination must be even. A single bipartition has odd sum. This proves the obstruction for integer coefficients.
+
+AnnularFive.lean checks the linear contradiction, odd cycle inversion, remaining scalar subtractions and parity. The graph witnesses and the interpretation of internalization are written arguments.
+
+
+\section{All annuli for ordinary groves}
+
+We now classify the ordinary reduction for every pair
+of boundary sizes. The proof computes the integral
+obstruction as a function of the number of trees.
+Throughout the rest of this paper every tree must have
+a listed node, and no component is a cycle.
+
+Fix at least one node in total. A full partition is
+\emph{feasible} if disjoint trees in the annulus can
+realize it, with the specified order on each boundary.
+For $k$ parts let $P_k$ be the set of feasible full
+partitions. Write $E_\sigma$ for the corresponding
+standard vector in $\mathbb Z^{P_k}$. Each partial
+pairing of $k$ parts on a subset of the nodes gives
+a row with one on $\sigma$ if every block of $\sigma$
+is represented and restriction gives exactly the
+partial pairing, and zero otherwise. Let $R_k$ be
+the integral row span. These rows give the universal
+identities on ordinary grove sums. Conversely a universal
+linear identity must be an identity on these coordinates
+by the forest-monomial test. One can add edges in the
+complement to connect the graph, using new vertices
+only if needed and then adding forest branches to
+include them. Equivalently start with the disjoint
+trees and connect neighboring components across their
+common complementary regions.
+
+\begin{theorem}\label{smith248}
+Order the sizes of the boundaries as $l\le m$.
+\begin{enumerate}
+\item For $l=0,1$ every $R_k$ is the full integer
+lattice.
+\item For $l=2$ and $2\le k\le m+2$,
+\[
+   \mathbb Z^{P_k}/R_k\simeq
+     (\mathbb Z/2)^{d_{m,k}},
+     \qquad d_{m,k}=\binom m{k-2}\binom{m-1}k .
+\]
+The quotient is zero at $k=1$. Across all part counts
+there are $\binom{2m-1}{m-3}$ factors of order two,
+where out-of-range binomial coefficients are zero.
+\item For $l\ge3$ the rows fail to span over the
+rationals for at least one part count.
+\end{enumerate}
+Thus two on one boundary always permit a reduction
+with coefficients in $\tfrac12\mathbb Z$. For $m=3$
+the only nontrivial quotient is a single parity test
+at $k=2$.
+\end{theorem}
+
+We prove the theorem using an arbitrary abelian group
+$A$. Let $K(A)$ consist of arrays $f(\sigma)\in A$
+summing to zero on every measurement row. This group
+is naturally $\operatorname{Hom}(\mathbb Z^{P_k}/R_k,A)$.
+Extend each array by zero on infeasible partitions.
+We keep $k$ fixed and suppress it in $K$. In an argument
+for smaller node sets a missing part count just gives
+the zero group.
+
+\paragraph{Two deletion rules.}
+For any node $j$, sum the array over all placements of
+$j$ in one of the existing parts of the remaining
+partition. The resulting array $D_j f$ belongs to the
+corresponding smaller $K(A)$ since every test on the
+smaller set is already a test on the larger one.
+Deleting a vertex from the list of nodes does not
+delete its use as a point of a tree, so restriction
+preserves feasibility. In particular, when $D_j f=0$
+and $j$ lies in a nonsingleton block, its entry is the
+negative of the sum of the entries from reassigning
+$j$ to each other part.
+
+For the outer boundary, two facts follow by capping
+the hole with a disk. First, the outer partition
+is noncrossing. Second, call a block \emph{through}
+if it meets both boundaries. The outer partition
+even after merging all through blocks is noncrossing:
+connect their inner endpoints inside the cap.
+An outer-only block with three or more vertices can
+be reduced as follows. Order the outer labels linearly,
+starting at a through vertex if present. In the first
+oversized outer-only block take the first three
+members $i<j<h$. When $j$ is transferred to a different
+outer-only block, all its other members must be in
+$(i,h)$, since $i,h$ remain together. Thus the first
+index of an oversized block increases or the size at
+the old index decreases. A reassignment to a through
+block or to an inner-only block, in the presence of
+the starting through vertex, is impossible by the
+merged noncrossing condition. Therefore when through
+vertices exist, this procedure never changes their
+blocks. If the transfer is to an inner-only block
+in the absence of through vertices it creates a first
+through vertex. These are the only alternatives. We
+use this reduction whenever the corresponding deletion
+sum is known to be zero.
+
+\paragraph{At most one inner node.}
+Induct on the total number of nodes. The smaller
+arrays $D_j f$ vanish by induction. If there is a
+through part with more than one outer member, reassign
+one of those members, reducing the number in that
+part. With one outer member fixed use the preceding
+outer-only reduction. The terminal partitions are
+already tested. Finally in the absence of through
+parts the same reduction works, with a first through
+part already handled. This proves $K(A)=0$ when
+$l\le1$ and hence the first assertion, by taking the
+group of the quotient itself.
+
+\subsection{Measurements with two fixed through pairs}
+
+Write $\alpha,\beta$ for the two inner nodes.
+Consider the coordinates where they are attached to
+\emph{different} nonempty outer blocks. Once the values
+on these coordinates are known, the entire array in
+$K(A)$ is determined. We prove this by setting those
+values to zero. If $\alpha$ and $\beta$ are together
+with an outer member, use $D_\alpha f=0$ from the
+one-inner case. All other placements give different
+through blocks. Next fix $\beta$ as a listed singleton
+and leave $\alpha$ attached to at least one outer
+vertex. Tests which specify $\alpha$ paired with a
+fixed outer vertex $i$ and $\beta$ singly have no
+contribution from placements of omitted vertices on
+$\beta$, since those would be different through
+blocks. They therefore determine the array at these
+fixed labels by the disk argument detailed below.
+Interchange the inner labels to handle the other
+singleton. The case $\alpha\beta$ alone now follows
+from $D_\alpha f=0$, and fixing both as singletons
+leaves just the disk calculation.
+
+Here is the disk argument with specified anchors.
+Distinguish one block $S$ in a noncrossing partition
+of the outer labels and require it to contain a fixed
+nonempty set of anchors. Test it by listing just those
+anchors in $S$ and listing at most two elements per
+other block. If an array sums to zero on these tests,
+it is zero. Indeed delete any nonanchor and induct
+on their number, so that all these deletion sums
+vanish. With the linear order starting at an anchor,
+the outer-only reduction first handles all oversized
+ordinary blocks, for a fixed size of $S$. For
+$S$ equal to the anchor set this suffices, as the
+terminal partitions are tested. For larger $S$, a
+nonanchor in $S$ can be reassigned to the other blocks
+and one uses induction on $|S|$. This argument is
+unchanged for arrays supported on a subset of the
+noncrossing partitions, by extension by zero.
+
+Now fix distinct outer vertices $i,j$ and list
+$\alpha i,\beta j$ as two pairs. Merge their through
+blocks and delete the inner labels, leaving a
+noncrossing outer partition $\pi$ into $k-1$ blocks
+with distinguished block $S$ containing $i,j$. The
+test sums are exactly the anchored tests just
+described on the array obtained by summing over all
+splits of $S$ with $i$ on the $\alpha$ side and
+$j$ on the $\beta$ side. Hence for each fixed
+$(\pi,S)$ and each such $i,j$ this sum is zero.
+
+\subsection{Cut sums and the factor of two}
+
+Place a vertex in each cyclic gap between consecutive
+members of $S$. By noncrossing the $\alpha$ part of
+a split is a cyclic interval of $S$, encoded by its
+starting and ending gaps $u,v$. Write $z_{uv}$ for
+this entry, with $z_{uu}=0$. The preceding anchored
+equalities are
+\[
+     C(U):=\sum_{u\in U,\,v\notin U} z_{uv}=0
+\]
+for each cyclic interval $U$ of gaps. Indeed the
+starting gap must lie on the arc from $j$ to $i$
+and the ending gap on its complement. The empty and
+full intervals give zero as well. Singletons give
+zero row sums. For $u\ne v$, take the intervening gaps
+$U$ in one direction. Then
+\[
+ C(U\cup\{u,v\})-C(U\cup\{u\})-C(U\cup\{v\})+C(U)
+                         =-z_{uv}-z_{vu}.
+\]
+Thus each $z$ is a skew circulation on a complete
+graph. Conversely such a circulation has zero cut
+sums. It is determined by the entries on unordered
+edges not incident to one fixed vertex, choosing
+one direction for each edge. The remaining values
+follow from the row sums and skew symmetry.
+
+We show that \emph{all} entries are killed by two.
+Induct on $m$ with the cases of fewer than two outer
+labels immediate. Put $g=2f$, so that every outer
+deletion $D_jg$ vanishes by induction. When the two
+inner nodes are together on a nonempty outer block $Y$,
+denote the corresponding value of $f$ by $h$. Applying
+$D_\alpha f=0$ gives $h$ plus a sum over the other
+outer blocks $X$, attaching $\alpha$ to $X$ and
+$\beta$ to $Y$. Applying $D_\beta f=0$ gives $h$
+minus that sum by skew symmetry. Hence $2h=0$.
+We obtain, for the outer partition before merging,
+\begin{equation}\label{stars248}
+          \sum_{X\ne Y}g(\alpha X\mid\beta Y\mid
+                                      \text{other blocks})=0.
+\end{equation}
+Here $X$ ranges over the other blocks of this fixed
+outer partition. The equations hold also with zeros
+for forbidden configurations.
+
+Consider the separate through entries of $g$ in
+increasing order of the size of their union $S$ on
+the outer boundary. When $|S|=2$ the circulation
+is zero by the row sums. The decisive case is
+$|S|=3$. The three cyclic entries of a skew circulation
+on three vertices are equal and their reversals are
+their negatives. Accordingly for distinct $i,j,h$
+in this triple the value
+\[
+             g(\alpha ij\mid\beta h\mid P)
+\]
+is independent of which of the three vertices is
+chosen to be $h$, with $P$ the other outer blocks.
+This uses that intervals containing two out of three
+members traverse two consecutive gaps in the same
+orientation.
+
+Use the outer-only reduction to reduce to $P$
+consisting of pairs and singletons. If any such
+triple has nonzero value, choose one for which the
+largest number of pairs in any one open gap between
+successive triple members is maximal. All pairs
+lie in individual gaps by merged noncrossing.
+Call a maximizing gap $(i,j)$, with $h$ the third
+member. Use \eqref{stars248} with $Y=\{h\}$ and
+outer blocks $\{i,j\},\{h\},P$. Contributions from
+singletons vanish by the size-two case. Any other
+nonzero contribution must use a pair $\{p,q\}$ of
+$P$, with new triple $p,q,h$ and with $\{i,j\}$ now
+an ordinary pair. Neither $p$ nor $q$ can lie in
+$(i,j)$, since the new merged triple cannot straddle
+the ordinary chord $ij$. Thus one gap of the new
+triple contains the old maximizing gap, all its
+pairs, and the additional pair $\{i,j\}$. This
+contradicts maximality. The sum has just one nonzero
+entry, which is impossible.
+
+For $|S|\ge4$, suppose one of the two through blocks
+has at least three outer members. They form an interval
+in the cyclic order of $S$. Delete the middle of three
+successive members of that interval. It cannot join
+the opposite through block because this would give
+alternating outer labels of the two blocks. All other
+reassignments have smaller $|S|$. The remaining case
+at size four has two members on each side. All
+adjacent-gap entries of the four-vertex circulation
+vanish by the one-against-three case. The row sums
+force both opposite-gap entries to vanish too.
+This proves $g=0$ on the separate through coordinates,
+and hence everywhere by the determination argument.
+Taking $A=\mathbb Z^{P_k}/R_k$ and $f(\sigma)$ the
+class of $E_\sigma$ shows that the integral quotient
+is killed by two. There is no accumulation of powers
+of two in the induction.
+
+\subsection{Realizing and counting the obstructions}
+
+It remains to attain the upper bound from the
+circulation coordinates over $\mathbb F_2$. Fix
+$(\pi,S)$, put $r=|S|\ge3$, and cut $S$ at three
+distinct gaps into three nonempty packets. Keep
+the blocks of $\pi$ other than $S$ fixed. Split
+the five objects consisting of these three packets
+and the individual $\alpha,\beta$ in all 15 possible
+ways into two nonempty parts. Give their coordinates
+weight one modulo two, and all others zero.
+
+All these partitions are feasible. Draw the fixed
+blocks inside the outer gaps of $S$ in disjoint
+collars using their noncrossing order. The three
+consecutive packets can be drawn as three outer
+terminals, with trees along the remaining collar.
+They then have exactly the two-against-three geometry
+already treated. Every partial-pairing measurement
+sums to zero on this array. For a contribution each
+fixed block has to be represented with the prescribed
+restriction. The two variable parts then have at
+most four listed labels between them. Some entire
+packet or inner node is unlisted, and switching that
+object to the other part pairs up contributions.
+Neither part disappears since both have a listed label.
+
+On the separate through coordinates this vector
+contributes just the triangle on the three selected
+gaps of $(\pi,S)$, in both directions. The other
+coordinates of this kind are zero. Take all triangles
+containing one fixed gap. Every unordered edge avoiding
+that gap occurs in exactly one of them. Thus there
+are precisely $\binom{r-1}{2}$ independent coordinates
+per marked block. This proves
+\[
+  \dim_{\mathbb F_2} K(\mathbb F_2)
+       =\sum_{\pi}\ \sum_{S\in\pi}\binom{|S|-1}{2},
+\]
+where $\pi$ ranges over noncrossing partitions of the
+$m$ outer labels into $k-1$ parts. Since the integral
+quotient is killed by two, its dual has the same
+dimension over $\mathbb F_2$.
+
+For completeness let $F(z,t)$ enumerate noncrossing
+partitions by labels and blocks including the empty
+partition. Decomposition at the block of the first
+label gives
+\[
+              F=1+t\sum_{j\ge1}(zF)^j .
+\]
+The number with $k-1$ blocks and a marked block of
+size $r$ is $(m/r)[z^{m-r}t^{k-2}]F^r$, by rooting
+at one of the $r$ marked labels and filling its gaps.
+For $k\ge3$ Lagrange inversion for $zF$ gives
+\[
+ [x^{m-r}t^{k-2}](1+tx/(1-x))^m
+          =\binom m{k-2}\binom{m-r-1}{k-3}
+\]
+when $r<m$, with no contribution at $r=m$.
+Summing against $\binom{r-1}{2}$ gives
+$d_{m,k}$ by choosing the third element of a $k$-subset
+of $1,\dots,m-1$. For $k=2$ the marked block is the
+entire boundary, giving $\binom{m-1}2$. The single-tree
+case uses a single listed label. Vandermonde's identity
+now gives the stated total.
+
+The integer elimination in \texttt{incidence248.py}
+provides an independent finite check. It allows
+every partition satisfying the two noncrossing tests,
+so it does not use a hidden drawing test. It performs
+unit pivots, divides the remaining even matrix by two,
+and completes the elimination using unit pivots. For
+two against eight there are $86{,}085$ nonzero
+measurement rows and $38{,}181$ full coordinates,
+with $35{,}178$ unit factors and $3{,}003$ factors of
+two. The program checks the formula separately at
+each number of parts for one through eight opposite
+nodes using \texttt{python3 -B incidence248.py 10}.
+
+\subsection{Three or more on both boundaries}
+
+Select three labels on each boundary, initially ignoring
+the others. Every split of these six labels into two
+nonempty parts is realizable by two disjoint trees.
+On either three-label circle each color occupies one
+cyclic interval when both occur. For two through
+trees the two attachments on one circle can always
+be joined to their respective attachments on the
+other by disjoint arcs since there are only two.
+The cases with fewer through trees use collars.
+
+Give a split $\{S,S^c\}$ the sign $(-1)^{|S|}$,
+well-defined since six is even. Pair each measurement
+row against this signed vector. A row with two parts
+mentions at most four labels, so switching an unlisted
+label gives the same restriction with the opposite
+sign. The pairing is zero, whereas any individual
+split gives $1$ or $-1$. If there are further labels,
+keep them isolated as singleton components. They all
+have to be listed in a contributing row. The same
+argument applies to the remaining two variable parts.
+This proves the final assertion of
+Theorem~\ref{smith248}. The obstruction works over
+every field. It concerns linear reductions and does
+not preclude nonlinear identities with additional
+network data.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{AnnularFive.cycleObstruction}, \texttt{AnnularFive.oddCycle} and \texttt{AnnularFive.integerFailure} check the linear contradiction, inversion and parity steps. The annular witnesses and distinction between conventions are explained in the text. \texttt{PairRows.completeKernel} classifies the kernel of the five-label two-block measurements over arbitrary abelian groups. \texttt{SixNodeRows.noReduction} checks the six-label obstruction over every field. \texttt{GapElimination.largest}, \texttt{AnnularCuts.circulation} and \texttt{AnnularCuts.determined} verify the elimination and the cut identities. \texttt{ParityCount.markedGap} and \texttt{ParityCount.total} check the binomial summations. The planar induction and the realization of the generators are proved in the text.\par}
+
+The accompanying \texttt{Kenyon248.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1107.3377v1\#page=33}{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on $\mathbb{Z}$$^{2}$, Version 1, discussion of the reduction for annuli}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

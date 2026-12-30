@@ -1,0 +1,47 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{A Tensor-Stable Six-Packet Inequality for Binary Symplectic Rank Entropy}
+\author{Sai Suhas Rangineeni}\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A Tensor-Stable Six-Packet Inequality for Binary Symplectic Rank Entropy}}
+\begin{document}\maketitle
+\begin{abstract}We prove a rank inequality on arbitrary binary symplectic isotropic spaces partitioned into six-site blocks. In each block one of fifteen designated subsets or fourteen copies of the empty subset is selected uniformly; the complementary subset is assigned to the opposite side. Even with arbitrary cross-block correlations in the isotropic subspace, the expected difference in rank entropies between the two sides is nonpositive. The argument reduces conditioned symplectic ranks to a doubled CSS space, where a four-outcome affine-fiber obstruction bounds a six-site access pattern, and then telescopes over arbitrarily many blocks. The literal finite all-block inequality has independently replayed Lean proofs. This manuscript does not formulate or assert a quantum channel capacity bound.\end{abstract}
+\section{The finite inequality}
+For an ambient set $[n]$ let $V=(\mathbb F_2^2)^n$ with its direct-sum standard symplectic form. For $A\subseteq[n]$, write $V_A$ for vectors vanishing outside $A$, $\pi_A$ for coordinate restriction and $L_A=L\cap V_A$. Given an isotropic subspace $L\subseteq V$, define its rank entropy by $h_L(A)=|A|-\dim L_A$. This is the standard stabilizer entropy rank expression (see Fattal et al.~\cite{fattal}); no analytic entropy properties are assumed here.
+A block consists of a designated site $k$ and five sites $p_1,\ldots,p_5$, all distinct. Its fifteen good patterns are ten triples $\{k,p_i,p_j\}$ for $i<j$ and five four-element subsets $\{p_1,\ldots,p_5\}\setminus\{p_i\}$. Adjoin fourteen copies of the empty subset to form a multiset $\mathcal P$ of size $29$.
+\begin{theorem}\label{main}Given any number of disjoint such blocks in $[n]$, choose independently a uniformly random pattern $S_b\in\mathcal P_b$ on each block $A_b$. Put $B=\bigcup_b S_b$, $E=\bigcup_b(A_b\setminus S_b)$. Then for every isotropic $L$,
+\[\mathbb E[h_L(B)-h_L(E)]\le0.\]
+Equivalently, the unnormalized sum over the $29^m$ choices, counting repeated empty patterns, is nonpositive. Sites outside the blocks need not be included in either side.\end{theorem}
+\section{A one-bit affine obstruction}
+Work first on one set of six sites. For any linear subspace $K\subseteq V$, any $c\in V$, and subset $S$, set $b(S)=1$ when $\pi_Sc\notin\pi_SK$, and $b(S)=0$ otherwise. Its values are in $\{0,1\}$.
+\begin{lemma}\label{bit}The sum of $b(S)-b(S^c)$ over the fifteen good patterns is at most $14$.\end{lemma}
+\begin{proof}Each term is at most one. If they were all one, then all pairs $\{k,p_i\}$ would have $b=0$, being complements of the four-pawn good patterns, whereas all triples $\{k,p_i,p_j\}$ would have $b=1$. Let $F=\{x\in K:x_k=c_k\}$ and let $F_i=\{x\in F:x_{p_i}=c_{p_i}\}$. Each $F_i$ is nonempty because the pair is matchable. Thus $F$ is nonempty. It is an affine space, and each $F_i$ is a nonempty fiber of the affine map $x\mapsto x_{p_i}$ from $F$ to the four-element space $\mathbb F_2^2$. Nonempty fibers have equal cardinality, so $|F_i|\ge|F|/4$. The five sets must be pairwise disjoint, since a common point realizes the allegedly unmatchable triple. This would require $|F|\ge5|F|/4$, a contradiction. At least one integer term is therefore nonpositive, proving the bound.\end{proof}
+\section{Doubled CSS reduction}
+On the six-site space, take arbitrary linear spaces $U,W\subseteq V$ with $U\subseteq W^\perp$. Define the doubled CSS rank entropy by
+\[g(S)=2|S|-\dim U_S-\dim W_S.\]
+Let $C=W^\perp$, and $I(S)=\dim\pi_SC-\dim\pi_SU$. Nondegeneracy of the coordinate symplectic pairing gives $(\pi_SC)^\perp=W_S$ within $V_S$: an element of $V_S$ orthogonal to $\pi_SC$ is precisely an element of $W$ supported on $S$. Thus $\dim\pi_SC=2|S|-\dim W_S$. Also $\dim\pi_SU=\dim U-\dim U_{S^c}$. Substitution gives
+\[g(S)-g(S^c)=I(S)-I(S^c).\tag{1}\]
+Choose a chain of subspaces $U=K_0\subset K_1\subset\cdots\subset K_r=C$ with codimension one at each step, where $r=12-\dim U-\dim W$. Select $c_j\in K_j\setminus K_{j-1}$. For every $S$ the projection dimension increases by either zero or one at each step, by one precisely when $\pi_Sc_j\notin\pi_SK_{j-1}$. Hence $I(S)=\sum_{j=1}^r b_j(S)$ with each $b_j$ as in Lemma~\ref{bit}. Summing (1) over the good patterns yields an upper bound $14r$. For the empty pattern $g(\varnothing)-g(A)=-r$. Including fourteen copies therefore proves the exact doubled CSS inequality
+\[\sum_{S\in\mathcal P}[g(S)-g(A\setminus S)]\le0.\tag{2}\]
+\section{Conditioned symplectic ranks compress to CSS}
+Now let $L$ be any ambient isotropic space, $A$ a six-site block, and $F,G$ arbitrary mutually disjoint sets also disjoint from $A$. Put
+\[U=\pi_A L_{A\cup F},\qquad W=\pi_A L_{A\cup G}.\]
+Then $U\subseteq W^\perp$ in $V_A$: lifts of a vector of $U$ and a vector of $W$ have overlapping supports only within $A$, so their symplectic pairing within $A$ is their ambient pairing, which vanishes. For $S\subseteq A$, the space $U_S$ is exactly $\pi_A L_{S\cup F}$, as any lift of an element supported in $S$ already vanishes on $A\setminus S$. The kernel of this restriction map is $L_F$. Consequently
+\[h_L(S\cup F)-h_L(F)=|S|-\dim U_S,\]
+and the corresponding relation for $G$ uses $W_S$. Their sum is the doubled CSS expression $g(S)$ in (2). Write $D_F(S,T)=h_L(F\cup S)-h_L(F\cup T)$, and likewise $D_G$. Equation (2) now gives
+\[\sum_{S\in\mathcal P}\big[D_F(S,A\setminus S)+D_G(S,A\setminus S)\big]\le0.\tag{3}\]
+The arbitrary side sets are important: the ranks can depend on all other blocks in a correlated isotropic space. No independence of $L$ across blocks is used.
+\section{The two telescopes}\label{tel}
+Fix an ordering of the $m$ blocks and a particular pattern choice. Write $T_i=A_i\setminus S_i$, $B_{<i}=\bigcup_{j<i}S_j$, $E_{>i}=\bigcup_{j>i}T_j$, and similarly $E_{<i}$ and $B_{>i}$. Set $F_i=B_{<i}\cup E_{>i}$, $G_i=E_{<i}\cup B_{>i}$. These sets are mutually disjoint and disjoint from $A_i$. The two telescoping identities are
+\[\sum_i D_{F_i}(S_i,T_i)=h_L(B)-h_L(E),\qquad\sum_i D_{G_i}(S_i,T_i)=h_L(B)-h_L(E).\]
+For the first, successive arrays replace $T_i$ by $S_i$ from first to last. For the second perform the same replacements from last to first. Thus twice the difference is the sum of the two conditional contrasts. Condition on the choices of all blocks except $i$. The sets $F_i,G_i$ are fixed under that conditioning, so (3) gives a nonpositive conditional mean of that contrast over the $29$ choices in block $i$. Take expectations and sum over $i$. Dividing by two proves Theorem~\ref{main}, including the case of zero blocks.\qed
+\section{Verification and limits}
+The literal binary symplectic and rank definitions were replayed in Lean 4.33. The key declarations are \path{R04CSS.projection_kernel_eq} and the corresponding rank identity in \path{R04EntropyRank.lean}; \path{R04EntropyRank.doubled_css_entropy_rank_compression} and \path{R04EntropyRank.doubled_css_actual_valid_and_entropy}; \path{R04KingPawn.five_pawn_collision_impossible}, \path{R04KingPawn.bit_score_king_pawn} and \path{R04KingPawn.css_king_pawn_rank_bound}; and \path{R04Multiblock.all_block_router_rank_nonpositive}, with \path{pairScore_telescope}, \path{local_options_sum} and \path{pairScore_sum_nonpositive}. The latter terminal theorem states the actual unnormalized all-block sum inequality for arbitrary finite ambient register, isotropic binary subspace, and list of pairwise disjoint injective six-site block embeddings. It counts the fifteen designated and fourteen repeated empty patterns exactly. Strict compilation and independent kernel-check receipts are in \path{R04_css_work_Dec27}, \path{R04_entropy_compression_Dec27}, \path{R04_classical_principal_Dec27} and \path{R04_multiblock_rank_Dec27}. The last includes the exact dependent source closure, replay logs, SHA manifests and toolchain version. The separate physical entropy development has external complex spectral/log interfaces; the present theorem uses only integer rank entropy. No quantum capacity, arbitrary channel coding, operational stabilizer-encoder converse or robustness claim follows here without additional arguments. Historical priority and independent expert review remain pending.
+\paragraph{AI assistance.} I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\begin{thebibliography}{9}
+\bibitem{fattal} D. Fattal, T. S. Cubitt, Y. Yamamoto, S. Bravyi and I. L. Chuang, \emph{Entanglement in the stabilizer formalism}, \href{https://arxiv.org/abs/quant-ph/0406168}{arXiv:quant-ph/0406168} (2004).
+\end{thebibliography}\end{document}

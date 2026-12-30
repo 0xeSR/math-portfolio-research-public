@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,geometry,hyperref}
+\geometry{margin=27mm}\hypersetup{hidelinks,pdfauthor={Sai Suhas Rangineeni},pdftitle={Infinite Expected Hitting Time for Classical Gaussian-Smoothed QR}}
+\title{Infinite Expected Hitting Time for Classical Gaussian-Smoothed QR}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\newcommand{\R}{\mathbf R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every real matrix dimension $n\ge2$, every deterministic center and every positive independent Gaussian entry variance, the classical exact unshifted QR iteration has infinite mean time to reach a scalar-diagonal real Schur approximation of prescribed constant accuracy. A positive-volume local spectral chart around a matrix with simple real roots near $+1,-1$ yields thin Gaussian strips of probability order $1/N$ whose first-column residual remains bounded away from zero for $N$ sweeps. The proof uses a full-matrix Gaussian law, a local spectral chart obtained by an inverse function theorem in real coordinates, and the canonical Gram--Schmidt QR recurrence. Measurability of the actual prefix-survival event is reduced to an explicit power formula. This concerns expected hitting time of classical unshifted QR, not practical shifted QR or a high-probability complexity claim.
+\end{abstract}
+\section{Source question and scope}
+Spielman and Teng~\cite{ST}, pp.55--56, Question 6, define the classical iteration by $A_k=Q_kR_k$, $A_{k+1}=R_kQ_k$, and ask about its smoothed complexity. Definitions 1.2 and 1.9 use expected performance; Definition 1.11 separately treats high probability. A divergence confined to dimension two would not preclude the allowed threshold $n\ge n_0$ of Definition 1.9. Our all-dimension construction avoids this issue. The separate practical shifted algorithm is Question 7, p.58. We use exact positive-diagonal QR factors, and test the actual lower-triangular residual, on an event where all eigenvalues are simple real roots. Arbitrary spectral postprocessing or treating two distinct real roots as a terminal complex-conjugate block is not the classical scalar-diagonal real Schur target considered here.
+\section{All-dimensional deterministic residual bound}
+Write $A=V D V^{-1}$ with real diagonal entries $\lambda_l$ and assume $\norm{V},\norm{V^{-1}}\le2$. For the unit first coordinate vector $e$, write $z=V^{-1}e$. Suppose two roots indexed by $i,j$ satisfy $\lambda_i\ge3/4$, $\lambda_j\le-3/4$, $|z_i|,|z_j|\ge1/2$; with $m=\max(|\lambda_i|,|\lambda_j|)>0$, all roots have absolute value at most $m$. For a fixed horizon $N$ suppose additionally
+\[ |\lambda_i|,|\lambda_j|\ge m\left(1-\frac{1}{8(N+1)}\right). \]
+For $k\le N$, Bernoulli's inequality yields $|\lambda_i|^k,|\lambda_j|^k\ge m^k/2$. The $l$th eigenbasis coordinate of $y=A^ke$ equals $\lambda_l^k z_l$, so $\norm{y}\le 4m^k$. For every $p\in\R$, one of $|\lambda_i-p|,|\lambda_j-p|$ is at least $1/2$. That coordinate of $V^{-1}(A-pI)y$ is at least $m^k/8$ in absolute value. Thus $\norm{(A-pI)y}\ge m^k/16$ and
+\[ \norm{(A-pI)y}\ge\frac1{64}\norm{y}.\tag{1} \]
+This argument does not require normality of the actual random matrix.
+
+For the exact QR orbit write $U_k=Q_0\cdots Q_{k-1}$ and $T_k=A_k$. Induction gives $AU_k=U_kT_k$. The upper triangular factor satisfies $R_ke=r_ke$. Each $r_k\ne0$ on nonsingular input: $T_0$ injective, $T_k=Q_kR_k$ implies $R_k$ injective, and $T_{k+1}=R_kQ_k$ preserves injectivity. Then $A^ke=c_kU_ke$ for nonzero $c_k=\prod_{l<k}r_l$. Substitute this in (1), use orthogonality and cancel $|c_k|$ to obtain
+\[\norm{T_ke-p e}\ge1/64.\]
+Taking $p=e^TT_ke$ identifies exactly the strict-lower part of the first column. In particular the lower-triangular Frobenius norm exceeds $1/128$ throughout the prefix. The Lean endpoint uses this actual coordinate matrix map, not an arbitrary cost with an assumed slow event.
+\section{Fixed local chart and balanced strips}
+In dimension $n\ge2$, fix distinct numbers $b_3,\ldots,b_n\in(1/3,7/16)$ (none for $n=2$) and take
+\[ A_* = \begin{pmatrix}0&1\\1&0\end{pmatrix}\oplus\operatorname{diag}(b_3,\dots,b_n). \]
+All roots are simple real, its eigenbasis orthonormal, and the leading pair has first-coordinate projections $1/\sqrt2$. To construct the local chart without appealing to unformalized perturbation theory, start in the diagonal eigenbasis with distinct entries $l_i$. For each index $i$, encode a candidate eigenvector $v_i(x)$ with its $i$th coordinate fixed at one and the remaining coordinates $x_j$; the candidate eigenvalue is $l_i+x_i$. Consider the polynomial map
+\[
+ (A,x)\longmapsto \big(A,Av_i(x)-(l_i+x_i)v_i(x)\big).
+\]
+At $(\operatorname{diag} l,0)$ its derivative sends $(H,y)$ to $(H,(H_{ji}+c_jy_j)_j)$, where $c_i=-1$ and $c_j=l_j-l_i\ne0$ for $j\ne i$. Its inverse is obtained by subtracting $H_{ji}$ and dividing by $c_j$. The real inverse function theorem yields continuous labeled solutions $x_i(A)$ on an open neighborhood of the diagonal. Intersect the finitely many neighborhoods and shrink so every eigenvector column is entrywise close enough to the corresponding coordinate vector that $\norm{W-I}\le1/16$ in operator norm for the matrix $W$ of eigenvectors. Then $W$ is injective and hence invertible, $\norm W,\norm{W^{-1}}\le2$, and $\norm{W^{-1}x-x}\le\norm x/15$. Conjugating by a fixed orthogonal transformation whose inverse sends the first coordinate to $(e_i+e_j)/\sqrt2$ gives the required rotated chart. The overlap is at least $1/\sqrt2-1/15>1/2$. The formal construction uses a reflection for this transformation and a simple explicit distinct diagonal reference, with the remaining diagonal entries between $1/3$ and $7/16$. Shrink the chart so all eigenvalues satisfy
+\[ |\alpha_i(Z)-1|,|\alpha_j(Z)+1|\le1/16,\qquad 1/4\le\alpha_l(Z)\le1/2\quad(l\ne i,j).\]
+Set $d=1/\sqrt n$, let $w=dI$ viewed as a unit vector in full Frobenius matrix-entry space, and put $f(Z)=-(\alpha_i(Z)+\alpha_j(Z))/(2d)$. Since $f(0)=0$, shrink $R$ further so $|f|\le1$; extend by zero outside the ball to a Borel function. For normalized identity coordinate $t$ and residual $Z$ define the strip
+\[ B_N=\{G=Z+t w:\norm{Z}\le R,\quad |t-f(Z)|\le 1/[1000(N+1)]\}. \]
+The actual input $A_*+G$ has diagonalizer $V(Z)$ and eigenvalues $\lambda_l=\alpha_l(Z)+dt$. The shift has $|dt|\le1/16+1/1000<1/8$. Thus the leading signs and gap meet the preceding bounds, other roots remain positive and $<3/4$, and all roots are nonzero. Moreover $|\lambda_i+\lambda_j|\le1/[500(N+1)]$, so both moduli are at least $m(1-1/[8(N+1)])$. Equation (1) applies for every $k\le N$.
+\section{Actual Gaussian measure and expected time}
+Let $\mu_v$ denote the actual independent product of centered one-dimensional variance-$v$ Gaussians on the $n^2$ matrix coordinates. In the normalized identity direction, $t=\langle G,w\rangle$ has the scalar law $N(0,v)$ and is independent of the traceless residual $Z=G-tw$. This follows from the orthogonal Gaussian characteristic function and is verified for the literal product measure. The residual ball has strictly positive measure $p_R$: the full Gaussian has positive measure on every nonempty open set (each scalar Gaussian is equivalent to Lebesgue and finite products have full support), and $\norm{G}<R/2$ implies $\norm Z<R$.
+
+For $\norm Z\le R$, the interval of $t$ in $B_N$ has length $2/[1000(N+1)]$ and lies in $[-2,2]$. Its scalar Gaussian density is at least $D_v=\phi_{0,v}(2)>0$. Fubini therefore gives $\mu_v(B_N)\ge 2D_vp_R/[1000(N+1)]$. The strip lies in the fixed ball of radius $R+2$. For any deterministic center $a$, the Gaussian translation $u=A_*-a$ from the reference center has exact density ratio bounded below on these strips by
+\[ \exp\left(-\frac{\norm u(R+2)+\norm u^2/2}{v}\right)>0. \]
+Thus the actual input $a+G$ survives through $N$ with probability at least $K/(N+1)$ where $K>0$ depends on the fixed center, variance and dimension but not $N$. The Gaussian distribution is full-dimensional; no symmetric or block-diagonal zero-measure conditioning is used. For measurability there is no need to choose a Borel orthogonal completion on singular matrices. Let $y_k=A^ke$ and
+\[
+ b_k(A)=\frac{\norm{Ay_k-(\langle y_k,Ay_k\rangle/\norm{y_k}^2)y_k}}{\norm{y_k}},
+\]
+with zero value if $y_k=0$. This is Borel by finite matrix operations and the zero convention. For every actual Gram--Schmidt QR orbit, not just a generic nonsingular one, induction gives $y_k=c_kU_ke$ (possibly with $c_k=0$). If $y_k\ne0$, orthogonality gives $b_k(A)=\norm{T_ke-(e^TT_ke)e}$. For any positive tolerance, survival for all $0\le k\le N$ implies $T_ke\ne0$ and therefore $r_k\ne0$ at each of those steps, so every relevant $y_k$ is nonzero. Conversely, a surviving prefix of the $b_k$ requires $y_k\ne0$ at every relevant step. Thus the actual prefix indicator equals the Borel power-formula prefix on all inputs, even singular ones. The formal construction uses Mathlib's Gram--Schmidt orthonormal basis extension and its exact upper-triangular identity.
+
+A nonnegative duration is the sum of prefix-survival indicators. Tonelli and divergence of the harmonic series show its expected value is infinite. An actual solver testing the scalar-diagonal Schur residual cannot finish faster on these strips. Since the argument holds independently for each $n\ge2$, it refutes finite expected polynomial smoothed complexity in Definition 1.9 with any finite $n_0$. For relative entry perturbation conventions it applies at every nonzero center by choosing the corresponding positive variance.
+\section{Two-dimensional predecessor and verification}
+For $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, $c>0$, $h=-\det A>0$, $t=a+d$, $r=a^2+c^2$, explicit positive-diagonal factors give $c'=hc/r$, invariant trace, determinant and Frobenius norm, and $c''((h+ta)^2+(tc)^2)=h^2c$. With $h\ge1/2$, squared Frobenius norm at most four, $|t|\le1/8$, this yields $c''\ge c(1-8|t|)$ and $c'\ge c/8$. The durable historical nine-module source closure independently verifies infinite expected absolute deflation time at tolerance $1/256$ for every center and positive variance. Its orthogonal trace-coordinate Gaussian boxes give the same harmonic mechanism.
+
+The endpoint \texttt{QRClosedGaussian.lean} specifies the literal $n^2$-coordinate product Gaussian and actual discrete QR recurrence in each dimension at least two. Its only inputs are the dimension, positive variance and deterministic center. The quantitative local eigenpair chart, Gram--Schmidt recurrence, and Borel prefix equality are separate checked modules. The endpoint prints its full theorem type and standard Lean axiom dependencies. The separate stronger earlier claim involving diagonal-direction eigenvalue accuracy is not asserted; this is the actual lower-column deflation/real scalar Schur hitting criterion.
+
+\paragraph{Prior art.} Kostlan~\cite{Kostlan} studied infinite average power-iteration complexity for eigenvectors on symmetric/Hermitian ensembles; Armentano et al.~\cite{Armentano} conjecturally anticipated infinite average cost for unshifted QR eigenvector computation. This is relevant prior anticipation, not a claim that the underlying equal-modulus mechanism is novel. The precise nonsymmetric full Gaussian arbitrary-center Schur hitting-time result is distinct; earlier indexed screening did not locate this exact theorem, but priority requires independent review. No shifted-QR or high-probability conclusion is claimed.
+
+\paragraph{Disclosure.} The OpenAI assistant performed the mathematical proof development, manuscript drafting, Lean formalization, replay and source screening. Author attribution supplied by requester. No independent human peer review or publication-priority guarantee.
+\begin{thebibliography}{9}
+\bibitem{ST} D. A. Spielman and S. Teng, \emph{Smoothed Analysis of Algorithms and Heuristics: Progress and Open Questions}, manuscript pp.5--8,55--58. \url{https://www.cs.yale.edu/homes/spielman/PAPERS/focmSmoothed.pdf#page=56}.
+\bibitem{Kostlan} E. Kostlan, Complexity theory of numerical linear algebra, \emph{J. Comput. Appl. Math.} 22 (1988), 219--230. \href{https://doi.org/10.1016/0377-0427(88)90402-5}{Publisher DOI}.
+\bibitem{Armentano} D. Armentano, C. Beltr\'an, P. B\"urgisser, F. Cucker and M. Shub, A stable, polynomial-time algorithm for the eigenpair problem, \emph{J. Eur. Math. Soc.} 20 (2018), 1375--1437, introduction. \href{https://doi.org/10.4171/JEMS/789}{Publisher DOI}.
+\bibitem{Horn} R. A. Horn and C. R. Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2012, Ch.6.
+\bibitem{Greenbaum} A. Greenbaum, R.-C. Li, M. L. Overton, First-order perturbation theory for eigenvalues and eigenvectors, \emph{SIAM Rev.} 62(2) (2020), 463--482.
+\end{thebibliography}
+\end{document}

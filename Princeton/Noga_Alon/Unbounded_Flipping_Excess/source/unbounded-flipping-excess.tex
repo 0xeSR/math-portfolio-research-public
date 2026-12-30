@@ -1,0 +1,277 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX},
+  pdfauthor={Sai Suhas Rangineeni},
+  pdftitle={No constant additive cut bound for exactly-once fair necklace flips}}
+
+\title{No constant additive cut bound for exactly-once fair necklace flips}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+In \emph{Fair splitting of necklaces with valued beads}
+(arXiv:2612.09956v1), Alon, Grabarz, Grytczuk and Więcławska ask whether
+every open necklace with \(k\) colours of even multiplicity has an
+exactly-once fair flipping sequence using at most \(k+C\) cuts at each
+step, for an absolute constant \(C\). We answer the question negatively.
+We construct an infinite family of necklaces with unbounded additive
+excess over the number of colours. The construction alternates two
+operations: concatenation of three independently recoloured copies and
+insertion of five independently recoloured copies into specified gaps of
+a ten-bead frame. Each operation increases the certified excess by one.
+Our finite frame obstructions and arbitrary-depth induction are verified
+by Lean.
+
+\end{abstract}
+\section*{1. Setting and result}\label{setting-and-result}
+
+A row is a choice of side 0 or 1 for every bead in a linearly ordered
+necklace. It is fair if exactly half of the beads of each colour are on
+each side. Its cut count is the number of consecutive bead pairs with
+different sides. A flipping sequence consists of fair rows, starts at
+some row and ends at its complement, changes exactly two opposite-side
+beads of the same colour at each step, and changes each bead's side
+exactly once. Its width is the largest cut count of any row. Let
+\(\operatorname{cut}(N)\) be the minimum width.
+
+\textbf{Theorem.} For every positive integer \(d\ge2\), there is a
+finite open necklace with an even number \(k\) of colours, all of
+multiplicity 2 or 8, such that \(\operatorname{cut}(N)\ge k+d\).
+Consequently, there is no absolute \(C\) such that
+\(\operatorname{cut}(N)\le k+C\) for all necklaces.
+
+We use a stronger inductive invariant. A gadget with even colour count
+\(k\) is called rigid if (i) every fair row has at least \(k\) cuts;
+(ii) exactly two fair rows attain \(k\), they are complementary, and
+their two end beads have the same side; and (iii) every exactly-once
+fair flipping sequence visits a row with at least \(k+d\) cuts. Write
+\(P_d\) for these properties.
+
+We assume different copies are independently recoloured, meaning that
+their colour sets are disjoint. Therefore restricting a global sequence
+to a copy gives a valid local sequence after deleting stutters: every
+move changes two beads of one colour, hence is wholly inside a single
+copy (or the frame), and every local bead changes exactly once.
+
+\section*{2. The ten-bead base}\label{the-ten-bead-base}
+
+Let \(F=a^6b^2a^2\). Index its beads by \(0,\ldots,9\). It has two
+colours, and the set of fair rows comprises the choices of four of the
+eight \(a\)-positions and one of the two \(b\)-positions. There are
+\(\binom84\cdot 2=140\) rows. Its minimum cut count is 2; the only two
+minimizers are \[
+1100000111,\qquad0011111000.
+\] They have equal end signs. Proposition 4.9 of {[}1{]} proves that
+\(F\) requires at least four cuts. For completeness, our formal proof
+independently verifies a finite monotone-state reachability certificate
+on the fourteen fair rows of cost at most 3. At any starting row \(a\),
+the changed-coordinate set \(D_a(x)=\{j:x_j\ne a_j\}\) grows under the
+exactly-once condition. The certificate is a family of sets of reachable
+low-cut rows, containing the respective starting row, closed under all
+moves of Hamming distance at most 2 with \(D_a(x)\subseteq D_a(y)\), and
+excluding the complement. The fourteen rows, all closure checks and
+exclusions appear in the Lean source; this proves \(P_2\).
+
+We also need a second independent finite fact about \(F\). Put \[
+S=\{0,4,5,7,8\},
+\] where a gap \(j\) lies between positions \(j\) and \(j+1\). None of
+the five gaps is cut by either minimum row. A fair three-cut row cutting
+a prescribed gap in \(S\) is unique up to complementation, as follows:
+
+\begin{longtable}[]{@{}rl@{}}
+\toprule\noalign{}
+Gap & Representative \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 1001111000 \\
+4 & 1110011000 \\
+5 & 1111001000 \\
+7 & 1111000100 \\
+8 & 1110000110 \\
+\end{longtable}
+
+\textbf{Frame lemma.} No exactly-once fair history of the ten frame
+beads contains, for every gap in \(S\), a three-cut row cutting that
+gap.
+
+Indeed, choose one such row for each gap, with arbitrary complementary
+orientation. Relative to the chronologically earliest of the five chosen
+rows, the sets of changed coordinates must be totally ordered by
+inclusion. For each of the \(2^5\) choices of orientations and each of
+the five possible earliest rows, the ten pairwise comparisons contain an
+incomparable pair. This is a finite test of 160 cases with ten
+comparisons per case; the full test and the table of three-cut rows are
+proved by kernel reduction in Lean (not by an external oracle). It
+permits stutters and even multiple changes occurring at the same time,
+provided no bead changes twice.
+
+\section*{3. Even excess: triple
+concatenation}\label{even-excess-triple-concatenation}
+
+Assume \(G\) has \(P_d\) and \(d\) is even. Form the concatenation
+\(G_1G_2G_3\) of three independently recoloured copies. Its colour count
+is \(K=3k\). Each copy has at least \(k\) internal cuts, and join cuts
+are nonnegative. Equality at \(K\) forces each copy to be in one of its
+two minimizing rows and both joins to have no cut. Since minimizing rows
+have equal ends, equality forces a common end sign and gives exactly two
+complementary minimum rows of the whole word; the ends agree.
+
+Suppose a global sequence has width at most \(K+d\). In each copy choose
+a time of at least \(k+d\) internal cuts. At that time it has exactly
+\(k+d\) cuts, the other copies each have exactly \(k\) cuts, and both
+joins are uncut. The three selected times are distinct since \(d>0\).
+Because \(k\) and \(d\) are even, the selected high row also has equal
+ends (cut parity is the XOR of the endpoints). Hence at every selected
+time the endpoints of all three copies have a common sign.
+
+Order the selected times \(t_1<t_2<t_3\), and call the copies selected
+at these times \(A,B,C\), respectively (not necessarily their spatial
+order). Copy \(A\) is minimal at \(t_2,t_3\). Its two minimum rows
+cannot be complementary at those times: all its beads would then have
+changed between \(t_2,t_3\), and the exactly-once condition would force
+the row at \(t_1\) to equal the row at \(t_2\), contrary to its high cut
+count at \(t_1\). Thus the common endpoint sign agrees at \(t_2,t_3\).
+Similarly, copy \(C\) is minimal at \(t_1,t_2\), and cannot be
+complementary there, as it could have no further changes before its high
+row at \(t_3\). Thus the common sign agrees at \(t_1,t_2\). Copy \(B\)
+is minimal with the same sign at \(t_1,t_3\), so it has identical rows
+there. No bead can change between equal endpoint rows in an exactly-once
+history; its row at \(t_2\) is therefore also minimal, a contradiction.
+This proves \(P_{d+1}\).
+
+This generalizes the three-copy argument used by trureturing for the
+first part of Question 4.11 {[}2{]}; that prior argument alone provides
+a lower bound of 3 on a possible constant, and does not answer the
+existence question.
+
+\section*{4. Odd excess: the five-gap
+frame}\label{odd-excess-the-five-gap-frame}
+
+Assume \(G\) has \(P_d\) and \(d\) is odd. Start with \(F\), and insert
+one independently recoloured copy of \(G\) into each of the five gaps
+\(S\) of the ten-bead frame. Frame colours are disjoint from every child
+colour set. The new colour count is \(K=2+5k\).
+
+Fix a fair row. Let \(c\) be the cut count on the ten frame beads,
+disregarding inserted copies. For a child inserted in a frame gap, write
+\(h\) for its internal cut count, \(\delta\in\{0,1\}\) for the old gap
+cut, and \(J\in\{0,1,2\}\) for the two new joins. The cut count of the
+whole word is exactly \[
+c+\sum_{\text{five children}} (h+J-\delta).
+\] Each summand is an even nonnegative integer: modulo 2 the child's
+internal cuts plus the two joins have parity \(\delta\), and the number
+of cuts on a path between two fixed frame signs is at least their XOR.
+Furthermore, every summand is at least \(k\). If \(h=k\), the child ends
+agree (because \(k\) is even), so \(J\ge\delta\). If \(h>k\), then
+\(h-\delta\ge k\).
+
+Consequently all fair rows have at least \(2+5k=K\) cuts. At equality
+the frame must have exactly two cuts and thus be in one of its two
+complementary minimum rows. All five inserted gaps then have
+\(\delta=0\); equality forces \(h=k\) and \(J=0\) for each child. This
+uniquely selects the child's minimizing row matching the frame signs at
+its gap. The two global minimum rows are complementary and have equal
+ends.
+
+Suppose a sequence has width at most \(K+d\). Each child must have a
+time with \(h\ge k+d\). At such a time the other four summands are each
+at least \(k\), so \[
+c+(h+J-\delta)\le 2+k+d.
+\] Since \(c\ge2\), \(\delta\le1\), and \(h\ge k+d\), this forces
+\(c\le3\). If \(c=2\), the gap is uncut, \(\delta=0\), and
+\(h+J-\delta\) is even, hence is at least \(k+d+1\) (as \(k+d\) is odd).
+This is impossible. Thus \(c=3\), and the inequality forces
+\(\delta=1\), \(h=k+d\) and \(J=0\). Therefore each of the five children
+supplies a time at which the fair frame row has exactly three cuts and
+cuts that child's gap. No frame bead can change twice. This contradicts
+the frame lemma, proving \(P_{d+1}\).
+
+\section*{5. Conclusion}\label{conclusion}
+
+Start at \(d=2,k=2\), using \(F\). Apply triple concatenation when \(d\)
+is even and the five-gap frame when \(d\) is odd. At each step the new
+colour count is even (\(3k\) or \(2+5k\)), the new gadget is rigid, and
+the certified excess increases by one. Therefore all integer values
+\(d\ge2\) are achieved. Choosing \(d>C\) disproves the existence of an
+absolute additive constant.
+
+\section*{References}\label{references}
+
+{[}1{]} N. Alon, Z. Grabarz, J. Grytczuk and M. Więcławska, \emph{Fair
+splitting of necklaces with valued beads}, arXiv:2612.09956v1, §4.6,
+Proposition 4.9 and Question 4.11. \url{https://arxiv.org/abs/2612.09956}
+
+{[}2{]} trureturing, \emph{Alon--Grabarz--Grytczuk--Więcławska Question
+4.11, first part}.
+\url{https://www.trureturing.org/research/alon-grabarz-grytczuk-wieclawska-2026-question-4-11/}
+
+This resolves the second part of Question 4.11. It does not claim a new
+first-part counterexample, nor settle fair EF1 splitting for more
+thieves or valuations.
+
+\subsection*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Computing chord-arc partitions from the medial axis},
+pdfsubject={Kenyon research questions, no. 270}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Computing chord-arc\\partitions from the medial axis}\\[0.4em]
+\large Kenyon research questions, no. 270}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Bishop's medial-axis construction answers the geometric partition question of Claire and Richard Kenyon. We give an exact output convention for polygons with algebraic vertices. Finitely many circular cuts and finitely many geometric sequences describe the entire partition. We derive the corner ratio and effective truncation bounds, and include the route estimate for points on the cuts themselves.
+
+\end{abstract}
+
+\section{The result and what is computed}
+Claire and Richard Kenyon ask in \cite[p.~263, problem 1]{K}
+for a computable partition into regions whose boundaries
+give short routes between every two of their points. Their
+own path bound was for points of the input. The distinction
+matters for a point on a newly added cut. We use the term
+\emph{chord-arc} for their requested boundary condition.
+It means that the shorter boundary arc from $p$ to $q$
+has length at most $A|p-q|$, with a uniform $A$.
+
+Bishop \cite[Theorem~1.1 and Sections~4--8]{B} gives the
+geometric theorem, using a medial tree and circular cuts
+in place of a conformal uniformization. For a simply
+connected plane domain with rectifiable boundary, his
+pieces are uniformly chord-arc and the sum of the lengths
+of the cuts is bounded by an absolute constant times the
+boundary length. The theorem also applies separately to
+bounded complementary domains of a connected rectifiable
+continuum, as discussed in \cite[pp.~180--181]{B}.
+
+\begin{proposition}
+For a simple polygon with real algebraic vertices the
+medial construction has a finite description by algebraic
+circular arcs, including line segments, and sequences of
+such arcs under iterates of a fixed positive contraction
+about a vertex. One can compute the description and
+truncate the sequences to any rational error in total
+omitted length.
+\end{proposition}
+
+These input and output conventions allow infinite corner
+families. Indeed a finite collection of straight cuts at a
+sufficiently narrow vertex would leave a sector there with
+an arbitrarily large boundary stretch. Allowing arbitrarily
+fine finite output only makes sense if the unresolved
+parts are also identified.
+
+\section{The algorithm}
+
+The following specifies the geometric tests in
+\cite[pp.~186--192]{B}. We take $\theta=\pi/4$ and
+$\varepsilon=\arctan(1/8)$ for the bend and stopping
+angles. Their sines and cosines are algebraic.
+
+\begin{enumerate}[leftmargin=1.5em]
+\item Compute the interior medial tree of the polygon
+from the edge and vertex Voronoi diagram. Keep the contact
+features on every open branch and all branching data.
+Choose an algebraic root on an open branch.
+\item At a current root $w$ and on an outgoing path,
+use the near arc of the root disk facing the path. Map its
+circle to a line by the fractional linear transformation
+with pole at the point antipodal to the midpoint of that
+arc, normalizing its endpoints to $-1,1$. At a later
+center $z$, test the maximum inclination from the horizontal
+on the image of the arc of its disk facing away from $w$.
+Use the running supremum along the tree path from $w$
+to $z$, as in \cite[Section~5]{B}. Take the initial closed
+subtree where this quantity is at most $\varepsilon$.
+\item At an interior division insert the arc through the two
+contacts of the medial disk making angle $\theta$ with its
+circle, bending into the outgoing side of the perpendicular
+crosscut. For a branching division use all outward gaps
+between consecutive contacts. At the initial root use both
+sides. Continue on the children and insert nothing at a
+terminal boundary leaf. The components of the complement
+of the cuts inside the polygon, with their full boundaries,
+are the answer.
+\end{enumerate}
+
+These are effective real algebraic operations. The medial
+tree is finite with line and parabola pieces. The order
+along a branch and the path between two points are
+semialgebraic after splitting at finitely many extrema.
+Contact, near and far arc choices use cyclic order and the
+tree direction. Normalization uses the contact midpoint
+on the chosen arc, not an evaluation of its angular length.
+For a tangent vector $(X,Y)$ after normalization the test
+for unsigned inclination at most $\varepsilon$ is
+$64Y^2\le X^2$. Taking that test at all points of the
+relevant arcs along the initial path uses real quantifiers.
+Path endpoints can be handled by one-sided limits.
+Real quantifier elimination and real-root isolation
+therefore give all division positions, including equality
+cases. The same applies to the two-contact circular arcs.
+This is an algorithmic description with no efficiency claim
+for a general quantifier elimination implementation.
+
+\section{Compressing the terminal branches}
+
+Remove sufficiently small neighborhoods of the convex
+vertices. On each terminal ray inside a removed neighborhood
+the two contacts are on fixed adjacent straight sides.
+The remaining tree consists of finitely many compact
+arc portions away from the polygon boundary. Successive
+stops along a path have a uniform positive separation in
+hyperbolic distance by the stopping estimate
+\cite[pp.~189--190]{B}. The remaining arcs have finite
+hyperbolic length, so only finitely many divisions occur
+there. Once a division is made on a terminal straight-sided
+part, all subsequent instances on it are similar by
+dilations centered at the corner.
+
+Here is the ratio explicitly. Use a wedge of half-angle
+$\beta$ pointing along the positive real axis, normalize
+the current center to 1, and write $r=\sin\beta$ and
+$c=\cos\beta$. Its disk has radius $r$. For the direction
+toward the vertex the normalizing pole is $1+r$.
+At a new center $t\in(0,1)$ the upper contact is
+$t(c^2+irc)$. The largest inclination on the far arc is
+\[
+ \frac{\pi}{2}-\beta
+     -2\arctan\left(\frac{trc}{1+r-tc^2}\right).
+\]
+Indeed the map is a translation and real rescaling of
+$i/(1+r-z)$. At the upper contact the original tangent has
+angle $\beta$ modulo $\pi$. Its image has the displayed
+unsigned inclination by the argument of the derivative.
+The image arc is circular and symmetric about the vertical
+axis, with horizontal tangent at its midpoint. The contact
+gives the maximum, since the displayed contact inclination
+increases from zero to a value below $\pi/2$ as $t$ decreases.
+Thus the running supremum is the current value.
+
+If $\pi/2-\beta\le\varepsilon$, there is no further stop.
+Otherwise set
+\[
+ v=\frac{c}{1+r},\qquad
+ p=\sqrt{65}-8,\qquad
+ z=\frac{v-p}{1+vp},\qquad
+ \lambda=\frac{z(1+r)}{rc+zc^2}.
+\]
+Here $v=\tan((\pi/2-\beta)/2)$ and $p=\tan(\varepsilon/2)$.
+Consequently $0<z<v$, $0<\lambda<1$, and the next
+stopping center is $\lambda$. The ratio is real algebraic.
+The first stop on the ray can be found by the path test
+of Section~2 even if the preceding root was not on the ray.
+This proves finite coding.
+
+For a family with first cut length at most $L$, discarding
+all terms starting at index $n$, indexed from zero, costs
+at most $L\lambda^n/(1-\lambda)$. A cut contained in a
+disk of radius $R$ has length at most $2\pi R$ if it is
+a circular arc. For a minor arc use the chord bound
+$\pi/2$ times its chord. A major arc contains two antipodal
+points on its own circle and thus that circle has radius
+at most $R$. One may therefore take $L=7R$. Split the
+error budget over the finitely many families and compare
+algebraic numbers. The script \texttt{corner270.py}
+performs the ratio and tail checks in $\mathbb Q(\sqrt{65})$
+for rational $r,c$.
+
+\section{Boundary control, including both sides of the cuts}
+
+We detail the chord-arc implication used in the answer.
+In the normalized picture of \cite[Section~6]{B} the top
+is the cap over $[-1,1]$ of angle $\theta$. The lower
+graph has Lipschitz constant at most one and lies below
+the cap of angle $\theta-\varepsilon$. The initial
+two-contact root is a lens, which may be normalized to the
+two symmetric arcs with endpoints $\pm1$. In our choice of
+angles the lens has opening $\pi/2$ and satisfies the same
+bounds.
+
+At horizontal coordinate $x$ put $v=1-x^2$. The two
+nonnegative cap heights $a,b$ satisfy
+\[
+ a^2+2a=v,\qquad b^2+2(9/7)b=v.
+\]
+Thus $a\le1/2$, $a\ge 2v/5$ and $b\le7v/18$. Their gap
+is at least $(1-|x|)/90$. Points on one graph are joined
+there at cost at most twice the horizontal separation.
+For two points on different graphs, let their coordinates
+be $x,y$ with $x$ on top, and let their distance be $d$.
+The gap at $x$ is at most $d+|x-y|\le2d$. Hence
+$1-|x|\le180d$. Via the nearer endpoint to $x$ the two
+graph segments cost at most
+$2(2(1-|x|)+|x-y|)\le722d$.
+
+For completeness, let a closed $A$-chord-arc curve, $A\ge1$,
+undergo any M\"obius map with bounded image. Up to
+similarities the only case is inversion at a pole off the
+curve. For two points at respective pole distances $u\le v$
+and separation $d$, the transformed chord is $d/(uv)$.
+If $2Ad\le u$, the shorter original arc stays at pole
+distance at least $u/2$ and its transformed length is at most
+$4Ad/u^2\le6A d/(uv)$.
+
+Otherwise let $\rho$ be the minimum pole distance, attained
+at a point $o$. At a curve point of pole distance $R$ and
+shorter arclength $s$ from $o$, one has
+$s\le A(R+\rho)$, hence $\rho+s\le(1+2A)R$.
+Take the connecting arc not passing through $o$ in its
+interior. Parametrized by arclength around the circle,
+$s$ increases then decreases, or is monotone. Integrating
+$R^{-2}$ on the at most two portions bounds transformed
+length by
+\[
+ (1+2A)^2\left(\frac1{\rho+s_x}+
+                         \frac1{\rho+s_y}\right)
+ \le \frac{2(1+2A)^2}{u}
+ \le 2(1+2A)^3\frac d{uv}.
+\]
+Here pole distance is at most $\rho+s$ and $v\le u+d$.
+Thus one uniform constant works in the original domain.
+The estimate allows points anywhere on the arcs, including
+endpoints and all newly created boundaries.
+
+\section{Total length and more general inputs}
+
+The length estimate is Bishop's
+\cite[Sections~7--8]{B}. Its accounting can be recorded
+as follows. Each nonroot top length $t_i$ controls the
+corresponding cut up to a universal factor. For some
+fixed $\delta>0$, either a portion of original boundary
+of length at least $\delta t_i$ is charged, or the gain
+in exposed length is at least $\delta t_i$. The charged
+portions sum to at most twice the boundary length $P$
+counting sides, and the nonnegative gains telescope to
+at most $2P$. Hence $\sum t_i\le4P/\delta$, first on
+finite initial portions and then by monotone passage.
+Counting a cut twice bounds the sum of piece perimeters
+as well.
+
+There is a further computational version for a bounded
+simply connected semialgebraic domain given over real
+algebraic numbers. The medial set and its contacts are
+definable by real quantifiers. By cell decomposition a
+one-dimensional semialgebraic tree has a finite subdivision
+into ordered arcs. Multi-contact vertices are finite since
+they form a countable semialgebraic set
+\cite[Section~3]{B}. Contacts on a circle consist of
+finitely many intervals and points. Use the same path and
+arc tests, including one-sided limits and the outgoing gaps
+of the root if there are more than two contacts. A disk
+can be returned directly. For spatial precision $\eta$,
+continue through whole generations until every unprocessed
+center has radius below $\eta/2$. This test is semialgebraic.
+It succeeds after finitely many generations. Indeed the
+portion of radius at least $\eta/2$ is a finite union of
+semialgebraic arcs of finite length away from the boundary.
+Along any one branch the stopping separation excludes
+infinitely many stops there, even at an interior limit
+endpoint. Paths from the root to these finitely many
+portions have the same property. Every remaining cut lies
+within $\eta$ of the original boundary. The boundary and
+the computed cuts thus give a Hausdorff approximation to
+the entire closed set of boundaries.
+
+For arbitrary rectifiable input the cited theorem gives
+the geometric construction without algebraicity. A
+bit-complexity or numerical computability claim there
+requires specifying access to the input. The two algorithms
+above give explicit conventions for polygons and for a
+larger class of curved domains.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{CrescentCuts.separation} and \texttt{CrescentCuts.route} check the normalized route estimate. \texttt{CrescentCuts.nearest}, \texttt{CrescentCuts.integralBound}, \texttt{CrescentCuts.near} and \texttt{CrescentCuts.far} give the estimates used under inversion. \texttt{CrescentCuts.corner} checks the stopping ratio. \texttt{CrescentCuts.charge}, \texttt{CrescentCuts.leftover} and \texttt{CrescentCuts.finitePrecision} verify the length accounting and tail. The medial decomposition and angle control come from Bishop.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon270.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} C.~Kenyon and R.~Kenyon,
+\href{https://link.springer.com/content/pdf/10.1007/BF02293048.pdf\#page=13}{How to take short cuts}, Discrete Comput.\ Geom.\ 8 (1992), 251--264, p.~263.
+\bibitem{B} C.~J.~Bishop,
+\href{https://ems.press/content/serial-article-files/38374}{Tree-like decompositions of simply connected domains}, Rev.\ Mat.\ Iberoam.\ 28 (2012), 179--200.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

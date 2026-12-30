@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\osc}{\operatorname{osc}}
+\title{A lazy Gaussian Metropolis walk for nonconvex bodies\\with Poincar\'e and volume growth}
+\author{Sai Suhas Rangineeni}
+\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A lazy Gaussian Metropolis walk for nonconvex bodies}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a warm-start polynomial mixing bound for the lazy Gaussian Metropolis walk on a compact positive-volume body satisfying a Poincar\'e inequality and a polynomial parallel-volume growth bound. No convexity or star-shapedness is assumed. The method compares the walk's Dirichlet form with that of the ideal proximal sampler and controls the small-acceptance region under the stationary Gaussian-smoothed law. This addresses the question of Metropolis mixing under the hypotheses of Vempala and Wibisono, without using their truncated rejection sampler. The rate is explicit in the geometric and warmness parameters; it is not claimed to be optimal.
+\end{abstract}
+
+\section{Statement}
+Let $X\subset\R^n$, $n\ge2$, be compact with positive volume $V$, let $\pi$ be its uniform probability law and let $X_r=X+B_r$. Suppose
+\[
+ \Var_\pi f\le C\int |\nabla f|^2\,d\pi,
+ \qquad \frac{\vol(X_r)}{V}\le\alpha(1+r\beta)^n
+\]
+with $C>0$, $\alpha\ge1$ and $\beta>0$. The Poincar\'e inequality is for smooth test functions (and their energy closure). A Gaussian Metropolis step proposes $x+\sqrt{2h}Z$ for standard $n$-dimensional Gaussian $Z$ and accepts if the proposal lies in $X$, otherwise staying at $x$. Its lazy version stays at $x$ with additional independent probability $1/2$.
+
+\begin{theorem}
+Let the initial law have density at most $M\ge1$ relative to $\pi$, and let $0<\epsilon<1/2$. Define
+\[
+ B=\frac{\alpha(n+1)M^2(2+4n^2\beta^2 C)}{2\epsilon^2},\quad
+ L=\max\{n,1,\log B\},\quad h=\min\{C,(4n^2\beta^2L)^{-1}\}.
+\]
+After
+\[
+ T=\left\lceil \frac{2e^2\alpha(C+h)^2M^2}{h^2\epsilon^2}\right\rceil
+\]
+lazy Gaussian Metropolis steps the law $\rho_T$ satisfies
+$\chi^2(\rho_T\mid\pi)\le4\epsilon^2$, $D(\rho_T\mid\pi)\le4\epsilon^2$, and
+$\|\rho_T-\pi\|_{\rm TV}\le\epsilon$.
+Each step uses at most one membership query.
+\end{theorem}
+The bound is polynomial up to logarithms in the stated parameters; $C/h$ is scale-invariant. We assume a warm start. Outer isoperimetry alone and sampler lower bounds are not addressed.
+
+\section{Comparison with the ideal proximal sampler}
+Write $\gamma_h$ for the density of $N(0,hI)$ and
+$p_h(y)=\int_X\gamma_h(y-x)\,dx$. The law $\pi_h=\pi*\gamma_h$ has density $p_h/V$. The ideal proximal sampler first draws $Y\mid x$ from $\gamma_h(\cdot-x)$ and then $x'\mid Y=y$ with density $\mathbf1_X(x')\gamma_h(y-x')/p_h(y)$. If $Tf(y)=\mathbb E[f(x)\mid Y=y]$, the sampler is $T^*T$ on $L^2(\pi)$.
+
+\begin{lemma}
+For mean-zero $f\in L^2(\pi)$,
+\[
+ \mathcal E_{\mathrm{PS},h}(f,f)\ge\frac{h}{C+h}\Var_\pi f .
+\]
+\end{lemma}
+\begin{proof}
+Set $u_t=(f\pi)*\gamma_t$, $p_t=\pi*\gamma_t$, and $g_t=u_t/p_t$. Both $u_t,p_t$ solve the heat equation with diffusivity $1/2$. For bounded $f$, $g_t$ is bounded, and for $t>0$ differentiation and integration by parts show
+\[
+ \frac{d}{dt}\int g_t^2p_t=-\int |\nabla g_t|^2p_t.
+\]
+Indeed the derivative of $u_t^2/p_t$ is $g_t\Delta u_t-g_t^2\Delta p_t/2$; integrating and using $\nabla u_t=p_t\nabla g_t+g_t\nabla p_t$ cancels the two mixed terms. Compactness of $X$ and bounded $f$ give Gaussian tails; $\nabla g_t=t^{-1}\operatorname{Cov}(f(x),x\mid Y)$ is bounded on positive time intervals and $\nabla\log p_t$ has at most linear growth. These justify cutoff integration. The mean is zero.
+
+Variance decomposition conditioning on $Z$ in $F(x+\sqrt tZ)$, the Poincar\'e bounds on $X$ and the Gaussian, and Jensen give convolution constant $C+t$. Thus $(C+t)\int g_t^2p_t$ is nonincreasing. Conditional Jensen bounds the integral by $\|f\|^2$ for every $t>0$; send the lower time to zero to get $\|Tf\|^2\le C\|f\|^2/(C+h)$. Truncation extends to $L^2$ by conditional-expectation contraction. Subtract from $\|f\|^2$.
+\end{proof}
+
+\begin{lemma}
+For $\tau>0$ and bounded $f$,
+\[
+ \mathcal E_{\mathrm{PS},h}(f,f)
+ \le\frac{\mathcal E_{\mathrm{MRW},2h}(f,f)}{\tau}
+ +\frac{\osc(f)^2}{2}\,\pi_h\{p_h<\tau\}.
+\]
+\end{lemma}
+\begin{proof}
+The proximal Dirichlet form is
+\[
+ \frac{1}{2V}\int_X\!\int_X(f(x)-f(x'))^2
+ \left[\int_{\R^n}\frac{\gamma_h(y-x)\gamma_h(y-x')}{p_h(y)}\,dy\right] dx\,dx'.
+\]
+The MRW form has the same expression with the bracket replaced by $\gamma_{2h}(x-x')$. On $p_h(y)\ge\tau$, replace $1/p_h(y)$ by $1/\tau$ and extend the positive integral to all $y$, using the Gaussian convolution identity. On $p_h<\tau$, bound $(f(x)-f(x'))^2$ by $\osc(f)^2$; the integral in $x,x'$ gives $p_h^2$, leaving exactly the displayed small-acceptance term. All integrands are nonnegative.
+\end{proof}
+
+\section{Stationary small-acceptance mass}
+For $0<\delta<1$ define $s=\log(2\alpha(n+1)/\delta)$, assume
+\[
+ h\le\frac{1}{2n^2\beta^2\max(n,s)},
+ \qquad r=\sqrt h(\sqrt{2n}+\sqrt{2s}).
+\]
+Then $nr\beta\le2$. Since $Y=x+\sqrt hZ$ with $x\in X$, Gaussian norm concentration gives
+$\pi_h(X_r^c)\le e^{-s}\le\delta/2$. The volume assumption yields
+$\vol(X_r)/V\le\alpha e^2$. For $\tau=\delta/(2e^2\alpha)$,
+\[
+ \pi_h\{p_h<\tau\}\le\pi_h(X_r^c)
+     +\frac1V\int_{X_r\cap\{p_h<\tau\}}p_h(y)\,dy
+ \le \frac\delta2+\tau\alpha e^2=\delta.
+\]
+This is a stationary, not pointwise, bound.
+
+\section{Warm-start mixing}
+Let $f_t=d\rho_t/d\pi-1$ and $v_t=\|f_t\|^2=\chi^2(\rho_t\mid\pi)$. The reversible Markov kernel preserves warmness and is an $L^2$ contraction, so $\osc(f_t)\le M$ and $v_t\le M^2$, with $v_t$ nonincreasing. Nonlazy MRW is a self-adjoint contraction with spectrum in $[-1,1]$. For its lazy version the scalar inequality $1-((1+\lambda)/2)^2\ge(1-\lambda)/2$ implies
+\[
+ v_t-v_{t+1}\ge\tfrac12\mathcal E_{\mathrm{MRW},2h}(f_t,f_t).
+\]
+While $v_t>4\epsilon^2$ choose $\delta_t=h v_t/((C+h)M^2)$, which lies in $(0,1)$, and $\tau_t=\delta_t/(2e^2\alpha)$. The step size above gives
+\[
+ \frac{C+h}{h}\le(2+4n^2\beta^2C)L,qquad
+ \frac{2\alpha(n+1)}{\delta_t}\le BL,
+\]
+and $\log(BL)\le2L$ since $L\ge1$ and $\log B\le L$. Thus $h\le[2n^2\beta^2\max(n,\log(2\alpha(n+1)/\delta_t))]^{-1}$.
+The acceptance-mass bound applies at $\delta_t$. Combining the form estimates gives
+\[
+ \mathcal E_{\mathrm{MRW},2h}(f_t,f_t)\ge
+ \tau_t\left(\frac{h}{C+h}v_t-\frac{M^2\delta_t}{2}\right)
+ =\frac{\tau_t h}{2(C+h)}v_t .
+\]
+Consequently $v_{t+1}\le v_t-cv_t^2$ with $c=h^2/[8e^2\alpha(C+h)^2M^2]$. As long as $v_{t+1}>0$, taking reciprocals gives $1/v_{t+1}\ge1/v_t+c$. If the target has not been reached by $T$, monotonicity lets us sum for all $t<T$ and obtain $1/v_T\ge1/v_0+cT>1/(4\epsilon^2)$, a contradiction. The stated $T$ has $cT\ge1/(4\epsilon^2)$. Finally $D\le\chi^2$ and $\|\rho-\pi\|_{\mathrm{TV}}\le\sqrt{\chi^2}/2$ give the remaining conclusions.
+
+\section{Formal verification and scope}
+{\small
+Four generic Lean 4.33.0 modules were independently kernel-replayed: actual conditional square and integrated form comparison (\texttt{GaussianMetropolis}); acceptance split, heat-product and nonlinear recurrence (\texttt{MetropolisRecurrence}); conditional variance identity and stopping telescope (\texttt{MetropolisKernelMoments}); and integrated warm-start bound (\texttt{MetropolisPrincipal}, endpoint \texttt{actual\_lazy\_mix}). The positive-integral model admits finite quadratures. Real Lebesgue, heat, Gaussian/Poincar\'e, spectral and tail realizations remain written, not end-to-end kernel-checked.
+
+We credit Vempala--Wibisono \cite[Section 4]{VW} for the hypotheses and proximal framework. No historical priority or rejection-query lower bound is claimed.
+
+}\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+
+\begin{thebibliography}{9}
+\bibitem{VW} S. Vempala and A. Wibisono, \emph{The Geometry of Efficient Nonconvex Sampling}, arXiv:2603.25622, 2026.
+\end{thebibliography}
+\end{document}

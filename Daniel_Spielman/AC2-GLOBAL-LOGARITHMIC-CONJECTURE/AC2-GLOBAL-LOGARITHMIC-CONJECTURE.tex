@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A polynomial worst-case condition number for AC(2)},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\title{A polynomial worst-case condition number for AC(2)}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+Gao, Kyng, and Spielman conjectured a high-probability relative condition number of order $\log^2 m$, and possibly $\log m$, for their two-sample approximate Cholesky factorization AC(2). We construct connected, simple, positively weighted graphs on which the stated increasing-weight merge sampler and adaptive approximate-minimum-degree rule produce a full factorization whose relative condition number is at least a constant times $m^{1/6}$ with constant probability. The construction forces a collection of isolated pivot stars to be eliminated before any other vertex. A rare but explicit bad sampling event occurs in one of these stars with constant probability after amplification. Conditional unbiasedness controls all later eliminations without assuming the later error is independent of the first phase. This is a worst-case result about the stated factorization, not a claim about its practical convergence on benchmark inputs.
+\end{abstract}
+
+\section{The original conjecture and algorithm}
+The question in \S6 of \cite{gks}, pp.~25--26 of the author manuscript, is whether AC(2) has relative condition number $O(\log^2 m)$, perhaps $O(\log m)$, with high probability. Here $m$ is the number of input edges. By AC(2) we mean exactly the split-2, merge-2 rule in Algorithms SM2.1 and SM2.3 of \cite{supp}, with increasing total incident weight for the order of the pivot's neighbors, and the adaptive rule in \S3.3 of \cite{gks} that chooses a vertex of unweighted degree at most twice the minimum. For a pivot $v$, let $d$ be its initial weighted degree. A neighbor of total incident weight $w$ with two edge copies releases two independent samples, each having weight $(w/2)W/d$, where $W$ is the total weight of the still-unprocessed neighbors. Each sample chooses a remaining neighbor with probability proportional to its total incident weight. The last neighbor adds no edge. The merged multigraph representation preserves total weights; the row-operation representation in SM3 gives the same output matrix as the triangular factorization.
+
+Write $L$ for the input Laplacian and $M=\widetilde L\widetilde L^T$ for the matrix represented by the full approximate factorization. Both matrices are positive semidefinite and have the same nullspace on a connected graph by the source's connectivity property. The relative condition number is the ratio of the maximum and minimum generalized Rayleigh quotients on the quotient space modulo constants (equivalently use $L$ relative to $M$, or its reciprocal quotient).
+
+\begin{theorem}\label{thm:main}
+For every integer $r\ge2$, there is a connected, simple weighted graph $G_r$ with $m=\Theta(r^6)$ positive-weight edges for which AC(2) satisfies
+\[
+ \Pr\!\left[\kappa(L,M)\ge \frac r6\right]
+ \ge \frac{1-e^{-1}}2.
+\]
+This bound holds for every adaptive choice allowed by the factor-two degree rule, with the specified independent sampling rule. Consequently no $O(\log^2 m)$ or $O(\log m)$ relative condition-number bound holds with high probability on all input graphs.
+\end{theorem}
+
+\section{The graph family and forced pivot phase}
+A gadget consists of a center $v$, a heavy leaf $a$ and $r$ unit-spoke leaves $b_1,\ldots,b_r$. Add $2(r+1)$ auxiliary vertices, disjoint from the center and the leaves. The total number of noncenters is $N=3(r+1)$. Connect the center to $a$ with weight $2$ and to every $b_i$ with weight $1$. Among all $N$ noncenters add the complete graph whose every edge has weight
+\[
+ \varepsilon=(r+1)^{-3}.
+\]
+Take $R=(r+1)^4$ disjoint gadgets and join consecutive gadgets by a single bridge of weight $1$ between auxiliary vertices; any fixed choice of auxiliary endpoint suffices. The graph is simple and connected. The number of edges is
+\[
+ m=R\left({N\choose 2}+r+1\right)+R-1=\Theta(r^6).
+\]
+An uneliminated center has $r+1$ distinct neighbors. Every noncenter has at least $N-1=3r+2$ distinct noncenter neighbors as long as only centers have been eliminated. Center elimination cannot delete any noncenter edge, nor can it change another center's star, since no two centers are adjacent and each star has distinct leaves. Thus $3r+2>2(r+1)$ forces all $R$ centers to be eliminated before any noncenter, by induction. The conclusion also holds if the unweighted degree is counted with multiplicity: before the first noncenter elimination an uneliminated center has $2(r+1)$ incident edge copies and every noncenter retains at least $2(3r+2)>4(r+1)$ copies from the tiny clique. The argument is unaffected by how the algorithm chooses among the eligible centers or orders equal-weight neighbors.
+
+\section{A bad center elimination}
+The pivot at a center has weighted degree $d=r+2$. In the source's increasing-total-weight order, all $r$ unit-spoke neighbors are processed before the unique heavy leaf $a$. At a step with $j$ unit-spoke neighbors remaining after the current neighbor is removed, the remaining weight is $j+2$. The chance that neither of the two independent draws chooses $a$ is $(j/(j+2))^2$.
+
+Define the bad event to be that, in each of the first $r-1$ unit-spoke processing steps, both draws avoid $a$. The last unit-spoke neighbor instead has no other remaining choice and both draws must select $a$. Multiplying the conditional probabilities gives
+\[
+ q_r=\prod_{j=1}^{r-1}\left(\frac{j}{j+2}\right)^2
+     =\left(\frac{2}{r(r+1)}\right)^2.
+\]
+On this event, the only sampled links to $a$ are the two copies from the last unit-spoke neighbor. For that step $W=2$ and $w=1$; by Algorithm SM2.3 their respective weights are $(1/2)(2/(r+2))=1/(r+2)$. Their total weight is $2/(r+2)$. Counted together with the unchanged tiny clique, the total weight of edges leading from $a$ in its gadget's remaining graph is at most
+\[
+ \frac{2}{r+2} + (3r+2)\varepsilon\le\frac3r.       \tag{1}
+\]
+The bridge edges never touch $a$. Other sampled edges are entirely between unit-spoke leaves.
+
+For each unprocessed center, conditional on the history of all earlier center eliminations and on which permitted center is chosen next, its star and the bad-event probability are unchanged. This follows from the isolation of the stars, not an assumption about independence of the adaptive pivot order. The probability that some center is bad is therefore
+\[
+ 1-(1-q_r)^R\ge 1-e^{-Rq_r}\ge1-e^{-1},
+\]
+because $Rq_r=4(r+1)^2/r^2\ge1$. This event is measurable with respect to the history of the forced center phase.
+
+\section{The full factorization}
+Let $\mathcal H$ be the history through that phase, including all realized pivots and samples. On a bad history, choose the first bad gadget in a fixed labeling. Define a vector $x$ on its heavy leaf and center by
+\[
+ x_a=1,\qquad x_v=\frac{2}{r+2},
+\]
+with every other coordinate zero. Thus $x$ is fixed given $\mathcal H$. The center's coordinate is the weighted harmonic extension of the leaf values. The input energy is at least the selected original star energy:
+\[
+ x^TLx\ge
+ 2\left(1-\frac2{r+2}\right)^2+r\left(\frac2{r+2}\right)^2
+ =\frac{2r}{r+2}\ge1.                           \tag{2}
+\]
+
+The pivot vector at center $u$ before its elimination is the current Laplacian column divided by the square root of its diagonal. At the selected center $v$ its inner product with $x$ is zero by the harmonic equation $d x_v=2x_a+\sum_i x_{b_i}$. At every other eliminated center its inner product with $x$ is also zero, by disjoint star support. Therefore all pivot columns from the forced phase contribute zero to $x^TMx$.
+
+Let $S$ be the remaining random Schur matrix at the end of the center phase and let $y$ be $x$ restricted to its remaining coordinates. The sole nonzero coordinate of $y$ is $y_a=1$. Equation (1) gives $y^TSy\le3/r$ on every bad history. For the remaining randomized factorization $M_{\rm rem}$, the conditional expectation satisfies
+\[
+ \mathbb E[M_{\rm rem}\mid\mathcal H]=S.
+\]
+Indeed Claim SM2.2 of \cite{supp} gives unbiasedness at each actual pivot, including under merging. If the successive partial reconstructed matrices are the sum of recorded pivot outer products and the current remainder, the conditional expectation of the next reconstructed matrix is the current one, since the pivot outer product plus exact Schur complement restores the latter matrix. Iteration for the remaining finite number of eliminations proves the claim, even for an adaptive future order. This is precisely the conditional version of the source proof of Claim 3.1 in SM4. Consequently,
+\[
+ \mathbb E[x^TMx\mid\mathcal H]
+ =\mathbb E[y^TM_{\rm rem}y\mid\mathcal H]
+ =y^TSy\le\frac3r.
+\]
+The conditional expectation is not applied to a vector chosen adaptively using later samples. Since $M_{\rm rem}$ is positive semidefinite, Markov's inequality shows
+\[
+ \Pr\left[x^TMx\le\frac6r\mid\mathcal H\right]\ge\frac12
+\]
+on every bad history. Combining with (2) proves that a quotient $x^TLx/x^TMx\ge r/6$ exists with probability at least $(1-e^{-1})/2$.
+
+We also need a comparison in the other direction to establish a condition number rather than just a scale. For the first eliminated center $u$, take the coordinate vector $z=e_u$. Its $L$-energy is the original diagonal $d=r+2$, and its $M$-energy is exactly $d$, since the first pivot column has entry $\sqrt d$ at $u$ and all later columns vanish there. Thus its generalized Rayleigh quotient is $1$ on every history. Subtracting a constant to work on $\mathbf 1^\perp$ does not change either energy. The maximum quotient is at least $r/6$ on the stated event and the minimum is at most $1$. This proves Theorem~\ref{thm:main}. Since $r/\log^2 m\to\infty$, the probability of satisfying any fixed logarithmic-square upper bound cannot tend to one. The logarithmic alternative fails as well. \hfill$\square$
+
+\section{Interpretation and relation to prior work}
+The original paper already documents difficult Sachdeva stars and improved empirical performance from two samples (e.g. Table 4.3 and Supplement SM5). It also explains the role of greedy ordering. Neither those numerical observations nor an isolated poor sampled clique alone resolves the high-probability question for the full AC(2) factorization. The present construction uses the exact two-copy merge sampler, a strict forced-pivot degree gap, amplification within one connected input, the actual harmonic test vector, and conditional unbiasedness of the entire remaining factorization. In particular, the use of the martingale identity is credited to Claim 3.1 and SM4 of \cite{gks,supp}, which in turn credit Kyng and Sachdeva \cite{ks}. The unconditional rank and unbiasedness results are not challenged.
+
+A targeted search for the precise worst-case AC(2) conjecture, its condition-number lower bound, and later variants did not locate a matched proof of this result. This is not an exhaustive priority assertion. The statement addresses the literal universal worst-case conjecture for the stated ordering and sampling rules in exact arithmetic; it does not refute empirical effectiveness on benchmark graphs, variants with higher sampling rates, a modified selection rule, or alternative preconditioners. Nor does a condition-number lower bound by itself establish a PCG iteration lower bound for a particular right-hand side.
+
+\paragraph{Formal verification.}
+The supplied source archive records a replay of twenty Lean modules against Lean 4.29.0-rc4 and pinned Mathlib, with seventy-five printed proof endpoints using standard axioms. The principal theorem \texttt{AC2\_global\_polylog\_counterexample} concerns the actual factor's failure of a scaled quadratic-form comparison below ratio $r/6$; the usual generalized Rayleigh characterization identifies the relative condition number. A fresh selective-cache replay of eighteen modules verifies a rational-probability edition of the principal finite counterexample, with lower probability $1/4$; the stronger displayed probability and logarithmic asymptotic were retained in the historical edition and the written proof. The accompanying audit records the exact formal scope.
+
+\begin{thebibliography}{9}
+\bibitem{gks} Y. Gao, R. Kyng, and D. A. Spielman. AC($k$): Robust solution of Laplacian equations by randomized approximate Cholesky factorization. \emph{SIAM Journal on Scientific Computing}, 2026, doi:10.1137/24M1673577. Author manuscript, \S3.3, \S6. \url{https://rasmuskyng.com/papers/GKS25.pdf}
+\bibitem{supp} Y. Gao, R. Kyng, and D. A. Spielman. Supplementary materials to AC($k$), SM1--SM5, particularly Algorithms SM2.1 and SM2.3, Claim SM2.2, SM4. \url{https://rasmuskyng.com/papers/GKS25_supplement.pdf}
+\bibitem{ks} R. Kyng and S. Sachdeva. Approximate Gaussian elimination for Laplacians: fast, sparse, and simple. \emph{Proceedings of IEEE FOCS}, 2016, 573--582.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

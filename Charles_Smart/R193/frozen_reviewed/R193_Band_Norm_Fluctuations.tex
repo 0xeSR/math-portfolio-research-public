@@ -1,0 +1,171 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\V}{\mathbb V}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\cG}{\mathcal G}\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}\newcommand{\cS}{\mathcal S}\newcommand{\sN}{\mathsf N}
+\title{Norm fluctuations in the transfer cocycle\\ of a random band matrix}
+\author{Sai Suhas Rangineeni}\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni}}
+\setlength{\emergencystretch}{3em}
+\begin{document}\maketitle
+
+\begin{abstract}
+Chen and Smart proved localization for Gaussian random band matrices of width $W\le N^{1/4-\varepsilon}$ by a lower bound $M^{-3-\varepsilon}$ for conditional variances of the logarithms of the norms in a matrix cocycle. They conjectured that for energies near zero this bound is optimal (Conjecture 1.10 of their paper). We derive the matching upper bound $M^{-3+\varepsilon}$ in this Gaussian block model, using the published random-matrix local laws stated below. The conditional law is strongly log-concave on an interval that carries almost all of its mass. The constant is controlled by the eigenvalue of a random matrix closest to zero, which we locate with a known local law. The finite curvature, scalar Dyson stability, resolvent comparison, and variance-assembly arguments have generic Lean formalizations; the random-matrix and named real analytic inputs are written and cited.
+\end{abstract}
+
+\section{Result}
+Let $A$ be the symmetric block tridiagonal Gaussian matrix of \cite{CS} with $N\times N$ blocks of size $M\times M$. So the blocks $A_{k,k}$, $A_{k,k+1}$ are independent, $A_{k,k+1}$ has independent $N(0,\frac1M)$ entries, and $A_{k,k}$ is a GOE matrix with off-diagonal variance $\frac1M$ and diagonal variance $\frac2M$. For $\lambda\in\R$ let
+\[D_1=A_{1,1}-\lambda,\qquad B_k=-A_{k,k+1},\qquad D_{k+1}=A_{k+1,k+1}-\lambda-B_k^*D_k^{-1}B_k,\]
+$S_k=\|D_k\|$ and $\bar D_k=D_k/S_k$, with the operator norm. $\|\cdot\|_F$ is the Frobenius norm.
+
+\begin{theorem}\label{main}
+There is an absolute $\varepsilon_0>0$ with the following property. For each $\varepsilon>0$ there is $M_\varepsilon$ such that for $|\lambda|\le\varepsilon_0$, $M\ge M_\varepsilon$, all $N$ and $1<k<N$,
+\[\E\,\V\bigl(\log S_k\mid D_{k-1},\bar D_k,D_{k+1},B_{k-1},B_k\bigr)\le M^{-3+\varepsilon}.\]
+\end{theorem}
+This is Conjecture 1.10 of \cite{CS}. The corresponding lower bound $M^{-3-\varepsilon}$ is \cite[(1.9)]{CS}. So, as Chen and Smart expected, their argument cannot give more than the exponent $\frac14$ near zero energy. (This result concerns the scalar fluctuation mechanism, not a new localization theorem; see \cite{Dr} for a different argument on the one-dimensional band problem.)
+
+The proof has two parts. Section 2 reduces the theorem to the following statement. Section 3 proves it.
+\begin{proposition}\label{spec}
+There is an absolute $\varepsilon_0>0$ such that for all $\delta,L>0$ there is $M_{\delta,L}$ with
+\[\PP\bigl(D_k\text{ has no eigenvalue in }[-M^{-1+\delta},M^{-1+\delta}]\bigr)\le M^{-L}\]
+for all $k\ge2$, $|\lambda|\le\varepsilon_0$ and $M\ge M_{\delta,L}$.
+\end{proposition}
+We use three facts from \cite[Lemma 2.1]{CS} (partly from \cite{APSSS}). For a deterministic symmetric $H$, a GOE matrix $G$ as above and $B$ with independent $N(0,\frac1M)$ entries:
+\begin{equation}\label{facts}
+\E\,\sN(G+H;I)\le CM|I|,\quad \PP(\|(G+H)^{-1}\|\ge t)\le CMt^{-1},\quad \PP(\|B^*HB\|_F\le c\|H\|_F)\le e^{-cM}.
+\end{equation}
+Here $\sN(\cdot\,;I)$ is the number of eigenvalues in the interval $I$. $C,c>0$ are absolute constants which may change.
+
+\section{Reduction}
+Fix $1<k<N$ and let $\cG$ be the $\sigma$-algebra in Theorem \ref{main}. Put
+\[U=\bar D_k,\quad P=\lambda+B_{k-1}^*D_{k-1}^{-1}B_{k-1},\quad Q=D_{k+1}+\lambda,\quad T=B_k^*\bar D_k^{-1}B_k .\]
+These are $\cG$-measurable, and $S_kU+P=A_{k,k}$, $Q+S_k^{-1}T=A_{k+1,k+1}$. By \cite[Lemma 3.2]{CS} the conditional density of $X=\log S_k$ given $\cG$ is proportional to $e^{-\Psi}$,
+\[\Psi(x)=\frac M4\|e^xU+P\|_F^2+\frac M4\|Q+e^{-x}T\|_F^2-\frac{M(M+1)}2x .\]
+Therefore, with $s=e^x$,
+\begin{equation}\label{second}
+\Psi''(x)=\frac M4\Bigl(4s^2\|U\|_F^2+2s\tr UP+4s^{-2}\|T\|_F^2+2s^{-1}\tr TQ\Bigr).
+\end{equation}
+
+\begin{lemma}\label{interval}
+Let $0<\delta<\frac18$. Let $I$ be the set of all $x$ such that for $s=e^x$
+\[2s\|U\|_F^2+\tr UP\ge0,\qquad 3s^{-1}\|T\|_F^2+2\tr TQ\ge0,\qquad s^{-1}\|T\|_F\ge M^{1-2\delta}.\]
+Then $I$ is a $\cG$-measurable interval, $\Psi''\ge\frac14M^{3-4\delta}$ on $I$, and $\PP(X\notin I)\le M^{-L}$ for each $L$ if $M\ge M_{\delta,L}$.
+\end{lemma}
+\begin{proof}
+The first condition is a lower bound for $s$, the other two are upper bounds. So $I$ is an interval. On $I$ the first two terms in \eqref{second} have a nonnegative sum, and the last two have a sum of at least $s^{-2}\|T\|_F^2\ge M^{2-4\delta}$.
+
+For the last claim let $s=S_k$, $A=A_{k,k}$, $A'=A_{k+1,k+1}$, $D=D_k=sU$ and $H=s^{-1}T=B_k^*D_k^{-1}B_k$. The matrix $A$ is independent of $P$, and $A'$ is independent of $H$. Given $P$, $\tr AP$ is a centred Gaussian with variance $\frac2M\|P\|_F^2$, and similarly for $\tr A'H$. So with probability $1-Ce^{-cM^{2\delta}}$
+\[|\tr AP|\le M^{-\frac12+\delta}\|P\|_F,\qquad|\tr A'H|\le M^{-\frac12+\delta}\|H\|_F,\qquad\|A\|_F\ge1 .\]
+By Proposition \ref{spec} (with $L+1$) and the last fact in \eqref{facts}, applied to $B_k$ and $D_k^{-1}$, which are independent, $\|H\|_F\ge c\|D_k^{-1}\|_F\ge M^{1-2\delta}$ with probability at least $1-2M^{-L-1}$. We show that $X\in I$ on the intersection of these events. The third condition holds. Since $P=A-D$, $\eta:=M^{-\frac12+\delta}$ satisfies
+\begin{align*}
+4\|D\|_F^2+2\tr DP&=2\|D\|_F^2+2\|A\|_F^2-2\tr AP\\
+&\ge2\|D\|_F^2+2\|A\|_F^2-2\eta(\|A\|_F+\|D\|_F)\ge\|A\|_F^2-2\eta^2>0,
+\end{align*}
+which is the first condition multiplied by $2s$. Since $Q=A'-H$,
+\[4\|H\|_F^2+2\tr HQ=2\|H\|_F^2+2\tr HA'\ge2\|H\|_F^2-2\eta\|H\|_F\ge\|H\|_F^2,\]
+which gives the second condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Let $K=\frac14M^{3-4\delta}$ and $p=\PP(X\notin I\mid\cG)$. Conditioned on $\cG$ and on $X\in I$, the law of $X$ has a density $e^{-\Psi}/Z$ on an interval with $\Psi''\ge K$. So its variance is at most $1/K$ \cite{BL}. Let $m$ be its mean. If $p\le\frac12$, then $m^2\le2\E[X^2|\cG]$ and
+\[\V(X|\cG)\le\E[(X-m)^2|\cG]\le\tfrac1K+2\E[X^21_{X\notin I}|\cG]+4p\,\E[X^2|\cG].\]
+If $p>\frac12$, then $\V(X|\cG)\le2p\,\E[X^2|\cG]$. By the Cauchy--Schwarz inequality,
+\[\E\,\V(X|\cG)\le\tfrac1K+8\,(\E X^4)^{1/2}\,\PP(X\notin I)^{1/2}.\]
+Finally $\E X^4\le C(\log M)^4$. Indeed, $S_k\ge|(D_k)_{11}|$, and $(D_k)_{11}$ is the sum of $(A_{k,k})_{11}$ and an independent variable, so $\PP(S_k\le t)\le CM^{1/2}t$. Also $S_k\le\|A_{k,k}\|+|\lambda|+\|B_{k-1}\|^2\|D_{k-1}^{-1}\|$, and the second fact in \eqref{facts} bounds the tail of $\|D_{k-1}^{-1}\|$. With $L=7$ and $\delta<\varepsilon/4$ the theorem follows.
+\end{proof}
+
+\section{Eigenvalues near zero}
+We prove Proposition \ref{spec}. The chain is $D_k=G-\lambda-B^*D_{k-1}^{-1}B$ with $G=A_{k,k}$, $B=B_{k-1}$ and $D_{k-1}$ independent, and $D_{k-1}$ is a GOE matrix plus an independent symmetric matrix.
+
+\begin{lemma}\label{weg}
+There is $C_1\ge1$ such that for each fixed $t_0\in(0,1]$, with probability at least $1-C_{t_0}e^{-c_{t_0}M^2}$, $\sN(D_{k-1};[-t,t])\le C_1tM$ for all $t\in[t_0,1]$.
+\end{lemma}
+\begin{proof}
+It is enough to consider $t=2^{-j}$. Condition on the independent part $H$. Let $f$ have Lipschitz constant $1/t$ and $1_{[-t,t]}\le f\le1_{[-2t,2t]}$. Then $\E\tr f(G+H)\le4CtM$ by \eqref{facts}. The map $G\mapsto\tr f(G+H)$ has Lipschitz constant $M^{1/2}/t$ for the Frobenius norm. By Gaussian concentration, $\PP(|\tr f-\E\tr f|\ge tM)\le2e^{-t^4M^2/4}$.
+\end{proof}
+
+\begin{lemma}\label{dens}
+There are $\varepsilon_0,c_1>0$, which depend only on $C_1$, such that the following holds. Let $\nu$ be a measure on $\R$ of mass at most $1$ with $\nu([-t,t])\le C_1t$ for $0<t\le1$. Let $|\lambda|,|\operatorname{Re}z|\le\varepsilon_0$, $0<\im z\le\varepsilon_0$, and let $m\in\C$, $\im m>0$, solve
+\begin{equation}\label{dyson}m=-\frac1{z+\lambda+m+s(m)},\qquad s(m)=\int\frac{d\nu(u)}{u-m}.\end{equation}
+Then $\im m\ge c_1$.
+\end{lemma}
+\begin{proof}
+Let $\mu=z+\lambda$, so $|\mu|\le3\varepsilon_0$, and $y=\im m$. Taking imaginary parts in \eqref{dyson}, $y=|m|^2(\im z+y+\im s(m))$. Since $\im s(m)/y=\int|u-m|^{-2}d\nu\ge|s(m)|^2$,
+\begin{equation}\label{two}|m|^2\Bigl(1+\int\frac{d\nu}{|u-m|^2}\Bigr)\le1,\qquad|m|^2(1+|s(m)|^2)\le1 .\end{equation}
+Let $y\le\frac12$, otherwise there is nothing to prove, and $m=a+iy$. By \eqref{dyson}, $ms(m)=-(1+m^2+m\mu)$. The real part of $1+m^2+m\mu$ is at least $1+a^2-y^2-|m||\mu|>0$. So \eqref{two} gives
+\[1+2(a^2-y^2-|m||\mu|)\le(1+a^2-y^2-|m||\mu|)^2\le1-a^2-y^2 .\]
+Hence $3a^2\le y^2+2|m||\mu|$, $|m|^2\le\frac43y^2+\frac23|m||\mu|$ and $|m|\le|\mu|+2y$.
+
+Now let $t=1/(16C_1)$. We claim $|m|\ge t/8$. Suppose $|m|<t/8$. Then $|s(m)|\ge(1-|m|^2-|m||\mu|)/|m|\ge\frac1{2|m|}$. By the Cauchy--Schwarz inequality and \eqref{two}, the part of $s(m)$ with $|u|\le t$ is at most $(C_1t)^{1/2}|m|^{-1}=\frac1{4|m|}$ in absolute value. The part with $|u|>t$ is at most $2/t$. So $\frac1{4|m|}\le\frac2t$, a contradiction. It follows that $2y\ge t/8-3\varepsilon_0\ge t/16$ if $\varepsilon_0\le t/48$.
+\end{proof}
+
+\begin{lemma}\label{count}
+There is $c_2>0$, and for each $r\in(0,\varepsilon_0)$ there are $t_0$, $M_0$ and $c_r>0$ such that the following holds. Let $M\ge M_0$, $|\lambda|\le\varepsilon_0$, and let $D$ be a deterministic invertible symmetric matrix with $\sN(D;[-t,t])\le C_1tM$ for $t\in[t_0,1]$. Let $D'=G-\lambda-B^*D^{-1}B$. Then $\PP(\sN(D';[-r,r])<c_2rM)\le2e^{-c_rM}$.
+\end{lemma}
+\begin{proof}
+We first show $\E\,\sN(D';[-r,r])\ge2c_2rM$ with $c_2=c_1/(2\pi)$. If this fails for each choice of $t_0,M_0$, then there are $M\to\infty$, $t_0\to0$ and matrices $D$, $\lambda$ for which it fails. The eigenvalue distributions of $-D^{-1}$ are tight by assumption. Pass to a subsequence along which they converge weakly to a probability measure $h$, and $\lambda$ converges. By the theorem of Silverstein and Bai \cite{SB}, applied to $(G-\lambda)+B^*(-D^{-1})B$, the eigenvalue distribution of $D'$ converges almost surely, vaguely, to a measure whose Stieltjes transform satisfies
+\[m=m_{sc}\Bigl(z+\lambda-\int\frac{\tau\,dh(\tau)}{1+\tau m}\Bigr),\qquad m_{sc}(w)=-\frac1{w+m_{sc}(w)} .\]
+Let $\nu$ be the image of $h|_{\{\tau\ne0\}}$ under $u=-1/\tau$. Then $-\tau/(1+\tau m)=1/(u-m)$, so \eqref{dyson} holds, and $\nu([-t,t])\le C_1t$. By Lemma \ref{dens} and Stieltjes inversion the limit measure of $(-r,r)$ is at least $2rc_1/\pi$. This is a contradiction.
+
+For the concentration we may assume that $D$ is diagonal. If one row of $B$ or the entries $G_{ij}$, $j\ge i$, for one $i$ are changed, then $D'$ changes by a matrix of rank at most $2$, so $\sN(D';[-r,r])$ changes by at most $4$. These $2M$ groups of variables are independent. The bounded difference inequality gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{spec}]
+By Lemma \ref{weg} it is enough to prove the bound for $D'$ as in Lemma \ref{count}, for one fixed small $r$, which we choose below. All constants are uniform in $D$ and $\lambda$. We work on the event $\|G\|,\|B\|\le3$, whose complement has probability at most $e^{-cM}$.
+
+\emph{Step 1: removing large eigenvalues.} Let $H=-\lambda-B^*D^{-1}B$ and $\kappa=1/(4C_1)$. All but $M/4$ eigenvalues of $D^{-1}$ are at most $1/\kappa$ in absolute value. So all but at most $M/4$ eigenvalues of $H$ are in $[-K,K]$, $K=9/\kappa+1\geq 10$. We use an orthonormal eigenbasis of $H$, chosen as a function of $B$. In this basis $G$ is still a GOE matrix independent of $B$. Let $J$ be the set of indices with eigenvalues in $[-K,K]$ and $J'$ the rest, $M'=|J|\ge\frac34M$. Write $H=h_J\oplus h_{J'}$ and
+\[\cS=a+G_{JJ},\qquad a=h_J-G_{JJ'}(h_{J'}+G_{J'J'})^{-1}G_{J'J}.\]
+Here $|h_{J'}+G_{J'J'}|\ge7$, so $a$ is well defined and $\|a\|\le K+2$. The matrix $a$ is independent of $G_{JJ}$. By the Schur complement formula $\cS^{-1}$ is a block of $D'^{-1}$. So the eigenvalue of $D'$ closest to $0$ is at least as close to $0$ as the one of $\cS$. It remains to consider $\cS$.
+
+For $|x|\le1$ the number of eigenvalues of $D'$ below $x$ is the number of negative eigenvalues of $h_{J'}+G_{J'J'}-x$, which does not depend on $x$, plus the number of negative eigenvalues of
+\[h_J+G_{JJ}-x-G_{JJ'}(h_{J'}+G_{J'J'}-x)^{-1}G_{J'J}.\]
+The last matrix differs from $\cS-x$ by at most $|x|$ in norm: by the resolvent identity the difference has norm at most $\|G_{JJ'}\|^2|x|/(7\cdot6)\le9|x|/42$. Hence $\sN(D';[-r,r])\le\sN(\cS;[-3r,3r])$, and by Lemma \ref{count} the right side is at least $c_2rM$ outside an event of probability $Ce^{-c_rM}$.
+
+\emph{Step 2: density at zero.} Let $\rho_a$ be the density of the free convolution of the eigenvalue distribution of $a$ and the semicircle law of variance $\sigma^2=M'/M\in[\frac34,1]$. By the standard deformed-Wigner global law and compactness (equivalently the special case with bounded diagonal external source of the semicircle addition law \cite{Pastur}), $\E[\sN(\cS;[-3r,3r])\mid a]\le M'\int_{-4r}^{4r}\rho_a+o(M)$, uniformly for $\|a\|\le K+2$. The conditional bounded-difference inequality for independent row groups of $G_{JJ}$ makes the conditional count differ from its conditional mean by less than $c_2rM/4$ outside an event of probability $Ce^{-c_rM}$. Combining with Step 1, choosing $M$ sufficiently large at fixed $r$, and decreasing constants gives
+\[\int_{-4r}^{4r}\rho_a(x)\,dx\ge\tfrac12c_2r\qquad\text{outside an event of probability }Ce^{-c_rM}.\]
+So $\rho_a\ge c_2/16$ somewhere in $[-4r,4r]$. By Biane's theorem \cite{Bi} the derivative of $\rho_a^3$ is bounded by a constant that depends only on $\sigma$. So $\rho_a$ is H\"older continuous with exponent $\frac13$ and a uniform constant. The constant $c_2$ in Lemma \ref{count} is independent of $r$. Thus $r$ can first be fixed sufficiently small that the uniform Hölder modulus gives $\rho_a(0)\ge c_2/32$, and only then is $M$ taken sufficiently large.
+
+\emph{Step 3: local law.} Condition on $a$ with $\|a\|\le K+2$ and $\rho_a(0)\ge c_2/32$, and put $n=M'$. In an eigenbasis of $a$ the matrix $G_{JJ}$ is still $\sqrt{n/M}$ times a GOE matrix. The local law in the bulk of Erd\H os, Kr\"uger and Schr\"oder \cite[Theorem 2.2]{EKS} applies to $\cS=a+G_{JJ}$. Its assumptions hold with uniform constants: the expectation is bounded by $K+2$, the independent upper-triangular Gaussian entries have all required normalized moments; use their weaker assumptions (C), (D), verified for independent entries modulo transposition as in Example 2.11 with a single block (all cumulants above order two vanish), and the covariance operator $\mathcal S[R]=M^{-1}(\operatorname{tr}R)I+M^{-1}R^T$ satisfies $\sigma^2\langle R\rangle I\le\mathcal S[R]\le 2\sigma^2\langle R\rangle I$ for positive semidefinite $R$. Here $\langle R\rangle=n^{-1}\operatorname{tr}R$. It compares $(\cS-z)^{-1}$ with the solution $\operatorname{diag}(D_i(z))$ of the matrix Dyson equation, which by Lemma \ref{transpose} below has $c_3\le\im m(z)\le C_3$ near $z=0$, $m=\frac1n\sum D_i$. In particular the density is positive near $0$, and the theorem gives, for $\eta\in\{M^{-1+\delta/2},M^{-1+\delta}\}$,
+\[\Bigl|\frac1{M'}\im\tr(\cS-i\eta)^{-1}-\im m(i\eta)\Bigr|\le M^{-\delta/4}\]
+with probability at least $1-M^{-L-1}$ for large $M$. The number $\im m(i\eta)$ is between two positive constants. Suppose that $\cS$ has no eigenvalue in $[-b,b]$, $b=M^{-1+\delta}$, and let $\eta=M^{-1+\delta/2}$. For $|x|\ge b$ we have $\frac\eta{x^2+\eta^2}\le\frac{2\eta}b\cdot\frac b{x^2+b^2}$. Therefore
+\[c\le\frac1{M'}\im\tr(\cS-i\eta)^{-1}\le\frac{2\eta}b\cdot\frac1{M'}\im\tr(\cS-ib)^{-1}\le CM^{-\delta/2},\]
+which is false for large $M$.
+\end{proof}
+
+The covariance of $G_{JJ}$ is $\E[G_{JJ}RG_{JJ}]=\bigl(\frac1M\tr R\bigr)I+\frac1MR^{T}$. The second term, which is absent from the equation of the free convolution, is harmless:
+
+\begin{lemma}\label{transpose}
+For $c,A>0$ there are $c_3,C_3,b_0,M_0>0$ such that the following holds for $M\ge M_0$, $n\in[\frac34M,M]$, $\sigma^2=n/M$. Let $a=\operatorname{diag}(a_1,\dots,a_n)$ be real, $|a_i|\le A$, $\rho_a(0)\ge c$. For $\im z>0$ let $D_i(z)$ be the solution with positive imaginary parts of
+\[D_i=\Bigl(a_i-z-\sigma^2m-\frac{D_i}M\Bigr)^{-1},\qquad m=\frac1n\sum_iD_i .\]
+Then $c_3\le\im m(z)\le C_3$ for $|z|\le b_0$, $\im z>0$.
+\end{lemma}
+\begin{proof}
+Write $\langle\cdot\rangle$ for the average over $i$. Let $m_0$ be the boundary value at $0$ of the Stieltjes transform of $\rho_a$, which exists because $\rho_a$ is H\"older continuous \cite{Bi}; its imaginary part is $\pi\rho_a(0)$. Then $m_0=\langle d\rangle$, $d_i=(a_i-\sigma^2m_0)^{-1}$, $y=\im m_0\ge\pi c$. Taking imaginary parts, $\im d_i=\sigma^2y|d_i|^2$, so $\sigma^2\langle|d|^2\rangle=1$. Hence $|m_0|\le1/\sigma$, $(A+\sigma)^{-1}\le|d_i|\le(\sigma^2y)^{-1}$ and
+\[\re\bigl(1-\sigma^2\langle d^2\rangle\bigr)=2\sigma^2\langle(\im d)^2\rangle\ge2\sigma^2y^2 .\]
+For complex $(z,s,m)$ close to $(0,0,m_0)$ the equation $D_i=(a_i-z-\sigma^2m-sD_i)^{-1}$ has a unique solution near $d_i$, which is analytic in $(z,s,m)$ with derivatives bounded in terms of $c,A$ only. The function $m-\langle D(z,s,m)\rangle$ vanishes at $(0,0,m_0)$, and its derivative in $m$ there is $1-\sigma^2\langle d^2\rangle$, which is bounded below. Uniformity can be seen by solving each scalar equation by contraction on a fixed-radius disk around $d_i$: the denominator is bounded away from zero uniformly and the derivative with respect to $D_i$ is $O(|s|)$. The resulting analytic functions have uniformly bounded derivatives on a smaller disk by Cauchy estimates. Writing $F(m)=m-\langle D(z,s,m)\rangle$, the map $m\mapsto m-F(m)/F_0'(m_0)$ is a contraction on a sufficiently small fixed disk, since $|F_0'(m_0)|$ is bounded below and $|z|+|s|$ can be taken small. Consequently there is a solution $m(z,s)=m_0+O(|z|+|s|)$, and $D_i=d_i+O(|z|+|s|)$. Since $\im d_i=\sigma^2y|d_i|^2$ is bounded below, $\im D_i>0$ for small $|z|,|s|$. For $s=1/M$ and $\im z>0$ this is the solution in the lemma, because the solution of the Dyson equation with positive imaginary part is unique \cite[(2.1)]{EKS}.
+\end{proof}
+
+\section{Formal verification and scope}
+The accompanying fresh Lean 4.33.0 source uses \texttt{Std} and local imports. \texttt{BandCurvature.lean} proves the two actual scalar Frobenius-curvature comparison inequalities and the finite lower bound on the displayed second derivative. \texttt{BandDyson.lean} proves the signed real-part inequality in the Dyson argument, the implication $|m|\le |\mu|+2\operatorname{Im}m$, the mass-gap algebra, the resulting positive imaginary-part bound, and the scalar stability inequality for the transpose-term perturbation. \texttt{BandResolvent.lean} defines the finite resolvent kernel sum on a literal list of spectral points and checks the exact comparison under the assumed spectral gap. \texttt{BandVariance.lean} defines literal finite weighted masses, means, second moments and centered variances, proves the identities and nonnegativity, and verifies the two cases of the truncated variance argument, with the good-region conditional variance bound as an explicit input. These are actual finite ordered-field endpoints, not an end-to-end formalization of the random band matrix conjecture.
+
+The named real and complex numbers, conditional Gaussian densities from Chen--Smart, inverse-norm and conjugation estimates, Brascamp--Lieb variance inequality, Silverstein--Bai limit, deformed-Wigner global law, Biane regularity, matrix Dyson solution and Erd\H os--Kr\"uger--Schr\"oder local law, and continuous probability/expectation assemblies are written mathematical arguments and cited external theorems. The theorem is a written researched resolution candidate for Conjecture 1.10 in its stated Gaussian block model, not a fully kernel-checked analytic theorem or an externally refereed priority claim.
+\begin{thebibliography}{99}
+\bibitem{APSSS} M. Aizenman, R. Peled, J. Schenker, M. Shamis, S. Sodin, \emph{Matrix regularizing effects of Gaussian perturbations}, Commun. Contemp. Math. 19 (2017), 1750028.
+\bibitem{Bi} P. Biane, \emph{On the free convolution with a semi-circular distribution}, Indiana Univ. Math. J. 46 (1997), 705--718.
+\bibitem{BL} H.~J. Brascamp, E.~H. Lieb, \emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems}, J. Funct. Anal. 22 (1976), 366--389.
+\bibitem{CS} N. Chen, C.~K. Smart, \emph{Random band matrix localization by scalar fluctuations}, arXiv:2206.06439, \url{https://arxiv.org/abs/2206.06439}.
+\bibitem{Dr} R. Drogin, \emph{Localization of one-dimensional random band matrices}, arXiv:2508.05802.
+\bibitem{EKS} L. Erd\H os, T. Kr\"uger, D. Schr\"oder, \emph{Random matrices with slow correlation decay}, Forum Math. Sigma 7 (2019), e8, \url{https://arxiv.org/abs/1705.10661}.
+\bibitem{Pastur} L. A. Pastur, \emph{On the spectrum of random matrices}, Theor. Math. Phys. 10 (1972), 67--74.
+\bibitem{SB} J.~W. Silverstein, Z.~D. Bai, \emph{On the empirical distribution of eigenvalues of a class of large dimensional random matrices}, J. Multivariate Anal. 54 (1995), 175--192.
+\end{thebibliography}
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}

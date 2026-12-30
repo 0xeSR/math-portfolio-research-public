@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Expected winding of two dimer walkers on a finite torus},
+pdfsubject={Kenyon research questions, no. 13}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Expected winding of two\\dimer walkers on a finite torus}\\[0.4em]
+\large Kenyon research questions, no. 13}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For any translation-invariant convention for angular increments on the torus, a finite matrix sum computes the expected winding at each time. For reversible increments the mean approaches a finite limit. Assigning a bias to direct exchanges adds an explicit linear drift for opposite colors.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Mutual winding of two walkers~\cite{QuestionSource}.
+
+Discrete walkers can exchange positions in one step. A signed winding cannot be assigned to that collision without a convention, and a torus has no distinguished choice of lift. We retain the finite torus, give a formula for an arbitrary periodic convention and also describe the walk in the universal cover. The fixed-size time limit differs from the limit obtained by first passing to the infinite lattice.
+
+\section{A finite torus formula}
+Let $n\ge4$ be even. At each step draw an independent uniform perfect matching on $V=(\mathbb Z/n)^2$, and simultaneously move the labels to their partners. Start two labels at distinct sites with difference $d$. For $r,s\in\{\pm e_1,\pm e_2\}$ let $w_d(r,s)$ be the fraction of matchings that send $0$ to $r$ and $d$ to $d+s$. It is zero for conflicting prescriptions. Otherwise delete the endpoints of the prescribed edges, counting a repeated edge once. Then $w_d(r,s)$ is the matching count of the remaining graph divided by the original matching count. Both counts are finite permanents.
+
+Assign a signed angular increment $g(d,r,s)$ in radians. For example translate the straight relative segment to a lift starting at the shortest representative of $d$ and measure the change of argument along it. On a tie choose uniformly among shortest representatives. At a passage through zero choose the two half turns with equal probabilities. In this example use the conditional mean for $g$. Another convention using a periodic angular field is described below. The formula accommodates either one.
+
+Set
+\[
+ P_{de}=\sum_{r,s:\,e=d+s-r\bmod n}w_d(r,s),
+ \qquad A_d=\sum_{r,s}w_d(r,s)g(d,r,s).
+\]
+Use the nonzero differences with the initial parity. This excludes collisions at integer times. Translation invariance makes the difference process a Markov chain with exactly this transition matrix. By conditioning on the first step its expected total is
+\[
+ F_0=0,\qquad F_{t+1}=A+PF_t,\qquad
+             F_t(d)=\left(\sum_{k=0}^{t-1}P^k A\right)_d .
+\]
+This is an exact function of $t$ for every initial pair. For winding in turns, divide by $2\pi$.
+
+\section{Long time at fixed size}
+The matrix $P$ is symmetric. Indeed, the involution on ordered distinct pairs associated to a matching preserves counting measure and is its own inverse. Projection onto the difference classes, each of cardinality $n^2$, preserves symmetry.
+
+For completeness $P^2$ is irreducible on the specified parity class. Two matching steps can realize the product of the black and white diagonal transpositions of any elementary face. Tile that face in the two possible ways and use the same extension elsewhere, for instance a full parallel tiling with the appropriate offset. Two faces meeting only in a white vertex give by their commutator a three-cycle of consecutive white vertices on a diagonal, fixing black vertices. The corresponding assertion holds for the other color. The straight triples generate the alternating group on each diagonal of a color class. One sees this by adding the vertices of a line in order and conjugating the last triple by the preceding alternating group. The two triples sharing only a center generate the alternating group on their five vertices. More generally alternating groups on two sets of size at least three that meet generate the alternating group on their union. For a single shared vertex, conjugate a triple of the second group through the first to obtain triples meeting both sets, then take products with their inverses to obtain all triples with two old vertices and one new vertex. With two shared vertices such a triple is immediate. The diagonal grid is connected, so the two color classes have independent alternating actions. These are transitive on ordered distinct pairs of any prescribed colors. Translation allows the first site to be chosen in the same color before and after the move. There is also a holding probability for $P^2$, obtained by repeating a matching. This proves the claim.
+
+Let $\bar A$ be the arithmetic mean of $A$ on this class. There is a unique mean-zero $h$ solving $(I-P)h=A-\bar A$. On the mean-zero subspace let $\rho$ be the largest absolute eigenvalue. The preceding paragraph gives $\rho<1$. Telescoping gives
+\[
+ F_t(d)=t\bar A+h(d)-(P^th)(d),\qquad
+ |(P^th)(d)|\le \rho^t\|h\|_2 .
+\]
+Any convention which negates the mean increment upon reversing a move has $\bar A=0$ by the same involution argument. Reflection of a shortest-lift convention also gives zero average, by pairing each move with its image under the reflection. For starts fixed by such a reflection the mean is zero at every time.
+
+\section{Two geometric conventions}
+One intrinsic periodic choice sums the changes of the argument of the displacement from all period translates of the origin in a fixed finite neighborhood of the segment, chosen by a distance cutoff from the segment. Work in the plane with a lift of the segment. Translate the center lattice by the same period whenever the lift changes. This prescription is independent of the lift and negates on reversal with fair choices at a collision. Use a cutoff at least one. Direct swaps occur precisely at a unit separation with the matching edge along it, with probability $1/4$ at each of the four such separations. If the positive half turn is used with probability $p$ instead, the increment mean increases by $(2p-1)\pi$ on a swap. In the odd class there are $n^2/2$ possible differences, so the drift becomes
+\[
+                          \bar A=2\pi(2p-1)/n^2 .
+\]
+For same-color labels no swap is possible.
+
+For continuously lifted paths fix the initial displacement $z$ in $\mathbb Z^2$. The analogous recursion is on the covering space. Use $w_{z\bmod n}(r,s)$, the segment from $z$ to $z+s-r$, and the actual planar angle about zero of that segment, with the stated half-turn rule. For a horizon $t$ this still requires only a finite calculation within distance $2t$ of $z$. In this convention winding around an individual lift is distinct from any periodic definition. The finite torus drift estimate applies to the periodic definitions.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TorusAngle.finite\_formula}, \texttt{TorusAngle.potential}, \texttt{TorusAngle.stationary\_cancellation} and \texttt{TorusAngle.swap\_drift} check the finite recursion, its potential representation, cancellation, and the numerical drift factor. The construction of the transition probabilities is given above.\par}
+
+The accompanying \texttt{Kenyon013.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2401.01876v1\#page=5}{Some combinatorial problems arising in the dimer model, Problem 3, closing question on winding}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

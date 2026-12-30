@@ -1,0 +1,12 @@
+# R202 actual full-support weighted ambient ladder and finite tree fit
+
+Fresh Std-only Lean 4.33 reconstruction on top of copied immutable audited GilbertQ7Graph.lean and GilbertQ7Fit.lean (their original declarations are not counted as fresh). Nine new modules, 144 fresh named declarations (97 theorems), strict warning-as-error compilation and independent leanchecker PASS, including both copied dependencies freshly replayed. No sorry/admit/custom axioms.
+
+Principal new theorem R202Weights.weighted_parent_tree_actual_sums proves the manuscript's previously written-only full-support nonuniform weighted corollary on the actual finite ambient ladder, not only a generic mixture. It includes:
+- Actual ambient walks of length at most 2N+5, finite least-walk distance, ambient shortest-path triangles, universal triangle slimness bound and exact marked restriction.
+- Actual bijective sample labels, one for each ambient vertex, marked/unmarked partition, explicit positive sample weights summing to 1, literal nested iid pair/triple weighted sums.
+- Exact epsilon 1/[3 n²(n+3)] and scaled diameter budget n²(n+3), mean slimness at most 13 and mean error at least (1−epsilon)²n.
+- Actual rooted weighted parent/depth tree model: root-path construction, no duplicate vertices, ancestor prefix, laminar descendant cuts, exact finite Boolean quartet compatibility and four-point inequality, hence no four-point assumption in the principal parent-tree fit theorem.
+- R202FullSupport.full_support_weighted_obstruction also independently proves the result for every ambient four-point fitting function.
+
+Scope: generic ordered field rather than named Mathlib Real; finite parent-tree/root-path symmetric-difference distance model. R202ClimbMetric and R202TreeGraphMetric additionally establish exact parent-edge climb recurrence, metric uniqueness, actual shortest walk existence and all-walk lower bound, and a principal full-support theorem for any rooted parent-edge graph shortest-path fit. Thus the shortest metric identification is now formalized in this model. The standard conversion of an arbitrary ordinary connected acyclic weighted graph into parent/depth data remains written mathematics, not a direct named Mathlib graph replay. The weighted sampling is nonuniform, full support; no claim of uniform ambient sampling. The original marked-point theorem and novelty scope are unchanged. Source: Yale_Professor_Master_Staging/Manuscripts_and_Verification/R202/R202_Bounded_Mean_Slimness_Tree_Fitting_v2.tex, written full-support sampling corollary. AI-assisted.

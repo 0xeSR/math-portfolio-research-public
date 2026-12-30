@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A boundary entropy bound and the classification of uniform domino Gibbs laws},
+pdfsubject={Kenyon research questions, no. 33}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A boundary entropy bound and the\\classification of uniform domino Gibbs laws}\\[0.4em]
+\large Kenyon research questions, no. 33}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Sheffield's uniqueness theorem at fixed interior slope and a direct path encoding on the boundary characterize all positive-entropy ergodic, conditionally uniform domino laws invariant under color-preserving translations.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kenyon, Okounkov and Sheffield~\cite{KOS}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Classification of positive-entropy ergodic uniform Gibbs measures~\cite{QuestionSource}.
+
+Use the full color-preserving translation lattice for ergodicity and for the periodic Gibbs theorem. Conditional uniformity is the unit-weight Gibbs property. At a boundary slope at most two adjacent directions are available almost surely. The path encoding shows that their remaining freedom has zero entropy per site. At an interior slope, uniqueness identifies the measure of \cite{CKP}.
+
+\section{The Gibbs input}
+We consider the square-grid questions in \cite{CKP}. Use the translations preserving both colors. A slope is the mean height increment, in an affine convention with center zero. A Gibbs law at unit weights is uniform on all legal fillings of a finite region conditional on its exterior. A weighted Gibbs law uses probabilities proportional to the products of the interior weights. A cylinder event tests finitely many edge occupations.
+
+The periodic dimer theorem \cite[Theorem 2.1]{KOS} gives convergence of the torus law and uniqueness of the ergodic Gibbs measure at an interior slope for the sectors and approximations specified there. The convex variational principle identifies the surface tension with the negative of the maximal entropy at unit weights. Strict convexity in the interior separates distinct minimizing slopes. We distinguish a prescribed slope from a magnetic tilt. In the conditional argument below, convergence of the chosen sequence to an ergodic law is an explicit input.
+\section{An entropy estimate up to the boundary}
+
+For any color-translation-invariant domino measure, choose two perpendicular favorite directions out of black vertices. Let $p,q$ be the probabilities of the two remaining directions, and $\delta=p+q$. With entropy per black vertex and natural logs,
+\[
+h\le -(1-\delta)\log(1-\delta)-p\log p-q\log q
+\le H_2(\delta)+\delta\log2 ,
+\]
+where $H_2(t)=-t\log t-(1-t)\log(1-t)$, with zero terms interpreted by continuity. This gives a quantitative boundary obstruction in the \href{https://arxiv.org/pdf/math/0008220\#page=48}{classification problem} even without the Gibbs assumption.
+
+\textbf{Proof.} In a box record at each black vertex either its minority direction or the single symbol for a favorite edge. Also record the matching edges crossing the boundary, at cost proportional to perimeter. Delete all known matched pairs. The graph of the two favorite directions, say north and east, is a union of doubly infinite staircase paths. The remaining finite subgraph has path components, each admitting at most one perfect matching. Equivalently, consecutive edge occupancy bits are forced by the occupancy sum at each vertex and the starting bit. Thus the code determines the box. Subadditivity bounds its entropy by the sum of the one-symbol entropies plus the boundary cost. Divide by the number of black vertices and take a box limit. The last inequality is maximized at $p=q$ for fixed $\delta$.
+
+For the square slope diamond in the usual convention, its four sides correspond to choices of the two favorite directions with $\delta=0$. This proves zero area entropy on the boundary and bounds the loss of entropy as a slope approaches it. The interior classification uses \href{https://arxiv.org/pdf/math-ph/0311005\#page=6}{slope uniqueness}.
+
+Lean checks the path decoding recurrence and the two-term entropy bound, including vanishing probabilities. The geometric coding and entropy limit are in prose.
+
+
+For an interior slope the ergodic unit-weight Gibbs measure has positive entropy. One way to see positivity is to start at slope zero, where independent choices of the two tilings on disjoint two-by-two boxes, with randomized offset, give a positive entropy lower bound. Each interior slope is a convex combination of zero with a boundary slope, with strictly positive coefficient on zero. The extremal boundary directions have deterministic matchings and their convex combinations realize the sides. Affinity of the entropy rate and the fixed-slope variational principle give the assertion. Thus the boundary estimate and interior uniqueness classify the positive-entropy ergodic uniform Gibbs laws.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{BoundaryEntropy.decode} and \texttt{BoundaryEntropy.marks} check the path recurrence and entropy inequality. The spatial coding, variational principle and external uniqueness theorem supply the remaining steps.\par}
+
+The accompanying \texttt{Kenyon033.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CKP} Henry Cohn, Richard Kenyon, James Propp, \href{https://arxiv.org/pdf/math/0008220}{\emph{A variational principle for domino tilings}}.
+\bibitem{KOS} R. Kenyon, A. Okounkov and S. Sheffield, \emph{Dimers and amoebae}, \href{https://arxiv.org/abs/math-ph/0311005}{arXiv:math-ph/0311005}.
+\bibitem{QuestionSource} Henry Cohn, Richard Kenyon, James Propp, \href{https://arxiv.org/pdf/math/0008220v3\#page=48}{A variational principle for domino tilings, \S{}13, Conjecture 13.4}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

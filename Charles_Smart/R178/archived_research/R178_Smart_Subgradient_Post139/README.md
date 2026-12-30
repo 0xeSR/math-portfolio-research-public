@@ -1,0 +1,9 @@
+# R178 / Charles Smart — subgradient extraction and continuity
+Private verification checkpoint, 27 December 2026. 13 named strict Lean 4.33 compiler and separate leanchecker passes (several scalar/sum support lemmas, not 13 independent results).
+
+* Actual finite-dimensional epigraph support: a nonzero supporting normal (q,r) with all points of the epigraph on one side must have r>0. Nonnegativity follows by testing the same base point and larger height; r=0 contradicts nonzero normal by testing p−q and the positive-definite coordinate dot product. Dividing by r yields the actual subgradient −q/r. Hence general subgradient existence now follows from the standard finite-dimensional supporting-hyperplane theorem, rather than being taken wholesale as an interface.
+* Actual subgradients are convex and order-closed under pointwise directional-dot limit approximation. Coordinate boundedness from the preceding package remains applicable.
+* Finite nonnegative convex H is locally Lipschitz on every finite coordinate box: with coordinate difference bound 0<d≤1, extend the segment by factor 1/d into the one-unit-enlarged box whose H upper bound is established by the previous recursive convex interpolation. This proves |H(p)−H(q)|≤M d with no prior H continuity assumption.
+* For actual support maxima C_0 and C_k of K_0⊂K_k, if each p in K_k has a q in K_0 with coordinate differences bounded by δ, then 0≤C_k(z)−C_0(z)≤n δ M for |z_i|≤M. Uniform proximity follows from real compactness and nesting, not proved here.
+
+Remaining core interfaces: actual real topological supporting-hyperplane theorem (separation of the closed epigraph), real compactness and uniform nested-set proximity, Euclidean norm and derivative/jet calculus, Morfe comparison as external prior, ACJS comparison-to-minimizer and gradient coincidence a.e. No end-to-end PDE theorem; no historical-priority assertion or publication. AI assisted research and verification.

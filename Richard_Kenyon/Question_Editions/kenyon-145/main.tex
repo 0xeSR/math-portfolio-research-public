@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The Number of Independent Subsequence Densities},
+pdfsubject={Kenyon research questions, no. 145}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{The Number of Independent\\Subsequence Densities}\\[0.4em]
+\large Kenyon research questions, no. 145}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The increment in algebraically independent binary subsequence densities is the binary Lyndon count in every degree at least two. It equals nine at length six, contradicting the proposed value ten. We give the count for arbitrary alphabet size and an exact determinant of finite evaluations.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Count new independent pattern densities at each length~\cite{QuestionSource}.
+
+The shuffle algebra applies to continuous profiles directly. For finite counts, overlaps contribute shorter terms, leaving the shuffle product in top weight. Replacing one letter generator by total length accounts for the one removed degree of freedom.
+
+\section{Counts at every length}
+
+For $r$ letters, the new counts in lengths $1,2,\ldots$ are
+\[
+r-1,\qquad L_r(j)=\frac1j\sum_{d\mid j}\mu(d)r^{j/d}\quad(j\ge2).
+\]
+In particular the binary counts start $1,1,2,3,6,9,18,30$. Length six gives nine instead of the proposed ten.
+
+Use the classical \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6422EA3BF2893083FA11949D56B81518/S0008414X00002297a.pdf/div-class-title-lyndon-words-free-algebras-and-shuffles-div.pdf}{Lyndon shuffle theorem}. Over characteristic zero the shuffle algebra is polynomial on Lyndon words, with generator weight equal to word length. The count of primitive words by Möbius inversion, divided by their orbit length, gives $L_r(j)$.
+
+For clarity, the realization by profiles introduces no hidden polynomial constraints. First allow any terminal time $T>0$ and omit the factorial. Multiplication of integrals is shuffle by ordering the two lists of variables. Evaluation on all pure piecewise constant letter paths is injective on the vector space of words. Separate lengths by scaling time, and for a particular word $w$ of length $j$ take successive intervals labeled by its letters with lengths $t_1,\ldots,t_j$. The coefficient of $t_1\cdots t_j$ is one for $w$ and zero for every other word of length $j$, even with adjacent equal letters. A polynomial zero for positive lengths has all coefficients zero. Thus the Lyndon coordinates really are independent. Replace one length-one generator by their sum $T$. At $T=1$ a relation among the remaining generators would lift by weighted homogenization using $T$ to a nonzero relation at arbitrary times, impossible. The shuffle theorem respects weights, so the claim applies at each truncation.
+
+For literal finite subsequence counts with length $n$ as a parameter, products count all interleavings plus shorter terms where equal letters share positions. The associated graded product is shuffle. A polynomial relation among Lyndon counts would give a nonzero top-weight shuffle relation, since the counting functions of distinct words are linearly independent (evaluate successively on strings of increasing length). Conversely, subtract the top-weight shuffle expression and induct on length to generate all counts. Replacing one letter count by $n$ gives the same answer over the field of rational functions in $n$. At one fixed finite $n$ the value set is finite and literal algebraic independence cannot be intended.
+
+
+\section{The finite word algebra}
+
+In \href{https://arxiv.org/pdf/2601.04078\#page=6}{Kenyon, \S{}3} take the subsequence counts as functions on finite strings, treating length as a known parameter. There is one new generator at length one. At each $k\ge2$ the number is
+\[
+L(k)=\frac1k\sum_{d\mid k}\mu(d)2^{k/d}.
+\]
+The sequence starts $1,1,2,3,6,9,18,30$. Words145.lean gives a separate finite refutation at length six and the overlapping product law. At one fixed finite length of the input string the range is finite, so independence is understood via identities across lengths with the parameter included, as in the paper's variable block sizes.
+
+Dual145 extracts coefficients by successive initial-letter differences. Subtracting $F(X)$ from $F(aX)$ removes an initial $a$ from the counted word and kills all other cases. After all requested differences, evaluate at the empty string. Shuf145 proves that the longest words from each product are exactly the ordinary shuffles. Use the \href{https://reutenauer.math.uqam.ca/wp-content/uploads/2024/04/LyndonWordsFreeAlgebras-Shuffles1989.pdf}{classical Lyndon factorization and triangular shuffle theorem, \S{}\S{}2--4}. For each multiset of Lyndon factors the greatest shuffle is their decreasing concatenation, and these words index the multisets bijectively. The code ranks short words first and uses lexicographic order at each length by placing the first bit at the high end.
+
+Radford145 takes precisely this shuffle input. In a nonzero polynomial relation the greatest leading word of a monomial in its support cannot cancel, by the coefficient functional. Conversely subtract earlier words and divide by the positive multiplicity of the leading word. Basis145 proves generation at every truncation and the invertible change of generators replacing the zero count by length. Rank145 proves the exact transcendence degree and maximality. In Witt145 the elementary necklace input is that each nonempty binary word of length $n$ has a unique primitive root of length $d\mid n$, with a unique least rotation and one of $d$ starting offsets. Thus $2^n=\sum_{d\mid n}dL(d)$. Lean counts these choices, applies Möbius inversion and checks the increment after removing length. The shuffle and primitive-root classifications are external. The preceding section gave the corresponding profile argument.
+
+
+\section{A finite determinant}
+
+Fix a degree bound $D$. Use every word through length $D$ as a test string, including the empty string. As columns take the monomials in Lyndon subsequence counts of weighted degree at most $D$, retaining the length-one generators. If $m_l(w)$ counts copies of the Lyndon factor $l$ in the decreasing factorization of $w$, the absolute evaluation determinant is
+\[
+\prod_{|w|\le D}\prod_l m_l(w)! .
+\]
+In particular no nonzero polynomial of that weighted degree in these generators can vanish on all strings of length at most $D$. This cutoff is sharp for alphabets with at least two letters, since a Lyndon word of length $D$ has count zero on every shorter string.
+
+\textbf{Proof.} Order words by length then lexicographically. The occurrence-count matrix of words against test strings is lower triangular with diagonal one. The shuffle triangularity used in the earlier argument makes the change from the monomial columns to occurrence columns upper triangular after sorting by largest word. Overlapping occurrences go to shorter words. For each highest shuffle the coefficient counts the permutations of equal Lyndon copies, giving the displayed factorial product. Replacing one length-one generator by total length is a unimodular substitution with integral inverse, so the absolute determinant is unchanged.
+
+Lean checks the triangular matrix step. The independent integer calculation verifies the determinant through weighted degree seven, reaching a matrix of size 255.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Words145.exact\_rank} and \texttt{Words145.increment} verify the rank and counting implications, using the indicated shuffle and necklace hypotheses. \texttt{Words145.no\_twenty\_four} gives the finite obstruction at length six. \texttt{WordVariations.evaluation} checks the triangular determinant step.\par}
+
+The accompanying \texttt{Kenyon145.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S145} Richard Kenyon, \href{https://arxiv.org/pdf/2601.04078}{\emph{Patterns in sequences}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2601.04078v1\#page=6}{Patterns in sequences, Conjecture on independent patterns before \S{}4}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

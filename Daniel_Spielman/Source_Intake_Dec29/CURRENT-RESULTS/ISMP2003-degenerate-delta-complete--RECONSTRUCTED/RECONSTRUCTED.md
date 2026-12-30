@@ -1,0 +1,2 @@
+Recovered historical precursor Lean sources from the authorized handoff archive; reconstructed the final exact source endpoint and manuscript after environment deletion. Historical byte identity of the completed earlier package is not asserted.
+Source endpoint ISMPDegenerateRound.source_degenerate_delta proves actual nonnegative-variable LP deterministic bounded-feasible uniform threshold and all maximizing ties. No smoothed estimate claimed.

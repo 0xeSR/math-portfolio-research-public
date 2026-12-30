@@ -1,0 +1,71 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Mean four-point hyperbolicity of expander graphs}}
+\title{Mean four-point hyperbolicity of expander graphs}
+\author{Sai Suhas Rangineeni}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite nonempty connected simple graph with $n$ vertices, maximum degree at most $d$, and edge expansion $\alpha>0$ has mean four-point hyperbolicity at most $3|E|/(n\alpha)\le3d/(2\alpha)$. The mean is over four independent uniform vertices with replacement, and the defect is half the difference between the largest and second largest opposite-pair sums. For vertex expansion $h>0$ we further prove the degree-free bound $3(1+h/2)/h$. These answer the four-point average-hyperbolicity question of Gilbert and Yim; the stronger triangle notions do not admit a universal boundedness conclusion, by prior random-regular results.
+\end{abstract}
+\section{Statement and conventions}
+Let $G=(V,E)$ be a finite nonempty connected simple undirected graph and write $n=|V|$. Its unweighted shortest-path metric is $\rho$. Suppose $|\partial_E A|\ge\alpha\min\{|A|,n-|A|\}$ for all $A\subseteq V$, where $\partial_E A$ counts crossing edges once and $\alpha>0$. For $x,y,z,w\in V$, let $S_1\ge S_2\ge S_3$ be the decreasing rearrangement of $\rho(x,y)+\rho(z,w)$, $\rho(x,z)+\rho(y,w)$, $\rho(x,w)+\rho(y,z)$. Put $\delta(x,y,z,w)=(S_1-S_2)/2$.
+\begin{theorem} If $G$ has maximum degree at most $d$, then
+\[\frac1{n^4}\sum_{x,y,z,w\in V}\delta(x,y,z,w)\le \frac{3|E|}{n\alpha}\le\frac{3d}{2\alpha}.\]
+\end{theorem}
+Gilbert and Yim~\cite[Sec.~6.3]{gy} ask about expanders in their average-case framework. The theorem is for the four-point definition only; it does not control the worst quadruple. The separate triangle measures are discussed below.
+\section{A row-wise concentration estimate}
+Fix $x\in V$ and define $B_r=\{y:\rho(x,y)\le r\}$ for integers $r\ge0$. Let $f(x)$ be the least $r$ such that $2|B_r|\ge n$. For an integer-valued distance, the threshold identity gives
+\[\sum_{y\in V}|\rho(x,y)-f(x)|=\sum_{r\ge0}\min\{|B_r|,n-|B_r|\}.\]
+For $r<f(x)$ the summand is $|B_r|$, and for $r\ge f(x)$ it is $n-|B_r|$. Applying expansion to each threshold cut gives
+\[\alpha\sum_y|\rho(x,y)-f(x)|\le\sum_{r\ge0}|\partial_E B_r|\le |E|.\]
+Indeed, an edge $uv$ crosses a threshold cut only when the integer distances $\rho(x,u),\rho(x,v)$ straddle that threshold. Their difference has magnitude at most one, by adjacency and the triangle inequality. Thus each undirected edge contributes to at most one threshold. All sums are finite because $G$ is connected.
+\section{Centering the four-point sums}
+Set $a(x,y)=\rho(x,y)-(f(x)+f(y))/2$. Symmetry of $\rho$ and the triangle inequality yield
+\[\frac1{n^2}\sum_{x,y}|a(x,y)|\le\frac1{n^2}\sum_{x,y}|\rho(x,y)-f(x)|\le\frac{|E|}{n\alpha}.\]
+Replacing every distance in the three opposite-pair sums by $a$ subtracts the same number $(f(x)+f(y)+f(z)+f(w))/2$ from each sum. Their order and differences are unchanged. The largest-minus-second-largest difference is bounded above by the sum of absolute values of the two corresponding centered pair sums, which is no greater than the sum of the six absolute centered distances. Hence
+\[\delta(x,y,z,w)\le\frac12\sum_{1\le i<j\le4} |a(x_i,x_j)|,\quad (x_1,x_2,x_3,x_4)=(x,y,z,w).\]
+Averaging over ordered quadruples gives the first theorem inequality; the second follows from $2|E|\le nd$. The argument also covers repeated vertices and $n=1$.
+\section{A degree-free vertex-expansion bound}
+
+The mean four-point conclusion is valid also in the vertex-expansion formulation of expanders, without a maximum-degree assumption.
+
+\begin{theorem}
+Let \(G\) be a finite nonempty connected simple graph on \(n\) vertices with vertex expansion \(h>0\), in the sense that \(|N(A)\setminus A|\ge h|A|\) whenever \(0<|A|\le n/2\), where \(N(A)\) consists of all neighbors of vertices in \(A\). Then
+\[
+ \frac1{n^4}\sum_{x,y,z,w\in V}\delta(x,y,z,w)
+ \le \frac{3(1+h/2)}{h}.
+\]
+Thus every uniformly vertex-expanding family is hyperbolic on average in the four-point sense, even if the degrees are not uniformly bounded.
+\end{theorem}
+\begin{proof}
+Fix \(x\in V\), put \(b_r=|B_r(x)|\), and let \(m\) be the least integer with \(b_m\ge n/2\). For \(0\le r<m\) the expansion assumption, with the empty-set case interpreted trivially, gives \(b_{r+1}\ge(1+h)b_r\), since all outside neighbors of \(B_r\) lie in \(B_{r+1}\). Summing $h b_r\le b_{r+1}-b_r$ for $0\le r<m$ gives
+\[
+ h\sum_{r=0}^{m-1}b_r\le b_m-b_0.
+\]
+The sum is empty when $m=0$, and the inequality remains valid. For $r\ge m$ set $a_r=n-b_r\le n/2$. Every outside neighbor of $V\setminus B_r(x)$ lies in $B_r(x)\setminus B_{r-1}(x)$, since adjacent distances from $x$ differ by at most one. For $r\ge m+1$ expansion gives $h a_r\le a_{r-1}-a_r$. Summing this finite tail yields $h\sum_{r=m+1}^{\infty}a_r\le a_m$. The row threshold identity therefore gives
+\[
+ h\sum_y |\rho(x,y)-m|\le b_m-b_0+h a_m+a_m\le n(1+h/2).
+\]
+Here $b_m+a_m=n$ and $a_m\le n/2$. Symmetrize the row medians and apply the same four-point centered-sum estimate as in the previous theorem to get the factor three. This includes the single-vertex case directly.
+\end{proof}
+
+Under the standard bounded-degree edge-expansion convention the preceding incidence bound \(3d/(2\alpha)\) provides another estimate using degree and edge expansion; the new theorem covers vertex expansion with no degree restriction. The question of Gilbert--Yim uses the term average hyperbolicity (AvgHyp) for the four-point mean, and separately names AvgSlim and AvgMinsize. If the expander question is instead interpreted for those stronger triangle notions, boundedness cannot be universal: their own random-regular-graph result and the standard random-regular expansion consequence of Friedman's theorem \cite{Friedman} give bounded-degree expander families with logarithmically growing mean slimness and minsize. The present result establishes uniform boundedness for AvgHyp itself; it does not assert that every expander family has logarithmically large triangle means or classify which bounded-degree families may have bounded triangle means.
+
+
+\paragraph{Formal verification.} In the accompanying replay package, Lean 4.33.0 (commit \texttt{d8b1897}, complete hash in the replay manifest) checks the complete finite principal inequality over a generic ordered field, using actual finite connected simple undirected graphs, finite minimal-walk distances, and ordered uniform quadruple sums. In \texttt{GilbertQ8Sharp.lean}, \texttt{expander\_bound\_incidence} proves the incidence form and \texttt{expander\_avg\_fp\_half} proves the maximum-degree form. The five new named declarations passed strict compilation and independent kernel checking; their reported axioms are only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The earlier original Mathlib environment was not freshly replayed, and this reconstruction does not instantiate the named Mathlib real field. The factor $3d/(2\alpha)$ improves an earlier internal coefficient, not a coefficient previously asserted by Gilbert and Yim. The new \path{GilbertQ8Vertex.lean} checks literal external-neighbor sets, shell and ball growth, row concentration by telescoping, and the principal endpoint \path{vertex_expander_avg_fp_half} giving the sharper degree-free bound $3(1+h/2)/h$; all ten named declarations independently passed strict compilation and kernel replay under standard foundational axioms. Historical publication priority is unconfirmed.
+
+
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{gy} A.~C. Gilbert and J.-H. Yim, \emph{Hyperbolicity, slimness, and minsize, on average}, 2024, \href{https://arxiv.org/abs/2412.05746}{arXiv:2412.05746}, Sec.~6.3.
+\bibitem{Friedman} J. Friedman, \emph{A proof of Alon\'s second eigenvalue conjecture and related problems}, Memoirs of the AMS (2008), \href{https://arxiv.org/abs/cs/0405020}{arXiv:cs/0405020}.
+\end{thebibliography}
+\end{document}

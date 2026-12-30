@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Sai Suhas Rangineeni},pdftitle={Exact-color necklace splitting with bounded value discrepancy}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Exact-color necklace splitting with bounded value discrepancy}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer affirmatively the second question of Question 6.1 in the
+December 2026 preprint of Alon, Grabarz, Grytczuk and Wi\k{e}c\l{}awska.
+An open necklace with $k$ colors, each occurring a multiple of $t$ times,
+and arbitrary nonnegative common bead values admits a splitting among $t$
+thieves using at most $(t-1)(k+1)$ cuts, with exactly equal counts of every
+color and pairwise value difference at most $2t$ times the largest bead
+value. The discrepancy constant is independent of $k$. The proof uses a
+discrete necklace splitting theorem, a microbead expansion and
+support-preserving rounding. The stated theorem is verified end-to-end
+in Lean 4.33, including the actual proof of the classical discrete
+necklace splitting dependency.
+\end{abstract}
+
+\section{Statement}
+Let the beads be ordered $1,\ldots,n$, colored by $c:[n]\to[k]$, with
+$|c^{-1}(h)|$ divisible by $t$ for every color $h$. A splitting is a map
+$f:[n]\to[t]$; its number of cuts is $|\{a<n:f(a)\ne f(a+1)\}|$.
+It is fair if every thief receives the same number of beads of each color.
+Let $v_a\geq 0$ be the common additive value of bead $a$. Let $M\geq0$ be any upper bound for all $v_a$ (in particular the maximum value for a nonempty necklace, and $M=0$ for an empty necklace). Assume $t\geq1$.
+We resolve the second, approximate-value question in \cite[Question 6.1,
+p.~24]{AGGW}. The first question, concerning EF1 with a bounded number of
+extra cuts, is distinct and is not claimed solved here.
+
+\begin{theorem}\label{main}
+There is a fair splitting $f$ with at most $(t-1)(k+1)$ cuts such that for
+all thieves $i,j$,
+\[
+\left|\sum_{a:f(a)=i}v_a-\sum_{a:f(a)=j}v_a\right|
+\leq 2tM.
+\]
+\end{theorem}
+
+\section{Support-preserving weighted rounding}
+The main step is a rounding fact independent of the order of the items.
+\begin{lemma}\label{round}
+Let $A$ be a finite set of items, $v_a\in[0,M]$, with a color attached to
+each item. Let $x^0_{ia}\geq0$ be a fractional allocation among $t\geq1$
+recipients, satisfying $\sum_i x^0_{ia}=1$ for every item and having
+integer color quotas $\sum_{a:c(a)=h} x^0_{ia}=q_{ih}$.
+There exists an integral allocation $y_{ia}\in\{0,1\}$ with the same
+quotas, supported on the positive entries of $x^0$, and
+\[
+\left|\sum_a v_a (y_{ia}-x^0_{ia})\right|\leq (t-1)M
+\qquad(i=1,\ldots,t).
+\]
+\end{lemma}
+\begin{proof}
+Within the support of $x^0$, preserve all column sums, all color quotas,
+and the $t$ weighted sums $\sum_a v_a x_{ia}=\sum_a v_a x^0_{ia}$.
+Choose a feasible allocation $x$ of minimum positive support. Such a
+choice exists since the number of positive entries is an integer and
+the feasible set is nonempty.
+
+Remove integral item columns; let $E$ be the number of remaining
+strictly fractional positive entries, $b$ the number of remaining
+items, $a$ the number of active recipient-color rows, and $c$ the
+number of colors appearing in those remaining items. The residual
+constraint system has rank at most
+\[
+b+a-c+t-1.\tag{1}
+\]
+Indeed the sum of item equations for each active color is the sum of
+recipient-color equations for that color, and the sum of weighted-value
+equations is a linear combination of item equations. We can omit one
+row equation per active color and one weighted-value equation without
+changing the space of feasible perturbations.
+
+If $E$ exceeded (1), there would be a nonzero vector in the nullspace of
+the residual constraint matrix. Reverse its sign if necessary to give it
+a positive entry and subtract a positive multiple from $x$, taking
+the minimum of $x_e/d_e$ over the entries where the vector $d_e$ is
+positive. All entries remain nonnegative, at least one becomes zero,
+and the equations remain satisfied. Item sums prevent any entry from
+exceeding one. This contradicts the minimal support of $x$. Therefore
+\[
+E\le b+a-c+t-1.\tag{2}
+\]
+
+View the strictly fractional entries as edges in a bipartite graph
+between residual items and active recipient-color rows. Every active
+vertex has degree at least two. For items this follows from the column
+sum one. For recipient-color rows it follows because their residual
+sum is an integer (the original quota minus the integral item
+contributions), which cannot equal a single number strictly between
+zero and one. It follows that $E\ge2b$ and $E\ge2a$, so (2) implies
+$c\le t-1$ and $E-b-a\le t-1-c$.
+
+Let $d_i$ denote the number of strictly fractional entries incident to
+recipient $i$. There is at most one of its active rows per active color.
+Every vertex has degree at least two and the total excess of the
+degrees above two equals $2(E-b-a)$. Consequently
+\[
+d_i\le 2c+2(E-b-a)\le 2(t-1).\tag{3}
+\]
+
+Round the residual fractional allocation within its support, maintaining
+all its integral residual quotas. This follows from Hall's marriage
+theorem: replace each active color-recipient row of residual quota $q$
+by $q$ slots, and divide the fractional entry of each item in that row
+equally among those slots. Zero-quota rows have no positive entry.
+The resulting fractional matrix has every row and every column sum
+one; the positive-entry bipartite graph satisfies Hall because each
+subset of item rows has total mass equal to its size and the adjacent
+slots each receive mass one. A perfect matching gives the desired
+integral assignment. Keep all original integral columns.
+
+Only the $d_i$ fractional entries can change for recipient $i$.
+Put $\delta_a=y_{ia}-x_{ia}$. Equal quotas imply
+$\sum_a\delta_a=0$, and each $|\delta_a|\le1$.
+Using (3),
+\[
+\left|\sum_a v_a\delta_a\right|
+=\left|\sum_a(v_a-M/2)\delta_a\right|
+\le\frac M2\sum_a|\delta_a|\le (t-1)M.
+\]
+The weighted sums of $x$ and $x^0$ are equal by construction, proving
+the lemma.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}\label{sec:proof}
+The attached Lean development checks the new rounding lemma from first
+principles over arbitrary finite types and real values. In particular,
+it checks the minimal-support perturbation, rank redundancy, fractional
+degree bound, Hall's theorem application, and weighted error estimate.
+The existence step uses the classical discrete necklace splitting theorem, whose actual proof is included in the Lean source closure. We give the discrete proof and its exact machine-checked bound.
+
+Set $r=(t-1)(k+1)$, $W=2(n+1)$ and $L=t(2r+1)$. If $M>0$, set
+$\varepsilon=M/W$ and $w_a=\lfloor v_a/\varepsilon\rfloor$; for $M=0$,
+take $\varepsilon=w_a=0$. In every case $0\leq w_a\leq W$ and
+$|v_a-\varepsilon w_a|\leq\varepsilon$.
+
+Replace each bead by $L$ consecutive repetitions of one token of its
+original color followed by $w_a$ tokens of one extra color. All color
+multiplicities are divisible by $t$ since $L$ is a multiple of $t$.
+The classical discrete necklace theorem \cite{Alon1987} gives a fair
+allocation of these tokens with at most $r$ cuts. Let $x^0_{ia}$ be the
+fraction of the $L$ original-color tokens of bead $a$ allocated to
+recipient $i$. Its color quotas are exactly $|c^{-1}(h)|/t$.
+All recipients receive the same number $T$ of extra-color tokens.
+
+Within a repetition containing no cut, the $w_a$ value tokens all
+follow its first token. If it contains $s$ cuts, the discrepancy between
+the number of extra-color tokens assigned to a fixed recipient and
+$w_a$ times the original-token indicator is bounded by $w_a s$.
+Indeed the discrepancy is zero for $s=0$ and at most $w_a$ otherwise.
+The sum of the internal cut counts over all repetitions is at most $r$.
+Thus the fractional weighted total constructed from the original-color
+tokens differs from the common center $\varepsilon T/L$ by at most
+\[
+n\varepsilon+\frac{\varepsilon W r}{L}\le M.
+\]
+The first term is the quantization error. For the inequality use
+$\varepsilon W=M$, $n/W\le1/2$, and $r/L\le1/2$.
+
+Invoke Lemma \ref{round} to preserve these (possibly unequal)
+fractional weighted totals up to $(t-1)M$ and the integer quotas
+exactly. A rounded owner has a positive original-color token fraction;
+select such a token in that bead. Therefore the rounded ownership
+word is a subsequence of the token ownership word and has at most
+$r$ cuts. Every rounded value differs from the common center by at
+most $tM$. Pairwise discrepancies are bounded by $2tM$.
+
+This proves Theorem \ref{main}, and gives the affirmative answer to Question 6.1(ii) with $c_t=2t$. The exact unconditional Lean endpoint is
+\texttt{AlonNecklace.alon\_question\_6\_1\_second}.
+The Lean discrete existence input is the theorem of Alon, previously
+formalized by Laurent Viennot \cite{Viennot}, with the actual Tucker
+proof composed rather than an axiomatized placeholder.
+
+\section{Scope and related work}
+The contribution is an answer to the approximate-value question, with
+the original optimal-target cut budget and exact counts for each
+color. It is not a proof of EF1 in the general case, of the first
+question of Question 6.1, or of Conjecture 1.2.
+Dupr\'e la Tour and Igarashi \cite{transfer} give related transfer
+results, including consensus up to bounded goods and chores for
+prime-power bundle counts. They do not impose exactly these
+per-color quotas with the stated cut budget for every integer $t$.
+The present proof uses a support-minimal transportation argument
+preserving all the common-value sums prior to the final rounding.
+The attached provenance report records the priority search and the supplied formal verification receipts. The edition presents the exact theorem checked by the Lean development; no optimality of the discrepancy constant is asserted.
+
+\section{Formal verification}
+The source-only Lean package contains 21 modules pinned to Lean 4.33.0 and Mathlib commit \texttt{db584cd6d46c92f209a44c0f1c829460d327499d}. The supplied trust-zero build record and independent endpoint replay report success with only the standard foundational axioms. The exact source bytes and verification receipts are preserved. The publication edition was checked against those sources and receipts; the pinned Mathlib build was not rerun during preparation of this edition.
+
+\begin{thebibliography}{9}
+\bibitem{AGGW}
+N. Alon, Z. Grabarz, J. Grytczuk, and M. Wi\k{e}c\l{}awska,
+\emph{Fair splitting of necklaces with valued beads},
+arXiv:2612.09956v1, December 2026.
+\url{https://arxiv.org/abs/2612.09956v1}.
+
+\bibitem{Alon1987}
+N. Alon, Splitting necklaces, \emph{Advances in Mathematics}
+63 (1987), 247--253. \href{https://doi.org/10.1016/0001-8708(87)90055-7}{doi:10.1016/0001-8708(87)90055-7}.
+
+\bibitem{transfer}
+M. Dupr\'e la Tour and A. Igarashi, \emph{From Cake-Cutting and
+Necklace-Splitting to Fair Division of Indivisible Items},
+arXiv:2608.04340v1, 2026. \url{https://arxiv.org/abs/2608.04340v1}.
+
+\bibitem{Viennot}
+L. Viennot, \emph{Splitting necklaces with a Tucker lemma},
+Lax Archive, lax-131068, December 2026,
+\url{https://laxarchive.org/lax-131068/index.html}.
+Code commit \texttt{cf4144f23f98d638125402a2293e3abbc534a5d6}.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

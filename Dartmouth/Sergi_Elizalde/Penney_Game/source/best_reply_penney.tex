@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\st}{\operatorname{st}}\newcommand{\No}{N^{\circ}}
+\setlength{\parskip}{3pt}
+\title{The best reply in Penney's game for permutations}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\hypersetup{pdftitle={The best reply in Penney's game for permutations},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}\maketitle
+\begin{abstract}
+In the permutation version of Penney's game, two players choose patterns $\sigma,\tau\in S_k$, and the player whose pattern first appears, as a consecutive pattern, in a sequence of independent continuous random variables wins. Elizalde and Lin asked for a best choice of $\tau$ against any given $\sigma$ (Problem 6.2 of \cite{EL}). We answer this for all $k\ge3$. The unique best reply is $\sigma_k\sigma_1\cdots\sigma_{k-1}$, except against one pattern for each $k\ge4$ and one more for each odd $k\ge5$ (up to complement), where we also give the unique best reply. The proof is by hand for all but finitely many patterns, and those are checked by computer with explicit error bounds.
+\end{abstract}
+
+\section{Result}
+Let $X_1,X_2,\dots$ be independent with the same continuous distribution. For distinct numbers $a_1,\dots,a_m$ let $\st(a_1\cdots a_m)\in S_m$ be the permutation in the same relative order. A pattern $\pi\in S_k$ \emph{occurs at position $i$} if $\st(X_i\cdots X_{i+k-1})=\pi$. For $\sigma\ne\tau$ write $\sigma\prec\tau$ if $\sigma$ occurs before $\tau$. A \emph{best reply} to $\sigma$ is a $\tau\neq\sigma$ that minimizes $\Pr(\sigma\prec\tau)$. Put
+\[R(\sigma)=\sigma_k\sigma_1\sigma_2\cdots\sigma_{k-1}.\]
+Elizalde and Lin conjectured that $\Pr(\sigma\prec R(\sigma))<\frac12$; this was proved by Roy Choudhury \cite{RC}. Both papers note that $R(\sigma)$ is not always the best reply, because $2134$ is better than $1234$ against $2341$. The complement $\pi_i\mapsto k+1-\pi_i$ does not change any of these probabilities.
+
+\begin{theorem}\label{main}
+Let $k\ge3$ and $\sigma\in S_k$. Then $R(\sigma)$ is the unique best reply to $\sigma$, except in the following cases and their complements, where the unique best reply $\tau$ is as stated.
+\begin{enumerate}
+\item[(a)] $\sigma=2\,3\cdots k\,1$ with $k\ge4$. Here $\tau=k\,1\,2\cdots(k-1)$ if $k\ge6$, and $\tau=2134$, $\tau=21345$ for $k=4,5$.
+\item[(b)] $k=2m-1\ge5$ and
+\[\sigma=1,\ m{+}1,\ 2,\ m{+}2,\ \dots,\ m{-}1,\ 2m{-}1,\ m.\]
+If $k\ge7$, then $\tau$ is $R(\sigma)$ with the values $m$ and $m+1$ exchanged, that is
+\[\tau=m{+}1,\ 1,\ m,\ 2,\ m{+}2,\ 3,\ m{+}3,\ \dots,\ m{-}1,\ 2m{-}1.\]
+If $k=5$, then $\tau=12435$.
+\end{enumerate}
+\end{theorem}
+
+For example, the best replies to $234561$, $14253$, $1526374$ are $612345$, $12435$, $5142637$. The odds $\Pr(\tau\prec\sigma)/\Pr(\sigma\prec\tau)$ in the exceptional cases, with the odds of $R(\sigma)$ for comparison, are as follows.
+\begin{center}\begin{tabular}{llll}
+$\sigma$ & best reply & odds & odds of $R(\sigma)$\\\hline
+$2341$ & $2134$ & $1.379$ & $1.263$\\
+$23451$ & $21345$ & $1.330$ & $1.236$\\
+$234561$ & $612345$ & $1.289$ & $1.197$\\
+$14253$ & $12435$ & $1.271$ & $1.237$\\
+$1526374$ & $5142637$ & $1.186$ & $1.168$
+\end{tabular}\end{center}
+
+\section{An exact formula for the odds}
+Fix $\sigma\ne\tau$ in $S_k$. ``Occurrence'' means occurrence of $\sigma$ or $\tau$. For a sequence $w$ of $n\ge k$ distinct numbers with occurrences at $p_1<\dots<p_t$, let
+\[g(w)=\sum_S(-1)^{|S|-1},\]
+where $S$ runs over the subsets of $\{p_1,\dots,p_t\}$ that contain $1$ and $n-k+1$ and in which consecutive elements differ by less than $k$. If $g(w)\neq0$ then $w$ is a \emph{chain}: its occurrences include $1$ and $n-k+1$, and consecutive occurrences differ by less than $k$. For $\pi\in\{\sigma,\tau\}$ let $K_\pi=\sum_{n\ge k}E\bigl[g(X_1\cdots X_n);\ \pi\text{ occurs at }n-k+1\bigr]$.
+
+\begin{lemma}\label{odds} Let $F=\sum_{n\ge0}\Pr(\text{no occurrence inside }X_1\cdots X_n)$. Then $0<F<\infty$, and
+\[\Pr(\pi\text{ occurs first})=F\,K_\pi,\qquad\text{so}\qquad \frac{\Pr(\tau\prec\sigma)}{\Pr(\sigma\prec\tau)}=\frac{K_\tau}{K_\sigma}.\]
+\end{lemma}
+\begin{proof}
+$F<\infty$ because disjoint blocks of $k$ letters are independent. Suppose $\pi$ occurs at position $n-k+1$ and let $p_1<\dots<p_t=n-k+1$ be all occurrences in $X_1\cdots X_n$. Let $h_s$ be the sum of $(-1)^{|S|-1}$ over sets $S\subseteq\{p_1,\dots,p_t\}$ with maximum $p_s$, with consecutive differences less than $k$, and with minimum $p_l$ such that no occurrence lies inside $X_1\cdots X_{p_l-1}$. The last condition says $p_l-p_1<k$. Hence
+\[h_s=[\,p_s-p_1<k\,]-\sum_{l<s,\ p_s-p_l<k}h_l .\]
+So $h_1=1$, and by induction $h_s=0$ for all $s>1$: if $p_s-p_1<k$ the right side is $1-h_1=0$, and otherwise it is $0$. Thus $h_t=1$ if $\pi$ occurs first at $n-k+1$, and $h_t=0$ otherwise. On the other hand $h_t=\sum_m[\text{no occurrence inside }X_1\cdots X_m]\;g(X_{m+1}\cdots X_n)$. The relative orders of $X_1\cdots X_m$ and of $X_{m+1}\cdots X_n$ are independent. Taking expectations and summing over $n$ gives the claim; the sums converge absolutely by Lemmas \ref{sign} and \ref{tail}.
+\end{proof}
+
+\begin{lemma}\label{sign} Always $g(w)\in\{-1,0,1\}$. If $w$ has $k+j$ letters with $1\le j\le k-1$ and has occurrences at $1$ and $j+1$, then $g(w)=-1$ if there is no occurrence strictly between them, and $g(w)=0$ otherwise.
+\end{lemma}
+\begin{proof}
+If $j\le k-1$, any set of occurrences strictly between may be added to $\{1,j+1\}$, and the alternating sum over all subsets of a nonempty set is $0$. In general let $p_1=1$ and let $f_s$ be the sum of $(-1)^{|S|-1}$ over admissible $S$ with maximum $p_s$. Then $f_1=1$ and $f_s=-\sum f_l$, where $l$ runs over an interval ending at $s-1$. We claim that the nonzero $f_s$ are $1,-1,1,-1,\dots$. If this holds before $s$, the sum over the interval is $0$, or it equals the last nonzero term before $s$. In the second case $f_s$ is the negative of that term.
+\end{proof}
+
+Let $r_j=\dfrac{1}{(k+1)(k+2)\cdots(k+j)}$ and $x=r_1=\frac1{k+1}$. For patterns $\alpha,\pi\in S_k$ and $1\le j\le k-1$ let $N_{\alpha\pi}(j)$ be the number of $w\in S_{k+j}$ with $\alpha$ at position $1$ and $\pi$ at position $j+1$. Let $\No_{\alpha\pi}(j)$ be the number of those with no occurrence strictly between; it depends on the pair $\{\sigma,\tau\}$. Clearly $\No_{\alpha\pi}(j)\le N_{\alpha\pi}(j)$, with equality for $j=1$. Put $L_\pi=k!\,K_\pi$. By Lemma \ref{sign},
+\begin{equation}\label{L}
+L_\pi=1-\sum_{j=1}^{k-1}\bigl(\No_{\sigma\pi}(j)+\No_{\tau\pi}(j)\bigr)r_j+T_\pi ,
+\end{equation}
+where $T_\pi$ is the contribution of $n\ge2k$.
+
+\begin{lemma}\label{tail} Let $q=2(k-1)/k!$ and $\theta=q/(1-q)$. Then
+$|T_\pi|\le\theta\bigl(1+\sum_{j=1}^{k-1}(N_{\sigma\pi}(j)+N_{\tau\pi}(j))r_j\bigr)$.
+\end{lemma}
+\begin{proof}
+Let $v_n$ be the probability that $X_1\cdots X_n$ is a chain with $\pi$ at the last position. In a chain with $n\ge2k$ letters let $p$ be the first occurrence with $p>k$. The occurrence before it is at most $k$, so $k+1\le p\le2k-1$. The first $k$ letters form $\sigma$ or $\tau$, and independently $X_p\cdots X_n$ is a chain with $\pi$ at the last position. Hence $v_n\le\frac2{k!}\sum_{p=k+1}^{2k-1}v_{n-p+1}$, where $v_m=0$ for $m<k$. Summing over $n\ge2k$ gives $\sum_{n\ge2k}v_n\le q\sum_{n\ge k}v_n$, so $\sum_{n\ge2k}v_n\le\theta\sum_{n=k}^{2k-1}v_n$. Now multiply by $k!$ and use $k!\,v_{k+j}\le(N_{\sigma\pi}(j)+N_{\tau\pi}(j))r_j$ for $1\le j\le k-1$. (These bounds do not use Lemma \ref{odds}.)
+\end{proof}
+
+\begin{lemma}\label{gap} $N_{\alpha\pi}(j)=0$ unless $\st(\alpha_{j+1}\cdots\alpha_k)=\st(\pi_1\cdots\pi_{k-j})$. If these agree, the $k-j$ common letters define $k-j+1$ gaps (in value). If $u_i$ of the letters $\alpha_1,\dots,\alpha_j$ and $v_i$ of the letters $\pi_{k-j+1},\dots,\pi_k$ lie in gap $i$, then $N_{\alpha\pi}(j)=\prod_i\binom{u_i+v_i}{u_i}\le\binom{2j}{j}$.
+\end{lemma}
+\begin{proof} Only the comparisons between new and old letters in the same gap are free. The inequality is Vandermonde's. \end{proof}
+
+Let $\varepsilon=\theta\bigl(1+2\sum_{j=1}^{k-1}\binom{2j}jr_j\bigr)$, so $|T_\pi|\le\varepsilon$. For $k=9$ we have $\varepsilon<7.1\cdot10^{-5}$, and $(k+1)(k+2)(k+3)\,\varepsilon$ decreases for $k\ge9$.
+
+\section{Near and far replies}
+Call $\tau$ \emph{near} if $\st(\tau_2\cdots\tau_k)=\st(\sigma_1\cdots\sigma_{k-1})$, and \emph{far} otherwise. There are $k$ near permutations, one for each value of $\tau_1$, and $R(\sigma)$ is one of them. By Lemma \ref{gap} with $j=1$,
+\[N_{\tau\sigma}(1)=2\ \text{ if }\tau=R(\sigma),\qquad N_{\tau\sigma}(1)=1\ \text{ for other near }\tau,\qquad N_{\tau\sigma}(1)=0\ \text{ for far }\tau .\]
+So $R(\sigma)$ makes $L_\sigma$ smallest to first order in $x$. It can only fail when $L_\tau$ also has a term of order $x$ for $\tau=R(\sigma)$.
+
+\begin{lemma}\label{class} Let $k\ge4$ and $R=R(\sigma)$. Then $N_{RR}(1)>0$ if and only if $\sigma$ or its complement is as in {\rm(a)}, and $N_{\sigma R}(1)>0$ if and only if $\sigma$ or its complement is as in {\rm(b)}.
+\end{lemma}
+\begin{proof} $N_{RR}(1)>0$ means $\st(R_2\cdots R_k)=\st(R_1\cdots R_{k-1})$. Then all comparisons of neighbours in $R$ agree, so $R$ is monotone.
+
+$N_{\sigma R}(1)>0$ means $\st(\sigma_2\sigma_3\cdots\sigma_k)=\st(\sigma_k\sigma_1\cdots\sigma_{k-2})$. In other words the map $\psi(2)=k$, $\psi(i)=i-2$ $(3\le i\le k)$ satisfies $\sigma_a<\sigma_b\iff\sigma_{\psi(a)}<\sigma_{\psi(b)}$. If $k$ is even, $\psi$ permutes $\{2,4,\dots,k\}$ in one cycle of length $k/2\ge2$. An order-preserving permutation of a finite set is the identity, so this is impossible. If $k=2m-1$, then $\psi$ moves along the single path $k-1,k-3,\dots,2,k,k-2,\dots,1$ through all positions, so $\sigma$ is monotone along it. If the values decrease along the path, then $\sigma_1,\sigma_3,\dots,\sigma_k=1,\dots,m$ and $\sigma_2,\sigma_4,\dots,\sigma_{k-1}=m+1,\dots,2m-1$, which is (b). If they increase, we get the complement.
+\end{proof}
+
+\section{Non-exceptional patterns}
+Let $k\ge6$ and let $\sigma$ be neither as in (a), (b) nor a complement of such a pattern. We must show $L_R/L_\sigma^{(R)}>L_\tau/L_\sigma^{(\tau)}$ for all $\tau\ne\sigma,R$, where the superscript shows the reply.
+
+\medskip\noindent\textbf{Patterns without shift-two overlaps, $k\ge9$.} Suppose first that $N_{\sigma\sigma}(2)=N_{\sigma R}(2)=N_{RR}(2)=0$ and that $\sigma_1\cdots\sigma_{k-1}$ is not monotone. Let $E=\sum_{j=3}^{k-1}\binom{2j}jr_j$. By (\ref{L}) and Lemma \ref{class},
+\[L_R\ge1-2E-\varepsilon,\qquad L^{(R)}_\sigma\le1-2x+\varepsilon,\qquad L_\tau\le1+\varepsilon .\]
+If $\tau\ne R$ is near, then $N_{\tau\sigma}(2)=0$, since otherwise $\st(\sigma_2\cdots\sigma_{k-1})=\st(\sigma_1\cdots\sigma_{k-2})$ and $\sigma_1\cdots\sigma_{k-1}$ would be monotone. So $L^{(\tau)}_\sigma\ge1-x-2E-\varepsilon$. If $\tau$ is far, then $L^{(\tau)}_\sigma\ge1-6r_2-2E-\varepsilon$, and $6r_2=\frac{6x}{k+2}<x$, so the same lower bound holds. Therefore it is enough that
+\[(1-2E-\varepsilon)(1-x-2E-\varepsilon)>(1+\varepsilon)(1-2x+\varepsilon),\]
+and this follows from $x>4E+4\varepsilon+\varepsilon^2$. Now
+\[\frac{E}{x}\le\frac{20}{(k+2)(k+3)}+\frac{70}{(k+2)(k+3)(k+4)}+\frac{252}{(k+2)\cdots(k+5)}+\cdots,\]
+which decreases with $k$ and is less than $0.2075$ for $k=9$. So $4E<0.83\,x$, while $4\varepsilon+\varepsilon^2<0.01\,x$.
+
+\medskip\noindent\textbf{The other patterns, $k\ge26$.} In general the same argument works with $E$ replaced by $E'=6r_2+E$: here $L_\sigma^{(R)}\le1-(2+c)x+\varepsilon$ and $L_\sigma^{(\tau)}\ge1-(1+c)x-2E'-\varepsilon$ for near $\tau$ (for far $\tau$ even with $c\,x$ in place of $(1+c)x$), where $c=N_{\sigma\sigma}(1)\in\{0,1\}$. It is enough that $x>4E'+4\varepsilon+\varepsilon^2$. For $k=26$ we have $4E'<0.970\,x$, and $E'/x$ decreases with $k$.
+
+\medskip\noindent\textbf{The other patterns, $9\le k\le25$.} The conditions $N_{\sigma\sigma}(2)>0$, $N_{\sigma R}(2)>0$, $N_{RR}(2)>0$, or $\sigma_1\cdots\sigma_{k-1}$ monotone, leave between $56$ and $206$ patterns for each $k$ (including the two or four exceptional ones). For each of them we computed all $N(j)$ exactly from Lemma \ref{gap}, bounded $L_R$ and $L_\sigma^{(\tau)}$ from below by using $N$ for $\No$, and bounded $L_\sigma^{(R)}$ and $L_\tau$ from above by keeping only the terms $j=1$. For far $\tau$ we used $\binom{2j}j$ as a bound for $N_{\tau\sigma}(j)$, $N_{\sigma\tau}(j)$ and $N_{\tau\tau}(j)$. In every case the lower bound for the odds of $R(\sigma)$ is at least $1.036$ times the upper bound for the odds of any other reply.
+
+\medskip\noindent\textbf{All patterns, $k=6,7,8$.} The same bounds, computed for all non-exceptional $\sigma$ up to complement ($359$, $2518$ and $20159$ patterns), prove the claim. The smallest ratio of the two bounds is $1.016$, $1.088$, $1.092$.
+
+\section{The exceptional patterns for large \texorpdfstring{$k$}{k}}
+Let $\delta=2\sum_{j=k-2}^{k-1}\binom{2j}jr_j+\varepsilon$. This bounds the terms $j\ge k-2$ together with $T_\pi$. For $k=9$, $\delta<2.2\cdot10^{-4}$, and $(k+1)(k+2)(k+3)\,\delta$ decreases for $k\ge9$. Suppose $D$ is the claimed best reply and $L_D\ge1-\delta$, $L_\sigma^{(D)}\le Z+\delta$, $L_\tau\le U+\delta$, $L_\sigma^{(\tau)}\ge Y-\delta$ with $U,Y,Z\in[0,1]$. Then $D$ is better than $\tau$ if $Y-UZ>5\delta$.
+
+\medskip\noindent\textbf{Family (a), $k\ge9$.} Let $\sigma=23\cdots k1$, $D=k12\cdots(k-1)$, and let $\tau_b$ be the near permutation with first letter $b$, so $\tau_1=R=12\cdots k$ and $\tau_k=D$. In an overlap of at least two letters, the end of $\sigma$ is increasing except for a descent at its last step, the beginning of $\sigma$ is increasing, $D$ begins with a descent, and $D$ is increasing after its first letter. Hence $N_{\sigma\sigma}(j)=N_{\sigma D}(j)=N_{DD}(j)=0$ for $j\le k-3$, and $L_D\ge1-\delta$. From Lemma \ref{gap}, for $j\le k-3$,
+\[N_{D\sigma}(j)=j^2,\qquad N_{\tau_b\sigma}(j)=\begin{cases}j,&j<b\\ j+1,&j\ge b\end{cases}\quad(2\le b\le k-1).\]
+Indeed, the letters $\tau_2,\dots,\tau_j$ lie below the common letters, and so does $\tau_1=b$ exactly when $b\le j$; the new letters of $\sigma$ are $j-1$ letters above and one letter below. For $D$ there is no occurrence strictly between, because $N_{\sigma\sigma}$ and $N_{DD}$ vanish at the shifts that would be needed. So $\No_{D\sigma}(j)=j^2$ for $j\le3$, and we may take $Z=1-x-4r_2-9r_3$.
+\begin{itemize}
+\item $\tau=\tau_b$, $2\le b\le k-1$: here $N_{\tau\sigma}(1)=1$ and $N_{\tau\sigma}(j)\le j+1$. With $U=1$ and $Y=1-x-3r_2-4r_3-\sum_{j\ge4}(j+1)r_j$ we get $Y-Z=r_2+5r_3-\sum_{j\ge4}(j+1)r_j>r_2$.
+\item $\tau=R$: here $N_{RR}(1)=1$, $N_{R\sigma}(1)=2$. If $R$ occurs at $1$ and $\sigma$ at $j+1$ with $2\le j\le k-1$, then the first $k+1$ letters increase and $R$ occurs at $2$, so $\No_{R\sigma}(j)=0$. With $U=1-x$, $Y=1-2x$ we get
+$Y-UZ\ge-x^2+4(1-x)r_2=x^2\bigl(\tfrac{4k}{k+2}-1\bigr)>2x^2$.
+\item $\tau$ far: with $U=1$ and $Y=1-\sum_{j\ge2}\binom{2j}jr_j$ we get $Y-Z=x-2r_2-11r_3-\sum_{j\ge4}\binom{2j}jr_j>\frac x2$.
+\end{itemize}
+All three are larger than $5\delta$.
+
+\medskip\noindent\textbf{Family (b), $k=2m-1\ge11$.} Let $\sigma$ be as in (b). Its letters in odd positions are $\ell_1<\dots<\ell_m$ and those in even positions are $h_1<\dots<h_{m-1}$, with $\ell_m<h_1$. Let $\tau_b$ be the near permutation with first letter $b$; then $\tau_m=R$ and $D=\tau_{m+1}$. Three consecutive letters of $\sigma$ have pattern $132$ or $213$, while $D$ begins with the pattern $312$. So $N_{\sigma D}(j)=N_{DD}(j)=0$ for $j\le k-3$, and $L_D\ge1-\delta$. For $j\le k-3$ the overlaps contain both $\ell$'s and $h$'s, and Lemma \ref{gap} gives the following.
+\begin{itemize}
+\item[(i)] $N_{\sigma\sigma}(j)=0$ for odd $j$, and $N_{\sigma\sigma}(2i)=\binom{2i}i$.
+\item[(ii)] $N_{\tau_b\sigma}(j)=0$ for even $j$, and for $i\ge1$ we have $N_{\tau_b\sigma}(2i+1)\le(i+1)\binom{2i+1}i$. Indeed, in the gap between the common $\ell$'s and the common $h$'s there are $i$ old letters $h_1,\dots,h_i$ and $i+1$ new letters of type $\ell$; above all common letters there are $i$ new letters of type $h$; and the letter $b$ lies in at most one of these two gaps, or in another gap with no new letters.
+\item[(iii)] $\No_{\tau_b\sigma}(3)=3$ for $b=m+1$, and $\No_{\tau_b\sigma}(3)\le2$ for $b\ne m,m+1$. Let $\ell_1'<\ell_2'$ and $h'$ be the new letters. The pattern $\sigma$ occurs at position $2$ exactly when $\ell_1'<h_1$, so we need $h_1<\ell_1'<\ell_2'$. For $b=m+1$ the letter $b$ lies above $h_1$ and below $h_2$, which leaves $3$ orders, and no occurrence at position $2$ or $3$. For $b=k$ the letter $b$ can be above or below $h'$, which leaves $2$ orders. For all other $b\ne m,m+1$ there is at most one order.
+\end{itemize}
+Also $\No_{\sigma\sigma}(2)=2$ for the pair $\{\sigma,D\}$, since $N_{\sigma\sigma}(1)=N_{\sigma D}(1)=0$. So we may take $Z=1-x-2r_2-3r_3$.
+\begin{itemize}
+\item $\tau=\tau_b$, $b\neq m,m+1$: with $U=1$ and $Y=1-x-2r_2-2r_3-6r_4-30r_5-20r_6-140r_7-\cdots$ we get $Y-Z\ge r_3-6r_4-30r_5-20r_6-140r_7-\cdots>0.4\,r_3$.
+\item $\tau=R$: here $N_{\sigma R}(1)=1$ and $N_{R\sigma}(1)=2$. If $\sigma$ occurs at $1$ and at $3$, then the letters at positions $2,\dots,k+1$ are alternately of type $h$ and $\ell$, the last one is larger than all the others, and both types increase. So $R$ occurs at $2$, and $\No_{\sigma\sigma}(2)=0$. Moreover $N_{R\sigma}(j)=0$ for even $j$ and $N_{R\sigma}(2i+1)=\binom{2i+2}{i+1}$. With $U=1-x$ and $Y=1-2x-6r_3-6r_4-20r_5-\cdots$ we get
+\[Y-UZ=x^2\,\tfrac{k-2}{k+2}-3(1+x)r_3-6r_4-20r_5-\cdots>0.4\,x^2 .\]
+\item $\tau$ far: with $U=1$ and $Y=1-(2+6)r_2-20r_3-(6+70)r_4-252r_5-\cdots$ we get $Y-Z\ge x-6r_2-17r_3-76r_4-252r_5-\cdots>0.4\,x$.
+\end{itemize}
+All three are larger than $5\delta$ for $k\ge11$.
+
+\section{The remaining small cases}
+\textbf{Family (a) with $k=7,8$ and family (b) with $k=9$.} We counted all $\No(j)$, $1\le j\le k-1$, exactly for the near replies and used Lemma \ref{tail}. For example, for $162738495$ the odds of $615273849$ are at least $1.13692$, those of every other near reply are at most $1.13619$, and those of every far reply are at most $1.104$.
+
+\medskip\noindent\textbf{The cases $k=3,4,5$, and $234561$, $1526374$.} Here we need more terms of (\ref{L}). A dynamic program over the relative ranks of the last $k-1$ letters gives $F_n=\Pr(\text{no occurrence inside }X_1\cdots X_n)$ and the probability $P_{\pi,n}$ that $\pi$ is the first occurrence and ends at time $n$, for $n\le M$. The proof of Lemma \ref{odds} shows $P_{\pi,n}=\sum_{m}F_mK_{\pi,n-m}$, where $K_{\pi,n}$ is the part of $K_\pi$ from sequences of length $n$. This determines $K_{\pi,n}$ for $n\le M$, and the rest is bounded by iterating the recursion for $v_n$ in the proof of Lemma \ref{tail}. For $k=3,4,5$ this was done for all pairs $\sigma\ne\tau$ up to complement. The closest case is $23451$, where the odds of $21345$ lie in $[1.3287,1.3310]$, those of $51234$ in $[1.3237,1.3265]$, and all other replies have odds at most $1.283$. For $234561$ the odds of $612345$ lie in $[1.287,1.291]$; the other near replies are at most $1.260$ and the far ones at most $1.259$. For $1526374$ the odds of $5142637$ lie in $[1.18561,1.18589]$ and those of $7142536$ in $[1.18354,1.18382]$; the other near replies are at most $1.1826$, and the bounds of Section 4, computed for every far $\tau\in S_7$ separately, give at most $1.101$.
+
+This completes the proof of Theorem \ref{main}. The computations use floating-point numbers. The closest comparisons in them are decided by more than $5\cdot10^{-4}$, which is far larger than the rounding errors. For the non-exceptional patterns with $6\le k\le25$ the counts and bounds were computed by two separately written programs. For $k=3,4,5$ a second program, which does not use Lemma \ref{odds}, gave the same best reply for every $\sigma$ (numerically, without error bounds), and five of the odds, including four exceptional cases, were also confirmed by random simulation.
+
+\begin{remark} The exceptions can be understood from the terms of order $x$. For most $\sigma$ the odds are $1+2x+O(x^2)$ for $R(\sigma)$ and at most $1+x+O(x^2)$ for all other replies. In the two families, $R(\sigma)$ overlaps itself or is overlapped by $\sigma$ after one step, and it loses this advantage. Then all near replies agree to first order, and smaller terms decide.
+\end{remark}
+
+\section*{Verification and provenance}
+ The result has not been refereed and has not been verified in a proof assistant. A search in December 2026 found no earlier solution of Problem 6.2. The programs are in the folder \texttt{code}, and \texttt{check\_all.sh} repeats the computations.
+
+\begin{thebibliography}{9}
+\bibitem{EL} S.~Elizalde and Y.~Lin, \emph{Penney's game for permutations}, Discrete Math.\ Theor.\ Comput.\ Sci.\ 28:1, Permutation Patterns 2025 (2026), \#3; arXiv:2404.06585.
+\bibitem{RC} H.~Roy Choudhury, \emph{The rotation strategy wins Penney's game for permutations}, arXiv:2611.28063 (November 2026).
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

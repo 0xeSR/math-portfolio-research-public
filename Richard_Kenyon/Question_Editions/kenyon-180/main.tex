@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Uniqueness of Maximal Entropy for Square-Grid Dominoes},
+pdfsubject={Kenyon research questions, no. 180}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Uniqueness of Maximal Entropy\\for Square-Grid Dominoes}\\[0.4em]
+\large Kenyon research questions, no. 180}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A direct dimer resampling argument and interior-slope Gibbs uniqueness give a unique translation-invariant measure of maximal entropy for the square grid. We give a quantitative coding estimate for slopes approaching the boundary.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Prove uniqueness of the translation-invariant measure of maximum entropy for square-grid dominoes directly from the dimer model~\cite{QuestionSource}.
+
+The proof uses the entropy cost of nonuniform conditional fillings. The variational principle, strict convexity and square symmetries then select the central slope on each maximizing ergodic component. This gives the requested dimer argument independent of a tree correspondence.
+
+\section{The Gibbs input}
+We consider the square-grid questions in \cite{CKP,KPW}. Use the translations preserving both colors. A slope is the mean height increment, in an affine convention with center zero. A Gibbs law at unit weights is uniform on all legal fillings of a finite region conditional on its exterior. A weighted Gibbs law uses probabilities proportional to the products of the interior weights. A cylinder event tests finitely many edge occupations.
+
+The periodic dimer theorem \cite[Theorem 2.1]{KOS} gives convergence of the torus law and uniqueness of the ergodic Gibbs measure at an interior slope for the sectors and approximations specified there. The convex variational principle identifies the surface tension with the negative of the maximal entropy at unit weights. Strict convexity in the interior separates distinct minimizing slopes. We distinguish a prescribed slope from a magnetic tilt.
+
+\section{An entropy estimate up to the boundary}
+
+For any color-translation-invariant domino measure, choose two perpendicular favorite directions out of black vertices. Let $p,q$ be the probabilities of the two remaining directions, and $\delta=p+q$. With entropy per black vertex and natural logs,
+\[
+h\le -(1-\delta)\log(1-\delta)-p\log p-q\log q
+\le H_2(\delta)+\delta\log2 ,
+\]
+where $H_2(t)=-t\log t-(1-t)\log(1-t)$, with zero terms interpreted by continuity. This gives a quantitative boundary obstruction in the \href{https://arxiv.org/pdf/math/0008220\#page=48}{classification problem} even without the Gibbs assumption.
+
+\textbf{Proof.} In a box record at each black vertex either its minority direction or the single symbol for a favorite edge. Also record the matching edges crossing the boundary, at cost proportional to perimeter. Delete all known matched pairs. The graph of the two favorite directions, say north and east, is a union of doubly infinite staircase paths. The remaining finite subgraph has path components, each admitting at most one perfect matching. Equivalently, consecutive edge occupancy bits are forced by the occupancy sum at each vertex and the starting bit. Thus the code determines the box. Subadditivity bounds its entropy by the sum of the one-symbol entropies plus the boundary cost. Divide by the number of black vertices and take a box limit. The last inequality is maximized at $p=q$ for fixed $\delta$.
+
+For the square slope diamond in the usual convention, its four sides correspond to choices of the two favorite directions with $\delta=0$. This proves zero area entropy on the boundary and bounds the loss of entropy as a slope approaches it. The interior classification uses \href{https://arxiv.org/pdf/math-ph/0311005\#page=6}{slope uniqueness}.
+
+Lean checks the path decoding recurrence and the two-term entropy bound, including vanishing probabilities. The geometric coding and entropy limit are in prose.
+
+
+For an interior slope the ergodic unit-weight Gibbs measure has positive entropy. One way to see positivity is to start at slope zero, where independent choices of the two tilings on disjoint two-by-two boxes, with randomized offset, give a positive entropy lower bound. Each interior slope is a convex combination of zero with a boundary slope, with strictly positive coefficient on zero. The extremal boundary directions have deterministic matchings and their convex combinations realize the sides. Affinity of the entropy rate and the fixed-slope variational principle give the assertion. Thus the boundary estimate and interior uniqueness classify the positive-entropy ergodic uniform Gibbs laws.
+
+\section{Maximum entropy without the spanning-tree correspondence}
+
+For square-grid dominoes use the subgroup of translations preserving the two colors. Entropy rates are per site. A measure of maximal entropy is conditionally uniform in any finite box. Indeed otherwise conditioning on a sufficiently thick finite collar gives a positive average entropy deficit relative to uniform legal fillings, by convergence of finite conditional entropies.
+
+\textbf{Resample} the interiors of periodically spaced boxes, with collars disjoint, independently uniformly given the retained exterior. The exterior entropy rate is unchanged. By the chain rule the old conditional entropy per resampled box was at most its entropy given the collar. The new conditional entropy is the expected log number of legal fillings, since legality is local. Taking large regions loses only boundary terms. Randomizing the periodic offset restores invariance and preserves this positive entropy gain, impossible.
+
+Apply the same argument to maximizing ergodic components, using affinity of entropy rate. At unit weights free energy is negative entropy. \href{https://arxiv.org/pdf/math-ph/0311005\#page=6}{Sheffield's classification as stated in Kenyon, Okounkov and Sheffield} gives a unique minimizing slope and a unique ergodic Gibbs law there. Symmetry places that slope at the center of the square-grid slope polygon. The minimizing law is therefore invariant under all translations. Every full-translation maximizer also maximizes under the subgroup, proving uniqueness without using trees.
+
+Lean checks the scalar strict-convexity implication along a symmetric line. The resampling and classification inputs are written arguments.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{DimerPrinciples.uniqueCenter} checks the symmetric strict-convexity step. The BoundaryEntropy module checks the path and entropy estimates. Resampling, the entropy limit and the classification theorem are explained in the text.\par}
+
+The accompanying \texttt{Kenyon180.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CKP} Henry Cohn, Richard Kenyon, James Propp, \href{https://arxiv.org/pdf/math/0008220}{\emph{A variational principle for domino tilings}}.
+\bibitem{KPW} Richard W. Kenyon, James G. Propp, David B. Wilson, \href{https://arxiv.org/pdf/math/9903025v2\#page=3}{\emph{Trees and Matchings}}.
+\bibitem{KOS} R. Kenyon, A. Okounkov and S. Sheffield, \emph{Dimers and amoebae}, \href{https://arxiv.org/abs/math-ph/0311005}{arXiv:math-ph/0311005}.
+\bibitem{QuestionSource} Richard W. Kenyon, James G. Propp, David B. Wilson, \href{https://arxiv.org/pdf/math/9903025v2\#page=3}{Trees and Matchings, Introduction, paragraph before the outline}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Joint fluctuations of triangular quadri-tilings},
+pdfsubject={Kenyon research questions, no. 306}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Joint fluctuations of triangular quadri-tilings}\\[0.4em]
+\large Kenyon research questions, no. 306}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In the two-layer triangular quadri-tiling model, the second random height is determined by the environment in which the first matching is sampled. De Tilière proved that the limiting heights are independent planar Gaussian free fields in the same normalization. We characterize all real linear changes of height coordinates that preserve independence.
+
+\end{abstract}
+
+\section{A random graph in the first layer}
+
+The question in \cite[preprint, Section 1.2.3]{D} asks what
+happens to two heights on the same random surface. The author
+credits Richard Kenyon with proposing the questions of that
+paper. Here the environment of one matching is itself selected
+by the other matching, so two separate marginal laws would
+leave the main dependence issue undecided.
+
+A triangular quadri-tiling can be described by first sampling a
+lozenge tiling of the triangular lattice, then drawing the
+diagonals of the lozenges and sampling a matching on the dual
+of this refined tiling. Each matched pair of triangles forms
+a quadri-tile. We take precisely the law $P$ of
+\cite[Sections 1.2 and 2.4]{D}: the first stage uses the
+critical lozenge measure and the conditional second stage the
+local critical dimer measure of the selected graph \cite{Q}.
+Number the heights as in the source, so $h_1$ describes the
+refinement and $h_2$ the underlying lozenges.
+
+With triangular lattice edge length $\epsilon$, evaluate both
+heights on the shared triangular vertices. For a smooth compactly
+supported function $\varphi$ of zero integral write
+\[
+ H_{i,\epsilon}(\varphi)=\frac{\sqrt3}{2}\epsilon^2
+      \sum_{v\in V(\mathbb T_\epsilon)}\varphi(v)h_{i,\epsilon}(v),
+      \qquad i=1,2.
+\]
+The factor is the area per lattice vertex. The heights are
+taken in the flow normalization of \cite{D}.
+
+\section{Joint convergence}
+
+\begin{theorem}[De Tilière {\cite[Corollary 2]{D}}]
+On every finite family of tests the pair of fields converges
+jointly to $(F_1,F_2)/\sqrt\pi$, where $F_1,F_2$ are independent
+whole-plane Gaussian free fields, with Green kernel
+$-(2\pi)^{-1}\log|x-y|$.
+\end{theorem}
+
+The distinction between marginal convergence and joint convergence
+is essential. The argument in \cite[Section 6]{D} conditions on
+the lozenge environment. Its uniform estimate for the conditional
+height observables enables the joint calculation. The statement
+does not require a separate assertion that $P$ minimizes free
+energy among all two-layer measures.
+
+\section{Dependence in other height coordinates}
+
+Set $X=F_1/\sqrt\pi$ and $Y=F_2/\sqrt\pi$, and let $C$ be the
+common covariance on tests,
+\[
+     C(\varphi,\psi)=-\frac1{2\pi^2}\iint
+       \varphi(x)\psi(y)\log|x-y|\,dx\,dy .
+\]
+\begin{proposition}
+The limiting fields obtained from rows $(a,b)$ and $(c,d)$
+of a fixed real matrix are independent exactly when $ac+bd=0$.
+The transformed pair has the original law exactly when the
+matrix is orthogonal.
+\end{proposition}
+\begin{proof}
+For each finite list of tests the linear change commutes with
+convergence in distribution. The mixed covariance is
+\[
+ \Cov\big((aX+bY)(\varphi),(cX+dY)(\psi)\big)
+            =(ac+bd)\,C(\varphi,\psi).
+\]
+Joint Gaussianity gives sufficiency. For necessity use the
+same test in each slot with positive variance. For example,
+$\varphi=-\Delta u$ for a nonconstant smooth compactly supported
+$u$ has variance $\|\nabla u\|_2^2/\pi$ by the Green identity.
+To retain the original law we also need $a^2+b^2=c^2+d^2=1$
+by the two variances. Conversely these three identities give
+all original covariances and hence every joint Gaussian law.
+\end{proof}
+
+The normalized sum and difference therefore have the same joint
+limit as the original heights. In contrast the unnormalized sum
+and the first field have correlation $1/\sqrt2$ on each common
+test of positive variance. Independence here is a property of
+the limiting pair under the specified law.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TwoHeights.independent} verifies the covariance of two linear combinations, \texttt{TwoHeights.rotate} and \texttt{TwoHeights.mixing} verify orthogonal invariance, and \texttt{TwoHeights.wick} checks the scalar product of the two covariance factors. The joint scaling theorem and the Gaussian interpretation use the cited work and the argument in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon306.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} B.~de Tilière,
+\href{https://doi.org/10.1016/j.anihpb.2006.10.002}{Scaling limit of isoradial dimer models and the case of triangular quadri-tilings},
+Ann.\ Inst.\ H.\ Poincaré Probab.\ Statist.\ \textbf{43} (2007), 729--750.
+\href{https://arxiv.org/pdf/math/0512395v1\#page=6}{Earlier version, attribution in Section 1.3}.
+\href{https://www.numdam.org/article/AIHPB_2007__43_6_729_0.pdf}{Journal text}.
+\bibitem{Q} B.~de Tilière,
+\href{https://arxiv.org/pdf/math/0403324v3\#page=4}{Quadri-tilings of the plane},
+Theorem~1.1 and Section~5.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

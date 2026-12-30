@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Sy}{\mathfrak S}
+\newcommand{\ipk}{\operatorname{ipk}}
+\newcommand{\ilpk}{\operatorname{ilpk}}
+\newcommand{\ides}{\operatorname{ides}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Ds}{\mathcal D^\sharp}
+\newcommand{\Ex}{\mathbb E}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\title{Permutations avoiding a consecutive pattern:\\ real zeros of the inverse descent and inverse peak polynomials}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\hypersetup{pdftitle={Permutations avoiding a consecutive pattern: real zeros of the inverse descent and inverse peak polynomials},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Elizalde, Troyka and Zhuang conjectured that the polynomials which count the permutations avoiding certain consecutive patterns by inverse descents, inverse peaks and inverse left peaks have only real zeros. The patterns are $12\cdots m$, $m\cdots21$, $12\cdots(a-1)(a+1)a(a+2)\cdots m$, $2134\cdots m$ and $12\cdots(m-2)m(m-1)$. We prove the conjecture. We count sign changes: near $0$ and $\infty$ one term of an alternating series dominates, and in the middle we use Poisson summation. The proof is computer-assisted. A finite number of constants is computed with interval arithmetic, and the cases with small $n$ are checked exactly.
+\end{abstract}
+\section{The result}
+A permutation $\pi=\pi_1\cdots\pi_n$ contains the consecutive pattern $\sigma\in\Sy_m$ if some factor $\pi_{r+1}\cdots\pi_{r+m}$ has the same relative order as $\sigma$. Let $\Sy_n(\sigma)$ be the set of all $\pi\in\Sy_n$ that do not contain it. A peak of $\tau\in\Sy_n$ is an index $1<i<n$ with $\tau_{i-1}<\tau_i>\tau_{i+1}$. For a left peak also $i=1$ is allowed, with $\tau_0=0$. Let $\ides(\pi)$, $\ipk(\pi)$, $\ilpk(\pi)$ be the numbers of descents, peaks and left peaks of $\pi^{-1}$, and
+\[
+A_{\sigma,n}(t)=\sum_{\pi\in\Sy_n(\sigma)}t^{\ides(\pi)},\quad P_{\sigma,n}(t)=\sum_{\pi\in\Sy_n(\sigma)}t^{\ipk(\pi)},\quad P^{\ell}_{\sigma,n}(t)=\sum_{\pi\in\Sy_n(\sigma)}t^{\ilpk(\pi)} .
+\]
+The following is Conjecture 5.7 of \cite{ETZ}, where it was tested for $m\le50$ and $n\le70$. It extends \cite[Conjecture 6.1]{Z}.
+
+\begin{theorem}\label{main}
+Let $\sigma$ be one of the patterns $12\cdots m$, $m\cdots21$, $2134\cdots m$, $12\cdots(m-2)m(m-1)$ with $m\ge3$, or $\sigma^{(m,a)}:=12\cdots(a-1)(a+1)a(a+2)\cdots m$ with $m\ge5$, $2\le a\le m-2$. Then $A_{\sigma,n}$, $P_{\sigma,n}$ and $P^\ell_{\sigma,n}$ have only real zeros for all $n\ge1$.
+\end{theorem}
+
+Reversing the order of the values changes $\sigma=12\cdots m$ into $m\cdots21$, $\ides$ into $n-1-\ides$, and $\ipk$ into the number of valleys. We will see that for $\ipk$ both patterns have the same polynomials.
+
+\emph{Idea.} There are numbers $f(k)$, counting certain words in an alphabet that depends on $k$, such that the zeros in question come from the zeros of $M(t)=(1-t)^{n+1}\sum_{k\ge0}f(k)t^k$. In many cases $f(k)$ is close to a multiple of $k^n$. For $t<0$ the series is alternating. If $t$ is chosen such that the terms with $k=j\pm1$ are equal and $f(j)^2>4f(j-1)f(j+1)$, then the term with $k=j$ determines the sign. This works for $j$ up to a constant times $\sqrt n$. The other sign changes are found by Poisson summation, which works for $\abs{\log\abs t}\le C\sqrt n$. The two ranges overlap. Only the values of $f$ at integers are used for small $k$. This is important, since the zeros of $f$ as a polynomial can be far away from the imaginary axis.
+
+For some of the patterns we also have a different proof, which uses a method of Alexandersson \cite[Section 7]{A} and the complex zeros of $f$. It fails for $2134\cdots m$ and is not needed here.
+
+\section{Counting sign changes}\label{signs}
+Let $n\ge2$, $-1<\theta<1$, and let $P(c)=\sum_{i=0}^n\alpha_ic^{n-i}$ be a real polynomial with $\alpha_0>0$. Let $f(k)=P(k+\theta)$ and $f^*(k)=(-1)^nf(-k)$ for $k\in\mathbb Z$. Then
+\[
+M(t)=(1-t)^{n+1}\sum_{k\ge0}f(k)t^k=-(1-t)^{n+1}\sum_{k\ge1}f(-k)t^{-k}
+\]
+is a polynomial of degree $\le n$. We assume that there are $\kappa\ge0$ and $\kappa^*\ge1$ with the following properties: $f(k)=0$ for $0\le k<\kappa$, $f(k)>0$ for $k\ge\kappa$, $f^*(k)=0$ for $1\le k<\kappa^*$, and $f^*(k)>0$ for $k\ge\kappa^*$. We also assume $f(0)=0$ if $\theta\le0$. Then $M$ has a zero of order $\kappa$ at $0$, and its degree is $n+1-\kappa^*$. So it has $n+1-\kappa-\kappa^*$ other zeros. Let
+\[
+S(u)=(1+e^{-u})^{-n-1}M(-e^{-u})\qquad(u\in\mathbb R).
+\]
+For $u>0$ this is $\sum_{k\ge0}(-1)^kf(k)e^{-ku}$, and $S(-u)=(-1)^{n+1}\sum_{k\ge1}(-1)^kf^*(k)e^{-ku}$. For $k>\kappa$ let
+\[
+r_k=2\log f(k)-\log f(k-1)-\log f(k+1),\qquad u_k=\tfrac12\bigl(\log f(k+1)-\log f(k-1)\bigr).
+\]
+\begin{lemma}\label{outer}
+Let $J>\kappa$. Suppose that $r_k>\log4$ for $\kappa<k\le J$ and $r_k>0$ for all $k>J$. Then $u_{\kappa+1}>\dots>u_J>0$, $(-1)^jS(u_j)>0$ for $\kappa<j\le J$, and $(-1)^\kappa S(u)>0$ for all large $u$.
+\end{lemma}
+\begin{proof}
+The quotients $f(k+1)/f(k)$, $k\geq\kappa$, are strictly decreasing with limit $1$. So they are $>1$, and the first claim follows. Let $a_k=f(k)e^{-ku_j}$. Then $a_{j-1}=a_{j+1}<\frac12a_j$. The quotients $a_{k+1}/a_k$ are decreasing. So $a_k$ decreases for $k\ge j$ and increases for $\kappa\leq k\le j$. Hence $(-1)^jS(u_j)\ge a_j-a_{j-1}-a_{j+1}>0$, because the other terms form two alternating sums that begin with a positive term.
+\end{proof}
+The same argument applies to $f^*$. Let $r_k^*$ and $u_k^*$ be defined with $f^*$ in place of $f$. If $f^*$ and some $J^*>\kappa^*$ satisfy the assumptions, then
+\[ (-1)^{n+1+j}S(-u_j^*)>0\quad(\kappa^*<j\le J^*),\qquad (-1)^{n+1+\kappa^*}S(-u)>0\quad\text{for all large }u. \]
+
+For $w\ne0$ let $Q(w)=\sum_{i=0}^n\alpha_i\,(n-i)!\,w^{-(n-i+1)}$, so $Q(w)=\int_0^\infty P(c)e^{-cw}dc$ for $\Re w>0$.
+\begin{lemma}\label{poisson}
+For $u\in\mathbb R$ and $w_h=u+(2h+1)\pi i$ we have $e^{-\theta u}S(u)=2\Re\sum_{h\ge0}e^{(2h+1)\pi i\theta}Q(w_h)$. The part of $Q$ with $w^{-1}$ gives a convergent series, and for the other parts the convergence is absolute.
+\end{lemma}
+\begin{proof}
+For $0<\theta<1$ we have $\sum_{k\ge0}e^{-(k+\theta)w}=\frac{e^{-\theta w}}{1-e^{-w}}=\sum_{h\in\mathbb Z}\frac{e^{2\pi ih\theta}}{w+2\pi ih}$ (symmetric summation). We apply $(-\frac d{dw})^q$ and get
+\[
+\sum_{k\ge0}(k+\theta)^qe^{-(k+\theta)w}=\sum_{h\in\mathbb Z}e^{2\pi ih\theta}\frac{q!}{(w+2\pi ih)^{q+1}}\qquad(q\ge0).
+\]
+If $-1<\theta\le0$, the term with $k=0$ does not contribute to $\sum_kf(k)e^{-(k+\theta)w}$. For $\theta<0$ we can use the formula with $\theta+1$ and $k-1$. For $\theta=0$ we have $\alpha_n=f(0)=0$, and for $q\geq1$ the formula follows from $\frac1{1-e^{-w}}=\frac12+\sum_h\frac1{w+2\pi ih}$. Now let $w=u+\pi i$. Then $\sum_kf(k)e^{-(k+\theta)w}=e^{-\pi i\theta}e^{-\theta u}S(u)$ for $u>0$. The terms with $h\geq0$ and with $-1-h$ are conjugate to each other after multiplication by $e^{\pi i\theta}$. Both sides are analytic in $u$ on $\mathbb R$.
+\end{proof}
+
+\begin{proposition}\label{crit}
+Let $J$, $J^*$ be as in Lemma~\ref{outer} and let $U\ge\max(u_J,u^*_{J^*})$. For $\abs u\le U$ and $w=u+\pi i$ let $E(u)=Q(w)\,w^{n+1}/(n!\,\alpha_0)$. Suppose that $B<\pi$ and that for $\abs u\le U$
+\begin{enumerate}
+\item[{\rm(a)}] $E(u)\ne0$, and $\abs{\arg E(u)}\le B$ for the principal value,
+\item[{\rm(b)}] $\bigl\lvert\sum_{h\ge1}e^{(2h+1)\pi i\theta}Q(w_h)\bigr\rvert<\abs{Q(w)}$,
+\item[{\rm(c)}] $\abs{(n+1)\arg(u_J+\pi i)-\pi(J+\theta)}+B<\pi$ and $\abs{(n+1)\arg(u^*_{J^*}+\pi i)-\pi(J^*-\theta)}+B<\pi$.
+\end{enumerate}
+Then all zeros of $M$ are real and $\le0$, and the zeros different from $0$ are simple.
+\end{proposition}
+\begin{proof}
+Let $\phi(u)=\pi\theta-(n+1)\arg w+\arg E(u)$ with $\arg w\in(0,\pi)$. This is a continuous argument of $e^{\pi i\theta}Q(w)$. By (b) and Lemma~\ref{poisson}, if $\phi(u)=-\pi q$ with $q\in\mathbb Z$, then $\sgn S(u)=(-1)^q$. By (c), $\abs{\phi(u_J)+\pi J}<\pi$. Since $\arg(-u+\pi i)=\pi-\arg(u+\pi i)$, we also have $\abs{\phi(-u^*_{J^*})+\pi N}<\pi$ for $N=n+1-J^*$. So $\phi$ has all values $-\pi q$ with $J<q<N$ between $-u^*_{J^*}$ and $u_J$. The signs of $S$ at $u_J$ and $-u^*_{J^*}$ are $(-1)^J$ and $(-1)^N$. Hence there are at least $N-J$ sign changes in $[-u^*_{J^*},u_J]$ (this is trivial for $N\leq J$). By Lemma~\ref{outer} there are $J-\kappa$ sign changes in $[u_J,\infty)$ and $J^*-\kappa^*$ in $(-\infty,-u^*_{J^*}]$. The sum is $n+1-\kappa-\kappa^*$.
+\end{proof}
+
+\section{Words}\label{words}
+\emph{Inverse descents.} We number equal letters of a word from left to right. The number of words $w\in\{1,\dots,k\}^n$ with a given standardization $\pi$ is $\binom{k+n-1-\ides(\pi)}n$. So if $f(k)$ is the number of words of length $n$ over $\{1,\dots,k\}$ whose standardization avoids $\sigma$, then $\sum_{k\ge0}f(k)t^k=tA_{\sigma,n}(t)(1-t)^{-n-1}$. We put $b=k$.
+
+\emph{Inverse peaks and left peaks.} Here we use words over $-1<1<-2<2<\dots<-k<k$, and for left peaks over $0<-1<1<\dots<-k<k$. In the standardization equal letters $\ge0$ are numbered from left to right, and equal negative letters from right to left. By the theory of enriched $P$-partitions \cite{St} and its version for left peaks \cite{P}, the number of words with standardization $\pi\in\Sy_n$ is the coefficient of $t^k$ in
+\begin{equation}\label{St}
+\tfrac12\,\frac{(4t)^{\ipk(\pi)+1}(1+t)^{n-1-2\ipk(\pi)}}{(1-t)^{n+1}}\qquad\text{and}\qquad\frac{(4t)^{\ilpk(\pi)}(1+t)^{n-2\ilpk(\pi)}}{(1-t)^{n+1}}\qquad(n\ge1),
+\end{equation}
+respectively. Let $2^nf(k)$ be the number of words of length $n$ whose standardization avoids $\sigma$, and put $b=k$ for inverse peaks and $b=k+\frac12$ for inverse left peaks. So $2b$ is the number of letters. Then
+\[
+2^nM(t)=2t(1+t)^{n-1}P_{\sigma,n}\Bigl(\frac{4t}{(1+t)^2}\Bigr)\quad\text{or}\quad2^nM(t)=(1+t)^nP^\ell_{\sigma,n}\Bigl(\frac{4t}{(1+t)^2}\Bigr).
+\]
+If all zeros of $M$ are real and $\le0$, then $P_{\sigma,n}$ and $P^\ell_{\sigma,n}$ are real-rooted: if $\tau\ne0$ is a zero, then there is $t\notin\{0,-1\}$ with $4t=\tau(1+t)^2$, so $M(t)=0$, $t<0$ and $\tau<0$.
+
+\emph{Blocks.} For a permutation $\pi\in\Sy_l$ let $e_\pi(b)$ be the number of words with standardization $\pi$, divided by $2^l$ in the case of peaks. By \eqref{St} it is a convex combination of the polynomials $\binom{b+l-1-d}l$, $0\le d\le l-1$, for inverse descents and inverse peaks, and of $\binom{b-\frac12+l-d}l$, $0\le d\le l$, for inverse left peaks. The absolute values of the $l$ linear factors, in increasing order, are at most $\abs b+\frac12,\abs b+\frac32,\dots$ So
+\begin{equation}\label{block}
+\abs{e_\pi(b)}\le\frac1{l!}\prod_{i=0}^{l-1}\bigl(\abs b+i+\tfrac12\bigr)\qquad(b\in\mathbb C).
+\end{equation}
+The leading coefficient of $e_\pi$ is $1/l!$. Moreover, $e_\pi(0)=0$ for inverse descents and inverse peaks.
+
+\emph{The cluster method.} Let $P_n(b)=f(k)$ and $P_0=1$. The Goulden--Jackson method \cite{ETZ,Z} gives $\sum_nP_n(b)x^n=1/D(b,x)$ with
+\begin{equation}\label{D}
+D(b,x)=1-bx-\sum_{l\ge2}E_l(b)x^l,\qquad E_l=\sum_{j\ge1}(-1)^j\sum_\pi e_\pi ,
+\end{equation}
+where the inner sum is over the clusters of length $l$ with $j$ copies: $\pi\in\Sy_l$ with $j$ marked occurrences of $\sigma$ that cover $\pi$, such that neighbouring occurrences overlap. For real $s$ let $g_{s,l}(b)=[x^l](1-\frac{x^2}4)^s\bigl(\frac{1+x/2}{1-x/2}\bigr)^b$. Then $g_{s,0}=1$, $g_{s,1}=b$ and
+\begin{equation}\label{rec}
+(l+1)g_{s,l+1}=b\,g_{s,l}+\tfrac14(l-1-2s)g_{s,l-1}\qquad(l\ge1).
+\end{equation}
+
+\begin{lemma}\label{E}
+{\rm(a)} Let $\sigma=12\cdots m$ or $\sigma=m\cdots21$. Then $D=\sum_{j\ge0}(h_{jm}x^{jm}-h_{jm+1}x^{jm+1})$. For inverse descents $h_l=\binom{b+l-1}l$ for $12\cdots m$ and $h_l=\binom bl$ for $m\cdots21$. For inverse peaks $h_l=g_{0,l}$ in both cases. For inverse left peaks $h_l=g_{-1/2,l}$ for $12\cdots m$ and $h_l=g_{1/2,l}$ for $m\cdots21$.
+
+{\rm(b)} Let $\sigma=\sigma^{(m,a)}$ and $\nu=\min\{a,m-a\}$. The number $c_{j,l}$ of clusters with $j$ copies and length $l$ is the number of $(i_1,\dots,i_{j-1})\in\{1,\dots,\nu\}^{j-1}$ with $jm-\sum i=l$. For all of them $e_\pi=\binom{b+l-1-j}l$, $g_{j,l}$, $g_{j-1/2,l}$ for inverse descents, inverse peaks and inverse left peaks.
+
+{\rm(c)} Let $\sigma=2134\cdots m$ or $\sigma=12\cdots(m-2)m(m-1)$. All clusters with $j$ copies have length $l=(m-1)j+1$, and their number is $C_j=\prod_{i=1}^{j-1}\bigl(i(m-1)+1\bigr)$. For inverse descents, and for inverse left peaks, both patterns have the same polynomials $E_l$.
+\end{lemma}
+\begin{proof}
+(a) The formula for $D$ is well known for words without increasing factors of length $m$, and $h_l$ is the number of words with increasing or decreasing standardization, divided by $2^l$ for peaks.
+
+(b) If $\sigma$ overlaps itself in $i<m$ letters, then the prefix and the suffix of length $i$ of $\sigma$ have the same relative order. The prefix has a descent if $i>a$, at the position $a$. The suffix has a descent if $i>m-a$, at the position $a-m+i<a$. So both have no descent, and $i\le\nu$. Every such $i$ is possible. Consider $j$ occurrences that start at the positions $s_1<\dots<s_j$, with $s_{h+1}-s_h=m-i_h\ge\frac m2$, and total length $l$. Consider the list $1,2,\dots,l$ of all positions, and exchange the neighbours $s_h+a-1$ and $s_h+a$ for all $h$. These $j$ pairs are disjoint. As $i_h\le\nu$, the positions of an occurrence contain at most one element of each of the other pairs. So the new list is $\pi^{-1}$ for a permutation $\pi$ that has $\sigma$ at all these places. It is the only one: as $2\le a\le m-2$ and neighbouring occurrences have a common letter, any two neighbours in the new list belong to one of the occurrences, and this occurrence gives the order of the letters at the two positions. Hence $\ides(\pi)=\ipk(\pi)=\ilpk(\pi)=j$. For peaks we write $(4t)^j=((1+t)^2-(1-t)^2)^j$ in \eqref{St} and get $e_\pi=\sum_i(-\frac14)^i\binom jig_{0,l-2i}=g_{j,l}$, and in the same way $g_{j-1/2,l}$ for left peaks.
+
+(c) The pattern $2134\cdots m$ overlaps itself only in one letter. So a cluster $\pi$ consists of letters $b_0<\dots<b_1<\dots<b_j$, with $m-3$ letters between $b_{h-1}$ and $b_h$, and of letters $a_h<b_{h-1}$, $1\le h\le j$. This is a forest, and by the hook formula the number of such $\pi$ is $l!$ divided by the product of the hooks. The hooks of the letters $a_h$ are $1$, and the hooks along the chain are the numbers $2,3,\dots,l$ without $i(m-1)+1$, $1\le i<j$. The other pattern is the reverse complement of the first one. This operation preserves $\ides$, and the alphabet for left peaks is symmetric.
+\end{proof}
+
+By (a), \eqref{rec} and (b), $D(-b,-x)=D(b,x)$ for both kinds of peaks. This is also true for the patterns in (c), because $M$ is palindromic up to a power of $t$, by \eqref{St}. For inverse left peaks it follows that $f^*(k)=f(k-1)$ and $\kappa^*=\kappa+1$, and for inverse peaks $f^*=f$. For inverse descents $f^*(k)$ is the number of words over $\{1,\dots,k\}$ for which equal letters are numbered from right to left. The numbers $\kappa$ and $\kappa^*$ are as follows. Let $n\ge m$. For inverse descents $\kappa=1$, except $\kappa=2$ for $12\cdots m$, and $\kappa^*=1$ if $\sigma\ne m\cdots21$. For inverse peaks $\kappa=1$. For inverse left peaks $\kappa=0$, except $\kappa=1$ for $12\cdots m$. If $n<m$, then $f(k)=b^n$ and $\kappa=\kappa^*=1$, or $\kappa=0$, $\kappa^*=1$ for left peaks. We do not consider $m\cdots21$ for inverse descents and for inverse peaks separately.
+
+\section{Estimates for large $n$}\label{est}
+In this section $\sigma$ is not one of the patterns in Lemma~\ref{E}(c). Let $s$ be a real number with $\abs s<1$, $b=c+s$ and
+\[
+\D(\eps,y)=D\bigl(s+\tfrac1\eps,\eps y\bigr)=1-(1+s\eps)y-\sum_{l\ge2}\eps^lE_l\bigl(s+\tfrac1\eps\bigr)y^l .
+\]
+The coefficients are polynomials in $\eps$. We have $c=k+\theta$ with $\theta=-s$ for inverse descents and inverse peaks, and $\theta=\frac12-s$ for inverse left peaks.
+
+\emph{Assumption} (H). There are $0<\rho<1$, $R$ and $\mu>0$ such that $\D$ is analytic for $\abs\eps\le\rho$, $\abs y\le R$, and for each $\abs\eps\le\rho$ there is exactly one zero $y(\eps)$ of $\D(\eps,\cdot)$ in $\abs y<R$, it is simple, and $\abs{\D(\eps,y)}\ge\mu$ for $\abs y=R$. Let $y_0=y(0)>0$, $A(\eps)=-1/(y\,\partial_y\D(\eps,y))$ at $y=y(\eps)$, $A_0=A(0)>0$, and let
+\[
+\ell(\eps)=\log\frac{y(\eps)}{y_0},\qquad\abs{\ell(\eps)}\le\Lambda<1,\qquad\Bigl\lvert\log\frac{A(\eps)}{A_0}\Bigr\rvert\le a,\qquad\abs{y(\eps)}\leq y_1<R\qquad(\abs\eps\le\rho).
+\]
+We choose $s$ such that $\ell'(0)=0$. For peaks this means $s=0$, since $\ell$ is even. Let $\lambda=\Lambda/\rho^2$, and suppose $2\lambda\rho^2<1$.
+
+By the residue theorem $F_n(\eps):=[y^n]\,\D(\eps,y)^{-1}=A(\eps)y(\eps)^{-n}+r_n(\eps)$ with $\abs{r_n}\le R^{-n}/\mu$. Let
+\[
+e_n=\frac{(y_1/R)^ne^a}{\mu A_0},\qquad a_n=a-2\log(1-e_n) .
+\]
+Then $F_n(\eps)=F_n(0)\exp(-n\ell(\eps)+\beta_n(\eps))$ with $\abs{\beta_n}\le a_n$, $\beta_n(0)=0$, and $P(c)=c^nF_n(\frac1c)$, $\alpha_0=F_n(0)\ge A_0(1-e_n)y_0^{-n}$. The coefficients of $\ell=\sum_{i\ge2}\ell_i\eps^i$ and $\beta_n=\sum_{i\ge1}\beta_{n,i}\eps^i$ are real, with $\abs{\ell_i}\le\Lambda\rho^{-i}$ and $\abs{\beta_{n,i}}\le a_n\rho^{-i}$. By Schwarz's lemma $\abs{\ell(\eps)}\le\lambda\abs\eps^2$ and $\abs{\beta_n(\eps)}\le a_n\abs\eps/\rho$.
+
+\emph{The outer region.} Let $c=k+\theta>1+\frac1\rho$ and $q=\frac1{\rho(c-1)}$. The second derivatives of $\ell(\frac1z)$ and $\beta_n(\frac1z)$ on $[c-1,c+1]$ are at most $\sum_{i\ge2}i(i+1)\Lambda\rho^{-i}(c-1)^{-i-2}$ and $\sum_{i\geq1}i(i+1)a_n\rho^{-i}(c-1)^{-i-2}$ in absolute value. As $-n\log(1-c^{-2})\ge nc^{-2}$, we get
+\begin{equation}\label{rk}
+r_k\ge\frac n{c^2}\bigl(1-\eta_n(c)\bigr),\qquad\eta_n(c)=\frac{\lambda c^2}{(c-1)^4}\cdot\frac{2(3-3q+q^2)}{(1-q)^3}+\frac{2a_nc^2}{n\rho(c-1)^3(1-q)^3} .
+\end{equation}
+The function $\eta_n(c)$ decreases in $n$ and in $c$. Let $J$ be the largest integer with $J+\theta\le\frac34\sqrt n$. For $f^*$ the same is true with $\theta^*=-\theta$ for inverse descents and inverse peaks, and there is nothing to do for inverse left peaks, because $f^*(k)=f(k-1)$.
+
+Moreover, $\abs{u_J-\frac n2\log\frac{c+1}{c-1}}\le\delta_n$ for $c=J+\theta$, where
+\[
+\delta_n=\frac{n\lambda(2-q)}{(1-q)^2(c-1)^3}+\frac{a_n}{\rho(1-q)^2(c-1)^2}\qquad\text{at }c=\tfrac34\sqrt n-1 .
+\]
+Let $U$ be the value of $\frac n2\log\frac{c+1}{c-1}+\delta_n$ at $c=\frac34\sqrt n-1$. Then $u_J\le U$. Let $W=\sqrt{U^2+\pi^2}$ and $\omega=W/\sqrt n$. This number decreases in $n$.
+
+\emph{The middle region.} Let $T$ be a random variable with density $\tau^ne^{-\tau}/n!$ on $(0,\infty)$. Since $\Ex T^{-i}=(n-i)!/n!$ for $i\leq n$, we have
+\begin{equation}\label{gamma}
+Q(w)=\frac{n!\,\alpha_0}{w^{n+1}}\;\Ex\,\widehat F\Bigl(\frac wT\Bigr),\qquad\widehat F(\eps)=\frac{F_n(\eps)}{F_n(0)}=e^{-n\ell(\eps)+\beta_n(\eps)} .
+\end{equation}
+Let $x_2=\frac{13}{20}$, $q=\frac\omega{\rho x_2\sqrt n}$ and
+\begin{align*}
+B&=\frac{\pi\lambda\omega(2-q)}{(1-q)^2x_2^2\sqrt n}+\frac{\pi a_n}{\rho x_2n(1-q)^2},&L&=\tfrac12\cos B\cdot\exp\Bigl(-\frac{\lambda\omega^2}{x_2^2}-a_nq\Bigr),\\
+v&=\frac1{n!}\Bigl(\frac{e^\Lambda W}\rho\Bigr)^n,&V&=e^{a_n}\Bigl((1+x_2n)v+x_2n\,\frac{(x_2n)^ne^{-x_2n}}{n!}\,e^{\lambda\omega^2/x_2^2}\Bigr),
+\end{align*}
+\begin{align*}
+Z&=(n+2)V+n\,1.35^{-n}e^{a_n+1.8225\,\lambda\omega^2/x_2^2}+e^{a_n}vW(\log n+2.2)+\frac{e^{a_n+\lambda\omega^2/x_2^2-2\chi}}{1-e^{-4\chi}},\\
+\chi&=\frac{2\pi^2\log2.8225}{1.8225\,\omega^2}-\frac{4\pi^2\lambda}{nx_2^2} .
+\end{align*}
+\begin{proposition}\label{large}
+Suppose that $1.35\,q\le1$, $B<\frac\pi2$, $\chi>0$, $L-V>Z$ and
+\begin{equation}\label{phase}
+\max\Bigl\{\frac{\pi c(1+c\delta_n)}{n-c\delta_n},\ \frac{\pi c}n\Bigl(\frac n{3(c-1)^2-3}+c\delta_n\Bigr)+\frac{(n+1)\pi^3}{3(\frac nc-\delta_n)^3}\Bigr\}+B+\frac{\pi V}{2L}<\pi\quad\text{for }c=\tfrac34\sqrt n .
+\end{equation}
+Then {\rm(a)}--{\rm(c)} of Proposition~\ref{crit} are true with $B+\frac{\pi V}{2L}$ instead of $B$.
+\end{proposition}
+\begin{proof}
+Let $\abs u\le U$, $w=u+\pi i$, so $\abs w\le W=\omega\sqrt n$. We split $\Ex\widehat F(\frac wT)=X_1+X_2$, where $X_1$ is the part with $T\ge x_2n$.
+
+(i) If $\tau\ge x_2n$ and $\eps=\frac w\tau$, then $\abs\eps\le q\rho$ and $\abs{\Im\eps}=\frac\pi\tau$. As $\abs{\Im\eps^i}\le i\abs{\Im\eps}\abs\eps^{i-1}$ and the coefficients are real, $\abs{\arg\widehat F(\eps)}\le B$. Moreover, $\abs{\widehat F(\eps)}\ge\exp(-\lambda\omega^2/x_2^2-a_nq)$, and $\Pr(T\ge x_2n)\geq\Pr(T\geq n)\ge\frac12$. So $\abs{X_1}\ge L$ and $\abs{\arg X_1}\le B$.
+
+(ii) The polynomial $\widehat P(c)=c^n\widehat F(\frac1c)$ satisfies $\abs{\widehat P(c)}\le e^{a_n}h(\abs c)^n$ with $h(r)=re^{\lambda/r^2}$ for $r\ge\frac1\rho$, and $h(r)=e^\Lambda/\rho$ for $r\le\frac1\rho$ by the maximum principle. The function $h$ is continuous and non-decreasing. We have
+\[
+\abs{X_2}\le\frac{\abs w^n}{n!}\int_0^{x_2n}e^{-\tau}\Bigl\lvert\widehat P\Bigl(\frac\tau w\Bigr)\Bigr\rvert d\tau\le V .
+\]
+Indeed, for $\tau\le W/\rho$ the integrand with $\abs w=W$ is at most $e^{a_n}e^{-\tau}(e^\Lambda W/\rho)^n$. For $W/\rho\le\tau\le x_2n$ it is $e^{a_n}e^{-\tau}\tau^ne^{\lambda nW^2/\tau^2}$. Its logarithmic derivative has at most one zero in this interval, where it changes from negative to positive, since $\tau^2(n-\tau)$ increases for $\tau\le\frac23n$. So the maximum is at one of the ends. The bounds increase with $\abs w$.
+
+By (i) and (ii), $\abs{E(u)}\ge L-V>0$ and $\abs{\arg E(u)}\le B+\frac{\pi V}{2L}$.
+
+(iii) Now we estimate $X=\sum_{h\ge1}\abs{w}^{n+1}\abs{Q(w_h)}/(n!\alpha_0)$, with a modification for large $h$. We have
+\[
+\frac{Q(w_h)}{n!\,\alpha_0}=\frac1{w_h^{n+1}}\,\Ex\,\widehat F\Bigl(\frac{w_h}T\Bigr)=\frac1{w_h\,n!}\int_0^\infty e^{-\tau}\widehat P\Bigl(\frac\tau{w_h}\Bigr)d\tau .
+\]
+\emph{Terms with $\abs{w_h}\le1.35\,W$.} The part with $\tau\ge x_2n$ is at most $\abs{w/w_h}^{n+1}\exp(a_n+\lambda\abs{w_h}^2/(nx_2^2))$. Here $\abs{w_h}^2=\abs w^2+4\pi^2h(h+1)$, and $z=4\pi^2h(h+1)/W^2\le1.8225$ gives $\log(1+z)\ge z\,\frac{\log2.8225}{1.8225}$. So this part is at most $\exp(a_n+\lambda\omega^2/x_2^2-h(h+1)\chi)$. The sum over $h\ge1$ gives the last term of $Z$. The part with $\tau\le x_2n$ is at most $V$, since $h(\tau/\abs{w_h})\le h(\tau/\abs w)$ and $\abs{w_h}\ge\abs w$.
+
+\emph{Terms with $\abs{w_h}>1.35\,W$, $h\le n$.} We use $h(\tau/\abs{w_h})\le h(\tau/(1.35W))$. The part with $\tau\le x_2n$ is at most $V$, and the part with $\tau\ge x_2n$ is at most $1.35^{-n}\exp(a_n+1.35^2\lambda\omega^2/x_2^2)$.
+
+\emph{Terms with $h>n$.} By Schwarz's lemma and Bernstein's inequality $\abs{\widehat P(c)-\widehat P(0)}\le2e^{a_n}(e^\Lambda/\rho)^n\rho\abs c(1+(\rho\abs c)^{n-1})$. So the contribution of $\widehat P-\widehat P(0)$ to $X$ is at most $0.1\,e^{a_n}vW$. By the proof of Lemma~\ref{poisson} the sum $2\Re\sum_{h\ge0}e^{(2h+1)\pi i\theta}/w_h$ has absolute value at most $1$, and its terms with $h\le n$ are at most $\frac2{(2h+1)\pi}$. So the contribution of $\widehat P(0)$ is at most $e^{a_n}vW(1+\log n)$ (recall $\widehat P(0)=0$ if $\theta=0$).
+
+Together, the terms with $h\ge1$ contribute at most $Z$, and $Z<L-V\le\abs{E(u)}$. This is (b).
+
+(iv) For (c) let $c=J+\theta\in(\frac34\sqrt n-1,\frac34\sqrt n]$. We have $\frac nc-\delta_n\le u_J\le\frac nc+\frac n{3c(c^2-1)}+\delta_n$ and $\frac\pi u-\frac{\pi^3}{3u^3}\le\arg(u+\pi i)\le\frac\pi u$. This gives $\abs{(n+1)\arg(u_J+\pi i)-\pi c}\le\max\{\dots\}$ as in \eqref{phase}. The proof for $u_{J^*}^*$ is the same.
+\end{proof}
+
+\emph{Dependence on $n$.} If the assumptions of Proposition~\ref{large} are true for $n=n_0$ and $e^\Lambda\omega\cdot2.72\,(1+\frac3{n_0})<0.95\,\rho\sqrt{n_0}$, then they are true for all $n\ge n_0$: $e_n$, $a_n$, $\omega$, $q$, $B$ and the left side of \eqref{phase} decrease, and $n^2v$ and $n^2(x_2e^{1-x_2})^n$ decrease, because $x_2e^{1-x_2}<0.93$. The same is true for the lower bound \eqref{rk}, multiplied by $\frac1n$. So to prove Theorem~\ref{main} for a pattern, a statistic and all $n\ge n_0$, it is enough to verify the following for $n=n_0$:
+\begin{enumerate}
+\item[(C1)] There are $c_1<c_2<\frac34\sqrt{n_0}-1$ such that $\frac{n_0}{c^2}(1-\eta_{n_0}(c))>\log4$ for $c_1\le c\le c_2$ and $\frac{16}9(1-\eta_{n_0}(c_2))>\log4$.
+\item[(C2)] $r_k>\log4$ for $\kappa<k\le c_1-\theta$ and all $n\ge n_0$, and the same for $f^*$ in the case of inverse descents.
+\item[(C3)] The assumptions of Proposition~\ref{large}.
+\end{enumerate}
+For (C2) let $k$ be fixed and $b$ the corresponding number. If $x_k$ is the only zero of $D(b,\cdot)$ in $\abs x\le R_k$ and $\abs{D(b,x)}\ge\mu_k$ for $\abs x=R_k$, then $f(k)=A_kx_k^{-n}(1+e)$ with $A_k=-1/(x_k\partial_xD(b,x_k))$ and $\abs e\le(x_k/R_k)^n/(\mu_kA_k)$. So (C2) follows from a check for $n=n_0$ and $x_{k-1}x_{k+1}>x_k^2$. In the case of $123$ and inverse descents $1/D(2,x)=(1+x+x^2)^2/(1-x^2)$, so $f(2)\le5$. For one letter $D(b,x)=1-bx$ if $\sigma$ does not have an increasing (or, for $f^*$, decreasing) standardization.
+
+\section{The first three types}\label{first}
+We prove Theorem~\ref{main} for $12\cdots m$, $m\cdots21$ and $\sigma^{(m,a)}$. By Lemma~\ref{E} we may assume $a\le\frac m2$.
+
+(1) \emph{$m\le11$.} There are $93$ cases. The constants $s$, $y_0$, $A_0$, $\Lambda$, $a$, $y_1$ were computed with ball arithmetic \cite{F} for suitable $\rho\in[0.45,0.6]$, $R$ and $\mu$, and (H), (C1)--(C3) were verified; see Section~\ref{comp}. The numbers $n_0$ are given in Table~\ref{tab}.
+
+(2) \emph{$m\ge12$.} We take $\rho=0.45$, $R=1.4$ for inverse descents and $\rho=0.55$, $R=1.6$ for peaks. Let $\abs b\le C$ and $\abs x\le r$. For inverse descents every block of length $l$ satisfies $\abs{e_\pi(b)x^l}\le\binom{C+l-1}lr^l$. For peaks we have, by Cauchy's inequality for $\abs x=r'=\frac{r+4}3$, $\abs{g_{s,l}(b)x^l}\le(\frac r{r'})^l(1+\frac{r'^2}4)^s\bigl(\frac{1+r'/2}{1-r'/2}\bigr)^C$ for $s\ge0$, and for $\abs s\le\frac12$ the second factor can be replaced by $(1-\frac{r'^2}4)^{-1/2}$. For $12\cdots m$ and $m\cdots21$ we take the sum over $l\in\{m,m+1,2m,2m+1,\dots\}$. For $\sigma^{(m,a)}$ there are at most $(\frac m2)^{j-1}$ clusters with $j$ copies, and they have length $l\ge\frac{(j+1)m}2$. All these bounds decrease in $m$, so we can use the values for $m=12$. This shows that $\D(\eps,y)$ is close to $1-y$ for $\abs\eps\le\rho$, $\abs y\le R$. We get (H) with constants that do not depend on $m$: $\Lambda\le0.024$, $a\le0.14$, $\mu\ge0.18$ for inverse descents and $\Lambda\le0.002$, $a\leq0.02$, $\mu\ge0.49$ for peaks. The zeros $x_k$ for $k\le5$ are estimated in the same way. Then (C1)--(C3) are true for $n_0=115$ and $n_0=80$, respectively. If $n<m$, we have $f(k)=b^n$, and this is also contained in the estimates for $\sigma^{(m,a)}$.
+
+(3) \emph{$n<n_0$.} Here $M$ was computed exactly, and we found $n+1-\kappa-\kappa^*$ sign changes at suitable points; for peaks we count them in $(-1,0)$ and use that $M$ is palindromic up to a power of $t$. For $m\ge12$ these are all pairs $(m,a)$ with $12\le m\le n\leq120$ for inverse descents and $n\leq85$ for peaks. If $n<2m-\nu$, then the polynomials do not depend on $a$. If $n<m$, then all permutations are counted, and the polynomials do not depend on $\sigma$; these $290$ polynomials were also checked. Together these are $92751$ polynomials. This proves Theorem~\ref{main} for the first three types.
+
+\section{\texorpdfstring{The patterns $2134\cdots m$ and $12\cdots(m-2)m(m-1)$}{The patterns 2134...m and 12...(m-2)m(m-1)}}\label{second}
+Here the number of clusters grows like $j!$, and $D(b,x)$ is only a formal power series in $x$ if $b$ is not an integer. We compare it with a convergent series. Let $l=(m-1)j+1$ as in Lemma~\ref{E}(c), $\beta_l(\upsilon)=\upsilon^lE_l(1/\upsilon)$, and let $\widetilde\beta_l$ be the Taylor polynomial of degree $2$ of $\beta_l$ at $0$. We fix $j_0$ and define
+\[
+D^\sharp(b,x)=1-bx-\sum_{j\le j_0}E_l(b)x^l-\sum_{j>j_0}\widetilde\beta_l\bigl(\tfrac1b\bigr)(bx)^l,\qquad\Ds(\eps,y)=D^\sharp\bigl(s+\tfrac1\eps,\eps y\bigr).
+\]
+By \eqref{block} the coefficients of $\widetilde\beta_l$ are at most $\frac{C_j}{l!}(1,\,l^2,\,\frac12l^4)$, so $\Ds$ is analytic for all $y$. Let $P^\sharp(c)=c^n[y^n]\Ds(\frac1c,y)^{-1}$. This is a polynomial of degree $n$ in $c$. For inverse descents and inverse peaks $D^\sharp(0,x)=1$, so $P^\sharp$ vanishes for $b=0$. In all cases below assumption (H) was verified for $\Ds$ in place of $\D$, with $\ell'(0)=0$ and $\abs s\le0.15$. We use the notation of Section~\ref{est} for $\Ds$. Let $G=A_0e^a+\frac1\mu$. Then the coefficient of $y^i$ in $\Ds(\eps,y)^{-1}$ is at most $GY^{-i}$ in absolute value, for $Y=\abs{y(\eps)}$ and $\abs\eps\le\rho$.
+
+\begin{lemma}\label{pert}
+{\rm(a)} Let $\abs\eps\le\rho$, $Y=\abs{y(\eps)}$, and let $T(y)=\sum_iT_iy^i$ be a power series with $t=\sum_i\abs{T_i}Y^i<\infty$ and $T_0=0$. Then the coefficients of $y^n$ in $(\Ds(\eps,y)-T(y))^{-1}$ and $\Ds(\eps,y)^{-1}$ differ by at most $G(e^{nGt}-1)Y^{-n}$. For $0<z<Y$ with $\frac zY+G\sum\abs{T_i}z^i<1$ the first of these coefficients is at most $Gz^{-n}(1-\frac zY-G\sum\abs{T_i}z^i)^{-1}$.
+
+{\rm(b)} For $\abs\upsilon\le\upsilon_0$ we have $\abs{\beta_l(\upsilon)-\widetilde\beta_l(\upsilon)}\le\frac{C_j}{l!}\cdot\frac{\upsilon_0^3}6\bigl(\frac{l^2}2+0.65\,l\bigr)^3\prod_{i=0}^{l-1}(1+(i+0.65)\upsilon_0)$.
+
+{\rm(c)} Let $k\ge1$ and let $N$ be the number of letters of the alphabet. Then $\abs{E_l(b)}b^{-l}\le N^{j-l}\binom{N+p-1}p$ with $p=(m-2)j+1$, and for $m=3$ also $\abs{E_l(b)}b^{-l}\le\frac1{j!}\prod_{i=0}^{j-1}\bigl(\frac12+\frac{i+1/2}N\bigr)$. The same is true for the alphabets that belong to $f^*$.
+\end{lemma}
+\begin{proof}
+(a) We expand $(\Ds-T)^{-1}=\sum_qT^q(\Ds)^{-q-1}$ and replace all coefficients by the bounds. With $\hat T(z)=\sum\abs{T_i}Y^iz^i$ the result is that the coefficient of $(y/Y)^n$ is at most the coefficient $Gv_n$ of $z^n$ in $G(1-z-G\hat T(z))^{-1}$, and the difference is at most $G(v_n-1)$. The sequence $v_n$ is non-decreasing and $v_n=v_{n-1}+G\sum_i\abs{T_i}Y^iv_{n-i}\le(1+Gt)v_{n-1}$. The second claim is clear, since a power series with non-negative coefficients satisfies $[z^n]H\le H(z)z^{-n}$.
+
+(b) Each block is a combination of products $\prod(1+a_i\upsilon)/l!$ with $\abs{a_i}\le i+\frac12$ after a permutation. The coefficient of $\upsilon^i$ of the product is an elementary symmetric polynomial, and $\sum_{i\ge3}e_i\upsilon_0^i\le\upsilon_0^3e_3\prod(1+\abs{a_i}\upsilon_0)$, $e_3\le\frac16(\sum\abs{a_i})^3$.
+
+(c) $\abs{E_l(b)}b^{-l}N^l$ is the number of words whose standardization is a cluster with $j$ marked copies. In the case of $2134\cdots m$ such a word consists of $p$ letters which form a weakly increasing sequence, and $j$ other letters. For $m=3$ the letters $b_0\le\dots\le b_j$ have positions $\beta_0\le\dots\le\beta_j$ in the alphabet, and there are at most $\beta_{h-1}$ possibilities for the letter $a_h$. So the number is at most $N\,h_j(1,\dots,N)$ with the complete homogeneous polynomial $h_j$. The power sums satisfy $p_i\le N^{i-1}p_1$, so $\sum_jh_jz^j=\exp\sum_ip_i\frac{z^i}i$ is bounded by $(1-Nz)^{-p_1/N}$, coefficient by coefficient, and $p_1/N=\frac{N+1}2$.
+\end{proof}
+
+\emph{The outer region.} For an integer $k$ and $\eps=\frac1c$ the function $D(b,\eps y)$ is $\Ds(\eps,y)-T_k(y)$, where $T_k$ contains the differences of the terms with $j>j_0$. Let $t_k$ be the sum of the absolute values of the terms of $T_k$ for $\abs y=R$, so $\abs{bx}\le R(1+\frac{\abs s}c)$. It is estimated with Lemma~\ref{pert}(c) for $k\le10^4$. For larger $k$ we use Lemma~\ref{pert}(b) for $l\le c$, where the product is at most $e^{(l^2/2+0.65l)/c}$, and (c) for $l>c$. If $c\ge c_1-1$, then $t_k\le10^{-9}$, and $c^2t_k$ is bounded by a very small constant. The function $\frac{y-y(\eps)}{\Ds(\eps,y)}$ is analytic in $\abs y\le R$ and at most $\frac{2R}\mu$. So $\Ds-T_k$ has only one zero $y_k$ in $\abs y<R$, and $\abs{y_k-y(\eps)}\le2Rt_k/\mu$. From this we get explicit $K_1$, $K_2$ such that $r_k$ differs by at most $4(nK_1+K_2)\max(t_{k-1},t_k,t_{k+1})$ from the value without $T_k$. In all cases this is less than $0.002\,n/c^2$. We verify (C1) with this additional term, and also change $\delta_n$ by $0.002(\frac n{c^2}+1)$. For (C2) the zeros of $D(b,\cdot)$ are computed with all clusters with $j\le j_0+40$, and Lemma~\ref{pert}(c) for the others. For $213$, inverse peaks and $k=1$ we have $1/D(1,2x)=(1+x^2)/(1-x)^2$, so there are $2n$ words, and we use $2n\le\frac{200}ee^{n/100}$.
+
+\emph{The middle region, $m\ge5$.} Let $P$ be the polynomial with $P(k+\theta)=f(k)$. Then $F_n(\eps)=[y^n](\Ds(\eps,y)-T(y))^{-1}$, where $T$ consists of $(\beta_l-\widetilde\beta_l)(1+s\eps)^ly^l$ for $j>j_0$, $l\le n$ and of $-\widetilde\beta_l(1+s\eps)^ly^l$ for $l>n$. So $T(0,\cdot)$ does not contribute, and $\alpha_0$ is the same for $P$ and $P^\sharp$. We change the proof of Proposition~\ref{large} as follows.
+
+If $\tau\ge x_2n$ and $\abs{w_h}\le1.35W$, then $\abs\eps\le\frac{1.35\omega}{x_2\sqrt n}$. Lemma~\ref{pert}(a), (b) shows that $\widehat F(\eps)$ is changed by a factor $1+\zeta$ with $\abs\zeta\le\zeta_n:=G(e^{nGt}-1)/(A_0e^{-a}(1-e_n))$. Since $t=O(n^{-3/2})$, $\zeta_n$ decreases. We replace $B$ by $B+\frac\pi2\zeta_n$, $L$ by $(1-\zeta_n)L$ and $e^{a_n}$ by $(1+\zeta_n)e^{a_n}$.
+
+For $\tau\le x_2n$ we need a new number $V$. The interval $[0,x_2]$ is divided into $130$ intervals $[\vartheta',\vartheta'']$. If $\frac\tau n$ is in one of them, then $\abs{\tau/w}\le c'':=\vartheta''\sqrt n/\omega$ for $\abs w=W$. By the maximum principle it is enough to estimate $\abs{P(c)}$ for $\abs c=c''$. Let $x=\xi/\sqrt n$, $z=c''x$ and
+\[
+\Sigma_j=\sum_{i>j,\;l=(m-1)i+1\le n}\frac{C_i}{l!}\prod_{h=0}^{l-1}\bigl(z+(h+0.65)x\bigr).
+\]
+By \eqref{block} and $\abs s\le0.15$, and by Lemma~\ref{pert}(a),
+\[
+\abs{P(c)}\le\frac{x^{-n}}{1-z-\abs sx-\Sigma_0},\qquad\abs{P(c)}\le\frac{Gx^{-n}}{1-\frac zY-G(\Sigma_{j_0}+\Sigma')}\quad\text{if }c''\geq\tfrac1\rho,
+\]
+where $Y=y_0e^{-\lambda/c''^2}$ and $\Sigma'$ belongs to the numbers $\widetilde\beta_l$, $j>j_0$. We use the first bound for small $\vartheta''$ and the second one for the other intervals. The contribution of the interval to $V$ is at most
+\[
+(\vartheta''-\vartheta')\,n\cdot\frac{e^{-\vartheta'n}}{n!}\Bigl(\frac{W}{x}\Bigr)^n\cdot\frac{y_0^n}{A_0(1-e_n)}\cdot\frac{[1\text{ or }G]}{1-\cdots}\ \approx\ \Bigl(\frac{\omega y_0e^{1-\vartheta'}}\xi\Bigr)^n .
+\]
+Here $\xi$ is a number between $\omega y_0e^{1-\vartheta'}$ and the upper bounds that come from $z<Y$ and from the terms with $l\approx n$. The first bound, for $\abs c\le1$, is also used for the terms with $h>n$. For $n'>n$ the terms with $l\le n$ are smaller, and the terms $n<l\le n'$ are at most their values for $n'=l$. These values $g(l)$ satisfy, with $l'=l+m-1$ and $x'=\xi/\sqrt{l'}$,
+\[
+\frac{g(l')}{g(l)}\le l\Bigl(\frac{z+l'x'}{l+1}\Bigr)^{m-1}\Bigl(\frac l{l'}\Bigr)^{\frac12(l-1-\frac z{x'}\log(1+\frac{lx'}z))},
+\]
+which decreases in $l$ and is less than $0.97$ in all cases. So again it is enough to verify the inequalities for $n=n_0$.
+
+\emph{The middle region, $m=3,4$.} Here the last bounds are not sufficient for $\omega\approx1.45$. (For $m=3$ and $\vartheta\to0$ one needs $\xi<\sqrt e$ and $\xi>\omega y_0e$.) For $\abs u\le0.35\sqrt n$ we proceed as above, with $\omega^2=0.35^2+\frac{\pi^2}n$. For $0.33\sqrt n\le\abs u\le U$ we use $P^\sharp$. Proposition~\ref{large} can be applied to $P^\sharp$. Let $L^\sharp,V^\sharp,Z^\sharp$ be the numbers $L,V,Z$ for $P^\sharp$. Then $S(u)=S^\sharp(u)+S_e(u)$ with $\abs{S_e(u)}\le\sum_k\abs{f(k)-P^\sharp(k+\theta)}e^{-ku}$ for $u>0$, and similarly for $u<0$. For $c=k+\theta\ge\frac n{2u}$ Lemma~\ref{pert} gives
+\[
+\abs{f(k)-P^\sharp(c)}\le\alpha_0\,c^n\,e^{4\lambda u^2/n}\,\frac{G(e^{nGt'_k}-1)}{A_0(1-e_n)},
+\]
+where $t_k'$ is defined like $t_k$, with $\abs y=\abs{y(1/c)}$. We have $\sum_kc^ne^{-cu}\le2\,n!\,u^{-n-1}$. For $c<\frac n{2u}$ we estimate $f(k)$ and $P^\sharp(c)$ separately. This gives a factor $(\frac12\sqrt e)^n$. For very small $k$ we use that $f(k)$ is increasing and that $\max_{\abs c=r}\abs{P^\sharp(c)}$ is increasing. All these terms are compared with $n!\,\alpha_0\abs w^{-n-1}$; note that $(\abs w/u)^{n+1}\le e^{46}$ for $u\ge0.33\sqrt n$ and $n\geq300$. The result is $\abs{S_e(u)}<2\,(L^\sharp-V^\sharp-Z^\sharp)\,n!\,\alpha_0\abs w^{-n-1}e^{\theta u}$. So the sign of $S(u)$ is still $(-1)^q$ where $\phi^\sharp(u)=-\pi q$.
+
+Finally we combine the two ranges. In the intervals $0.33\sqrt n\le\abs u\le0.35\sqrt n$ the function $(n+1)\arg(u+\pi i)$ changes by more than $2\pi$, and the arguments $\phi$ and $\phi^\sharp$ that belong to $P$ and $P^\sharp$ differ by less than $\pi$. So for every integer $q$ with $J<q<n+1-J^*$ there is a point with sign $(-1)^q$ in one of the ranges, and we can choose $q_1<q_2$ such that $\phi^\sharp$ is used for $q\le q_1$ and for $q>q_2$ and $\phi$ for $q_1<q\le q_2$. If $\phi^\sharp(u')=-\pi q_1$ and $\phi(u'')=-\pi(q_1+1)$, then $u''<u'$, because $(n+1)\arg(u+\pi i)$ is a decreasing function of $u$ and the other parts of $\phi$ and $\phi^\sharp$ differ by less than $\pi$. The same is true at $q_2$. So the points are in the right order, and the proof of Proposition~\ref{crit} remains valid.
+
+\emph{Results.} For $3\le m\le11$ all conditions were verified with ball arithmetic in the $36$ cases. Here $j_0=30$ or $32$ for $m=3$, $j_0=14$ for $m=4$, and $5\leq j_0\le11$ for $m\ge5$. The numbers $n_0$ are in Table~\ref{tab}. For $m\ge12$ we take $j_0=1$, $\rho=0.35$, $R=1.4$, and majorants for $m=12$, which decrease in $m$. The conditions are true for $n_0=184$ (inverse descents) and $n_0=168$ (peaks). The cases $m\le n<n_0$ were checked exactly as in Section~\ref{first}; for $12\le m\le n\le190$ these are $64440$ polynomials. This completes the proof of Theorem~\ref{main}.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{4.5pt}\begin{tabular}{llccccccccc}\toprule
+pattern&statistic&$m=3$&4&5&6&7&8&9&10&11\\\midrule
+$12\cdots m$&$\ides$&260&190&170&140&120&105&100&95&90\\
+$12\cdots m$, $m\cdots21$&$\ipk$&90&100&95&90&90&90&85&85&85\\
+$12\cdots m$&$\ilpk$&125&115&100&95&90&90&90&85&85\\
+$m\cdots21$&$\ilpk$&135&90&90&90&90&85&85&85&85\\
+$\sigma^{(m,a)}$, all $a$&$\ides$&--&--&105&100&95&90&90&90&90\\
+$\sigma^{(m,a)}$, all $a$&$\ipk$&--&--&90&90&90&85&85&85&85\\
+$\sigma^{(m,a)}$, all $a$&$\ilpk$&--&--&95&90&90&90&85&85&85\\
+$2134\cdots m$, $12\cdots(m-2)m(m-1)$&$\ides$&500&351&219&171&171&157&157&157&157\\
+$2134\cdots m$&$\ipk$&407&351&219&157&157&157&157&157&157\\
+$12\cdots(m-2)m(m-1)$&$\ipk$&436&351&219&157&157&157&157&157&157\\
+$2134\cdots m$, $12\cdots(m-2)m(m-1)$&$\ilpk$&407&351&219&157&157&157&157&157&157\\\bottomrule
+\end{tabular}
+\caption{The numbers $n_0$. All $n<n_0$ were checked exactly.}\label{tab}
+\end{table}
+
+\section{Computations}\label{comp}
+The programs are in the folder \texttt{code/sign}. They use the ball arithmetic of FLINT \cite{F} with $96$ bits, so all inequalities are rigorous up to errors in the programs.
+
+\emph{Assumption} (H). For $\abs\eps=\rho$ and $\abs y=R$ we show $\abs{\D}>\mu$ on a grid. The steps are chosen adaptively, and between the grid points we use bounds for the first derivatives, computed from the sums of the absolute values of the coefficients. If $\D\ne0$ on this torus, then the number of zeros of $\D(\eps,\cdot)$ in $\abs y<R$ is the same for all $\abs\eps=\rho$, and the number of zeros of $\D(\cdot,y)$ in $\abs\eps<\rho$ is the same for all $\abs y=R$. One winding number for $\eps=\rho$ and one for $y=R$ show that they are $1$ and $0$. So $\D\ne0$ for all $\abs\eps\le\rho$, $\abs y=R$, the zero $y(\eps)$ exists and is unique for all $\abs\eps\le\rho$, and $\abs\D\ge\mu$ by the maximum principle for $1/\D$. The bounds for $\ell$, $\log(A/A_0)$ and $y(\eps)$ on $\abs\eps=\rho$ are obtained from about $800$ or more arcs with Newton's method and Rouch\'e's theorem. They are true for $\abs\eps\le\rho$ by the maximum principle. The logarithms are the right ones, since their mean value on the circle is $0$. The tails of the series are bounded with \eqref{block}, Cauchy's inequality for the generating functions of the blocks, and geometric series.
+
+\emph{Programs.} \texttt{families.py} (exact formulas of Lemma~\ref{E}), \texttt{certify.py} (Sections~\ref{est} and \ref{first}, $m\le11$), \texttt{uniform.py} ($m\ge12$), \texttt{certify\_tr.py} and \texttt{uniform\_tr.py} (Section~\ref{second}), \texttt{finite.py}, \texttt{finite\_uniform.py} and \texttt{finite\_uniform\_tr.py} (small $n$: the coefficients of $M$ are exact integers, and the signs of $M$ are certified with ball arithmetic). The tables of parameters and the results are in \texttt{cases\_I.txt}, \texttt{cases\_II.txt} and \texttt{results\_*.txt}. All computations together take less than one hour on a personal computer.
+
+\emph{Checks.} The formulas for $D$ were compared with a direct count of words with marked occurrences ($6912$ values), and the numbers $f(k)$ with a list of all permutations for $n\le8$ and $16$ patterns ($1920$ values). For all cases with $m\le11$ the exact computation was continued to $n=n_0+40$, where the general argument also applies. For some cases we computed $Q(w)$ from the exact coefficients of $P$ with $160$ digits. The identity in Lemma~\ref{poisson} was confirmed, and $\abs{\arg E}$, $\abs E$ and the sum over $h\ge1$ are far inside the bounds of Proposition~\ref{large}. For example, for $321$, inverse left peaks and $n=135$, we have $\abs{\arg E}\le0.12$, $\abs E\ge0.98$, and the sum is less than $10^{-6}$.
+
+\section*{Verification and provenance}
+This is a computer-assisted written proof with the supplied interval and exact arithmetic programs and output records. It has not been formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{A} P. Alexandersson, \emph{Real-rooted Eulerian polynomials from permutations, words, and paths}, arXiv:2609.07325.
+\bibitem{ETZ} S. Elizalde, J. M. Troyka, Y. Zhuang, \emph{Statistics on clusters and $r$-Stirling permutations}, arXiv:2209.12436.
+\bibitem{F} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, \url{https://flintlib.org}.
+\bibitem{P} T. K. Petersen, \emph{Enriched $P$-partitions and peak algebras}, Adv. Math. 209 (2007), 561--610.
+\bibitem{St} J. R. Stembridge, \emph{Enriched $P$-partitions}, Trans. Amer. Math. Soc. 349 (1997), 763--788.
+\bibitem{Z} Y. Zhuang, \emph{A lifting of the Goulden--Jackson cluster method to the Malvenuto--Reutenauer algebra}, Algebr. Comb. 5 (2022), 1391--1425.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

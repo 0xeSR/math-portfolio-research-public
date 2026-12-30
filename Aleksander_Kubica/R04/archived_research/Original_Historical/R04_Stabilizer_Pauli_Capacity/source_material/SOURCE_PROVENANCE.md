@@ -1,0 +1,1 @@
+Source provenance: reconstructed from the documented December 22 mathematical argument; no separate original manuscript file recovered. The original main theorem and extensions are presented in the named manuscript with precise formal boundaries, not certified priority.

@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Computing the degree of a dimer Jacobian},
+pdfsubject={Kenyon research questions, no. 317}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Computing the degree of a dimer Jacobian}\\[0.4em]
+\large Kenyon research questions, no. 317}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The ordinary derivative of the dimer marginal map is matrix-valued. We compute its generic degree onto its image by one univariate greatest common divisor per interacting component. For the derivative in logarithmic coordinates we give a finite quotient-algebra computation. A four-cycle illustrates the distinction between the degrees of a map and its derivative.
+
+\end{abstract}
+
+\section{The matrix target}
+
+The question after Theorem~2 of \cite{K} uses $\nabla\Psi$.
+The earlier slide \cite{S} asks about $\Psi$ itself. Since
+$\Psi$ has $d$ outputs, its derivative takes values in matrices.
+For $d>1$ there is no dominant map to the whole space of $d$
+by $d$ matrices. We compute the generic number of preimages
+of a point of the image, over $\C$.
+
+In the spanning-tree gauge of \cite{K}, let $x_i$ be the $d$
+off-tree edge weights. For a finite connected nondegenerate
+bipartite graph in that setting put
+\[
+ Z(x)=\sum_{m}x^m,\qquad
+ p_i=x_i\partial_i\log Z,\qquad
+ J_{ij}=\partial_jp_i,\qquad H_{ij}=x_jJ_{ij}.
+\]
+The sum is over perfect matchings projected to the off-tree
+coordinates. Logarithmic derivatives stand for rational
+functions. The exponent vectors have entries zero or one
+and affinely span $\R^d$. Work on the torus away from $Z=0$.
+On positive weights $H$ is the covariance of the exponents,
+hence symmetric positive definite since no nonzero linear
+combination is constant on the support. In particular
+\[
+ H_{ii}=p_i(1-p_i),\quad J_{ii}=\frac{A_iB_i}{(A_i+x_iB_i)^2},
+ \qquad Z=A_i+x_iB_i.                                        \tag{1}
+\]
+
+\section{The ordinary Jacobian}
+
+Form the interaction graph on $\{1,\ldots,d\}$ by joining $i,j$
+when $H_{ij}$ is not identically zero, for $i\ne j$. Test
+this after clearing denominators. Let $\mathcal C$ be its
+components, including isolated vertices. Write $Z_C(x_C)$
+for $Z$ with the other variables set to one, divided
+by $Z(\mathbf1)$.
+
+\begin{lemma}
+$Z(x)/Z(\mathbf1)=\prod_{C\in\mathcal C} Z_C(x_C)$ and $J$
+is block diagonal with each block depending only on its own
+variables.
+\end{lemma}
+\begin{proof}
+In real log coordinates the mixed second derivatives of
+$\log Z$ across components vanish. Thus each first derivative
+depends only on its component. Integrating from zero one block
+at a time proves the product formula for positive $x$.
+Polynomial identity extends it over $\C$.
+\end{proof}
+
+Over $F=\mathbb Q(x_1,\ldots,x_d)$ with indeterminate $x_i$,
+for each component $C$ perform the following computation.
+\begin{enumerate}[leftmargin=1.6em]
+\item For $i,j\in C$ take the numerator of
+$J_{ij}(t x_C)-J_{ij}(x_C)$ in $F(t)$, ignoring zero
+differences.
+\item Take the monic greatest common divisor of these polynomials.
+Remove factors shared with $tZ_C(t x_C)$ until coprime.
+Take the square-free part and call it $g_C$.
+\end{enumerate}
+
+\begin{theorem}
+The ordinary Jacobian has finite generic fibers over its image
+and $\deg_{\rm gen} J=\prod_{C\in\mathcal C}\deg_t g_C$.
+For $d=0$ the empty product is one.
+\end{theorem}
+\begin{proof}
+At generic $x$ every interaction entry is nonzero. If $J(y)=J(x)$,
+symmetry of $H$ gives on each edge
+\[
+        \frac{y_i}{y_j}
+            =\frac{J_{ij}(y)}{J_{ji}(y)}
+            =\frac{J_{ij}(x)}{J_{ji}(x)}
+            =\frac{x_i}{x_j}.
+\]
+Thus $y_C=t_C x_C$ for a nonzero scalar per component.
+Conversely the block decomposition makes the scalar equations
+independent.
+
+The diagonal difference is a nonzero rational function of $t$
+for every $i$. Indeed on positive weights
+$J_{ii}(t x_C)=p_i(t x_C)(1-p_i(t x_C))/(t x_i)$
+is positive at $t=1$ and tends to zero as $t\to+\infty$,
+since its numerator is at most $1/4$. Thus the gcd list is
+nonempty. At every permissible root the original rational
+functions are defined by the block formula. Conversely every
+valid scale appears. Taking square-free parts counts distinct
+choices. The rational function field is the generic source
+point. Equivalently the counts specialize unchanged off the
+zeros of finitely many leading coefficients, denominators and
+discriminants in the algorithms. Multiplication gives the result.
+\end{proof}
+
+The image has dimension $d$ by finiteness. Removed hypersurfaces
+on which a rational extension is defined have smaller image
+dimension and cannot change the generic count.
+
+\section{The logarithmic derivative}
+
+Given $H(x)$, every prospective $p_i(y)$ belongs to
+$\{p_i(x),1-p_i(x)\}$ by (1).
+Since $H$ is nonsingular on positive weights, $p$ is dominant
+and generically finite. Each reflected vector of generic
+marginals is generic as well, since any subset of coordinate
+reflections is an affine automorphism. Thus the generic fiber
+of $H$ is finite with at most $2^d\deg_{\rm gen}p$ elements.
+
+In $F[y_1,\ldots,y_d,s]$ form the ideal generated by the
+cleared equations $H_{ij}(y)=H_{ij}(x)$ and
+\[
+                      sZ(y)\prod_i y_i-1=0.
+\]
+Compute the dimension over $F$ of the quotient by its radical.
+This dimension is the required degree. Over an algebraic
+closure the reduced finite algebra is a product of copies of
+that field, one per solution, and $s$ is uniquely determined.
+Characteristic zero ensures reducedness is preserved by the
+field extension. Gröbner bases and the zero-dimensional radical
+calculation give a terminating procedure. If degree instead
+means the homogeneous degree of projective coordinates, clear
+all denominators in $[1:J_{11}:\cdots:J_{dd}]$ or the analogous
+list for $H$, homogenize to a common degree and divide by the
+common homogeneous factor. The remaining common degree is that
+other invariant.
+
+\section{One cycle}
+
+On a four-cycle in tree gauge $Z=1+x$. The marginal
+$p=x/(1+x)$ has degree one. In contrast,
+\[
+           J(x)=\frac1{(1+x)^2},\qquad
+           H(x)=\frac{x}{(1+x)^2}.
+\]
+The two generic solutions for $J$ are $x,-2-x$ and those for
+$H$ are $x,1/x$. Thus both derivatives have degree two even
+though they identify different pairs of source weights.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{MarginalFiber.rowRatio} and \texttt{MarginalFiber.sameScale} prove propagation of a common scale along the interaction graph. \texttt{MarginalFiber.diag}, \texttt{MarginalFiber.logChoices} and \texttt{MarginalFiber.isolated} verify the marginal variance identity, its two branches and the one-variable example. Generic specialization, factorization and elimination are justified in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon317.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon,
+\href{https://arxiv.org/pdf/2401.01876v1\#page=5}{Some combinatorial problems arising in the dimer model},
+Theorem 2 and the following question.
+\bibitem{S} R.~Kenyon,
+\href{https://www.samuelfhopkins.com/OPAC/files/slides/kenyon.pdf\#page=10}{Open problems in dimers and bundles},
+OPAC 2022, slide 10.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

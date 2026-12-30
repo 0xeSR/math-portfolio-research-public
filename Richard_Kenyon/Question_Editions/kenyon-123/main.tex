@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Counting Embedded Circle Centers by Trace Signatures},
+pdfsubject={Kenyon research questions, no. 123}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Counting Embedded Circle\\Centers by Trace Signatures}\\[0.4em]
+\large Kenyon research questions, no. 123}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a prescribed convex boundary polygon we give a finite signature formula counting distinct solutions with embedded centers whenever the localized algebra is finite. A real cell decomposition handles exceptional inputs. On a hexagonal prism all six solutions pass certified embedding tests.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Count solutions with embedded centers~\cite{QuestionSource}.
+
+Reciprocal scaling is removed before counting. Sign tests then distinguish the embedded centers from the other critical points. The signature formula counts a multiple root only once. Treating weights and polygon coordinates as parameters gives the graph-only count on a generic locus when the constancy stated in the question holds.
+
+This gives a finite signature formula in the setting of \href{https://arxiv.org/pdf/1810.05616\#page=14}{Kenyon, Lam, Ramassamy and Russkikh, Section 3.4}. It counts actual center maps with the boundary fixed, including a test for which algebraic solutions embed. Its input consists of the graph, the Kasteleyn data and the prescribed convex polygon. A parameter version below evaluates the graph-only generic count when it is constant, as posited in the question. No graph-wide constancy theorem is used.
+
+\section{Normalize and eliminate}
+
+Use the ordered boundary inverse block $M$ of Lemma 7. Write $l_i=\sum_j M_{ij}\beta_j$. Since all sides are nonzero, every $\alpha_i,\beta_j,l_i$ is nonzero. There is a unique normalization $\beta_k=1$ under reciprocal scaling. Solve $\alpha_i=B_i/l_i$. What remains is
+\[
+\sum_i \frac{B_i M_{ij}}{l_i}+\frac{W_j}{\beta_j}=0,\qquad j<k.
+\]
+The last equation follows by summing, using the closed polygon. These are the critical equations of the master function with weights $B_i,W_j$ on the affine hyperplanes $l_i=0$ and $\beta_j=0$ for $j<k$. The arrangement is essential since it contains the coordinate hyperplanes. The \href{https://arxiv.org/pdf/1207.0553\#page=1}{Orlik--Terao critical point theorem recalled by Huh} gives a finite reduced critical locus for generic side weights. Convexity is a real open condition and the omitted side accounts for the only linear relation. In general position the total before filtering is $\binom{2k-2}{k-1}$, from the alternating sum for the complement of $2k-1$ hyperplanes in dimension $k-1$.
+
+Clear denominators and add one equation imposing that the product of the denominators has an inverse. Split the variables and equations into real and imaginary parts. On the generic locus the quotient algebra $R$ over the reals is finite and reduced. Indeed after complexification a linear change from real and imaginary parts to variables and conjugate variables gives two independent copies of the system with conjugate coefficients. The real points are in bijection with the original complex solutions.
+
+\section{An embedding filter}
+
+For each solution set
+\[
+G_w=\sum_i\alpha_i(K^{-1})_{b_i w},\qquad
+F_b=\sum_j(K^{-1})_{b w_j}\beta_j .
+\]
+Integrate the directed dual increments $G_w K_{wb}F_b$ along a fixed spanning tree, starting at the specified boundary point. The internal linear equations and the boundary equations ensure consistency on every remaining edge. The expressions are rational functions with inverted denominators on the solution set. The same embedded centers would give the same edge products. As these are nonzero, propagation on the connected graph identifies the factors up to exactly the scale already fixed.
+
+Take a finite list of real polynomial tests $p_i$. Use squared distances to exclude vertex collisions and zero gauges, signed triangle determinants for side tests, and dot products for collinear betweenness. Check the prescribed boundary, disjointness of nonincident closed edges, no incident overlap, and the prescribed cyclic orders around vertices. Cyclic orders can be checked by the half-plane of each ray relative to a reference ray followed by pairwise determinants. If convex dual faces are required, add the tests that all other face vertices lie in the appropriate closed half-plane of each directed side. Strict inequalities give the strictly convex variant. Denominators can be cleared against their positive squared norms. Thus there is a specified set $S$ of accepted sign vectors in $\{-1,0,1\}^I$. It can be generated by the ordinary segment intersection and rotation tests.
+
+\section{Exact formula}
+
+On a basis $u_a$ of $R$ form $H(g)_{ab}=\mathrm{Tr}_R(\mathrm{mult}_{g u_a u_b})$. Let $c(s,j)$ be the coefficient of $t^j$ in
+\[
+d_{-1}(t)=(t^2-t)/2,\qquad d_0(t)=1-t^2,\qquad d_1(t)=(t^2+t)/2 .
+\]
+The embedded count is
+\[\mathfit{\boxed{\displaystyle\sum_{\sigma\in S}\ \sum_{e\in\{0,1,2\}^I}
+  \left(\prod_{i\in I} c(\sigma_i,e_i)\right)
+  \operatorname{signature} H\left(\prod_i p_i^{e_i}\right)}.}\]
+
+In a finite reduced real algebra the trace pairing splits over its real and complex factors. A real point contributes the sign of $g$. A conjugate pair with value $a+ib$ gives eigenvalues $\pm2\sqrt{a^2+b^2}$ and contributes zero. Therefore expanding the product of the indicator polynomials $d_s$ proves the formula, with zero signs included. Gröbner reduction gives the finite multiplication tables. Rational symmetric elimination gives the signatures for rational data. This can require large matrices.
+
+If the generic assumption fails, use real cell decomposition on the equations and tests, counting the accepted point cells and reporting infinity if a positive-dimensional cell survives. For a graph-only computation place the positive edge weights and independent polygon parameters first in a cylindrical decomposition. On each base cell the number of accepted sections and presence of any sectors are fixed. Evaluate on full-dimensional cells. When the generic count is constant, every such cell gives it. This construction also detects variation if the parameters admit more than one generic count.
+
+\section{Six certified embeddings on a hexagonal prism}
+
+The exact script \texttt{centers123.py} uses SymPy and a graph with outer and inner hexagons joined by spokes. Set $K=\left(\begin{smallmatrix}R&I\\I&-R^{\mathsf T}\end{smallmatrix}\right)$ where the rows of $R$ are $(1,0,1),(1,1,0),(0,1,1)$. The boundary points in counterclockwise order are $0,4,6+2i,5+5i,1+6i,-1+3i$. Elimination yields a monic sextic and linear formulas for the other variables. Numerical roots only locate trial disks. On six disjoint rational disks Rouché's theorem compares the linear Taylor term with the sum of all other terms, certifying one root each. Exact rational disk arithmetic verifies all gauges are nonzero and every oriented triangle and quadrilateral turn exceeds $1/5$. Triangulate each convex quadrilateral. The oriented triangles cover the polygon once by winding number, since the internal edges cancel and the boundary is a simple convex polygon. All triangles have positive area, which rules out overlaps and folds. Thus \textbf{all six solutions embed} in this example.
+
+Gauge123 checks normalization and elimination, Signs123 the sign sum for any finite number of tests, and Trace123 the complex-pair contribution and redundant equation. The critical point theorem, trace decomposition, geometric tests, cell algorithm and Python certificate are outside Lean.
+
+
+\section{Multiple roots}
+
+The signature formula for embedded centers remains valid whenever the real quotient algebra is finite dimensional, even if it has nilpotents. It counts distinct accepted real points once each. This includes isolated collisions as long as the cleared, localized algebra remains finite dimensional.
+
+\textbf{Proof.} Decompose the real Artinian algebra into local factors. Filter a local factor by powers of its maximal ideal. Multiplication by any element acts on every successive quotient by its residue, as a linear map over the residue field. Thus its real trace is the residue-field trace multiplied by the sum $m$ of the quotient dimensions over that field. The trace form with multiplier $g$ vanishes on the nilradical and descends to $m$ times the corresponding form on the residue field.
+
+At a real residue point, $m>0$ preserves the sign of $g$ and adds no signature when $g=0$. At a complex pair, writing the residue as $a+ib$, the two-dimensional block has determinant $-4m^2(a^2+b^2)$, hence opposite signs unless the block vanishes. The original sign-indicator formula therefore applies without radicalizing first. Lean checks the scalar trace, sign and complex determinant calculations. Local decomposition and the ideal filtration are in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Gauge123.reduction} and \texttt{Gauge123.count\_signs} check elimination and the sign-indicator sum. \texttt{FiniteMultiplicity.localReal} and \texttt{FiniteMultiplicity.complexDet} check trace contributions. The critical point theorem, geometric tests and quotient-algebra decomposition enter in the text. The six-disk calculation uses the accompanying SymPy script.\par}
+
+The accompanying \texttt{Kenyon123.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S123} Richard Kenyon, Wai Yeung Lam, Sanjay Ramassamy, Marianna Russkikh, \href{https://arxiv.org/pdf/1810.05616}{\emph{Dimers and Circle patterns}}.
+\bibitem{QuestionSource} Richard Kenyon, Wai Yeung Lam, Sanjay Ramassamy, Marianna Russkikh, \href{https://arxiv.org/pdf/1810.05616v2\#page=14}{Dimers and Circle patterns, Question on embedded centers}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

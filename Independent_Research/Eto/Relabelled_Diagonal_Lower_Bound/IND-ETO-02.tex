@@ -1,0 +1,143 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Relabelling defeats the diagonal copy-count lower bound},
+  pdfauthor={Sai Suhas Rangineeni},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Relabelling defeats the diagonal copy-count lower bound}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{A counterexample at every even length and precision one half}
+
+Target: Tokuhiro Eto, \emph{The Integers We Thought We Knew: Arithmetic
+Tensor Geometry through the Proofs of Alpöge and OpenAI}, v4, Remark
+C.16, p.85,
+\href{https://hexagonmath.org/pdf/2612.04265v4\#page=85}{source}. The
+remark gives the exact diagonal-only copy count and leaves its lower
+bound under relabelling open. We disprove extension of that exact
+numerical bound; we do not claim that every exponential lower bound
+fails.
+
+\subsection{Theorem}\label{theorem}
+
+For every integer t≥2, set n=2t, κ=−1 and precision c=1/2. There are
+2\^{}t−1 copies of T\_\{−1\}\^{}\{⊗n\}, transformed by integral signed
+permutations independently on each of the four legs, whose sum P
+satisfies \[
+X_2^{\otimes n}=P+G,\quad G\in 2^t\mathbb Z^{(\{0,1\}^n)^4}.
+\] The maps have coefficients in \{0,1,−1\}; there is no real error L.
+This uses strictly fewer copies than the diagonal-only bound
+\(\sum_{j<t}\binom{2t}{j}\). In particular the proposed extension is
+false even at fixed positive precision.
+
+\subsubsection{Proof}\label{proof}
+
+On its crossing support, T\_\{−1\} has coefficient −1 at (0,0) and +1
+elsewhere. Complement both synchronized pairs of basis labels; the
+resulting n-fold support coefficient is the Walsh character \[
+H(x,y)=(-1)^{\langle x,y\rangle},\qquad x,y\in\mathbb F_2^{2t}.
+\] Off crossing support, the tensor is zero.
+
+Choose any ordered F₂-basis of K=F\_\{2\^{}t\}; identify each label with
+(u,v)∈K² by concatenating the two coordinate words. For each a∈K\{0\},
+the map (u,v)↦(au,av) is a bijection. Relabel \emph{both} y legs by this
+bijection (equivalently use its inverse as the source-to-output
+permutation), leaving the x pair unchanged; multiply one of the four
+maps by −1. Each copy is an allowed restriction. Since both y legs use
+the same permutation, all copies retain precisely the crossing support.
+
+For fixed x,y, the map
+\(a\mapsto\ell_{x,y}(a)=\langle x,(ay_1,ay_2)\rangle\) is additive into
+F₂. If zero, its summed sign over K is 2\^{}t; otherwise translation by
+any b with \(\ell\)(b)=1 reverses the sign, and the sum is zero. Thus \[
+P_{xxyy}=-\sum_{a\ne0}(-1)^{\ell_{x,y}(a)}
+=1-\sum_{a\in K}(-1)^{\ell_{x,y}(a)}
+\in\{1,1-2^t\}.
+\] All off-support entries vanish. This proves the congruence and the
+claimed integral height and absence of L.
+
+The number of nonzero a is exactly 2\^{}t−1. For t≥2, termwise
+\(\binom{2t}{j}\ge\binom tj\) with strict inequality at j=1, hence
+\(\sum_{j<t}\binom{2t}{j}>\sum_{j<t}\binom tj=2^t-1\). Here v₂(κ−1)=1,
+so cn/v=t in the original formula. Already n=4, t=2 uses 3 copies
+instead of 5. This argument also works with r≥2 blocks, n=rt, precision
+1/r: simultaneous multiplication by a on each field coordinate gives the
+same certificate. QED.
+
+\subsection{Scope}\label{scope}
+
+The exact numerical diagonal bound does not survive relabelling. This
+construction remains exponential at fixed precision, and does not
+establish subexponential copy multiplicity, unrestricted dyadic-height
+optimality, or the general square-value problem. Classical finite-field
+character orthogonality is the ingredient; the new application is the
+allowed synchronized relabelling certificate against C.16. No claim of
+priority for character orthogonality itself.
+
+\subsection{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

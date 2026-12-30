@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Matching expansions with independent redundant Tanner constraints}}
+\title{Matching expansions with independent redundant Tanner constraints}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A matching-only expansion of a regular bipartite graph gives binary Tanner codes with a fixed positive fraction of independent parity-check relations, positive rate and relative distance, no duplicated parity rows, and local rate greater than one half. Unlike repeating the entire codeword, this construction allows the two original layer words to differ.
+\end{abstract}
+Spielman's thesis [1, Definition 2.2.1 and Section 5.1] asks for constant-factor redundancy among expander-code constraints. Sipser--Spielman repeat the question in [2, Section IX]. We use ordinary Tanner codes on the incidence graph of a regular bipartite graph, whose edge variables belong to the same local binary code at each endpoint.
+
+\begin{theorem}
+Let $G$ be a simple $d$-regular bipartite graph on $n$ vertices, $m=dn/2$ edges, with positive normalized Laplacian gap $\gamma$. Take a binary linear inner code of length $d$, dimension $k_0$, containing the all-one word, with $k_0>(d+1)/2$. Let its Tanner code $C$ have dimension $K$ and minimum distance $\Delta$. There is a simple $(d+1)$-regular bipartite graph on $2n$ vertices, with a single local code of length $d+1$ and dimension $k_0$, whose Tanner code $C'$ has
+\[
+N'=(d+1)n,\qquad \dim C'\ge 2K-n/2,\qquad d_{\min}(C')\ge\Delta.
+\]
+Its normalized Laplacian gap is at least $\min(\gamma d,2)/(d+1)$. Actual parity rows can be chosen distinct with at least $n/2$ independent relations. Its rate is at least
+\[
+\frac{2k_0}{d+1}-1+\frac1{2(d+1)}.
+\]
+\end{theorem}
+
+\paragraph{Lift only a matching.}
+By Hall's theorem a regular bipartite graph has a perfect matching $M$ of size $s=n/2$. Designate its incident edge as coordinate zero at every vertex. Take two layers of $G$, with all original edges retained separately in each layer. Only for an edge in $M$ insert the two cross-layer edges; that edge's four copies form a $K_{2,2}$. The new simple graph has $2m+2s=(d+1)n$ edges. Every vertex sees its original $d$ neighbors in its own layer and one extra matching neighbor in the other layer. Its local code checks the $d$ original symbols against the old inner code and requires the additional symbol to equal coordinate zero. This identical local code has dimension $k_0$ and length $d+1$.
+
+\paragraph{Exact code and rank.}
+On any matching block the four endpoint equalities force $x_{00}=x_{01}=x_{10}=x_{11}$. Conversely, these equalities and the two original layer checks imply all new local checks. Hence
+\[
+C'\cong\{(z_0,z_1)\in C\oplus C:
+ z_0(e)=z_1(e)\text{ for every }e\in M\}.
+\]
+The agreement map has target $\mathbb F_2^{s}$; its kernel loses at most $s$ dimensions. A nonzero new word has a nonzero diagonal layer, yielding weight at least $\Delta$. This is not global repetition: the dimension lower bound can exceed $K$.
+
+Every matching block gives four distinct equality rows on pairs of edge variables, whose sum over $\mathbb F_2$ vanishes. Relations on different blocks have disjoint row-index supports and are independent. Add original independent local parity-check bases on diagonal coordinates. None duplicates an equality row, which contains one diagonal and one cross edge. The original code contains the all-one word, so its nonzero parity rows have even weight at least two. Distinct vertices of the simple graph share at most one edge; hence rows at different vertices cannot duplicate one another. There are $2n(d+1-k_0)$ total parity rows. At least $s$ independent relations yield the displayed rate, an additive gain of $1/(2(d+1))$ over the independent-row estimate. The redundant-row fraction is at least $1/[4(d+1-k_0)]$.
+
+\paragraph{Expansion is retained.}
+For a real vector $x$ on the new graph, put $y_v=(x_{v0}+x_{v1})/2$, $z_v=(x_{v0}-x_{v1})/2$ and $E_G(w)=\sum_{uv\in E(G)}(w_u-w_v)^2$. The new energy equals
+\[
+2E_G(y)+2E_G(z)+
+2\sum_{uv\in M}\bigl((y_u-y_v)^2+(z_u+z_v)^2\bigr).
+\]
+For centered $x$, $y$ is centered. Write $a=n^{-1}\sum_vz_v$ and $z^0=z-a$. The matching covers all vertices, so $\sum_{uv\in M}(z^0_u+z^0_v)=0$ and the sum of $(z_u+z_v)^2$ is at least $2na^2$. Using $E_G(z)=E_G(z^0)$ and $\|z\|^2=\|z^0\|^2+na^2$, the energy is at least
+\[
+2\gamma d(\|y\|^2+\|z^0\|^2)+4na^2
+\ge\min(\gamma d,2)\|x\|^2.
+\]
+Division by the new degree proves the gap statement.
+
+\paragraph{Asymptotic interpretation and scope.}
+Established good bipartite expander-code families [2,3] use large fixed $d$ and provide base codes of constant positive rate and distance (reference [3], Section II-B, equation (1), and Theorem 2). A base relative distance $\delta$ yields new relative distance at least $\delta d/[2(d+1)]$. The usual random-subspace counting argument conditional on containing the all-one vector gives local codes with $k_0>(d+1)/2$ and fixed positive relative distance for sufficiently large fixed $d$. The matching can be found in polynomial time. This yields a constant-rate, constant-relative-distance family and a fixed positive proportion of independent redundant checks. To decode, ignore the added cross copies, decode each original layer, and reconstruct the cross copies; a base correctable budget $\alpha m$ yields a constant new correctable relative error fraction $\alpha m/N'$. The dimension gain is relative to the independent-check estimate, not necessarily the actual rate of the original code $C$. Redundancy alone does not establish local testability.
+
+The accompanying Lean development checks the actual simple graph and edge count, the local coordinate ordering, the paired-code equivalence, rank-nullity rate bound, minimum-distance comparison, spectral gap and binary row relations. Classical base-family existence is supplied by the prior expander-code theorems rather than reproved in Lean. No independent priority certification is claimed. 
+
+\paragraph{References.}
+[1] D. Spielman, \href{https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-662.pdf}{Computationally Efficient Error-Correcting Codes and Holographic Proofs}, MIT thesis, 1995, Definition 2.2.1 and Section 5.1.
+[2] M. Sipser and D. Spielman, \href{https://cs-www.cs.yale.edu/homes/spielman/PAPERS/expandersIT.pdf}{Expander Codes}, IEEE Trans. IT, 1996.
+[3] G. Z\'emor, \href{https://courses.grainger.illinois.edu/cs598sgt/sp2015/zemor.pdf}{On Expander Codes}, IEEE Trans. IT, 2001.
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

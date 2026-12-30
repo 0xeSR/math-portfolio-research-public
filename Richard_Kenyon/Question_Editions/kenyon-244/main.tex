@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Polynomial rings for single-site loop-erased walk passage probabilities},
+pdfsubject={Kenyon research questions, no. 244}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Polynomial rings for single-site\\loop-erased walk passage probabilities}\\[0.4em]
+\large Kenyon research questions, no. 244}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We show that the probability of passage of the infinite loop-erased walk through a specified vertex or directed edge belongs to $\mathbb Q[1/\pi]$ on the square lattice and to $\mathbb Q[\sqrt3/\pi]$ on the triangular and honeycomb lattices.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Do loop-erased walk passage probabilities lie in the proposed polynomial rings for the square, triangular and hexagonal lattices?~\cite{QuestionSource}
+
+The cut that puts the marked vertices on a common face introduces a determinant in the tree normalization. A single skew update for the entire cut cancels that determinant before passage to the limit. This keeps the answer polynomial in the normalized uncut Green entries and their zipper derivatives.
+
+\section{Statement and inputs}
+Let $\mathcal L$ be the square, triangular or honeycomb lattice with unit conductances. Put $s=1/\pi$ in the square case and $s=\sqrt3/\pi$ in the other two cases. We address the polynomial-ring question of \cite[version~1, Section~1.3]{KW}. We use the directed edge intensities of \cite[version~2, Section~8]{KW}, computed by the path in the uniform spanning tree from an origin $u$ to infinity.
+
+\begin{theorem}\label{thm:ring}
+For each single directed edge $(v,w)$, the probability that the path traverses it in the given direction belongs to $\mathbb Q[s]$. The same conclusion holds for any single undirected edge and any single vertex.
+\end{theorem}
+Version~2 of \cite{KW} states field membership. The distinction is that a nonconstant denominator in $s$ is disallowed in Theorem~\ref{thm:ring}. We use the following three facts with their original normalizations.
+\begin{enumerate}
+\item In a finite wired approximation with root $o$, the directed probability is the two-tree grove partition function for $u,v\mid w,o$ divided by the tree partition function, by deleting the traversed edge. Edges incident to $u$ can be handled by the first-step current identity. For the other edges the cut procedure in \cite[Section~8.2]{KW} opens a common face incident to $u,v,w$. Take a simple dual path between a face incident to $u$ and one incident to $(v,w)$, deleting the crossed primal edges. One can stop upon first reaching a face incident to the edge. A dual path contains no cycle, so the remaining primal graph stays connected. The endpoints of the cut edges are marked as well. All these choices are fixed as the approximation grows.
+\item In the cut graph the ordinary groves arising by restriction are sums of partial-pairing terms with $o$ paired, as in \cite[Theorem~6.2 and Section~8.2]{KW}. The coefficients are independent of the outer size: one sums over the subset of deleted edges to restore, keeping the forest and terminal connectivity tests. Indeed every new tree on restriction contains a marked endpoint, and the component of $o$ still contains another mark, either $w$ or a cut endpoint. Formula (5) of \cite[Theorem~1.1]{PW} gives each partial-pairing term divided by the cut tree partition function as an integer linear combination of Pfaffians described below.
+\item Use the auxiliary normalization in \cite[Section~7.1]{KW}: attach a new root to the old root by one edge of resistance minus the original effective resistance from $u$ to the old root. Use the \emph{same} auxiliary edge before and after cutting. The root is paired, so the pendant edge is forced in both tree and grove terms and its nonzero factor cancels. The identities extend to this signed conductance by clearing denominators. Use the approximation sequence of \cite[Lemma~7.2]{KW}. The uncut normalized Green matrix at a fixed finite set tends to the negative potential kernel, with entries in $\mathbb Q+\mathbb Qs$. Its zipper derivative at trivial monodromy tends to a matrix with entries in $\mathbb Q+\mathbb Qs+\mathbb Qs^2$ by Sections~7.2.2--7.2.5 there. Those formulas use finite zipper displacements, the half-turn identity and, in the same-color honeycomb case, harmonicity. A finite change of the starting face changes the derivative only by finite sums of products of Green entries and gauge terms. The zipper can therefore be placed at the cut opening and extended in the uncut graph. Viewed away from the opening, the same connection is used on the retained edges.
+\end{enumerate}
+The limit of the directed intensities is the infinite path probability \cite[Section~8.1]{KW}. One may also truncate the path test at a large box. In a one-ended spanning tree removal of a fixed edge leaves a finite component whenever it disconnects an endpoint from infinity. A finite neighborhood witnesses the edge being absent or which side is finite, and membership of $u$ on that side. This gives continuity almost surely for rooted exhaustions. The remaining issue is to avoid dividing by a Green-function expression when cutting.
+
+\section{An update before taking any limit}
+Use the local parameter $t=\log z$ for monodromy, so the first derivative at $t=0$ equals the derivative with respect to $z$ at $z=1$. In a finite graph write $\Delta(t)$ for the reduced line-bundle Laplacian and $G(t)=\Delta(t)^{-1}$. We have $G(-t)^T=G(t)$. All transposes below are algebraic. If there are $k$ cut edges of unit conductance, collect their twisted incidence columns in $U(t)$. Each column has two nonzero entries $1,-e^{mt}$ with an appropriate integer $m$ and choice of orientation. Then
+\[
+ \widetilde\Delta(t)=\Delta(t)-U(t)U(-t)^T,\quad
+ A(t)=G(t)U(t),\quad D(t)=I-U(-t)^TA(t).
+\]
+A tilde denotes the cut graph. Variables without a parameter are evaluated at zero and primes denote first derivatives there. In particular $D^T=D$ and $T=D'$ is skew. At the trivial connection the reduced determinants are the tree weights, including their common auxiliary factor. Thus
+\[
+       \widetilde Z/Z=\det D\ne0,\qquad
+       \widetilde G(t)=G(t)+A(t)D(t)^{-1}A(-t)^T .
+\]
+These are the determinant lemma and the finite-rank inverse formula. With $R=D^{-1}$, differentiation gives
+\begin{align*}
+ \widetilde G-G &= A R A^T,\\
+ \widetilde G'-G' &= A' R A^T-A R T R A^T-A R A'^T .
+\end{align*}
+
+\section{One skew block per cut}
+We use the Green matrix in \cite[Section~1.1]{PW}. Each ordinary row $i$ has a vertex label $v_i$ and a tag $s_i\in\{-1,0,1\}$. For two ordinary rows its entry is
+\[
+              M_{ij}=-G'_{v_i v_j}+(s_i-s_j)G_{v_i v_j}.
+\]
+There are also special rows. An ordinary row against a special column with label $v_j$ has entry $G_{v_i v_j}$, replaced by one if the column is the distinguished root. Two special rows give zero, and opposite entries follow by skew symmetry. Repeated labels pose no difficulty.
+
+Define a row of a $2k$-column matrix $C$ for each row of $M$:
+\[
+ C_i=\begin{cases}
+        (A_{v_i},\,A'_{v_i}-s_i A_{v_i})&\text{ordinary},\\
+        (0,A_{v_i})&\text{special, other than the root},\\
+        (0,0)&\text{distinguished root}.
+      \end{cases}
+\]
+The notation $A_v$ denotes a row. Introduce the skew matrix and its inverse
+\[
+        K=\begin{pmatrix}0&-D\\D&T\end{pmatrix},
+       \qquad
+        K^{-1}=\begin{pmatrix}RTR&R\\-R&0\end{pmatrix}.
+\]
+Substitution of the two update formulas gives
+\[
+                 \widetilde M=M+C K^{-1} C^T.
+\]
+For ordinary rows the three terms are $A_iRTR A_j^T$, $A_iR(A'_j-s_jA_j)^T$ and $-(A'_i-s_iA_i)R A_j^T$, with labels suppressed. With a special second row only $A_iR A_j^T$ survives. The distinguished column remains unchanged.
+
+Take the Pfaffian Schur complement, equivalently eliminate the off-diagonal blocks by a block triangular congruence of determinant one. In $\operatorname{Pf}K$ the first $k$ indices must all be paired to the last $k$, so $\operatorname{Pf}K=(-1)^{k(k+1)/2}\det D$. Therefore
+\begin{equation}\label{eq:polypf}
+ \boxed{\displaystyle
+     \frac{\widetilde Z}{Z}\operatorname{Pf}\widetilde M
+      =(-1)^{k(k+1)/2}
+           \operatorname{Pf}\begin{pmatrix}M&C\\-C^T&K\end{pmatrix}.}
+\end{equation}
+No inverse of $D$ remains. Every entry on the right is a polynomial over the rationals in uncut Green entries and their first derivatives. In particular $A'=G'U+GU'$ and $T=U'^TA-U^TA'$. The formula does not require any lower bound on $\det D$ in the infinite-volume limit.
+
+\section{Proof of Theorem~\ref{thm:ring}}
+For each term of the cut calculation use \eqref{eq:polypf} before passing to the limit. There are only finitely many terms and the sizes of the matrices and the vertex labels stabilize. The uncut limits in Section~1 lie in the stated polynomial ring, so every Pfaffian and the finite linear combination lie in that ring. Both orientations of an undirected edge are disjoint events. At a vertex the outgoing traversal events partition the visit event, since the path to infinity is simple. Summing their probabilities proves the rest.
+
+In fact, in a term with $m_0$ original Pfaffian rows the right hand side has degree at most $m_0+2k$ in $s$. Each entry has degree at most two and a Pfaffian monomial uses $(m_0+2k)/2$ entries. This is a coarse bound, sufficient for ring membership.
+
+\section*{Verification scope}
+The Lean module \texttt{ZipPf} checks the noncommutative inverse and derivative identities, the two-sided skew inverse, the ordinary and special update algebra and the Schur sign. The typed rectangular block assembly, Pfaffian congruence and use of the published graph formulas are written arguments. The script \texttt{zip\_pfaffian.py} independently inverts matrices with one through four updates and compares 36 exact rational examples with both formulas, including repeated labels and a constant root column.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ZipPf.inverseJet}, \texttt{ZipPf.update} and \texttt{ZipPf.schur} verify the algebraic identities for the inverse, update and Schur complement. We invoke the cited grove formulas, potential kernels and convergence theorems in the manuscript.\par}
+
+The accompanying \texttt{Kenyon244.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KW} R.~W.~Kenyon and D.~B.~Wilson, \emph{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on planar graphs}, \href{https://arxiv.org/abs/1107.3377v2}{arXiv:1107.3377v2}. For the original polynomial conjecture see \href{https://arxiv.org/abs/1107.3377v1}{version~1}, p.~4.
+\bibitem{PW} G.~Panova and D.~B.~Wilson, \emph{Pfaffian formulas for spanning tree probabilities}, \href{https://arxiv.org/abs/1407.3748}{arXiv:1407.3748}.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1107.3377v1\#page=4}{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on $\mathbb{Z}$$^{2}$, Version 1, introduction, lattice arithmetic predictions}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

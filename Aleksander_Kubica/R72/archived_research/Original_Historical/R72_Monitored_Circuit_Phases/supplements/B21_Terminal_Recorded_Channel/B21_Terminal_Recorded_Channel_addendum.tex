@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\CP}{\mathrm{CP}}
+\title{Terminal Recorded Quantum Channels:\\
+Exact Postprocessing Limits and Operational Continuity}
+\author{Sai Suhas Rangineeni}
+\date{December 25, 2026\\Research addendum --- internal audit, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary prescribed recorded quantum dynamics on a fixed finite physical system, including inefficient, singular, and nonhomogeneous instruments, we identify a terminal channel up to exact receiver-postprocessing equivalence. A compact representation uses the actual maximally mixed record law of normalized conditional Choi operators. Degradation is closed under weak convergence of these measures, and the terminal equivalence class is the greatest lower bound of all horizons among hybrid channels with finite quantum output. It realizes the limiting ordinary independent-use quantum and private capacities, fixed-logical-dimension optimal recovery fidelities, and exactly the permanent correctable codes. The continuity argument handles arbitrary standard Borel public flags by finite Choi quantization and conditional complementary simulation. Finite-input capacity continuity itself has established antecedents; no single-letter formula or historical priority is claimed.
+\end{abstract}
+
+\section{Hybrid channels and the canonical Choi measure}
+A hybrid instrument channel has finite quantum input $A$ of dimension $d$, finite quantum output $B$, and a classical record $y$ in a standard Borel label space. Its measurable conditional CP density $\mathcal I_y$ relative to a reference measure $\nu$ satisfies $\int\mathcal I_y\,d\nu$ trace-preserving. The recipient observes $y$ and $B$; unavailable Kraus indices are not given to the receiver. A conditional Stinespring amplitude $V_y:A\to B\otimes E_y$ can be chosen measurably from the conditional Choi square root, with finite-dimensional environment padded to a common dimension. The hybrid complement sends the same public $y$ and the corresponding conditional hidden quantum environment. No coherent uncountable classical basis is required.
+
+Use normalized Choi operators
+\[
+ J_y=(\mathrm{id}\otimes\mathcal I_y)(|\Phi_d\rangle\langle\Phi_d|),
+ \qquad p(y)=\tr J_y,\qquad X_y=J_y/p(y)
+\]
+on positive-trace branches, where $\Phi_d$ is normalized maximally entangled. Zero-trace Choi operators are zero and can be discarded. The probability $p(y)\nu(dy)$ is the actual record law from $I_A/d$. Let $\mu$ be its pushforward under $y\mapsto X_y$ into the compact set $\mathcal X_{A,B}$ of trace-one positive Choi matrices. The canonical instrument $\mathcal N_\mu$ has reference probability $\mu$ and conditional CP map $\mathcal I_x$ with normalized Choi $x\in\mathcal X_{A,B}$. The exact measure identity $\mathcal I_y\,d\nu=\mathcal I_{X_y}\,p(y)\,d\nu$ gives trace preservation in the form
+\begin{equation}
+  \int \tr_B x\,\mu(dx)=I_A/d. \label{eq:TP}
+\end{equation}
+Conversely every probability satisfying~\eqref{eq:TP} gives such a channel. The recipient can replace $y$ by $X_y$; conversely, a regular conditional reference distribution of $y$ given $X_y$ reconstructs the original label independently of input conditional on this statistic. Thus the two channels are mutually exact receiver degradations. Their capacities and optimal decoding fidelities coincide. The canonical probabilities form a compact set in the weak topology, since~\eqref{eq:TP} is a closed linear moment constraint.
+
+For clarity about privacy under coarsening, if a bin $C$ groups original CP maps, its integrated map has a finite minimal conditional Stinespring amplitude $V_C$. Positivity implies the conditional Choi range of almost every $\mathcal I_y$, $y\in C$, is contained in the Choi range of the bin. Hence
+\[
+             V_y=(I_B\otimes A_y)V_C
+\]
+for measurable environment matrices $A_y$, obtained by a pseudoinverse of the independent minimal Kraus columns. Equality of the integrated map and the bin map, and independence of those columns, imply $\int_C A_y^\dagger A_y\,d\nu(y)=I$ on that minimal environment. Thus the coarse complement can recover the fine public label \emph{and its hidden quantum environment} by a conditional instrument. More generally, receiver degradation by a CP kernel admits the corresponding composed conditional Stinespring representation; the original complement is a marginal of the degraded complement, after resolving the earlier public label if needed. This proves private-capacity monotonicity under receiver degradation even for the hybrid records considered here.
+
+\section{Continuity with input dimension fixed}
+For a finite classical ensemble $X$ of signals define private information as $I(X:B)-I(X:E)$, with the public label included on both sides. For a purification $R$ of physical input $\rho$, coherent information is $I(R:B)-S(R)$. Define $R_P,R_Q$ as their respective supremum regularizations over independent uses. These information quantities use relative entropy or finite-reference conditional entropy, not differential Shannon entropy. All relevant chain rules and data processing extend to hybrid records by classical partition approximation. In particular a conditional mutual information with one finite-dimensional subsystem $A$ lies between zero and $2\log_2 d$. We prove a uniform hybrid modulus before identifying operational capacities with these regularizations.
+
+\begin{lemma}[Public finite-coin continuity]
+For two hybrid channels $\mathcal N,\mathcal M$ with common output space (or embedded into one), let $\delta=\|\mathcal N-\mathcal M\|_\diamond$, $\eta=d\delta/2$, and $q=\eta/(1+\eta)$. Then
+\[
+ |R_Q(\mathcal N)-R_Q(\mathcal M)|\le 4q\log_2d+h_2(q),\qquad
+ |R_P(\mathcal N)-R_P(\mathcal M)|\le 8q\log_2d+3h_2(q).
+\]
+These nonoptimal bounds are independent of classical record cardinality.
+\end{lemma}
+\begin{proof}
+Take a common dominating label measure. The measurable Jordan positive and negative parts of the difference of normalized Choi densities give CP maps $\Delta_\pm$ with equal input effect $E=\Delta_\pm^*(I)\ge0$. Their normalized Choi masses are at most $\delta/2$, hence $E\le\eta I$. Add the same CP preparation map $D$ with effect $\eta I-E$ to both corrections. For $\eta>0$ the common channel
+\[
+ \mathcal L=\frac{\mathcal N+\Delta_-+D}{1+\eta}
+            =\frac{\mathcal M+\Delta_++D}{1+\eta}
+\]
+is a $(1-q,q)$ mixture of either original channel and a residual TP channel. The case $\eta=0$ is immediate.
+
+For $\mathcal L=(1-q)\mathcal N+q\mathcal D$, first retain the independent Bernoulli branch coin as a public flag at Bob and duplicate it to Eve. On $n$ uses the coherent and private informations of this flagged mixture are the averages over its coin patterns. Replacing one local channel changes the Bob mutual information only in the chain-rule term $I(X:B_j\mid B_{\rm rest})$, or $I(R:B_j\mid B_{\rm rest})$ for coherent information. Each term is in $[0,2\log_2d]$ by data processing from the corresponding input $A_j$. The same bound applies to Eve's term in private information. Thus replacement changes coherent information by at most $2\log_2 d$ and private information by at most $4\log_2 d$, even for entangled physical inputs. Averaging over the expected $nq$ replacements gives the corresponding $nq$ bounds.
+
+Now discard the coin at Bob to recover $\mathcal L$. Bob loses at most $n h_2(q)$ mutual information. Importantly the new Eve may retain \emph{quantum coherence} across coin components. Choose a conditional direct-sum Stinespring environment with a finite coin index, weighting the two conditional amplitudes by $\sqrt{1-q},\sqrt q$. Dephasing its coin gives exactly the flagged complement. Implement this by copying that finite index and tracing the copy. The Eve information loss under dephasing is at most twice the entropy of the copy, hence $2n h_2(q)$; its marginal is the iid Bernoulli pattern independently of the input. This uses a finite quantum register, not an uncountable record basis. Therefore unflagging reduces private information by between zero and $3n h_2(q)$, and coherent information by between zero and $n h_2(q)$.
+
+Taking suprema and regularizing gives each interval
+\[
+ R_Q(\mathcal N)-2q\log_2d-h_2(q)\le R_Q(\mathcal L)
+ \le R_Q(\mathcal N)+2q\log_2d ,
+\]
+and the analogous interval with $4q\log_2d$ and $3h_2(q)$ for private information. Comparing the two intervals for $\mathcal N,\mathcal M$ proves the stated bounds.
+\end{proof}
+
+Input-dimension continuity is an established result, not a new principle here: Shirokov's Theorem 1, equations (81),(83), in \cite{Shirokov} gives bounds for ordinary Hilbert-output channels in terms of input dimension and channel Bures distance (bounded by the square root of diamond distance), assuming the usual regularized formulas remain valid for infinite outputs. Earlier Leung--Smith bounds depend on output dimension \cite{LS}. We use the elementary public-coin variant to handle nonatomic hybrid labels directly.
+
+\begin{lemma}[Operational regularization for hybrid flags]
+For the hybrid channels considered here, ordinary independent-use quantum and private capacities satisfy $Q=R_Q$ and $P=R_P$ respectively. A finite partition of the canonical Choi labels into cells of trace-norm diameter at most $\epsilon$ gives a finite receiver coarsening whose capacities uniformly approximate the original as $\epsilon\to0$ at fixed $d$.
+\end{lemma}
+\begin{proof}
+In such a cell, the finite coarsened channel has conditional Choi operator equal to the reference barycenter $x_C$. Lift it back to the original label by sampling the reference distribution within the cell; the extra public label is input-independent conditional on the cell, so coherent and private informations remain exactly those of the finite channel. The lifted channel differs from the original by diamond at most $d\epsilon$, since the diamond norm of a Hermiticity-preserving finite-input map is bounded by $d$ times the trace norm of its normalized Choi matrix, and the density difference is integrated over the reference label. The preceding lemma shows convergence of the two regularized information values. The exact coarse channel is a receiver degradation, with coarse Eve able to simulate original Eve by the environment instrument described after~\eqref{eq:TP}. Therefore its finite-dimensional coding rates \cite{Devetak,DS} are achievable on the original channel. This proves $Q\ge R_Q$ and $P\ge R_P$, without assuming an infinite-output coding theorem.
+
+For the private converse, Fano's inequality and secrecy with a finite message register bound its rate by the regularized private information up to a vanishing error fraction, using data processing and finite-message conditional entropy continuity. For the quantum converse an arbitrary encoder may produce a mixed state on its finite reference and physical input; convexity of negative conditional entropy bounds its coherent information after the channel by the maximum over pure input-reference states. Data processing through the decoder and continuity of conditional entropy for the finite reference bound any high-fidelity rate by $R_Q$. Equivalently each fixed code can approximate its measurable decoder by finite-valued maps on finite product partitions of the public records, and use the ordinary finite-dimensional converse. All quantities involved use finite references or messages and need no differential entropy. Thus the two regularizations equal their respective operational capacities. This does not equate $Q$ and $P$ to each other for general inefficient instruments.
+\end{proof}
+
+\section{Exact closedness of degradation}
+\begin{theorem}[Closed receiver order]
+Let $\mu_j,\mu$ and $\nu_j,\nu$ be canonical Choi probabilities for channels from the same finite input to finite outputs $B$ and $B'$ respectively, with $\mu_j\to\mu,\nu_j\to\nu$ weakly. The target quantum output dimension may be any fixed finite value. If every $\mathcal N_{\nu_j}$ is an exact receiver degradation of $\mathcal N_{\mu_j}$, then so is $\mathcal N_\nu$ of $\mathcal N_\mu$.
+\end{theorem}
+\begin{proof}
+On a classical record and a finite quantum register, a receiver postprocessor is a measurable CP kernel $\mathcal D_x(dz)$ from $B$ to $B'$ with a public output label $z$, whose total is TP for each input label. It can discard $x$ or sample new labels, or retain $x$ as part of its output. This describes arbitrary record-dependent quantum instruments at the receiver; there is no coherence between the classical input sectors. In the canonical representation use target compact label space $\mathcal X_{A,B'}$.
+
+Encode a witnessing kernel by the positive matrix-valued measure
+\[
+     Q_j(dx,dz)=\mu_j(dx)\,J(\mathcal D^{(j)}_x(dz)),
+\]
+where $J$ is normalized input Choi on $B\otimes B'$ and $b=\dim B$. The trace measure is a probability with $x$-marginal $\mu_j$, and the partial trace over $B'$ of its $x$-marginal is $(I_B/b)\mu_j$, exactly the per-label TP condition. Each composition witness also satisfies the output operator-measure identity
+\begin{equation}
+ \int_x\operatorname{Compose}(x,Q_j(dx,dz))=z\,\nu_j(dz), \label{eq:compose}
+\end{equation}
+where $\operatorname{Compose}$ is the normalized Choi matrix of composition of CP maps. It is a finite-dimensional continuous bilinear function of the two Choi matrices.
+
+Positive matrix-valued measures of bounded trace on the compact product label space have weakly compact closure, entrywise: positivity bounds total variation of every matrix entry by the trace mass, and positivity passes by testing continuous nonnegative functions against all vectors. Extract a weak limit $Q$. Its trace probability has $x$-marginal $\mu$, and its partial-trace $x$-marginal remains $(I_B/b)\mu$ by weak convergence. Disintegrate its trace probability as $\mu(dx)\,q_x(dz)$ and take its positive trace-one matrix density $C(x,z)$ relative to that measure. The conditional measures
+\[
+          J(\mathcal D_x(E))=\int_E C(x,z)q_x(dz)
+\]
+are measurable CP kernels. Their total maps are TP almost everywhere by the partial-trace marginal identity, and can be defined arbitrarily TP on null labels. Testing~\eqref{eq:compose} by continuous functions of $z$ passes to the weak limit: each entry on the left is a finite sum of measure entries integrated against continuous functions of $x,z$. Uniqueness of finite matrix measures gives~\eqref{eq:compose} for $Q,\nu$. This is precisely $\mathcal N_\nu=\mathcal D\circ\mathcal N_\mu$.
+\end{proof}
+
+\section{The terminal operational channel}
+Consider any prescribed sequence of finite-system recorded instruments, or prescribed continuous Markov evolution with increasing endpoints tending to infinity. Assume causal TP suffix composition on the finite physical output and retain the full observed prefix; hidden Kraus labels may be inaccessible. Each \emph{later} horizon channel $\mathcal N_t$ is a receiver degradation of each earlier one, by simulating the later instrument suffix. No homogeneity or invertibility is required.
+
+\begin{theorem}[Terminal greatest lower bound]
+Let $\mu_t$ be the canonical Choi probabilities of the horizon channels. Every weak subsequential limit $\mu_\infty$ defines a channel $\mathcal N_\infty$ with the following properties.
+\begin{enumerate}
+\item It is an exact receiver degradation of every finite horizon. All weak subsequential terminal channels mutually exactly degrade to one another. Their equivalence class is the greatest lower bound of the horizons among hybrid channels with any fixed finite quantum output and standard Borel labels.
+\item $\lim_{t\to\infty}Q(\mathcal N_t)=Q(\mathcal N_\infty)$ and $\lim_{t\to\infty}P(\mathcal N_t)=P(\mathcal N_\infty)$, with independent-use capacity evaluated at each fixed horizon.
+\item Every fixed encoder has its limiting optimal receiver recovery fidelity equal to the optimum on $\mathcal N_\infty$. The same holds for optimization over all encoders of a fixed logical dimension. Exact terminal-correctable code projectors are exactly the codes correctable at every finite horizon.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Compactness and~\eqref{eq:TP} give a valid subsequential terminal channel. Fix an earlier horizon and pass to a later convergent subsequence in the closed receiver order; the terminal channel is an exact degradation. To compare two terminal subsequences, interlace approximants to the first earlier than those to the second and use closedness; reverse interlacing yields exact degradation back. For any common lower channel, represent it by its canonical Choi probability and keep it fixed while the source horizon subsequence converges. Closedness shows that this common lower channel is degraded from the terminal one, proving greatest-lower-bound status. No literal uniqueness of the Choi probability measure is asserted.
+
+For the capacity and fidelity limits, weak convergence on the compact trace-norm Choi space gives couplings $\kappa_j(dx,dz)$ of $\mu_{t_j}$ and $\mu_\infty$ with $\int\|x-z\|_1\,d\kappa_j\to0$ (the standard equivalence of weak and first Wasserstein convergence on compact metric spaces). Represent the two channels on the common paired record $(x,z)$, with conditional maps $\mathcal I_x$ and $\mathcal I_z$ respectively. Each is exactly receiver-equivalent to its original label version: sample the other coordinate from the reference conditional distribution, independently of input. Their diamond distance is bounded by $d\int\|x-z\|_1\,d\kappa_j$. The continuity lemma and operational regularization show the two capacities converge along this subsequence to terminal capacities. Both original horizon capacities are nonincreasing under suffix degradation, giving the full limits.
+
+Similarly, for a fixed encoder any receiver decoder on one common paired-record channel also defines a decoder on the other, with entanglement fidelity difference bounded by their diamond distance by contractivity. The bound is uniform in encoders, hence also in the fixed-logical-dimension optimization. Monotonicity gives the full fidelity limits. A fixed encoder's optimum on the terminal channel is attained for these finite quantum dimensions: its conditional fidelity objective is a measurable linear function of a decoder's finite Choi matrix, continuous on the compact CPTP set; a measurable maximizing selector exists. Therefore exact correction at every horizon implies exact terminal correction. Conversely terminal exact correction implies exact correction earlier by the first part. This proves equality of the complete permanent code sets.
+\end{proof}
+
+\paragraph{Scope and verification.}
+This is an exact compactness/disintegration application, not a general single-letter capacity law. The auxiliary efficient terminal Gram martingale gives a more explicit entropy formula in the efficient case; the homogeneous inefficient refinement theorem gives the more specific limit $\log_2 r_*$ of maximal permanent rank. Those conclusions do not extend as log-rank limits to arbitrary prescribed nonhomogeneous schedules. Here the terminal capacities may remain regularized and difficult to compute. No infinite-dimensional physical register, hidden non-Markov memory, feedback with fresh protected storage, or dimension-uniform lifetime is asserted. The proofs were independently checked in written internal review; full operational and measure-theoretic results have not been formalized in Lean or externally peer reviewed. No historical priority claim is made. The manuscript was developed through AI-assisted mathematical research directed by Sai Suhas Rangineeni; AI contributed to derivation, checking, and preparation.
+
+\begin{thebibliography}{9}
+\bibitem{LS} D. Leung and G. Smith, \emph{Continuity of quantum channel capacities}, arXiv:0810.4931.
+\bibitem{Shirokov} M. E. Shirokov, \emph{Uniform continuity bounds for information characteristics of quantum channels depending on input dimension and on input energy}, arXiv:1610.08870, Theorem 1; earlier arXiv:1604.00568.
+\bibitem{Devetak} I. Devetak, \emph{The private classical capacity and quantum capacity of a quantum channel}, arXiv:quant-ph/0304127.
+\bibitem{DS} I. Devetak and P. W. Shor, \emph{The capacity of a quantum channel for simultaneous transmission of classical and quantum information}, arXiv:quant-ph/0311131.
+\end{thebibliography}
+\end{document}

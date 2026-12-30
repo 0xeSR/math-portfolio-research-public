@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An Explicit Third Generator Speeding Up the Forward Shift-or-Swap Shuffle}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every odd $n\ge7$ we construct an explicit third permutation which, when added to the adjacent transposition and full cycle, makes the equally weighted forward random walk on $S_n$ mix in $O(n^2(\log n)^3)$ steps. This gives an affirmative answer to the concrete symmetric-group example in Diaconis's 2013 Question~3. The argument compares the actual nonreversible density operator with short words for arbitrary transpositions, using a finite permutation Poincar\'e inequality. Complete finite mixing bounds and an eventual $o(n^3)$ quarter-distance bound are included in the accompanying Lean source.
+\end{abstract}
+\section{Statement and model}
+Diaconis~\cite{diaconis}, Question~3 in Section~5, asks which additional generator best accelerates mixing, and specifically whether an extra move appreciably improves the forward shift-or-swap walk on $S_n$ for odd $n$. The original walk has mixing scale $\Theta(n^3\log n)$~\cite{wilson}. We answer the particular existence question, without claiming optimality, a cutoff theorem, or a solution for arbitrary groups and generating sets.
+
+\begin{theorem}
+For every odd $n=2m+3\ge7$, there exists an explicitly specified $\sigma\in S_n$ distinct from the two original moves such that the uniform three-move forward walk has quarter-total-variation mixing time at most
+\[
+36n(30r+195)^2\bigl(2(r+1)n+4\bigr),\qquad
+r=1+\lfloor\log_4(n-2)\rfloor.
+\]
+In particular this time is $O(n^2(\log n)^3)=o(n^3)$, uniformly over starting permutations.
+\end{theorem}
+
+Set $N=2m+2$, $q=N-1$, and write the positions as $0,1,\dots,q,\Omega$ with $\Omega=N$. Products act rightmost first. Let $A$ increment the active positions modulo $N$, fixing $\Omega$. Set $T=(\Omega,q)$ and $R=TA^{-1}$, so $R(0)=\Omega$ and $R(x)=x-1$ for positive $x$. Thus $R$ is a full cycle and $T$ interchanges two adjacent positions in its cyclic order. Relabeling conjugates this pair to the original pair.
+
+Define $D(0)=\Omega$, $D(\Omega)=0$, $D(q)=q$, and $D(x)=2x\pmod q$ for $1\le x<q$. Doubling is invertible since $q$ is odd. Our third move is $\sigma=RD$. The moves are distinct: $D\ne1$, $D\ne A$, and $R\ne T$. Conjugates of the adjacent transposition by powers of $R$ generate $S_n$, and the forward semigroup also generates it because inverses are positive powers. Returns of lengths $n$ and $2$ imply aperiodicity. Uniform measure is invariant because every move is a bijection.
+
+\section{Short words for transpositions}
+Let $Z=DAD^{-1}A^{-2}$. Direct substitution in $DA=ZA^2D$ gives the four-cycle $Z=(0,1,\Omega,2)$, with all other positions fixed. For $i=0,1,2$, write $Z_i=A^iZA^{-i}$. The exact identity
+\[
+ Z_1Z_2^{-1}Z_0Z_2^{-1}Z_1Z_1Z_0=(0,\Omega)
+\]
+can be checked on $0,1,2,3,4,\Omega$; every other point is fixed by its factors. Each $Z_i$ and its inverse has length at most $5+2i$ in $A,A^{-1},D,D^{-1}$. The displayed word consequently has length at most 63.
+
+The permutation $D^2$ fixes $0$ and $\Omega$, and acts by multiplication by four modulo $q$ on positions less than $q$. For $x<q$, read the base-four digits of $x$ from left to right. Starting from zero, apply $D^2$ followed by $A$ as many times as the current digit. Every intermediate integer prefix, including its quadrupling before the digit is added, is less than $q$. Thus no wrap occurs, and at most $r$ stages of length at most five give a word carrying zero to $x$, fixing $\Omega$. For $x=q$, address $q-1$ first and apply $A$ once. Every active point can therefore be reached by a word $e_x$ of length at most $5r+1$ fixing $\Omega$.
+
+Conjugating the fixed short swap gives $(x,\Omega)=e_x(0,\Omega)e_x^{-1}$ with length at most $10r+65$. Since $(x,y)=(x,\Omega)(y,\Omega)(x,\Omega)$ when $x,y$ are distinct active points, every transposition has length at most
+\[
+ W=30r+195.
+\]
+
+\section{Finite energy comparison}
+Write $G=S_n$ and let $\|f\|^2=\sum_{x\in G}f(x)^2$. For real functions on $G$ define
+\[
+ E_f(g)=\sum_{x\in G}(f(gx)-f(x))^2.
+\]
+By change of variable $E_f(g)=E_f(g^{-1})$. If $E_f(A),E_f(D)\le M$, telescoping a word of length $w$ and applying Cauchy--Schwarz gives $E_f(\text{word})\le w^2M$. Indeed each of the $w$ squared increments has summed energy at most $M$ after a bijective change of variable, and the squared sum is at most $w$ times the sum of squares.
+
+For a nonempty finite indexed family of moves $s_i$, set $Bf(x)=\operatorname{avg}_i f(s_ix)$. Expanding squared differences and changing variables gives the exact identity
+\[
+ \|f\|^2-\|Bf\|^2=\tfrac12\operatorname{avg}_{i,j}E_f(s_is_j^{-1}).
+\]
+For any transposition $\tau$, Jensen's inequality and a change of variables give
+\[
+ E_{Bf}(\tau)\le\operatorname{avg}_iE_f(s_i\tau s_i^{-1}).
+\]
+Thus if every transposition energy is at most $J$, averaging preserves this bound.
+
+\begin{lemma}
+If $E_f(\tau)\le J$ for every transposition, then
+$\|f\|^2-|G|\overline f^{\,2}\le 2nJ$, where $\overline f=|G|^{-1}\sum_x f(x)$.
+\end{lemma}
+\begin{proof}
+Average over permutations supported on an ordered set of $k$ points. A uniform permutation on those points factors uniquely as the swap of the first labeled point with a uniformly chosen point, followed by a uniform permutation fixing the first point. More explicitly, the first point's image chooses the swap and multiplying by that swap on the left leaves a permutation fixing the first point. Thus in function-averaging order the outer operator is the subgroup average of the star-swap average $B$. The quotient of two star swaps has length at most two in transpositions, so the squared-norm loss under $B$ is at most $2J$. The new function retains the transposition-energy bound. Inducting over the $k-1$ remaining points gives total squared-norm loss at most $2kJ$. For $k=n$ the full average is constant, giving the result.
+\end{proof}
+
+\section{Contraction of the actual forward walk}
+For the uniform three-move law the push operator on densities is
+\[
+ Lf(x)=\tfrac13\bigl(f(R^{-1}x)+f(T^{-1}x)+f(\sigma^{-1}x)\bigr).
+\]
+Apply the two-sample identity to the inverse moves:
+\[
+ \mathcal L_f=\|f\|^2-\|Lf\|^2
+   =\tfrac1{18}\sum_{s,t\in\{R,T,\sigma\}} E_f(s^{-1}t).
+\]
+The ratios $R^{-1}T=A$ and $R^{-1}\sigma=D$ occur in this sum, hence each energy is at most $18\mathcal L_f$. The transposition words above bound every transposition energy by $18W^2\mathcal L_f$. The lemma gives, for zero-sum $f$,
+\[
+ \|f\|^2\le B\mathcal L_f,\qquad B=36nW^2.
+\]
+This argument does not assume reversibility and uses the true forward law.
+
+Write $E_t=\|L^tf\|^2$ for zero-sum $f$. Then $B(E_t-E_{t+1})\ge E_t$ and $E_{t+1}\le E_t$. Induction gives $(B+t)E_t\le BE_0$: indeed
+$B E_{t+1}\le B E_t-E_t$, while $(t+1)E_{t+1}\le(t+1)E_t$. Consequently each $B$-step block halves squared norm. Starting with a point mass minus the uniform law has $E_0\le1$; after $b=2(r+1)n+4$ blocks its energy is at most $2^{-b}$. Since $n\le4^{r+1}$, Cauchy--Schwarz gives
+\[
+ \|\mu-U\|_{\mathrm{TV}}^2
+ \le \frac{|S_n|}{4}\sum_{x\in G}(\mu(x)-U(x))^2
+ \le \frac{2^{2(r+1)n}}{4}\,2^{-b}=\frac1{64}.
+\]
+This proves the advertised quarter-distance bound, in fact at most $1/8$ at the given time. Contraction under a Markov transition ensures the same bound at later times. The explicit time is $O(n^2(\log n)^3)$. The accompanying formal endpoint also proves the eventual $o(n^3)$ bound directly: for $r\ge16$, integer induction gives $r^4\le4^{r-1}\le q$, and the time bound is at most $14{,}580{,}000n^2r^3$. Thus $r$ times that bound is at most $14{,}580{,}000n^3$.
+
+\section{Prior work and verification}
+Wilson~\cite{wilson} supplies the cubic-log scale for the two original moves. The energy comparison follows the established method of Diaconis and Saloff-Coste~\cite{comparison}; the extra permutation and its short transposition words are the specific construction analyzed here. The finite-group density argument should not be confused with the affine one-coordinate doubling chain or with changing the whole generating set. A targeted literature search did not identify the same explicit added generator and speedup; priority is not asserted.
+
+The accompanying source derives the actual permutations, finite word identities, uniform averaging, density contraction, and finite and eventual mixing bounds. The principal declarations are \texttt{ThirdGenerator.upper\_quarter} and \texttt{ThirdGenerator.explicit\_speedup}; distinctness and generation are separate declarations. The supplied historical Lean 4.19.0 source receipts identify the pinned Mathlib revision and all 21 modules, with only standard axioms. The original source and receipts were audited, and a separate compatibility edition was compiled afresh in Lean 4.29.0-rc4 with trust zero and warnings treated as errors. All 21 modules passed; independent kernel replay of the principal mixing bound and generation modules also passed. The principal declarations are unchanged and use only the standard Lean axioms. Reproduction instructions, both source editions, and verification logs are included.
+\begin{thebibliography}{9}
+\bibitem{diaconis} P. Diaconis, Some things we've learned (about Markov chain Monte Carlo), \emph{Bernoulli} 19(4), 1294--1305, 2013. \href{https://doi.org/10.3150/12-BEJSP09}{doi:10.3150/12-BEJSP09}.
+\bibitem{wilson} D. B. Wilson, Mixing time of the Rudvalis shuffle, \emph{Electronic Communications in Probability} 8, 77--85, 2003. \href{https://arxiv.org/abs/math/0210469}{arXiv:math/0210469}.
+\bibitem{comparison} P. Diaconis and L. Saloff-Coste, Comparison techniques for random walk on finite groups, \emph{Annals of Probability} 21(4), 2131--2156, 1993. \href{https://doi.org/10.1214/aop/1176989013}{doi:10.1214/aop/1176989013}.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

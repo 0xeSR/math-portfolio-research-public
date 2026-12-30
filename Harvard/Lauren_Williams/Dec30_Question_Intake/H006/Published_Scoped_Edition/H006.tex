@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A single-height formula for staircase tableaux of prescribed type},
+pdfsubject={A positive binomial sum for all four boundary weights}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A single-height formula for staircase tableaux of prescribed type}\\[0.4em]
+\large A positive binomial sum for all four boundary weights}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite binomial formula for the weight polynomial $Z_\sigma(\alpha,\beta,\gamma,\delta;q)$ of a prescribed diagonal word. The sum uses a single height and its step weights have no recursive entries or parameter denominators. The key is to assign all future blank weights of a closed row to the column which closes it. This answers Problem~5.2 of Corteel, Stanley, Stanton and Williams.
+\end{abstract}
+
+\section{A finite expression}
+
+Let $\sigma=\sigma_1\cdots\sigma_n$ be the diagonal of a staircase
+tableau, read from northeast to southwest. We use $\bullet$ for
+$\alpha,\delta$ and $\circ$ for $\beta,\gamma$, and set the blank
+variable $u$ of \cite{CSSW} to one. In Problem~5.2 the authors seek
+an explicit expression for the polynomial $Z_\sigma$ with all four
+boundary weights and $q$ free.
+
+The matrices of \cite{CW} track both the number of rows closed
+by $\delta$ and the number of active rows. Their entries satisfy
+recurrences. A different positive recurrence on words is given
+in \cite{LZ}. Here we eliminate the closed-row counter and give
+every step directly by binomial coefficients.
+
+Set $z_t=\delta q^{n-t}$. At position $t$ use the following
+three parameters according to the specified letter.
+\[
+\begin{array}{c|ccc}
+   \sigma_t & p & d & r\\ \hline
+   \bullet &\alpha& z_t&1\\
+   \circ   &\gamma& \beta&q
+\end{array}
+\]
+With $v$ an auxiliary variable write
+\[
+ B_t(v)=\frac{z_t}{1-v}+\frac{\beta}{1-qv},\qquad
+ J(v)=1+\frac{\alpha v}{1-v}+\frac{\gamma v}{1-qv}.
+\]
+For an input height $k\ge0$ and output height $0\le l\le k+1$
+define
+\begin{equation}\label{step}
+ W_t(k,l)=
+ \begin{cases}
+ p r^k,& l=k+1,\\
+ \displaystyle [v^l]\frac{d}{1-rv}\,B_t(v)^{k-l}J(v),&0\le l\le k.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}
+For every word, including the empty word,
+\begin{equation}\label{answer}
+ Z_\sigma=\sum_{\substack{h_0=0\\0\le h_t\le h_{t-1}+1,\ 1\le t\le n}}
+                    \prod_{t=1}^n W_t(h_{t-1},h_t).
+\end{equation}
+The final height is unrestricted within these bounds.
+\end{theorem}
+
+Here the coefficient notation abbreviates a finite positive
+binomial sum. Put $N(a,j)=\binom{a+j-1}{j}$ for $a>0$ and
+$N(0,j)={\bf1}_{j=0}$ for $j\ge0$. For $l\le k$ set
+$h=k-l$, and for each $s=0,\ldots,h$ put
+$D=s+{\bf1}_{\sigma_t=\bullet}$ and $B=h+1-D$. Then
+\begin{align}
+ W_t(k,l)&=\sum_{s=0}^h\binom hs z_t^D\beta^B
+ \sum_{\substack{a,c\ge0\\a+c\le1}}\alpha^a\gamma^c
+ \sum_{\substack{i,j\ge0\\i+j=l-a-c}}
+      N(D+a,i)N(B+c,j)q^j .\label{bin}
+\end{align}
+Thus the divisions in \eqref{step} are only geometric series
+at the origin and cause no exceptional parameter values.
+For example \eqref{answer} gives
+\[
+ Z_{\bullet\circ}=
+ \alpha\{\gamma q+\beta(q+\alpha+\gamma)+\beta(\beta+\delta)\}
+       +\delta q(\beta+\gamma).
+\]
+
+\section{Removing the closed rows}
+
+Index rows top to bottom and columns right to left. Column $t$
+contains rows $1,\ldots,t$, so the diagonal cell is at its
+bottom. Construct the tableau from column $1$ through column $n$.
+A row is active if its leftmost label is $\alpha$ or $\gamma$.
+All rows have a label because the diagonal is filled.
+
+A row with leftmost label $\beta$ or $\delta$ is closed. All
+later cells of the row are forced blank and see that same label
+to their right. Their individual weights are respectively $1$
+or $q$ regardless of the label below. Thus replacing $\delta$
+by $z_t$ at \emph{every} occurrence of $\delta$ in column $t$
+pays for all $n-t$ future blanks of the row. We may then omit
+closed rows entirely. An omitted cell is blank and hence can
+never be the nearest label below another cell. This observation
+ensures that deleting the closed rows cannot alter any other
+blank weight.
+
+Just before column $t$ there are $k=h_{t-1}$ active rows.
+The reduced column consists of a new bottom cell followed
+upwards by $k$ available cells. Reading up that column, every
+blank in the old active rows has weight $1$ after $\alpha$
+or $\delta$ and $q$ after $\beta$ or $\gamma$, with the
+most recent nonblank label determining the choice. A label
+$\alpha$ or $\gamma$ forces all subsequent cells above it to
+be blank.
+
+\section{Decomposing one column}
+
+If the diagonal is the active choice $p$, the $k$ blanks above
+it are forced, giving $p r^k$ and height $k+1$. Otherwise the
+diagonal is the closing choice $d$. Read the reduced column
+from bottom to top and record each closing label together with
+the consecutive blanks following it. The first such group has
+series $d/(1-rv)$, with $v$ marking an active output row. Each
+additional closing group has series $B_t(v)$. There may finally
+be one active label followed by blanks, or no further label.
+These terminal choices give $J(v)$, since the active label
+itself contributes one unit of output height.
+
+If $l$ rows remain active there were $k+1-l$ closing letters,
+so precisely $k-l$ groups after the initial one and before the
+optional terminal part. Among all $k+1$ cells, the $l$ other
+cells are exactly those counted by $v$. This proves \eqref{step}.
+Conversely every term with its indicated choices reconstructs
+a unique column after reinserting the closed rows. Column
+constraints hold by construction and a row receives no further
+label after it closes. Repeating gives all legal fillings once,
+which proves \eqref{answer}. Selecting the $s$ additional
+$\delta$ labels and distributing the two kinds of blanks among
+their possible runs gives \eqref{bin}.
+
+\section{Comparison with the column recurrence}
+
+At a single column fix $z=z_t$ and denote the two kernels
+by $D_{k,l}$ and $E_{k,l}$ in diagonal order, extended by zero
+outside the allowed range. At $k=0$ the rows are $(z,\alpha)$
+and $(\beta,\gamma)$. Deleting the cell immediately above a
+closing bottom label, or treating the forced blanks above an
+active bottom label, gives the adjusted version of the matrices
+in \cite[Def.~6.2]{CW},
+\[
+   W(k+1,l)=d\,(D_{k,l}+E_{k,l})+r W(k,l-1).
+\]
+For the first term the next cell is labelled and can serve as
+a new diagonal. For the second it is blank and the bottom
+diagonal is retained. The factor $r$ is the same for both
+bottom choices of the given type. Alternatively, adding the
+two closed forms gives
+\[
+ D_{k,l}+E_{k,l}=[v^l]J(v)B_t(v)^{k+1-l},\qquad 0\le l\le k+1 .
+\]
+This includes $l=k+1$, where the two active choices supply the
+coefficient of $J$. Separating the first blank in the geometric
+factor of \eqref{step} now yields the same recurrence.
+The fixed length in $z_t$ is essential. In particular, a
+$\delta$ placed in the last column carries no extra $q$.
+At stage $t$ there are at most $t$ input heights and $t+1$
+output heights, so summing by successive heights needs only
+$O(n^3)$ additions and multiplications once the step weights
+have been prepared.
+
+
+
+\section*{Formal verification}
+The module \texttt{ColumnKernel} verifies the coefficient extraction against the adjusted column recurrence over every commutative semiring. It proves the prepayment identity and equality of the resulting bounded sums for every word. The decomposition of actual tableaux into those columns is the combinatorial argument above. The independent script \texttt{check\_columns.py} enumerates all 129,445 fillings of sizes zero through five. It agrees coefficient by coefficient for all 63 words in that range.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CSSW} S.~Corteel, R.~Stanley, D.~Stanton and L.~Williams,
+\href{https://arxiv.org/pdf/1007.5174v2\#page=26}{Formulae for Askey--Wilson moments and enumeration of staircase tableaux},
+arXiv:1007.5174v2, Definitions~1.1--1.2, Secs.~4--5.
+\bibitem{CW} S.~Corteel and L.~Williams,
+\href{https://arxiv.org/pdf/0910.1858v3\#page=12}{Tableaux combinatorics for the asymmetric exclusion process and Askey--Wilson polynomials},
+arXiv:0910.1858v3, Definition~6.2, Theorem~6.4 and Lemma~6.5.
+\bibitem{LZ} P.~Laborde-Zubieta,
+\href{https://arxiv.org/abs/1711.04747}{An insertion algorithm over staircase tableaux compatible with the ASEP's matrix ansatz}, arXiv:1711.04747, Theorems~2 and~9.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+AI tools assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

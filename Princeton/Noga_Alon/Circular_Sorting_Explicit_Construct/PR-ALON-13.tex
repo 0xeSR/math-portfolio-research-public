@@ -1,0 +1,166 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Explicit circular-sort lower-bound permutations for every n},
+  pdfauthor={Sai Suhas Rangineeni},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Explicit circular-sort lower-bound permutations for every n}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+Target: Bastide--Bishnoi--Groenland--Gijswijt--Joshi, \emph{Circular
+sorting, strong complete mappings and wreath product constructions}, v4
+(13 Dec 2026), §7 p20, https://arxiv.org/pdf/2510.18529v4. They
+explicitly leave open the construction of π with n−t({[}π{]})=O(log n)
+for all n, extending Adin--Alon--Roichman, \emph{Circular sorting},
+arXiv:2502.14398, Theorem3.10 probabilistic existence. This is on the
+Alon research line; the explicit follow-up question belongs to the five
+later authors, not an original question by Alon. No claim resolving
+their composite conjectures or monotonicity.
+
+\subsection{Theorem}\label{theorem}
+
+For every n≥1 a deterministic O(n²) word-operation algorithm (O(n²)
+words, O(log n)-bit integers, hence polynomial-time even on an ordinary
+Turing machine) constructs π∈S(Z\_n) with max\_j cyc(π+j) ≤
+floor(log₂(n(n+1))). Thus n−t({[}π{]})=O(log n), as asked. The
+small-integer explicit bound has a slightly larger leading constant than
+the original probabilistic theorem. A second deterministic exact-tail
+algorithm below achieves the original Adin--Alon--Roichman Theorem 3.10
+bound itself, with O(n²) arithmetic operations on O(n log n)-bit
+integers. This is a full deterministic construction, not a closed
+algebraic formula.
+
+\subsection{Proof}\label{proof}
+
+Reveal assignments π(x)=y in domain order x=0,\ldots,n−1. At a prefix of
+length n−r, for each j∈Z\_n consider partial directed permutation
+p\_j(x)=π(x)+j, using assigned sources only. Each vertex
+indegree/outdegree ≤1. Components are directed cycles and directed paths
+(isolated vertices length-zero paths). There are r directed paths,
+because their ends are precisely unassigned sources and their starts
+precisely unused shifted images. Let c\_j be closed-cycle count. Label
+each path start by its unshifted y-coordinate. For the next source x,
+exactly one available y\_j is the unshifted start label of its path.
+Assigning y=y\_j closes that path into a cycle; otherwise it merges two
+paths and adds no cycle. In both cases r drops by one. Define W=Σ\_j
+2\^{}\{c\_j\}; bonus(y)=Σ\_\{j:y\_j=y\} 2\^{}\{c\_j\}. Then Σ\_available
+bonus(y)=W; choose a minimum (least label to break ties). New
+W'=W+bonus(y). Hence rW'≤(r+1)W. Start with r=n and c\_j=0, W=n.~At end
+(r=0) W≤n(n+1). Each shift's 2\^{}\{cyc(p\_j)\}≤W, proving claimed
+bound. The shifts p\_j are equivalent to π∘c\^{}j by
+conjugation/commuting the factors: c\^{}jπ and πc\^{}j conjugate. The
+standard transposition length n−cyc is exactly original source eq (3.1),
+so this gives a circular sorting lower-bound witness. For efficiency,
+per j maintain mutually inverse start\_j{[}x{]}=y and end\_j{[}y{]}=x
+for open paths only. Initially start\_j{[}x{]}=x−j mod n,
+end\_j{[}y{]}=y+j mod n.~If chosen y≠s=start\_j{[}x{]}, let
+z=end\_j{[}y{]}. Merging paths changes start\_j{[}z{]}←s,
+end\_j{[}s{]}←z; removed source x and target y not consulted thereafter.
+If y=s, increment c\_j; no remaining path changes. This is exactly path
+concatenation. Per step O(n) shifts and O(n) bonus evaluation/min
+search. Integer powers and bonus weights ≤n(n+1), O(log n) bits. Exact
+executable scripts/circular\_sort\_explicit.py. A deterministic Turing
+machine can represent arrays sequentially and scan them, using at most
+polynomial bit time; this explicit algorithm costs O(n²) word operations
+on RAM, with no search over permutations.
+
+\subsection{Second theorem: deterministic construction with the original
+Alon
+bound}\label{second-theorem-deterministic-construction-with-the-original-alon-bound}
+
+For uniform completion of a partial permutation, each shift's paths
+contract to a uniform permutation of r paths. Total cycles
+c\_j+cycles(random S\_r). Let unsigned Stirling S(r,k), recurrence
+S(r,k)=S(r−1,k−1)+(r−1)S(r−1,k). For chosen limit K let tail counts
+T(r,h)=Σ\_\{k\textgreater h\}S(r,k), computed by polynomial DP in n with
+O(n log n)-bit integers. Sum\_j T(r,K−c\_j) counts all bad
+shift/completion pairs. Arithmetic expectation over choices shows these
+counts at children sum to parent's count, and child completions count
+(r−1)!. Thus choose child with minimum sum and normalized bad
+expectation nonincreasing. At root choose smallest K with
+n*T(n,K)\textless n! (Theorem3.10's tail proof ensures K≤ceil(e(ln
+n+1))). At leaf expected count integer \textless1, hence zero. Same
+O(n²) array maintenance; each step can calculate all candidate
+second-tail totals by grouping their unique closing y\_j (base sum
+T(r−1,K−c\_j) and delta for closing). DP O(n²) operations with
+polynomial bit length. This version matches the original bound, using
+their published tail estimate (not reproved here); the simpler
+small-integer greedy proves the requested O(log n) without needing that
+estimate. Explicit implementation is the --strong variant of the
+included script. The actual threshold is selected using integers, with
+no numerical logarithm or e computation. The root and independent Lean
+checks mechanize the exact integer tail recurrence, threshold existence,
+child sum, stage update, eventual threshold bound, and concrete ZMod
+permutation with invariant-coloring count ≤2\^{}K. The standard unsigned
+Stirling interpretation follows by inserting the last label into any of
+r−1 positions in a cycle or putting it into its own singleton cycle;
+this explains the recurrence. The exact source theorem supplies the tail
+estimate for its explicit numeric bound.
+
+\subsection{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

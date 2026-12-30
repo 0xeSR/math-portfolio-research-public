@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}\newcommand{\cB}{\mathcal B}\newcommand{\cK}{\mathcal K}\newcommand{\cW}{\mathcal W}\newcommand{\cA}{\mathcal A}
+\newcommand{\half}{\tfrac12}\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\LL}{\mathsf L}\newcommand{\RR}{\mathsf R}\newcommand{\SU}{\mathsf S}\newcommand{\IN}{\mathsf I}
+\title{The sandpile on a square: exact solution for every side length}
+\author{}\date{Draft of 27 December 2026. Not for circulation.}
+\begin{document}\maketitle
+\begin{abstract}
+Let $u_n$ be the least function on $\Z^2$ with $\Delta u_n\le2$ in the open square $(0,n)^2$ and $u_n\ge0$ outside. Pegden and Smart proved that $\Delta u_n$ is built from periodic patterns that fill triangular patches, up to a small set of defects, and posed two problems: to show that the defects are one-dimensional (a fraction $O(r/n)$ of the points of a patch sees a defect within distance $r$), and that there are none if $n$ is a power of three. We prove both, by describing $u_n$ exactly for every $n$. The square is tiled by the tiles that Levine, Pegden and Smart attached to the circles of an Apollonian packing. Each patch is divided by at most two straight strings in each of three directions, and a string is a row of tiles of a parent of the patch. The number of strings is read off from the expansion of $n$ in base three with digits $0$, $2$, $4$; for $n=3^m$ all digits are $0$.
+\end{abstract}
+
+\section{Results}
+We identify $\Z^2$ with $\Z[\ii]$ and put $\Delta u(x)=\sum_{y\sim x}(u(y)-u(x))$. The function $u_n$ vanishes outside $(0,n)^2$, because lowering its values there to $0$ keeps the conditions. Let $n\ge3$ and $Q=[0,n]^2$, and let $\epsilon=0$ if $n$ is odd, $\epsilon=1$ if $n$ is even.
+
+\paragraph{Circles.} A circle $C$ with curvature $c>0$ and centre $w/c$, $w\in\C$, is written $C=(c,w)$; $(0,1)$ and $(0,-1)$ stand for the lines $\re=2$ and $\re=0$. As in \cite{LPS} let
+\[ A_Cv=\frac{v+w\bar v}{2c}\qquad(v\in\C),\]
+a real symmetric matrix of trace $1/c$. We use the circles of the band packing of \cite{LPS} that are produced as follows. Put $U_0=(1,1)$, $R=(0,1)$, $T=(0,-1)$, $U_1=(1,1-2\ii)$. The circle $U_1$ has the \emph{parents} $(C_1,C_2,C_3)=(U_0,R,T)$ and the \emph{legs} $(v_1,v_2,v_3)=(-1-\ii,1,\ii)$. If $D$ has parents $(C_1,C_2,C_3)$ and legs $(v_1,v_2,v_3)$ and $(i,j,k)$ is a rotation of $(1,2,3)$, then $D$ has a child $D_i$, the circle tangent to $C_i,C_j,D$ other than $C_k$, with parents $(C_i,C_j,D)$ and
+\begin{equation}\label{child}
+D_i=2(C_i+C_j+D)-C_k,\qquad\text{legs }\bigl((1+\ii)v_i-v_j,\ (1-\ii)v_j-v_i,\ \ii(v_j-v_i)\bigr).
+\end{equation}
+This gives a tree with root $U_1$. The \emph{depth} $d$ of $D$ is its distance from $U_1$. The other circles of curvature $1$ are $U_2,U_3,\dots$, where $U_{l+1}$ is the child of $U_l$ with parents $U_l,R,T$. We put $a_i=A_Dv_i$. One has $v_1+v_2+v_3=0$, and $\Lambda_D=\sum\Z v_i$ is the lattice of $D$ in \cite{LPS}, of index $c_D$. Let $T_D$ be the tile of $D$ of \cite{LPS}, translated so that its centre is $0$. It is a union of $c_D$ unit squares, a topological disk with $90^\circ$ symmetry, and $T_D+\Lambda_D$ is a tiling; for $c_D=1$ it is a unit square. Let $g_D$ be the odometer of $D$ in \cite{LPS}, placed so that $T_D$ is its fundamental tile; $\Delta g_D\le1$ is $\Lambda_D$-periodic. The \emph{pattern} of $D$ is $\pi_D=1+\Delta g_D$ (the bound is $2$ in \cite{PS} and $1$ in \cite{LPS}).
+
+\paragraph{Cells.} Every odd $\ell\ge3$ can be written in exactly one way as
+\begin{equation}\label{digit} \ell=3\ell'+2e,\qquad \ell'\ge1\text{ odd},\quad e\in\{0,1,2\}.\end{equation}
+A \emph{cell} of odd size $\ell\ge1$ consists of three circles or lines $(C_1,C_2,C_3)$, the parents of a circle $D$ of the tree, and three points $M_{12},M_{23},M_{31}\in\C$ with
+\begin{equation}\label{contact}M_{jk}-M_{ij}=\tfrac\ii2\,\ell\,v_j\end{equation}
+for all rotations $(i,j,k)$ of $(1,2,3)$, where $v_1,v_2,v_3$ are the legs of $D$. We think of $M_{ij}$ as a point of contact of the regions of $C_i$ and $C_j$. If $\ell\ge3$, the cell has a \emph{patch}, belonging to $D$, with the three \emph{apexes}
+\begin{equation}\label{apex}o_{ij}=M_{ij}-\tfrac\ii2\,\ell'(v_i-v_j),\qquad\text{so that}\quad o_{ij}-o_{ki}=e\,\ii v_i,\end{equation}
+and three \emph{subcells} of size $\ell'$, namely $(C_i,C_j,D)$ with the points $M_{ij}$, $o_{ij}+\half\ell'v_j$ and $o_{ij}+\half\ell'v_i$ for the pairs $(C_i,C_j)$, $(C_j,D)$ and $(D,C_i)$. (This agrees with \eqref{contact} and \eqref{child}: for example $o_{ij}+\half\ell'v_j-M_{ij}=\frac\ii2\ell'\bigl((1-\ii)v_j-v_i\bigr)$.) The \emph{corner cell} has the circles $(U_0,R,T)$, size $n-\epsilon$ and the points
+\[ M_{12}=n+\tfrac{n+\epsilon}2\ii,\qquad M_{23}=n+n\ii,\qquad M_{31}=\tfrac{n+\epsilon}2+n\ii .\]
+We take the corner cell and all cells produced from it, down to size $1$. Each circle of the tree is the child of at most one cell.
+
+\paragraph{Patches.} For odd $\ell$ and vectors $a,b$ let $\cA_\ell(a,b)$ be the list of vectors defined by $\cA_1=\emptyset$ and
+\begin{equation}\label{steps}\cA_\ell(a,b)=\bigl(\cA_{\ell'}(a,a+b),\ (e+1)(a+b),\ \cA_{\ell'}(a+b,b)\bigr)\qquad(\ell\ge3),\end{equation}
+with $\ell',e$ from \eqref{digit}. Its sum is $\half(\ell-1)(a+b)$. Let $\Delta_\ell\subset\R^2$ be the closed set bounded by the segments from $(0,0)$ to $(\half(\ell-1),0)$ and to $(0,\half(\ell-1))$ and the polygonal arc with the steps $\cA_\ell((-1,0),(0,1))$ from the first to the second of these points. (For $\ell=1$ it is a point.) The arc is the graph of a decreasing convex function, because the directions of the steps are ordered by increasing slope from $a$ to $b$ (Stern--Brocot order).
+
+Consider a cell of size $\ell\ge3$ and put $q=\half(\ell'-1)$. Its patch $\cW_D$ consists of the following tiles.
+\begin{itemize}\itemsep1pt
+\item \emph{Sector tiles} $T_D+o_{ij}+xv_i+yv_j$, $(x,y)\in\Delta_{\ell'}\cap\Z^2$, for the three rotations. If $e=0$, the three apexes coincide and the tiles with $xy=0$ are counted once.
+\item \emph{Column tiles}, if $e=2$: $T_D+o_{ki}+\ii v_i+mv_i$ with $0\le m\le q$.
+\item \emph{String tiles}, if $e\ge1$: $T_{C_i}+o_{ki}+z\ii v_i+(m+\half)v_i+\half\ii v_i$ with $0\le z<e$ and $0\le m<q$. If $C_i$ is a line, $T_{C_i}=\{0\}$ is a single vertex, and we speak of a point tile.
+\end{itemize}
+So the patch has three sectors, and between two neighbouring sectors there are $e$ strings, separated by a column if $e=2$. The \emph{central patch} $\cW_{U_0}$ consists of the four sectors with the unit squares centred at $\frac n2(1+\ii)+\ii^r\bigl(\frac\epsilon2(1+\ii)+x+\ii y\bigr)$, $0\le r\le3$, $(x,y)\in\Delta_{n-\epsilon}\cap\Z^2$ (each square is counted once), and for $\epsilon=1$ of the point tiles $\frac n2(1+\ii)+m\ii^r$, $1\le m<\frac n2$. The \emph{configuration} consists of the central patch, the patches of all cells produced from the corner cell (\emph{north-east patches}), and the images of the latter under the rotations of $Q$ by multiples of $90^\circ$. Patterns are rotated with the patches.
+
+\begin{figure}[t]\centering\includegraphics[width=0.5\textwidth]{sandpile_n79_tiles.png}\hfill\includegraphics[width=0.49\textwidth]{sandpile_n81_tiles.png}
+\caption{The north-east quarter of the tiling for $n=79$ and $n=81$. Thick lines separate different patches. The unit squares at the lower left belong to $U_0$. Left: $79=3\cdot25+4$ and $25=3\cdot7+4$, so there are two strings in each direction (string tiles are dark; the strings that belong to a side of $Q$ consist of points and are not visible). Right: $81=3^4$, no strings.}\end{figure}
+
+\begin{theorem}\label{main}
+Let $n\ge3$. The tiles of the configuration tile $Q$: every unit square of $Q$ lies in exactly one of them, and they lie in $Q$. Let $x\in(0,n)^2\cap\Z^2$. If $x$ is an interior vertex of a tile $T_C+p$ of the configuration, then $\Delta u_n(x)=\pi_C(x-p)$. If $x$ lies on the boundary of a tile, then $\Delta u_n(x)=2$, unless $x$ is a point where three tiles of three different patches meet, or a point of a string, or a point between the three innermost column or sector tiles of a patch with $e\ge1$. In these cases $\Delta u_n(x)\in\{0,1,2\}$. More precisely, the exceptions are listed in Lemma \ref{lap}.
+
+In particular, if all tiles that contain $x$ are sector tiles of the same sector of $\cW_D$, with apex $o$, then $\Delta u_n(x)=\pi_D(x-o)$.
+\end{theorem}
+
+\begin{theorem}\label{scaling}
+There are compact sets $\Omega_D\subset[0,1]^2$, one for every node of four copies of the tree and one for $U_0$, not depending on $n$, with disjoint interiors, each bounded by three (four for $U_0$) convex arcs, such that
+\[ |\Omega_{U_0}|=\tfrac27,\qquad|\Omega_D|=\frac{c_D}{42\cdot9^{d}},\qquad\sum|\Omega|=1,\]
+and with the following properties, where $C$ is a universal constant and $d$ is the depth of $D$.
+\begin{enumerate}
+\item For all $n\ge1$ and $r\ge1$ the pattern $\pi_D$ $r$-matches $\Delta u_n$ at a fraction of at least $1-C(d+1)3^d\,\frac rn$ of the points of $n\Omega_D\cap\Z^2$.
+\item If $n=3^m$ and $m>d$, then $\Delta u_n(x)=\pi_D(x-n\omega_D)$ for all $x\in n\Omega_D\cap\Z^2$ with distance more than $3\sqrt{c_D}$ from $\partial(n\Omega_D)$. Here $\omega_D$ is the centre of $\Omega_D$, and $n\omega_D=o_{12}=o_{23}=o_{31}$.
+\end{enumerate}
+\end{theorem}
+Here $p$ \emph{$r$-matches} $s$ at $x$ if for some $y\in\Z^2$ we have $s(x+z)=p(y+z)$ for all $z\in\Z^2$, $|z|\le r$ \cite{PS}. Part (1) is Open Problem 2 of \cite{PS}, which asks for the fraction $1-L^kn^{-1}r$ for the $k$th pattern, with a constant $L$. There are $4\cdot3^d$ patches of depth $d$, so $(d+1)3^d$ is even bounded by a constant times $k^{1+\delta}$ for every $\delta>0$, if the patches are numbered by increasing depth. Part (2) is Open Problem 3 of \cite{PS}: the index of the period lattice is $c_D$, so $3\sqrt{c_D}$ is comparable to one period, and a patch that is larger than a constant number of periods is filled by the pattern without defects.
+
+\paragraph{Related work.} The structure in Theorem \ref{main} is not new as a description. In his thesis \cite[Section 5.6]{P} Paoletti considers a large triangle, filled with a transient pattern and surrounded by three recurrent patterns, and describes the recurrent configuration equivalent to it, site by site, for every number of periods: a hierarchy of patches which are crossed by zero, one or two parallel strings in each direction, according to digits in base three. The recursively defined polygonal curves that bound the patches, and their limits, also occur there, and one of his examples is a right-angled triangle in the corner of a square. The argument given there describes the effect of repeatedly adding frame identities, with figures. It is stated there that the same structures occur in other protocols, such as the identity element, but the square with zero boundary values is not analysed. See also \cite{CPS,CPS2}. The scaling limit for the square is due to Sportiello (announced) and to \cite{PS}, where the two problems are posed. What we add is a proof for the square, starting from the results of \cite{LPS}.
+
+\section{What we use from \cite{LPS}}\label{facts}
+For $D$ with parents $C_1,C_2,C_3$ write $v(C_i,D)=v_i$, $v(D,C_i)=\ii v_i$, $a(C_i,D)=a_i$, $a(D,C_i)=-\ii a_i$. Similarly $v(R,U_0)=1$, $v(T,U_0)=\ii$. If two circles (or a circle and a line) among the parents and children in the tree are tangent, one of them is a parent of the other, and for the two lines we put $v(T,R)=0$. So $v(X,Y)$ and $a(X,Y)$ are defined; they are the vectors of \cite[\S5.3]{LPS}. By \cite[Lemma 5.1]{LPS}, for each $D$ and each rotation $(i,j,k)$, with $v_{ji}=v(C_j,C_i)$,
+\begin{equation}\label{rules}
+v_{kj}+v_{ik}+v_{ji}=0,\qquad v_i=v_{ik}-\ii v_{ji},\qquad v_{ji}=-v_i-\ii v_j,
+\end{equation}
+where the third relation follows from the first two and implies them. The vectors $a$ satisfy the \emph{conjugate} relations, in which $\ii$ is replaced by $-\ii$. Applying \eqref{rules} to $(C_i,C_j,D)$ gives \eqref{child}. Moreover, for tangent $X=(c_X,w_X)$, $Y=(c_Y,w_Y)$,
+\begin{equation}\label{closed}
+v(X,Y)^2=c_Yw_X-c_Xw_Y,\quad|v(X,Y)|^2=c_X+c_Y,\quad 2v(X,Y)a(X,Y)=w_X+w_Y,
+\end{equation}
+\begin{equation}\label{A}
+a(X,Y)=A_Yv(X,Y)\in\Z[\ii],\qquad v(X,Y)\in\Lambda_Y\qquad(c_Y>0);
+\end{equation}
+the first part of \eqref{A} follows from \eqref{closed}. Finally $\im(\bar v_iv_j)=c_D$, so $v_1,v_2,v_3$ are in counterclockwise order. The curvature does not decrease from a parent to a child. At most one parent of $D$ is a line if $c_D>1$.
+
+(In the printed text some values of $a$ in the base case of \S5.3 and in Proposition 5.4, and a sign in (8.1), do not agree with \cite[(5.1)]{LPS}. We take $a$ from \eqref{closed} and prove what we need instead of (8.1). In \cite[Definition 9.3]{LPS} the value $h(1+\ii)=\im(z)/2$ for the unit tile of $(1,1+2z)$ should be $\im z$: this is $(A_C)_{12}$, in accordance with \cite[(1.5)]{LPS}, and $\im(z)/2$ need not be an integer. We use the corrected value in \eqref{unit}.)
+
+\paragraph{Touching.} We regard tiles as closed sets. Two tiles \emph{touch} if they do not overlap and their intersection is a simple lattice path, which may consist of a single vertex; they touch \emph{properly} if it contains a unit edge. Three tiles form a \emph{touching triple} if they touch pairwise and have exactly one common vertex. If two tiles touch properly and contain the vertex $x$, they have a common unit edge at $x$. A tile, being a disk, cannot contain two opposite ones of the four unit squares at a vertex without a third one. The tile of a line is a single vertex; it touches a tile if it is one of its vertices.
+
+\begin{itemize}\itemsep1pt
+\item[(F1)] If $c_D>1$ and $c_{C_i}>0$, then $T_{C_i}\pm\half(1-\ii)v_{kj}\subset T_D$ (\cite[Definition 7.1, Lemma 7.3]{LPS}).
+\item[(F2)] $T_D,\ T_D+v_i,\ T_D-v_j$ is a touching triple. In the tiling $T_D+\Lambda_D$, two tiles with a common unit edge differ by a leg (up to sign), and $T_D\cap(T_D+v_i)$ joins the common vertices of the two such triples that contain $T_D$ and $T_D+v_i$.
+\item[(F3)] $T_D,\ T_D+v_i,\ T_{C_i}+\half(1\pm\ii)v_i$ is a touching triple, for both signs.
+\item[(F4)] $T_D,\ T_{C_i}+\half(1+\ii)v_i,\ T_{C_j}+\half(1-\ii)v_j$ is a touching triple.
+\item[(F5)] If $C_i$ is a line, then $T_D$ is a square with side $|v_i|=\sqrt{c_D}$ and $\half(\pm1\pm\ii)v_i$ are its corners.
+\end{itemize}
+If $c_D>1$, all touching here (apart from tiles of lines) is proper, and for circles $C_i$, $C_j$ the statements are \cite[Lemma 6.1, Lemma 7.3 (T3)--(T5), Theorem 7.4]{LPS}; the second sign in (F3) follows by the reflection $x\mapsto v_i-x$. If $C_i$ is a line, (F3) is clear from (F5). In (F4) for a line $C_i$ the point $\half(1+\ii)v_i$ is a corner of $T_D$ by (F5), and by \eqref{rules} its difference to $\half(1-\ii)v_j$ is $-\half(1+\ii)v_{ji}$, a corner of $T_{C_j}$ by (F5), or $0$ if $C_j$ is a line too. The case of a line $C_j$ is similar. If $c_D=1$, then $D=U_l$, $l\ge1$, with legs $-1-\ii,1,\ii$ (up to rotation) and $C_1=U_{l-1}$, and (F2)--(F4) are statements about unit squares which are checked at once. The only pairs that do not touch properly are $T_D,T_D\pm v_1$. For $U_0$ we use the legs $(1,\ii,-1-\ii)$ in the north-east corner; then (F2) holds too.
+
+By the $90^\circ$ symmetry of the tiles we may multiply these statements by $\ii$. In particular,
+\begin{equation}\label{rot}
+T_D,\,T_D+\ii v_i,\,T_D-\ii v_j\quad\text{and}\quad T_D,\,T_D+\ii v_i,\,T_{C_i}+\half(\ii\pm1)v_i\quad\text{are touching triples.}
+\end{equation}
+
+\paragraph{Tile odometers.} A tile odometer for $D$ is an integer function $h$ on the vertices of some $T_D+p$; it has a slope $s(h)\in\C$ (an average gradient). It is unique up to translations $h(x)\mapsto h(x-v)+\alpha\cdot x+\beta$ with $\alpha,v\in\Z[\ii]$, $\beta\in\Z$. So it is determined by $p$ and $s(h)$ up to an additive constant, and for given $p$ the possible slopes are a coset of $\Z[\ii]$. For $c_D=1$ it has the form
+\begin{equation}\label{unit}
+h(p+y)=\text{const}+s(h)\cdot y+(A_D)_{12}\,y_1y_2\qquad(y\in\{\pm\half\}^2).
+\end{equation}
+We consider four relations between tile odometers $h$ (on $T_D+p$, with slope $s$) and $h'$:
+\begin{itemize}\itemsep1pt
+\item[$\LL$:] $h'$ is on $T_D+p\pm v_i$, with slope $s\pm a_i$;
+\item[$\RR$:] $h'$ is on $T_D+p\pm\ii v_i$, with slope $s\mp\ii a_i$;
+\item[$\SU$:] $h'$ is on $T_{C_i}+p+\half\ii^r(1+\ii)v_i$, with slope $s+\half(-\ii)^r(1-\ii)a_i$, $0\le r\le3$, where $C_i$ is not a line.
+\end{itemize}
+(The fourth relation, $\IN$, is defined in Section \ref{complex}.)
+\begin{itemize}\itemsep1pt
+\item[(G1)] If $h$ is a tile odometer on $T_D+p$, its restriction to $T_{C_i}+p\pm\half(1-\ii)v_{kj}$ is a tile odometer of slope $s(h)\pm\half(1+\ii)a_{kj}$ ($c_D>1$), and $x\mapsto h(2p-x)$ is a tile odometer of slope $-s(h)$ (\cite[Definition 9.3, Lemmas 9.4, 9.5]{LPS}).
+\item[(G2)] If $h,h'$ are in relation $\LL$, $\RR$ or $\SU$, then $h'-h$ is constant on the intersection of their domains (\cite[Lemmas 9.8, 9.9]{LPS}).
+\item[(G3)] In (G2) let $x$ be a common vertex and add a constant so that $h'=h$ at $x$. Let $c_D>1$. In relation $\LL$, if $x$ and its four neighbours lie in the union of the two tiles, then $\Delta(h\cup h')(x)=1$. In the relations $\RR$ and $\SU$, if all four unit squares at $x$ lie in the union, then $\Delta(h\cup h')(x)=1$ (\cite[Lemma 10.2]{LPS}).
+\item[(G4)] $g_D$ restricted to $T_D$ is a tile odometer, neighbouring tiles of $T_D+\Lambda_D$ are in relation $\LL$, $\Delta g_D\le1$, $\Delta g_D=1$ on the boundaries of the tiles of $T_D+\Lambda_D$, and if $X\subseteq\Z^2$ is infinite and connected with $\Delta(g_D+1_X)\le1$, then $X=\Z^2$ (\cite[Lemmas 10.1--10.3 and proof of 10.5]{LPS}).
+\end{itemize}
+For $c_D=1$, tile odometers that are successively in relation $\LL$ are, up to constants, restrictions of one quadratic polynomial with matrix $A_D$, by \eqref{unit}. The remaining cases of (G2) for $c_D=1$ can be checked with \eqref{unit}: for $D=U_l$, $l\ge1$, we have $w_D=1-2l\ii$, $(A_D)_{12}=-l$, and
+\begin{equation}\label{Ul} a_1=(l-1)+l\ii,\qquad a_2=1-l\ii,\qquad a_3=-l .\end{equation}
+For example, $T_D$ and $T_{U_{l-1}}+\half(1+\ii)v_1=T_D-\ii$ have the common edge from $-\half-\half\ii$ to $\half-\half\ii$. The increment of $h$ along it is $\re s+\half l$, and that of $h'$ is $\re s+\re\half(1-\ii)a_1-\half(l-1)=\re s+\half(2l-1)-\half(l-1)$, the same. The other cases are similar.
+
+\paragraph{Four lemmas on the Laplacian at special points.}
+\begin{lemma}\label{triple}
+Let $c_D>1$. Let three tile odometers agree at the common vertex $x$ of their domains, and let the domains and slopes be, up to a common translation and reflection $x\mapsto-x$ (slope $s\mapsto-s$),
+\begin{enumerate}\itemsep1pt
+\item $T_D,\ T_D+\ii v_i,\ T_D-\ii v_j$ with slopes $s,\ s-\ii a_i,\ s+\ii a_j$, or
+\item $T_D,\ T_D+\ii v_i,\ T_{C_i}+\half(1+\ii)v_i$ with slopes $s,\ s-\ii a_i,\ s+\half(1-\ii)a_i$, where $C_i$ is not a line, or
+\item $T_D,\ T_{C_i}+\half(1+\ii)v_i,\ T_{C_j}+\half(1-\ii)v_j$ with slopes $s,\ s+\half(1-\ii)a_i,\ s+\half(1+\ii)a_j$, where $C_i,C_j$ are not lines.
+\end{enumerate}
+Then they have a common extension to the union, and its Laplacian at $x$ is $0$.
+\end{lemma}
+\begin{proof}
+By the $90^\circ$ symmetry $T_D+\ii\Lambda_D$ is a tiling, with the properties in (F2). For $w\in\Lambda_D$ let $h^w$ be the tile odometer on $T_D+\ii w$ with slope $s-\ii A_Dw$. By (G2) neighbouring $h^w$ are compatible, and as in \cite[Lemmas 9.2, 10.1]{LPS} there is a function $\hat g$ on the whole lattice that differs from each $h^w$ by a constant on $T_D+\ii w$, and $\hat g(x)-\half x\cdot Bx-b\cdot x$ is $\ii\Lambda_D$-periodic for some $b$, where $B\ii w=-\ii A_Dw$. So $B=-J^{-1}A_DJ$ for the rotation $J$ by $90^\circ$, and $\operatorname{tr}B=-1/c_D$. Hence the sum of $\Delta\hat g$ over a period is $-1$. For $g_D$ and the tiling $T_D+\Lambda_D$ the corresponding sum is $c_D\operatorname{tr}A_D=1$.
+
+The interior vertices of the tiles give the same contribution to both sums, because the functions on the tiles are translates of each other up to affine functions. Hence there are also equally many classes of vertices on the boundaries of the tiles. For $g_D$ each of them contributes $1$ (G4). For $\hat g$ a boundary vertex that lies in only two tiles contributes $1$ by (G3). The remaining boundary vertices lie in three tiles and form two classes, represented by the common vertices $x_1$ of $T_D,T_D+\ii v_i,T_D-\ii v_j$ and $x_2=-x_1$ of $T_D,T_D-\ii v_i,T_D+\ii v_j$. By (G1) $\hat g(-x)-\hat g(x)$ is affine, so $\Delta\hat g(x_1)=\Delta\hat g(x_2)$. Comparing the two sums we get $2-2\Delta\hat g(x_1)=1-(-1)=2$. So $\Delta\hat g(x_1)=0$. This is (1).
+
+By (F1) $T_D-\ii v_j$ contains the tile of $C_i$ with centre $\half(1-\ii)v_{kj}-\ii v_j$, and $T_D+\ii v_i$ that of $C_j$ with centre $\half(1-\ii)v_{ik}+\ii v_i$. By \eqref{rules} $v_{kj}=-v_j-\ii v_k$ and $v_{ik}=-v_k-\ii v_i$, and the centres are
+\[ -\half(1+\ii)(v_j+v_k)=\half(1+\ii)v_i,\qquad -\half(1-\ii)v_k-\half(1-\ii)v_i=\half(1-\ii)v_j .\]
+So the tiles in (2) and (3) are contained in $T_D,T_D+\ii v_i,T_D-\ii v_j$, and by conjugation the restrictions of $\hat g$ have the given slopes. The common vertex $x$ lies in these three tiles of $T_D+\ii\Lambda_D$, so $x=x_1$. The three given tiles touch pairwise properly by \eqref{rot} and (F4) (for $C_i$, $C_j$ in (3), which are tangent, see Lemma \ref{path} (d) or \cite[(T5)]{LPS}), so they contain the four squares at $x$. So $\hat g$ is, up to a constant, the common extension, and its Laplacian at $x$ is $0$.
+\end{proof}
+\begin{lemma}\label{line}
+Let $C_i$ be a line. Then $T_D+\Z v_i+\Z\ii v_i$ is the tiling by squares with side $|v_i|$. Let $h_1,\dots,h_4$ be tile odometers for $D$ on the four squares at a common corner $x$, with slopes changing by $a_i$ under translation by $v_i$ and by $-\ii a_i$ under translation by $\ii v_i$, that agree at $x$. The common extension has Laplacian $0$ at $x$.
+\end{lemma}
+\begin{proof}
+By (G2), relations $\LL$ and $\RR$, there is a function $\tilde g$ with $\tilde g(x+v_i)-\tilde g(x)-a_i\cdot x$ and $\tilde g(x+\ii v_i)-\tilde g(x)+\ii a_i\cdot x$ constant that extends the tile odometers. It is a quadratic polynomial with matrix $B$ plus a periodic function, $Bv_i=a_i$, $B\ii v_i=-\ii a_i$. So $|v_i|^2\operatorname{tr}B=v_i\cdot a_i-(\ii v_i)\cdot(\ii a_i)=0$, and the sum of $\Delta\tilde g$ over a period is $0$. Compare it with $g_D$ as in the proof of Lemma \ref{triple}, where the sum is $1$. The interior vertices contribute the same. All classes of boundary vertices contribute $1$ to the sum for $g_D$, and the same number of classes occurs for $\tilde g$, where all contribute $1$ by (G3) except the class of $x$. So $1-\Delta\tilde g(x)=1$. (For $c_D=1$ the class of $x$ is the only one.)
+\end{proof}
+\begin{lemma}\label{short}
+Let $D=U_l$, $l\ge1$. Let $h$ and $h'$ be tile odometers in relation $\RR$ on $T_D+p$ and $T_D+p+\ii v_1$, $v_1=-1-\ii$. These unit squares are opposite squares at their common vertex $x$. If $h(x)=h'(x)$, then $\Delta(h\cup h')(x)=-1$.
+\end{lemma}
+\begin{proof}
+Let $p=0$, so $x=\half-\half\ii$ and $\ii v_1=1-\ii$. By \eqref{unit} and \eqref{Ul}, with $s=s_1+s_2\ii$, $h(x-1)-h(x)=-s_1-\half l$ and $h(x+\ii)-h(x)=s_2-\half l$. The slope of $h'$ is $s-\ii a_1=(s_1+l)+(s_2-l+1)\ii$, so $h'(x+1)-h'(x)=s_1+l-\half l$ and $h'(x-\ii)-h'(x)=-(s_2-l+1)-\half l$. The sum is $-1$.
+\end{proof}
+
+\section{Contacts and interfaces}
+Every formula for slopes below is the conjugate of a formula for positions: replace $v$ by $a$ and $\ii$ by $-\ii$. In particular the points $M_{ij}$ of the cells come with slopes $N_{ij}$ with $N_{jk}-N_{ij}=-\frac\ii2\ell a_j$, starting with $N_{12}=\half(n-\epsilon)$, $N_{31}=0$ in the corner cell, and the apexes $o_{ij}$ with slopes $s_{ij}=N_{ij}+\frac\ii2\ell'(a_i-a_j)$, $s_{ij}-s_{ki}=-e\ii a_i$. We give each tile of a north-east patch a slope: $s_{ij}+A_D(p-o_{ij})$ for a sector tile $T_D+p$, $s_{ki}-\ii a_i+ma_i$ for a column tile, and $s_{ki}-z\ii a_i+(m+\half)a_i-\half\ii a_i$ for a string tile. The square of $U_0$ with centre $p$ in the north-east sector gets the slope $\re(p-o)=A_{U_0}(p-o)$, where $o=\frac{n+\epsilon}2(1+\ii)$ is the apex.
+
+\paragraph{Contacts.} Let $D$ be the child of a cell of size $\ell\ge3$ and $P=C_i$ a parent. The pair $(P,D)$ occurs in two subcells, with the points $M^-=o_{ki}+\half\ell'v_i$ and $M^+=o_{ij}+\half\ell'v_i=M^-+e\ii v_i$. We call $(P,D)$ a \emph{contact with $e$ strings}. The pairs $(R,U_0)$, $(T,U_0)$ and their rotations are contacts with $\epsilon$ strings, where $M^\pm$ are the points of the corner cells on the two sides. For a contact with $v=v(P,D)$ put
+\begin{equation}\label{TR}
+t_z=M^--\half v+z\ii v\ \ (0\le z\le e),\qquad R_z=M^--\half\ii v+z\ii v\ \ (0\le z\le e+1).
+\end{equation}
+So $R_z=t_z+\half(1-\ii)v$ and $R_{z+1}=t_z+\half(1+\ii)v$. The $T_D+t_z$ are tiles of $\cW_D$: with $q=\half(\ell'-1)$ we have $t_0=o_{ki}+qv_i$, $t_e=o_{ij}+qv_i$, and for $e=2$ the tile $T_D+t_1$ is the last tile of the column.
+
+\paragraph{Terminal cells.} Cells $\tau$ of size $1$ are called terminal. For a pair $(X,Y)$ of consecutive circles in the cyclic order of $\tau$, with point $M$ and slope $N$, put
+\begin{equation}\label{t0}
+t_X=M-\half v(Y,X),\quad t_Y=M+\half\ii v(Y,X),\qquad \sigma_X=N-\half a(Y,X),\quad\sigma_Y=N-\half\ii a(Y,X)
+\end{equation}
+(for the pair $(R,T)$: $t_R=t_T=M$; slopes for lines are not used).
+\begin{lemma}\label{term}
+The point $t_X$ and the slope $\sigma_X$ of each circle $X$ of $\tau$ do not depend on which of the two pairs containing $X$ is used. Each contact $(P,D)$ belongs to exactly two terminal cells $\tau^\pm$ (one of them in a neighbouring corner for $D=U_0$). In $\tau^-$ we have $t_D=t_0$, $t_P=R_0$, and in $\tau^+$ $t_D=t_e$, $t_P=R_{e+1}$. The three tiles $T_X+t_X$ form a touching triple. If $\tau$ contains a line, the common vertex lies on $\partial Q$.
+\end{lemma}
+\begin{proof}
+By \eqref{contact} with $\ell=1$ and \eqref{rules}, $M_{jk}-M_{ij}-\half\ii v_{ji}-\half v_{kj}=\frac\ii2(v_j+v_i+v_k)=0$. This is the first claim. Of the three subcells of a cell exactly one contains two given circles of the cell, and it keeps their point $M$. So $(P,D)$ belongs to one terminal cell with the point $M^+$ and to one with $M^-$. The point $M^+$ comes from the subcell $(C_i,C_j,D)$, where $(X,Y)=(D,C_i)$, and \eqref{t0} gives $t_D=M^+-\half v$, $t_P=M^++\half\ii v$. The point $M^-$ comes from $(C_k,C_i,D)$, where $(X,Y)=(C_i,D)$, and since $v(D,C_i)=\ii v$ we get $t_P=M^--\half\ii v$, $t_D=M^--\half v$. As $n\ge3$, $\tau$ is a subcell $(C_i,C_j,D)$ of a cell of size $\ell\in\{3,5,7\}$, $\ell'=1$, so $t_D=o_{ij}$, $t_{C_i}=o_{ij}+\half(1+\ii)v_i$, $t_{C_j}=o_{ij}+\half(1-\ii)v_j$, and the third claim is (F4). The tile of a line is a vertex, so the common vertex is $t_L$; it lies on $\partial Q$ by the following paragraph.
+\end{proof}
+
+\paragraph{The sides of $Q$.} Let $L$ be a line and $(X,L,Y)$ a cell with child $E$, $X$ and $Y$ circles. By \eqref{rules} $v(L,E)=v(L,X)+v(L,Y)$. If $E=U_l$, then $v(R,E)=1$ and $v(T,E)=\ii$. So $v(R,E)>0$ and $v(T,E)\in\ii\R_{>0}$ for all $E$. For a contact $(R,E)$ the segment $[R_0,R_{e+1}]$ is vertical, directed upwards, and it is the union of the sides $[R_z,R_{z+1}]$ of the squares $T_E+t_z$, by (F5). By Lemma \ref{term} the segments of consecutive contacts with $R$ have a common end point $t_R$. They start in the north-east corner with $E=U_0$ and end with the segment of the last $U_l$ at $n+n\ii$. So they are contained in the side $\re=n$, and together with the south-east corner they cover it exactly. The same holds for $T$ and for the other corners.
+
+\paragraph{The arcs.} Let $\cW_D$ be the patch of a cell of size $\ell$. The arc of $\Delta_{\ell'}$ gives an arc from $o_{ij}+qv_i$ to $o_{ij}+qv_j$ in the plane, with the steps $\cA_{\ell'}(-v_i,v_j)$.
+\begin{lemma}\label{arcs}
+The steps of this arc correspond, in this order, to the contacts $(D,E)$ with $D$ a parent of $E$ that lie in the subcell $(C_i,C_j,D)$. The step of $E$ leads from the point $R_{e+1}$ of this contact to $R_0$, and $R_{e+1},\dots,R_1,R_0$ are the lattice points on it. The end points of the steps are the points $t_D$ of the terminal cells in $(C_i,C_j,D)$ that contain $D$. At these points and at all $R_z$ the slope of the sector tile is $\sigma_D$, respectively $N^-+\half\ii a-z\ii a$ with $a=a(D,E)$. The same holds for $U_0$, with four arcs in the four corners.
+\end{lemma}
+\begin{proof}
+Consider a descendant $(X,Y,D)$ of $(C_i,C_j,D)$, or this subcell itself, of size $\ell''\geq3$, and put $a=-v(X,D)$, $b=-\ii v(D,Y)$. For $(C_i,C_j,D)$ these are $-v_i$ and $v_j$. Let $E$ be the child of $(X,Y,D)$, with $e$ from $\ell''$. By the second relation in \eqref{rules} for $E$, $v(D,E)=v(D,Y)-\ii v(X,D)$. So the vector $R_0-R_{e+1}=-(e+1)\ii v(D,E)$ is $(e+1)(a+b)$. The subcells containing $D$ are $(X,E,D)$ and $(E,Y,D)$, with the pairs $(a,a+b)$ and $(a+b,b)$, because $-v(E,D)=-\ii v(D,E)=a+b$. This gives the list \eqref{steps}. By Lemma \ref{term} two consecutive steps have the common end point $t_D$ in the terminal cell that contains both circles, and in the terminal cell containing $C_i$ and $D$ we have $t_D=t_e=o_{ij}+qv_i$ (contact $(C_i,D)$); similarly for $C_j$. The vector $a+b=-v(E,D)$ is primitive in $\Lambda_D$, since its coordinates with respect to $v_i,v_j$ are coprime. The slopes satisfy the conjugate relations, start with $s_{ij}+qa_i$, and change along the step of $E$ by multiples of $\ii a(D,E)=-a(E,D)=A_D(-v(E,D))$, by \eqref{A}. For $U_0$ the pair is $(-1,\ii)$, the arc starts at $M_{12}-\half$, and the slope there is $N_{12}-\half=\half(n-\epsilon-1)$.
+\end{proof}
+
+\paragraph{Interfaces.} For $c_P\ge1$ let $\Gamma_P$ be the triangulation of the plane with the vertex set (a translate of) $\Lambda_P$ in which $p,p'$ are adjacent if $p-p'$ is $\pm$ a leg of $P$. For a triangle $\Phi$ let $\rho(\Phi)$ be the common vertex of the three tiles $T_P+p$, $p\in\Phi$, and for an edge $pp'$ let $e(p,p')=(T_P+p)\cap(T_P+p')$, a path joining the points $\rho$ of the two triangles containing the edge (F2). An edge is \emph{short} if this path is a single vertex; this happens only for $c_P=1$, for the leg $\pm(1+\ii)$.
+
+In coordinates with respect to two legs $v_i,v_j$ the edges have the directions $(1,0),(0,1),(1,1)$. So no edge crosses the boundary of the quadrant $x,y\ge0$. On a segment in the quadrant with one of these directions the function whose zero set is the arc of $\Delta_\ell$ is monotone, and so
+\begin{equation}\label{mono}
+\parbox{0.85\textwidth}{the points of an edge in the quadrant that belong to $\Delta_\ell$ form a (possibly empty) initial interval, when the edge is directed by $(1,0)$, $(0,1)$ or $(1,1)$.}
+\end{equation}
+The steps of the arc have coordinates of different signs, so they are not parallel to edges.
+
+Now let $(P,D)$ be a pair with $P=C_i$ a parent of $D$, $c_P\ge1$, $v=v_i$, $a=a_i$, and
+\[ X=\half(1-\ii)v,\qquad Y=\half(1+\ii)v,\qquad Y-X=\ii v\in\Lambda_P .\]
+Points of $X+\Lambda_P$ are called \emph{left} (\emph{right}) if they lie strictly to the left (right) of the line from $X$ to $Y$ and are an end point of an edge of $\Gamma_P$ that crosses the open segment $XY$.
+\begin{lemma}\label{interface}
+(a) $T_P+p\subset T_D$ if $p$ is left, and $T_P+p\subset T_D+v$ if $p$ is right.
+(b) Let $p$ be an end point of an edge crossing $XY$ that is not short. If $h$ is a tile odometer on $T_D$ of slope $s$ and $p$ is left, then $h$ restricted to $T_P+p$ is a tile odometer of slope $s+\half(1+\ii)a+A_P(p-X)$. If $h'$ is a tile odometer on $T_D+v$ of slope $s+a$ and $p$ is right, then $h'$ restricted to $T_P+p$ has the slope $s+\half(1-\ii)a+A_P(p-Y)$.
+\end{lemma}
+\begin{proof}
+If $c_D=1$, then $P=U_l$, $D=U_{l+1}$, $v=-1-\ii$, $X=-1$, $Y=-\ii$. The segment $XY$ crosses one edge of $\Gamma_P$, the short one from $0$ to $-1-\ii$. Here $0$ is left, $-1-\ii$ is right, and (a) holds, since $T_P=T_D$. Let $c_D>1$. We use induction on $c_D$. Let $Z=-\half(1-\ii)v_{kj}$, the centre of one of the two copies of $T_P$ in (F1). By \eqref{rules} $v=v_{ik}-\ii v_{ji}$ and so
+\[ Z-X=-\half(1-\ii)(v_{kj}+v_{ik}-\ii v_{ji})=\half(1-\ii)(1+\ii)v_{ji}=v_{ji},\qquad Y-Z=\ii v-v_{ji}=\ii v_{ik},\]
+both in $\Lambda_P$. Moreover $\im(\overline{\ii v}\,v_{ji})=\im(\ii|v|^2-\bar v_iv_j)=|v|^2-c_D=c_P$ by \eqref{rules}. So $Z$ lies to the left of $XY$ and the triangle $XYZ$ has area $\half c_P$, hence contains no lattice points besides its vertices. If an edge $pp'$ of $\Gamma_P$ crosses the open segment $XY$ with $p\ne Z$ to the left, it therefore crosses one of the open segments $XZ$, $ZY$, and $p$ lies strictly to the left of it. So all left points for $XY$ are $Z$ and left points for $XZ$ or $ZY$, for the same edges.
+
+The tile $T_P+Z$ lies in $T_D$, with slope $s-\half(1+\ii)a_{kj}=s+\half(1+\ii)a+a_{ji}$ (the conjugate of the formula for $Z-X$), and $a_{ji}=A_Pv_{ji}$ by \eqref{A}. This is (b) for $Z$.
+
+The segment $XZ$ has the vector $v_{ji}=v(C_j,P)$. If $C_j$ is a parent of $P$, this is a leg of $P$, no edge crosses the open segment, and there are no left points. Otherwise $C_j$ is a child of $P$. Put $v_{ij}=v(P,C_j)=-\ii v_{ji}$. By (F1) for the index $j$, $T_{C_j}+z\subset T_D$ for $z=\half(1-\ii)v_{ik}$. As $v=v_{ik}+v_{ij}$, we have $X=z+\half(1-\ii)v_{ij}$ and $Z=X+\ii v_{ij}=z+\half(1+\ii)v_{ij}$. So $XZ$ is the segment of the pair $(P,C_j)$, translated by $z$. By induction (a) holds for its left points. The slope of $h$ on $T_{C_j}+z$ is $s+\half(1+\ii)a_{ik}$, and by induction the slope on $T_P+p$ is $s+\half(1+\ii)(a_{ik}+a_{ij})+A_P(p-X)$, with $a_{ik}+a_{ij}=a$, if the edge is not short.
+
+The segment $ZY$ has the vector $\ii v_{ik}=\ii v(P,C_k)$. If $C_k$ is a parent of $P$, this is $-v(C_k,P)$, and there are no left points. Otherwise $C_k$ is a child of $P$, $T_{C_k}+z\subset T_D$ for $z=\half(1-\ii)v_{ji}$, $z+\half(1-\ii)v_{ik}=-\half(1-\ii)v_{kj}=Z$ and $Z+\ii v_{ik}=Y$. We conclude as before, with the slope $s+\half(1+\ii)(a_{ji}+a_{ik})+A_P(p-Z)=s-\half(1+\ii)a_{kj}+A_P(p-Z)$.
+
+The claims for right points follow by the reflection $x\mapsto v-x$, which exchanges $T_D$ and $T_D+v$, $X$ and $Y$, left and right points, and (G1).
+\end{proof}
+
+\begin{lemma}\label{path}
+(a) The open segment $XY$ contains no vertex of $\Gamma_P$ and crosses at least one edge. Each edge that it crosses has one left and one right end point.
+(b) If $p$ is left and $p'$ is right for the same crossing edge, then $e(p,p')\subset T_D\cap(T_D+v)$.
+(c) Let $c_P>1$. Let $h$, $h'$, $k$ be tile odometers on $T_D$, $T_D+v$, $T_P+Y$ with slopes $s$, $s+a$, $s+\half(1-\ii)a$ that agree at the common vertex $x$ of these tiles. Then the Laplacian of their common extension at $x$ is $1$. The same holds for $T_P+X$ and $s+\half(1+\ii)a$ in place of $T_P+Y$.
+(d) If $\tau=(C_i,C_j,D)$ is terminal with $c_D>1$ and $C_i,C_j$ are circles, then all three pairs of tiles $T_X+t_X$ touch properly.
+\end{lemma}
+\begin{proof}
+(a) $Y-X=\ii v=v(D,P)$ is primitive in $\Lambda_P$ (proof of Lemma \ref{arcs}), and not $\pm$ a leg of $P$: this is clear for $c_D=1$. For $c_D>1$ we have $c_P<c_D$ by the Descartes circle theorem (at most one parent is a line), and $|\ii v|^2=c_P+c_D$, while a leg of $P$ has $|\cdot|^2=c_P+c'$ with $c'\le c_P$. So the segment enters the interior of a triangle at $X$ and leaves it through the opposite edge. (b) follows from Lemma \ref{interface}. (c) Let $\Phi$ be the last triangle of $\Gamma_P$ met by the segment from $X$ to $Y$. Its vertices are $Y$, a left point $p$ and a right point $p'$. The point $\rho(\Phi)$ lies in $T_P+p\subset T_D$, in $T_P+p'\subset T_D+v$ and in $T_P+Y$, so it is $x$. By Lemma \ref{interface}(b) the restrictions of $h,h'$ to $T_P+p$, $T_P+p'$, and $k$, are pairwise in relation $\LL$. As $c_P>1$, the three tiles $T_P+p,T_P+p',T_P+Y$ touch properly and contain the four squares at $x$. So near $x$ the extension is a translate of $g_P$ up to an affine function, and the claim follows from (G4). The second statement follows by the reflection $x\mapsto v-x$. (d) For the pairs with $D$ see (F3). $C_i$ and $C_j$ form a contact in $\tau$, one of them, say $P'$, being a parent of the other, $D'$. If $c_{D'}>1$ we can apply (F3) to it. If $c_{D'}=1$, the tiles are neighbouring unit squares.
+\end{proof}
+
+\section{The complex}\label{complex}
+We construct a two-dimensional complex $\cK$ whose vertices are the tiles of the configuration and one outer vertex $\infty_L$ for each side $L$ of $Q$.
+
+\paragraph{The complex of a patch.} Extend the patch $\cW_D$ to an infinite family of tiles by replacing $\Delta_{\ell'}$ by the quadrant $x,y\ge0$ and by allowing all $m\ge0$. We draw the centres of the tiles in the plane, with the following straight edges and triangles.
+\begin{itemize}\itemsep1pt
+\item In each sector the edges and triangles of $\Gamma_D$.
+\item Strings: let $a_m,b_m=a_m+\ii v_i$ be the centres of the tiles of $D$ on the two sides of a string, and $r_m=a_m+\half(1+\ii)v_i$ those of the string tiles. We take the four triangles
+\[(a_m,a_{m+1},r_m),\quad(b_m,b_{m+1},r_m),\quad(a_m,b_m,r_m),\quad(a_{m+1},b_{m+1},r_m).\]
+They fill the square with the vertices $a_m,a_{m+1},b_{m+1},b_m$ and the centre $r_m$.
+\item Centre: for $e=1$ the triangle $(o_{12},o_{23},o_{31})$. For $e=2$ let $c_i=o_{ki}+\ii v_i=o_{ij}-\ii v_i$ be the first tile of the $i$th column; we take the triangles $(o_{ij},c_i,c_j)$ and $(c_1,c_2,c_3)$.
+\end{itemize}
+The sectors have the angles between consecutive legs, the strips between them have the directions $v_i$ and the widths $e|v_i|$, and the triangle with the vertices $o_{ij}$ has the sides $e\ii v_i$. So the drawing is a triangulation $\cK_D$ of the whole plane. For $U_0$ we proceed in the same way with four sectors. In the sector with the number $r$ in the definition of $\cW_{U_0}$ we use the edges and triangles of $\ii^r\Gamma_{U_0}$. (For $\epsilon=0$ neighbouring sectors have only edges on the axes in common, and these are the same for both, so the diagonals in different sectors need not fit together.) For $\epsilon=1$ the square of the four central tiles is divided by a diagonal.
+
+By (F2), (F3), \eqref{rot} and (F5), the tiles of each edge of $\cK_D$ touch, and the tiles of each triangle $\Phi$ have exactly one common vertex, which we call $\rho(\Phi)$. (For the triangle $(o_{ij},c_i,c_j)$ note that $c_i=o_{ij}-\ii v_i$ and $c_j=o_{ij}+\ii v_j$.) If $C_i$ is a line, the point tile $r_m$ is the common corner of the four squares $a_m,a_{m+1},b_m,b_{m+1}$.
+
+Let $\Pi_D$ be the union of the three sets $o_{ij}+\{xv_i+yv_j:(x,y)\in\Delta_{\ell'}\}$, the strips $o_{ki}+[0,e]\ii v_i+[0,q]v_i$ and the central triangle. The tiles of $\cW_D$ are the vertices of $\cK_D$ in $\Pi_D$. Note that $r_q$ would be the centre of the tile $T_{C_i}+R_{z+1}$, which belongs to the patch of $C_i$, or a point of $\partial Q$.
+
+\paragraph{Faces of $\cK$.} They are
+\begin{itemize}\itemsep1pt
+\item[(A)] the triangles of all $\cK_D$ (including $U_0$) with vertices in $\cW_D$;
+\item[(B)] for each contact $(P,D)$, $P$ not a line, each $0\le z\le e$, and each triangle $\Phi=(x,p',p'')$ of $\Gamma_P$ that is met by the open segment $R_zR_{z+1}$ and of which exactly the two vertices $p',p''$ belong to $\Pi_P$: the face $\{T_D+t_z,T_P+p',T_P+p''\}$ with $\rho=\rho(\Phi)$;
+\item[(C)] for each contact $(P,D)$ and $1\le z\le e$: the face $\{T_D+t_{z-1},T_D+t_z,T_P+R_z\}$ with the common vertex $\rho$, see \eqref{rot}; if $P$ is a line $L$, the third member is $\infty_L$ and $\rho=R_z$;
+\item[(D)] for each terminal cell $\tau$: the face $\{T_X+t_X\}$ with the common vertex $\rho(\tau)$, where a line $L$ is replaced by $\infty_L$.
+\end{itemize}
+The pairs contained in faces are the edges of $\cK$ (the pair $\{\infty_R,\infty_T\}$ is ignored).
+
+In (B) the segment $R_zR_{z+1}$ is part of a step of an arc of $\Pi_P$ (Lemma \ref{arcs}), and it lies in a single sector of $P$. By \eqref{mono} an edge of $\Gamma_P$ that crosses it has one end point in $\Pi_P$ and one outside. The interior of $\Pi_P$ is to the right of the direction from $R_z$ to $R_{z+1}$. So the right points of the segment (Lemma \ref{interface}, translated by $t_z$) are in $\Pi_P$, and the left points are not. In (B) $x$ is left, and $p',p''$ are right or end points of the segment. So $\rho(\Phi)\in T_P+x\subset T_D+t_z$.
+
+\begin{prop}\label{edgesK}
+Each edge $\{S,S'\}$ of $\cK$ is contained in exactly two faces. There is a chain $\kappa(S,S')$ of unit edges, contained in $S\cap S'$ (in $S\cap L$ if $S'=\infty_L$), whose boundary modulo $2$ is the sum of the points $\rho$ of these two faces.
+\end{prop}
+\begin{proof}
+\emph{Edges between two tiles of a patch $\cW_D$, adjacent in $\cK_D$.} In $\cK_D$ the edge belongs to two triangles, and we show that for each of them, $\Phi$, there is exactly one face of $\cK$ that contains the edge and has the same point $\rho$. If the third vertex of $\Phi$ is in $\cW_D$, this is $\Phi$ itself. Otherwise the edge is $\{T_D+t_{z-1},T_D+t_z\}$ for the contact with a parent and $\Phi$ corresponds to (C), or $\Phi=(x,p,p')$ is a triangle in a sector with $x\notin\Pi_D$, $p,p'\in\Pi_D$. In the latter case $p$ and $p'$ are not both on the arc, since otherwise the edge $pp'$ would be contained in $\Pi_D$ by \eqref{mono} and, by convexity, in the arc. By \eqref{mono} the arc meets each of the edges $xp$, $xp'$ in exactly one point, which is $\ne x$ and may be $p$, respectively $p'$. Between these two points it runs through the interior of $\Phi$, which contains no lattice points. So exactly one of the open segments $R_zR_{z+1}$ meets the interior of $\Phi$, and we get exactly one face of type (B). The path $\kappa=S\cap S'$ joins the two points $\rho$ (for the edges of type $a_mr_m$ etc.\ it contains such a path, as the two tiles touch).
+
+\emph{Edges $\{T_D+t_z,T_P+p'\}$, $P$ not a line, $p'$ not an end point of $R_zR_{z+1}$.} Such edges occur only in faces of type (B) for this segment, and $p'$ is right. The segment meets the star of $p'$ in $\Gamma_P$, which is convex, in an interval, and crosses consecutive edges $p'x_1,\dots,p'x_r$ at $p'$, $r\geq1$, with left points $x_1,\dots,x_r$. Of the triangles at $p'$ that it meets, $(p',x_l,x_{l+1})$ has only one vertex in $\Pi_P$. The first one contains $p',x_1$ and a third vertex $w$, and the segment does not cross $p'w$. So it crosses $x_1w$ or $w$ is its starting point. So $w\in\Pi_P$, and this is a face of type (B). The same holds for the last triangle. So there are exactly two faces. Let $\kappa=\sum_le(x_l,p')$. By Lemma \ref{interface}(a) it is contained in $(T_D+t_z)\cap(T_P+p')$, and its boundary is as required.
+
+\emph{Edges $\{T_D+t_z,T_P+R_z\}$, $P$ not a line.} The first triangle met by the open segment from $R_z$ to $R_{z+1}$ has the vertices $R_z$, a left point and a right point, by Lemma \ref{path}(a). It gives one face of type (B). The other face is of type (C) if $z\ge1$ and of type (D), for $\tau^-$, if $z=0$. The two points $\rho$ lie in $(T_D+t_z)\cap(T_P+R_z)$, and this is a path. Similarly for $R_{z+1}$. By Lemma \ref{term} all edges in faces of type (D) that do not contain some $\infty_L$ are of this kind.
+
+\emph{Edges $\{T_D+t_z,\infty_L\}$.} Here $\kappa$ is the side of the square $T_D+t_z$ from $R_z$ to $R_{z+1}$, and the faces are those of type (C) or (D) with $\rho=R_z$ and $\rho=R_{z+1}$.
+\end{proof}
+
+\section{The tiling}
+\begin{lemma}\label{area}
+The total area of all tiles of the configuration is $n^2$.
+\end{lemma}
+\begin{proof}
+For odd $\ell$ put $q_\ell=\half(\ell-1)$. Let $f_\ell$ be the number of points $(x,y)\in\Delta_\ell\cap\Z^2$ with $x\ge1$. So $\Delta_\ell$ contains $f_\ell+q_\ell+1$ lattice points. For $\ell\ge3$ let $q=q_\ell$, $q'=q_{\ell'}$; then $q=3q'+1+e$. We claim
+\begin{equation}\label{fk} f_\ell=2f_{\ell'}+2q'^2+2(1+e)q'+\half(e+1)(e+2).\end{equation}
+Let $\lambda_\ell$ be the area between the arc and its chord. With $a=(-1,0)$, $b=(0,1)$ the chord is $q(a+b)=q'(2a+b)+(e+1)(a+b)+q'(a+2b)$. Cutting off the two smaller arcs leaves a trapezoid with parallel sides $q(a+b)$, $(e+1)(a+b)$, so $\lambda_\ell=\half q'(q+e+1)+2\lambda_{\ell'}$. The arc consists of $B_\ell$ primitive segments, $B_\ell=2B_{\ell'}+e+1$, $B_1=0$. So $\Delta_\ell$ has area $\half q^2-\lambda_\ell$ and $2q+B_\ell$ lattice points on its boundary, and Pick's theorem gives $f_\ell=\half q^2-\lambda_\ell+\half B_\ell$. Hence $f_\ell-2f_{\ell'}=\half q^2-q'^2-\half q'(q+e+1)+\half(e+1)$, which is \eqref{fk}.
+
+For a cell of size $\ell$ with child $D$ let $\varsigma=c_{C_1}+c_{C_2}+c_{C_3}$, let $F$ be the total area of the tiles of all patches that it produces directly or through its descendants, and $G=F+f_\ell\varsigma$. We claim
+\begin{equation}\label{G} G=\half q_\ell(q_\ell+1)(c_D+\varsigma).\end{equation}
+This is clear for $\ell=1$. Let $\ell\ge3$. The patch $\cW_D$ contains $3f_{\ell'}+3eq'+\half(e+1)(e+2)$ tiles of $D$ (check $e=0,1,2$) and $eq'$ string tiles of each $C_i$. For the three subcells the sums of the curvatures of the children and of the parents are $6c_D+3\varsigma$ and $3c_D+2\varsigma$ by \eqref{child}. So, by \eqref{fk} and induction,
+\begin{align*}
+G={}&\bigl(3f_{\ell'}+3eq'+\half(e+1)(e+2)\bigr)c_D+eq'\varsigma+\half q'(q'+1)(9c_D+5\varsigma)-f_{\ell'}(3c_D+2\varsigma)+f_\ell\varsigma\\
+={}&\bigl(\tfrac92q'^2+(\tfrac92+3e)q'+\half(e+1)(e+2)\bigr)(c_D+\varsigma),
+\end{align*}
+and the bracket is $\half(3q'+1+e)(3q'+2+e)$. For the corner cell $c_D=\varsigma=1$, so $F=q(q+1)-f$ with $q=q_{n-\epsilon}$, $f=f_{n-\epsilon}$. The central patch has $4f+1$ squares if $n$ is odd and $4(f+q+1)$ if $n$ is even. So the total area is $4q(q+1)+1=(2q+1)^2$, respectively $4q(q+1)+4(q+1)=4(q+1)^2$, and this is $n^2$ in both cases.
+\end{proof}
+
+\begin{prop}\label{tiling}
+The tiles of the configuration tile $Q$. For each tile $S$, every unit edge of $\partial S$ lies in exactly one of the chains $\kappa(S,S')$. If two tiles $S,S'$ have a common unit edge $e$, then $\{S,S'\}$ is an edge of $\cK$, and $\kappa(S,S')$ is the set of all common unit edges of $S$ and $S'$. If $e\subset\partial Q$ belongs to $S$, then $e$ lies in some $\kappa(S,\infty_L)$.
+\end{prop}
+\begin{proof}
+Work modulo $2$. For a tile $S$ let $\kappa_S=\sum_{S'}\kappa(S,S')$, summed over the edges of $\cK$ that contain $S$. This is a chain in $\partial S$. Every face that contains $S$ contains exactly two edges at $S$, so by Proposition \ref{edgesK} $\partial\kappa_S=0$. Hence $\kappa_S=\eta_S\,\partial S$ with $\eta_S\in\{0,1\}$ (for point tiles $\kappa_S=0$). In the sum of all $\kappa_S$ each edge between two tiles cancels, and
+\[ \sum_S\eta_S\,\partial S=\sum_{S,L}\kappa(S,\infty_L)=\partial Q\]
+by the paragraph on the sides of $Q$. A finite $2$-chain is determined by its boundary, so $\sum_S\eta_S[S]=[Q]$. Hence every unit square of $Q$ lies in at least one tile. By Lemma \ref{area} every unit square of $Q$ lies in exactly one tile, and no tile contains a square outside $Q$. So $\eta_S=1$ for all $S$ that are not points. Let $e$ be a unit edge of $\partial S$. It lies in an odd number of the $\kappa(S,S')$. If $e\subset\kappa(S,S')$, then $S'$ is the tile on the other side of $e$, or $e\subset\partial Q$ and $S'=\infty_L$. So there is exactly one such $S'$. The claims follow.
+\end{proof}
+
+\section{The function}
+Recall the slopes assigned to the tiles of the north-east patches and to the squares of $U_0$ in the north-east sector. We say that two such tiles are in relation $\LL,\RR,\SU$ if their centres and slopes are so related. The tiles of an edge $\{T_D+t_z,T_P+p'\}$ of $\cK$ with $p'$ right are said to be in relation $\IN$.
+\begin{lemma}\label{relations}
+(a) The tiles of each edge of $\cK$ between two tiles of north-east patches or north-east squares of $U_0$ are in one of the relations $\LL,\RR,\SU,\IN$, unless one of them is a point.
+(b) Each of these tiles is a union of unit squares with corners in $\Z^2$ and is the domain of a tile odometer with the assigned slope.
+(c) Let $S,S'$ be the tiles of an edge of $\cK$ as in (a) with a common unit edge. Then the tile odometers in (b) differ by a constant on $\kappa(S,S')$.
+\end{lemma}
+\begin{proof}
+(a) Within a sector or a column we have $\LL$, for neighbouring tiles of $D$ in a string or in the centre $\RR$, and for a string tile and a tile of $D$ $\SU$. This is immediate from the definitions. For a contact, $T_D+t_z$ has the slope $\sigma_z=N^--\half a-z\ii a$, and by Lemma \ref{arcs} $T_P+R_z$, $T_P+R_{z+1}$ have the slopes $\sigma_z+\half(1+\ii)a$, $\sigma_z+\half(1-\ii)a$. This is $\SU$.
+
+(b) For $U_0$ we have $p\in\half(1+\ii)+\Z[\ii]$; moreover $(A_{U_0})_{12}=0$ and the slope $\re(p-o)$ is an integer, so \eqref{unit} is integer valued for a suitable constant. Call a pair of centre and slope \emph{admissible} for a circle if there is a tile odometer with these data. The admissible centres for $D$ form a coset of $\Z[\ii]$, and so do the slopes for a given centre. The centres and slopes of the tiles of $D$ in $\cW_D$ differ by elements of $\Z[\ii]$. So it suffices to consider one tile for each $D$, and by induction on the depth we may assume the claim for the patch of a parent $P=C_i$ that is not a line. (String tiles of $P$ in $\cW_D$ have the centres $R_{z+1}-(q-m)v_i$ and slopes differing by $(q-m)a_i$, so they are admissible together with $T_P+R_{z+1}$.) Consider $T_D+t_0$ and $T_P+R_0$ with the slopes $\sigma_0$ and $\sigma_0+\half(1+\ii)a$. Let $c_D>1$, and let $(t',\sigma')$ be any admissible pair for $D$. By (G1) $(t'+Z,\sigma'-\half(1+\ii)a_{kj})$ is admissible for $P$, with $Z$ as in the proof of Lemma \ref{interface}. By that proof $t_0+Z=R_0+v_{ji}$ and $\sigma_0-\half(1+\ii)a_{kj}=\sigma_0+\half(1+\ii)a+a_{ji}$. By induction and since $v_{ji},a_{ji}\in\Z[\ii]$, $(t_0+Z,\sigma_0-\half(1+\ii)a_{kj})$ is also admissible for $P$. So $t'-t_0$ and $\sigma'-\sigma_0$ are in $\Z[\ii]$, and $(t_0,\sigma_0)$ is admissible for $D$. Let $c_D=1$, so $D=U_{l+1}$, $P=U_l$, $R_0=t_0-1$. By \eqref{unit} a slope is admissible for $U_l$ (and a correct centre) if and only if it lies in $\half l(1+\ii)+\Z[\ii]$. By \eqref{Ul} $\half(1+\ii)a_1=-\half+(l+\half)\ii\in\half(1+\ii)+\Z[\ii]$, and the claim follows.
+
+(c) For $\LL,\RR,\SU$ this is (G2). For $\IN$ let $e\subset\kappa$ be a unit edge. Then $e\subset e(x,p')$ for an edge of $\Gamma_P$ that crosses $R_zR_{z+1}$ and is not short, and $T_P+p'\subset T_D+t_z+v$. So $c_D>1$. Let $h'$ be the tile odometer on $T_D+t_z+v$ with slope $\sigma_z+a$. By (G2) it has the same increments along $e$ as the tile odometer on $T_D+t_z$. By Lemma \ref{interface}(b) $h'$ restricted to $T_P+p'$ has the slope $\sigma_z+\half(1-\ii)a+A_P(p'-R_{z+1})$, which is the assigned slope. So $h'$ differs from the tile odometer on $T_P+p'$ by a constant. We record this for later use:
+\begin{equation}\label{replace}
+\parbox{0.85\textwidth}{in relation $\IN$, if $\kappa(S,S')$ contains a unit edge, the tile odometer on $S'=T_P+p'$ is the restriction of one on $T_D+t_z+v$ that is in relation $\LL$ with the one on $S=T_D+t_z$.}
+\end{equation}
+In the other relations $\kappa(S,S')\subset S\cap S'$ and (G2) gives the claim.
+\end{proof}
+
+Let $\phi(x)=\half x_2(x_2-n-\epsilon)$. This is an integer for $x\in\Z^2$, and $\Delta\phi=1$.
+\begin{lemma}\label{glue}
+There is a function $u:Q\cap\Z^2\to\Z$, unique up to an additive constant, that is invariant under the rotations of $Q$ by multiples of $90^\circ$ and such that on each tile of a north-east patch and on each north-east square of $U_0$ the function $u-\phi$ is a tile odometer with the assigned slope.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{relations}(c) and Proposition \ref{tiling} the increments of the tile odometers (plus $\phi$) along a unit edge that belongs to two of these tiles agree. On the north-east squares of $U_0$ the increments are those of $\half x_1(x_1-n-\epsilon)+\half x_2(x_2-n-\epsilon)$. Up to a constant this is
+\begin{equation}\label{u0}
+\half|X_1|(|X_1|-\epsilon)+\half|X_2|(|X_2|-\epsilon),\qquad X=x-\tfrac n2(1+\ii),
+\end{equation}
+in the north-east sector, and we use this formula in all four sectors; it is invariant under the rotations of $Q$. We extend the increments to all edges in $Q$ by rotation. By Proposition \ref{tiling} and the definition of $\cK$, patches in different corners have no common unit edge, so this is well defined. The sum of the increments around a unit square is $0$, since the square lies in one tile. As $Q$ is simply connected, the increments are those of a function $u$, and $u\circ\text{rotation}-u$ is constant, hence $0$ because the rotation has a finite order.
+\end{proof}
+\begin{lemma}\label{boundary}
+$u$ is constant on $\partial Q$.
+\end{lemma}
+\begin{proof}
+Let $L\in\{R,T\}$ and let $D$ be a circle tangent to $L$, $v=v(L,D)$, $\nu=v/|v|$, $\theta=\ii\nu$, and let $K=\operatorname{diag}(0,1)$ be the matrix of second derivatives of $\phi$. First, for $v'\in\R\nu$,
+\begin{equation}\label{lineid}
+\theta\cdot(\ii A_Dv'-K\ii v')=0 .
+\end{equation}
+Indeed, for $L=T$ we have $\nu=\ii$, $\theta=-1$, $(A_D)_{22}=(1-\re w)/(2c)=0$, since $D$ is tangent to $\re=0$; so $\ii A_D\ii$ is purely imaginary, and $K\ii\nu=0$. For $L=R$ we have $\nu=1$, $\theta=\ii$, $(A_D)_{11}=(1+\re w)/(2c)=1$, since $D$ is tangent to $\re=2$; so $\ii A_D1$ has imaginary part $1$, and $K\ii=\ii$.
+
+\emph{Claim.} Let $h$ be a tile odometer of slope $\sigma$ on a translate $T_D+t$, and put $M=t+\half v$, $N=\sigma+\half a(L,D)$. Along every unit edge of the side of $T_D+t$ with midpoint $M$, directed as $\theta$, the increment of $h+\phi$ is $\theta\cdot(N+\nabla\phi(M))$.
+
+If $c_D=1$, the edge has the midpoint $M$, by \eqref{unit} the increment of $h$ is $\theta\cdot(\sigma+\half A_Dv)=\theta\cdot N$, and that of $\phi$ is $\theta\cdot\nabla\phi(M)$. Let $c_D>1$ and $L=C_i$. Then $C_j$ and $C_k$ are circles tangent to $L$. The computations with $X,Y,Z$ in the proof of Lemma \ref{interface} did not use $c_P>0$. So the side from $t+X$ to $t+Y$ is the union of the segments from $t+X$ to $t+Z$ and from $t+Z$ to $t+Y$, which are the sides facing $L$ of the subtiles $T_{C_j}+t+z$, $T_{C_k}+t+z'$. By induction the claim holds for these, with the midpoint $M'$ of the first segment and with $N'$, the slope of $h$ on the subtile plus $\half a(L,C_j)$. Here $M'-M=\half(Z-Y)=-\half\ii v_{ik}$ and, by conjugation, $N'-N=\half\ii a_{ik}$, where $v_{ik}=v(L,C_k)\in\R\nu$ and $a_{ik}=A_{C_k}v_{ik}$. By \eqref{lineid} for $C_k$ the value is the same as for $(M,N)$. The second segment is treated in the same way, with $M''-M=\half\ii v_{ij}$ and $N''-N=-\half\ii a_{ij}$. This proves the claim.
+
+For a contact $(L,D)$ the tiles $T_D+t_z$ have $M=M^-+z\ii v$, $N=N^--z\ii a$, so by \eqref{lineid} the value $\theta\cdot(N+\nabla\phi(M))$ is the same for all $z$. For two circles $X,Y$ in a terminal cell $(X,L,Y)$ with child $E$, \eqref{contact} gives the differences $\frac\ii2v(L,E)$ and $-\frac\ii2a(L,E)$ of the points and slopes of the pairs $(X,L)$ and $(L,Y)$. So the value is also the same for consecutive contacts. For the unit square of $U_0$ in the north-east sector that has a side on $L$ (for $n$ odd: on the axis) it is $0$ by \eqref{u0}. So $u$ is constant on the upper half of the right side and on the right half of the upper side, including the corner, and by rotation on $\partial Q$.
+\end{proof}
+We normalize $u=0$ on $\partial Q$ and extend $u$ by $0$ to $\Z^2$.
+
+\section{The Laplacian of $u$}
+Call a vertex $x\in(0,n)^2$ a \emph{web vertex} if it lies on the boundary of a tile. Write $\delta(x)=\Delta u(x)-1$. By symmetry it suffices to consider vertices of north-east patches and of $U_0$, where $\delta=\Delta(u-\phi)$ if all tiles at $x$ belong to these.
+\begin{lemma}\label{lap}
+Let $x\in(0,n)^2$. If $x$ is an interior vertex of $T_C+p$, then $\delta(x)=\Delta g_C(x-p)\le1$. If $x$ is a web vertex, then $\delta(x)=1$ with the following exceptions.
+\begin{enumerate}\itemsep1pt
+\item $\delta(x)=0$ if $x=\rho(\tau)$ for a terminal cell $\tau$; or $x=\rho(\Phi)$ for a face $\Phi$ of type (C), for a face $(a_m,b_m,r_m)$ or $(a_{m+1},b_{m+1},r_m)$ of a string with string tiles of positive area, or for a central triangle, unless $D=U_l$ and $\Phi$ contains two tiles of $D$ whose centres differ by $\pm\ii v_1$; or if $x$ is a point tile.
+\item $\delta(x)=-1$ if $x$ is the common vertex of two adjacent (in $\cK$) unit squares of $D=U_l$, $l\ge1$, whose centres differ by $\pm\ii v_1=\pm(1-\ii)$, on the two sides of a string or in the centre; and for $x=\frac n2(1+\ii)$ if $n$ is even.
+\end{enumerate}
+If $x$ is an exceptional vertex, each tile with a square at $x$ is one of the following: in (1), the tiles of $\tau$ or $\Phi$, or the four squares at the point tile; in (2), the four different tiles at $x$, among them the two squares mentioned.
+\end{lemma}
+\begin{proof}
+The first claim is (G4). Let $x$ be a web vertex. If all four squares at $x$ are tiles of $U_0$, the claims follow from \eqref{u0}. In general let us note: if two opposite squares at $x$, or three squares, belong to squares of curvature $1$ of the same sector or column, then these contain $x$ and its neighbours, $u-\phi$ is on them a quadratic polynomial with a matrix $A_{U_l}$ of trace $1$, and $\delta(x)=1$.
+
+\emph{Two tiles $S,S'$ contain the four squares.} They have a common unit edge at $x$, so they form an edge of $\cK$, and one of them has at least two squares, so has curvature $>1$. In the relations $\LL,\RR,\SU$, $\delta(x)=1$ by (G3). In relation $\IN$ we use \eqref{replace} and (G3) for $\LL$.
+
+\emph{Exactly three tiles $S,S',S''$ contain squares at $x$.} One of them, $S$, contains two consecutive squares, so $c_S>1$. Exactly three unit edges at $x$ separate different tiles, one for each pair. By Proposition \ref{tiling} each of the three chains $\kappa$ contains exactly one unit edge at $x$, so $x$ is in its boundary. So $x=\rho(\Phi)$ for one of the two faces $\Phi$ containing $S,S'$. The third member of $\Phi$ contains $x$. It is not a point tile $\{x\}$, because then four different tiles contain the squares at $x$, and it is not $\infty_L$, since $x\notin\partial Q$. So $\Phi=\{S,S',S''\}$. If $S$ is in relation $\LL$ or $\IN$ with one of the other two, then these two tiles contain three squares at $x$, hence $x$ and its neighbours, and $\delta(x)=1$ by (G3) and \eqref{replace}. (In relation $\IN$ the two tiles have a common unit edge, and the tile $T_D+t_z$ has $c_D>1$.) Assume that this is not so. In a face of type (B) the edge $p'p''$ is $\LL$, and $T_D+t_z$ is in relation $\SU$ with at most one of $T_P+p',T_P+p''$, since $R_{z+1}-R_z$ is not a leg of $P$; so type (B) is excluded, and so are the triangles in sectors. If $\Phi=(a_m,a_{m+1},r_m)$ or $(b_m,b_{m+1},r_m)$, then $S$ is the string tile, and $\delta(x)=1$ by Lemma \ref{path}(c), which applies since $c_S>1$. The remaining cases are the first ones in (1). For $c_D>1$ they are covered by Lemma \ref{triple}: central triangles are of type (1) there, the triangles $(a_m,b_m,r_m)$, $(a_{m+1},b_{m+1},r_m)$ and faces of type (C) of type (2), and terminal cells of type (3), see the proof of Lemma \ref{term}. So $\delta(x)=0$. The case $c_D=1$ does not occur, because then all members of $\Phi$ have curvature $1$ (for a terminal cell $D$ has the largest curvature).
+
+\emph{Four different tiles contain the squares at $x$.} Two consecutive ones, $S$ and $S'$, have exactly one common unit edge at $x$. As before $x=\rho(\Phi)$ for a face $\Phi$ containing $S,S'$. If the third member is a point tile, then $x=r_m$, the four tiles are $a_m,a_{m+1},b_m,b_{m+1}$ in the notation of Section \ref{complex}, and $\delta(x)=0$ by Lemma \ref{line}. Otherwise the third member $S''$ is one of the tiles at $x$, and it is opposite to one of the others, say to $S$. So $S$ and $S''$ are adjacent in $\cK$, contain $x$, and have no common unit edge at $x$.
+
+In relation $\SU$ two tiles touch properly, which excludes this case. In relation $\LL$ this is only possible for $c=1$, and $\delta(x)=1$ by the remark at the beginning. In relation $\RR$ it is also only possible for $c=1$. Then the tiles belong to $D=U_l$, the centres differ by $\pm\ii v_1$, and $\delta(x)=-1$ by Lemma \ref{short}. Let the relation be $\IN$. Then $\{S,S''\}=\{T_D+t_z,T_P+p'\}$, and $\Phi$ is of type (B), $\Phi=\{T_D+t_z,T_P+p',T_P+p''\}$, $x=\rho(x_1,p',p'')$, $x_1$ left, $T_P+x_1\subset T_D+t_z$. If $c_P>1$, then $T_P+x_1$ and $T_P+p'$ have a common unit edge at $x$, contradiction. So $c_P=1$. The only square at $x$ of $T_D+t_z$ is $T_P+x_1$, and it is opposite to $T_P+p'$. So $x_1p'$ is a short edge of $\Gamma_P$, and it is crossed by $R_zR_{z+1}$, since $p'$ is right. Let $w$ be the third vertex of the other triangle containing $x_1p'$; $T_P+w$ is the fourth square at $x$. If $w$ were left, $T_P+w\subset T_D+t_z$ would be a second square at $x$ in $T_D+t_z$. So $w$ is right or an end point, hence in $\Pi_P$, and $T_P+w$, $T_P+p'$, $T_P+p''$ are three squares at $x$ of the same sector of $P$. So $\delta(x)=1$.
+
+This proves the first part, and the list of tiles at an exceptional $x$ was obtained on the way.
+
+\emph{All vertices listed in (1) and (2) are exceptional.} Let $x$ be one of them. For a point tile and for $\frac n2(1+\ii)$ this is clear. In (2) the two squares are opposite at $x$ and Lemma \ref{short} applies. In (1) let $x=\rho(\Phi)$. If $c_D>1$, the three tiles touch pairwise properly (Lemma \ref{path}(d) and \eqref{rot}) and contain the four squares at $x$, and $\delta(x)=0$ by Lemma \ref{triple}. If $c_D=1$, a terminal cell containing no line is impossible, and faces with a pair of centres with difference $\pm\ii v_1$ are excluded in (1). The other faces in question of $U_l$ contain a line, and $x$ is a point tile or lies in $\partial Q$, or they are central triangles; but each of these contains such a pair, because $\ii v_1+\ii v_2+\ii v_3=0$ and the differences in a central triangle are $\pm\ii v_1,\pm\ii v_2,\pm\ii v_3$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+By Lemma \ref{lap} $\Delta u\le2$ in $(0,n)^2$, and $u=0$ outside. So $u_n\le u$. Suppose $u\ne u_n$. Let $Y$ be the set where $u-u_n$ is maximal; it is a nonempty subset of $(0,n)^2$. For $x\in Y$ let $\operatorname{out}(x)$ be the number of neighbours of $x$ outside $Y$. Then $\Delta(u-u_n)(x)\le-\operatorname{out}(x)$, so $\Delta u(x)+\operatorname{out}(x)\le\Delta u_n(x)\le2$, that is,
+\begin{equation}\label{burn}
+\delta(x)+\operatorname{out}(x)\le1\qquad(x\in Y).
+\end{equation}
+So $\operatorname{out}(x)=0$ for the web vertices $x\in Y$ that are not exceptional in the sense of Lemma \ref{lap}, $\operatorname{out}(x)\le1$ if $\delta(x)=0$, and $\operatorname{out}(x)\le2$ if $\delta(x)=-1$. We call a tile \emph{clean} if its boundary is disjoint from $Y$, and \emph{clean up to $y$} if $\partial S\cap Y\subseteq\{y\}$.
+\begin{equation}\label{star}
+\parbox{0.88\textwidth}{Let at most one exceptional vertex $y$ on $\partial S$ belong to $Y$, and let some vertex of $\partial S$ not belong to $Y$. If $\delta(y)=0$ or there is no such $y$, then $S$ is clean. If $\delta(y)=-1$, then $S$ is clean up to $y$.}
+\end{equation}
+Indeed, suppose that $\partial S\cap Y\ne\emptyset$. The cycle $\partial S$ has at least two edges with exactly one end point in $Y$, and by \eqref{burn} these end points are exceptional. So all of them are $y$, $\operatorname{out}(y)\ge2$, $\delta(y)=-1$, and both neighbours of $y$ on $\partial S$ are not in $Y$. So $\partial S\cap Y=\{y\}$.
+
+\begin{prop}\label{web}
+No web vertex belongs to $Y$.
+\end{prop}
+\begin{proof}
+We treat the patches in the order of increasing depth, beginning with $U_0$, and show for each patch $\cW_D$:
+\begin{equation}\label{H}
+\parbox{0.88\textwidth}{every tile $S$ of $\cW_D$ is clean, or $D=U_l$ and $S$ is clean up to a vertex $y$ with $\delta(y)=-1$ at which a face of type (C) of the contact $(U_l,U_{l+1})$ has its point $\rho$.}
+\end{equation}
+Consider $\cW_D$ with $\ell,\ell',e,q$ as above, and suppose that \eqref{H} holds for the patches of the parents. For $U_0$ the only neighbours are the sides of $Q$, and $\partial Q\cap Y=\emptyset$.
+
+\emph{Exceptional vertices on the tiles of $\cW_D$.} By the last part of Lemma \ref{lap} a tile $S$ has exceptional vertices only as follows. Let $S=T_D+p$ be a sector tile that does not lie on an axis (that is, $x,y\ge1$ in the coordinates of the sector). If $p$ is not on the arc, there are none. If $p$ is an interior vertex of the arc, there is only $\rho(\tau)$ for the terminal cell $\tau$ with $t_D=p$, which is determined by $p$ (Lemma \ref{arcs}). If $p$ is on the arc but not a vertex of it, then $p=R_z$ with $1\le z\le e$ for exactly one contact $(D,E)$, and there is only the point $\rho$ of the corresponding face of type (C). So there is at most one exceptional vertex on $\partial S$, and if $\delta=-1$ there, then $E=U_{l+1}$, $D=U_l$.
+
+The other tiles have in addition exceptional vertices in the strings and in the centre. Let $a_m,b_m,r_m$ be as in Section \ref{complex} for one of the $e$ strings belonging to the parent $C_i$, and write $r_q$ for the tile $T_{C_i}+R_{z+1}$ of the patch of $C_i$, or for the point $R_{z+1}\in\partial Q$ if $C_i$ is a line. For $0\le m\le q$ let $x_m$ be the common vertex of $a_m,b_m,r_m$, and for $1\le m\le q$ let $x_m'$ be that of $a_m,b_m,r_{m-1}$. If $C_i$ is a line, $x_m=r_m$ and $x_m'=r_{m-1}$. If $D=U_l$ and $i=1$, then $x_m=x'_m$ is the only common vertex of the squares $a_m$, $b_m$, and $\delta(x_m)=-1$. In all other cases $\delta(x_m)=\delta(x_m')=0$. The tiles $a_m$, $b_m$ with $m\ge1$ have the exceptional vertices $x_m,x'_m$ for each string that they are next to (one string for sector tiles, two for column tiles). For $m=q$ there may be $\rho(\tau)$, for a terminal cell $\tau$ that contains $C_i$, on sector tiles. The string tile $r_{m-1}$, $1\le m\le q$, has $x_m'$ and $x_{m-1}$. The first tiles $a_0,b_0$ also have the points $\rho$ of the central triangles.
+
+\emph{Points that do not belong to $Y$ by \eqref{H} for the parents.} If $\tau$ is a terminal cell that contains a parent $C_i$ of $D$, then $\rho(\tau)\in\partial Q$, or $\rho(\tau)$ lies on the boundary of a tile of the patch of $C_i$ and $\delta(\rho(\tau))=0$. So $\rho(\tau)\notin Y$. For the same reason $x_q\notin Y$, unless $D=U_l$ and $i=1$.
+
+\emph{The case $e=0$.} All tiles are sector tiles with at most one exceptional vertex outside the set of the points $\rho(\tau)\notin Y$ just mentioned. The tile with centre $o+qv_i$ contains such a point $\rho(\tau)$, so by \eqref{star} it is clean ($\delta=-1$ does not occur on it, as its centre is a vertex of an arc). Every other point of $P$, the set of centres, can be joined with such a point by a path in $P$ whose steps are legs (up to sign): in the coordinates of the sector, decrease $y$ to $0$ and then increase $x$ to $q$. Consecutive tiles have a common vertex. This common vertex is not a vertex $y$ with $\delta(y)=-1$ as in \eqref{H}, because $D$ has only one square at $y$ in $\cW_D$. (Of the four tiles at $y$ two belong to $U_{l+1}$, one is $T_{U_l}+R_z$, and the fourth one belongs to $\cW_{U_{l+1}}$ as well.) So by \eqref{star} the tiles on the path satisfy \eqref{H} one after the other.
+
+\emph{The case $e\ge1$.} We show for $m=q,q-1,\dots,0$, for all strings simultaneously:
+\begin{itemize}\itemsep1pt
+\item[(i)] $x_m\notin Y$;
+\item[(ii)] if $m\geq1$ or $e=1$, then $a_m,b_m$ are clean; if $m=0$ and $e=2$, the tiles $o_{ij}$ and $c_i$ are clean;
+\item[(iii)] if $m\ge1$, then $r_{m-1}$ is clean or clean up to $x_{m-1}$, the latter only if $\delta(x_{m-1})=-1$.
+\end{itemize}
+Let first $\delta(x_m)=0$. Then (i) holds for $m=q$ by the above and for $m<q$ by (iii). Let $\delta(x_m)=-1$, so $D=U_l$, $i=1$. By \eqref{H} for $U_{l-1}$ (if $m=q$), or by (iii), the unit square $r_m$ is clean up to $x_m$. (In \eqref{H} for $U_{l-1}$ and the tile $T_{U_{l-1}}+R_{z+1}$ the vertex $y$ is this $x_q$; for $z+1\le e$ it is the point $\rho$ of a face of type (C).) At least one of the two squares $a_m$, $b_m$ is a sector tile, say $a_m$. If $m\ge1$, the only exceptional vertex on $a_m$ that can belong to $Y$ is $x_m=x_m'$. If $m=0$, $a_0$ is the first tile of a sector between string 1 and a string belonging to a line; its exceptional vertices (apart from $\rho(\tau)\notin Y$ if $q=0$) are $x_0$ for these two strings and the point of the central triangle at this sector, which contains $a_0$ and $b_0$ and so has $\rho=x_0$. For the string belonging to the line $x_0\notin Y$. So in all cases only the point $x_m$ of string 1 can belong to $Y$. The squares $a_m$ and $r_m$ have a common unit edge at $x_m$, whose other end point is not in $Y$. By \eqref{star} $a_m$ is clean up to $x_m$. The squares $a_m$ and $r_m$ contain three different neighbours of $x_m$. So $\operatorname{out}(x_m)\ge3$ if $x_m\in Y$, in contradiction to \eqref{burn}. This proves (i).
+
+For (ii) let $m\ge1$. A sector tile $a_m$ contains $x_m\notin Y$, and its only other exceptional vertex that can belong to $Y$ is $x_m'$, with $\delta(x_m')=0$ if $x_m'\ne x_m$. By \eqref{star} it is clean. A column tile contains $x_m\notin Y$ and $x'_m$ for its two strings, and $x'_m$ also lies on a sector tile, so is not in $Y$. So it is clean as well.
+
+Let $m=0$. The tile $o_{ij}$ contains $x_0\notin Y$ for the strings on its two sides, and there is one more exceptional vertex that can belong to $Y$ (if $q=0$, also $\rho(\tau)\notin Y$ lies on it), the point $\rho_{ij}$ of the central triangle that contains $o_{ij}$ (for $e=1$ this is the central triangle). If $\delta(\rho_{ij})=0$, $o_{ij}$ is clean. If $\delta(\rho_{ij})=-1$, then $D=U_l$. The central triangle contains a pair of squares whose centres differ by $\pm\ii v_1$. If this pair is $\{a_0,b_0\}$ for a string belonging to $C_1$, then $\rho_{ij}$ is the point $x_0$ of this string and not in $Y$, and $o_{ij}$ is clean. This is always so for $e=1$, and for $e=2$ for the triangles at $o_{31}$ and $o_{12}$. The remaining case is $e=2$, $\{i,j\}=\{2,3\}$, with the triangle $(o_{23},c_2,c_3)$ and $c_3-c_2=\ii(v_2+v_3)=-\ii v_1$. Then $\rho_{23}$ is the only common vertex of the squares $c_2$ and $c_3$, so it is also the point $\rho$ of $(c_1,c_2,c_3)$. If $e=2$, the exceptional vertices of $c_i$ are $x_0$ for its two strings, $\rho_{ki}$, $\rho_{ij}$ and the point $\rho'$ of $(c_1,c_2,c_3)$. In the remaining case just mentioned $o_{23},c_2,c_3$ are clean up to $\rho_{23}$ by \eqref{star}, and as $c_2$, $c_3$ are opposite squares at $\rho_{23}$, they contain all four neighbours of $\rho_{23}$. So $\rho_{23}\notin Y$ by \eqref{burn}, and all $o_{ij}$ and $c_i$ are clean. If $c_D>1$, then the $o_{ij}$ are clean, so $\rho_{ki},\rho_{ij}\notin Y$, only $\rho'$ is left, $\delta(\rho')=0$, and $c_i$ is clean by \eqref{star}.
+
+For (iii) note that $x'_m\in\partial r_{m-1}$ is not in $Y$ by (ii). The only other exceptional vertex on $r_{m-1}$ is $x_{m-1}$. So (iii) follows from \eqref{star} (and it is trivial for a point tile, where $r_{m-1}=x'_m$).
+
+After the step $m=0$ all tiles on the strings are clean, including the string tiles by (i) and (iii). The other sector tiles can be joined with axis tiles as in the case $e=0$, and \eqref{H} follows. For $U_0$ and $n$ even the same argument applies with four strings belonging to lines; the four central squares are clean up to the centre $\frac n2(1+\ii)$ and contain its four neighbours, so the centre is not in $Y$.
+
+This proves \eqref{H} for all patches. Finally, the vertices $y$ in \eqref{H} are the points $x_q$ of string 1 of $U_{l+1}$, which are not in $Y$ by (i) for the patch of $U_{l+1}$. By rotation the same holds in the other corners.
+\end{proof}
+
+\emph{End of the proof.} So $Y$ contains an interior vertex of some tile $T_C+p$. Let $Y'$ be the set of all vertices of $Y$ in the interior of this tile, and translate so that $p=0$. The neighbours of $Y'$ outside $Y'$ are outside $Y$. Let $X$ be the infinite component of $\Z^2\setminus Y'$. If $x\in Y'$, then $\Delta(g_C+1_X)(x)\le\delta(x)+\operatorname{out}(x)\le1$. If $x\in X$, then $\Delta1_X(x)\le0$. If $x\notin X\cup Y'$, then $x$ has no neighbours in $X$. So $\Delta(g_C+1_X)\le1$ everywhere, and $X=\Z^2$ by (G4), a contradiction. Hence $u=u_n$. Theorem \ref{main} now follows from Proposition \ref{tiling} and Lemma \ref{lap}. For the last statement note that no exceptional vertex has only tiles of one sector, and that $\Delta g_D=1$ on the boundaries of the tiles of $T_D+\Lambda_D$ (G4).\qed
+
+\section{Proof of Theorem \ref{scaling}}
+\emph{Size of the tiles.} $T_D$ is contained in the closed disk of radius $\sqrt{c_D/2}$ about $0$. This is true for $c_D\le1$. By the Descartes circle theorem $c_D=c_i+c_j+c_k+2\sqrt{c_ic_j+c_jc_k+c_kc_i}\ge(\sqrt{c_i}+\sqrt{c_j+c_k})^2$, where $c_i=c_{C_i}$. By \cite[Definition 7.1]{LPS} $T_D$ is the union of the subtiles in (F1), and $|\half(1-\ii)v_{kj}|=\sqrt{(c_j+c_k)/2}$. So the radius is at most $\max_i(\sqrt{c_i/2}+\sqrt{(c_j+c_k)/2})\le\sqrt{c_D/2}$ by induction. Also $|v_i|^2=c_i+c_D\le2c_D$.
+
+\emph{Sizes of the cells.} Let $\ell_0=\ell$ be odd, $\ell_{j+1}=(\ell_j)'$, until $\ell_k=1$. By \eqref{digit} $\ell_{j+1}=\frac13\ell_j-\frac23e_j$, so
+\begin{equation}\label{sizes} 0\le 3^{-j}\ell-\ell_j\le\tfrac43(1+\tfrac13+\tfrac19+\cdots)=2 .\end{equation}
+
+\emph{The limit of $\Delta_\ell$.} Let $G_\ell$ be the closed convex set of all points of the quadrant on or above the arc of $\Delta_\ell$, that is, the arc plus the quadrant $\R_{\ge0}^2$. For $\alpha,\beta\ge0$ let $K_\ell(\alpha,\beta)$ be the minimum of $\alpha x+\beta y$ on $G_\ell$. For $\alpha\le\beta$ the minimum is attained on the first of the three parts of the arc in \eqref{steps}, because $a+b=(-1,1)$ and $b=(0,1)$ do not decrease the function. This part is the image of the arc of $\Delta_{\ell'}$ under the affine map $(0,0)\mapsto(q_\ell-q_{\ell'},0)$, with $(1,0)\mapsto(1,0)$, $(0,1)\mapsto(-1,1)$ on vectors. So
+\[ K_\ell(\alpha,\beta)=\half(\ell-\ell')\mu+K_{\ell'}(\alpha-\mu',\beta-\mu''),\qquad\mu=\min(\alpha,\beta),\]
+where $(\mu',\mu'')=(0,\alpha)$ for $\alpha\le\beta$, and similarly $(\beta,0)$ for $\alpha>\beta$. So the pair $(\alpha,\beta)$ is changed by a step of the subtractive Euclidean algorithm. Let $\mu_0,\mu_1,\dots$ be the minima in the successive steps. As the sum of the pair decreases by $\mu_j$ in step $j$, $\sum\mu_j\le\alpha+\beta$. As $K_1=0$, $K_\ell=\half\sum_{j<k}(\ell_j-\ell_{j+1})\mu_j$. Put
+\[ K(\alpha,\beta)=\sum_{j\ge0}3^{-j-1}\mu_j,\qquad G=\{(x,y):\alpha x+\beta y\ge K(\alpha,\beta)\ \forall\,\alpha,\beta\ge0\},\qquad\Delta=\overline{\R^2_{\ge0}\setminus G} .\]
+By \eqref{sizes} $|\half(\ell_j-\ell_{j+1})-3^{-j-1}\ell|\le1$ for $j<k$, and $3^{-j-1}\ell\le1$ for $j\ge k$. Hence
+\begin{equation}\label{KK}|K_\ell(\alpha,\beta)-\ell K(\alpha,\beta)|\le\alpha+\beta .\end{equation}
+In particular $K$ is the limit of $\ell^{-1}K_\ell$, so it is the support function of $G$, and $G_\ell+(1,1)\subset\ell G$, $\ell G+(1,1)\subset G_\ell$. As $K_\ell(\alpha,\beta)\le\half(\ell-1)\min(\alpha,\beta)$ by the end points of the arc, $K(\alpha,\beta)\le\half\min(\alpha,\beta)$. For $\beta\to\infty$ any given number of the minima $\mu_j$ belonging to the pair $(1,\beta)$ are equal to $1$, so $K(1,\beta)\to\half$. Hence $G$ meets the two axes exactly in the points with coordinate at least $\half$, and $\Delta$ is the compact set bounded by the segments from $0$ to $(\half,0)$ and $(0,\half)$ and a convex arc.
+
+\emph{The sets $\Omega_D$.} Define limit cells of real size by \eqref{contact} and \eqref{apex} with $\ell'=\frac13\ell$, $e=0$, starting with the corner cell of size $1$ with the points $1+\half\ii$, $1+\ii$, $\half+\ii$. The limit cell with child $D$ has the size $3^{-d}$ and one apex $\omega_D$, and we put
+\[ \Omega_D=\omega_D+3^{-d-1}\bigcup_{(i,j)}\{xv_i+yv_j:(x,y)\in\Delta\},\]
+and similarly $\Omega_{U_0}=\half(1+\ii)+\bigcup_r\ii^r\Delta$. The images under rotation of the square belong to the other three copies of the tree.
+
+\emph{Comparison.} Let $\cW_D$ be the patch of a cell of size $\ell_d\ge3$ for some $n$. By \eqref{sizes} $0\le3^{-j}n-\ell_j\le3$ for the sizes $\ell_0=n-\epsilon,\dots,\ell_d,\ell_{d+1}=\ell_d'$ of the cells in the chain from the corner cell. The points $M$ of the corner cell differ from the points of the limit cell, multiplied by $n$, by at most $\half$. By \eqref{contact} the new points of a subcell with child $D'$ arise from an old one by adding $\frac\ii2\ell_jv'$, with a leg $v'$ of $D'$. So the error increases by at most $\frac32\sqrt{2c_{D'}}\le\frac32\sqrt{2c_D}$ in each step, and there is a universal constant $C_1$ with
+\begin{equation}\label{err}|o_{ij}-n\omega_D|\le C_1(d+1)\sqrt{c_D}.\end{equation}
+Let $\Sigma$ be the union of $\partial(n\Omega_D)$ and the three segments from $n\omega_D$ to $n\omega_D+\half3^{-d-1}nv_i$. We claim, with a universal constant $C_2$: \emph{if $x\in n\Omega_D\cap\Z^2$ has distance more than $C_2(d+1)\sqrt{c_D}$ from $\Sigma$, then all tiles of the configuration that contain $x$ are sector tiles of one sector of $\cW_D$.} The point $x$ lies in the interior of $n\omega_D+3^{-d-1}n\{\xi v_i+\eta v_j:(\xi,\eta)\in\Delta\}$ for one rotation $(i,j,k)$. Let $T_D+p$, $p\in o_{ij}+\Lambda_D$, contain $x$, and $p=o_{ij}+\xi v_i+\eta v_j$. By \eqref{err} and the size of the tiles, the point $n\omega_D+\xi v_i+\eta v_j$ still has a distance of more than $(C_2-C_1-1)\sqrt{c_D}$ from $\Sigma$. So $\xi,\eta\ge0$ and $(\xi,\eta)\notin\lambda G$, $\lambda=3^{-d-1}n$. If $(\xi,\eta)\in G_{\ell_{d+1}}$, then $(\xi,\eta)+(1,1)\in\ell_{d+1}G$, and as $|\lambda-\ell_{d+1}|\le3$ and $K(\alpha,\beta)\le\frac13(\alpha+\beta)$, $(\xi,\eta)+(2,2)\in\lambda G$. So the segment between the points with coordinates $(\xi,\eta)$ and $(\xi+2,\eta+2)$, which has length $2|v_i+v_j|\le2\sqrt{2c_D}$, meets $\Sigma$, a contradiction for large $C_2$. So $(\xi,\eta)\in\Delta_{\ell_{d+1}}$ and $T_D+p$ is a sector tile. As $T_D+o_{ij}+\Lambda_D$ is a tiling, the four squares at $x$ are covered by such tiles, and by Proposition \ref{tiling} there are no others.
+
+\emph{Areas.} For $n=3^m$ all $e$ are $0$, and $\cW_D$ consists of $3f_\ell+1$ tiles of $D$, $\ell=3^{m-1-d}$. By \eqref{fk} $f_\ell/\ell^2\to\frac1{14}$ for $\ell=3^k\to\infty$. We claim that for fixed $D$ the union of the tiles of $\cW_D$ and $n\Omega_D$ differ by a set of area $O(n)$. By the comparison the sites of $n\Omega_D$ that are not on tiles of $\cW_D$ have bounded distance from $\Sigma$. Conversely let $p=n\omega_D+\xi v_i+\eta v_j$ be the centre of a tile of $\cW_D$, $(\xi,\eta)\in\Delta_\ell$. If $\xi,\eta>1$, then $(\xi-1,\eta-1)$ is not in the interior of $\ell G$, because $\ell G+(1,1)\subset G_\ell$. So it is in $\ell\Delta$. If one of the coordinates is at most $1$, then the other one is at most $\half(\ell-1)$, and $(\xi,\eta)$ has distance at most $1$ from a point of $\ell\Delta$ on an axis. So $p$ has bounded distance from $n\Omega_D$, and so have the points of its tile. As the length of $\Sigma$ is $O(n)$, the claim follows. So the $\Omega_D$ are contained in $[0,1]^2$, have disjoint interiors, and $|\Omega_D|=\frac3{14}9^{-1-d}c_D$, $|\Omega_{U_0}|=\frac4{14}$. Let $S_d$ be the sum of the curvatures of the $3^d$ circles of depth $d$, and $S'_d$ the sum of the curvatures of all their parents. By \eqref{child} $S_{d+1}=6S_d+3S_d'$, $S'_{d+1}=3S_d+2S_d'$, $S_0=S_0'=1$. The matrix has the eigenvalues $4\pm\sqrt{13}<9$, so $x=\sum_dS_d9^{-d}$ and $y=\sum_dS'_d9^{-d}$ converge, and $9(x-1)=6x+3y$, $9(y-1)=3x+2y$ give $x=\frac{15}2$. Hence $\sum|\Omega|=\frac27+\frac4{42}\cdot\frac{15}2=1$.
+
+\emph{Part (1).} Let $r\ge1$. If $x\in n\Omega_D\cap\Z^2$ has distance more than $\varrho:=r+C_2(d+1)\sqrt{c_D}$ from $\Sigma$, then the claim applies to all $x+z$, $|z|\le r$, with the same sector, and by Theorem \ref{main} $\Delta u_n(x+z)=\pi_D(x+z-o_{ij})$. So $\pi_D$ $r$-matches $\Delta u_n$ at $x$. With $\lambda=3^{-d-1}n$, $\Sigma$ consists of segments and convex arcs contained in triangles with sides at most $\lambda\sqrt{2c_D}$, so its length is at most $C\lambda\sqrt{c_D}$. We may assume that $(d+1)r\leq c_0\lambda$ for a small constant $c_0$, since otherwise the assertion is trivial for a suitable $C$. In particular the cell of $D$ has a size at least $3$. As $c_D\ge1$, $\varrho\le(1+C_2)(d+1)r\sqrt{c_D}\le C\lambda\sqrt{c_D}$. The number of lattice points with distance at most $\varrho$ from $\Sigma$ is at most $C\varrho\lambda\sqrt{c_D}$. The number of lattice points in $n\Omega_D$ is at least $|n\Omega_D|-C\lambda\sqrt{c_D}\ge c\lambda^2c_D$ for small $c_0$. So the fraction of the exceptional points is at most
+\[ C\,\frac{(r+(d+1)\sqrt{c_D})\,\lambda\sqrt{c_D}}{\lambda^2c_D}\le C\,\frac{(d+1)r}\lambda=3C(d+1)3^d\,\frac rn .\]
+The argument for $U_0$ is the same.
+
+\emph{Part (2).} For $n=3^m$ we have $\epsilon=0$, all $e$ are $0$, and the cells are exactly the limit cells multiplied by $n$, so $o_{ij}=n\omega_D$ and there is no difference between the sectors. Let $T_D+p$, $p\in n\omega_D+\Lambda_D$, contain $x$. By the size of the tiles $p$ is in $n\Omega_D$ and has distance more than $(3-\sqrt{1/2})\sqrt{c_D}$ from $\partial(n\Omega_D)$. By \eqref{KK}, as in the proof of the claim, $p$ is the centre of a tile of $\cW_D$, because $|v_i+v_j|\le\sqrt{2c_D}$ and $\sqrt2+\sqrt{1/2}<3$. So Theorem \ref{main} gives $\Delta u_n(x)=\pi_D(x-n\omega_D)$.\qed
+
+\begin{remark}
+The areas show that the patches of depth at least $d$ cover a fraction $O(((4+\sqrt{13})/9)^d)$ of the square. For $n=3^m$ the only exceptional web vertices are the points $\rho(\tau)$ in $(0,n)^2$, and there are $4(3^m-2^{m+1}+1)$ of them.
+\end{remark}
+
+\section{Checks by computer}
+The construction was programmed from \eqref{child}--\eqref{steps} and the recursive definition of tiles and tile odometers alone. For all $n$ with $3\le n\le260$ and for $n=485,486,728,729,1000$ the tiles cover the north-east quarter of the square exactly once, the tile odometers fit together, $u$ is constant on the sides, and $u-u|_{\partial Q}$ agrees at every site of the quarter with $u_n$, computed independently by a sandpile program. For $n=3^m$ this was done up to $n=2187$. The Laplacian at all web vertices was compared with Lemma \ref{lap} for odd $n\le83$ and $101\le n\le139$. The statements (F1)--(F5) and Lemma \ref{interface} were tested for the $364$ circles of depth at most $5$, the burning of the interiors of the tiles for the $1093$ circles of depth at most $6$, and Lemma \ref{triple} for $364$ circles, without exception. The proof does not depend on this, but it does depend on the results quoted from \cite{LPS}.
+
+\paragraph{Use of AI.} The proof was found and this draft was written by an AI system (Claude), with computer experiments. Another AI system (Codex) read an earlier version, which treated $n=3^m$ only, and the present version; its remarks led to Lemma \ref{triple} and to some corrections. It also confirmed the function $u$ for $37$ sizes between $3$ and $1092$ by a separate program, which tests minimality directly. The text has not been checked by an expert in the field and it is not formally verified, except that the identity $\sum|\Omega|=1$ in Theorem~\ref{scaling} was checked in Lean~4 from the recursion for the curvatures. The search for earlier work was limited to what is freely available on the internet.
+
+\begin{thebibliography}{9}
+\bibitem{CPS} S. Caracciolo, G. Paoletti and A. Sportiello, Conservation laws for strings in the Abelian Sandpile Model, Europhys. Lett. 90 (2010), 60003. arXiv:1002.3974.
+\bibitem{CPS2} S. Caracciolo, G. Paoletti and A. Sportiello, Deterministic Abelian Sandpile and square-triangle tilings, arXiv:1508.06107.
+\bibitem{LPS} L. Levine, W. Pegden and C. K. Smart, The Apollonian structure of integer superharmonic matrices, Ann. of Math. 186 (2017), 1--67. arXiv:1309.3267.
+\bibitem{P} G. Paoletti, Deterministic Abelian Sandpile Models and Patterns, Ph.D. thesis, Universit\`a di Pisa, 2012; Springer Theses, Springer, 2014.
+\bibitem{PS} W. Pegden and C. K. Smart, Stability of patterns in the Abelian sandpile, Ann. Henri Poincar\'e 21 (2020). arXiv:1708.09432.
+\end{thebibliography}
+\end{document}

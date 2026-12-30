@@ -1,0 +1,88 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Polynomial Error Amplification in Sequential Locally Orthogonal Synchronization}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bandeira, Singer and Spielman identify error propagation in the sequential locally orthogonal connection-Laplacian method as an analytical gap. We show polynomial amplification in the frame dimension for a fixed positive scalar spectral gap, for the actual ordered constrained Rayleigh minimizations and all normalized completions, including zero local columns. The improvement comes from a Frobenius projector comparison summed over the test frame before estimating the near-minimization step, retaining the remaining dimension in the denominator. The supplied Lean development records proofs of exact trace existence, normalization, sharp projection, recurrence and the full source bound.
+\end{abstract}
+
+\section{Source and exact model}
+Let $G$ be a weighted undirected finite graph, $D_i=\sum_jw_{ij}$ and $W=\sum_iD_i>0$, with transports $R_{ij}\in O(d)$. Use oriented edge energy and weighted mass
+\[
+ E(x)=\sum_{i,j}w_{ij}\|x_i-R_{ij}x_j\|^2,\quad
+ N(x)=\sum_iD_i\|x_i\|^2.
+\]
+The scalar Poincar\'e inequality is $\gamma V(f)\le E_0(f)$, where $V(f)=\sum_iD_i(f_i-\bar f)^2$, and $E_0$ is its oriented scalar Dirichlet form. Under the usual normalized-Rayleigh convention the spectral gap $\lambda$ corresponds to $\gamma=2\lambda$.
+
+In Section 6 of \cite[p.~1628]{bss}, the authors propose computing $d$ columns sequentially with local orthogonality constraints and normalizing. At stage $j$, the algorithm chooses $x^j$, $N(x^j)=W$, locally orthogonal to all earlier raw columns, with its Rayleigh quotient within additive $\eta\ge0$ of the global constrained minimum. Arbitrary zero blocks are retained through all raw optimization stages; only afterwards normalize nonzero columns and complete the zero columns locally to a frame $u_i$. This completion exists because the raw columns are orthogonal. Let $g_i\in O(d)$ be any reference frame and $T_g=\sum_a E(g^a)$. The mathematical comparison is valid for any reference, including optimal synchronization.
+
+\begin{theorem}
+Put $C=3+12/\gamma$. For every integer $M\ge8C$, every actual legal normalized output $u$ satisfies
+\[
+ T_u=\sum_{j=1}^d E(u^j) \le C(2T_g+\eta W)\, d(d+1)^M.
+\]
+For positive degree inputs an exact ordered constrained optimization trace exists. The bound holds for all normalized completions of every additive-accuracy trace and is polynomial in dimension for fixed positive $\gamma$. No robustness to approximate orthogonality violations is assumed.
+\end{theorem}
+
+\section{Normalization without an assumed nonzero block}
+For any raw column $x$, let $f_i=\|x_i\|$ and $a=\bar f$. With $N(x)=W$, Jensen gives $0\le a\le1$. Since $x_i=f_i u_i$ with $\|u_i\|=1$,
+\[
+ \sum_i D_i\|u_i-x_i\|^2=2W(1-a)\le2W(1-a^2)
+ =2V(f)\le 2E(x)/\gamma.
+\]
+The final inequality uses the norm reverse-triangle inequality and the scalar gap. On each edge use the decomposition through the two raw endpoints and the squared three-term triangle inequality. Summing over oriented edges gives $E(u)\le C E(x)$. This includes all arbitrary choices for zero columns, because their correction has length exactly one.
+
+\section{Summing the exact projection bounds}
+Let $S$ be the set of already chosen columns, let $U_i$ be their local frame matrix and $P_i=I-U_iU_i^T$. For each reference column $g^a$, set $y_i^a=P_i g_i^a$. These vectors satisfy all actual earlier raw local constraints, including if an earlier raw block is zero. Parseval gives $\sum_aN(y^a)=(d-|S|)W$. This is positive at every actual stage.
+
+For an oriented edge transport the right frame to the left space. Write $U=U_i$, $V=R_{ij}U_j$, $P=I-UU^T$, $Q=I-VV^T$ and $H=R_{ij}g_j$. Both $U,V$ have orthonormal columns. Their projector difference obeys
+\[
+ P-Q=V(V-U)^T+(V-U)U^T,
+ \quad \|P-Q\|_F^2\le4\|V-U\|_F^2.
+\]
+Indeed each summand has Frobenius norm $\|V-U\|_F$; multiplying by an orthonormal column matrix preserves the corresponding squared Frobenius sum. The full basis $H$ preserves Frobenius norms, and $P$ contracts every vector. Therefore
+\[
+ \sum_a\|P g_i^a-QH^a\|^2
+ \le 2\sum_a\|g_i^a-H^a\|^2
+     +8\sum_{l\in S}\|u_i^l-R_{ij}u_j^l\|^2.
+\]
+The reconstructed formal proof derives these identities by two orthonormal-frame sum-of-squares Parseval identities, rather than assuming an unproved matrix interface. Sum over the source edges:
+\[
+ \sum_a E(y^a)\le2T_g+8T_S,\qquad T_S:=\sum_{l\in S}E(u^l).
+\]
+The near-minimum quotient property, multiplied by each test mass and summed, now gives the exact denominator:
+\[
+ E(x^j)\le\frac{2T_g+8T_S}{d-|S|}+\eta W.
+\]
+The cancellation is valid also for zero-mass tests, since their cross-multiplied inequality has a nonnegative right side.
+
+\section{Polynomial sequential amplification}
+Let $j$ denote the number of prior columns, $T_j$ their accumulated normalized energy, and $r=d-j$. Set $A=C(2T_g+\eta W)$, $B=8C$; since $r\ge1$,
+\[
+ T_{j+1}\le A+(1+B/r)T_j.
+\]
+Choose an integer $M\ge B$. Bernoulli's inequality gives $(1+B/r)r^M\le(r+1)^M$. Multiply the recurrence by $r^M$ and induct, obtaining
+\[
+ T_j(d-j+1)^M\le Aj(d+1)^M\quad(0\le j\le d).
+\]
+The case $j=0$ is zero. For the step, the accumulated term is bounded by the inductive inequality and the new term by $A(d+1)^M$. Taking $j=d$ proves the theorem.
+
+Exact stage existence on positive degree inputs follows from the compact nonempty sphere of locally feasible weighted-mass-normalized vectors and continuity of the energy. A normalized local orthonormal completion after any valid prefix supplies a nonzero candidate. Sequentially applying the minimizer existence yields a complete exact original trace. The formal source theorem links this trace and every normalized output to the polynomial estimate.
+
+\section{Scope, verification and priority}
+The predecessor recovered source had an exponential dimension factor: it bounded individual rank-one projector terms by the triangle inequality before summing the tests. The present proof retains the sum of projection differences over a full frame, and preserves the exact remaining dimension denominator. The mathematical and formal statements concern the original constrained procedure; they do not assert a fast numerical eigensolver or an approximation guarantee for inexact constraints. The recovered earlier primary source is \cite{bss}; targeted prior screening previously found no exact matching fixed-gap polynomial amplification proof for this original sequential method. This is provisional priority, not independent scholarly certification.
+The supplied source edition, reconstructed from recovered modules, records a pinned ten-module Lean replay with standard axioms. A current selective-cache check confirms the exact polynomial recurrence, but does not replay the principal geometric/compactness proof, whose dependencies are absent. The formal scope and reconstruction provenance are documented in the accompanying audit.
+
+\begin{thebibliography}{9}
+\bibitem{bss} A. Bandeira, A. Singer and D. A. Spielman, A Cheeger Inequality for the Graph Connection Laplacian, SIAM J. Matrix Anal. Appl. 34 (2013), Section 6, \href{https://cs-www.cs.yale.edu/homes/spielman/PAPERS/87533.pdf#page=18}{author PDF}.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

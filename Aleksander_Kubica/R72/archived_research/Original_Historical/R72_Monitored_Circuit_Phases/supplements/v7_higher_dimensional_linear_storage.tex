@@ -1,0 +1,120 @@
+
+\subsection{Vanishing-error storage at fixed linear time in every spatial dimension}
+\label{sec:v7-linear-storage}
+We use base-two logarithms and entropy in this quantum section. Let \(D_{\rm sp}\ge1\) be fixed and place Hilbert spaces of dimension \(d\ge2\) on \(\mathbb Z^{D_{\rm sp}}\). A layer partitions the lattice into disjoint finite supports (idle sites are singleton identity supports), each of \(\ell^\infty\)-diameter at most an integer \(r\ge1\). Independent fresh local controls have standard Borel alphabets; conditional on a control, the recorded instrument on each support has finite or countably many outcomes and one Kraus operator per outcome. Each local channel averaged over its own controls and outcomes is trace preserving and unital. There is no adaptation to earlier records. The support pattern and local instrument/control laws are periodic in every spatial direction with a common finite period \(q\), and in time with period \(P\). This covers ordinary monitored Haar circuits and local unital efficient instruments in finite-range periodic matchings. We work on compatible tori of side \(L\), \(q\mid L\), \(L>2r\), and volume \(V=L^{D_{\rm sp}}\).
+
+Let \(h_t(s)\) be the thermodynamic-limit mean posterior entropy per site from a maximally mixed input to \(t\) layers ending at temporal phase \(s\) modulo \(P\), and set \(h_\infty=\inf_t h_t(s)\). We prove below that the limit exists and this infimum is independent of \(s\). The time scale linear refers to the side length, not volume.
+
+\begin{lemma}[Stationary posterior spectrum]\label{lem:v7-D-stationary}
+There is a two-sided actual Born law of controls and outcomes, spatially invariant under the period lattice and stationary under time shifts by \(P\). Conditioning on the entire earlier record gives consistent normalized finite-region posterior matrices \(\tau_{A,\infty}(s)\). For aligned cubes \(A_n\) of side \(n\), \(q\mid n\), and volume \(N=n^{D_{\rm sp}}\),
+\[
+ \lim_n \frac{\mathbb E S(\tau_{A_n,\infty}(s))}{N}=h_\infty .
+ \tag{9}\label{eq:v7-D-sstation}
+\]
+For every \(\epsilon>0\),
+\[
+ \begin{split}
+ \mathbb E\sum_{\lambda<2^{-N(h_\infty+\epsilon)}}\lambda
+ &\le C_\epsilon e^{-c_\epsilon N},\\
+ \mathbb E\sum_{\lambda>2^{-N(h_\infty-\epsilon)}}\lambda
+ &\longrightarrow0 ,
+ \end{split}
+ \tag{10}\label{eq:v7-D-AEP}
+\]
+where eigenvalues \(\lambda\) are those of \(\tau_{A_n,\infty}(s)\). The lower-surprisal tail in the second assertion has no claimed exponential rate.
+\end{lemma}
+\begin{proof}
+For any finite record cylinder and local terminal observable, trace out all unobserved degrees of freedom and use the joint Born expectation from the product maximally mixed state at a sufficiently early time. Backwards cones are finite: unobserved instruments are trace preserving. Extending farther into the past or enlarging the region leaves the expectation unchanged by unitality of averaged layers. The consistent cylinder probabilities give a two-sided law by the extension theorem for standard Borel spaces. Local unnormalized matrix-valued measures are positive with trace equal to event probability. Conditional expectations, or bounded matrix-entry martingale convergence along a countable exhaustion, give normalized local posterior matrices, consistent under reduction. Uniqueness of conditional expectations gives the period symmetries. For earlier-window length \(t\) let \(\tau_{A,t}(s)\) denote the posterior when conditioning on all spatial labels of that \(t\)-window. For fixed \(A,s\) these are a matrix martingale in \(t\), converging almost surely and in \(L^1\) to \(\tau_{A,\infty}(s)\). Thus \(s_t(n,s):=\mathbb E S(\tau_{A_n,t}(s))\) decreases to \(s_\infty(n,s)\).
+
+For the dimension-dependent seam bound, partition a large torus into aligned side-\(n\) cubes and a remainder of asymptotically negligible volume at fixed \(n\). Assign each instrument/control label to one block meeting its support, translation-covariantly for interior cubes. For the final cq state with blocks \(B_iY_i\) (quantum system and assigned labels), define total correlation as \(D_{\rm rel}(\Omega_{(B_iY_i)_i}\|\bigotimes_i\Omega_{B_iY_i})\). Initially zero, it cannot increase under within-block local channels. For a support crossing blocks, relocate its touched quantum systems to one of those blocks, apply the full instrument there, and return the quantum outputs to their original blocks. A relocation of a system \(Q\) changes total correlation by at most \(2\log_2\dim Q\): the two block conditional-entropy changes each have magnitude at most \(\log_2\dim Q\). This chain-rule bound holds also for classical registers of continuous or countable alphabets (or by finite classical approximation), since the added quantum system is finite-dimensional. The fresh control and outcome label stay with the chosen block. The instrument is now a local channel, hence DPI applies, irrespective of the outcome alphabet. A crossing support of \(u\le(2r+1)^{D_{\rm sp}}\) sites therefore costs at most \(4u\log_2d\). Crossing supports lie in a fixed-width boundary strip and are disjoint within a layer; their combined number of sites is \(O(V/n)\) per layer, with constants fixed by range, periods and spatial dimension. For the full record \(Y\), the chain rule gives
+\[
+ \sum_i S(B_i\mid Y_i)-S(B\mid Y)
+ ={\cal T}((B_iY_i)_i)-{\cal T}((Y_i)_i)
+ \le C_0tV/n+o(V)
+ \tag{11}\label{eq:v7-D-seam}
+\]
+at fixed \(t,n\).
+
+At fixed \(t,n\), the quantum block and local labels have exactly the infinite-lattice law on sufficiently large tori by finite cones. Refining local labels to the full preceding spatial window decreases mean conditional entropy. Thus \eqref{eq:v7-D-seam} lower-bounds the limiting inferior of entropy density by \(s_t(n,s)/n^{D_{\rm sp}}-C_0t/n\). Conversely conditional subadditivity on the torus, then conditioning on successively growing finite neighborhoods of labels, gives a limiting superior at most \(s_t(n,s)/n^{D_{\rm sp}}\). The neighborhood limit uses matrix martingale convergence and bounded local entropy. Let \(n\to\infty\) at fixed \(t\) to prove existence and
+\[
+ h_t(s)=\inf_{q\mid n}s_t(n,s)/n^{D_{\rm sp}}.
+\]
+Taking the infimum over \(t\) and commuting infima gives the same formula with \(h_\infty(s)\) and \(s_\infty(n,s)\). Efficient instruments decrease the global mean posterior entropy on average, so \(h_{t+1}(s+1)\le h_t(s)\); taking limits and cycling over the period proves phase-independence of \(h_\infty\). Finally cover large cubes by fixed aligned cubes and a negligible remainder; expected entropy subadditivity gives convergence to the infimum for \(s_\infty(n,s)/n^{D_{\rm sp}}\), proving \eqref{eq:v7-D-sstation}.
+
+Fix \(\epsilon>0\) and \(t\) large but fixed with \(h_t(s)<h_\infty+\epsilon/8\). Choose an aligned block of side \(\ell\gg rt\). Its local-record expected conditional entropy per site is at most \(h_\infty+\epsilon/4\), by \eqref{eq:v7-D-seam} before refining to all spatial labels. Finite coarse partitions of this finite block record can be chosen so as to raise its expected entropy per site by at most \(\epsilon/8\); indeed increasing finite sigma-fields for standard Borel controls and countable outcomes give convergence by fixed-dimensional matrix martingales. Denote the coarse-label block posterior by \(\sigma_z\).
+
+Place many such blocks in \(A_n\), separated in every direction by buffers of width greater than \(2rt+2r+2q\), with aligned origins. Their backwards cones over the last \(t\) layers, including assigned local labels, are disjoint. Average earlier records to get product maximally mixed at the start of the window; independent controls/instruments and exact disjointness then give independent identical copies of the joint block cq state. By increasing \(\ell\) at fixed \(t\) the omitted fraction times \(\log_2d\) can be made less than \(\epsilon/8\). For each coarse label, sample an eigenvalue of \(\sigma_z\) with its eigenvalue weight, omitting zero eigenvalues. Its surprisal is bounded because the coarse alphabet and dimension are finite, with mean \(\mathbb E S(\sigma_z)\). Across \(M\) independent copies a Chernoff bound gives a coarse-label-measurable projector onto product eigenvalues at least \(2^{-M(\mathbb E S(\sigma_z)+\epsilon\ell^{D_{\rm sp}}/8)}\), with averaged failure \(e^{-cM}\). Lift by the identity on buffer and remainder sites; its rank is at most \(2^{N(h_\infty+3\epsilon/4)}\) for sufficiently large \(n\). Its expected mass under the entire stationary posterior equals its mass under the coarse-record marginal by conditional expectation. Ky Fan's variational principle bounds the mass below \(2^{-N(h_\infty+\epsilon)}\) by the failure plus lifted rank times that threshold. This proves the first inequality of \eqref{eq:v7-D-AEP}.
+
+For the second, jointly sample a true stationary history and one eigenvalue weighted by \(\lambda\), and let \(Z_N=-\log_2\lambda/N\). For \(z>\log_2d\), \(\Pr(Z_N>z)\le d^N2^{-Nz}\), so these variables are uniformly integrable. Their upper-surprisal tail beyond \(h_\infty+\epsilon\) vanishes for every \(\epsilon>0\), yielding \(\mathbb E(Z_N-h_\infty)_+\to0\). By \eqref{eq:v7-D-sstation}, \(\mathbb E Z_N\to h_\infty\); hence \(\mathbb E(h_\infty-Z_N)_+\to0\) as well. All proofs hold for each of finitely many terminal phases.
+\end{proof}
+
+\begin{theorem}[Fixed-linear-time vanishing-error code]\label{thm:v7-D-linear-vanishing}
+Assume \(h_\infty>0\). Fix \(0<\alpha<1/(2r)\), \(T_L=\lfloor\alpha L\rfloor\) and \(f_\alpha=(1-2r\alpha)^{D_{\rm sp}}\). Every positive rate
+\[
+ R<h_\infty f_\alpha-(1-f_\alpha)\log_2d
+ \tag{13}\label{eq:v7-D-linear-rate}
+\]
+admits initial codes of dimension \(\lfloor2^{RV}\rfloor\) and final record-dependent decoders with average entanglement infidelity tending to zero at \(T_L\). In particular, every \(0<R<h_\infty\) admits such a fixed \emph{positive} slope \(\alpha\). No mid-circuit correction, worst-case flag accuracy, decoding efficiency, exponential error rate, or exponential-time lifetime is asserted.
+\end{theorem}
+\begin{proof}
+Let \(X\) be a genuine stationary earlier record, and begin the torus proof circuit from the corresponding restriction \(\tau_{A,\infty}(X)\) to a side-\(L\) cube \(A\). Its expectation is exactly \(I/d^V\) by unconditional unitality. The variable \(X\) is a proof variable, not a side channel for the decoder. Identify \(A\) with the fundamental cube of the torus. Define a shrinking active set, initially all of \(A\). At each layer retain every support wholly inside the preceding active set which does not wrap across the identified seam (retain its entire instrument and labels), and remove from the active set every site touched by an omitted support. By disjointness, each omitted support is disjoint from every retained support of its own layer and all subsequent retained supports. At layer \(j\), any support containing a point of \([rj,L-1-rj]^{D_{\rm sp}}\) lies in the previous inner cube, since its periodic \(\ell^\infty\)-diameter is at most \(r\) and such an interior point cannot share a wrapping support. Induction shows the final active set contains an aligned inner cube \(I\) of side \(L-2rT_L-O(q)\), chosen with the required spatial-period origin and side. Put \(n=|I|\), \(S=A\setminus I\), \(s_0=d^{V-n}\). Then \(n/V\to f_\alpha\).
+
+For fixed controls, move omitted instrument branches past every later retained branch, preserving their own mutual order. They form a deferred shell instrument on \(S\). Given \(X\) and the full retained labels, write \(\rho_{IS}\) for the normalized joint state after retained branches and \(\sigma_I=\operatorname{Tr}_S\rho\). The retained support pattern agrees with the infinite-lattice circuit on the identified cube. The truly omitted exterior operations, when outcomes are ignored, are trace preserving and disjoint from all later retained operations. Consequently the inner marginal \(\sigma_I\) is the exact conditional expectation of the terminal infinite stationary posterior restricted to \(I\), conditional on \(X\) and retained labels (even with initial exterior entanglement).
+
+Define \(F_a(\omega)=\operatorname{Tr}(\omega-aI)_+=\max_{0\le M\le I}\operatorname{Tr}M(\omega-aI)\), a convex function. Take \(\lambda=2^{-n(h_\infty-\epsilon)}\); Lemma~\ref{lem:v7-D-stationary} and conditional Jensen show \(\mathbb EF_\lambda(\sigma_I)=o(1)\). Let \(P=\mathbf1_{\sigma_I\le2\lambda}\), \(Q=I-P\), tensoring both by the identity on the shell. Then \(e:=\operatorname{Tr}(Q\rho)\le2F_\lambda(\sigma_I)\); the inner marginal of \(P\rho P\) is at most \(2\lambda I_I\).
+
+For any shell Kraus operator \(K\), the branch from \(P\rho P\) has operator norm at most \(2\lambda\operatorname{Tr}(K^\dagger K)\). Indeed in the singular bases of \(K\), with singular values \(\sqrt{a_i}\), write a unit test vector as \(\sum_i v_i\otimes|i\rangle\). Positivity of the shell-indexed blocks of \(P\rho P\), whose diagonal sum is its inner marginal, gives a quadratic form at most
+\[
+ 2\lambda\left(\sum_i\sqrt{a_i}\|v_i\|\right)^2
+ \le2\lambda\operatorname{Tr}(K^\dagger K).
+\]
+For a shell outcome map \({\cal E}_y\) the same bound sums over its Kraus operators. Define normalized posterior \(\omega_y=(\mathrm{id}\otimes{\cal E}_y)\rho/p_y\) and true probability \(p_y=\operatorname{Tr}[(\mathrm{id}\otimes{\cal E}_y)\rho]\). The high-eigenvalue projector \(\Pi_y=\mathbf1_{\omega_y>a}\) has rank at most \(1/a\). Positivity of the \(P,Q\) blocks of \(\rho\), and Cauchy--Schwarz over outcomes, yield
+\[
+\begin{split}
+ \sum_y p_y\operatorname{Tr}(\Pi_y\omega_y)
+ &\le
+ \left(\sqrt{\sum_y\operatorname{Tr}[\Pi_y(\mathrm{id}\otimes{\cal E}_y)(P\rho P)]}
+  +\sqrt{\sum_y\operatorname{Tr}[\Pi_y(\mathrm{id}\otimes{\cal E}_y)(Q\rho Q)]}
+ \right)^2\\
+ &\le \left(\sqrt{2\lambda s_0/a}+\sqrt e\right)^2 .
+\end{split}
+\tag{14}\label{eq:v7-D-shell}
+\]
+Here the rank and operator-norm bounds control the first sum, using \(\sum_y\operatorname{Tr}{\cal E}_y(I_S)=s_0\); trace preservation bounds the second sum by \(e\). Integrals account for independent fresh omitted controls, or one may first condition on them and then average. This exact inequality uses no small-likelihood estimate.
+
+Choose \(a_L=2\lambda s_0\,2^{\sqrt V}\); averaging \eqref{eq:v7-D-shell} over retained records and \(X\) gives \(\mathbb E F_{a_L}(\omega_y)=o(1)\). Forget \(X\) by conditional Jensen. Its conditional weights given the full torus record are its actual Bayesian weights, since unnormalized instrument output is affine in the initial density whose mean is \(I/d^V\). Thus the true torus posterior \(\theta_z\) from maximally mixed input obeys \(\mathbb E_z F_{a_L}(\theta_z)=o(1)\), with
+\[
+ -\frac{\log_2 a_L}{V}
+ \ge (h_\infty-\epsilon)f_\alpha-(1-f_\alpha)\log_2d-o(1).
+ \tag{15}\label{eq:v7-D-capa}
+\]
+
+For the coding implication put \(D_0=d^V\), \(M=\lfloor2^{RV}\rfloor\), and denote by \(K_z\) the efficient full torus branch with controls included in the instrument measure. The normalized \(A_z=K_z^\dagger K_z/\operatorname{Tr}(K_z^\dagger K_z)\) has the same eigenvalues as \(\theta_z\). Clip \(A_z\) at \(a_L\), obtaining \(A'_z\) of trace at most one, \(\|A'_z\|_\infty\le a_L\), with positive trace loss \(F_{a_L}(A_z)\). Under maximally mixed Born weights \(q_z=\operatorname{Tr}(K_z^\dagger K_z)/D_0\) this loss averages to \(o(1)\). An independent Haar \(D_0\times M\) isometry \(V_0\) satisfies the compression second-moment bound
+\[
+ \mathbb E_{V_0}\frac1M
+ \|V_0^\dagger A'_zV_0-(\operatorname{Tr}A'_z/D_0)I_M\|_1
+ \le\sqrt{\frac{M\,\operatorname{Tr}[(A'_z)^2]}{D_0^2-1}}.
+\]
+This follows by the Haar Frobenius second moment about the mean and \(\|X\|_1\le\sqrt M\|X\|_2\). Use \(\operatorname{Tr}[(A'_z)^2]\le a_L\), multiply by \(\operatorname{Tr}(K_z^\dagger K_z)\), and integrate over branch labels. Restoring the positive clipped remainder costs at most twice its average trace loss (by Haar first moment and the triangle inequality). Therefore
+\[
+ \mathbb E_{V_0}\int\frac1M
+ \|V_0^\dagger K_z^\dagger K_zV_0-q_zI_M\|_1\,dz
+ \le \frac{D_0}{\sqrt{D_0^2-1}}\sqrt{Ma_L}+o(1)=o(1),
+\]
+choosing \(\epsilon>0\) small enough by \eqref{eq:v7-D-linear-rate} and \eqref{eq:v7-D-capa}. The record-dependent polar-inverse decoder of \(K_zV_0\), completed to a channel, has average entanglement fidelity at least \(\int(\operatorname{Tr}\sqrt{V_0^\dagger K_z^\dagger K_zV_0}/M)^2dz\). Its loss relative to \(\int\operatorname{Tr}(V_0^\dagger K_z^\dagger K_zV_0)/M\,dz=1\) is the integrated variance of the square roots of each branch's eigenvalues. Bound the variance by squared deviations from \(\sqrt{q_z}\), and use \((\sqrt{x}-\sqrt{y})^2\le|x-y|\). The loss is at most the preceding trace-norm integral, so some \(V_0\) has vanishing entanglement infidelity.
+\end{proof}
+\begin{remark}
+The same code works at earlier prefix times by simulating the remaining independent instruments, keeping their simulated flags and then applying the terminal decoder; this is a statement about the averaged flagged channels. The fixed positive linear slope with vanishing error is distinct from a sublinear-time capacity law or a finite-error linear criterion. Unitality of each averaged local channel is essential for the stationary construction and forgetting the proof history. No generic nonunital generalization or exponential-time implication is asserted.
+\end{remark}
+
+
+\begin{corollary}[Exact heralded storage and diamond recovery at fixed linear slope]\label{cor:v7-D-linear-heralded}
+Under Theorem~\ref{thm:v7-D-linear-vanishing}, every rate in \eqref{eq:v7-D-linear-rate} also admits exact heralded recovery of every logical input and reference with survival \(1-o(1)\), and hence ordinary corrected averaged flagged channels with diamond error \(o(1)\).
+\end{corollary}
+\begin{proof}
+The spectral estimate in that theorem gives \(\mathbb E F_{a_L}(\theta_z)=o(1)\). Since the eigenmass above \(2a_L\) is at most \(2F_{a_L}(\theta_z)\), the Born-weighted low-eigenvalue spectral mass \(w(c)\) of Theorem~\ref{thm:spectralach}, at \(c=-\log_2(2a_L)\), tends to one. For \(K=\lfloor2^{RV}\rfloor\) the strict rate gap implies \(2^c/K\ge2^{\Omega(V)}\), and \(c<\log_2D_0\) for \(D_0=d^V\) by the explicit cutoff. The exact heralded spectral achievability theorem applies to every efficient flagged channel, with no input-twirl hypothesis for its lower bound. Use \(\delta=(K/2^c)^{1/4}\). Then \(\delta=o(1)\) and \(\delta^2\min(D_0,2^c)=\sqrt{K2^c}\), exponentially larger than \(K\). The theorem yields survival
+\[
+ s\ge w(c)-2\delta-4\exp(2K\ln9-\delta^2 2^c/16)=1-o(1).
+\]
+The identity holds exactly on success, with success probability independent of the logical input. Filling failure with a fixed state produces ordinary diamond error at most \(2(1-s)=o(1)\). The rate and fixed slope are unchanged; decay of the total error is not claimed exponential because \(1-w(c)\) has only a qualitative bound here.
+\end{proof}

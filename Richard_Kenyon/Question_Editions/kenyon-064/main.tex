@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Graph and Euclidean diameters of planar branched polymers},
+pdfsubject={Kenyon research questions, no. 64}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Graph and Euclidean diameters\\of planar branched polymers}\\[0.4em]
+\large Kenyon research questions, no. 64}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We determine both diameter expectations at every finite size by angular sums with explicit vanishing errors. For equal disks we also prove a Euclidean power bound with exponent strictly below one and a stretched exponential tail.
+
+\end{abstract}
+
+\section*{Question and result}
+
+What are the expected combinatorial and geometric diameters of a random planar branched polymer?~\cite{QuestionSource}
+
+For the graph diameter the observable is constant on each tree. For Euclidean diameter one must control a maximum of moving pair distances. The same retained angular cells work for both. We give separate conventions for centers and for the union of disks. The large-size estimate concerns Euclidean diameter and does not identify a sharp scaling exponent.
+
+\section{An exact count limit for each tree}
+
+Use every labeled tree once, rooted at disk 1. Fix an ordering of its $d=n-1$ edges and index the nonedges by $s$. On the unique path joining the endpoints of $s$, use signed step lengths $a_{se}$ (sum of the two radii, signed by traversal direction), zero elsewhere. Let $r_s$ be the sum of the endpoint radii. Define
+\[
+D_s(x)=\sum_e a_{se}\exp(ix_e),\qquad K_s=2\sum_e|a_{se}|.
+\]
+For $M=1,2,\ldots$ let $w=2\pi/M$ and count $N_T(M)$ of the $M^d$ integer vectors $b\in\{0,\ldots,M-1\}^d$ satisfying \textbf{every} test
+\[
+|D_s(wb)|>r_s+K_sw.
+\]
+Then
+\[\mathfit{L_T(M)=w^d N_T(M)\ \le\ \operatorname{vol}BP_R(T),\qquad
+\lim_{M\to\infty}L_T(M)=\operatorname{vol}BP_R(T).}\]
+
+The factor 2 is deliberately conservative. In a half-open box based at $wb$ the distance changes by at most $K_sw$. Thus the counted boxes lie inside the required region and cover every point whose gaps exceed $2K_sw$. These inner regions increase to the exact tree region because nonedges must be strictly separated. Continuity of measure from below finishes the proof. There is no assumption that any given tree is realizable. Individual counts need not increase monotonically.
+
+Mesh63 proves disjointness, coverage and Lebesgue volume of the boxes. Contact63 checks the inclusions and the limit. Volume63 proves the displacement bound and instantiates the general theorem for signed paths. The Lean index is $M-1$. All inequalities use exact real numbers.
+
+
+\section{A rate for midpoint tests}
+
+For the tree test in the volume formula, evaluate each mesh cell at its center instead of its corner. Write $d=n-1$, $w=2\pi/M$ and $L_s=\sum_e|a_{se}|$ for a nonedge path $s$. Accept the cell when $|D_s|>r_s+L_sw/2$ at its center for every $s$. The normalized volume missed by this lower sum, relative to $(2\pi)^d$, is at most
+\[
+\min\left(1,\ \sum_s\sqrt{\frac{2r_s L_s w+(L_s w)^2}{a_s b_s}}\right),
+\]
+where $a_s,b_s$ are the largest two edge lengths on the path. They exist since $s$ is a nonedge. This is $O_T(M^{-1/2})$ for every fixed tree with positive radii. If there are no nonedges the error is zero.
+
+\textbf{Proof.} Displacement within a cell is at most $L_s w/2$ from the center, so a missed admissible point lies in a shell $r_s\le|D_s|\le r_s+t$ with $t=L_s w$. Fix all but the two chosen independent uniform angles. Absorb signs into their phases. Write $R=|v+b_s e^{i\phi}|$ for the length of the partial sum before including $a_s e^{i\theta}$. Conditional on $\phi$, the squared distance is constant plus $2a_s R\cos\theta$ after a phase shift. For $0\le x\le y\le\pi$,
+\[
+\cos x-\cos y\ge2((y-x)/\pi)^2 .
+\]
+Thus the angular probability of the shell is at most $\sqrt{(2r_st+t^2)/(4a_s R)}$. A zero $R$ occurs on a null set. Orient $v$ along the first coordinate, so $R\ge b_s|\sin\phi|$. The chord bound $\sin x\ge2x/\pi$ on the first quadrant gives $\mathbb E|\sin\phi|^{-1/2}\le2$. Average and take the union bound. Rotating every angle by one mesh step preserves the test, so fixing one angle and multiplying the count by $M$ also removes one enumeration dimension.
+
+Lean checks the cosine inequality and the conditional angular window estimate. Integration, rotation symmetry and the union bound are in prose.
+
+
+\section{Expected combinatorial diameter}
+
+Let $Z=\sum_T\operatorname{vol} BP_R(T)$. The planar total-volume theorem in the \href{https://arxiv.org/pdf/0709.2325}{original paper} gives $Z=d!(2\pi)^d$. That separate theorem supplies the known constant for numerical use. Write $D_T$ for the largest number of edges on a simple path of $T$. Put
+\[
+A_M=\frac{\sum_T D_T N_T(M)}{d! M^d},
+\qquad
+\epsilon_M=1-\frac{\sum_T N_T(M)}{d!M^d}.
+\]
+The answer has a checkable error at each finite stage,
+\[\mathfit{A_M\le\mathbb E[\operatorname{diam}_{\rm graph}]\le A_M+d\epsilon_M,\quad
+\epsilon_M\longrightarrow0.}\]
+
+Likewise each individual volume lies between $L_T(M)$ and $L_T(M)+Z\epsilon_M$. For practical evaluation one may count only cells whose strict inequalities are certified by increasing-precision bounds. With a fixed mesh, a failed strict comparison can always be left uncounted. For a convergent procedure dovetail the meshes and precisions until the displayed error is small enough. This avoids any need to decide exact equality of arbitrary reals.
+
+Diameter64.lean proves both error bounds and convergence for every finite family, with $Z$ defined by the sum of volumes and assumed positive. The theorem allows any score in $[0,B]$ with $B$ replacing $d$. The combinatorial case follows from $0\le D_T\le n-1$. It uses the source's definition of the distribution by angular volume. No estimate for the efficiency of exhaustive enumeration is asserted.
+\section{Expected Euclidean diameter with a finite error bound}
+For a fixed labeled tree and vector of angles $x$, write $D(x)$ for the largest distance between centers. To use the diameter of the entire union of closed disks, replace each pair distance by that distance plus the two corresponding radii and also include each individual diameter. These finitely many tests apply equally to both conventions. For $n=1$ the center and graph diameters are zero, and the union diameter is twice the one radius.
+
+Write $S=\max_T\sum_{e\in T}l_e$, and let $B=S$ for center distances, or $B=S+2\max_i r_i$ for disks of radii $r_i$. Thus $0\le D(x)\le B$. In a retained angular cell of side $w$, with midpoint $y$, every pair distance changes by at most $S w/2$ away from $y$, by summing displacements on its tree path. Taking the largest of the pair distances preserves the very same error bound. Let $\mathcal A_M$ contain the accepted midpoint cells, using the admissibility test from the preceding volume argument. With $d=n-1$ define
+\[
+ B_M=\frac{\sum_{(T,y)\in\mathcal A_M}D(y)}{d!M^d},
+ \qquad R_M=1-\frac{\#\mathcal A_M}{d!M^d}.
+\]
+Then
+\[
+            |\mathbb E D-B_M|\le S w/2+B R_M .
+\]
+Indeed, on all retained cells the contributions have total error at most $(1-R_M)S w/2$, and the discarded integral lies between zero and $B R_M$. By the shell estimate $R_M=O_{n,r}(M^{-1/2})$ at fixed positive radii. Thus the same enumeration determines both expectations to arbitrary precision. In the graph formula use the same midpoint cells and their counts in place of the corner cells.
+
+For illustration take unit center separation on contact. With three labels all trees are paths. The angle $\theta$ between the arms at the middle vertex is uniform on $[\pi/3,5\pi/3]$ and the center diameter is $2\sin(\theta/2)$. Its expectation is $3\sqrt3/\pi$, while the graph diameter is two. The whole-disk diameter adds one to the center diameter.
+
+\paragraph{Integer check.}
+The script \texttt{polymer.py} enumerates labeled trees by their Pr\"ufer words. It exploits the common rotation to fix the first midpoint at zero and multiplies the weight of each retained representative by $M$. The cells can be centered at integer multiples of $w$ on the angle torus. To enclose circular displacements the program uses the alternating arctangent series in Machin's formula for $\pi$, Taylor expansion through degree $m$ with $4^{m+1}/(m+1)!$ below a single fixed-point unit, and integer square roots. Each direction has Euclidean error below five such units, including argument and coordinate rounding. Comparison with an outward-rounded threshold may omit additional cells, and the missing mass covers all of them. For $n=3,M=600$ the omitted probability is $3/400$ and the rational enclosure of the center expectation lies inside $(1.64,1.68)$. The integer program uses equal contact lengths. The analytic bounds above apply to arbitrary fixed positive radii.
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\diam}{\operatorname{diam}}
+\section{A power bound for equal disks}
+Use the planar model of Kenyon and Winkler \cite[Questions 3 and 4]{KW}. Fix the first center at the origin, and sum over trees on $n$ labels. Use the product of angular Lebesgue measures on the edges, with center displacement of length one along an edge. Keep the configurations with pair distances at least one and normalize. Let $D_n$ denote the Euclidean diameter of the centers.
+
+\begin{theorem}\label{main}
+There are absolute constants $\alpha<1$, $p>1$ and $C<\infty$ such that
+\[
+                       \E(1+D_n)^p\le C n^{p\alpha}
+                       \qquad(n\ge1).
+\]
+In particular the expected diameter is $O(n^\alpha)$.
+\end{theorem}
+
+It does not give the predicted scaling exponent or a limiting distribution. The packing bound is $1+D_n\ge\sqrt n$ by area and the isodiametric inequality. In the remaining sections all diameters are Euclidean.
+
+Let $W_n$ be the horizontal width of the convex hull of the disks themselves, so $W_n$ is one plus the horizontal span of the centers. Isotropy and the projection of a diameter segment give
+\begin{equation}\label{toDia}
+                   \E W_n^p\ge (2/\pi)^p\E(1+D_n)^p
+\end{equation}
+by averaging over an extra independent rotation and using Jensen's inequality. We will bound $\E W_n^p$.
+
+\section{The translation test}
+For two compact convex sets $K,L$ write $u,v$ for their horizontal widths. Translate each to center its horizontal projection at zero. A further translation $(x,y)$ of $L$ gives their combined horizontal width
+\[
+ W(x)=\max\{u,v,(u+v)/2+|x|\}.
+\]
+Write $P(x)$ for the length of the vertical section of $K-L$ at $x$ and zero if the section is empty. Here $K-L$ denotes the Minkowski difference $\{k-l:k\in K,\ l\in L\}$. The choice of vertical origins does not matter. For $p\ge1$ put
+\begin{align}
+ J_p(K,L)
+   &=(P(a)+P(-a))m^{p-1}
+        +(p-1)\int_{a<|x|<(u+v)/2}P(x)W(x)^{p-2}\,dx,\label{J}\\
+ &\hspace{44pt}m=\max(u,v),\qquad a=|u-v|/2 .\nonumber
+\end{align}
+The first term at $p=1$ has factor one. We use positive width bodies when applying this expression. The case of zero widths in limits is specified below. Formula \eqref{J} integrates the nonnegative measure $(W^p)''/p$ against the section length. Both masses are counted when the two breakpoints coincide.
+
+\begin{lemma}\label{cut}
+Let $K_i,L_j$ be convex hulls of independent disk polymers of sizes $i,j$. Then for $n\ge2$,
+\[
+  \E W_n^p
+       \le \E W_n^{p-1}
+           +\frac{n}{4\pi}\sum_{i=1}^{n-1}
+                       \frac{\E J_p(K_i,L_{n-i})}{i(n-i)} .
+\]
+\end{lemma}
+\begin{proof}
+Differentiate $W_n^p/p$ when all centers are dilated together at speed one, leaving the disk radii unchanged. The derivative is $(W_n-1)W_n^{p-1}$. It equals the sum of derivatives obtained by varying each edge vector in its own radial direction, the rest fixed. This holds almost everywhere since horizontal ties are null. Varying one edge translates the component on its far side by the unit displacement of that edge.
+
+For the two cut pieces with fixed internal configurations, let $A,B$ be their sets of centers in the same coordinates as the two centered hulls. A relative translation is forbidden exactly on
+\[
+                       U=A-B+B^\circ(0,1).
+\]
+An exposed circular arc of $\partial U$ specifies the contact pair across the cut and the unit normal of the arc is the edge displacement. Its arclength is the angular differential. Coincident centers of two distinct contact circles occur on a null set by varying an edge in the difference, and remaining arc intersections have zero length. Thus summing the cut derivatives over the contact choices and integrating the angle gives the outward flux of the gradient of $W(x)^p/p$ on $\partial U$.
+
+For clarity put $f=W^p/p$ and slice $U$ horizontally. Apart from finitely many ordinates of tangencies, crossings and intersections with jump lines of $f'$, each interval $(l,r)$ of a slice contributes $f'(r)-f'(l)$ per unit vertical displacement. Indeed the horizontal component of the exterior normal times arclength is plus or minus the absolute vertical differential. This contribution is $f''((l,r))$, with the second derivative taken as a measure. Tonelli's theorem therefore identifies the flux with the integral of $f''$ against the vertical section length of $U$. Now $U\subset K-L$ since each hull includes its radius-$1/2$ thickening of the convex hull of its centers. This gives the upper bound $J_p(K,L)$.
+
+The total volume of a size-$i$ polymer is $(i-1)!(2\pi)^{i-1}$ by \cite[arXiv version, Theorem 3]{KW}. The two independent cut pieces have exactly the original internal weights. Translation of the root is immaterial. Including label choices and correcting for counting both orders of the cut gives
+\[
+    \frac12\binom ni
+       \frac{(i-1)!(n-i-1)!(2\pi)^{n-2}}{(n-1)!(2\pi)^{n-1}}
+                           =\frac{n}{4\pi i(n-i)}.
+\]
+This proves the lemma.
+\end{proof}
+
+\section{A sharp chord inequality}
+Let $A=A(K)$ and $B=A(L)$ be the mean widths, obtained by averaging the respective projection lengths over a uniform direction. Let $\mathcal J_p(K,L)$ denote the average of $J_p$ over two independent uniform rotations. We define this average to be zero if either body is a point. Indeed then the integral interval has length zero and extreme sections have zero length for almost every rotation of the other body. The diameter satisfies
+\begin{equation}\label{diamBound}
+                A(K)\le\diam K\le(\pi/2)A(K).
+\end{equation}
+The second inequality follows by projecting a diameter segment.
+
+\begin{lemma}\label{sharp}
+For nonempty compact convex sets in the plane,
+\[
+                \mathcal J_1(K,L)\le 4\sqrt{AB}.
+\]
+For $AB>0$ equality holds exactly when both sets are disks. The left side is continuous in the Hausdorff metric.
+\end{lemma}
+\begin{proof}
+Assume $AB>0$. The two chords in \eqref{J} align the right endpoints or the left endpoints of the two horizontal projections. We estimate the first. Work before horizontal centering, writing $h_K,h_L$ for the support functions after rotation in the direction $(\cos\theta,\sin\theta)$. The chord is now at
+\[
+                          c=h_K(0)-h_L(0).
+\]
+For fixed $0<\theta<\pi$ the upper endpoint of the section of $K-L$ is at height at most
+\[
+              \frac{h_K(\theta)+h_L(\theta+\pi)-c\cos\theta}
+                   {\sin\theta}.
+\]
+Averaging, the support functions have respective means $A/2$ and $B/2$. The negative of the lower endpoint has the same mean upper bound by using $-\theta$. Thus the expected chord length is at most
+\[
+     \frac{A+B-(A-B)\cos\theta}{\sin\theta}
+                     = A\tan(\theta/2)+B\cot(\theta/2).
+\]
+Take $\tan(\theta/2)=\sqrt{B/A}$ to get $2\sqrt{AB}$. Reversing the horizontal direction gives the same estimate for the other chord.
+
+If the sum is sharp, the upper endpoint estimate must be an equality for almost every pair of rotations at this fixed optimizing angle. The derivative of the bound in the angle vanishes there since the support functions are Lipschitz and differentiable there almost surely. After multiplication by $\sin^2\theta$, that derivative is a sum of a function of the first rotation and a function of the second. Independence forces each term to be constant almost surely. For the first body with unrotated support $h$ we find that
+\[
+               h(\phi)-\cos\theta\,h(\phi+\theta)
+                       +\sin\theta\,h'(\phi+\theta)
+\]
+is constant almost everywhere in $\phi$. Its Fourier multiplier is
+$1+e^{ik\theta}(-\cos\theta+ik\sin\theta)$, nonzero for $|k|\ge2$ since
+$\cos^2\theta+k^2\sin^2\theta>1$. Thus $h$ is the sum of a constant and first harmonics, the support function of a translated disk. Exchanging $K,L$ proves the same for $L$. Disks give equality by the chord formula.
+
+For continuity at a pair of positive diameters, almost every pair of rotations gives positive horizontal widths and a difference body with interior. This includes the case of two segments since parallelism is then null. Both chords are strictly inside the horizontal projection. Section lengths there converge under Hausdorff convergence, even at varying abscissas tending to the specified one. In fact exterior points stay exterior at positive distance, and interior points stay interior by uniform convergence of support functions. The relative interior of each such vertical section lies in the interior of the body. The diameter bound gives dominated convergence. At points of degeneracy $AB=0$ the result follows from the inequality.
+\end{proof}
+
+\section{Change of moment}
+Put $S=\pi(A+B)/2$. Below $C$ denotes absolute constants, possibly different in each occurrence. For $q\ge1$ we have
+\begin{equation}\label{all}
+              \mathcal J_q(K,L)\le Cq S^{q-1}\sqrt{AB}.
+\end{equation}
+To see this, throughout the integral in \eqref{J} we have $m\le W\le S$ and $P\le S$. The combined interval length is $2\min(u,v)$. Assume $A\ge B>0$ and project a diameter of $K$ at uniform angle $\phi$ to the horizontal. Then
+\[
+ \int_{a<|x|<(u+v)/2}\frac{P(x)}{W(x)}\,dx
+ \le 2S\,\frac{\min(u,v)}{\max(u,v)}
+ \le 2S\sqrt{\frac{\pi B}{2A}}|\cos\phi|^{-1/2}.
+\]
+The last factor is integrable. Averaging and applying Lemma~\ref{sharp} gives \eqref{all}. The very same estimate and
+$(m^h-1)/h\le\max(1,S^h)\log^+ S$ give, for $0<h\le1/8$,
+\begin{align}
+  H_h(K,L)&:=\frac{\mathcal J_{1+h}(K,L)-\mathcal J_1(K,L)}h\nonumber\\
+           &\le C\sqrt{AB}\max(1,S^h)(1+\log^+ S)
+             \le C\sqrt{AB}\,(1+A^{1/4}+B^{1/4}).\label{dom}
+\end{align}
+Take the bound to be zero when $AB=0$. In particular the positive parts are uniformly integrable under independent laws of $K,L$ with $\E A,\E B\le1$. Their $4/3$ moments are bounded by independence. If the first moments are bounded by $s,t\le1$, respectively, the expectation of the last expression is at most $C\sqrt{st}$ by concavity.
+
+For disks of diameters $z,1-z$ with $0<z<1$ put $m=\max(z,1-z)$. Then $P(x)=2\sqrt{1/4-x^2}$ on its support. Substituting $w=1/2+|x|$ gives
+\[
+ \mathcal J_{1+h}
+     =4\sqrt{z(1-z)}\,m^h
+        +4h\int_m^1 w^{h-1/2}\sqrt{1-w}\,dw .
+\]
+In particular $H_h$ tends to
+\begin{equation}\label{negative}
+ d(z)=4\left(\sqrt{z(1-z)}\log m+
+                \int_m^1\frac{\sqrt{w(1-w)}}w\,dw\right)<0 .
+\end{equation}
+Indeed $w(1-w)$ is strictly decreasing from $m$ to $1$. This limit also holds if the bodies vary with $h$ and converge to those disks. For all rotations their widths stay bounded below. The chord convergence used in Lemma~\ref{sharp}, the uniform limit of $(m^h-1)/h$ to $\log m$ on compact positive intervals, and dominated convergence for the integrals prove this assertion. Translations of the disks do not affect it.
+
+\section{Contraction}
+We claim there exist $h\in(0,1/8]$, $\gamma>0$ and $n_0$ with the following property. Write $p=1+h$, $\alpha=1-h^2$, $z_i=i/n$, $b_i=z_i(1-z_i)$. For $1\le i<n$ let $K_i,L_{n-i}$ be independent random nonempty compact convex bodies satisfying
+\[
+                \E A(K_i)\le z_i^\alpha,\qquad
+                \E A(L_{n-i})\le (1-z_i)^\alpha .
+\]
+The laws may depend on $n$ and on $h$. For $n\ge n_0$ the claim is
+\begin{equation}\label{contract}
+        \frac1{4\pi n}\sum_{i=1}^{n-1}
+                  \frac{\E\mathcal J_p(K_i,L_{n-i})}{b_i}
+                           \le1-\gamma .
+\end{equation}
+No independence across different summands is needed.
+
+By Lemma~\ref{sharp}, independence and Jensen,
+$\E\mathcal J_1(K_i,L_{n-i})\le 4 b_i^{\alpha/2}$. Replacing the numerators in \eqref{contract} by these bounds gives at most
+\[
+ \frac1\pi\int_0^1 [z(1-z)]^{\alpha/2-1}\,dz=1+O(h^2).
+\]
+Indeed the integrand is convex, so the cells of length $1/n$ centered at $z_i$ dominate the sum. The integral is $\pi$ before normalization when $\alpha=1$, and the derivative in $\alpha$ is bounded near one.
+
+If the claim fails there are $h\downarrow0$, $n\to\infty$ and laws for which the left side of \eqref{contract} exceeds $1-h^2$. For this sequence set
+\[
+      R_i=\frac{\E\mathcal J_{1+h}(K_i,L_{n-i})-4 b_i^{\alpha/2}}h.
+\]
+For every choice of indices with $z_i\to z\in(0,1)$ we have
+\begin{equation}\label{local}
+                            \limsup R_i\le d(z).
+\end{equation}
+Indeed $R_i\le \E H_h\le C b_i^{\alpha/2}$ by \eqref{dom}. Take a subsequence realizing the limsup. If it is finite then $\E\mathcal J_1\to4\sqrt{z(1-z)}$, since any deficit in the numerator at order one must be $O(h)$. If the limsup is minus infinity there is nothing to prove.
+
+Translate the bodies to contain the origin, for instance by moving their closest points to the origin. The laws are tight by \eqref{diamBound}, the first moment estimates and compactness of the convex subsets of a bounded closed ball in the Hausdorff metric. Take a further weak limit, which retains independence. Its two first moments are at most $z,1-z$. By continuity and uniform integrability the expectation of $\mathcal J_1$ passes to the limit. For uniform integrability use the square bound $16AB$ and independence. Consequently all inequalities in
+\[
+ \E\mathcal J_1\le4\E\sqrt A\,\E\sqrt B
+         \le4\sqrt{\E A\,\E B}\le4\sqrt{z(1-z)}
+\]
+are equalities for the limiting pair. Strict concavity gives deterministic widths $A=z$, $B=1-z$ in the mean-width convention. Lemma~\ref{sharp} gives two disks almost surely. By \eqref{negative} and the uniform integrability of the positive parts in \eqref{dom}, we get $\limsup \E H_h\le d(z)$. More explicitly, realize the weak convergence almost surely by the Skorokhod representation theorem on the separable complete space of pairs of nonempty compact convex sets. Use the convergence at disks and apply Fatou to the negative parts. This proves \eqref{local}.
+
+Extend $R_i/b_i$ constantly to each centered cell and put zero on the two missing end intervals. These functions have an integrable common upper bound $C[z(1-z)]^{-3/5}$ by \eqref{dom} and comparability of the grid distances to each endpoint on a cell. By reverse Fatou and \eqref{local},
+\[
+   \limsup \frac1{4\pi n}\sum_{i=1}^{n-1}\frac{R_i}{b_i}
+      \le\frac1{4\pi}\int_0^1\frac{d(z)}{z(1-z)}\,dz<0 .
+\]
+The integral is finite since $|d(z)|\le4\sqrt{z(1-z)}|\log m|$. On the other hand subtracting the bound for the baseline sum and dividing by $h$ gives a lower bound $-O(h)$. This contradiction proves \eqref{contract}.
+
+\section{Moment bounds}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $p,\alpha$ from \eqref{contract}. Prove $\E W_n^p\le M^p n^{p\alpha}$ by induction, with $M$ large. The independent hulls in Lemma~\ref{cut} are rotationally invariant up to translations. Divide them by $M n^\alpha$. By induction and Jensen their expected mean widths meet the hypotheses of \eqref{contract}. Indeed the expected mean width before division is $\E W_i$ or $\E W_{n-i}$. By homogeneity and independent rotation averaging,
+\[
+        \E W_n^p\le n^{p-1}+(1-\gamma)M^p n^{p\alpha}
+             \qquad(n\ge n_0),
+\]
+using $W_n\le n$. Since $p\alpha>p-1$, one choice of $M$ absorbs the first term and covers the finite initial range. Now apply \eqref{toDia}.
+\end{proof}
+
+\begin{corollary}\label{moments}
+With the same $\alpha<1$, for every fixed $q>0$,
+$\E(1+D_n)^q=O_q(n^{q\alpha})$.
+\end{corollary}
+\begin{proof}
+Orders up to $p$ follow by Jensen. Suppose we have the bounds up to order $r\ge p$, and put $q=r+1/2$. Then \eqref{all} gives
+\[
+         \mathcal J_q\le C_q(A^{r} B^{1/2}+A^{1/2} B^{r}).
+\]
+For the two independent hulls the expectation is at most
+$C'_q(i^{r\alpha}(n-i)^{\alpha/2}+i^{\alpha/2}(n-i)^{r\alpha})$ since mean width is at most diameter. Substitution into Lemma~\ref{cut} gives $O_q(n^{q\alpha})$ by summing separately on either side of $n/2$ and using the known moment of order $q-1$. Apply \eqref{toDia} with $q$ and iterate.
+\end{proof}
+
+
+\section{Uniform tails}
+The power improvement has a consequence even at the scale of the deterministic upper bound. The following argument uses only the first-moment power bound and the cut inequality. In particular the exponent in this tail estimate tracks any future improvement of the first-moment estimate.
+
+\begin{theorem}\label{tail}
+Suppose $\E W_n=O(n^\alpha)$ with $1/2\le\alpha<1$. Put $\beta=1-\alpha$. Then for constants $c,C>0$ and all $n\ge1$, $t>0$,
+\[
+             \PP(1+D_n\ge t n^\alpha)\le C\exp(-c t^{1/\beta}).
+\]
+In particular for each $0<\rho<1$ the probability of $1+D_n\ge \rho n$ is between $\exp(-C_\rho n)$ and $C\exp(-c_\rho n)$.
+\end{theorem}
+\begin{proof}
+Write $d,e$ for the diameters of the two convex bodies, including the disks. For a fixed body and an independent uniform rotation, let $u$ be its horizontal width, and write $\E_*$ for averaging rotations. We will use
+\begin{align*}
+ d^r &\le C\sqrt{1+r}\,\E_* u^r \quad(r\ge0),\\
+ d\,\E_* u^k &\le (\pi/2)\E_* u^{k+1}\quad(k\ge0).
+\end{align*}
+For the first, project a diameter in directions within $(1+r)^{-1/2}$ of its direction and use $\cos x\ge1-x^2/2$. For the second use \eqref{diamBound} and nonnegative covariance of $u$ and $u^k$, obtained by pairing two independent copies.
+
+Let $q\ge2$ be an integer. By Lemma~\ref{sharp}, the rotation average of the atom term in \eqref{J} is at most
+\[
+        4(d^{q-1}+e^{q-1})\sqrt{de}
+        \le C\sqrt q\,\E_*
+          (u^{q-1/2}v^{1/2}+u^{1/2}v^{q-1/2}) .
+\]
+For the integral term we first use its interval length. Before averaging this term is bounded by
+\[
+ 2q \min(u,v)(d+e)(u+v)^{q-2}
+        \le 2q(vd+ue)(u+v)^{q-2}.
+\]
+Expand the last power and use the second rotation inequality on each monomial. After averaging the result is at most
+$C q\E_*[uv(u+v)^{q-2}]$. This keeps the base of the power exactly equal to the sum of two directional widths.
+
+For fixed $N$ write
+\[
+        M_r=\max_{1\le n\le N} n^{-r\alpha}\E W_n^r.
+\]
+All constants below are independent of $N,q$. In particular $M_{1/2}\le\sqrt{M_1}$ is bounded. The grid sums in Lemma~\ref{cut} after expansion are controlled, when $n\ge q$, by
+\begin{equation}\label{grid}
+  \frac1n\sum_{i=1}^{n-1} z_i^{a-1}(1-z_i)^{b-1}
+                    \le C\,\mathrm B(a,b),
+\end{equation}
+where $z_i=i/n$, $a,b>0$, $a+b=\alpha q$ and $\mathrm B$ is Euler's beta function. For $z_i\le1/2$ integrate to its right over length $1/(2n)$. The first factor there is at least $2/3$ times its grid value and the second at least $(1-1/n)^q$ times its grid value. For $z_i>1/2$ reverse the choice. These intervals have disjoint interiors.
+
+It follows from the lemma that for $q\le n\le N$,
+\begin{align}
+ \frac{\E W_n^q}{n^{q\alpha}} \le{}& M_{q-1}
+       + C q^{\beta/2}\sqrt{M_{q-1} M_q}\nonumber\\
+       &+ C q\sum_{k=1}^{q-1}\binom{q-2}{k-1}
+               \mathrm B(\alpha k,\alpha(q-k)) M_k M_{q-k} .\label{qrec}
+\end{align}
+In the atom contribution we used $M_{q-1/2}\le\sqrt{M_{q-1}M_q}$ and
+$\mathrm B(\alpha(q-1/2),\alpha/2)\le C q^{-\alpha/2}$ by Stirling's bounds.
+
+To estimate the sum, put $\ell=q-k$, $w=k\ell/q$. Uniform Stirling bounds for positive arguments bounded away from zero give
+\[
+  \binom qk^\alpha \mathrm B(\alpha k,\alpha\ell)
+                          \le C w^{-(1+\alpha)/2}.
+\]
+Indeed the respective exponential factors $(q^q/(k^k\ell^\ell))^\alpha$ and $(k^k\ell^\ell/q^q)^\alpha$ cancel. Since $\binom{q-2}{k-1}=\binom qk k\ell/(q(q-1))$, we get
+\[
+   q\sum_{k=1}^{q-1}
+   \binom{q-2}{k-1}\mathrm B(\alpha k,\alpha\ell)
+        \binom qk^{-\beta}\frac{q^2}{k^2\ell^2}
+                \le C\sum_{k=1}^{q-1} w^{\beta/2-2}\le C' .
+\]
+The last sum is uniformly bounded since $w\ge\min(k,\ell)/2$.
+
+Claim for integers $q\ge1$ that
+$M_q\le T_q:=B^{q-1/2}(q!)^\beta/q^2$ for a large constant $B$. It holds for $q=1$. For $n<q$ the deterministic bound $W_n\le n$ gives at most $q^{q\beta}\le e^{q\beta}(q!)^\beta$, covered by $T_q$ on enlarging $B$. Otherwise at a maximizing $n$ divide \eqref{qrec} by $T_q$ and apply induction and the sum bound just obtained. Since $T_{q-1}/T_q\le4B^{-1}q^{-\beta}$, the ratio $X=M_q/T_q$ satisfies
+\[
+              X\le C\left(B^{-1}+B^{-1/2}\sqrt X+B^{-1/2}\right).
+\]
+This forces $X\le1$ for $B$ sufficiently large. This completes the induction uniformly in $N$.
+
+By the first rotation inequality the moments of $(1+D_n)/n^\alpha$ of integer order $q\ge1$ are at most $(C q^\beta)^q$. Apply Markov's inequality with $q=\lfloor(t/(2C))^{1/\beta}\rfloor$ when this is at least one, and adjust the prefactor for smaller $t$. Taking $t=\rho n^\beta$ gives the asserted exponential upper bound.
+
+Finally take the $n!/2$ distinct labeled paths for $n\ge2$ and orient each in a fixed one of its two orders. Keep directions with horizontal component at least $r$ for some $\max(\rho,1/2)<r<1$. Every nonedge distance exceeds one by horizontal projection. The horizontal width is at least $1+(n-1)r$. The volume formula gives probability at least $(n/2)(\arccos(r)/\pi)^{n-1}$, and $n=1$ is immediate.
+\end{proof}
+
+\paragraph{Formal checks.}
+The companion file \texttt{WidthPower.lean} checks the interval formula, the width of the two integration intervals, the disk identity, scalar support and Fourier inequalities, and the final absorption of a lower order term. The file \texttt{WidthTail.lean} checks further inequalities including the finite rotation covariance, the weighted binomial identity and the scalar induction step. The cut integration, equality analysis, compactness argument and probabilistic bounds above are mathematical proofs in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Polymer.diameter} checks the finite family estimate. \texttt{Geometric64.diameter} and \texttt{Geometric64.certificate} give maximum stability and the residual bound for Euclidean diameter. \texttt{WidthPower.chordOpt} and \texttt{WidthTail.absorb} verify steps in the moment argument. The geometric integration and compactness arguments are written in the manuscript.\par}
+
+The accompanying \texttt{Kenyon064.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KW} R. Kenyon and P. Winkler, \emph{Branched polymers}, Amer. Math. Monthly \textbf{116} (2009), 612--628, \href{https://arxiv.org/abs/0709.2325}{arXiv:0709.2325}.
+\bibitem{QuestionSource} Richard Kenyon, Peter Winkler, \href{https://arxiv.org/pdf/0709.2325v1\#page=16}{Branched Polymers, \S{}4, item 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

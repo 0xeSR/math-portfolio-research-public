@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\emergencystretch=1em
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The GSR Riffle Shuffle Does Not Minimize Repeated-Shuffle Distance to Uniform}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a three-card counterexample to convolution optimality of the Gilbert--Shannon--Reeds shuffle. Choosing the cut uniformly among the two nonempty cuts and then interleaving uniformly produces a law closer to uniform in total variation than GSR after every positive number of repetitions. We establish exact convolution powers and favorable majorization inequalities, with accompanying Lean source. This refutes the original optimality question, not the separate general cyclic-group optimization problem.
+\end{abstract}
+\section{Model and main theorem}
+Diaconis~\cite{diaconis}, Problem 6 in Section 5, asks whether GSR gives an optimal riffle shuffle for repeated convolutions. We use a deck $(0,1,2)$, with cut $c\in\{0,1,2,3\}$ dividing it into initial and final packets. Interleavings preserve the relative order within each packet. The GSR law $G$ chooses cut probabilities $(1,3,3,1)/8$ and conditionally uniform interleavings. The alternative $Q$ chooses cut probabilities $(0,1,1,0)/2$ and the same conditionally uniform interleavings. Hence both are genuine riffle-supported distributions.
+\begin{theorem}
+For every integer $k\ge1$, the laws $G^{*k}$ and $Q^{*k}$ satisfy
+\[
+ \|Q^{*k}-U\|_{\rm TV}=\tfrac12 3^{-k}
+ <\tfrac12 2^{-k}+\tfrac13 4^{-k}
+ =\|G^{*k}-U\|_{\rm TV},
+\]
+where $U$ is uniform on $S_3$. Moreover, $G^{*k}$ strictly majorizes $Q^{*k}$, so $Q^{*k}$ has strictly higher Shannon entropy. In particular, $G$ does not minimize the two-shuffle total-variation distance among riffle laws with conditionally uniform interleaving.
+\end{theorem}
+Use the lexicographic deck order $012,021,102,120,201,210$. For cut 1 the possibilities are $012,102,120$; for cut 2 they are $012,021,201$. The end cuts only give $012$. Counting these possibilities gives
+\[
+ G=\frac18(4,1,1,1,1,0),\qquad
+ Q=\frac16(2,1,1,1,1,0).
+\]
+\section{Convolution powers}
+In the rational group algebra of $S_3$ let $e$ be identity, $r$ reversal, and $U$ uniform. Write
+\[
+ P=\tfrac12(e-r),\qquad R=\tfrac12(e+r)-U.
+\]
+Since $r*r=e$ and uniform convolution with a probability law leaves $U$ invariant, $U,P,R$ are pairwise orthogonal idempotents. Direct comparison of coordinates yields $G=U+P/2+R/4$ and $Q=U+P/3$. Consequently
+\[
+ G^{*k}=U+2^{-k}P+4^{-k}R,\qquad Q^{*k}=U+3^{-k}P
+\]
+for every positive integer $k$. Define $M(a,b)=U+aP+bR$. Its coordinates are
+\[
+ (\tfrac16+\tfrac a2+\tfrac b3,
+ \tfrac16-\tfrac b6,\tfrac16-\tfrac b6,
+ \tfrac16-\tfrac b6,\tfrac16-\tfrac b6,
+ \tfrac16-\tfrac a2+\tfrac b3).
+\]
+When $a\ge b\ge0$, the only possibly positive deviation from $1/6$ is the identity coordinate. Thus total variation equals $a/2+b/3$. The stated strict comparison follows. At two shuffles, the distances are respectively $7/48$ and $1/18$.
+\section{Majorization and additional legal realizations}
+The coordinates of $M(a,b)$ are in decreasing order if $a\ge b\ge0$. For $1\le j\le5$ the difference of partial sums of the largest $j$ coordinates of $G^{*k}$ and $Q^{*k}$ is
+\[
+ \tfrac12(2^{-k}-3^{-k})+4^{-k}\bigl(\tfrac13-\tfrac{j-1}6\bigr).
+\]
+This is minimized at $j=5$. The inequality
+$2^{-k}-3^{-k}\ge(2/3)4^{-k}$ holds at $k=1$ with equality; at $k+1$ the left difference is half its previous value plus $(1/6)3^{-k}$, which establishes the induction. Therefore all partial-sum differences are nonnegative, the total sums both equal one, and the first strict difference rules out equality up to permutation. Strict Schur-concavity of entropy proves the entropy assertion.
+
+The same $Q$ can be realized with the original GSR cut probabilities if one allows biased interleaving. At either nonempty cut choose the identity interleaving with probability $1/9$ and each of the other two with probability $4/9$. The resulting identity probability is $1/4+(3/4)/9=1/3$ and each of the other four permitted outcomes has probability $(3/8)(4/9)=1/6$.
+
+For comparison, an unrestricted riffle law $H=(1,2,1,2,0,0)/6$ satisfies $H*H=U$. Select the two nonempty cuts with equal probability. At cut 1 assign probabilities $(0,1/3,2/3)$ to $012,102,120$; at cut 2 assign probabilities $(1/3,2/3,0)$ to $012,021,201$. This realizes $H$ and direct finite convolution proves the identity, hence zero distance after two or more repetitions. This phenomenon is not claimed new: Sherstnev~\cite{sher} gives an explicit $S_3$ square-root family with an endpoint of zero transposition atom. Conjugating that transposition to the reversal gives a riffle-supported square root. We include $H$ as a checked illustration rather than count an additional resolution.
+\section{Prior work and verification}
+For the classical GSR law see Bayer and Diaconis~\cite{bayer}. The principal result here is the strict all-$k$ comparison within the conditionally uniform class and the same-binomial-cut realization. It is distinct from asymptotic cutoff questions and prior uniform square-root theory. Targeted searches found no matching finite comparison, without establishing absolute priority. No claim is made that $Q$ is optimal among conditionally uniform laws or that the auxiliary cyclic-group optimization is solved.
+
+The supplied standalone Lean source defines all six actual permutations, proves their multiplication table and inverse agree with composition, verifies legal cut membership and exact laws, and proves the arbitrary-$k$ convolution, strict TV comparison and sorted partial sums. Principal endpoints include \texttt{Q\_strictly\_better}, \texttt{prefix\_majorization}, \texttt{biased\_same\_Q} and \texttt{perfect\_twice}. The entropy implication is given in writing. The historical Lean 4.19 trust-zero receipt and independent replay audit use only standard axioms. Source hashes were audited; no new principal replay was performed during this intake audit.
+\begin{thebibliography}{9}
+\bibitem{diaconis} P. Diaconis, Mathematical Developments from the Analysis of Riffle Shuffling, in \emph{Groups, Combinatorics and Geometry}, 73--97, 2003; Stanford report 2002-16. \href{https://purl.stanford.edu/nj257wm2658}{Archival record}.
+\bibitem{bayer} D. Bayer and P. Diaconis, Trailing the dovetail shuffle to its lair, \emph{Ann. Appl. Probab.} 2, 294--313, 1992. \href{https://doi.org/10.1214/aoap/1177005705}{doi:10.1214/aoap/1177005705}.
+\bibitem{sher} V. I. Sherstnev, Decompositions of the Uniform Distribution on a Finite Group, 2002/2003, Section 3, p. 598. \href{https://doi.org/10.1137/S0040585X97979937}{doi:10.1137/S0040585X97979937}.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

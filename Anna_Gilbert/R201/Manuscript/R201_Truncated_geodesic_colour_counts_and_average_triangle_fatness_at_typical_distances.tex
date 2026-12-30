@@ -1,0 +1,291 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Truncated geodesic colour counts and average triangle fatness at typical distances}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\hypersetup{pdftitle={Truncated geodesic colour counts and average triangle fatness at typical distances},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gilbert and Yim's colour-counting method relates average geodesic triangle fatness to sphere sizes and a bound on geodesic lengths. We give its exact finite truncated-distance form: a cutoff on typical pair distances replaces the graph diameter in the principal lower estimate, at the expense of three times the fraction of longer pairs. The resulting all-triple count and mean slimness and minsize inequalities are checked in Lean for literal finite distance matrices and geodesic path arrays. As a separate written consequence of existing random-graph sphere, giant-size, typical-distance and diameter theorems, the mean slimness of the largest component of \(G(n,\lambda/n)\) is asymptotic to \(\tfrac12\log_\lambda n\) and its mean minsize has the same leading lower bound, for every fixed \(\lambda>1\), uniformly over fixed shortest-path systems. The moving-parameter regime $\epsilon=\lambda-1\to0$ with $\epsilon^3 n\to\infty$ has mean slimness asymptotic to $\tfrac1{2\epsilon}\log(\epsilon^3 n)$ and the same minsize lower bound. The proof combines the young-giant kernel description, a weighted geodesic-tree moment count and a coarse-net measure-valued colour inequality. At fixed positive scaling-window parameter, tree and macroscopically fat triangle behavior both have probabilities bounded away from zero. The colour mechanism and random-graph input results are prior work. The probabilistic corollary is not a fresh end-to-end real Erd\H os--R\'enyi Lean theorem; verification here concerns the deterministic finite transfer.
+\end{abstract}
+
+\section{Setting}
+Let \(X\) be a finite connected unweighted graph with \(N\) vertices, integer shortest-path distance \(d\), and a fixed shortest-path choice \([x,y]\) for every ordered pair of vertices. Each path is represented as an ordered list of \(d(x,y)+1\) vertices, includes its endpoints, has adjacent vertices at distance one, and every vertex \(w\) on it satisfies \(d(x,w)+d(w,y)=d(x,y)\). The choices need not have any consistency or uniqueness between different ordered pairs. We consider triangles with the three chosen paths \([x,y],[x,z],[y,z]\). A path is fixed for its ordered endpoints, not selected separately for each third vertex.
+
+For a triangle, write \(m(x,y,z)\) for its minsize: the least diameter of three vertices, one on each of the three chosen sides. Write \(s(x,y,z)\) for its slimness: the least nonnegative integer \(r\) such that every vertex of each side is within distance \(r\) of the union of the two other sides. These are integer quantities for the vertex-metric convention. If geodesic edges are viewed as continuous unit segments instead, the corresponding quantities differ by at most an absolute additive constant, which cannot change the logarithmic asymptotics discussed below.
+
+Let \(g:\mathbb N\to\mathbb N\) be a uniform bound on sphere sizes, so
+\[
+ \#\{w:d(v,w)=k\}\le g(k)\quad\text{for every }v,k.
+\]
+For integers \(D,\delta\ge0\), set
+\[
+ B_r=\sum_{k=0}^r g(k),\qquad
+ T_D=\sum_{\substack{k,l\ge0\\ k+l\le D}}g(k)g(l),
+ \qquad F_D=\#\{(x,y):d(x,y)>D\}.
+\]
+All pair and triple counts are ordered counts with repetitions allowed.
+
+\section{Exact finite truncated-distance theorem}
+Let \(Q_m(\delta)\) and \(Q_s(\delta)\) count triples with minsize and slimness at most \(\delta\), respectively.
+\begin{theorem}[Truncated colour count]\label{thin}
+For every finite path system above,
+\[
+\begin{aligned}
+ (Q_m(\delta)-3NF_D)_+^2
+   &\le T_D\,[N^2(D+1)B_\delta]^2,\\
+ (Q_s(\delta)-3NF_D)_+^2
+   &\le T_D\,[N^2(D+1)B_{\delta+1}]^2 .
+\end{aligned}
+\tag{1}
+\]
+Here \(x_+=\max(x,0)\). No restriction on the diameter or relative sizes of \(D,\delta\) is needed.
+\end{theorem}
+
+\begin{proof}
+We first recall the bipartite colour inequality used by Gilbert--Yim \cite{GY}. Let \(E\) be a bipartite edge set with \(N\) vertices on each side, and colour every edge. For each colour \(c\), write \(e_c\) for the number of edges of that colour, \(u_c,v_c\) for its numbers of incident left and right vertices. If \(e_c\le T\) for all \(c\), then \(e_c\le u_cv_c\) and hence
+\[
+ |E|^2\le T\left(\sum_c u_c\right)\left(\sum_c v_c\right).
+\tag{2}
+\]
+Indeed \(e_c^2\le T u_cv_c\); application of Cauchy--Schwarz to \(\sum_c\sqrt{u_cv_c}\) proves (2). Equivalently, one can avoid square roots by using
+\[
+ (2e_ce_{c'})^2
+ \le 4 T^2u_cv_cu_{c'}v_{c'}
+ \le T^2(u_cv_{c'}+u_{c'}v_c)^2
+\]
+and adding the cross inequalities, which is the proof used in the finite natural-number formalization.
+
+Now fix \(z\), and keep only those ordered pairs \(x,y\) for which all three pair distances are at most \(D\) and the minsize is at most \(\delta\). For each pair choose one witness vertex \(w\) on \([x,y]\) that is within \(\delta\) of both other sides. Existence follows from the minsize definition. Colour the pair by \(w\). For a fixed left vertex \(x\), every incident colour is within \(\delta\) of a vertex of the fixed path \([x,z]\). Since that path has at most \(D+1\) vertices, the number of incident colours is at most \((D+1)B_\delta\); the same holds for every right vertex \(y\) using \([y,z]\).
+
+A colour \(w\) can be used only by pairs satisfying \(d(x,w)+d(w,y)=d(x,y)\le D\). Counting pairs according to the two distances yields at most \(T_D\) such pairs. Therefore (2) bounds the number of retained pairs for each fixed \(z\) by \(N(D+1)B_\delta\sqrt{T_D}\). Sum over the \(N\) choices of \(z\). Of the triples not retained solely because of a long pair, there are at most \(3N F_D\), by the union bound on the three possible long pairs. This proves the first inequality in (1).
+
+For slimness, if the \(x,y\) side is \(\delta\)-close to the union of the other two sides, there is a point on it within \(\delta+1\) of both other sides. Indeed start at \(x\), which lies on \([x,z]\), and take the first point on \([x,y]\) within \(\delta\) of \([y,z]\); this point exists at \(y\). If it is \(x\), it is already on both required neighbourhoods. Otherwise its predecessor on \([x,y]\) is not within \(\delta\) of \([y,z]\), and consequently is within \(\delta\) of \([x,z]\). The predecessor is at distance one from the chosen point, so the chosen point is within \(\delta+1\) of \([x,z]\). The same colour proof now applies with \(B_{\delta+1}\), proving the second inequality. Full triangle slimness implies the required condition on the \(x,y\) side.
+\end{proof}
+
+\section{Exact mean bounds}
+Write \(\overline m=N^{-3}\sum m(x,y,z)\) and \(\overline s=N^{-3}\sum s(x,y,z)\), for \(N>0\). The sums are over all ordered triples, as before.
+\begin{corollary}[Deterministic mean transfer]\label{means}
+Let \(R\) be an integer with \(T_D\le R^2\), and put \(\rho=F_D/N^2\). Then
+\[
+\begin{aligned}
+ \overline m &\ge(\delta+1)
+    \left(1-3\rho-\frac{R(D+1)B_\delta}{N}\right),\\
+ \overline s &\ge(\delta+1)
+    \left(1-3\rho-\frac{R(D+1)B_{\delta+1}}{N}\right).
+\end{aligned}
+\tag{3}
+\]
+If the diameter is at most \(H\), then
+\[
+ 2\overline s\le D+3H\rho .
+\tag{4}
+\]
+These inequalities hold simultaneously over all fixed path systems, because their right sides depend only on distances and sphere sizes.
+\end{corollary}
+\begin{proof}
+From (1) each thin count is at most \(3NF_D+RN^2(D+1)B_r\), with \(r=\delta\) or \(\delta+1\). Any ordered triple not counted as thin has integer size at least \(\delta+1\). Dividing its resulting total lower bound by \(N^3\) gives (3). For (4), each vertex on a shortest path is within half its length of one endpoint, and either endpoint lies on another side. Thus twice the slimness is at most the longest side length. On triples with no long pair this is at most \(D\); for every other triple it is at most \(H\). There are at most \(3NF_D\) such exceptional triples. Summing and dividing gives (4). One may take \(R=\lceil\sqrt{T_D}\rceil\).
+\end{proof}
+In particular, (3) and (4) do not require a global diameter bound as small as \(2\log_\lambda n\): the diameter is used only to control the negligible long-pair contribution in the upper mean bound.
+
+\section{A written prior-dependent random-graph consequence}
+The following applies Corollary \ref{means} to already established random-graph distance results. It is a written mathematical implication, not an independently replayed real-probability Lean theorem.
+
+\begin{theorem}[Written fixed-supercritical consequence]\label{ER}
+Fix \(\lambda>1\), let \(L=\log n/\log\lambda\), and let \(C_n\) be the largest component of \(G(n,\lambda/n)\) with deterministic tie handling. For every fixed \(\eta>0\), with probability tending to one as \(n\to\infty\), simultaneously over fixed shortest-path systems in \(C_n\),
+\[
+ \overline m\ge(\tfrac12-\eta)L,\qquad
+ (\tfrac12-\eta)L\le\overline s\le(\tfrac12+\eta)L.
+\]
+The same bounds hold for any (finite) probability mixture of such systems.
+\end{theorem}
+
+\begin{proof}
+Use the following established inputs for every fixed \(\lambda>1\). First, the largest component has at least \(\gamma_\lambda n\) vertices with high probability, for some constant \(\gamma_\lambda>0\). Second, Gilbert--Yim \cite[Lemma 5.14]{GY} give the simultaneous sphere bound
+\[
+ g(k)=\left\lceil(k+1)^2\lambda^k\log n\right\rceil
+ \quad (0\le k\le n).
+\tag{5}
+\]
+Spheres beyond the diameter are empty; hence this envelope can be used at all radii. Third, the distance between independently uniformly chosen vertices of the giant, divided by \(\log n\), converges in probability to \(1/\log\lambda\), as stated and proved in Durrett \cite[Theorem 1.2.5]{Durrett}. Finally the giant diameter is at most \(H=C_\lambda\log n\) with high probability for some fixed \(C_\lambda\); this follows from Riordan--Wormald \cite{RW}, also recorded in \cite[Lemma 5.15]{GY} and \cite[Theorem 1.2.8]{Durrett}. The giant-size statement is classical and also discussed in these sources.
+
+Fix a constant \(0<\varepsilon<1/2\) and take
+\[
+ D=\lfloor(1+\varepsilon)L\rfloor,\qquad
+ \delta=\lfloor(\tfrac12-\varepsilon)L\rfloor.
+\]
+Let \(\rho_n\) be the fraction of ordered pairs of \(C_n\) with distance exceeding \(D\). Under the joint experiment of sampling the graph and then two independent uniform vertices in its largest component, the preceding typical-distance theorem implies \(\E \rho_n\to0\). Markov's inequality gives \(\rho_n=o_{\Prob}(1)\), without any independence assumptions on the pair indicators.
+
+On the simultaneous sphere event, the elementary sums in Section 1 satisfy
+\[
+ B_{\delta+1}=O_\lambda((\delta+2)^3\lambda^{\delta+1}\log n),
+ \qquad T_D=O_\lambda((D+1)^6\lambda^D(\log n)^2).
+\]
+For the second bound, there are at most \((D+1)^2\) pairs \(k,l\) and each summand is bounded by a constant multiple of
+\((D+1)^4\lambda^D(\log n)^2\). These crude polynomial factors suffice. On the largest-component size event \(N\ge\gamma_\lambda n\), it follows that
+\[
+ \frac{(\lceil\sqrt{T_D}\rceil)(D+1)B_{\delta+1}}{N}
+ = O_\lambda\bigl(\operatorname{polylog}(n)n^{-\varepsilon/2}\bigr)=o(1),
+\]
+using \(\lambda^{\delta+1+D/2}=O_\lambda(n^{1-\varepsilon/2})\). As \(B_\delta\le B_{\delta+1}\), (3) supplies both lower mean bounds with leading coefficient at least \(1/2-\varepsilon\), up to a term tending to zero in probability. Equation (4) gives
+\[
+ \overline s\le \tfrac12(1+\varepsilon)L+
+      \tfrac32 C_\lambda\log n\,\rho_n
+     =\bigl(\tfrac12+\tfrac{\varepsilon}{2}+o_{\Prob}(1)\bigr)L .
+\]
+Choose \(\varepsilon\) sufficiently smaller than \(\eta\) to obtain the claimed high-probability inequalities. All the controlling sphere, distance, component-size and diameter events concern the graph alone, so the bounds hold jointly for all fixed path choices. Averaging them over any finite probability mixture of path systems preserves the bounds.
+\end{proof}
+
+\section{The barely supercritical regime}
+
+We now treat the moving parameter in the question of Gilbert--Yim \cite[Section~6.1]{GY}. The relevant scale is the number of vertices in the kernel, not the total number of graph vertices.
+
+\begin{theorem}[Emerging giant]\label{ERyoung}
+Let \(\epsilon=\epsilon_n\to0\) with \(M=\epsilon^3n\to\infty\), and let \(C_n\) be the largest component of \(G(n,(1+\epsilon)/n)\). Put \(L=\epsilon^{-1}\log M\). Then for every fixed \(\eta>0\), with probability tending to one, simultaneously over every fixed shortest-path system in \(C_n\),
+\[
+ \overline m\ge(\tfrac12-\eta)L,\qquad
+ (\tfrac12-\eta)L\le\overline s\le(\tfrac12+\eta)L.
+\]
+The bounds also hold for the independent uniform choices of shortest paths in the definition of Gilbert--Yim. In particular this answers the moving-parameter question throughout the emerging supercritical regime outside the critical window.
+\end{theorem}
+
+\paragraph{The young-giant model.}
+Use the contiguous model of Ding--Kim--Lubetzky--Peres \cite[Theorem~2]{DKLP}. For \(\mu<1\) conjugate to \(1+\epsilon\), let \(q=1-\mu\sim\epsilon\) and \(\theta=-\log\mu\sim\epsilon\). A random kernel is generated by uniform half-edge matching, with the degrees at least three drawn from the Poisson construction in that theorem. Each kernel edge is independently replaced by a path of \(G\sim\mathrm{Geom}(q)\) unit edges, with \(\mathbb P(G\ge j)=\mu^{j-1}\) for \(j\ge1\). To every expanded-core vertex attach an independent Poisson(\(\mu\)) Galton--Watson tree, counting its root as that core vertex. The law of the actual largest component is contiguous to this model, so it suffices to show that any connected output violating the conclusion has probability tending to zero in this model.
+
+Here and below numerical distances in the model are rescaled by \(\theta\). Write \(K\) for the kernel vertex count, \(d_v\) for its degrees, \(S=\sum_v d_v\), and \(\nu=\sum_v d_v(d_v-1)/S\). With probability tending to one, \(K=\Theta(M)\), \(S=\Theta(M)\), \(\nu\to2\), and for each fixed \(p\) the empirical \(p\)th degree moment is bounded, with limiting degree three. Also \(\max_v d_v=O(\log M)\) with high probability. To verify these statements directly, the Poisson parameter \(\Lambda\) in \cite[Theorem~2]{DKLP} is \((2+o_P(1))\epsilon\) because its standard deviation is \((\epsilon n)^{-1/2}=o(\epsilon)\). Conditional on \(\Lambda\) in a fixed asymptotically small relative neighborhood of \(2\epsilon\), the expected count of degrees at least three is \((4/3+o(1))M\); for every fixed \(p\) the expected sum of \(d_v^p\) over these degrees is \((3^p+o(1))(4/3)M\), and the variance of this sum is \(O_p(M)\), by the \(2p\)th-moment Poisson estimate. Chebyshev proves the empirical assertions; the conditional upper tail of a degree at least three is bounded by \(C^j/j!\) times an absolute fixed polynomial in \(j\), giving the maximum-degree bound by a union bound over the original Poisson variables (the expected number of degrees at least \(j\) is at most \(CM C^j/(j-3)!\)). The parity conditioning in the model does not affect these high-probability estimates: the probability of even retained degree sum is \(\tfrac12(1+(1-2p_{\rm odd})^n)\to1/2\), since \(p_{\rm odd}\sim(4/3) \epsilon^3\).
+
+\paragraph{Uniform exponential-weight ball growth.}
+Couple each rescaled geometric edge length \(\theta G_e\) to an independent exponential variable \(E_e\) of mean one by \(G_e=\lceil E_e/\theta\rceil\). Then \(E_e\le\theta G_e<E_e+\theta\). We prove that, for every fixed \(\gamma>0\) and \(C_0<\infty\), with high probability the kernel, with the exponential edge weights, satisfies
+\[
+ \#\{u:d_E(v,u)\le r\}\le M^\gamma e^{(1+\gamma)r}
+       \quad(v\in V(K),\ 0\le r\le C_0\log M). \tag{7}
+\]
+We supply the moment argument because a polynomial factor in \(1/\epsilon\) here would not suffice for the entire barely supercritical regime.
+
+Condition on a degree sequence satisfying the preceding moment bounds. For a fixed embedded tree with \(\ell=O(\log M)\) specified half-edge pairs, the probability that all pairs occur in the matching is \(\prod_{j=1}^{\ell}(S-2j+1)^{-1}=S^{-\ell}(1+o(1))\), uniformly in such \(\ell\). For a root-fixed oriented tree shape, sum over its injectively assigned vertex labels and distinct incident half-edges. Dropping injectivity for an upper bound on this sum, the root factor is at most \(d_v^{c_0}\) for root outdegree \(c_0\). Every other vertex of outdegree \(c\) has factor
+\[
+ \frac{1}{S}\sum_u(d_u)_{\underline{c+1}},
+\]
+after cancelling one factor \(S^{-1}\) per nonroot vertex. This factor equals one for \(c=0\), equals \(\nu\) for \(c=1\), and is bounded by a constant depending only on \(c\) for any fixed \(c\ge2\).
+
+In particular, for \(\ell=\lceil A\log M\rceil\), the expected number of simple oriented paths with \(\ell\) edges and weight at most \(C_0\log M\), summing over roots, is at most
+\[
+ (1+o(1)) S\nu^{\ell-1} e^{sC_0\log M}(1+s)^{-\ell}
+\]
+for any fixed \(s>0\), by Markov's exponential inequality and \(\mathbb Ee^{-sE}=1/(1+s)\). Choose \(s>2\), and then \(A\) sufficiently large; this expectation tends to zero. Thus with high probability any simple path of weight at most \(C_0\log M\) has fewer than \(\ell\) edges, since a longer one has a prefix of length \(\ell\) of at most that weight.
+
+For a root \(v\), the \(p\)th power of the number of vertices within distance \(r\) counts ordered \(p\)-tuples of vertices. On the preceding no-long-light-path event, the chosen shortest paths to such a tuple form a rooted tree with at most \(p\ell\) edges, after taking a single rooted shortest-path tree and keeping its required paths. Exponential edge weights ensure uniqueness almost surely, or one can choose a consistent rooted shortest-path tree. Repeated tuple entries and entries equal to the root are permitted. Suppressing unmarked nonroot outdegree-one vertices, this tree has a skeleton of bounded size depending only on \(p\): every leaf is a marked tuple entry, there are at most \(p\) leaves, at most \(p-1\) branching nodes, and at most \(p\) tuple marks. Hence there are only finitely many possible rooted skeletons and assignments of the \(p\) ordered marks; each skeleton edge is subdivided into a positive integer number of edges.
+
+For a fixed marked tree shape, let \(m_e\ge1\) be the number of root-to-mark paths using edge \(e\), counting marks with multiplicity. If all marked vertices have distance at most \(r\) along the tree, then \(\sum_e m_e E_e\le pr\). Its probability is at most
+\[
+ e^{spr}\prod_e(1+s m_e)^{-1}\le e^{spr}(1+s)^{-\ell_T},
+\]
+where \(\ell_T\) is the number of tree edges. This is independent of the matching event. The embedding count above, with all non-chain factors bounded and root degree raised to at most \(p\), shows that summing the bound over all subdivision lengths is finite uniformly in \(M\), apart from the prefactor \(C_{p,s}(1+d_v)^p e^{spr}\), as long as \(s>\nu-1\): every chain extension contributes the geometric ratio \(\nu/(1+s)<1\). Only trees of at most \(p\ell=O_p(\log M)\) edges need counting, so the matching-denominator estimate is uniform. Consequently the expectation of the ball-size \(p\)th power times the no-long-light-path indicator is bounded by that prefactor. Choose \(s=1+\gamma/2\) and then a fixed \(p>4/\gamma\). Markov's inequality at threshold \(M^{\gamma/2}e^{sr}\), followed by the union bound over all \(O(M)\) roots and integer radii \(0\le r\le C_0\log M+1\), has failure probability \(o(1)\), since \(\max d_v=O(\log M)\). Rounding \(r\) upward to the next integer and absorbing the constant into \(M^{\gamma/2}\) proves (7). Geometric-weight balls are contained in the exponential-weight balls by the coupling, so (7) also holds in the rescaled geometric kernel.
+
+\paragraph{A coarse core net and uniform mass bounds.}
+The maximum rescaled length of any expanded edge is \(O(\log M)\) with high probability, by the exponential tail and the \(O(M)\) edge count. On each expanded path choose a net of vertices with successive rescaled gaps at most one, including its endpoints; this is possible for all large \(n\) since \(\theta\to0\), with \(O(\log M+1)\) net vertices on each edge (take steps of \(\lfloor 1/\theta\rfloor\) original edges). The expanded core net is denoted by \(\mathcal N\).
+
+For any center in the full graph and radius \(r\le C_0\log M\), the number of net vertices in its rescaled metric ball is, for each fixed \(\gamma>0\), at most
+\[
+ M^\gamma e^{(1+\gamma)r} \tag{8}
+\]
+with high probability. To see this, a center in a pendant tree must pass through its core root to reach the core; a center on an expanded edge can reach other edges only through one of its two kernel endpoints. Every net point on any other edge within distance \(r\) is on an edge incident to a kernel vertex within distance \(r\) of the center, hence within distance \(r\) of one of those at most two endpoints. The incident-edge degree and number of net vertices per edge cost only \(O((\log M)^2)\), and the center's own edge contributes another \(O(\log M)\). Apply (7) with a smaller value of \(\gamma\) and absorb these factors, proving (8), including centers in disconnected components when necessary.
+
+Write \(T\) for the total progeny of one Poisson(\(\mu\)) tree. Then \(\mathbb E T=1/q\) and \(\operatorname{Var}T=\mu/q^3\), by the usual first- and second-moment recursion. There are \(\Theta(M/q)\) core vertices with high probability: conditional on the kernel, sum the independent geometric edge lengths, with means \(1/q\), variances \(O(q^{-2})\), and apply Chebyshev. Conditional on this core, summing its independent trees and applying the same variance estimate gives total graph size \(\Theta(M/q^2)\) with high probability.
+
+For each expanded edge let its block consist of its internal vertices and their entire attached trees; the kernel-vertex blocks are the trees at each kernel vertex. Empty edge blocks are allowed. With high probability every block has size at most \(Cq^{-2}\log M\). Here is a uniform tail argument. For sufficiently small absolute \(c>0\),
+\[
+ \mathbb E e^{cq^2 T}\le 1+q/4 .
+\]
+Indeed the Poisson progeny generating-function recursion \(F=e^{cq^2}\exp(\mu(F-1))\) for the truncated generations gives an upper bound \(1+q/4\) inductively: \(\log(1+q/4)-\mu q/4=(q^2/4)-q^2/32+O(q^3)>cq^2\). Monotone convergence proves the claimed inequality. For an edge block, conditional on its geometric length, multiply these generating functions over at most \(G\) trees. The expectation of \((1+q/4)^G\) is bounded uniformly, because the geometric series has ratio \(\mu(1+q/4)\le1-q/2\) for small \(q\). The resulting exponential tail \(C e^{-cq^2 u}\), followed by a union bound over \(O(M)\) blocks, proves the claim.
+
+For any fixed \(\gamma>0\), call a graph vertex good if its rescaled tree depth above the core is at most \(\gamma\log M\). The proportion of good vertices tends to one in probability. Indeed a Poisson(\(\mu\)) tree has expected \(\mu^h\) vertices at generation \(h\), so the expected number beyond generation \(H\) is \(\mu^{H+1}/q\); sum over the core with \(H=\lfloor\gamma\log M/\theta\rfloor\) and apply Markov together with the total size estimate. Assign each graph vertex to the nearest net point of its core root (ties arbitrary within the root's expanded edge, and a kernel root to itself). Every good vertex is within rescaled distance \(\gamma\log M+1\) of its net point. Each net point receives at most the sum of the blocks incident at its kernel endpoint or the block of its own edge, thus at most \(O((\log M)^2/q^2)\) vertices by the degree and block bounds.
+
+Let \(\pi\) be the uniform measure on all graph vertices. Combining (8) with these mass bounds yields, for every fixed sufficiently small \(\gamma>0\), for all centers and \(r\le C_0\log M\), with high probability,
+\[
+ \pi(\{\text{good vertices in }B(v,r)\})
+   \le M^{-1+4\gamma}e^{(1+\gamma)r}. \tag{9}
+\]
+For example, apply the net envelope with exponent \(\gamma/2\) and radius range increased from \(C_0\) to \(C_0+1\): the extra displacement \(\gamma\log M+1\) costs \(M^{(1+\gamma/2)\gamma}\), and the polylogarithmic block factor and fixed constants may be absorbed into \(M^\gamma\), which is less than the exponent slack in (9).
+
+\paragraph{Typical pair distances.}
+The typical distance in the full graph in rescaled units is \((1+o_P(1))\log M\), under the joint experiment of graph and two independent uniform vertices, restricted to connected model outputs. For completeness the transfer from kernel-uniform pairs to full-uniform pairs is as follows. The prescribed-degree first-passage theorem of Bhamidi--van der Hofstad--Hooghiemstra \cite[Condition~1.1 and Theorem~1.2]{BHH} applies to the exponential kernel: the limiting degree equals three, the second moments converge, the uniform \(D^2\log D\) condition follows from the bounded third moments, and the excess parameter \(\nu\to2\). Its Malthusian parameter for exponential lifetimes is \(\nu-1\to1\), so the weight distance between two uniform connected kernel vertices is \((1+o_P(1))\log K=(1+o_P(1))\log M\). Markov's inequality turns this into a vanishing fraction of exceptional connected kernel pairs in probability. The uniform short-weight path hop bound proved above and \(E_e\le\theta G_e<E_e+\theta\) transfer this assertion to geometric-weight distances: a typical exponential shortest path uses \(O(\log M)\) edges, so its additional weight is \(o(\log M)\). No uniform rate for the exceptional pair fraction is needed.
+
+Map every graph vertex to a kernel anchor by mapping its core root to one chosen endpoint of its expanded edge, or to itself if already a kernel vertex. The induced probability weights \(\pi_v\) on the anchors satisfy \(K\sum_v\pi_v^2=O_P(1)\). Indeed an edge block has second moment \(O(q^{-4})\): conditional on the geometric length \(G\), the sum of at most \(G\) independent progenies has second moment bounded by \(G\mu/q^3+G^2/q^2\), and \(\mathbb EG=1/q,\ \mathbb EG^2=O(q^{-2})\). The kernel-vertex blocks also satisfy this second-moment bound. Writing \(S_v\) for the number of graph vertices assigned to anchor \(v\), the elementary inequality for a sum of at most \(d_v+1\) block sizes gives \(\mathbb E(S_v^2\mid K,\text{matching})\le C(d_v+1)^2q^{-4}\). Summing over \(v\) gives \(O(Mq^{-4})\) by the empirical second moments. Divide by the square of the actual total vertex count \(\Theta(M/q^2)\) and apply Markov to prove the claim. For any exceptional set of kernel pairs of unweighted fraction \(\rho\), its probability under two independent anchors is at most
+\[
+ (K^2\rho)^{1/2}\left(\sum_v\pi_v^2\right)=O_P(\sqrt{\rho}),
+\]
+by Cauchy--Schwarz. This tends to zero if \(\rho=o_P(1)\). On connected outputs this applies to all pairs.
+
+Finally the displacement of an independently uniform graph vertex from its anchor is \(o_P(\log M)\). Tree depth has already been controlled for every fixed \(\gamma>0\). The number of graph vertices in edge blocks whose rescaled edge length exceeds \(\gamma\log M\) has expectation \(O(Mq^{-2}(1+\log M)M^{-\gamma})\), by conditioning on edge length, using mean progeny \(1/q\) and summing the geometric tail. Divide by total size and apply Markov. An anchor displacement is at most the tree depth plus that edge length. The triangle inequality now transfers the kernel typical-pair distances to full graph vertices. In particular, for every fixed \(\gamma>0\) the fraction of graph pairs of distance exceeding \(D=(1+\gamma)\log M\) tends to zero in probability on connected model outputs.
+
+\paragraph{Coarse colour counting for the lower bound.}
+Fix \(\eta\in(0,1/2)\) and a sufficiently small \(\gamma>0\), say \(\gamma<\eta/30\). Set \(\delta=(1/2-\eta)\log M\) and \(D=(1+\gamma)\log M\), in rescaled units. On the graph-wide events above, discard triples with a bad corner or with any pair distance greater than \(D\); their total fraction is \(o_P(1)\). For a fixed good third corner \(z\), consider pairs \(x,y\) remaining in those triples whose minsize is at most \(\delta\), or whose slimness is at most \(\delta\). As in the finite colour argument, choose a witness \(w\) on \([x,y]\) within distance \(\delta\) of each of \([x,z],[y,z]\) for minsize, or within \(\delta+\theta\) for vertex-slimness. A shortest path between good endpoints traverses pendant trees only along its two endpoint paths, or stays within their common tree. Every point along those tree parts has depth at most the maximum endpoint depth. Thus \(w\) is within distance \(\gamma\log M+1\) of a core net point \(c\). Colour the pair by such a \(c\).
+
+For each fixed \(x\) the incident colours lie within distance \(\delta+\gamma\log M+1+\theta\) of the fixed side \([x,z]\), and likewise for each fixed \(y\) using \([y,z]\). Cover a path of length at most \(D\) by \(O(\log M+1)\) graph vertices at successive rescaled distances at most one. The net bound (8) gives the incident-colour upper bound
+\[
+ I\le O(\log M+1)M^\gamma
+     \exp\{(1+\gamma)(\delta+\gamma\log M+3)\}
+ \le M^{1/2-\eta+4\gamma}
+\]
+for sufficiently large \(M\). A colour \(c\) can occur only when \(d(x,c)+d(y,c)\le D+2\gamma\log M+2\). Discretize both distances into unit bins and use (9); summing the \(O((\log M)^2)\) possible bin pairs gives a bound on its uniform pair probability of
+\[
+ T\le O((\log M)^2)M^{-2+8\gamma}
+     \exp\{(1+\gamma)((1+3\gamma)\log M+4)\}
+ \le M^{-1+16\gamma}.
+\]
+Take \(C_0\) in the preceding bounds, for example, equal to ten, so all radii used here are within range.
+
+The colour inequality is valid for probabilities rather than counts. Write \(e_c\) for the pair probability with colour \(c\), and \(u_c,v_c\) for the probabilities of its incident left and right vertices. Then \(e_c\le T\), \(e_c\le u_cv_c\). Cauchy--Schwarz gives \(\sum_c e_c\le\sqrt{T(\sum_cu_c)(\sum_cv_c)}\le\sqrt T I\), because each vertex is incident to at most \(I\) colours. The resulting bound \(M^{-\eta+12\gamma}=o(1)\) is uniform in the retained \(z\) and the path system. Including the discarded triples proves that both the thin-slim and thin-minsize fractions tend to zero in probability. Thus both means are at least \((1/2-\eta-o_P(1))\log M\) in rescaled units.
+
+For the slimness upper bound, use the triangle inequality from Section~3: twice the slimness is at most the longest side. Theorem~3 of \cite{DKLP} (proved in their companion diameter paper) bounds the actual giant diameter by \((3+o(1))L\), with high probability. The typical pair fraction and the lower-bound property have already transferred from the model to the actual giant by contiguity (define the failure event only for connected outputs). Thus the negligible long-pair contribution together with \(D=(1+\gamma)\log M\) gives the desired upper mean. Finally \(\theta\sim\epsilon\); taking all temporary tolerances smaller than the stated \(\eta\) and returning to original distance units proves Theorem~\ref{ERyoung}. The uniformity over fixed path systems implies the same for the marginal path choices in Gilbert--Yim: choose all paths independently and uniformly once, then condition on the system. This concludes the moving-parameter answer for every \(\epsilon_n\to0\) with \(\epsilon_n^3n\to\infty\).
+
+\paragraph{The critical window has no high-probability dichotomy.}
+If the moving parameter is interpreted to include the critical window itself, a uniform high-probability assertion of logarithmically fat triangles is false, and so is a uniform high-probability assertion of bounded triangle means. For example fix \(c>0\) and put \(\epsilon=c n^{-1/3}\). By Aldous's critical random-graph excursion limit \cite[Corollary~2]{Aldous}, the surplus of the largest component converges in law to the number of marks in the largest excursion, which, conditional on the excursion, is Poisson with mean its area \(A\). This area is strictly positive and finite almost surely. Thus both zero and one surplus have strictly positive limiting probabilities, respectively \(\mathbb E e^{-A}\) and \(\mathbb E(Ae^{-A})\). On the zero-surplus event the largest component is a tree, with all triangle means zero.
+
+To see the converse phenomenon on the critical scale, endow the largest component with its graph distance multiplied by \(n^{-1/3}\) and counting measure multiplied by \(n^{-2/3}\). By Addario-Berry--Broutin--Goldschmidt--Miermont \cite[Lemma~4.3]{ABGM}, this converges in distribution in the Gromov--Hausdorff--Prokhorov topology to the compact measured critical component. Its total mass is strictly positive, so normalize each measure by its total mass. The limiting metric measure space has full-support mass, since its measure is a push-forward of Lebesgue measure on the compact excursion interval by the continuous surjection onto the quotient continuum tree. On the one-surplus event this quotient identifies two distinct tree points at positive distance, producing an isometric circle of positive length \(C\), with trees attached. Four equally spaced points on the circle have four-point defect \(C/4>0\). By continuity of the defect, four sufficiently small positive-mass neighborhoods around these points consequently give a strictly positive mean four-point defect in the limiting space.
+
+The mean four-point defect is continuous under compact measured Gromov--Hausdorff--Prokhorov convergence with positive mass: after normalizing, couple the probability measures so that paired points lie in a correspondence of vanishing distortion except with vanishing probability, take four independent such pairs, and compare the three opposite-pair sums. The exceptional contribution tends to zero because the diameters stay bounded along each convergent sequence. Thus \(n^{-1/3}\operatorname{AvgHyp}(C_n)\) converges in distribution to a nonnegative random variable positive with strictly positive probability. In particular there exist constants \(a,b>0\) for which \(\liminf_n\mathbb P(\operatorname{AvgHyp}(C_n)>a n^{1/3})\ge b\). The inequalities in \cite[Theorem~3.7]{GY} are \(\operatorname{AvgHyp}\le2\operatorname{AvgSlim}+1/2\) and \(\operatorname{AvgHyp}\le2\operatorname{AvgMinsize}\) for graphs, so on these events both triangle means exceed a positive constant times \(n^{1/3}\), for the source's uniform path sampling. On the tree event both means vanish. Accordingly the critical window has a genuine random alternative between tree behavior and macroscopically non-tree-like behavior, not a deterministic high-probability extension of either side of the question. This deduction uses established critical metric-measure limit theory; it does not assert a new full limit for the two triangle statistics themselves.
+
+
+ The present probability proof is written, using the cited contiguous model, first-passage theorem and diameter theorem; it is not asserted to have an additional independent end-to-end real-probability Lean replay.
+
+
+\section{Prior overlap and exact verification scope}
+Gilbert and Yim \cite[Theorem 5.12]{GY} prove logarithmic lower bounds for average slimness and minsize of \(G(n,\lambda/n)\) for \(\lambda\ge4.67\), and their Section 6.1 explicitly asks about smaller fixed \(\lambda>1\). Their proof already uses the bipartite colour-counting mechanism, the bound on pair geodesics through a vertex, and the slimness-to-common-neighbourhood reduction. Their restriction on \(\lambda\) comes from bounding the longest possible chosen geodesic using the diameter. The truncation argument above simply separates the negligible long-pair fraction from the colour count, using known typical pair distances rather than the diameter in the main lower estimate. The main new scope of this note is the explicit finite truncated inequality and its formalization; the asymptotic consequence is a deduction from prior graph-probability inputs, not a claim of discovery of new giant-component, typical-distance or diameter estimates. First-solution priority for the specified corollary remains unconfirmed. The barely supercritical result above answers the moving-parameter question throughout the emerging giant regime; the stated critical-window argument rules out a deterministic high-probability dichotomy, not a full limiting distribution of triangle statistics. No claim of exact equality for minsize or arbitrarily triangle-dependent path choices is made.
+
+The fresh Std-only Lean 4.33.0 source \path{GilbertColour.lean} includes literal finite natural-number counting functions, exact colour partition, rectangular incidence bound and Cauchy inequality via nonnegative cross terms. Its \path{Geo} structure records a finite distance matrix, symmetry, zero diagonal, triangle inequality, paths as arrays indexed by the distance plus one, both endpoints, the exact additive geodesic identity, and the adjacent-step inequality. This interface is satisfied by shortest paths of a finite connected unweighted graph. The definitions \path{minsize} and \path{slimsize} are attained least natural thresholds for the actual three-path conditions, not abstract input scores.
+
+The declaration \path{GilbertColour.colour_count_squared} proves (2) using exact finite sums. \path{good_slice_squared} and \path{minsize_sphere_global}, \path{slimsize_sphere_global} prove the truncated pair and triple inequalities from the actual path-witness and sphere counts. \path{pair_sphere_bound} and \path{ball_sphere_bound} prove the required count identities and comparisons by summing over actual distances. The endpoints \path{actual_minsize_squared}, \path{actual_slimsize_squared} check (1) for the actual least-threshold definitions. Finally \path{minsize_mean_lower}, \path{slimsize_mean_lower}, and \path{slimsize_mean_upper} establish the unnormalized integer forms of (3) and (4), with the explicit integer square-root upper budget \(R\). Their graph-distance/path assumptions are stated in the source. Strict Lean 4.33 compilation and independent kernel checking passed; the listed endpoint axiom reports contain only Lean's standard axioms. The actual graph-to-distance/path realization and named real arithmetic and probability asymptotics in Theorem \ref{ER} are not discharged in this module.
+
+A distinct earlier fresh finite certificate \path{GilbertThinning.lean} checks independent Bernoulli bit experiments, exact thinning marginals, and a retained-witness comparison under its explicit stability conditions. It does not derive the random-graph breadth-first witness construction or the full real asymptotics. The larger original owner-supplied Lean 4.24.0 development records \path{ERComplete.sparse}, \path{ERPaths.average} and related endpoints for the full fixed-supercritical model, with its historical receipts preserved; the pinned project has not been independently fully replayed during this finalization. Theorem \ref{ER} above is intentionally presented through the cited prior probability inputs, not by asserting independent verification of that original full development.
+
+
+
+
+
+Historical priority and external mathematical review remain unconfirmed.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{GY} A.~C.~Gilbert and J.-H.~Yim, \emph{Hyperbolicity, slimness, and minsize, on average}, arXiv:2412.05746v1 (2024), Sections 5.1--5.2 and 6.1.
+\bibitem{Durrett} R.~Durrett, \emph{Dynamics on Graphs}, author manuscript, April 16, 2024, Theorems 1.2.5 and 1.2.8; \url{https://sites.math.duke.edu/~rtd/DoG/allbook.pdf}.
+\bibitem{RW} O.~Riordan and N.~Wormald, \emph{The diameter of sparse random graphs}, Combinatorics, Probability and Computing 19 (2010), 835--926; arXiv:0808.4067.
+\bibitem{DKLP} J. Ding, J. H. Kim, E. Lubetzky and Y. Peres, \emph{Anatomy of a young giant component in the random graph}, Random Structures \& Algorithms; \href{https://arxiv.org/abs/0906.1839}{arXiv:0906.1839}, Theorems 2--3.
+\bibitem{BHH} S. Bhamidi, R. van der Hofstad and G. Hooghiemstra, \emph{Universality for first passage percolation on sparse random graphs}, Annals of Probability; \href{https://arxiv.org/abs/1210.6839}{arXiv:1210.6839}, Condition 1.1 and Theorem 1.2.
+\bibitem{Aldous} D. Aldous, \emph{Brownian excursions, critical random graphs and the multiplicative coalescent}, Annals of Probability 25 (1997), 812--854; \href{https://doi.org/10.1214/aop/1024404421}{doi:10.1214/aop/1024404421}, Corollary 2.
+\bibitem{ABGM} L. Addario-Berry, N. Broutin, C. Goldschmidt and G. Miermont, \emph{The scaling limit of the minimum spanning tree of the complete graph}, \href{https://arxiv.org/abs/1301.1664}{arXiv:1301.1664}, Lemma 4.3.
+\end{thebibliography}
+\end{document}
+

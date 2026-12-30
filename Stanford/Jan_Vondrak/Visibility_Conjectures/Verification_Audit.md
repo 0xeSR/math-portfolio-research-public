@@ -1,0 +1,7 @@
+# Portfolio intake audit — 29 December 2026
+
+Original owner archive SHA-256 30c5b11c56f5da987385b7c74462cbcb04fa6ee18a0df33d690a1737379e7175. All source hashes passed, and both endpoint modules match the independent replay review. The attached Lean 4.19 pinned Mathlib trust-zero log reports both modules rebuilt successfully; standard axioms only. No fresh Lean replay at intake (pinned toolchain unavailable). The included finite rank diagnostic was inspected and rerun, confirming Properties 1–3, exact additive inequalities and all mixed sign patterns.
+
+Source question exact wording checked in the Stanford-hosted primary paper, p. 340. The actual Lean theorems prove existence of the six-element ranking satisfying Properties 1–3 and no real-coordinate triangle-translate realization; the stronger arbitrary planar affine-projection theorem is also proved. The translations are actual real points, actual real normal coordinates, offsets and positive scales. No visibility-only lemma is required because the rank system is already unrealizable by any planar affine projections. Thus the two posed conjectures are both refuted by the fully formalized principal obstruction. Prior context credited in manuscript; no priority guarantee or peer review claimed. The paper remains one manuscript for two separately posed conjectures.
+
+The PDF is newly typeset with author metadata, an abstract, accessible references and generic AI disclosure. Mathematical claims and Lean source bytes untouched.

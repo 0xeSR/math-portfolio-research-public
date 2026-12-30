@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\title{The sharp fastest-basis cutoff for the square-and-add walk}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Diaconis, He and Isaacs asked how the choice of basis affects convergence of the square-and-add walk on a binary finite field. We show that the fastest possible mixing time on $\F_{2^d}$ is asymptotic to $2d/\log_2 d$, and that a uniformly random ordered basis realizes this rate in probability. The lower bound uses typical support; the upper bound uses collision counting for words in Frobenius images of random basis vectors and conditioning on linear independence. Together with the known worst-basis scale $\tfrac12d\log d$, this gives the sharp asymptotic extreme speedup. The new assertions have accompanying Lean formalizations.
+\end{abstract}
+\section{The question and result}
+Let $F=\F_{2^d}$, $d\geq1$, and let $b=(b_1,\ldots,b_d)$ be an ordered $\F_2$-basis. Consider precisely the walk in \cite{DHI}, equation (1.1):
+\[
+ X_{s+1}=X_s^2+\xi_{s+1},\qquad
+ \PP(\xi_s=0)=\tfrac12,\quad \PP(\xi_s=b_i)=\tfrac1{2d}.
+\]
+The increments are independent, and the initial state is arbitrary. Write $D_b(t)$ for total variation from uniform at time $t$. Squaring is an additive bijection in $F$; the transition preserves the uniform measure. For different initial states, the laws differ only by a translation. In the preprint \cite{DHI}, p.~3, after the example of two bases of $\F_8$, the authors leave open the extent of the effect of choosing a basis on convergence rate.
+\begin{theorem}[Sharp fastest-basis scale]
+Set $T_d=2d/\log_2 d$ for $d\geq2$. For each fixed $0<\eta<1$,
+\[
+ \inf_b D_b(\lfloor(1-\eta)T_d\rfloor)\longrightarrow1.
+\]
+For every fixed $\eta>0$, when $B_d$ is uniform among ordered bases,
+\[
+ \E D_{B_d}(\lfloor(1+\eta)T_d\rfloor)^2\longrightarrow0.
+\]
+The upper assertion holds in probability and the minimum over bases tends to zero. For every fixed total variation threshold $\varepsilon\in(0,1)$,
+\[
+ \min_b t_{\mathrm{mix}}(b,\varepsilon)\sim T_d.
+\]
+There exists a deterministic sequence of bases with cutoff at $T_d$.
+\end{theorem}
+The first limit is uniform even over arbitrary ordered $d$-tuples of field elements, with increment labels interpreted as above. This concerns the characteristic-two walk, not the odd-prime problem in Section 4 of \cite{DHI}. It determines the asymptotic extreme rates, not every individual basis's rate.
+
+\section{Words and the universal lower bound}
+Let $Q=2^d$. A label word $w=(w_0,\ldots,w_{t-1})$ has independent labels, each equal to 0 with probability $1/2$, or $i\in[d]$ with probability $1/(2d)$. In reverse chronological order, the exact noise contribution is
+\[
+ E_b(w)=\sum_{j:w_j\ne0} b_{w_j}^{2^j}.
+\]
+Characteristic two gives additivity of iterated squaring. Starting at $x$ translates the contribution by $x^{2^t}$. A word with $m$ active labels has probability $2^{-t}d^{-m}$, where $m\sim\operatorname{Bin}(t,1/2)$.
+
+For $t=\lfloor(1-\eta)T_d\rfloor$, fix $\delta\in(0,1)$ with $(1+\delta)(1-\eta)<1$. With probability $1-o(1)$ the word has at most $u=\lceil(1+\delta)t/2\rceil$ active labels, by Chebyshev's inequality. The number of such words is at most $2^t d^u$. Their output set $A_b$ consequently satisfies
+\[
+ D_b(t)\geq \PP(E_b(w)\in A_b)-\frac{|A_b|}{Q}
+ \geq1-o(1)-\frac{2^t d^u}{2^d}.
+\]
+Since $t=o(d)$ and $u\log_2 d\leq((1+\delta)(1-\eta)+o(1))d$, the last ratio tends to zero, independently of $b$.
+\section{Collision bounds}
+For the upper bound, first take the $b_i$ independently uniform in $F$, without imposing linear independence. Fix distinct words $w,v$. Their output difference is
+\[
+ E_b(w)+E_b(v)=\sum_{i=1}^d L_i(b_i),\qquad
+ L_i(z)=\sum_{j=0}^{t-1}a_{ij}z^{2^j},
+\]
+where $a_{ij}$ is the exclusive-or of the indicators $w_j=i$ and $v_j=i$. Some $L_i$ is nonzero, since $w\ne v$ and the powers $2^j$ are distinct. Conditioning on all $b_k$ for $k\ne i$, output equality is a nonzero polynomial equation of degree at most $2^{t-1}$. Thus
+\begin{equation}\label{eq:general}
+ \PP_b(E_b(w)=E_b(v))\leq 2^{t-1}/Q.
+\end{equation}
+If an active label occurs exactly once over the combined words, its polynomial is a single monomial and an automorphism of $F$, so the same conditional probability is exactly $1/Q$. More generally this holds whenever some $L_i$ is a single Frobenius monomial.
+
+For $k$ independent uniform draws from $[d]$, absence of a singleton implies at most $r=\lfloor k/2\rfloor$ distinct labels. If $r\leq d$, union over containing $r$-element sets gives, for $k\geq2$,
+\begin{equation}\label{eq:rare}
+ p_{d,k}\leq \binom{d}{r}(r/d)^k
+ \leq3^r(r/d)^{k-r}\leq(3r/d)^{k-r}.
+\end{equation}
+We used $\binom{d}{r}\leq(ed/r)^r\leq(3d/r)^r$ and $r\leq k-r$. In particular, if $t\geq4$, $t/2\leq k\leq2t$ and $d\geq768t$, we have $3r/d\leq1/256$ and $8(k-r)\geq2t$, whence
+\begin{equation}\label{eq:scaled}
+ 2^t p_{d,k}\leq2^{-t}.
+\end{equation}
+\section{The supercritical bound}
+Let $t=\lfloor(1+\eta)T_d\rfloor$. Choose $0<\delta<1/4$ satisfying $(1-\delta)(1+\eta)>1$. Let $G$ be the masks whose active count satisfies $|2m-t|<\delta t$. Its complement has probability $\rho\leq1/(\delta^2t)$ because $2m-t$ has mean zero and variance $t$. Condition on the mask belonging to $G$; denote the resulting word law by $\nu$. It is generated by a uniform mask in $G$, then independent uniform active labels. Eventually $G\ne\varnothing$ and each word in its support has at least $\ell=\lfloor(1-\delta)t/2\rfloor$ active labels. Hence
+\[
+ \max_w\nu(w)\leq d^{-\ell},\qquad
+ \PP_{w,v\sim\nu}(w=v)\leq d^{-\ell}.
+\]
+Here the two words are independent. For fixed good masks their total number $k$ of active positions satisfies $t/2\leq k\leq2t$; also $d\geq768t$ eventually. If $w\ne v$ and no $L_i$ in the difference is a single Frobenius monomial, there can be no singleton over the combined active positions. By \eqref{eq:scaled}, averaged over the masks, such exceptional pairs have probability at most $2^{-2t}$.
+
+Write $\mu_b$ for the output law under $\nu$. The chi-squared distance is exactly the collision expression
+\[
+ \chi^2(\mu_b,U)=Q\sum_{y\in F}\mu_b(y)^2-1
+ =Q\PP_{w,v\sim\nu}(E_b(w)=E_b(v))-1.
+\]
+Separating diagonal, ordinary off-diagonal and exceptional pairs, and using \eqref{eq:general}, gives
+\begin{equation}\label{eq:chi}
+ \E_b\chi^2(\mu_b,U)\leq Qd^{-\ell}+2^{-t}.
+\end{equation}
+Both terms tend to zero, since $\ell\log_2 d/d\to(1-\delta)(1+\eta)>1$.
+
+The probability that the independent tuple is an ordered basis is
+\[
+ \prod_{j=1}^d(1-2^{-j})\geq\tfrac14.
+\]
+Separate the factor $1/2$ and use
+$\prod_{j=2}^d(1-2^{-j})\geq1-\sum_{j=2}^d2^{-j}\geq1/2$.
+Conditional on this event the tuple is uniform among ordered bases. Since $\chi^2\geq0$, its conditional expectation is at most four times \eqref{eq:chi}. By Cauchy--Schwarz, $\|\mu_b-U\|_{\TV}^2\leq\chi^2(\mu_b,U)/4$. Removing the good-mask conditioning changes the output law by at most $\rho$ in total variation. Thus
+\[
+ \E D_{B_d}(t)^2\leq
+ 2(Qd^{-\ell}+2^{-t})+2\rho^2\longrightarrow0.
+\]
+Markov's inequality proves convergence in probability. Minimizing over the finite nonempty basis set gives deterministic bases at each stated supercritical time.
+\section{Extremal mixing times and comparison}
+As the transition preserves $U$, total variation is nonincreasing in $t$ by contraction under a stochastic kernel. The upper and lower limits trap $\min_b t_{\mathrm{mix}}(b,\varepsilon)/T_d$ between $1-\eta$ and $1+\eta$ asymptotically; the same applies to a uniformly random basis in probability. For a single deterministic cutoff family, choose increasing dimension thresholds $d_k$ tending to infinity so that beyond $d_k$ the minimum at time $\lfloor(1+1/k)T_d\rfloor$ is at most $1/k$. For $d_k\leq d<d_{k+1}$ take a minimizing basis at that time. Monotonicity and the universal lower bound then yield cutoff at $T_d$.
+
+For completeness, Proposition 2.6 of \cite{DHI} compares the squared $L^2$ distance with any invertible linear map interspersed between lazy hypercube steps to that of the ordinary lazy hypercube walk. Squaring in basis coordinates is such an invertible map. Equivalently, character coefficients are products of permuted factors $1-|a|/d$, and H\"older's inequality bounds the sum of squares of the products by
+\[
+ \sum_{k=1}^d \binom{d}{k}(1-k/d)^{2t}
+ \leq(1+e^{-2t/d})^d-1.
+\]
+This tends to zero at $t\geq(1+\eta)d\log d/2$, uniformly over bases. A normal basis is permuted by squaring, so the output law from zero equals the ordinary lazy hypercube law in those coordinates, with cutoff $d\log d/2$ as recalled in \cite{DHI}, p.~4. One can see the matching lower bound by summing the $d$ coordinate signs: their sum has expectation $d(1-1/d)^t$ and variance at most $d$ because distinct-coordinate covariances are nonpositive. Under uniform, the sum has expectation zero and variance $d$. At $(1-\eta)d\log d/2$ its expectation is much larger than $\sqrt d$, so Chebyshev separates the laws. Thus the maximum over bases has asymptotic scale $d\log d/2$, and the sharp ratio of worst to best mixing times is
+\[
+ \frac{\tfrac12d\log d}{2d/\log_2 d}
+ =\frac{(\log d)^2}{4\log2}.
+\]
+The worst-scale comparison is prior work; the new part is the optimal fastest scale and typical attainment by random bases.
+
+\section{Machine verification}
+The accompanying Lean development uses actual finite fields and exact probability masses on words, actual square-and-add iteration, and finite sums defining total variation. Principal endpoints in \texttt{Cutoff.lean} are \texttt{fastest\_upper} (mean squared TV over ordered bases tends to zero at $\lfloor cd/\log d\rfloor$ for $c>2\log2$) and \texttt{fastest\_lower} (TV tends to one for arbitrary tuples and starting states for $0<c<2\log2$). \texttt{BasisTail.lean} formalizes the exact random-basis probability tail and deterministic minimizing basis. The finite collision and basis-conditioning estimates, mask variance, support bound, and limiting steps are verified in supporting modules. The known worst-scale comparison is cited; the new formal development verifies the new fastest-basis result.
+\begin{thebibliography}{9}
+\bibitem{DHI} P. Diaconis, J. He and I. M. Isaacs, \emph{The Square-and-Add Markov Chain}, Math. Intelligencer (2021), DOI \href{https://doi.org/10.1007/s00283-021-10058-w}{10.1007/s00283-021-10058-w}; preprint \href{https://arxiv.org/abs/2008.11253}{arXiv:2008.11253}, 2020.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

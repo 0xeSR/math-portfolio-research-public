@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A positive formula for the dimer probability Jacobian},
+pdfsubject={Kenyon research questions, no. 8}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A positive formula for the\\dimer probability Jacobian}\\[0.4em]
+\large Kenyon research questions, no. 8}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+In dual cycle coordinates the Jacobian is a quotient of Laurent polynomials with nonnegative coefficients. The numerator comes from the squared affine volumes of collections of matchings.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Subtraction-free Jacobian determinant~\cite{QuestionSource}.
+
+The order of output coordinates matters. Pair the face variables with their dual height coordinates, as in the positive determinant of the ladder example. A change of reference matching translates the height vectors and does not change the affine volumes. The proof also explains why stability in independent matching variables need not survive substitution of edge or face weights.
+
+\section{The Jacobian determinant}
+In \cite[Problem 3]{Kslides} Kenyon asks whether $\det\nabla\Psi$ is subtraction free and whether it is stable. Let $X_1,\dots,X_d$ be the weights modulo gauge attached to a $\Z$-basis of the cycle space, for example the face weights of a planar graph. Up to a common monomial factor the weight of a dimer cover $m$ is $w(m)=X^{h(m)}$ with $h(m)\in\Z^d$. Let $Z=\sum_mw(m)$, and measure probabilities in the dual coordinates, so that $\Psi$ is the mean of $h$. Another choice of bases changes the determinant below only by a sign, a monomial factor and a monomial change of variables.
+
+\begin{theorem}\label{jac}
+For every nondegenerate bipartite graph,
+\[\det\nabla\Psi=\frac{1}{Z^{d+1}X_1\cdots X_d}\sum_{S}D(S)^2\prod_{m\in S}w(m),\]
+where $S$ runs over the sets of $d+1$ dimer covers and $D(S)$ is the determinant of the $d$ vectors $h(m)-h(m_0)$, $m\in S\setminus\{m_0\}$, for any $m_0\in S$. In particular $\det\nabla\Psi$ is subtraction free.
+\end{theorem}
+\begin{proof}
+For the probability measure $w/Z$ we have $X_j\,\partial\Psi_i/\partial X_j=\Cov(h_i,h_j)$. Hence
+\[\det\nabla\Psi=\frac{\det\Cov(h)}{X_1\cdots X_d},\qquad
+\det\Cov(h)=\det\Bigl(\,\sum_m\frac{w(m)}Z\,\tilde h(m)\,\tilde h(m)^{T}\Bigr),\quad \tilde h(m)=\binom1{h(m)},\]
+where the second equation is a Schur complement and its right side has size $d+1$. The Cauchy--Binet formula expands it as $Z^{-d-1}\sum_SD(S)^2\prod_{m\in S}w(m)$.
+\end{proof}
+For the $2\times3$ grid there is one set $S$, and we recover the example $X_2/(1+X_2+X_1X_2)^3$ of \cite{Kslides}.
+
+\section{Stability before substituting the face weights}
+In the project determinant formula, first give each matching $m$ its own variable $y_m$. Put $v_m=(1,h(m))^\mathsf{T}$ and assume these real columns span the ambient $(d+1)$-dimensional space. The multiaffine polynomial
+\[
+F(y)=\sum_{|S|=d+1}\det(v_m:m\in S)^2\prod_{m\in S}y_m
+\]
+
+is real stable. Moreover at every positive assignment the random subset obtained by normalizing these terms has pairwise nonpositive correlations.
+
+\textbf{Proof.} Cauchy--Binet gives $F=\det M$ with $M=\sum_m y_m v_m v_m^\mathsf{T}$. If all $y_m$ lie in the upper half-plane and $Ma=0$ with $a\ne0$, the imaginary part of $a^* M a$ is $\sum_m \Im(y_m)|v_m^\mathsf{T}a|^2>0$ by spanning. This is impossible. For positive $y$ the matrix is positive definite. The inclusion probability of $m$ equals $y_m\partial_m\log F=y_m v_m^\mathsf{T}M^{-1}v_m$. Differentiating with respect to $\log y_j$, for distinct $j,m$, gives covariance
+\[
+-y_j y_m \big(v_m^\mathsf{T}M^{-1}v_j\big)^2\le0 .
+\]
+
+Here the observations are inclusion events in the auxiliary subset of matchings. They are different from the edge indicators of a single dimer cover. The monomial specialization from independent $y$ to face weights need not preserve stability, as illustrated by \#9.
+
+
+\section{The ordered formula and its formal proof}
+
+The statement checked in Lean has no dependence on a graph data
+structure. It applies to any finite nonempty collection $E$
+of integer vectors indexed by a finite coordinate set $I$.
+Take $H_{ie}=h_i(e)$ and $w_e(X)=\prod_i X_i^{H_{ie}}$.
+For positive $X$, let $\widetilde H$ have the additional row
+of ones and write $V$ for its row index set. Put $d=|I|$.
+The formal determinant formula is
+\[
+ \det\nabla\Psi =
+ \frac{\displaystyle\sum_{f:V\to E}
+      \det(\widetilde H_{\cdot,f})^2\prod_{v\in V}w_{f(v)}}
+      {\displaystyle (d+1)!\, Z^{d+1}\prod_i X_i}.
+\]
+Every coefficient in this expression is a square of an
+integer divided by a positive factorial. Terms with repeated
+columns are zero. Each subset in the first formula occurs
+$(d+1)!$ times here, with the same squared determinant, and
+subtracting one chosen column from the others recovers the
+affine volume determinant.
+
+For clarity the Jacobian is formed from derivatives, varying
+one coordinate at a time. Pull out that coordinate's integer
+power in each monomial. Differentiating the quotient gives
+the corresponding column of the covariance matrix divided
+by the coordinate. On the augmented moment matrix with leading
+entry one, subtract the column of means times the first row
+from the lower block. This determinant-preserving operation
+leaves the covariance matrix in the lower right. For the last
+step expand the product determinant by multilinearity and
+sum over ordered column selections. Antisymmetrizing the
+second determinant gives one identical copy per permutation
+after reindexing, proving the ordered formula. This argument
+covers negative exponents and repeated height vectors.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{DimerJacobian.formula} proves the ordered squared-minor identity for the actual partial derivatives. \texttt{DimerMoments.lifted} and \texttt{OrderedMinors.squares} check the augmented moment determinant and its expansion. The dimer specialization uses the height vectors of the matching set. \texttt{CoverStability.gram} supplies the imaginary-part calculation.\par}
+
+The accompanying \texttt{Kenyon008.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Kslides} R.~Kenyon, \emph{Open problems in dimers and bundles}, slides, OPAC 2022, \url{https://www.samuelfhopkins.com/OPAC/files/slides/kenyon.pdf}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://www.samuelfhopkins.com/OPAC/files/slides/kenyon.pdf\#page=10}{Open problems in dimers and bundles, OPAC Problem 3, first question about det $\nabla$$\Psi$}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

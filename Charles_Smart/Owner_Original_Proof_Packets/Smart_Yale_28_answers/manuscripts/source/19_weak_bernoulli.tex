@@ -1,0 +1,256 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in,top=0.82in,bottom=0.82in]{geometry}
+\usepackage[cmex10]{amsmath}\usepackage{amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\emergencystretch=3em
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\begin{document}
+{\small PRIVATE RESEARCH NOTES\hfill 26 DECEMBER 2026}\par
+\hrule
+\vspace{1em}
+{\LARGE\bfseries Weak Bernoulli disorder in every dimension at least three}\par
+AI-assisted draft. Unrefereed and not formally verified. Private review only.\par
+\tableofcontents
+
+\section{From the cubic lattice to every fixed dimension}\label{statement}
+
+Proposed answer to \href{https://arxiv.org/pdf/1809.09041#page=2}{Ding and Smart, Problem 1.3}. For each integer $D\ge3$ and $\epsilon>0$, the operator $-\Delta+\delta_{\rm DS}V$ with independent fair $0,1$ sites on $\mathbb Z^D$ almost surely has no eigenvalues in $[\epsilon,4D-\epsilon]$ at each fixed sufficiently small $\delta_{\rm DS}>0$. In fact the proposed proof gives absolute continuity on a neighborhood of that interval when it is nonempty. The threshold may depend on $D,\epsilon$ and the event may depend on the fixed disorder.
+
+\textbf{Dependence on recent work.} This is a proof by extension of Silas Hokanson, \href{https://hexagonmath.org/2612.05938v1}{Purely absolutely continuous spectrum for weak Bernoulli disorder in three dimensions}, Hexagon 2612.05938v1, 22 December 2026, hereafter H. The paper credits GPT 6.3 Astra, Gemini Neon and Claude and is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The archive flags it as primarily AI generated. We rely on the arguments in H, including its long finite-volume induction. The \href{https://hexagonmath.org/src/2612.05938v1/files}{source} and \href{https://hexagonmath.org/pdf/2612.05938v1}{PDF} are the references for the notation, procedures and estimates carried over below. This note supplies the changes to the proof for higher dimension. H's theorem as stated is only for $D=3$. Its \href{https://github.com/shok-ing/anderson-3d-lean/tree/v1}{reported Lean development} has not been replayed here and does not verify the extension. Both the use of H and the transfer merit independent review.
+
+\subsection*{Normalization}
+
+In sign notation let
+\[ H_\sigma=-\operatorname{Adj}+\sigma X,\qquad X_x=2V_x-1,\quad \sigma=\delta_{\rm DS}/2. \]
+We prove the analogue of Theorem 1.1 of H for any compact interval $J\subset(-2D,2D)$. Work on an open interval $I$ containing $J$ with closure inside that band. For Ding and Smart take $J=[-2D+\epsilon/2,2D-\epsilon/2]$ when $0<\epsilon\le2D$. Their operator is $(2D+\sigma)I_{\rm op}+H_\sigma$ and their test interval, after subtraction, is inside $J$ if $\sigma<\epsilon/2$. This addresses the fixed-disorder quantifier.
+
+\subsection*{The finite statement to transfer}
+
+On the torus of side $L=L_m$ use the same binary observation experiment as H, \S{}\S{}2--11. We will obtain the following statements of H, Propositions 1.2 and 11.1, with forward steps in
+\[ \mathcal V_D=\{e_1,2e_1\}\cup\{e_1\pm e_j:2\le j\le D\}. \]
+At clocks $t_m\downarrow0$ with dyadic $L_m\ge t_m^{-20}$, one coupling of the true signs and auxiliary randomness works across $I$. Except on an event of probability $o_m(1)$, at every energy outside a deterministic finite set there are a subset $A$ of sites and a diagonal perturbation $V'$ supported there with
+\[ \|V'\|\le C t_m,\qquad \Im V'|_A\ge c t_m I_A,\qquad
+ U=(H_{\sigma,L}-E-V')^{-1}\ \text{existing},\quad
+ \sup_{i\in A}\Im U_{ii}\le C. \tag{1} \]
+There is a single exceptional event $Y_{m,n}(x)$ per site and length, independent of energy and including the discard event, such that
+\[ \lim_{n\to\infty}\limsup_{m\to\infty}\max_x
+      \mathbb P(Y_{m,n}(x))=0 . \tag{2} \]
+Outside this event every $n$-step forward path starting at $x$ hits $A$, endpoints included. All such tests use the same $A,V'$ at each energy. This uniformity prevents an exceptional set of energies from concealing sample-dependent point masses. The readout is given in the last chapter.
+
+\subsection*{Parameters of the transfer}
+
+Use $D$ for dimension. In the notation of H the original small exponent called $d$ becomes $d_c$ to avoid confusion. The conductance form also called $D$ in H will be denoted by $\mathcal D$ here. Keep the definitions of the schedules, induction estimates, cut operations and the numerical tests of H. Change the small powers as follows:
+\[ \begin{gathered}
+ \delta=.01,\quad \beta=10^{-5},\quad a=10^{-4},\quad
+ \eta=10^{-7}/D,\quad \chi=10^{-3}/D,\\
+ \nu=10^{-16},\quad u=10^{-20}/D^2,\quad e=.0035,\quad e_h=.0036,\\
+ s=10^{-28}/D^2,\qquad a_*=s/100,\qquad k=a_*/1000,\qquad
+ \theta=\chi\beta=10^{-8}/D .
+ \end{gathered} \tag{3} \]
+In the clearing estimates replace the four small exponents $10^{-j}$ for $9\le j\le12$ by $\zeta_j=10^{-j}/D$. The ordinary grid uses all $D$ tile residues and a sufficiently large fixed dyadic modulus, giving a finite number $N_c=N_c(D)$ of colors. Choose
+\[ 0<d_c<\min(s,\eta/(100N_c)),\qquad
+ K_0=12,\qquad\alpha_0=\nu/(10D K_0). \]
+Take
+\[ A_{\rm tail}>100D K_0/\alpha_0,\qquad
+ P>(4A_{\rm tail}+10D K_0)/\alpha_0,\qquad
+ (1-2a-D\chi)(B+1)>P+1 \]
+with integer $B\ge100$. Choose $w$ sufficiently small as in H, \S{}7, then the upper bound on the disorder. All constants can depend on the fixed dimension. The powers used solely for polynomial numerical accuracy, finite cell subdivisions and inverse tests are enlarged in Chapter 4.
+
+With $q=1-w$, use $\lambda=\sigma/\sqrt{1-q^m}$, $t_j=\lambda^2 q^j$, $z_j=\log(1/t_j)$, and the least dyadic side at least $t_m^{-20}$. The initial report is zero. The first sign is fair. Given the current sign, keep or reverse it to give the next report of modulus $\sqrt{\lambda^2-t_{j+1}}$ conditional mean equal to the current report of modulus $\sqrt{\lambda^2-t_j}$. This gives precisely the independent sign-change coins in H, with variance $wt_j$ for each one-step difference and terminal values $\pm\sigma$. Large sign reversals and the safeguard that installs their neighborhoods are essential here. One cannot use bounded standardized suffixes for a two-point law.
+
+\textbf{Guide to dependence.} We retain H's proofs for the dimension-free matrix identities and stopping-time estimates. The next chapters verify the changes at every use of the dispersion, the lattice inverse form, spatial decay, numbers of sites and test coordinates, the auxiliary exponents, and the simultaneous energy estimates. Source file names and line numbers refer to version 1. The finite arithmetic checks accompanying the note verify margins only.
+
+\clearpage
+
+\section{The initial estimates and the real forms}\label{fourier}
+
+\subsection*{The whole open free band}
+
+Here is the extension of H, Proposition 4.1. Put $t=t_0$, $d(k)=-2\sum_{\ell=1}^D\cos k_\ell$, $R(k)=(d(k)-z)^{-1}$, $z=E+tr$, and $\mathcal A=1-tr^2$. Angle brackets denote the normalized torus Fourier mean. In this chapter the scalar $r$ will be in a fixed compact rectangle of the upper half-plane and $v=\Im z\asymp t$.
+
+For the one-dimensional oscillatory integral
+\[ b_n(\tau)=\int_{-\pi}^{\pi}e^{ink+2i\tau\cos k}\frac{dk}{2\pi} \]
+we use exactly the three one-dimensional bounds of H, \S{}4. They are $|b_0|\lesssim(1+\tau)^{-1/2}$, $\sup_n|b_n|\lesssim(1+\tau)^{-1/3}$ and $\int_U^{2U}|b_n|^2\lesssim\log(2U)$ for $U\ge1$. The first two follow by splitting into intervals of nonvanishing second or third phase derivative and the last by splitting the pushforward under $2\cos$ within $1/U$ of its two endpoints and applying Plancherel to the remaining density.
+
+The continuous mean $g(z)=i\int_0^\infty e^{i\tau z} b_0(\tau)^D\,d\tau$ is bounded and continuous to the real axis and $t|g'(z)|=O(\sqrt t)$, since three factors suffice. In a fixed neighborhood of $\bar I$ inside the open band take all cosines equal to $-\Re z/(2D)$, choosing each sine sign freely. Vary $D-1$ angles on sufficiently small fixed intervals. The remaining angle covers a subinterval of length at least $c v$ satisfying $|d(k)-\Re z|\le v$ with every sine bounded away from zero. This produces at least $cvL^D$ grid points. In particular the imaginary part of the mean is bounded below uniformly, without excluding interior critical energies. The grid errors for $R,tR^2$ cost $O_D(L^{-1}t^{-2})$ by the gradient bound. Thus the equation $r=\mathcal A\langle R\rangle$ has a solution in a fixed rectangle as in H, by contraction with derivative $O(\sqrt t)$ and the uniform positive imaginary part. It is $O(t^{-2})$-Lipschitz in energy. A mesh of spacing $t^{5004D}$ suffices for the stored values below.
+
+At initialization the gauged matrix is $W=\mathcal A G-rI_{\rm op}$ with $G$ having multiplier $R$. From the imaginary part of $r/\mathcal A$,
+\[ t|\mathcal A|^2\langle |R|^2\rangle=1+t|r|^2 . \]
+Therefore $F=t|W|^{\circ2}$ is stochastic and $K=t W^{\circ2}$ has norm at most one. Its multiplier satisfies
+\[ \Re\widehat K(\xi)\le t\langle(\Re R)^2\rangle+O(t)
+       \le\tfrac12+O(\sqrt t). \]
+Indeed the term from the product of the two imaginary parts has nonpositive sign, and the remaining error uses the bound on $t\langle R^2\rangle$. Hence the shifted norm $\|(I_{\rm op}+K)/2\|$ is strictly below $.9$. This shift keeps the argument valid at the centre of the band.
+
+For the spatial estimate use two of the factors in the dyadic $L^2$ estimate and \textbf{all} of the other $D-2$ factors pointwise. The integral of the absolute product on $[U,2U]$ is at most $C_D U^{-(D-2)/3}\log(2U)$. For $m=|x|_\infty\ge4$, $\tau\le m/4$, integrate by parts $D+1$ times in a maximizing coordinate. The phase derivative has magnitude at least $m/2$ and all its positive order derivatives are $O_D(m)$, so this portion of the time integral costs $O_D(m^{-D})$. Thus
+\[ |G^\infty_{0x}|\lesssim (1+m)^{-(D-2)/3}\log(2+m). \]
+The ordinary exponential conjugation estimate at height comparable to $t$ justifies periodization, with error $O_D(t^{-1}e^{-ctL})$ in the central representatives, as in H. This supplies the spatial weight $\beta$. Split the fourth sum of $\sqrt t W$ at distance $t^{-1/(2D)}$. The near part costs $O(t^{3/2})$ by the entry bound. The far part is bounded by the maximum squared entry times a bounded row sum of $F$, hence
+\[ O_D\big(t^{1+(D-2)/(3D)}\log^2(2/t)\big)=o(t^{1+\delta}) . \]
+Using the unmodified three-dimensional radius without changing the decay estimate would not give this uniformly in the choice of dimension.
+
+Finally $\widehat{\mathcal D}=p^2(1-\widehat F)$, $p=\Im r/|\mathcal A|$. The difference formula for $1-\widehat F$ in H is $t|\mathcal A|^2\langle |R(k)-R(k+\xi)|^2\rangle/2$. The two-time expression of H for the continuous autocorrelation contains a product of $D$ factors $b_0(|a-b e^{i\xi_j}|)$, $a,b\ge0$. Use three coordinates, one maximizing $|\xi_j|$, bounding any others by one. This gives the same integrable factor $(1+|a-b|)^{-5/4}$ and transverse gain $(1+(a+b)|\xi|)^{-1/4}$. Therefore $|\widehat F(\xi)|\lesssim t^{1/8}$ for $|\xi|\ge\sqrt t$, including the grid and diagonal errors. Below this cutoff use the patch with sine signs agreeing with $\xi$. On it $|d(k+\xi)-d(k)|\ge c|\xi|$, and the product of the two denominator magnitudes is at most $Ct(t+|\xi|)$. The difference formula and the upper bound by the resolvent identity give
+\[ 1-\widehat F(\xi)\asymp\min(1,|\xi|^2/t^2). \]
+As in H this implies both the broad and the sharper inverse comparisons, since for low nonzero frequencies $1+t^2/|\xi|^2\lesssim t/|\xi|^2$ and for high frequencies the inverse symbol is at most $p^{-2}(1+t^k)$.
+
+\subsection*{Lattice energy estimates}
+
+In H, \S{}5.1, the power pair $4/3,2/3$ still works. For $z$ on at most two coordinates per lattice site, sum the coordinates at each site and omit the constant Fourier mode. Low nonzero frequencies up to $r\le1$ cost $C_D r^{D-2}\|z\|_1^2\le C_D r\|z\|_1^2$ using the inverse nearest-neighbor symbol. At $r<1/L$ this part is empty. Higher frequencies cost $C_D r^{-2}\|z\|_2^2$. Use $r=(\|z\|_2/\|z\|_1)^{2/3}$ for a nonzero charge, \textbf{without} raising a small $r$ to $1/L$. This gives
+\[ \Lambda^+(z)\le C_D\|z\|_1^{4/3}\|z\|_2^{2/3}. \tag{4} \]
+Thus the point evaluation, dual pairing and localized weighted inequality in H are unchanged, with $D$-dependent constants. The proof using subtraction of the mean on a cube works with the $D$-dimensional cube and the same side-length squared Poincaré factor, by telescoping in each coordinate. The translation bound for the potential norm becomes
+\[ \sum_{\operatorname{dist}(x_i,x_j)\le R}|f_i-f_j|^2
+   \lesssim_D R^{D+2}\mathcal E_b(f),\qquad R\ge1. \tag{5} \]
+Each individual shift costs its squared distance and there are $O_D(R^D)$ shifts. At the small reversal radius $R=O_B(t^{-u})$ the factor is at most $C_{B,D}t^{-2Du}$. This is within the same two powers of the number of candidate ports used in H, \S{}7.4.
+
+The mean-subtraction terms in H, \S{}5.3, use $L^{-D}$ in place of $L^{-3}$. Hence $tH^{1/3}+L^{-D}\lesssim t^k H$ for $H=t^{1+\delta}$. The resulting cubic return estimate still has the gain $t^k$. The real Schur trace and shifted complex comparisons of \S{}\S{}5.2--5.4 use only these bounds, Ward's identity, the numerical tests and algebra on the ports. No dimension factor occurs in the matrix norm inequalities.
+
+\clearpage
+
+\section{Geometry and the trial estimates}\label{trials}
+
+We check H, \S{}\S{}2--3, 5--7, 9--10. The spatial weights remain $(1+\operatorname{dist})^\beta$ and the clocks are unchanged. The proof is for each fixed dimension, so a fixed polynomial in $1/t$ can have degree depending on $D$. A stretched exponential with any of the selected positive exponents still dominates that polynomial.
+
+\subsection*{Groups and the active inverse}
+
+A reversal neighborhood of radius $O_B(t^{-u})$ now has at most $N=C_{B,D}t^{-Du}$ sites or ports, with harmless rounding. This $N$ is local and differs from the cap on the number of clearing queries. In the metric lemma of H, \S{}3, the two families of group size and separation have bounds
+\[ (M_1,D_1)=(C_{B,D}t^{-Du},c_{B,D}t^{-\chi}),
+ \qquad (M_2,D_2)=(C_D t^{-1-e_h},t^{-8}/2). \]
+The proof by counting groups touched by a simple path is unchanged. At most a bounded number of tiles meet a ball of radius $t^{-\chi}$ and each contributes at most the stated fixed reversal cap including a possible crossing. Components of centres formed at a sufficiently small fixed fraction of that radius thus have bounded cardinality. The cumulative multiplicative loss in the distance estimate is bounded by a constant times
+\[ \sum_j(t_j^{\chi-Du}+t_j^{8-1-e_h}), \]
+and the fraction occupied by terminals by a constant times
+\[ \sum_j(t_j^{D\chi-Du}+t_j^{8D-1-e_h}). \]
+These are small with $t_0$. The additive loss is $O(t^{-Du}+t^{-1-e_h})=o(t^{-1.03})$. The same geometric summation with both types sorted by group-size bounds gives additive loss at most $n/4$ if only groups of nominal size at most $c_*n$ are retained, with $c_*$ sufficiently small. Thus both versions of H, Lemma 3.1 hold. The active cardinality lower bound is $L^D/2$.
+
+For Lemma 3.2, the equation one step ahead of a nonzero terminal forces a nonzero member among the $2D$ successors in $\mathcal V_D$. Every such terminal-to-terminal advance has zero cost in the collapsed metric. Its first coordinate advances by one or two, which contradicts the diameter bound before wraparound. This is also true in the prescribed cuts since crossing edges have active endpoints. It proves invertibility without a density assumption. The same calculation with a residual in the clearing cut gives a factor at most $C_D$ per successive level. There are $O(t^{-1.03})$ levels. Including the polynomial cut volume still gives the bound $\exp(t^{-1.06})$ in \S{}9.2. Replace $6$ by $2D$ in the hopping norm. In the conjugation and cut-comparison arguments only active-active edges change, so the operator norm perturbation is bounded by $2D(e^{ct}-1)$ with $c$ chosen small. The negligible sums now use shells of size $O_D((1+r)^{D-1})$. All polynomial losses on these tails are absorbed by the same exponential decay.
+
+\subsection*{The ordinary sweep}
+
+For orientation the simultaneous gauge in \S{}2 of H has $\mathcal A_i=1+2a_ir_i-t_i r_i^2$ and defect $U_i=\mathcal A_iG_{ii}-r_i$ at a coupled site. This $U_i$ is distinct from the inverse in (1). Under an ordinary change $\Delta$ at clock $t$, $2a_i\Delta+\Delta^2=wt$ and $r_i$ becomes $r_i/(1-\Delta r_i)$. The preconditioned rank-one coefficient of H, \S{}7.2, is $\Delta/(1+\Delta U_i)$. In particular the mean error has the factor $U_i$ even on late stages. It follows by subtracting $\Delta$ inside the expectation. A late reversal has conditional probability $O(t^{1-2a})$. An additional centre or a repeated reversal costs another such factor times $O(N)$ by successive conditioning. These facts retain the one-site and simultaneous coefficient estimates of \S{}7.2, with the new $N$.
+
+Here are the power checks for Proposition 7.1 of H. The changes to the analytic bounds, as opposed to dimensions of finite tests, occur in its column estimate, short translation costs, and monitoring of entries after installation.
+
+\par\textbullet\ In \S{}7.3 split the squared norm of the Gram matrix at distance $t^{-.3/D}$ in place of $t^{-.1}$. There are $O_D(t^{-.3})$ near choices. For the truncated column $f_i=|T_{ix}|^2$ the large-entry set $f_i>t^{1+\delta/2+\eta}$ has mass at most $Ct^{\delta/2-\eta}$. Thus the weighted Gram bound becomes
+\[ C_D(t^{.7}+t^{\delta-2\eta+.6\beta/D}). \]
+Taking a square root still gives $\|\operatorname{diag}(T_{:x})T\|^2\lesssim t^{\delta/2+\eta}$ since $.6\beta/D>4\eta$. This holds for both the physical and split matrices, including conjugation. The other two column bounds follow from Ward's identity and (4)--(5).
+\par\textbullet\ In \S{}7.4 the nearby-pair sum costs at most $C N^2$ by (5), so the bounds $B_x\lesssim N^2$ and $\sum_x B_x\lesssim N^4$ there hold. A fixed displacement with a fixed port type remains injective as a function of the root. Counting all displacements uses the new $N$. Even $N^{50}$ costs only $O_D(t^{-5\cdot10^{-19}/D})$. In particular the correction terms with powers $1-2a$, $1/2-4a$, $1-4a$, $\delta/4$ or $1/6$ retain their slack. The small power $\beta u$ from a surviving endpoint is \textbf{not} charged such a factor. The terms needing this gain have only centre indices, at most $B^4$ choices in the expansion of two rank factors. Every noncentre factor instead gains a half power of $t$ up to the polynomial powers of $N$, exactly as in H. The squared output estimate $O(t^{2\beta u})$ for the two-norm and $O(1/t)$ for the one-norm therefore give the same additional squared dual cost $O(t^{1/3})$ by (4). The signed mean, quadratic variation and single-increment bounds hold with $a_*,s$ in (3).
+\par\textbullet\ For \S{}\S{}7.5--7.7 keep the estimates for filled increments, which include columns that may be lost at the update. In the notation of H let $\epsilon_1=100s$, $r=\delta/2+\eta/4-l d_c$ at color $l$, and $M=4t^{r-d_c}$. Then $\epsilon_1<\beta u$, $d_c<\epsilon_1/10$, $r-d_c\ge\delta/2+\eta/8$, and $\delta/2+\eta-(r-d_c)>2\epsilon_1$. Thus $t^{\delta/2+\eta}M\lesssim t^{2\epsilon_1}M^2$, the needed weighted variance estimate. The cumulative weights cost at most $t^{-7\beta}$ and $t^{-14\beta}$ in means and second moments. The powers $\delta/4-7\beta$ and $\delta-14\beta$ exceed $\epsilon_1$. The fourth-sum linear drift gains $t^{\eta/16}$, and $k<\eta/16$. There are at most $O_D(t^{-6D})$ slots, so their reciprocal sum costs $C_D\log(2/t)$. Choose $w$ after fixing this constant so that the amplification exponent in the weighted row bound is below $d_c/4$. This is possible because the corresponding coefficient is uniform for small $w$.
+\par\textbullet\ For \S{}7.8 split the fourth moment on the passive rows at distance $t^{-1/(2D)}$. Its bound in the notation of H is now
+\[ t\sum_{x\ {\rm active\ in\ test}}|G_{ix}|^4
+      \lesssim t^{1/2}+t^{\beta/D} . \]
+The near count is $O_D(t^{-1/2})$, and on the far part apply the squared spatial weight to Ward's row bound. The improved active bound $Ct^\delta$ is unchanged. Thus the unweighted stopped variance costs $Ct^{\beta/D}\log(2/t)$. Truncating nearby reversals at distance $t^{-\chi}$ costs $O(t^{1-2a-D\chi})$ in total predictable drift. The retained jump is $O(t^\theta)$, while actual omitted jumps are bounded in number by the spatial count test. Since $\beta/D>\theta>0$, the passive exception is at most $\exp(-t^{-\theta/2})$ per pair at small $t$. The additional polynomial factors for all tests in \S{}7.9 are absorbed. In particular the full trial bound $\exp(-t^{-k/10})$ persists, with the original treatment of the prospective crossing.
+
+\subsection*{Clearing estimates}
+
+For \S{}9 of H use $N_h=\lfloor t^{-1-e_h}\rfloor$ as the query cap, $r_*=t^{-\nu}$ as the core cap and $\ell=t^{1+e}$. The numbers of distinct primary reversals, extras, and reversing extras have thresholds $t^{-.004},t^{-.005},t^{-\zeta_9}$ respectively. Indeed $N_h t^{1-2a}\le t^{-.0038}$ and $t^{-.004-Du}=o(t^{-.005})$. The probability of a reversal at any fresh extra slot is still $O(t^{1-2a})$. These give the same stopped count argument. Each primary and its queue are within the prescribed $t^{-4}$ distance by the dimension-independent projection estimate and the queue cap. As above the number of near choices in the truncation at $2t^{-\chi}$ is $O_D(t^{-D\chi})$. In \S{}\S{}9.10 and 9.12 the retained jump gain is $\theta$, and $\theta>\zeta_9>\zeta_{10}>\zeta_{11}>\zeta_{12}>0$. The total cost $O((t^{-\zeta_9}+1)t^\theta)$ of distant reversing extras is $o(t^{s/2})$. Each of the bounded number of near reversals gains $t^{\beta u}$ on a surviving row, and $\beta u>s/2$. The other powers $\delta-20\beta$, $.32\delta-10\beta$ and the unweighted Hilbert--Schmidt savings remain unchanged.
+
+The score and duration calculations of \S{}\S{}9.11--9.14 have the same rank and trace bounds. In particular $(\delta-3e-\nu)/4>-.014\delta$, $\delta>e+\nu$, and $e_h-e-\nu>\zeta_{11}$. The budget exponent $.64\delta-e_h>.26\delta$ is unchanged. The per-list tail $\exp(-t^{-\zeta_{11}})$ absorbs the $\exp(C_D(1+\log(1/t))^2)$ lists justified below and gives $\exp(-t^{-\zeta_{12}})$ for the numerical exception on a whole interval. Spatial count alarms are still handled separately.
+
+\clearpage
+
+\section{Finite intervals, numerical precision and continuation}\label{accuracy}
+
+Increasing dimension also increases the sizes of the finite matrices used for the local decisions. Here are explicit replacements in H. Large accuracy powers are independent of the physical powers in (3). The torus side, the radii in the spatial construction, the number of updates $N_h$ in a clearing, and the metric exponents have not been increased.
+
+\subsection*{Precision convention}
+
+Use stored accuracy $t^{5000D}$ instead of $t^{5000}$ in the induction. Throughout the comparison of cut and full calculations multiply the large \textbf{accuracy} powers 1000, 1900, 2000, 2500, 2600, 4500, 4690, 4800, 4900, 4998, 5000, 5004, 5500, 5800, 5900, 6000, 8000, 9000, 10000 by $D$, wherever used as tolerances or subdivision precisions. Use the bounds $t^{-40D}$ for the testing dimensions and numbers of edits in an ordinary cut, $t^{-30D}$ for the clearing volume, $t^{-80D}$ for the inner ordinary inverse test and $t^{-100D}$ for its decision threshold. The actual numbers of sites in a tile, a reset ball and a union of clearing balls are respectively
+\[ O_D(t^{-6D}),\qquad O_D(t^{-4D}),\qquad
+ O_D(t^{-4D-\nu}). \]
+Padding by zero-distance classes is included in these bounds by the $O(t^{-1.03})$ diameter estimate. The clearing diameter remains at most $t^{-10}$ for small $t$, independent of the volume power. Where H counts a polynomial number of slots by $O(t^{-20})$ one may use $O_D(t^{-20D})$. Its bound on the \textbf{torus side} remains the original one.
+
+Here is a verification that these substitutions are sufficient.
+
+\par\textbullet\ In H, \S{}6, summation after conjugation by the weight with spatial exponent $t^3$ costs $O_D(t^{-3D})$. Choose the constant in the logarithmic block length large enough for final tail $t^{100D}$ and block contraction $t^{40D}$. Keep $\alpha=s/2$ and either $\gamma=\delta/4+\eta/16$ or $\gamma=.30\delta$. Both $\gamma>\delta/4$ and $\gamma>3\beta$ hold. The displacement and physical estimates of the reset are therefore unchanged. The cut resolvent on a fixed cell has rational entries in the energy of degrees bounded by the cut volume. Use mesh $t^{10000D}$ for the scalar reset entries, with at most twice the matrix size as the degree bound after taking real and imaginary parts. This still gives polynomially many subintervals and error at most $t^{9000D}$ per layer. The block error recurrence in \S{}6 holds with additive term $t^{8000D}$ and contraction $t^{2\alpha/5}$, so $\lceil15000D/\alpha\rceil$ blocks suffice. There are still $O_D(\log(2/t))$ simultaneous layers.
+\par\textbullet\ For H, \S{}8.1, use mesh $t^{6000D}/(4n)$ for each real or imaginary part of the $n$-dimensional entering cut inverse. The errors per row in the cut estimate of \S{}3.2 are $O(t^{5000D-2})$, hence even at a loss of $t^{-40D}$ the entering restriction error is at most $t^{4900D}$. Each surviving site is converted and updated at most once in a sweep. Compare each discrete prefix directly to its entering inverse by the finite Woodbury formula of H. A factor bounded by $t^{-100D}$ transfers to $2t^{-100D}$ by the inverse difference identity, and similarly at the inner bound. Two such factors lose $200D$ powers, leaving error at most $C t^{4690D}$ after the entering $O(t^{-1})$ factors. The current restrictions therefore agree within $t^{4500D}$. On the exact side the passive entry bounds and the cardinality bound $t^{-40D}$ give the claimed inner inverse test. In the deleted block the off-diagonal row sum is $O_{B,D,w}(t^{1-Du})$, so the pivot bounds are unchanged. For the remaining records of \S{}8.1 its product count, charging $40D$ powers per sum or passage to the operator norm, costs less than $1000D$ powers per step. Slots, normalizations, weights and quotient norm comparison cost less than $200D$ further powers. The local Poincaré cost for squared norm conversion is still $O_D(t^{-12})$, from side $O(t^{-6})$. This leaves the cumulative test error below $t^{1000D}$.
+\par\textbullet\ For H, \S{}\S{}9.4--9.6, on a dyadic spectral-distance band $d_0$ use $\rho=t^{6000D}d_0$. The finite matrix resolvent bound there is $2n/d_0$, with $n\le t^{-30D}$. Thus $\rho\|G^0\|\le t^{5900D}$. The separate exponential bound $\exp(t^{-1.06})$ still guarantees polynomially many dyadic bands, and subdivision of each active band costs only a polynomial. Use $t^{-40D}$ for the inverse factor at the representative. The active-input oscillation $t^{5800D}$ gives transferred estimates $t^{5500D}$ by the same product estimates with two inverse factors. Passing to rows and scores costs the same indicated accuracy powers, since sums over the cut lose at most $30D$ powers and the number of contacts is below $t^{-2}$.
+\par\textbullet\ In the same section keep the regularization parameter of the score equal to $\rho\tau$. Use $\tau_0=1$, $\tau_1=t^{64D}$ and $\tau_{j+1}=\tau_j^2$ thereafter. The movement of the representative in a parent has size at most $\rho\tau_j\le t^{-32D}\rho\sqrt{\tau_{j+1}}$. Thus the permissible factor $t^{-40D}$ in the score comparison suffices. In particular the normalized displacement cost is at most $t^{2600D}$ and the score change at most $t^{2500D}$. At the completion test for $\alpha'=\rho\tau_{j+1}$ use intervals of radius $t^{-50D}\alpha'$ about the real parts of the completed eigenvalues. Outside these intervals $2nt^{50D}\le t^{10D}\le t^{10}$ suffices. Subdividing the remaining portions into lengths at most $\alpha'$ gives $O(nt^{-50D})$ children and exit intervals. The stopping bound $\exp(-2t^{-1.06})$ for $\tau_{j+1}$ is unchanged. Thus there are $O_D(1+\log(1/t))$ levels and the number of lists stays below $\exp(C_D(1+\log(1/t))^2)$. In particular no union over all possible response sequences is needed. The score motion and the negligible full-column errors in \S{}\S{}9.11--9.13 have the same slack with the enlarged powers.
+
+\subsection*{Combining successful operations}
+
+The algebra of splitting, Schur tracing and conversion in H, \S{}\S{}5 and 8, depends on the constant number of ports per site and the bounded overlap of the covering cubes. Both persist. The local comparison of the preceding paragraphs gives both implications used in the first-crossing argument of \S{}8.3. On an all-auxiliary retry the count alarm is impossible and the numerical failure bound is strictly below one, so a passing deterministic choice exists. The sum of local squared norms is controlled by the overlap of the enlarged cubes, $O_D(1)$. Hence the sharp coefficient at the new clock is still bounded by $1+q t^k+O_{D,w}(t^{a_*/2})$ before the reset. The gap to $1+(qt)^k$ is positive for small $t$. The shifted matrix contraction at the endpoint has the same fixed improvement $w(1-\rho)(2\rho-1)/(1+w-2w\rho)$ at $\rho=.9$, up to errors tending to zero. The fourth-sum cap after reserve restriction gains the same $q^{1-\delta}<1$. The $N_c$ color losses use $N_c d_c<\eta/100$. These inequalities justify H's preliminary reset.
+
+For the simultaneous clearing of \S{}10, each enlarged cube of side comparable to $t^{-4}$ sees at most one group in the near region. The estimate between cube means in \S{}10.3 is $C_D t^{4(D-2)}\|\nabla v\|_2^2$ by division by the cube volume after Poincaré. This is bounded by the former $C_D t^4\|\nabla v\|_2^2$. The localized estimate using (4) has exactly the original factor $M^{1/3}N^{2/3}$ for a row cap $M$ and total cap $N$. In particular $M=O(t^s)$, $N=O(t^{-1-.5\delta})$ give $M+t_0t M^{1/3}N^{2/3}=O(t^s)$. The deletion bounds $M'=O(t^{(\delta-e_h)/2})$, $N'=O(t^{-1-e_h})$ also suffice, including the term $t_0 t^5 N'$. The Hilbert--Schmidt and score bounds use $3e>\delta$, $.62\delta>.60\delta$, and
+\[ \frac{\delta+e-\nu}{2}>.60\delta,\qquad
+ \frac{\delta+.58\delta}{2}>.60\delta . \]
+The second reset at $\gamma=.30\delta$ and summation of the errors therefore close as in \S{}10.4. The exponent $s/2$ exceeds $a_*/2>k$. The constants and deterministic threshold can be chosen once for this dimension and compact energy interval, independently of $m$.
+
+\clearpage
+
+\section{One experiment for all the energies}\label{simultaneous}
+
+\subsection*{Local histories}
+
+Use the same rule as H, \S{}11, including a common grid translation, all true report coins and the independent auxiliary orders. A sweep is numbered by its ending index $j$. Use the clearing cutoff $j_*=\max\{j:z_j\le z_m/2\}$, and let $W_j=t_j^{-K_0}$ here denote a radius. We detail the dimension-dependent probability bounds as they are essential for fixed disorder.
+
+For a fixed translation the possible predecessors of a vertex of the calculation are confined to the same spatial radii as in H, \S{}11.2. Each vertex has at most $t_j^{-C_D}$ predecessors, since the stage count and the number of local layers per stage are logarithmic and the direct spatial range is bounded by $t_j^{-10}$. Consequently all ancestral seeds are within $t_j^{-11}$ of its site for small enough disorder. These ranges are unchanged by the larger polynomial meshes. On the energy axis the common refinement of finitely many interval partitions has size at most one plus the sum of their sizes. The history-counting lemma of \S{}11.1 therefore retains $\log T_v\le C_{D,w}(1+z_j)^3$ for the bound on local lists. In particular this is a sum in the number of predecessors before taking the logarithm, rather than the product of all their branching counts.
+
+We use the conditional calculation of H, \S{}11.3, on each listed input with its full ancestral history. Its hypotheses are unaltered. The hard-pending guard, the read-through of an explored site and the precomputed representative for each interval follow the same rules. Two trials of one color do not share physical queries at a common energy, and clearing cuts use a single snapshot. A new numerical comparison needs a compatible legal state on its input cell, chosen as in H before testing unread variables. It does not condition those variables on passing any other test. The deterministic continuation and the interval-uniform clearing bound just checked therefore give a numerical exception probability bounded by $\exp(-c t_j^{-\gamma})$ at a given local label, for any fixed
+\[ 0<\gamma<\min(k/10,\zeta_{12}) . \]
+Indeed the logarithm of the history cost grows only cubically in $1+z_j$. As in H the deterministic exceptional energy set is finite, since the seed spaces have finite range at every finite horizon, and endpoints and principal spectra are included for every assignment.
+
+The event of any late sign reversal at one site from stage $j$ through the horizon has probability at most $C_w t_j^{1-2a}$ by summing the flip probabilities. The same event works at every energy. A count alarm requires at least $B+1$ distinct such sites in a ball of radius $O_B(t_j^{-\chi})$. The count of possible sites is $O_{B,D}(t_j^{-D\chi})$. Hence the spatial exception is at most
+\[ (C_{B,D,w}t_j^{1-2a-D\chi})^{B+1}\le e^{-Pz_j}. \]
+The total local exception including numerical failure has this bound after enlarging $B$ by one if necessary and decreasing the threshold. These local events depend on the seeds in the ball of radius $W_j/10$. The entire simultaneous construction here uses the history argument of H, including the exclusion of conditioning on sibling outcomes.
+
+\subsection*{Tracing pending sites}
+
+At an index $j\le j_*$ take the last earlier index $r$ with $z_r\le\alpha_0 z_j$ if it exists. If a site is pending, there was a recent failure or a connected collection of more than $\lfloor e^{\nu z_j}\rfloor$ pending sites in the snapshot. As in H, \S{}11.5, trace this many plus one sites through the guards. There is at most one guard move per stage on a line of descent. Its accumulated displacement is $O_{B,D,w}(e^{u z_j})$. A failure encountered before reaching the pending set at $r$ has $z_i>\alpha_0z_j$ and lies within $W_j/2$. If none occurs, the ancestors at $r$ admit a subcollection separated by $3W_r$. Each selected ancestor excludes at most
+\[ C_{B,D,w}(W_r+e^{u z_j})^D\le C'_{B,D,w}e^{\nu z_j/10} \]
+explored sites, since $D\max(K_0\alpha_0,u)=\nu/10$. Thus $b_j=\lfloor e^{\nu z_j/5}\rfloor$ disjoint predecessor events may be selected. All their balls are inside the radius $W_j$ ball. If $r$ does not exist or is zero the failure-free case is absent.
+
+Union over deterministic choices of centres, using independence of disjoint balls conditional only on the grid translation. The supremum $Z_j$ of the probabilities of the resulting pending covers satisfies
+\[ Z_j\le C_{D,w}(1+z_j)e^{D K_0 z_j-P\alpha_0 z_j}
+             +\big(C_D e^{D K_0z_j}Z_r\big)^{b_j}.
+\]
+The parameter choices give $Z_j\le e^{-A_{\rm tail}z_j}$ by induction. For the second term use $z_r\ge\alpha_0z_j-|\log q|$ and $A_{\rm tail}\alpha_0>100D K_0$. This proof does not assume independence of a random selected list.
+
+A clearing installation at a fixed site is consequently covered with probability at most $e^{-A_{\rm tail}z_j/2}$, since it only requires searching $O_D(e^{D K_0 z_j})$ candidate sites of the previous pending set or current failures. An ordinary installation is covered with probability at most $C_{D,w}t_j^{1-2a-Du}$ by the search within the reversal radius. Each is a cover over all energies at once.
+
+\subsection*{The cutoff and the forward paths}
+
+Exactly as in the first-failure argument of H, \S{}11.6, discard at a pending site after $j_*$ or the first later failure. The list estimate is applied to histories compatible with no earlier discard, bounding failure on the \textbf{whole} history event with the specified unrevealed laws. There are at most $C_D L_m^D$ labels per stage. Therefore the discard probability is
+\[ O_{D,w}\left(t_m^{A_{\rm tail}/2-20D-1}\right)=o_m(1), \]
+using $z_{j_*}\ge z_m/2-|\log q|$ and $L_m^D\le 2^D t_m^{-20D}$. At success all active sites are coupled at the last true report, all terminals have their true values, and the final exact reset gives $G_{ii}=r_i/\mathcal A_i$ on actives. The bounded parameters and strictly positive imaginary parts established in the induction give (1).
+
+For $4n+4<L_m$ a forward path of $n$ steps has displacement at least $n$ and visits only the radius $2n$ ball. Under the collapsed metric using only terminal groups of nominal size at most $c_*n$, such a path cannot consist solely of retained terminals. It would have zero cost whereas the distance is at least $n/4$. Thus it must meet an omitted installation if it consists solely of actual terminals. Union over at most $C_D n^D$ sites and sum the two geometric tails of omitted groups. This gives a single covering event with
+\[ \begin{aligned}
+ \mathbb P(Y_{m,n}(x))\le\mathbb P(\mathrm{discard})
+ &+C_{D,w} n^{D-(1-2a-Du)/(Du)}\\
+ &+C_{D,w} n^{D-A_{\rm tail}/(2(1+e_h))}.
+ \end{aligned} \tag{6} \]
+Both exponents are negative. In particular shrinking $u$ quadratically in $D$ in (3) pays for the search over $n^D$ sites. For the other $n$ take the whole space as the covering event. Passing first in $m$ proves (2).
+
+\clearpage
+
+\section{Spectral conclusion and audit boundaries}\label{spectral}
+
+We give the passage from (1)--(2) explicitly. This is the compressed-resolvent argument of H, \S{}12, in dimension $D$. It uses neither single-site averaging nor an estimate of the probability of a prescribed eigenvalue.
+
+For one finite sample at an admissible energy let $G_j$ be the sites from which every $j$-step forward path hits $A$, $G=G_n$ and $B=G^c$. Take $t=t_m$ and let
+\[ R=(H-E-it)^{-1},\quad q_i=\Im R_{ii}=t\|R\delta_i\|_2^2,\quad
+ Z=(H-E-itP_G)^{-1} . \]
+Here $H$ is the true torus operator and $P_G$ is the coordinate projection. For $i\in A$, (1) and the imaginary part identity give $\|U_{A,i}\|_2\le C/\sqrt t$. Every $x\in G_{j+1}\setminus A$ has all $2D$ successors in $G_j$. At $y=x+e_1$ solve the column equation for $U_{xi}$ using $U_{yi}$, the other successors, and a unit source if $y=i$. Square and sum in $x$. Each of the translations is injective, so
+\[ \|U_{G_{j+1},i}\|_2^2\le C_D(t^{-1}+\|U_{G_j,i}\|_2^2),\qquad i\in A . \]
+Transpose symmetry now bounds the rows on $A$ restricted to $G$ by $C_1^n/\sqrt t$. Repeat the same forward recurrence in the first variable for these row vectors, taking the maximum over $G_{j+1}\setminus A$ at each step. This gives $\max_{i\in G}\|U_{G,i}\|_2\le C_2^n/\sqrt t$.
+
+A kernel vector of $Z^{-1}$ vanishes on $G$ and would thus lie in the kernel of $U^{-1}$, so $Z$ exists. Imaginary parts give $\|Z_{G,G}\|\le1/t$. The identity $Z=U+Z(itP_G-V')U$ bounds $\sqrt t\|Z_{G,i}\|_2\le C_3^n$ on $G$. Consequently, for a fixed sufficiently large $K>1$, when $q_i>K^n$ and $i\in G$,
+\[ q_i/2\le t\|R_{B,i}\|_2^2+2t\|(R-Z)_{G,i}\|_2^2 . \]
+In the Woodbury identity
+\[ (Z-R)_{G,G}=-it R_{G,B}(I_B+itR_{B,B})^{-1} R_{B,G}, \]
+separate the inverse on singular directions of singular value at least $1/2$ before inversion. That contribution has norm at most $2/t$ and Hilbert--Schmidt norm at most $2\|R_{B,G}\|_{\rm HS}$. The remaining part has norm at most $4/t$ by subtraction and rank at most $4t^2\|R_{B,B}\|_{\rm HS}^2$, because $tR_{B,B}$ has norm at least $1/2$ on every unit vector of the discarded right singular subspace. Summation, including the sites in $B$, gives
+\[ \sum_{i:q_i>K^n}q_i\le C\sum_{i\in B}q_i. \tag{7} \]
+
+For each sample replace $B$ by the larger energy-independent set of sites where $Y_{m,n}(i)$ occurs. The resulting inequality holds for almost every energy and is trivial on a discarded sample with $C\ge1$. Integrate on $I$, using $\int_\mathbb R q_i(E)dE=\pi$ for each site. Expectation, division by the torus volume and translation invariance of the true signs give
+\[ \mathbb E\int_I q_0\,{\bf1}_{q_0>K^n}\,dE\le C\pi\max_i\mathbb P(Y_{m,n}(i)). \]
+There is no conditioning on success here. The infinite-volume origin diagonal at height $t_m$ differs from its coupled torus counterpart by at most $C_D t_m^{-2}\exp(-c_D t_m L_m)$. This follows by exponential conjugation on the lattice and torus with exponent a small constant times $t_m$, followed by the resolvent identity across the boundary of the centred box. The difference in hopping is supported at the boundary and has bounded norm. Therefore for the infinite-volume Poisson diagonal $Q_m$ we have
+\[ \lim_{n\to\infty}\limsup_{m\to\infty}
+    \mathbb E\int_I Q_m\,{\bf1}_{Q_m>2K^n}\,dE=0 . \]
+The samplewise measures $Q_m\,dE$ converge vaguely to $\pi$ times the spectral measure at the origin on $I$. For a fixed sample define $Z_n$ as the lower limit in $m$ of the integral just displayed, without expectation. Fatou and the bound give $\inf_n Z_n=0$ almost surely. For every open subset $O\subset I$, its limiting measure is at most $2K^n |O|+Z_n$ by the open-set inequality for vague convergence and exhaustion. Outer regularity then gives zero mass to every Lebesgue null subset on that same event. Countably many lattice translates give the conclusion simultaneously at every site. A nonzero eigenvector would have positive spectral mass at some site. Together with the normalization in Chapter 1 this proves the proposed answer.
+
+\subsection*{Scope and checks}
+
+The new content is the dimension transfer of an existing Bernoulli proof, with particular care at the initial fourth sum, the small column gain, the spatial rejection counts, and the sizes of the energy computations. The assertion for $D=3$ already follows directly from Theorem 1.1 of H. No claim of independent verification of the long matrix induction, the source's Lean project or the new dimension transfer is made. The margin script checks the stated numerical power comparisons by exact rational operations. The proof for all dimensions is in the inequalities above, not in sampling finitely many dimensions. The planar localization problem uses different estimates and is not a consequence.
+
+\end{document}

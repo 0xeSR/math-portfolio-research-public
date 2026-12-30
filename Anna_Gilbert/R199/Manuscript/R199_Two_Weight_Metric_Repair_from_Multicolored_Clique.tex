@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{An Explicit Two-Weight Metric-Repair Reduction from Multicolored Clique}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\hypersetup{pdftitle={An Explicit Two-Weight Metric-Repair Reduction from Multicolored Clique},pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a self-contained parameter-preserving reduction from Multicolored Clique to both ordinary and increase-only graph metric repair. The input weights have exactly two positive integer values. For an instance with \(k\geq2\) colors the repair budget is \(K=2(k+1)\binom{k}{2}+k\), independent of the input size. We prove the intermediate length-bounded cut equivalence by an explicit potential and by counting selected edges in replicated gadgets. A direct clipped-potential metric constructs a positive integer increase-only repair from a clique; conversely, any repair, including one using arbitrary nonnegative real weights, yields a clique through an untouched heavy-edge copy. The finite combinatorial equivalence and the integer metric-repair equivalence are formalized in Lean 4 using actual bidirectional graph walks, not a solver interface. The known parameterized hardness of length-bounded cut and the earlier heavy-edge reductions to metric repair are credited explicitly. The present contribution is a concrete two-weight construction and its formal verification, not a claim of first hardness or of planar two-weight hardness.
+\end{abstract}
+
+\section{Context and statements}
+Metric repair asks for the fewest edge weights that must change in a weighted graph to make its edge weights consistent with shortest-path distances. The relation to length-bounded cut and multicut is well established. Fan, Gilbert, Raichel, Sonthalia and Van Buskirk \cite[Theorems 3.5 and 4.2]{fan} give reductions from increase-only repair to ordinary repair and from bounded cut to increase-only repair. Golovach and Thilikos \cite[Theorem 4]{gt} prove the \(\mathrm{W}[1]\)-hardness of undirected bounded-length edge cut parameterized by the number of deleted edges. Our construction directly realizes the entire finite implication chain by simple gadgets; it uses a replicated heavy-edge condition with just two original weights and an explicit potential instead of a shortest-path completion oracle.
+
+Etgar, Gilbert and Tucker-Foltz \cite[Section 8]{egt} identify the two-weight setting as a natural complexity frontier, with a specific question about planar graphs. We make no claim concerning planarity. In particular this note is not a solution to their planar two-weight problem. Neither the underlying bounded-cut hardness nor the general cut-to-repair mechanism is claimed to be new.
+
+Let \(U\) be a finite set partitioned into \(k\geq2\) colors, and for each unordered color pair \(p=(i,j)\) with \(i<j\) let
+\[
+ (a_p(r),b_p(r)),\qquad 1\leq r\leq m,
+\]
+be a list of allowed edges, where \(m\geq1\) is common to all pairs and the endpoints have colors \(i,j\). Repetitions are permitted. For a usual input, any pair with no allowed edge makes the answer immediately negative; otherwise lists can be padded by repeating one edge to the largest list length. A multicolored clique is a choice \(x_i\in U_i\) such that every \((x_i,x_j)\) occurs in the corresponding allowed list.
+
+For an unweighted graph \(G\), terminals \(S,T\), and integer \(\ell\), call \(F\subseteq E(G)\) an \(\ell\)-bounded cut if every surviving \(S\)-to-\(T\) walk has more than \(\ell\) edges. This is equivalent to the path formulation since a walk can be shortened by removing closed subwalks. For a weighted graph \((G,w)\) with positive initial lengths, an ordinary repair is a nonnegative edge assignment \(w'\) with \(w'(uv)\) no greater than the weight of every walk from \(u\) to \(v\). The repair support consists of edges whose assigned value differs from \(w\). An increase-only repair also has \(w'\geq w\). Our forward repairs will in fact be positive.
+
+\begin{theorem}\label{thm:main}
+Put
+\[
+ A=(m+1)^2,\qquad \ell=m+A+4,\qquad
+ K=2(k+1)\binom{k}{2}+k .
+\]
+There is an explicitly constructed finite simple unweighted graph \(G\) with terminals \(S,T\), and a finite simple weighted graph \(G^+\) whose original edge weights belong to \(\{2,2\ell+5\}\), such that the following statements are equivalent:
+\begin{enumerate}
+\item the multicolored clique instance is feasible;
+\item \(G\) has an \(\ell\)-bounded cut of size at most \(K\);
+\item \(G^+\) has an ordinary metric repair of support size at most \(K\), even allowing arbitrary nonnegative real repaired weights;
+\item \(G^+\) has an increase-only metric repair of support size at most \(K\) whose repaired weights are positive integers at most \(2\ell+5\).
+\end{enumerate}
+Both graphs have polynomial size in the input and \(k\).
+\end{theorem}
+
+\section{The unweighted cut gadget}
+For each color pair \(p\), make \(k+1\) copies of an edge-selection gadget. Write \(g=(p,c)\) for a gadget, and let \(\mathcal G\) be their set, of cardinality \((k+1)\binom{k}{2}\). Each gadget has private chain vertices \(c_0^g,\ldots,c_{2m+1}^g\). All gadgets share terminal vertices \(S,T\) and one vertex \(x_u\) for each \(u\in U\).
+
+A soft edge is a single unit edge. Include soft chain edges
+\[
+ C_{g,i}=\{c_i^g,c_{i+1}^g\},\qquad 0\leq i\leq 2m,
+\]
+and vertex edges \(X_u=\{x_u,T\}\). A hard connection of length \(L\) between two stated vertices means \(K+1\) paths of exactly \(L\) unit edges, with distinct private internal vertices for every path and every connection. Include the following hard connections in each gadget \(g=(p,c)\):
+\[
+\begin{array}{c|c|c}
+\text{connection}&\text{endpoints}&L\\ \hline
+\text{start}&S,\ c_0^g&2\\
+\text{finish}&c_{2m+1}^g,\ T&2\\
+\text{bypass }r&c_r^g,\ c_{r+1}^g&r+2,\quad 0\leq r<m\\
+\text{jump }j&c_j^g,\ c_{m+1+j}^g&A,\quad 0\leq j\leq m\\
+\text{endpoint }a,r&c_{m+1+r}^g,\ x_{a_p(r+1)}&A-1-2r,\quad 0\leq r<m\\
+\text{endpoint }b,r&c_{m+1+r}^g,\ x_{b_p(r+1)}&A-1-2r,\quad 0\leq r<m.
+\end{array}
+\]
+Each hard length is at least two: the smallest endpoint value is \(m^2+2\), and \(A\geq4\). All connections have distinct endpoints. Private subdivision vertices ensure there are no parallel unit edges; the distinct soft chain and vertex edges are also simple.
+
+A deletion set \(F\) with \(|F|\leq K\) leaves an entire path of every hard connection intact, since its \(K+1\) copies have disjoint edge sets. We may therefore use an entire hard connection as a surviving walk of its indicated length whenever deriving lower bounds on cuts. In the forward direction a potential must control \emph{all} surviving unit edges, including every internal edge of each hard path.
+
+\section{Forward implication: an explicit potential}
+Suppose \(x_i\) is a multicolored clique. For each gadget \(g=(p,c)\), with \(p=(i,j)\), choose \(\rho_g\in\{0,\ldots,m-1\}\) such that
+\[
+ a_p(\rho_g+1)=x_i,\qquad b_p(\rho_g+1)=x_j.
+\]
+Delete the two soft chain edges \(C_{g,\rho_g},C_{g,m+1+\rho_g}\) in each gadget and the \(k\) vertex edges \(X_{x_i}\). They are all distinct and their number is \(K\).
+
+Define an integer function \(\phi\) on main vertices by
+\[
+ \phi(S)=0,\quad \phi(T)=\ell+1,\qquad
+ \phi(x_u)=
+ \begin{cases}\ell-1&u\in\{x_1,\ldots,x_k\},\\ \ell&\text{otherwise},\end{cases}
+\]
+and
+\[
+ \phi(c_i^g)=
+ \begin{cases}
+ i+2,& i\leq\rho_g,\\
+ i+\rho_g+3,&\rho_g<i\leq m+1+\rho_g,\\
+ A+2-m+i,&i>m+1+\rho_g.
+ \end{cases}
+\]
+All surviving soft edges have endpoint potential difference at most one. The only possible nonunit chain jumps are precisely at the deleted chain edges; unselected vertex edges have difference one.
+
+We check hard connections. Fix \(g\) and abbreviate \(\rho=\rho_g\). Start and finish have endpoint differences two (the last chain vertex has potential \(\ell-1\)). A bypass at \(r=\rho\) has difference \(\rho+2\); all other bypasses have difference one. For jump \(j\leq\rho\) the difference is \(m+\rho+2\leq A\), since \(\rho\leq m-1\). For \(j>\rho\) it is \(A-\rho\leq A\).
+
+For either endpoint connection at \(r\leq\rho\), the chain potential is \(m+r+\rho+4\); the potential at the endpoint vertex equals \(\ell\) or \(\ell-1\). The difference is therefore \(A-r-\rho\) or \(A-r-\rho-1\). It is nonnegative. If \(r<\rho\), both possibilities are at most \(A-1-2r\). If \(r=\rho\), the endpoint belongs to the chosen clique, so the second possibility holds, with equality. When \(r>\rho\) the chain potential is \(A+r+3\), and the difference is \(m+1-r\) or \(m-r\). Both are at most \(A-1-2r\), since \(r\leq m-1\) and \(A=(m+1)^2\). Thus on every hard connection of length \(L\) and endpoints \(u,v\),
+\[
+ |\phi(v)-\phi(u)|\leq L .
+\]
+
+Extend \(\phi\) to the internal vertex at position \(i\) along each hard path by
+\[
+ \phi_i=\min\{\phi(u)+i,\ \phi(v)+L-i\}.
+\]
+The endpoint inequality ensures this formula agrees with the original values at both ends. Each of its two affine entries changes by one in absolute value per unit step. Their minimum is therefore also one-Lipschitz. Consequently every surviving edge of the actual subdivided graph is one-Lipschitz under \(\phi\).
+
+A surviving \(S\)-to-\(T\) walk of length \(q\) has
+\(\ell+1=\phi(T)-\phi(S)\leq q\), by summing the edge inequalities. This proves the bounded-cut implication.
+
+\section{Reverse implication: selections forced by cut budget}
+Suppose \(F\) is an \(\ell\)-bounded cut with \(|F|\leq K\). As noted above, each hard connection has at least one intact copy.
+
+\begin{lemma}\label{lem:halves}
+Every gadget has at least one cut soft chain edge with index \(i<m\), and at least one with \(m\leq j\leq2m\).
+\end{lemma}
+\begin{proof}
+If the first \(m\) chain edges survive, traverse the start connection, those \(m\) edges, jump \(m\), and the finish connection. The length is \(2+m+A+2=\ell\), impossible.
+
+If the second half survives, reach \(c_m^g\) using the start connection and all the first-half bypass connections. The length is at most \(2+m(m+1)\), since each bypass has length at most \(m+1\). Then traverse the \(m+1\) surviving soft edges from \(c_m^g\) to \(c_{2m+1}^g\), and the finish connection. The total is at most
+\[
+ 2+m(m+1)+(m+1)+2 = A+4\leq\ell .
+\]
+This also contradicts the bounded cut.
+\end{proof}
+
+\begin{lemma}\label{lem:select}
+In a gadget \(g=(p,c)\) with exactly two cut soft chain edges, there is an allowed edge \(r\in\{1,\ldots,m\}\) for which both \(X_{a_p(r)}\) and \(X_{b_p(r)}\) belong to \(F\).
+\end{lemma}
+\begin{proof}
+Write the two cut indices as \(i<m\) and \(m\leq j\leq2m\). Reach \(c_i^g\) in length \(2+i\). If \(j<m+1+i\), jump \(i\), traverse the surviving chain from \(c_{m+1+i}^g\) to the final chain vertex, and finish. The length is \(2+i+A+(m-i)+2=\ell\), impossible. Thus \(j\geq m+1+i\).
+
+Instead, use bypass \(i\) from \(c_i^g\) and traverse the next \(m\) soft edges, arriving at \(c_{m+1+i}^g\) in length \(2+i+(i+2)+m\). None of these soft edges is cut because their indices are larger than \(i\) and smaller than \(j\). Either endpoint connection at index \(i\) now reaches its vertex in additional length \(A-1-2i\). If its vertex edge to \(T\) survived, the resulting walk would have length
+\[
+ 2+i+(i+2)+m+(A-1-2i)+1=\ell .
+\]
+Both vertex edges must therefore be cut. Take \(r=i+1\).
+\end{proof}
+
+By Lemma~\ref{lem:halves}, select one cut edge in each half of every gadget. All these \(2|\mathcal G|\) edges are distinct. At most \(k\) further cut edges can occur, including any vertex edges or deleted hard-path edges. For a fixed color pair \(p\), if all its \(k+1\) copies had at least three cut chain edges, there would be \(k+1\) distinct additional cut edges, contradicting the budget. Thus each pair has a copy with exactly two cut chain edges, to which Lemma~\ref{lem:select} applies.
+
+In particular each color is represented by some cut vertex edge, since every color occurs in a pair when \(k\geq2\). The \(k\) representative vertex edges are distinct and none is a chain edge. Together with the baseline \(2|\mathcal G|\) chain edges they exhaust the budget. There is therefore precisely one cut vertex edge in each color, say \(X_{x_i}\). The selected edge of Lemma~\ref{lem:select}, for any pair \((i,j)\), must have endpoints \(x_i,x_j\), because the colors uniquely identify the cut representatives. Hence they form a multicolored clique.
+
+\section{Direct construction of the two-weight repair}
+Give every edge of \(G\) weight two. For each \(j\in\{1,\ldots,K+1\}\) introduce two private new vertices \(s_j,t_j\) and edges
+\[
+ S s_j,\quad s_jt_j,\quad t_jT,
+\]
+with weights \(2,H,2\), respectively, where \(H=2\ell+5\). The resulting graph is \(G^+\). It has only the two stated original weights.
+
+\begin{lemma}\label{lem:repairforward}
+A multicolored clique gives an increase-only repair of \(G^+\) with positive integer weights in \([2,H]\) and support size at most \(K\).
+\end{lemma}
+\begin{proof}
+Use the potential \(\phi\) from the forward cut construction, extended to the new vertices by
+\[
+ f(s_j)=-1,\qquad f(t_j)=\ell+2,\qquad f(v)=\phi(v)\quad(v\in V(G)).
+\]
+For vertices \(u,v\) of \(G^+\) define
+\[
+ d(u,v)=
+ \begin{cases}
+ 0&u=v,\\
+ \max\{2,\min(H,2|f(u)-f(v)|)\}&u\ne v.
+ \end{cases}
+\]
+This is a metric even when distinct vertices have the same potential. Symmetry and separation are immediate. The function \(D(u,v)=\min(H,2|f(u)-f(v)|)\) satisfies the triangle inequality by the usual absolute-value triangle inequality and subadditivity of \(a\mapsto\min(H,a)\) on \(\mathbb R_{\geq0}\). If all three vertices are distinct, then \(d(u,v)+d(v,z)\) is at least \(D(u,v)+D(v,z)\) and at least four, hence at least \(\max(2,D(u,z))\); equality cases of vertices are immediate. Thus \(d\) satisfies the triangle inequality.
+
+Set the repaired weight of every graph edge \(uv\) equal to \(d(u,v)\). Iterating the metric triangle inequality along a walk certifies consistency. Every edge has positive integer repaired weight at most \(H\). Nondeleted old edges have \(|f(u)-f(v)|\leq1\), hence stay at weight two. All pendant edges stay at two, while the new heavy edges have difference \(\ell+3\), so their weights remain at \(H\). The only possible changes are on the \(K\) cut soft edges from the clique. None decreases, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:repairreverse}
+Any ordinary repair of \(G^+\), including one with arbitrary nonnegative real repaired weights, whose support has size at most \(K\), gives an \(\ell\)-bounded cut of \(G\) of size at most \(K\).
+\end{lemma}
+\begin{proof}
+Let \(M\) be its support and let \(F=M\cap E(G)\). Since the \(K+1\) triples of new edges are pairwise edge-disjoint, one triple \(S s_j,s_jt_j,t_jT\) is completely unchanged. If an old surviving walk from \(S\) to \(T\) has \(q\leq\ell\) edges, all its edges still have weight two. Appending the two unchanged pendant edges gives an \(s_j\)-to-\(t_j\) walk of total weight \(2q+4\leq2\ell+4\). This is strictly smaller than the unchanged heavy edge weight \(H=2\ell+5\), violating consistency. Therefore \(F\) is an \(\ell\)-bounded cut, and \(|F|\leq|M|\leq K\).
+\end{proof}
+
+The two lemmas and the cut equivalence prove Theorem~\ref{thm:main}. Notice that the proof permits both increasing and decreasing changes in the reverse direction. It does not require a rounding assumption for arbitrary real-valued repair functions.
+
+\section{Size and prior-dependent complexity consequence}
+The number of gadgets is \(O(k^3)\), with \(O(m)\) hard connections per gadget and length \(O(m^2)\) per connection. Each hard connection uses \(K+1=O(k^3)\) copies. Thus the number of edges and vertices added is \(O(k^6m^3)\) plus the input vertex count, with \(O(K)\) further edges in the heavy-edge construction. The labels and weights are integer and explicitly enumerable; their description has polynomial bit size. The target budget depends only on \(k\), not \(m\).
+
+\begin{corollary}
+Using the known \(\mathrm{W}[1]\)-hardness of Multicolored Clique, ordinary and increase-only metric repair on unrestricted simple graphs with two distinct positive integer input weights are \(\mathrm{W}[1]\)-hard when parameterized by the permitted number of modified edges.
+\end{corollary}
+Here the complexity classification uses the cited standard source hardness and the written polynomial-size argument. The finite Lean proofs below certify the exact mathematical equivalence, not the definition of \(\mathrm{W}[1]\), a universal machine encoding, or a complexity-theoretic lower bound inside Lean. The corollary does not claim that the maximum allowed input weight is a fixed constant: \(H\) depends on \(m\). The result should be read against the earlier hardness literature \cite{gt,fan}, which already contains the essential bounded-cut and heavy-edge mechanisms. The concrete all-integer clipped potential and this formal proof are the focus of the present note.
+
+\section{Formal verification and scope}
+The companion \texttt{GilbertCliqueCut.lean} uses Lean 4.33.0 and imports only \texttt{Std}. It has no unproved local assumptions or placeholder proof terms. The type \texttt{Inst} describes color indices \texttt{Fin k}, actual finite vertices \texttt{Fin u}, and allowed endpoint lists with their color equalities. The actual gadget enumeration is \texttt{allPairs}, \texttt{allGads}; membership and absence of duplicates are proved. The graph has typed edge labels \texttt{E.ce}, \texttt{E.xe}, \texttt{E.hard}. The latter contains one literal hard-connection label, copy index, and unit-step index; \texttt{track}, \texttt{esrc}, \texttt{edst}, and \texttt{valid} define the physical endpoint and edge conditions. Invalid indices cannot enter a walk. The use of a natural index type allows extra isolated formal vertices; it creates no extra valid edge or path.
+
+The inductive \texttt{Reach} records actual walks and both orientations of each surviving edge; its index is the exact number of steps. A deletion support is a list, with its length at most the budget. Allowing duplicate or invalid support labels cannot help: removing such entries gives the ordinary edge set with no greater size and the same surviving graph. The forward support has actual valid labels. For the repaired graph, \texttt{RE}, \texttt{RWalk}, \texttt{wt}, \texttt{Repair} and \texttt{IORepair} similarly specify actual weighted walk semantics with natural-number assigned weights. The proof works with that literal construction rather than an assumed correctness statement about a cut routine.
+
+Principal declarations in the namespace \texttt{GilbertCliqueCut} include:
+\begin{center}
+\begin{tabular}{ll}
+\texttt{reach\_hard}, \texttt{select\_edge}&intact copies and selection from walks\\
+\texttt{pot\_hard}, \texttt{pot\_surviving}&all actual hard and soft inequalities\\
+\texttt{clique\_of\_cut}, \texttt{clique\_iff\_cut}&both directions of the cut equivalence\\
+\texttt{metricW\_consistent}, \texttt{io\_of\_clique}&explicit integer repair\\
+\texttt{cut\_of\_repair}, \texttt{clique\_iff\_repairs}&both complete integer repair equivalences.
+\end{tabular}
+\end{center}
+Fresh strict Lean 4.33 compilation and independent kernel checking passed. The standard axiom reports are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no custom axioms are needed. To replay the self-contained source with the stated Lean release, run \texttt{lean -o GilbertCliqueCut.olean GilbertCliqueCut.lean} and inspect the printed axiom reports. In particular the integer equivalence is verified directly, not merely a finite example or a supporting scalar lemma. The later Lean 4.33 development proves \path{R199RawFinal.raw_final_with_size}. It normalizes arbitrary unequal allowed-edge lists in the multicolored input by computable padding, constructs actual symmetric loopless graph adjacency and weighted vertex walks, proves both repair equivalences for arbitrary nonnegative ordered-field weights (including zero) and a bounded integer increase-only witness, and proves exact support counting and the parameter-only budget together with explicit polynomial graph enumeration bounds. All fourteen modules passed strict compilation and a separate kernel replay. The corresponding written real-valued proof uses Lemma~\ref{lem:repairreverse}; finite simple graph interpretation and polynomial-time reduction appear in the preceding sections. Neither named Mathlib real-weight graph instances nor a formal parameterized-complexity library are claimed to have been replayed here. The historical proof archive contains corresponding Mathlib-based \texttt{CliqueCut.lean}, \texttt{BoundedCut.lean} and \texttt{PositiveReduction.lean}; the new proof is an independent Std reconstruction, not a claim of fresh replay of that pinned historical Mathlib environment.
+
+
+
+
+
+The parameterized-hardness conclusion is also a consequence of the earlier undirected edge length-bounded cut W[1]-hardness theorem of Golovach--Thilikos and the relevant transfer of Fan et al.; it is not claimed as the first such hardness result. The contribution emphasized here is the explicit two-weight reduction and its formal graph equivalence. Historical priority of the specific construction remains subject to review.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{egt}
+A. Etgar, A. C. Gilbert and J. Tucker-Foltz,
+\emph{Structural Tractability Frontiers for Metric Repair}, arXiv:2607.29649v1 (2026), especially Section 8.
+\bibitem{fan}
+C. Fan, A. C. Gilbert, B. Raichel, R. Sonthalia and G. Van Buskirk,
+\emph{Generalized Metric Repair on Graphs}, 17th Scandinavian Symposium and Workshops on Algorithm Theory, LIPIcs 162, 25:1--25:22 (2020), arXiv:1908.08411, especially Theorems 3.5 and 4.2.
+\bibitem{gt}
+P. A. Golovach and D. M. Thilikos,
+\emph{Paths of bounded length and their cuts: parameterized complexity and algorithms},
+Discrete Optimization 8 (2011), 72--86, doi:10.1016/j.disopt.2010.09.009, especially Theorems 3 and 4.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A sharp atom threshold for inhomogeneous symmetric random matrices},
+pdfsubject={Deterministic shifts, dense masks and the critical window}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A sharp atom threshold for inhomogeneous symmetric random matrices}\\[0.4em]
+\large Deterministic shifts, dense masks and the critical window}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a complex symmetric random matrix with independent entries above the diagonal and an independent diagonal vector. If all off-diagonal atoms have mass at most $1-(\log n+c)/(n-1)$ for fixed $c$, the largest possible singularity probability is $1-\exp(-e^{-c})+o(1)$. This gives the affirmative answer to the independent-diagonal interpretation of Costello and Vu's Conjecture~10.2. We prove a more general theorem on arbitrary masks of minimum degree at least $(1/2+\delta)n$, with arbitrary deterministic shifts and nonzero weights. The proof confines sparse images of the shift to a small deterministic set and exposes the matrix in two stages. We also address diagonals chosen after seeing the off-diagonal entries.
+\end{abstract}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\I}{\mathcal I}
+\section{Statement}
+
+Let $G$ be a deterministic simple graph on $[n]$, and let $d_i$ be its degrees. Assume that $m=\min_i d_i\ge(1/2+\delta)n$ for a fixed $\delta>0$. Fix $c\in\R$ and put
+\[
+ p=\frac{\log n+c}{m},\qquad
+ \lambda_G=\sum_i(1-p)^{d_i}.
+\]
+All assertions below are asymptotic, so that $0<p<1/2$. Let $\cA(G,p)$ consist of the laws of complex symmetric matrices with the following properties.
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item The entries on the unordered edges of $G$ are independent. Each of these variables $\xi$ satisfies $\sup_z\Prob(\xi=z)\le1-p$.
+\item The remaining entries, including the diagonal, are jointly independent of that family. They may be deterministic, or dependent among themselves.
+\end{enumerate}
+
+\begin{theorem}\label{th:main}
+Uniformly over the stated graphs and laws,
+\[
+ \sup_{\mathcal L(A)\in\cA(G,p)}\Prob(\det A=0)
+       =1-e^{-\lambda_G}+o(1).
+\]
+The lower estimate is attained up to $o(1)$ by the zero-diagonal adjacency matrix obtained by independently retaining the edges of $G$ with probability $p$.
+\end{theorem}
+
+\begin{corollary}\label{cor:complete}
+On the complete graph the answer is $1-\exp(-e^{-c})+o(1)$. If all off-diagonal atoms have mass at most
+$1-(\log n+\omega(1))/(n-1)$, the singularity probability is $o(1)$, assuming independence as above. In particular the bound $1-(1+\epsilon)\log n/n$ from Costello and Vu \cite[Conj.~10.2]{CV} suffices.
+\end{corollary}
+\begin{proof}
+For the complete graph $\lambda_G=n(1-p)^{n-1}\to e^{-c}$. The class subject to the stronger atom restriction is contained, eventually, in the class at each fixed $c$. Take a limsup and then send $c$ to infinity. This argument uses nesting of classes of distributions and requires no monotonicity of rank in the entries.
+\end{proof}
+
+\paragraph{Diagonal convention.}
+The printed conjecture specifies independence above the diagonal. If the diagonal can be chosen using those entries, take independent fair signs $A_{ij}$ for $i<j$ and set $A_{ii}=-\sum_{j\ne i}A_{ij}$. All row sums vanish. Even the diagonal marginal atoms have mass at most $1/2$ by conditioning on all but one summand. Thus the literal version with an unrestricted dependent diagonal is false. Corollary~\ref{cor:complete} covers fixed diagonals, independent upper triangles, and an arbitrary independent diagonal vector.
+
+\paragraph{Background.}
+The rank-exposure method for symmetric matrices goes back to Costello, Tao and Vu \cite{CTV}. Costello and Vu \cite{CV} treat uniform sparsification of weighted matrices. Addario-Berry and Eslava \cite{AE} establish a hitting-time theorem for the ordinary random graph model. For recent related results see Liang, Yu and Yu \cite{LYY} for fixed bounds on the largest atom, and Jung, Lee and Yu \cite{JLY} for balanced entries over the $p$-adic integers. Our problem permits a complex deterministic background of arbitrary size. In this setting a single random change need not give a nonzero coordinate of a proposed linear relation. A key point below is to confine every possible cancellation involving few changes to one small set chosen before the random changes are exposed.
+
+\section{Two-point reduction and concentration estimates}
+
+\begin{lemma}\label{lem:mixture}
+Any probability law on $\C$ whose atoms have mass at most $1-p$ is a mixture of laws supported on two distinct points with respective masses $1-p,p$.
+\end{lemma}
+\begin{proof}
+If there is an atom $a$ of mass $u>1/2$, sample the other point from the law conditional on being different from $a$. Give $a$ the larger mass with probability $(u-p)/(1-2p)$ and the smaller mass otherwise. The average mass at $a$ is $u$.
+
+Otherwise represent the law by a quantile map on $[0,1)$ after a Borel identification of $\C$ with a Borel subset of the real line. Take the images of a uniform point in $[0,1/2)$ and of its translate by $1/2$. They differ almost surely since the quantile intervals have length at most $1/2$. Randomly order the two points with a fair coin. Their mixture with masses $1-p,p$ has the desired law.
+\end{proof}
+
+Applying the lemma independently and conditioning on all these choices as well as the complementary entries reduces the problem to
+\begin{equation}\label{eq:model}
+ A_{ij}=D_{ij}+w_{ij}\xi_{ij}\quad(\{i,j\}\in E(G)),
+ \qquad A_{ij}=D_{ij}\quad\text{otherwise},
+\end{equation}
+where $D$ is a fixed complex symmetric matrix, $w_{ij}=w_{ji}\ne0$ on $G$, and the unordered-edge variables $\xi_{ij}$ are independent Bernoulli variables of mean $p$. Call an edge active if $\xi_{ij}=1$. Write $\I$ for the event that every vertex has at least one active incident edge. We prove
+\begin{equation}\label{eq:key}
+ \Prob(A\text{ singular},\I)=o(1)
+\end{equation}
+uniformly in the fixed data. In particular the nonzero entries of $D$ need not agree with the graph. The event $\I$ refers to the latent Bernoulli variables.
+
+\begin{lemma}\label{lem:lo}
+A linear combination of $r$ independent Bernoulli variables of mean $p$ with nonzero complex coefficients and an arbitrary constant term has every atom bounded by
+\[
+ 1-q(r),\qquad q(r)=\tfrac12(1-(1-2p)^r).
+\]
+For $r\ge1$ the atom is also at most $C/\sqrt{pr}$. Both bounds remain valid if each variable is replaced by its difference with an independent copy.
+\end{lemma}
+\begin{proof}
+Generate each variable by activating a fair coin with probability $2p$ and taking zero otherwise. If at least one fair coin is active, the conditional atom is at most $1/2$, proving the first estimate. With $u$ fair coins available, project the coefficients onto a real direction on which none vanish and complement coins to make all projected coefficients positive. A fiber is an antichain, so the probability is at most $2^{-u}\binom u{\lfloor u/2\rfloor}$. This bound follows by counting maximal chains through members of the antichain. The binomial lower tail for $u<pr$ and the central binomial estimate give the second assertion. For differences condition on the independent copies.
+\end{proof}
+
+We will use $q(r)\ge pr(1-pr)$ and $q(r)\ge c_1\min(pr,1)$ with an absolute $c_1>0$. The first follows by the first two terms of inclusion--exclusion and the second by $1-2p\le e^{-2p}$.
+
+\begin{lemma}\label{lem:budget}
+Consider independent rows of length $s$ in which $r_i$ designated positions in row $i$ are independent nonconstant two-point variables with masses $p,1-p$, the other entries being fixed. The probability of a common kernel vector nonzero in every coordinate is at most
+\begin{equation}\label{eq:budget}
+ z^{-s}\exp\left(-(1-z)\sum_i q(r_i)\right),\qquad 0<z<1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a surviving history, select a vector of full support in the current kernel. If no such vector exists, kill the history. With conditional probability at least $q(r_i)$ the next row is nonorthogonal to the chosen vector and hence increases the rank. The expectation of $z^{\rk}$ on surviving histories is multiplied by at most $1-(1-z)q(r_i)$. At the end a surviving history contributes at least $z^s$. This proves \eqref{eq:budget}. The same argument starting with fixed equations whose kernel has dimension less than $h$ charges at most $h$ further independent rows. In particular, if the conditional probability of no rank gain at each of $t$ trials is at most $u$, the survival probability is at most $2^t u^{t-h}$, by a union bound over sets of failed trials. All choices here may be made separately on each of finitely many histories.
+\end{proof}
+
+
+\section{Support estimates for principal blocks}
+
+Set $\alpha=m/n$, $\tau=\delta/10$, $j_0=\lceil n/4\rceil$, $b=\lceil n^{15/16}\rceil$, $N=n-b$, $a=\lceil n^{7/8}\rceil$ and $L=\lceil(\log n)^2\rceil$. We order the vertices so that
+\begin{equation}\label{eq:order}
+ |N_G(i)\cap[j]|\ge(\alpha-\tau)j
+   \qquad (i\in[n],\ j_0\le j\le n).
+\end{equation}
+Such an order exists by taking a uniform permutation. Each count is hypergeometric with expectation at least $\alpha j$ and probability $e^{-\Omega_\delta(n)}$ of falling below the specified value by bounded differences. Indeed, expose the first $j$ draws without replacement and take the conditional mean of the final count after each draw. Coupling two possible next draws by swapping their labels in the remaining permutation changes the final count by at most one. Each martingale increment is therefore bounded in absolute value by one, giving the tail bound $\exp(-\tau^2j/2)$ by Azuma's inequality. A union bound over $n^2$ choices suffices.
+
+Write $A_j=A_{[j],[j]}$. For a nonempty set $S\subseteq[j]$ and an omitted set $F\subseteq[j]$ with $|F|\le1$, consider the event
+\[
+ \cG(j,S,F)=
+ \{A_{[j]\setminus F,S}\text{ has a kernel vector of full support on }S\}.
+\]
+Removing a row permits us to treat columns of the inverse as well as null vectors.
+
+\begin{proposition}\label{prop:large}
+With probability $1-o(1)$ none of the events $\cG(j,S,F)$ occurs in either range
+\[
+ j_0\le j\le n,\quad a\le |S|\le j/2,
+ \qquad\text{or}\qquad
+ N\le j\le n,\quad L<|S|\le j/2 .
+\]
+\end{proposition}
+
+\subsection{Small and intermediate sets}
+
+Write $s=|S|$. For $s\le\eta n$ with $\eta>0$ small, use only the rows of $[j]\setminus(S\cup F)$. On the columns $S$ these rows have independent entries because the row and column index sets are disjoint. With $r_i=|N_G(i)\cap S|$ for these rows,
+\[
+ \sum_i r_i\ge s\big((\alpha-\tau)j-s-1\big).
+\]
+For $j\ge N$ the lower bound can be improved to $s(m-b-s-1)$ by counting all missing rows.
+
+First take $s\le n/(\log n)^2$. We have $ps=O(1/\log n)$, and
+$\mu=\sum_i q(r_i)\ge p(1-ps)\sum_i r_i$. Thus
+\[
+ \mu\ge
+ \begin{cases}
+ s(\log n-O_c(1)),& j\ge N,\\
+ \tfrac15 s\log n,& j\ge j_0
+ \end{cases}
+\]
+for large $n$. For the first bound use $pb=o(1)$ and $pm=\log n+c$. For the second use $(\alpha-\tau)/(4\alpha)>1/5$. In \eqref{eq:budget} take $z=1/\log n$. After multiplying by $\binom ns\le(en/s)^s$, the late range contributes at most $(C_c\log n/s)^s$ for each $j,F,s$, and $s>L$. In the earlier range $\log(en/s)\le 1+(\log n)/8$ since $s\ge a$, so the bound is $\exp(-\Omega(s\log n))$. Both are summable with total $o(1)$ even including all $j,F$.
+
+For $n/(\log n)^2<s\le\eta n$, $\sum_i r_i\ge c_2 ns$ for $\eta$ sufficiently small, with $c_2$ absolute. Since $r_i\le s$,
+\[
+ \mu\ge c_1\sum_i\min(pr_i,1)\ge c_1c_2 n\min(ps,1).
+\]
+Use $z=1/2$. When $ps\le1$ the negative exponent is of order $s\log n$ while $\log\binom ns=O(s\log\log n)$. When $ps>1$, choose $\eta$ so small that
+$\eta\log(2e/\eta)<c_1c_2/4$. The total in this range also tends to zero.
+
+\subsection{Large sets and a reserve of independent rows}
+
+Suppose $\eta n<s\le j/2$. For each column of $S$ there are at least
+$9\tau j-1\ge 2\tau n$ random positions in $[j]\setminus(S\cup F)$ for large $n$. Thus there are at least $\tau\eta n$ rows there with $r_i\ge\tau\eta n$. Indeed, fewer such rows would supply fewer than $2\tau\eta n^2$ positions by counting the other rows with the smaller bound.
+
+Fix a set $T$ of $t=\lfloor\tau\eta n/2\rfloor$ such rows, and put $h=\lfloor t/4\rfloor$. Reserve these rows for last and write $J=[j]\setminus(T\cup F)$. We claim
+\begin{equation}\label{eq:subrank}
+ \Prob(\rk A_{J,S}\le s-h)\le\exp(-\Omega_{\delta,\eta}(n\log n)).
+\end{equation}
+If this rank event holds there is a set $H\subset S$ of size $h$ whose columns all lie in the span of the other $s-h$ columns. This follows by keeping a basis and enlarging the retained set. For a fixed $H$, restrict to rows $J\setminus H$ and expose the columns $S\setminus H$ only on these rows. None of the random variables with one endpoint in $H$ has been used. The remaining columns $H$, restricted to the same rows, are independent of one another and of this exposure. Each has at least
+\[
+ (\alpha-\tau)j-t-1-h
+ \ \ge\ (s-h)+\tau n
+\]
+random entries, using $j\ge n/4$.
+
+A vector with $u$ independent such entries and all other entries fixed hits a specified subspace of dimension at most $r\le u$ with probability at most $(1-p)^{u-r}$. Project onto the random coordinates. On the projected subspace at most $r$ pivot coordinates determine all the others. Condition on these pivots and use the atom bound at each remaining coordinate. The same reasoning works for an affine translate. Thus the probability for this $H$ is at most $(1-p)^{h\tau n}$. A union bound over at most $2^n$ choices proves \eqref{eq:subrank}.
+
+Off the rank event, fewer than $h$ dimensions remain. The entries on $T\times S$ are still fresh, since $T$ is disjoint from $S$ and the already exposed rows. At any surviving step with a full-support kernel vector the probability of no rank gain is at most $u=C/\sqrt{p\tau\eta n}=o(1)$ by Lemma~\ref{lem:lo}. The bound $2^t u^{t-h}$ from Lemma~\ref{lem:budget} is $\exp(-\Omega_{\delta,\eta}(n\log\log n))$. This pays for all sets $S$, rows $F$ and sizes $j$. This completes the proof of Proposition~\ref{prop:large}.
+
+\section{Very small supports and a deterministic shift}
+
+The following elementary fact allows the sharp constant at the threshold.
+\begin{lemma}\label{lem:envelope}
+For a fixed linear map $D_0:\C^s\to\C^r$, the supports of all images with at most $u$ nonzero coordinates are contained in a fixed set of size at most $su$.
+\end{lemma}
+\begin{proof}
+Choose a maximal independent family among the sparse images. Their union of supports has the claimed size and supports their entire span.
+\end{proof}
+
+Fix $F\subseteq[n]$ of size zero or one. Define $\mathcal E_F$ to be the event that for some $S\subseteq[n]$, $1\le s=|S|\le L$, both of the following hold.
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item On rows $R=[N]\setminus(S\cup F)$ the matrix with columns $S$ has a full-support kernel vector.
+\item Some active edge anywhere in $G$ is incident on $S$.
+\end{enumerate}
+We claim, uniformly in each fixed $F$,
+\begin{equation}\label{eq:tiny}
+ \Prob(\mathcal E_F)=o(1).
+\end{equation}
+
+Take $u=sL$. For a fixed $S$ the number of active edges on $R\times S$ has mean at most $nsp=O(s\log n)$. The chance of exceeding $u$ is at most $(C/\log n)^{sL}$ by the binomial tail estimate. This is negligible after summing over all $S$ of these sizes. If there are at most $u$ changes and $x$ is the asserted kernel vector, $D_{R,S}x$ is supported on at most $u$ rows. By Lemma~\ref{lem:envelope} it is supported on a deterministic set $B\subset R$ of size at most $su$. In particular, no row of $R\setminus B$ has exactly one active edge to $S$. Such an edge would contribute a nonzero value $w_{ij}x_j$ with no cancellation.
+
+For row $i\in R\setminus B$ let $r_i$ again count its available edges to $S$. The singleton probabilities $a_i=r_i p(1-p)^{r_i-1}$, taken as zero for $r_i=0$, satisfy
+\begin{align*}
+ \sum_i a_i
+ &\ge p\big(1-sp\big)\sum_i r_i\\
+ &\ge sp(1-sp)(m-b-s-1-su)
+ \ge s(\log n+c)-o(1).
+\end{align*}
+The last error is uniform since $s\le L$, $b=O(n^{15/16})$ and $su\le L^3$. The probability of no singleton on these independent rows is at most $n^{-s}e^{-cs+o(1)}$. This remains true if one further specified row is omitted, as $a_i\le sp=o(1)$.
+
+If some edge incident on $S$ is active, it either lies outside $(R\setminus B)\times S$ or belongs to a row with at least two active edges in that array. Edges of the first kind are independent of the array. For the second kind omit the specified row in the last probability bound. A union bound gives the following upper bound for the fixed set $S$, aside from the already discarded tail:
+\begin{equation}\label{eq:touch}
+ n^{-s}e^{-cs+o(1)}
+ \left[ps(b+s+1+su)+n\binom{s}{2}p^2\right].
+\end{equation}
+The bracket is $o(1)$ uniformly. Summing with $\binom ns\le n^s/s!$ gives \eqref{eq:tiny}, since $\sum_{s\ge1}e^{-cs}/s!<\infty$.
+
+The use of a single fixed $F$ in \eqref{eq:tiny} is deliberate. On $\I$, except on an event of probability $o(1)$, $\mathcal E_\varnothing$ does not occur and at most $n/8$ of the events $\mathcal E_{\{i\}}$ occur. For the latter assertion use their expected number and Markov's inequality. The same initial $N$ rows work for every $j\ge N$, even if the set $S$ contains indices after $N$.
+
+
+\section{Exposing a symmetric border}
+
+Write $D_j^{\,0}=\dim\ker A_j$ and abbreviate this nullity by $d$ when $j$ is fixed. The next block is
+\[
+ A_{j+1}=\begin{pmatrix}A_j&v\\v^t&w\end{pmatrix}.
+\]
+Its fresh coordinates are those in $U=N_G(j+1)\cap[j]$. By \eqref{eq:order}, $|U|\ge(1/2+9\tau)j$. With a fixed shift as in \eqref{eq:model}, the diagonal $w$ is fixed. We use ordinary transposes over $\C$.
+
+If a vector $x\in\ker A_j$ has more than $j/2$ nonzero coordinates then at least $9\tau j$ of them belong to $U$. By Lemma~\ref{lem:lo}, conditional on the exposed block,
+\[
+ \Prob(v^t x=0)\le C/\sqrt{np}.
+\]
+On the complementary event the nullity goes down by one. Indeed, in a new kernel vector $(y,t)$ the first block equation multiplied on the left by $x^t$ forces $t=0$. The old kernel is then cut by the nonzero functional $v^t$. Regardless of the outcome the nullity increases by at most one.
+
+For the invertible case we record the necessary quadratic bound.
+\begin{lemma}\label{lem:quad}
+Suppose $j\ge N$, $A_j$ is invertible, and all but at most $n/8$ columns of $B=A_j^{-1}$ have support greater than $j/2$. Then the conditional probability that $A_{j+1}$ is singular is $o(1)$ uniformly.
+\end{lemma}
+\begin{proof}
+By the Schur complement the condition is $v^t Bv=w$. Since $B$ is symmetric, select $P\subset U$ of $\lfloor\tau n\rfloor$ good row indices and put $Q=U\setminus P$. Each of the rows in $P$ has at least $9\tau j-|P|\ge\tau n$ nonzero entries on $Q$ for large $n$.
+
+Use independent copies of the two random subvectors. If the conditional probability in the lemma is $\pi$, the four combinations of old and new subvectors all give the required value with probability at least $\pi^4$. This follows by two applications of Cauchy--Schwarz to the indicator, first averaging over one side and then the other. The alternating sum of the four quadratic expressions gives
+\[
+ 2(v_P-v'_P)^t B_{P,Q}(v_Q-v'_Q)=0.
+\]
+Every coordinate of $B_{P,Q}(v_Q-v'_Q)$ vanishes with probability $O((np)^{-1/2})$ by the linear bound. By Markov's inequality the chance that half or more vanish is $O((np)^{-1/2})$. Otherwise the independent left vector gives another $O((np)^{-1/2})$ bound. Hence $\pi=O((np)^{-1/8})$.
+\end{proof}
+
+\subsection{Two successive ranges of nullities}
+
+We spell out the conditioning because $\I$ involves edges not yet exposed. At each time we check a property of the current matrix only. Discard a history as soon as its current property fails. Expectations on surviving histories mean expectations with the survival indicator included, without division by the survival probability.
+
+For $j_0\le j<N$ require that every nonzero kernel vector with support at least $a$ have support greater than $j/2$. Proposition~\ref{prop:large} bounds the probability of ever failing this property by $o(1)$. When the nullity $d\ge a$, a vector with support at least $a$ exists. For example, take $d$ pivot coordinates of a basis matrix of the kernel and prescribe the value one at all these coordinates. Thus for $d\ge a$ the preceding border estimate gives a decrease with probability at least $1-\epsilon_n$ where $\epsilon_n=o(1)$.
+
+For $N\le j<n$ require that \emph{every} nonzero kernel vector have support greater than $j/2$ and, when $A_j$ is invertible, that at most $n/8$ columns of its inverse have support at most $j/2$. On $\I$ the probability of any failure is $o(1)$ by Proposition~\ref{prop:large} and \eqref{eq:tiny}. Indeed a short inverse column solves $A_jx=e_i$ and hence solves the homogeneous equations with row $i$ removed. For a support of size at most $L$, the restricted core rows supply the first part of $\mathcal E_{\{i\}}$, and $\I$ supplies the second. The same argument with $F=\varnothing$ handles short kernel vectors.
+
+At a surviving late history, a positive nullity goes down by one with probability at least $1-\epsilon_n$, and a zero nullity stays zero with at least that probability by Lemma~\ref{lem:quad}. We have increased $\epsilon_n=o(1)$ to cover both estimates. None of the one-step probabilities has been conditioned on $\I$.
+
+For completeness take the potential $H_r(d)=2^{(d-r)_+}-1$ with a cutoff $r$ equal to either $a$ in the first range or $0$ in the second. On a successful step the potential at most halves. On a failed step it is at most $2H_r(d)+1$. In the first range, if $d<a$ it remains zero even with a unit increase. Thus, writing $M_j$ for the expectation of this potential on surviving histories, we have within either range
+\[
+ M_{j+1}\le(1/2+3\epsilon_n/2)M_j+\epsilon_n
+ \le\tfrac34 M_j+\epsilon_n.
+\]
+Discarding failed histories of the matrix-property check only decreases the left side.
+
+In the first range this gives
+\[
+ M_N\le (3/4)^{N-j_0}2^{j_0}+4\epsilon_n=o(1)
+\]
+since $2(3/4)^3<1$ and $n-N=o(n)$. On any surviving history with $D_N^{\,0}>a$ the potential is at least one. Together with the early failure bound, this gives $D_N^{\,0}\le a$ except with probability $o(1)$. Discard any history violating this bound and reset the cutoff to zero. In the second range,
+\[
+ M_n\le (3/4)^{n-N}2^a+4\epsilon_n=o(1)
+\]
+because $a=o(n-N)$. The terminal potential is at least one on singularity. The discarded histories intersect $\I$ with probability $o(1)$, which proves \eqref{eq:key}.
+
+\section{The extremal probability}
+
+For a fixed set $S$ of $r$ distinct vertices the probability that all of them have no active edges is
+\[
+ (1-p)^{\sum_{i\in S}d_i-e_G(S)}
+  = (1+o(1))\prod_{i\in S}(1-p)^{d_i}.
+\]
+Here $e_G(S)\le\binom r2$ counts the edges internal to $S$ and $r$ is fixed. The equality is uniform. The largest individual probability is $O_c(1/n)$ and $\lambda_G\le e^{-c}$. Thus the $r$th factorial moment of the number of isolated vertices is $\lambda_G^r+o(1)$, with repeated-index terms contributing $o(1)$. Inclusion--exclusion truncated at successively larger fixed even and odd indices gives $\Prob(\I)=e^{-\lambda_G}+o(1)$ uniformly, using the boundedness of $\lambda_G$.
+
+By \eqref{eq:key}, every conditional law \eqref{eq:model} has singularity probability at most $1-e^{-\lambda_G}+o(1)$. All error terms were independent of its coefficients, so the two-point mixture has the same bound. With zero shift and unit weights an isolated vertex forces a zero row. This gives the matching lower bound and proves Theorem~\ref{th:main}.
+
+
+
+\section*{Formal verification}
+\texttt{SparseImage} proves the common support bound for a linear map, the obstruction from a single change, and the spanning-column selection. \texttt{BorderStep} proves strict nullity decrease for a nonorthogonal border, the Schur step and the four-term cancellation. \texttt{Exposure} checks the two-point mixture arithmetic, the generating-function recursion and the exponential drift inequalities. \texttt{DenseMask} checks the overlap, column and row counts and the isolation correction. The probabilistic estimates and limiting argument are in the manuscript. The supplementary exact program checks the deterministic implications on finite examples.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CV} K.~P.~Costello and V.~Vu,
+\href{https://arxiv.org/abs/0711.2696}{On the rank of random sparse matrices},
+Combin.\ Probab.\ Comput.\ \textbf{19} (2010), 321--342.
+\bibitem{CTV} K.~Costello, T.~Tao and V.~Vu,
+\href{https://arxiv.org/abs/math/0505156}{Random symmetric matrices are almost surely non-singular},
+Duke Math.\ J.\ \textbf{135} (2006), 395--413.
+\bibitem{AE} L.~Addario-Berry and L.~Eslava,
+\href{https://arxiv.org/abs/1304.1779}{Hitting time theorems for random matrices}, arXiv:1304.1779.
+\bibitem{LYY} H.~Liang, K.~Yu and T.~Yu,
+\href{https://arxiv.org/abs/2610.39424}{Exponential singularity and rank bounds for random symmetric matrices}, arXiv:2610.39424.
+\bibitem{JLY} J.~Jung, J.~Lee and M.~Yu,
+\href{https://arxiv.org/abs/2603.12879}{Sharp threshold for universality of cokernels of classical random matrix models over the $p$-adic integers}, arXiv:2603.12879.
+\end{thebibliography}
+
+\begin{minipage}{\linewidth}
+\section*{AI disclosure}
+OpenAI Codex assisted with the literature search, mathematical arguments,
+Lean formalization, verification and preparation of this manuscript.
+\end{minipage}
+\end{document}

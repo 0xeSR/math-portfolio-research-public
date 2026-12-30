@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\emergencystretch=1em
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+
+\newtheorem{claim}{Claim}
+\title{An Exact Polynomial-Time Guessing Strategy After Any Known Number of Riffle Shuffles}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a nonenumerative polynomial-time optimal complete-feedback guessing strategy for a deck after any known number of ordinary Gilbert--Shannon--Reeds riffle shuffles. The finite posterior numerator is evaluated through a product of normalized Eulerian polynomials of consecutive unrevealed runs. This supplies the efficient general strategy sought in Diaconis's card-guessing problem and the subsequent multi-riffle question of Krityakierne and Thanatipanonda. Lean source establishes the exact permutation-sum identity and optimality under the classical Bayer--Diaconis law.
+\end{abstract}
+\section{Model and statement}
+Start with cards $0,\dots,n-1$ in increasing order, apply $k\ge0$ independent Gilbert--Shannon--Reeds riffle shuffles, and observe complete feedback after each guess. The unknown next card is always exposed, regardless of correctness. Assume $n\ge1$ and $k$ known. Put $a=2^k$. For the deck $w$ let $D(w)$ be its inverse descent count, the number of $j<n-1$ such that $j+1$ precedes $j$. The classical law~\cite{bayer} is
+\[
+ \Pr(w)=a^{-n}\binom{n+a-1-D(w)}n,
+\]
+with binomial coefficient zero if its upper argument is smaller than $n$. The composition law for $a$-shuffles and the stable-sort inverse shuffle give this formula: count nondecreasing label assignments, requiring strict increase at each descent of the inverse permutation, by subtracting the cumulative strict increases and applying stars and bars.
+\begin{theorem}
+For every $n,k$ there exists an exact complete-feedback rule, polynomial in $n,k$, maximizing the expected total score after $k$ ordinary GSR riffle shuffles. It is specified below by normalized Eulerian polynomial products and exact prefix-mass maximization.
+\end{theorem}
+The problem is the efficient general strategy question in Diaconis~\cite{diaconis}, Problem 8, and the multi-riffle question of Krityakierne and Thanatipanonda~\cite{kt}, Section 3. Their posterior maximization criterion and the disproof of McGrath's conjecture are prior; we do not claim either.
+\section{Run representation}
+Maintain the maximal consecutive runs of unrevealed original labels and a count $d$ of inverse descents already determined. Initially there is one run of length $n$ and $d=0$. If revealing $x$ in a current run of length $l$ leaves $j$ labels below it in that run, replace the run by pieces of lengths $j,l-1-j$ and increment $d$ by $[j>0]$.
+Indeed the adjacent original pair $(x-1,x)$ contributes a new inverse descent exactly when $x-1$ is still unrevealed. The pair $(x,x+1)$ cannot contribute when $x+1$ is still unrevealed. Previously resolved pairs are unchanged. By induction over the prefix, all unassigned inverse descents are internal to the current runs.
+\section{Exact suffix polynomial}
+Define rational polynomials
+\[
+ B_0(z)=1,\qquad
+ B_l(z)=\frac1l\sum_{j=0}^{l-1}z^{[j>0]} B_j(z)B_{l-1-j}(z)
+ \quad(l\ge1).
+\]
+For a list $L=(l_1,\dots,l_s)$ of current run lengths with $r=\sum_i l_i$, put $F_L(z)=r!\prod_i B_{l_i}(z)$.
+\begin{claim}
+$F_L$ is the generating polynomial obtained by summing $z$ to the power of the number of unresolved inverse descents over all actual suffix permutations.
+\end{claim}
+\begin{proof}
+When $r=0$ the only suffix is empty. Otherwise the first card belongs to a unique run $i$ and position $j$. It resolves $[j>0]$ descents and splits that run as above. Using induction for each resulting suffix state gives
+\begin{align*}
+ (r-1)!\sum_i\left(\prod_{v\ne i}B_{l_v}\right)
+       \sum_{j=0}^{l_i-1}z^{[j>0]}B_jB_{l_i-1-j}
+ &= (r-1)!\sum_i l_i\prod_v B_{l_v}\\
+ &=r!\prod_v B_{l_v}.
+\end{align*}
+An empty run contributes no choice and has factor $B_0=1$. The recurrence proves the claim, including the zero case. Taking one run shows $l!B_l$ is the ordinary Eulerian descent polynomial, since inversion preserves the enumerator.
+\end{proof}
+\section{Posterior evaluation and optimal policy}
+For any valid prefix $q$, obtain $d,L$ by replaying the run updates. The exact unnormalized prefix mass is
+\[
+ M(q)=\sum_{j=0}^r[z^j]F_L(z)\binom{n+2^k-1-d-j}n.
+\]
+This is the actual finite permutation sum of the classical weights of all decks extending $q$. At a reachable prefix $h$, guess the smallest remaining label $x$ maximizing $M((h,x))$. Its posterior probability is $M((h,x))/M(h)$; the positive denominator is independent of the guess. Nonremaining cards have probability zero.
+
+Complete feedback ensures the distribution of prefixes is independent of guesses. Expressing the total expected score as a sum over prefix nodes, the rule individually maximizes each summand and hence the whole score. Conditioning on private coins shows that randomized policies cannot improve it. We do not claim an efficient computation of the unconditional optimal expected score or its distribution.
+\section{Complexity and formal proof}
+Dense coefficient arrays have degree at most $n$. Using naive convolution, precomputing $B_0,\dots,B_n$ needs $O(n^4)$ rational operations. Each candidate product uses at most $n$ convolutions, costing $O(n^3)$ operations; at most $n$ candidates at $n$ stages give a conservative $O(n^5)$ full-game bound. Binomial coefficients use $n$ product factors; $2^k$ has $k+1$ bits. Coefficients of $B_l$ are nonnegative counts divided by $l!$, so denominators divide $l!$ and products across runs have denominators dividing $r!$. Factorials use $O(n\log(n+1))$ bits, and the binomial weights use $O(n(k+\log(n+1)))$ bits. Exact reduced rational arithmetic therefore has polynomial bit complexity in $n,k$.
+
+The supplied Lean model defines the classical binomial law and proves all new run structures, suffix identities, prefix mass evaluation, and weighted optimization against arbitrary deterministic policies. In particular, \texttt{actualPoly\_eq\_fast}, \texttt{prefixMass\_eq}, and \texttt{riffle\_optimal} connect the algorithm to actual labelled permutations for arbitrary deck size and shuffle count. The classical physical probability law, the score normalization, randomized-policy extension and computational complexity are mathematical arguments, not separate mechanized theorems. Eleven historical Lean 4.19 trust-zero module builds and an independent replay audit are included; hashes were checked, but no new principal replay was performed during this intake audit.
+
+The literature includes the one-riffle result of Liu~\cite{liu} and the multi-riffle enumeration methods of Krityakierne and Thanatipanonda~\cite{kt}. Our contribution is the efficient nonenumerative posterior formula, not their previously established maximization criterion or counterexample to McGrath. Targeted literature searches found no matching algorithm; priority is not asserted.
+\begin{thebibliography}{9}
+\bibitem{bayer} D. Bayer and P. Diaconis, Trailing the dovetail shuffle to its lair, \emph{Ann. Appl. Probab.} 2, 294--313, 1992. \href{https://doi.org/10.1214/aoap/1177005705}{doi:10.1214/aoap/1177005705}.
+\bibitem{diaconis} P. Diaconis, Mathematical Developments from the Analysis of Riffle Shuffling, in \emph{Groups, Combinatorics and Geometry}, 73--97, 2003; Stanford report 2002-16. \href{https://purl.stanford.edu/nj257wm2658}{Archival record}.
+\bibitem{kt} T. Krityakierne and T. A. Thanatipanonda, The Card Guessing Game: A generating function approach, \emph{J. Symbolic Computation} 115, 1--17, 2023. \href{https://doi.org/10.1016/j.jsc.2022.07.001}{doi:10.1016/j.jsc.2022.07.001}.
+\bibitem{liu} P. Liu, On card guessing game with one time riffle shuffle and complete feedback, \emph{Discrete Applied Mathematics} 288, 270--278, 2021. \href{https://arxiv.org/abs/1908.07718}{arXiv:1908.07718}.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

@@ -1,0 +1,61 @@
+\section{Further actual-record spectral and finite-size estimates}
+\label{sec:v10-extra-spectral}
+
+\subsection{The opposite spectral tail on sublinear windows}
+\label{sec:v10-upper-spectral}
+Write \(\rho_{L,T}\) for the normalized mixed-input posterior on the reference or on the physical output (their nonzero spectra agree), and \(h_{L,T}=L^{-1}\mathbb E S(\rho_{L,T})\). All records and averages in this section are actual Born records.
+
+\begin{theorem}[Upper surprisal tail]
+\label{thm:v10-upper-tail}
+In the ordinary even-ring Haar-projective model, for each fixed \(\epsilon>0\) and integer \(T\geq1\) with \(T=o(L)\),
+\[
+ \mathbb E\Tr\left[\rho_{L,T}
+   1_{\rho_{L,T}\leq2^{-(h_{L,T}+\epsilon)L}}\right]
+ \leq C_\epsilon e^{-c_\epsilon L/(T+1)}.
+\]
+If additionally \(T\to\infty\), then \(h_{L,T}\to h_\infty\). Combining with Theorem~\ref{thm:full-record-sublinear} gives the two-sided spectral typicality at density \(h_\infty\) (with the high-eigenmass side nontrivial only for \(h_\infty>0\)).
+\end{theorem}
+\begin{proof}
+Partition the ring into consecutive even blocks of widths at most \(\ell\), all but possibly one of width \(\ell\), where \(\ell\) is a sufficiently large even multiple of \((T+1)/\epsilon\). Forget the Haar controls of gates crossing block seams and the two immediate site outcomes (retain masks). A forgotten group costs at most \(6\log_2d\) in mean conditional reference entropy. Indeed let \(W=(U,a)\) be that group, \(P\) earlier retained labels and \(F\) later retained labels in chronological order; masks may be fixed in advance. The increase is
+\[
+ I(R:W\mid PF)\leq I(RF:W\mid P)\leq I(RQ_{\rm after}:W\mid P).
+\]
+The last inequality is DPI for the later record channel from the post-step physical state. The fresh pair gate label \(U\) contributes at most \(2\log_2(d^2)\) by entropy increase under local twirling (Araki--Lieb and subadditivity); the recorded site outcomes contribute at most \(2\log_2d\). The same argument with final physical output in place of \(R\) bounds the mean output entropy cost. This bound holds with arbitrary subsets of other groups already forgotten.
+
+Averaging every crossing Haar gate is exact pair replacement on its two sites, even with an entangled spectator. Its forgotten immediate projective outcome averaging is unital. Thus the coarse instrument is a product of independent block channels from the product-EPR input (or maximally mixed physical input). The coarse posterior is \(\sigma(z)=\bigotimes_j\sigma_j(z_j)\) and is the conditional mean of the fine posterior given the retained labels \(z\). Coarse block labels are independent. With \(M=\Theta(L/\ell)\) blocks and at most \(MT\) forgotten groups,
+\[
+ \mu=\mathbb E S(\sigma)\leq Lh_{L,T}+6MT\log_2d
+ \leq L(h_{L,T}+\epsilon/4)
+\]
+by choice of \(\ell\) for all sufficiently large \(L\).
+
+Sample one eigenvalue of each independent block state by its spectral mass, and let \(W_j\) be their negative base-two logarithms. Then \(\sum_jW_j\) is the coarse spectral surprisal, of mean \(\mu\). The block dimension bound gives
+\(\Pr(W_j/\ell>u)\leq2^{-\ell(u-\log_2d)}\) for \(u>\log_2d\), also for a shorter block. Taylor expansion and this tail bound give uniformly
+\(\mathbb E e^{s(W_j/\ell-\mathbb EW_j/\ell)}\leq e^{C_ds^2}\)
+for \(0\leq s\leq(\ln2)/2\). Chernoff therefore bounds coarse spectral mass below \(b'=2^{-(h_{L,T}+\epsilon/2)L}\) by \(e^{-c_\epsilon M}\).
+
+For \(b=2^{-(h_{L,T}+\epsilon)L}\), the function \(F_b(\rho)=\Tr\min(\rho,bI)=1-\Tr(\rho-bI)_+\) is concave. Hence its fine mean is at most its coarse mean. For the coarse state \(F_b(\sigma)\leq\Tr[\sigma1_{\sigma\leq b'}]+b/b'\), because the number of eigenvalues above \(b'\) is at most \(1/b'\). The fine spectral mass below \(b\) is at most \(F_b\), yielding the stated bound.
+
+Finally, let \(g_{L,T}\) be the mean coarse entropy per site obtained by forgetting the sole periodic seam of a width-\(L\) ring. Then \(0\leq g_{L,T}-h_{L,T}\leq6T\log_2d/L\). Tile a much larger ring by width-\(L\) blocks with the same seam coarsening and take its thermodynamic limit at fixed \(L,T\); this gives \(0\leq g_{L,T}-h_T\leq6T\log_2d/L\). Thus \(|h_{L,T}-h_T|\leq6T\log_2d/L\) and the convergence follows from \(h_T\downarrow h_\infty\).
+\end{proof}
+
+The same coarse-product method applies to macroscopic output subregions, and forgetting the entire earlier record before a fixed recent window leaves product maximally mixed by unitality. These are the physical-output upper spectral estimates used below. They do not give a late-time high-eigenmass lower cutoff.
+
+\subsection{Exact persistent separators at finite depth}
+\label{sec:v10-persistent-separators}
+\begin{lemma}[Persistent-bond finite-size comparison]
+\label{lem:v10-persistent}
+For \(0<p<1\), fixed or varying \(1\leq T\leq L/8\), even \(L\) sufficiently large,
+\[
+ |h_{L,T}-h_T|\leq2\log_2d\,e^{-cLp^{2T}}
+\]
+for an absolute \(c>0\). Moreover, conditioned on the full record, the posterior factors exactly over the segments between persistent cuts.
+\end{lemma}
+\begin{proof}
+Candidate cut bonds are the inactive matching of the first layer, disjoint physical pairs. A cut is persistent when both endpoints are monitored after every one of the \(T\) layers. Events are independent mask events of probability \(\pi=p^{2T}\). The first layer has no crossing gate. Every later crossing gate has two known product inputs from the preceding endpoint monitors, and both outputs immediately measured rank one; for fixed full record it contributes a scalar matrix element and prescribed product basis kets. Thus the global unnormalized conditional vector factors into local segment vectors and crossing scalars. Normalization cancels the scalars, yielding the product of normalized segment states; each normalized segment depends only on its internal records and prescribed endpoint outcomes. This does not assume that fine record probabilities factor across cuts.
+
+For a fixed site \(i\), the chance there is not a persistent cut on both sides within distance \(L/4-O(1)\) is at most \(2e^{-cL\pi}\), since each side contains \(L/8-O(1)\) disjoint candidates. Couple mask variables on the unwrapped radius-\(L/2\) arc to those of the infinite chain. On the complementary event the entire segment of \(i\) agrees in both geometries. Its required local records have backward causal ancestors within distance \(T+1\) of that segment, inside the coupled arc. Their joint marginal law agrees exactly, conditional on the relevant masks: nonancestor operations are summed out by trace preservation, with independent controls and product input. There is no conditioning on distant quantum outcomes.
+
+Assign each site its segment entropy divided by segment length (in \([0,\log_2d]\)); if no cuts assign total entropy divided by \(L\). The average equals the total entropy density by conditional factorization. The finite/infinite local mean discrepancy is at most \(\log_2d\) times the exceptional probability. Averaging both parity classes gives the displayed estimate, since for fixed \(T\) the infinite mean equals \(h_T\) upon taking the thermodynamic limit.
+\end{proof}
+In particular the estimate is stretched exponentially small throughout \(T\leq \alpha\ln L\) for fixed \(\alpha<1/(2\ln(1/p))\). It does not bound the convergence rate of \(h_T\) to \(h_\infty\) or reach the winding regime.

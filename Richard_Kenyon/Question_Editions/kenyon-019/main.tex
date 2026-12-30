@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Optimal disk packings in a tangent gap with a finite budget},
+pdfsubject={Kenyon research questions, no. 19}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Optimal disk packings in a\\tangent gap with a finite budget}\\[0.4em]
+\large Kenyon research questions, no. 19}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The greedy packing of the unit gap has total area $\pi(\zeta(3)/\zeta(4)-1)$, as established by Ferudun. We classify all optimizers with at most $N$ disks and find the asymptotic deficit $9/(\pi^3 N)$.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Ferudun~\cite{F}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Does the recursive packing maximize the total area of disks tangent to the base line inside the gap between two tangent unit disks?~\cite{QuestionSource}
+
+The original problem allows infinitely many interior disks. Theorem 1.1 of \cite{F} treats exactly that case. The following proof adapts Ferudun's chain motion to a finite budget, moving each affected subpacking with its parents. The unlimited bound follows by applying the finite inequalities to every finite subfamily, without assuming that an arbitrary competitor has an ordering by tangencies.
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\section{The finite question}
+Propp and Kenyon \cite[Problem 7]{O} ask about the maximum area in the gap between two unit disks tangent to each other and to a common line. Ferudun \cite{F} proves the unrestricted greedy bound, more generally for powers of radius greater than one, by an auxiliary weight and a tangent-chain deformation. We use the same geometric setup and deformation. The additional issue is a prescribed number of disks. Under a deformation the finite collections inside the smaller gaps must move too. We control their derivatives using which primitive labels are present in the collection.
+
+The \emph{size} of a disk is the positive square root of its radius. A disk of size $s$ resting on the horizontal axis at $x$ has center $(x,s^2)$. Fix two such disks of sizes $a,b$, based at $0,2ab$ respectively. In the gap we allow disks with base points strictly between these two, all interiors disjoint including those of the parents. The greedy family inserts the largest possible disk between the parents, then repeats recursively in the two tangent gaps so created.
+
+\begin{theorem}\label{main}
+Let $g_1\ge g_2\ge\cdots$ be the greedy sizes, including multiplicities. They are the numbers
+\begin{equation}\label{labels}
+       h_{mn}(a,b)=\left(\frac m a+\frac n b\right)^{-1},
+                 \qquad m,n\ge1,\quad \gcd(m,n)=1 .
+\end{equation}
+If $s_1\ge\cdots\ge s_N\ge0$ are the ordered sizes of any packing with at most $N$ disks, padded by zeros, then
+\[
+                    \sum_{i=1}^j s_i^{5/2}\le\sum_{i=1}^j g_i^{5/2}
+                      \qquad(1\le j\le N).
+\]
+Equality at $j=N$ occurs precisely for the $N$ largest greedy disks, allowing any choices among ties. The same assertion, including the equality characterization, holds with $s_i^{5/2},g_i^{5/2}$ replaced by $s_i^p,g_i^p$ for each real $p\ge5/2$.
+\end{theorem}
+
+Area corresponds to $p=4$ with an overall factor of $\pi$. The exponent $5/2$ here is a sufficient threshold. We make no optimality claim for this threshold.
+
+\section{The greedy labels and free subgaps}
+Squaring the center distance shows that nonoverlap for sizes $s,t$ is equivalent to a distance of at least $2st$ between their base points. In particular an interior disk between tangent parents of sizes $u,v$ has size at most $uv/(u+v)$, with equality only for the unique disk tangent to both. This size is strictly smaller than each parent size.
+
+Assign the parents the labels $(1,0),(0,1)$. At each insertion label the new disk by the sum of its two parent labels. The insertion rule gives \eqref{labels}. Neighboring label vectors form a unimodular pair, and every positive primitive pair appears exactly once. Indeed in a cone generated by neighboring labels subtract the smaller of the two positive integer coefficients from the larger and descend to the indicated subcone. Equality of the coefficients means the inserted label itself by primitivity. The recursion terminates by descent of their sum. Only finitely many labels have size above each positive threshold, and every ancestor is larger than its descendants. Thus a selection of the first $N$ labels gives a valid greedy insertion order up to ties.
+
+For any ordered chain of mutually nonoverlapping disks with consecutive tangencies, one can fill its consecutive gaps independently. To verify this, an interior disk has size smaller than each of its own two parents. For disks in two gaps sharing a parent, the two lower bounds on distances to the common base point already imply their mutual separation. For disjoint gaps with different intervening endpoints, use the separation of those endpoints. A disk outside a given gap is likewise separated from every inserted disk by comparison with the nearer endpoint whenever it is another member of the original chain.
+
+\section{Curvature of a finite collection}
+Fix $u,v>0$ and any set $I$ indexing the $K$ largest sizes in \eqref{labels} for these parents, where $K$ may be zero. In differentiating we keep the labels fixed, including the decision at any tie. For a term write
+\[
+        h=h_{mn}(u,v),\qquad A=mh/u,\quad B=nh/v,\qquad A+B=1.
+\]
+For $p>2$ define
+\[
+ D_u=\sum_I h^p((p+1)A^2-2A),\qquad
+ D_v=\sum_I h^p((p+1)B^2-2B).
+\]
+Let the two parent sizes be smooth functions of a parameter, and put $x=u'/u$, $y=v'/v$. By twice differentiating the reciprocal defining $h$,
+\begin{equation}\label{hessian}
+ \frac{(h^p)''}{p}=h^p\left[
+       (p+1)(Ax+By)^2-2(Ax^2+By^2)+A\frac{u''}{u}+B\frac{v''}{v}\right].
+\end{equation}
+Indeed for $w=1/h$ we have $w'/w=-Ax-By$ and $w''/w=2(Ax^2+By^2)-A u''/u-B v''/v$.
+
+\begin{lemma}\label{est}
+For $p=5/2$ and every such $I$,
+\[
+ D_u\ge-\tfrac4{15}u^p,\qquad D_v\ge-\tfrac4{15}v^p,\qquad
+                        \sum_I h^p\le(uv)^{p/2}.
+\]
+\end{lemma}
+\begin{proof}
+We use $\zeta(5/2)>4/3$ and $\zeta(3/2)<8/3$. For the former sum the first five terms and integrate the tail from six for a lower bound. For the latter use the same five terms and integrate from five for an upper bound. The numerical comparisons are checked using the rational enclosures
+\[
+ .707<2^{-1/2}<.708,\quad .577<3^{-1/2}<.578,\quad
+ .447<5^{-1/2}<.448,\quad 6^{-1/2}>.408 .
+\]
+All decimals here denote exact rationals.
+
+To bound the sum of powers, extend to all positive primitive pairs. Removing primitivity multiplies this total by $\zeta(p)$ by homogeneity. By convexity the value at a lattice point is at most the integral over the unit square centered there. Thus
+\[
+ \sum_I h^p
+ \le\frac{1}{\zeta(p)}\int_{1/2}^\infty\int_{1/2}^\infty
+             (s/u+t/v)^{-p}\,ds\,dt
+ =\frac{uv}{\zeta(p)(p-1)(p-2)}
+     \left(\frac{1/u+1/v}{2}\right)^{2-p}
+ \le (uv)^{p/2}.
+\]
+
+For the diagonal estimate put $r=v/u$ and $f(x)=(3/2-2x)/(1+x)^{9/2}$. The summand in $D_u/u^p$ is $m^{-p} f(n/(rm))$. Write $f=f_+-f_-$ for its nonnegative parts. The negative part is supported on $x\ge3/4$, increases to $x=5/4$ and then decreases. Its integral and maximum are
+\[
+       J=\int_0^\infty f_-(x)\,dx=\frac25(4/7)^{7/2}<1/17,\qquad
+       H=f_-(5/4)=(2/3)^9<1/36.
+\]
+A unimodal nonnegative function summed at positive multiples of a spacing $\delta$ gives at most its integral divided by $\delta$ plus its maximum. Indeed each superlevel interval contains at most one more sample than its length divided by $\delta$. Applying this to each $m$ and again removing the common factors of the labels gives
+\[
+  \sum_{\gcd(m,n)=1}m^{-p} f_-(n/(rm))
+       \le \frac{\sum_{m\ge1}m^{-p}(rmJ+H)}{\zeta(p)}
+       \le 2rJ+H ,
+\]
+where the indices in this sum are positive. This bounds all the possible negative mass.
+
+If a negative term is present, its size is less than $(4/7)u$. All the positive terms with $m=1$ must therefore occur, since they have larger sizes and are primitive. Write $P=\sum_{n\ge1} f_+(n/r)$. We then have $D_u/u^p\ge P-2rJ-H$. Three estimates suffice.
+
+\begin{itemize}
+\item For $0<r\le2$, discard $P$. The loss is bounded by $4/17+1/36<4/15$.
+\item For $2\le r\le5$, retain $f(1/r)$. One has
+\[
+       \frac{f(1/r)}{r-4/3}=\frac{3r^{7/2}}{2(r+1)^{9/2}}\ge\frac19 .
+\]
+The minimum is at an endpoint since the derivative changes sign from positive to negative at $7/2$. Both endpoint tests follow by squaring. Hence the loss is at most $2r/17+1/36-(r-4/3)/9<4/15$.
+\item For $r\ge5$, the function $f_+$ is convex. This follows from $f'(x)=7(x-5/4)/(1+x)^{11/2}$ up to $3/4$, and the derivative jumps upward to zero there. The trapezoidal upper bound for its integral gives
+\[
+              P\ge r\int_0^\infty f_+(x)\,dx-f_+(0)/2
+                 =r(1/5+J)-3/4.
+\]
+Now $2rJ+H-P\le r(1/17-1/5)+1/36+3/4<4/15$.
+\end{itemize}
+With no negative term the diagonal bound is immediate. Exchange $u,v$ for the second one.
+\end{proof}
+
+For $u'',v''\ge0$ the acceleration terms in \eqref{hessian} are nonnegative. The mixed term after summation is bounded below by
+\[
+ -2(p+1)|xy|\sum_I h^p AB\ \ge\
+        -\frac{p+1}{4}(u^p x^2+v^p y^2),
+\]
+using $4AB\le1$, Lemma~\ref{est} and the arithmetic-geometric mean inequality. We use this charge only in a gap where both parents move. In a gap with one parent fixed the mixed term vanishes.
+
+\section{Forcing the first disk}
+\begin{proof}[Proof of Theorem~\ref{main} for $p=5/2$]
+Fix $p=5/2$. We argue by induction on $N$, simultaneously for all parent sizes. The empty case is immediate. The feasible region with $N$ ordered base points, allowing zero sizes, is compact by the parent inequalities and closed pairwise constraints. A maximum uses exactly $N$ positive disks. Indeed if fewer are used, one may insert an arbitrarily small positive disk at a new base point strictly between the parents.
+
+Each interior disk has a tangent neighbor on each side. If there is slack in all the inequalities to its right, move its base point right by a small $\delta>0$ and increase its size by $\delta/(2S)$, where $S$ is the largest size present including the parents. The inequalities against disks on the left persist, and those on the right hold for sufficiently small $\delta$. This contradicts maximality. The other direction is symmetric.
+
+Following tangencies gives a strictly increasing chain of base points from the left parent to the right parent through an interior disk. Choose a shortest such chain, excluding the direct parent-to-parent edge. Unless the chain already has just one interior disk, every nonconsecutive inequality on the chain except that between the original parents is strict. Any other tangency would give a shorter chain through at least one interior disk. The disks outside the chain belong to consecutive gaps. In each gap the restricted packing must maximize its own objective for its own count by the independent filling observation. The induction hypothesis applies to these smaller counts, so each such packing consists of a selected initial segment of the greedy labels in its gap.
+
+Suppose there are at least two interior disks in the chain. Denote the sizes of four successive members, starting at the left parent, by $a,s,t,b_0$. Move just the middle two chain members, prescribing the new sizes
+\[
+             s(z)=(s+b_0)e^z-b_0,\qquad
+             t(z)=(t+a)e^{-z}-a .
+\]
+The three spacings sum to the same distance because
+\[
+          a s(z)+s(z)t(z)+t(z)b_0
+                =(s(z)+b_0)(t(z)+a)-ab_0.
+\]
+Use consecutive tangency to reset the two base points. In a neighborhood of $z=0$ the sizes stay positive and all required strict inequalities on the chain persist. In each of the three changing gaps place the same chosen labels as before, with their new sizes and positions. These remain feasible for either sign of $z$ without a requirement that the chosen labels stay optimal. Their sizes depend smoothly on $z$.
+
+At $z=0$ put $X=s'(0)/s$, $Y=t'(0)/t$, and $Z=s^pX^2+t^pY^2>0$. Divide all second derivatives by $p$. The two moving chain members contribute at least $(p-1)Z$, since their accelerations are positive. Each member occurs at two ends of changing gaps, so the total diagonal loss is at most $2(4/15)Z$ by Lemma~\ref{est}. Only the middle gap has a mixed term. Consequently the objective has divided second derivative at least
+\[
+          \left(\frac32-\frac8{15}-\frac78\right) Z
+                             =\frac{11}{120}Z>0.
+\]
+This contradicts local maximality at the interior parameter $z=0$.
+
+Thus the shortest chain has only one interior disk. It is tangent to both parents and is the first greedy insertion. The other disks are greedy selections in the two resulting gaps. Maximizing over the split of the remaining budget selects the largest $N-1$ terms of the merged lists, since the global initial segment restricts to an initial segment in each list. Every other choice except at ties is strictly inferior. This proves the classification. Applying the result to the subpacking consisting of any $j$ largest disks gives the partial-sum inequalities.
+\end{proof}
+
+\paragraph{Other powers.}
+Let $u_i=s_i^{5/2}$ and $v_i=g_i^{5/2}$. In decreasing order the partial-sum inequalities imply for each $t\ge0$ that
+\[
+       \sum_{i=1}^N (u_i-t)_+
+         =\max_{0\le j\le N}\left(\sum_{i=1}^j u_i-jt\right)
+         \le\sum_{i=1}^N (v_i-t)_+.
+\]
+For $b>1$, integrate against $b(b-1)t^{b-2}\,dt$ to compare the sums of $b$th powers. This gives every $p>5/2$ by taking $b=2p/5$. Equality implies equality of the continuous threshold sums for all $t>0$, hence also at zero. The equality characterization already proved applies. This finishes Theorem~\ref{main}.
+
+\section{Exact area at a given budget}
+Take $a=b=1$ and let $A_N$ be the maximum total area of at most $N$ interior disks. Write $F(M)=\sum_{2\le j\le M}\varphi(j)$ with Euler's totient $\varphi$. For $F(M)\le N<F(M+1)$ we have
+\[
+     \frac{A_N}{\pi}=\sum_{2\le j\le M}\frac{\varphi(j)}{j^4}
+                            +\frac{N-F(M)}{(M+1)^4}.
+\]
+Indeed there are precisely $\varphi(j)$ primitive positive pairs with sum $j$. Every choice at the last tie is possible. Passing to the limit gives the unrestricted value
+\[
+       A_\infty=\pi\left(\frac{\zeta(3)}{\zeta(4)}-1\right)
+\]
+of \cite{F}. Here one can sum $\varphi(j)=\sum_{d\mid j}\mu(d)j/d$ using the M\"obius function $\mu$. The unrestricted upper bound follows by applying the finite result to every finite subfamily. There are at most countably many positive disks by disjoint interiors.
+
+The same divisor sum and $\sum_{d\ge1}\mu(d)/d^2=1/\zeta(2)$ give
+\[
+ F(M)=cM^2+O(M\log(2M)),\qquad c=\frac{1}{2\zeta(2)}=\frac3{\pi^2}.
+\]
+In fact sum $\mu(d)\lfloor M/d\rfloor(\lfloor M/d\rfloor+1)/2$ over $d\le M$ and subtract one. By partial summation the remaining area after $F(M)$ disks, divided by $\pi$, is
+\[
+  -\frac{F(M)}{M^4}+4\int_M^\infty\frac{F(x)}{x^5}\,dx
+       =\frac c{M^2}+O(M^{-3}\log(2M)).
+\]
+The partial last layer changes this by at most $(M+1)^{-3}$. As $N=cM^2+O(M\log(2M))$ we obtain
+\[
+             A_\infty-A_N=\frac9{\pi^3 N}
+                      +O\left(\frac{\log(2N)}{N^{3/2}}\right).
+\]
+
+The same argument works for arbitrary parent sizes $a,b$. Counting the positive pairs $m/a+n/b\le T$ gives $abT^2/2+O_{a,b}(T+1)$ by summing the integer parts row by row. M\"obius inversion up to $T/(1/a+1/b)$ counts the primitive pairs with leading coefficient $c_{a,b}=ab/(2\zeta(2))$ and error $O_{a,b}(T\log(2T))$. A line of constant $m/a+n/b$ contains $O_{a,b}(T+1)$ of the pairs, so ties do not change the leading term. For every fixed $p\ge5/2$ the optimal loss in the sum of powers is consequently
+\[
+             \sum_{i>N} g_i^p
+          \sim \frac{2}{p-2}\,c_{a,b}^{p/2}N^{1-p/2}.
+\]
+Indeed the integral term in partial summation at cutoff $T$ contributes $p c_{a,b}T^{2-p}/(p-2)$ to leading order, and the endpoint subtracts $c_{a,b}T^{2-p}$.
+
+\section{A simpler curvature check for area}
+For the area application one may use the induction at $p=3$ and the threshold comparison with power $4/3$. We include the estimates since they need no bound for a nonintegral zeta value. With $r=v/u$, summing over all positive pairs gives
+\[
+   \sum_I (h/u)^3 \le
+        \sum_{m=1}^\infty\int_0^\infty(m+x/r)^{-3}\,dx
+        =\tfrac r2\sum_{m\ge1}m^{-2}\le r .
+\]
+Thus the sum of cubes is at most $u^2v$ and $v^2u$, hence at most $(uv)^{3/2}$.
+
+For the first diagonal, $4A^2-2A\ge-1/4$. A negative term requires $A<1/2$, or $n>rm$. For fixed $m$, bound the first such term separately and the rest by an integral. This gives
+\[
+ \sum_{n>rm}(m+n/r)^{-3}
+       \le (2m)^{-3}+\int_{rm}^\infty (m+x/r)^{-3}\,dx
+       =\frac1{8m^3}+\frac r{8m^2}.
+\]
+The total negative contribution to $D_u/u^3$ is therefore at worst $-(1+r)/16$. If there is a negative term, it has size below $u/2$, so all labels $(1,n)$ for $1\le n\le r/4$ must occur in $I$. They have $A=h/u\ge4/5$ and each contributes at least $(4/5)^3\cdot24/25>1/4$ to $D_u/u^3$. We obtain
+\[
+             D_u/u^3\ge\tfrac14\lfloor r/4\rfloor-(1+r)/16
+                       \ge-5/16 .
+\]
+With no negative term the same bound holds. The symmetric estimate for $D_v$ follows by exchange. Now the positive coefficient in the chain proof is $2-2(5/16)-1=3/8$.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Ford19.tangent} and \texttt{GreedyGap.chain} check the geometric identities. \texttt{GreedyGap.second} and the FordTail estimates check the curvature algebra and numerical bounds. The chain selection, differentiation and passage to infinite packings are proved in the text.\par}
+
+The accompanying \texttt{Kenyon019.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{O} J. Propp and R. Kenyon, Problem 7, \emph{Discrete Differential Geometry}, Oberwolfach problem session, 2015, \href{https://page.mi.fu-berlin.de/rote/Kram/OWR-DDG15-problems.pdf\#page=4}{problem list}.
+\bibitem{F} A. Ferudun, \emph{The Ford-Circle Packing Has Maximum Area: An Answer to a Question of Propp and Kenyon}, \href{https://eulersolve.org/papers/owr-13498-011/paper.pdf}{preprint}, 2026.
+\bibitem{QuestionSource} Jim Propp, Richard Kenyon, \href{https://publications.mfo.de/bitstream/handle/mfo/3460/OWR_2015_13.pdf?isAllowed=y&sequence=1\#page=62}{Discrete Differential Geometry, 2015, Oberwolfach 2015, Problem 7}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

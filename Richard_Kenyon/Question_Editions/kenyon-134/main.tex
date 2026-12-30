@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Scalar Exchange Tests for Multideterminantal Polynomials},
+pdfsubject={Kenyon research questions, no. 134}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Scalar Exchange Tests for\\Multideterminantal Polynomials}\\[0.4em]
+\large Kenyon research questions, no. 134}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A finite system of scalar quadratic exchanges and sign constraints characterizes the characteristic polynomials for all numbers of colors and sites. Every binary homogeneous probability polynomial occurs. A mixture of pure powers of degree at least two occurs exactly when at most two coefficients are positive.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Characterize the possible characteristic polynomials of k-determinantal measures~\cite{QuestionSource}.
+
+A positive transversal supplies a coordinate basis. Single-column exchanges reconstruct arbitrary ordered minors, reducing the question to real scalar feasibility. The binary construction needs no feasibility search and includes zero endpoint coefficients.
+
+\section{Scalar coordinates}
+For each position $i$ choose one column from the matrices $A_1,\ldots,A_k$ of order $n$, using the column at $i$ of the chosen matrix. In the definition from \cite{K} these mixed determinants are nonnegative and the sum of the matrices is the identity. The characteristic polynomial is $\det(\sum_j x_j A_j)$. Equivalently one may begin with any nonnegative mixed determinants with positive sum, then normalize all the matrices by common left multiplication by the inverse of their sum. The determinant of that sum is the sum of the mixed determinants by multilinearity.
+
+Given $n$ positions and $k$ colors, introduce a scalar $D(w)$ for each ordered $n$-tuple of position-color labels. Choose a transversal $b$ with one color per position. Require the values on tuples $b\circ f$ to be the determinants of the corresponding standard-basis selectors (known constants). Require
+\[
+D(w)=\sum_i D(b[i\leftarrow w_j]) D(w[j\leftarrow b_i])
+\]
+for each tuple and slot. Transversal values must be nonnegative with positive sum $S$. The weight of a monomial is the sum over its transversal color histograms divided by $S$. This gives a criterion with auxiliary scalars and quadratic exchange equations. No test of an unknown matrix determinant is built into these equations.
+
+Charts134.lean proves that the equations reconstruct every minor, by induction on the number of slots outside the pivot basis. Colors134.lean proves equivalence with the defining matrix law for all finite color and position sets. The polynomial is specified by equality on all real arguments. Binary134.lean gives a direct construction for every homogeneous two-color probability polynomial of positive degree, including vanishing endpoint coefficients. For fixed dimensions this criterion also gives a finite test in coefficient space alone. Replace equality on real arguments by equality of the coefficients, multiply by $S>0$, take the finite disjunction over pivots and eliminate the auxiliary real variables by real quantifier elimination. The resulting sign conditions can be large.
+
+
+Indeed, from a solution to the scalar equations take the column for a label $v$ to have entries $D(b[i\leftarrow v])$. The basis selectors specify the identity columns. Expand the determinant one slot at a time in that basis. The given quadratic relations are precisely the corresponding column expansions and decrease the number of nonbasis slots by one at each step. This proves equality to the assigned $D$. Conversely choose a strictly positive transversal determinant of a representing family, normalize that transversal to the identity, and use all its ordered determinants. The auxiliary equations and the prescribed normalized histogram then hold.
+
+\section{A binary realization}
+Write the requested probability polynomial as $\sum_{r=0}^n p_r x^r y^{n-r}$, $n\ge1$. Index the basis from $0$ through $n-1$. Use independently marked columns
+\[
+       y_0\sum_{i=0}^{n-1}p_i e_i+x_0p_n e_{n-1},
+       \qquad y_j e_j-x_j e_{j-1}\quad (1\le j<n).
+\]
+In the expansion along column zero, row $i$ forces the next $i$ columns to use the upper entries and all remaining columns to use the diagonal entries. The $i$ minus signs cancel the cofactor sign. Thus every column selection has nonnegative determinant. Identifying the $x_j$ with $x$ and the $y_j$ with $y$ gives exactly the requested polynomial. Setting all variables to one gives determinant one, so the normalization above is available even when some $p_i$ vanish.
+
+\section{Support on pure powers}
+
+For $n\ge2$, a probability polynomial $\sum_j c_j x_j^n$ is realizable by the determinantal model exactly when at most two coefficients are positive. The binary construction gives sufficiency by adjoining zero matrices.
+
+\textbf{Necessity.} Normalize a color of positive determinant to the identity by common left multiplication. Take a second positive color $B$. All mixed column determinants vanish since they are nonnegative and their coefficient sums vanish. In particular every proper nonempty principal minor of $B$ is zero. Draw an arrow $j\to i$ for each nonzero entry $B_{ij}$. A shortest directed cycle has no other arrow between its vertices, since a chord would give a shorter cycle. Its principal determinant is nonzero. Hence this cycle uses every vertex, with no other arrows.
+
+For a third color $C$, start numbering that cycle at any desired column zero. If $C_{k0}\ne0$, use this column and, for $k>0$, use $B$ on columns $k,\ldots,n-1$ and the identity on the other columns. For $k=0$ use only identity columns elsewhere. These remaining columns occupy exactly the rows other than $k$, so the mixed determinant is nonzero. Therefore every third matrix vanishes. Lean checks the skipped-row permutation and the determinant implication. The shortest-cycle argument is in prose.
+
+\section{A finite evaluation test without symbolic determinants}
+
+Here is a direct finite replacement for the polynomial
+identity in the criterion. Let $I$ be the $n$ positions,
+$K$ the colors, and let $P$ be any homogeneous form
+of degree $n$. Write
+\[
+ P(x)=\sum_{z:I\to K}p_z\prod_{i\in I}x_{z_i}.
+\]
+An arbitrary distribution of each monomial coefficient
+over its words suffices. For a word $w$ and $S\subseteq I$
+write $h_{w,S}(c)=\#\{j\notin S:w_j=c\}$. It suffices
+to check the identity only at these histograms, so at
+most $\binom{n+|K|}{|K|}$ distinct inputs are needed.
+
+The reconstruction formula is
+\[
+ n!P(x)=\sum_{w:I\to K}\left(\prod_i x_{w_i}\right)
+             \sum_{S\subseteq I}(-1)^{|S|}P(h_{w,S}).
+\]
+By linearity take a single word $z$. Expanding the inner
+sum, inclusion and exclusion cancel every choice
+$f:I\to I$ of matching positions $z_i=w_{f(i)}$ which
+omits a position. Every surviving choice is a bijection.
+Each of the $n!$ bijections fixes $w$ uniquely and gives
+$\prod_i x_{z_i}$. This proves the reconstruction and
+also shows why repeated color labels cause no problem.
+For each fixed histogram the constraint on the chart
+variables is linear, including the factor $S$ from
+normalization. The exchange constraints remain quadratic.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Charts134.criterion} checks the finite equivalence from the scalar laws, and \texttt{Binary134.realizes} gives the binary construction. \texttt{PureColours.mixed} checks the obstruction once the cycle support is known. The shortest-cycle argument and optional elimination step are given in the text. \texttt{ColourSamples.recover} and \texttt{ColourSamples.criterion} prove the reconstruction and the finite version of the equivalence. Here the candidate homogeneous polynomial is presented by arbitrary coefficients on words. No sign hypothesis is imposed on the candidate.\par}
+
+The accompanying \texttt{Kenyon134.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/2501.18349}{\emph{Multideterminantal measures}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/2501.18349v2\#page=6}{Multideterminantal measures, Open question 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

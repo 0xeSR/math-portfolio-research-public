@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xurl,hyperref}
+\geometry{margin=27mm}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Exact supports of permutons via local perfect-matching capacities}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+Answer to Borga, Féray and Winkler, \emph{Permutons},
+\href{https://arxiv.org/html/2611.12104v1}{arXiv:2611.12104v1}, \S{}8.3
+Problem (5).
+
+\begin{abstract}
+Let S be an arbitrary closed subset of the unit square. We characterize when S is the exact support of a permuton using only occupied dyadic cells and a sequence of ordinary maximum-weight bipartite assignments. The criterion replaces existential local shaving conditions with quantitative uniform positive matching capacities. In addition, the finite assignment capacities decrease to the greatest achievable mass on each dyadic rectangle (or any finite union of dyadic cells); the greatest mass is attained by a permuton supported in S. This is a countable finite-optimization characterization, not a finite decision algorithm for arbitrary closed sets. A Lean 4.19 formalization proves the exact criterion and sharp mass formula for actual Borel measures and verifies the underlying measure construction.
+\end{abstract}
+
+\section{Statement}\label{statement}
+
+Write K = \([0,1]^2\). A permuton is a Borel probability measure on K
+with both marginals uniform. For n \ensuremath{\geq} 0 put N = \(2^n\). For 0 \ensuremath{\leq} i,j
+\textless{} N let \(C^n_{ij}\) = {[}i/N,(i+1)/N{]} \ensuremath{\times} {[}j/N,(j+1)/N{]}.
+The bipartite occupied-cell graph \(G_n\) has two vertex sets of size N
+and edge ij precisely when \(C^n_{ij}\cap S\ne\varnothing\). Closed
+cells, even when they meet only at their boundary, are intentional.
+
+A query Q is a finite union of level-r cells. At a finer level n \ensuremath{\geq} r
+define
+
+\[c_n(Q)=2^{-n}\max_{\sigma\text{ perfect matching of }G_n} |\{i:C^n_{i,\sigma(i)}\subseteq Q\}|.\]
+
+Equivalently sum the normalized matching incidence matrix over the fine
+cells whose level-r ancestor is one of Q's constituent cells. This is a
+maximum-weight matching with binary weights; for a union of full coarse
+cells the two descriptions agree. Call a query visible when it contains
+a neighborhood in K of some point of S (equivalently the interior
+relative to K meets S). Only in-range coarse cells are used. Finite
+unions are allowed to keep the proof and computation uniform.
+
+\textbf{Theorem 1.} S is the exact support of a permuton iff:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every \(G_n\) has a perfect matching.
+\item
+  For every visible query Q, \(\inf_{n\ge r}c_n(Q)>0\).
+\end{enumerate}
+
+It suffices in (2) to use only nondegenerate closed dyadic rectangles
+with relative interior meeting S: they form a neighborhood basis,
+including at the boundary of K.
+
+\textbf{Theorem 2 (sharp mass).} Under (1), \(c_n(Q)\) is nonincreasing
+and
+
+\[\inf_{n\ge r}c_n(Q)=\max\{\mu(Q):\mu\text{ a permuton},\ \operatorname{supp}\mu\subseteq S\}.\]
+
+In particular the infimum is achieved by the mass of a genuine Borel
+permuton, not merely a sequence of finite arrays. We prove both results
+for arbitrary finite unions of dyadic cells.
+
+\section{Finite assignment and
+aggregation}\label{finite-assignment-and-aggregation}
+
+Uniform marginals imply every coordinate line has mass zero. Hence
+measuring half-open cells (take (i/N,(i+1)/N{]} in each coordinate)
+gives an N\ensuremath{\times}N nonnegative matrix with every row and column sum 1/N. These
+disjoint cells cover K except the two left/bottom boundary lines of mass
+zero. If \(\mu\) is supported in S, any unoccupied cell has mass zero.
+
+A nonnegative square matrix with equal positive row and column sum s has
+a perfect matching in the support of its positive entries: Hall's
+inequality follows by totaling the rows of any subset and comparing with
+the sum of the columns in their neighborhood. Subtract the largest
+positive scalar multiple of that permutation matrix that keeps every
+entry nonnegative. It preserves equal row and column sums, and at least
+one positive entry becomes zero; repeating finishes after finitely many
+support decreases. This is the Birkhoff--von Neumann decomposition. Thus
+any linear objective of a nonnegative normalized matrix with allowed
+support is at most the best allowed normalized permutation matrix
+objective. The Lean proof uses the same induction directly for arbitrary
+linear objectives, rather than treating this decomposition as an axiom.
+
+Fine level-n matching matrices place 1/\(2^n\) on matched cells and zero
+on others. Aggregate each consecutive 2\ensuremath{\times}2 block to form the parent
+matrix. Its margins sum correctly, and parent cells are occupied
+whenever any child is occupied. A fixed query mass is preserved on
+aggregation. Applying the finite assignment bound at the parent proves
+\(c_{n+1}(Q)\le c_n(Q)\). It also proves every supported permuton's mass
+on Q is at most \(c_n(Q)\) at each fine level.
+
+\section{Realizing the sharp bound by a Borel
+measure}\label{realizing-the-sharp-bound-by-a-borel-measure}
+
+Fix Q at level r and let c be the infimum of its fine assignment
+capacities. Choose maximizing matches at arbitrarily fine levels and
+collapse them onto every coarser level. The coordinates of all arrays
+lie in {[}0,1{]}. By compactness of the countable product, there exists
+a compatible family of normalized dyadic matrices, with the stipulated
+row and column sums, zeros off occupied cells, and mass at least c on Q.
+One direct argument imposes the finite initial refinement constraints,
+the prescribed lower bound c, and uses nested nonempty closed subsets of
+the compact product.
+
+For clarity, construct an actual Borel measure without invoking a
+separate extension theorem. Start with a uniformly distributed parameter
+t in (0,1{]}. Give the root cell the parameter interval (0,1{]}.
+Recursively partition each assigned interval into four consecutive
+left-open right-closed intervals with lengths equal to its four child
+entries. The four entries sum to the parent entry; zero-length intervals
+are empty. Each parameter selects one unique nested sequence of closed
+geometric cells at every level. The coordinate limits are the suprema of
+the successive left endpoints. They are Borel-measurable since each
+level index takes finitely many values on intervals and countable
+suprema of measurable real functions are measurable.
+
+At level n, the union of the parameter intervals selecting row i has
+length 1/\(2^n\), and the same holds for columns. The coordinate limit
+lies within the selected row or column interval, so its distribution
+function at any a \ensuremath{\in} {[}0,1) is between floor(\(2^n\)a)/\(2^n\) and
+(floor(\(2^n\)a)+1)/\(2^n\). As n increases these bounds converge to a.
+Outside {[}0,1{]} the CDF is 0 or 1. Both marginals are therefore
+exactly uniform and every dyadic boundary line has measure zero.
+
+The resulting pushforward law has the assigned dyadic cell masses:
+selecting a cell implies the limit lies inside its closed cell, and
+selecting a different cell could produce a point in that cell only on a
+grid line, which has probability zero. Each selected cell has positive
+mass, so its entry is allowed and it meets S. Its diameter tends to zero
+and S is closed. Thus the pushforward is supported in S. Its Q mass is
+at least c, hence exactly c by the upper bound in \S{}2. The same
+construction with empty query and lower bound zero yields a permuton
+supported inside S whenever (1) holds. This proves Theorem 2.
+
+\section{Exact support}\label{exact-support}
+
+If \(\mu\) has support exactly S, then its finite cell arrays give (1)
+by Hall. Every visible query contains a relative open neighborhood of an
+S-point, which has positive \(\mu\)-mass. The upper bound above shows
+its fine assignment capacities have positive infimum.
+
+Conversely, assume (1) and (2). There are countably many finite unions
+of dyadic cells; for each visible one choose a supported permuton
+assigning that query strictly positive mass, using Theorem 2. Take a
+convex mixture with positive weights summing to one (e.g.~\(2^{-k-1}\),
+repeating a default supported permuton as needed). The mixture is still
+a permuton and supported in S. Each point of S and each ball about it
+contains some visible dyadic query, chosen small enough, so the ball has
+positive mixture mass. Consequently the support is exactly S. The Lean
+proof mixes coherent arrays with geometric weights \emph{before}
+applying the explicit Borel realization, thereby discharging the
+countable mixture and exact support simultaneously.
+
+One may use dyadic rectangles rather than arbitrary cell unions: any
+relatively open ball around an S-point contains a positive-width and
+positive-height dyadic rectangle containing a relative neighborhood of
+that point. A point on a dyadic line or on the exterior square boundary
+is not excluded. No rationality assumption on S-points is needed.
+
+\section{Why the uniform limit
+matters}\label{why-the-uniform-limit-matters}
+
+Consider S = the diagonal union the curve y=\(x/(1-x)\),
+\(0\le x\le 1/2\). The diagonal supplies perfect matchings on every
+grid. Any supported permuton has \(y\ge x\) and \(E[y-x]=0\) because its
+marginals are equal. Thus it is supported on the diagonal; S cannot be
+its exact support. A rectangle disjoint from diagonal interior but
+meeting the upper curve in its interior has limiting capacity zero, even
+if every finite grid matching capacity is positive (illustrative example
+Q={[}1/4,3/8{]}\ensuremath{\times}{[}3/8,5/8{]}; exact finite assignment gives 1/N on
+levels \(n=3,\ldots,10\)). Thus ``a positive finite score on every
+grid'' is not a sufficient substitute for a uniform positive lower
+bound.
+
+\section{Relationship to prior results and computational
+scope}\label{relationship-to-prior-results-and-computational-scope}
+
+Coscia--Tassy--Winkler, \emph{Sets that Support a Joint Distribution},
+\href{https://arxiv.org/html/2608.04135v1}{arXiv:2608.04135v1}, already
+establish feasibility by dyadic flows and compactness (Theorem 2). Their
+Theorem 10 uses shavability for exact support; Theorem 11 covers regular
+closed sets. Those ideas, Birkhoff rounding, compactness and positive
+convex mixtures are prior/classical. The new contribution proposed here
+is the explicit \textbf{global local-mass maximum} over ordinary perfect
+matchings and its sharp limit, yielding the exact-support test without
+unknown submeasures, shaved marginals or universal continuous Hall
+tests.
+
+Given the level-n occupied graph, \(c_n(Q)\) is obtainable by a standard
+finite maximum-weight assignment. Hence every finite optimization is
+polynomial in the explicit graph size. This does not bound the effort to
+determine cell intersection for a general description of S; nor does it
+give a uniform effective convergence rate or a finite decision algorithm
+for strict positivity of the limit. In this precise sense it is a more
+geometric and operationally tractable characterization answering the
+question as posed; no claim of a stronger decidability theorem is made.
+
+\section{Machine verification}\label{machine-verification}
+
+Lean 4.19.0, Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{full\_support\_criterion}: exact support equivalence, actual
+  measures on \(\mathbb R\times\mathbb R\) and uniform Stieltjes-id
+  measure restricted to (0,1{]} in both marginals.
+\item
+  \texttt{matching\_mass\_iff}: exact threshold equivalence between
+  literal supported perfect matchings and a Borel permuton with the
+  specified query-mass bound.
+\item
+  \texttt{capacity\_attained}: exact infimum equals an attained maximal
+  supported-permuton query mass.
+\item
+  \texttt{capacity\_decreases}: finite optimal normalized matching
+  objective decreases on refinement.
+\end{itemize}
+
+The twelve source modules verify actual Hall matching and linear
+rounding; concrete dyadic aggregation/compactness; countable mixture;
+nested parameter interval construction and exact interval masses;
+measurable coordinate limits; exact marginal CDF squeeze; geometric
+membership in S; exact closed-cell mass; converse measure-to-array and
+coherence; and both directions of the final statement. The printed main
+endpoints depend only on Lean's standard propext, Classical.choice,
+Quot.sound. See the replay and independent logs. Finite assignment
+algorithm implementation, bibliographical novelty, and the illustrative
+example are outside the theorem's formal proof.
+
+\section{AI assistance}\label{ai-assistance}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

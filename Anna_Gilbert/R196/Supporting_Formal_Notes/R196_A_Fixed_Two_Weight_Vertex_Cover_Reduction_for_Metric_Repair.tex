@@ -1,0 +1,69 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\title{A Fixed-Two-Weight Vertex-Cover Reduction for Metric Repair}
+\author{Sai Suhas Rangineeni}\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A Fixed-Two-Weight Vertex-Cover Reduction for Metric Repair}}
+\begin{document}\maketitle
+\begin{abstract}
+We construct a finite simple graph with edge lengths only one and six from a host graph of maximum degree three. A cover of at most $k$ host vertices exists exactly when the target admits a metric repair of cost at most $|E(H)|+k$, both with unrestricted changes and with only increases. The reduction holds for every injective assignment of incidence ports. Its exact finite walk and metric equivalences have independent Lean replays. The planar specialization has a separate written embedding argument; fresh independent formal verification does not include the complete geometric embedding and computational-hardness bridges.
+\end{abstract}
+\section{The finite reduction}
+A positive edge-length assignment is consistent if no edge is longer than a walk connecting its endpoints; it is equivalent to a metric on the finite vertices restricting to all edge lengths. A repair changes edge lengths to achieve consistency, at unit cost per changed edge, and increase-only repair only lengthens edges. The motivating two-weight planar problem is that of Etgar, Gilbert and Tucker-Foltz~\cite[Section 8]{egt}.
+
+Let the host $H$ be a finite simple graph of maximum degree at most three with $N$ vertices and $M$ edges, labelled and oriented from the smaller to the larger endpoint for bookkeeping. Assign each incidence at a host vertex a distinct port among the three ordered pairs $(1,3),(3,6),(6,1)$. Such assignments exist because of the degree bound. The theorem concerns arbitrary choices of those injections.
+\begin{theorem}
+There is an explicit finite simple target graph with $7N+2M$ vertices and lengths in $\{1,6\}$. For every integer $k\ge0$, the following are equivalent:
+\begin{enumerate}
+\item $H$ has a vertex cover of size at most $k$;
+\item the target admits unrestricted repair with at most $M+k$ changes;
+\item the target admits increase-only repair with at most $M+k$ changes.
+\end{enumerate}
+The equivalence holds for every chosen injective port assignment.
+\end{theorem}
+
+\section{The gadgets and strips}
+Replace each host vertex $v$ by a private chain of seven vertices $0_v,\ldots,6_v$ with unit edges between consecutive vertices. Add its local heavy edge $0_v6_v$ of weight six. For each host incidence, add the unit port edge for its chosen pair; do not add unused port edges.
+
+For a host edge with endpoint ports $A\to B$ and $A'\to B'$ in oriented order, join $B$ to $A'$ by a three-edge unit path with two fresh internal vertices. Join $A$ to $B'$ by a strip heavy edge of length six. These are all target edges. The port pairs are mutually distinct and are neither chain edges nor local heavy edges; host simplicity and private internal vertices ensure the connector edges are distinct and loop-free. All weights are positive and only one or six.
+
+\section{Lower bound from arbitrary repairs}
+Consider any consistent repair and call a unit port \emph{paid} if it belongs to the support of changes. Charge every changed edge to its type: port, local chain/heavy edge, or host strip connector/heavy edge. These classes partition the edges.
+
+If some port at vertex $v$ is unpaid, then at least one local chain or heavy edge at $v$ must be changed. Otherwise the entire chain and local heavy edge remain at their original lengths. The local heavy edge has length six, and replacing the portion of the six-edge chain between the two port endpoints by the unpaid unit shortcut would produce a shorter walk (every port connects vertices of index difference at least two). This contradicts consistency. Let $U$ be the set of vertices with at least one unpaid port; charge at least $|U|$ local changes.
+
+If both ports of a host edge are unpaid, at least one of its strip connector or heavy edges must be changed. Otherwise its strip heavy edge of length six has a five-edge alternative of unit length, using the two unpaid ports and the three-edge connector. Let $b$ be the number of host edges with both ports paid. For each host edge there are at least one port-or-strip change, and for each of those $b$ edges at least two. They are disjoint across host edges. Thus any repair of budget $M+k$ has
+\[
+ M+k\ \ge\ M+b+|U|,\qquad b+|U|\le k.
+\]
+The set $U$ covers every host edge with an unpaid port. For each of the remaining $b$ host edges choose one endpoint and add it to $U$. This gives a vertex cover of size at most $k$. No assumption on replacement lengths other than consistency and positivity was used.
+
+\section{Sufficiency by integer potentials}
+Suppose $C$ is a vertex cover of size at most $k$. For each host edge choose an endpoint in $C$ to have its port unpaid; pay the other endpoint's port. Thus exactly $M$ ports are paid and every vertex with an unpaid port lies in $C$. At each such vertex also pay the chain edge $0_v1_v$. Let $S$ consist of those paid unit edges, so $|S|\le M+k$. We show a repair supported within $S$ exists and is increase-only.
+
+Temporarily delete the paid unit edges. For each heavy edge separately we construct an integer potential $f$ on the target vertices, with values in $[0,6]$, whose values at that heavy edge's endpoints are zero and six, and whose absolute difference on every surviving unit edge is at most one. This proves every surviving all-unit walk joining those heavy endpoints has length at least six.
+
+For a local heavy edge $0_v6_v$, if all its ports are paid assign $f(i_v)=i$. If some port is unpaid, edge $0_v1_v$ was paid; assign zero at $0_v$ and six at every other local vertex. In either case all surviving unit edges inside this gadget have potential difference at most one. Assign value three to all vertices of every other gadget. Each connector has endpoints whose values differ by at most three because at most one of its endpoints is in the special gadget. At its two interior vertices interpolate between the endpoint values in thirds, rounding down. Integer endpoint differences of magnitude at most three give adjacent differences at most one.
+
+For a strip heavy edge $AB'$, assign zero to $A$, and assign two to $B$ if its port is paid, one otherwise. All other vertices in that host gadget receive one. In the other special gadget assign six to $B'$, four to $A'$ if its port is paid, five otherwise, and five to all remaining vertices. Every other gadget receives three. The only possible pair with potential difference two inside either special gadget is the corresponding pair of port endpoints when that port was paid, and no surviving unit edge joins it: the specified port pairs are not chain edges and each has at most one port edge. Within neutral gadgets the difference is zero. The connector from $B$ to $A'$ has endpoint difference at most three because at least one of its ports is paid. Every different connector has at most one endpoint in these two special gadgets, since $H$ is simple and has no second edge between them. Its endpoints also differ by at most three. Interpolate and round down as before.
+
+Thus no heavy edge has a surviving all-unit connecting walk of length below six. Restore every paid unit edge at length six. In the resulting positive integer graph an alternative walk joining a heavy edge, or any edge of restored length six, could have length below six only if all its constituent edges have length one. The preceding potentials ensure this cannot happen for heavy edges, though the restored edges themselves need not be consistent at length six. To complete the repair, take the shortest-path metric on each component of this positive weighted graph, and use the cap-six distance on each component and distance six across components. This is a metric: truncation at a fixed positive constant preserves the triangle inequality, and the constant across components does also. An unchanged unit edge retains length one since all weights were at least one; a heavy edge retains length six by the preceding potential argument. Each paid edge gets distance between one and six, hence is not decreased below its original unit weight. Assign every edge its distance in this metric. This gives a consistent increase-only repair supported in $S$, proving both sufficiency claims.
+
+\section{Written planar specialization and formal scope}
+If the host is supplied with a plane embedding, a planar target can be obtained by choosing the port assignment in the cyclic order at each host vertex. The oriented ports $(1,3),(3,6),(6,1)$ form an outer triangular arrangement; draw the chain subpaths $1$--$2$--$3$, $3$--$4$--$5$--$6$, and $6$--$0$--$1$ just within their three sides (the edge $6$--$0$ is the local heavy edge). Draw the port edges along the sides, omitting those unused. Place each triangular gadget in a small disc about its source vertex, matching cyclic incidence order. In a narrow strip along each source edge, draw the two connector strands between the two chosen port intervals: their endpoints are paired in opposite boundary orientations ($B$ to $A'$, $A$ to $B'$), so the strands do not cross. Add two private vertices on the unit strand. Disjoint vertex discs and edge strips in a plane embedding give a plane drawing of the target. This is a written specialization; the finite reduction above does not depend on it.
+
+The Lean 4.33 archive \path{R196_GilbertQ1_Fixed_One_Six_Reduction_Replay} contains \path{GilbertSix.lean}, with 95 named declarations and strict compiler and separate kernel-check receipts. The endpoints \path{GilbertSix.reduction}, \path{reduction_MR}, \path{metric_reduction}, and \path{metric_reduction_MR} check both actual-walk and positive triangle-metric versions for both repair modes, with explicit injective incidence ports. The original Lean 4.24 packet records a conditional cycle-space planarity certificate. Independent replay does not include the port assignment compiler, plane embedding graft, named Mathlib real realization, machine encoding or source complexity theorem. The finite two-weight reduction, not a fully formalized planar complexity classification, is the verified scope. Historical priority remains unconfirmed.
+
+
+
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{egt} A. Etgar, A. C. Gilbert and J. Tucker-Foltz, \emph{Structural Tractability Frontiers for Metric Repair}, \href{https://arxiv.org/abs/2607.29649}{arXiv:2607.29649} (2026), Section 8.
+\end{thebibliography}\end{document}
+

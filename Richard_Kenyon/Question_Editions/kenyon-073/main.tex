@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A signed cycle formula for higher-rank connection Laplacians},
+pdfsubject={Kenyon research questions, no. 73}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A signed cycle formula for\\higher-rank connection Laplacians}\\[0.4em]
+\large Kenyon research questions, no. 73}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We give a cycle expansion in every finite rank and a basis-independent closed-walk expression. Replacing the outgoing data at $k$ vertices needs only a determinant of size $kr$ in rank $r$, once the original inverse is known.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Combinatorics of higher-rank Laplacians~\cite{QuestionSource}.
+
+Permutation cycles use coordinate states. Different components may therefore project to the same underlying vertex. The formal logarithm supplies the corresponding intrinsic expansion in traces of holonomy. These identities use signed weights and do not require the transports to commute.
+
+\section{A signed interpretation in arbitrary rank}
+For the connection questions in \cite{K}, let each vertex carry a vector space of the same dimension $r$ with a chosen basis. Edge conductances are scalar. We use diagonal blocks $d_v I$ and negative off-diagonal transport blocks in the corresponding row, adding contributions of parallel edges.
+
+For the \href{https://arxiv.org/pdf/1001.4028}{connection Laplacian} with distinct-endpoint edges and transport maps inverse under reversal, make a graph of states $(v,i)$ for each vertex and each fiber coordinate. For an edge $vw$ give the step $(v,i)\to(w,j)$ weight $c_{vw}(T_{w\to v})_{ij}$ in the row convention. Set $d_v=\sum_w c_{vw}$. Sum over vertex-disjoint directed cycles of states, including the empty family, with one minus per cycle, multiplying all step weights and $d_v$ for each unused state. This equals the determinant by expanding permutations, since a cycle of length $k$ contributes sign $(-1)^{k-1}(-1)^k=-1$. There is also an intrinsic version. Divide out $\prod_v d_v^{\mathrm{rank}}$, assuming positive degrees. The result is
+\[\mathfit{[t^{r|V|}]\frac1{1-t}\exp\left(-\sum_{j=1}^{r|V|}
+\frac{t^j}{j}\sum_{\text{rooted closed walks of length }j}
+\mathrm{tr}(\mathrm{holonomy})\prod_{v\to w}(c_{vw}/d_v)\right),}\]
+
+where each step contributes its own ratio. This follows formally from $\log\det(I-tP)$ for normalized transport $P$. It gives a signed combinatorial meaning for every rank, without asserting a positive forest law.
+
+
+\section{Local data from one inverse}
+
+For an invertible bundle Laplacian $M$ in the state expansion, modify the outgoing data of $k$ vertices in rank $r$. Let $E$ insert their $kr$ states in the full state space, let $R=E^t$, and let $D$ be the new rows, including any changes to the diagonal. One inverse $G=M^{-1}$ suffices for every replacement. The signed sum of all new state covers equals
+\[
+\det(M+E(D-RM))=\det M\,\det(DGE).
+\]
+Indeed the rectangular determinant lemma gives the factor $\det(I+(D-RM)GE)$, and $RE=I$ cancels its constant part. The smaller determinant has just $kr$ rows. An undirected edge change uses both endpoints.
+
+Mark the entire perturbation by $z$. The ratio becomes $\det(I+z(DGE-I))$, so its degree is at most $kr$, even when the state graph is much larger. The coefficient of $z^j$ groups contributions with exactly $j$ perturbed rows by multilinearity. No commutation of the transport matrices is required. Lean checks the identity over a field for every injective choice of rows. The degree interpretation follows by expanding the smaller determinant.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Bundle73.cycle\_expansion} checks the finite permutation expansion. \texttt{GreenPins.replaceRows} and \texttt{GreenPins.block} check row replacement and compression. The trace-log interpretation is given in the text.\par}
+
+The accompanying \texttt{Kenyon073.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028}{\emph{Spanning forests and the vector bundle Laplacian}}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028v3\#page=35}{Spanning forests and the vector bundle Laplacian, \S{}14, item 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

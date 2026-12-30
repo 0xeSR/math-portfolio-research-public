@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Bead entropy, tableau rank fluctuations and continuous labels},
+pdfsubject={Kenyon research questions, no. 70}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Bead entropy, tableau rank\\fluctuations and continuous labels}\\[0.4em]
+\large Kenyon research questions, no. 70}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Sun's bead entropy gives the variational limit surface. Raposo's multilevel theorem gives Gaussian global fluctuations on converging deterministic ordinary shapes. We compute the exact additional variance introduced by continuous labels in a finite standard tableau.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Sun and Raposo~\cite{S,R}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Bead-model variational principle for Young tableaux~\cite{QuestionSource}.
+
+We use the multilevel moment formulation of \cite[Theorem 2.22]{R}. This describes fluctuations of global observations. The bead entropy result \cite{S} also applies to skew shapes under its hypotheses. The finite variance correction shows why one must specify the observation and its normalization before transferring a fluctuation statement.
+
+\section{From a standard filling to a sequence of diagrams}
+The variational answer and the fluctuation answer can be stated in compatible coordinates. On the bead side the entropy functional of \cite{S} has local density
+\[
+        t\left(1+\log\frac{\cos(\pi s)}{\pi t}\right)
+\]
+when $t>0$ and $|s|<1/2$, where $s$ is the slope across the threads and $t$ the slope along them. Use the boundary convention for this density from the same paper. The maximizer fixes the macroscopic bead height. On a given thread, the label of a bead is recovered by taking the inverse of that height at the corresponding level. At every strict crossing the inverse is stable, by the argument below. The large-deviation and tableau statements are those of \cite[Theorems 1.1, 1.2, 9.1 and 9.2]{S}.
+
+For the fluctuations take ordinary deterministic diagrams of size $n$ converging in the diagram space of \cite[Section 3.6]{R}. At each of finitely many times $0<\alpha<1$ retain the cells with ranks at most $\lfloor n\alpha\rfloor$. Write $\lambda^\alpha$ for the random subdiagram and $m_K$ for its Kerov transition measure. Put
+\[
+         X_{\alpha,j}=n^{-j/2}\int x^j\,dm_K[\lambda^\alpha](x).
+\]
+The centered variables $\sqrt n(X_{\alpha,j}-\mathbb EX_{\alpha,j})$ have joint Gaussian moment limits, allowing degeneracy. Indeed the endpoint diagram is deterministic, so its centered statistics vanish. Apply the deterministic specialization in \cite[Section 3.6]{R} and the multilevel cumulant theorem \cite[Theorem 2.22]{R}. Conditional on the final shape, counting fillings of the successive skew differences gives exactly the increasing-chain distribution there. For each prescribed chain this probability is the product of the numbers of standard fillings of its successive differences, including the last one, divided by the number of standard fillings of the whole shape. The covariance is the limit of $n\operatorname{Cov}(X_{\alpha,j},X_{\beta,k})$ specified in that theorem. The vanishing higher cumulants give the assertion by the moment-cumulant formula.
+
+In using the field coordinates, the domain of Proposition~3.11 has second coordinate $s=1-1/\alpha$. This agrees with the covariance contours of Section~7.4, since $\alpha=1/(1-s)$. The positive expression $1/(1-\alpha)$ appearing in the other contour display of Section~3.6 does not lie in this range. The multilevel formulation above avoids the ambiguous display.
+
+\section{A finite coupling}
+
+The \href{https://arxiv.org/pdf/1804.03414}{bead variational limit} and \href{https://arxiv.org/html/2507.18601v2}{fixed-shape global fluctuations} concern limits. Here is a finite identity that works for any standard shape, including a skew shape, or any finite poset. It avoids contour conventions.
+
+Take a uniform standard tableau $T$ of size $N$ and, independently, sort $N$ independent uniform $[0,1]$ labels. Write $m=N+1$ and put $Y_c=mU_{(T(c))}$ in cell $c$. This is the scaled uniform law on the order polytope, since the open simplices for linear extensions have equal volume. For fixed real cell weights $a_c$, put $A_k=\sum_{T(c)\ge k}a_c$ for $1\le k\le m$ and $\bar A=m^{-1}\sum_k A_k$. Then
+\[\mathfit{\operatorname{Var}\left(\sum_c a_cY_c\right)
+-\operatorname{Var}\left(\sum_c a_cT(c)\right)
+=\frac m{m+1}\mathbb E\sum_{k=1}^m(A_k-\bar A)^2.}\]
+
+In particular the extra variance is strictly positive for every nonzero vector of weights, since $A_m=0$ and successive differences recover all weights.
+
+\textbf{Proof.} The $m$ spacings between consecutive ordered labels, including the endpoints, are uniform on the unit simplex. Integration of degree-two monomials gives second moments $(1+\mathbf1_{i=j})/[m(m+1)]$ and first moments $1/m$. Multiplying the spacings by $m$ gives covariance $(m\mathbf1_{i=j}-1)/(m+1)$. The weighted continuous sum is their scalar product with $A$. Its conditional mean given $T$ is the weighted rank sum. Expand the conditional variance and use total variance.
+
+For a difference of two cells the correction simplifies to $\mathbb E[D(m-D)]/(m+1)$ where $D$ is their absolute rank gap. The conditional covariance of entries at ranks $i\le j$ is $i(m-j)/(m+1)$, so in rank order its inverse is $(m+1)/m$ times the Dirichlet discrete Laplacian on $1,\dots,N$. The interior second differences vanish away from the diagonal and give $m/(m+1)$ on it.
+
+Lean checks the conditional covariance algebra, rank contrast, discrete second differences and full finite sum identity. Simplex integration and total variance are used in prose.
+
+
+\section{A normalization check}
+For unit weights on all cells, the rank sum is deterministic. In the continuous sample it is $(N+1)$ times the sum of $N$ independent uniforms. Its variance is $N(N+1)^2/12$. Indeed in the formula above $A_k$ runs through $N,N-1,\ldots,0$, and the centered sum of squares is $N(N+1)(N+2)/12$. This shows why a deterministic conversion of mean scales cannot recover the second-order behavior.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Tableau70.inverse\_level} checks deterministic inversion at a strict crossing, and \texttt{Tableau70.parameter} verifies the time-coordinate comparison. \texttt{TableauNoise.conditional\_noise} checks the finite variance identity. The probabilistic limit theorems are the cited results.\par}
+
+The accompanying \texttt{Kenyon070.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129}{\emph{Lectures on Dimers}}.
+\bibitem{S} W. Sun, \emph{Dimer model, bead model and standard Young tableaux: finite cases and limit shapes}, \href{https://arxiv.org/abs/1804.03414}{arXiv:1804.03414}.
+\bibitem{R} G. Raposo, \emph{Global fluctuations for standard Young tableaux}, \href{https://arxiv.org/abs/2507.18601v2}{arXiv:2507.18601v2}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/0910.3129v1\#page=55}{Lectures on Dimers, \S{}12, item 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

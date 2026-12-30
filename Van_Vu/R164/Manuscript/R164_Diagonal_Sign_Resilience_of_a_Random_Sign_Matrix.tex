@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Diagonal sign resilience of a random sign matrix}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\title{Diagonal sign resilience of a random sign matrix}\author{Sai Suhas Rangineeni}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that an independent fair sign matrix is nonsingular with high
+probability under every possible choice of its diagonal signs. The argument
+combines Xie's cube-span and rectangular dependence estimates with a
+pointwise conditional-atom estimate of the type developed by Hu, Song and
+Wu. The accompanying source packet records an endpoint in Lean 4.35.0; reproduction details and scope appear in the verification section.
+\end{abstract}
+
+\begin{theorem}[Vu, Conjecture 11.6]
+Let $M_N$ be an $N\times N$ matrix whose entries are independent uniform
+elements of $\{-1,1\}$. With probability $1-o(1)$, every matrix obtained
+from $M_N$ by changing any subset of its diagonal signs is nonsingular.
+\end{theorem}
+This is the full diagonal-switch assertion in \cite{Vu}, not the
+arbitrary-site rank-resilience conjecture.
+
+\section{Three quantitative inputs}
+Write $V_N=\{-1,1\}^N$. Two cube vectors are signed twins if one is the
+other or its negative.
+
+\paragraph{Rectangular rank.}
+For $N-1$ independent uniform vectors in $V_N$, the probability of linear
+dependence without signed twins is
+\begin{equation}
+ O(e^{-cN}2^{-N}+N^4 4^{-N}). \tag{1}
+\end{equation}
+Indeed, Xie's Theorem 7 \cite{Xie} gives the dependence probability up
+to $O(e^{-cN}2^{-N})$, with main term
+$2\binom{N-1}{2}2^{-N}$. The signed-pair union differs from its
+first-moment sum by $O(N^4 4^{-N})$, by the pair intersection count.
+
+\paragraph{Clean cube span.}
+For the same $N-1$ vectors, let $B$ be the event that they are dependent
+or that their span contains a cube vector other than their own signed
+copies. Xie's Theorem 3 \cite{Xie} gives
+\begin{equation}
+ \Pp(B)=O(N^{-99}). \tag{2}
+\end{equation}
+
+\paragraph{Structured exact null vectors.}
+Xie's proof of Theorem 7 supplies constants $0<\eta,\rho<1$, $0<a<1/2$
+and $D>0$. Call a unit vector almost constant if at least $(1-\eta)N$
+coordinates lie within $\rho/\sqrt N$ of some common real number.
+The probability of such a right-null vector, after removing ordinary
+signed column twins, is at most
+\begin{equation}
+ D a^N+2N^4 4^{-N}. \tag{3}
+\end{equation}
+This follows from the source lemma
+\texttt{almostConstant\_null\_probability} and signed-pair subtraction.
+Transposition gives the corresponding left-null estimate. The supplied verification packet records replay of all three inputs from Xie's formal source.
+
+\section{Pointwise conditional atom}
+Fix $\delta,\nu>0$ sufficiently small that
+$\delta+\nu^2/\rho^2\leq\eta$, with $\delta\leq1/4$ and $\nu\leq1/2$.
+A unit vector is compressible if it is within Euclidean distance $\nu$
+of a vector supported on at most $\lfloor\delta N\rfloor$ coordinates.
+
+\begin{lemma}[Sign-specific conditional atom]
+Expose $N-1$ independent uniform cube columns $A$. Choose a unit normal
+$Y(A)$ by any deterministic rule on this finite sample space.
+There is a fixed $L>0$ such that for all sufficiently large $N$,
+\begin{equation}
+ \Pp\left(Y(A)\text{ incompressible},\
+ \#\{v\in V_N:\langle v,Y(A)\rangle=0\}>L N^{90}\right)\leq 4^{-N}.
+ \tag{4}
+\end{equation}
+\end{lemma}
+The stronger polynomial precision in Hu--Song--Wu, Lemma 5.3 and the
+estimates preceding (5.6) \cite{HSW}, suffices for the mathematical
+deduction. For independent formal verification, the companion proof
+establishes (4) directly for signs at exponent $90<99$. It uses exact
+Gaussian Fourier smoothing, separate low/intermediate/far moments,
+integer slack encoding of signed relations, eight disjoint-base
+compression, countable lattice-cell integration, and randomized
+rounding with a finite prefix net. The finite independent-row Laplace
+estimate and operator-norm exception complete the tail.
+The supplied source records the theorems \texttt{eventual\_prefix\_bad\_normal} and \texttt{geometry\_atom\_unconditional} without additional analytic premises; full independent replay remains pending.
+This is a prefix-measurable exceptional event, not an unconditional
+square-matrix anti-concentration estimate.
+
+For a compressible vector, outside the sparse support, each coordinate
+of absolute value exceeding $\rho/\sqrt N$ contributes more than
+$\rho^2/N$ to the squared approximation error. There are at most
+$\nu^2N/\rho^2$ such coordinates. The vector is almost constant with
+common value zero. This transfers (3) to compressible unit vectors.
+
+\section{The ordinary singular residual}
+Let $T$ denote ordinary signed twins in rows or columns. Expose the
+first $N-1$ columns $A$ and let the final column $v$ remain independent
+uniform. Rank-deficiency without $T$ is bounded by (1). On full
+prefix rank, the chosen normal is also a left null vector of the
+completed square matrix whenever it is singular.
+
+The compressible case with no $T$ is bounded by (3), after transposing.
+The excessive-atom incompressible case is bounded by (4). In the
+remaining case, for each admissible prefix the conditional
+singularity probability is at most $LN^{90}2^{-N}$. Furthermore,
+if the completion is singular and has no signed twins, its prefix
+must belong to $B$: otherwise $v$ lies in a clean independent span
+and must be a signed copy of an exposed column. Thus, conditioning on
+the prefix and then applying (2),
+\[
+ \Pp(\text{remaining singular residual})
+ \leq LN^{90}2^{-N}\Pp(B)=O(N^{-9}2^{-N}).
+\]
+No independence of the two prefix-measurable properties is assumed.
+Summing the four cases proves
+\begin{equation}
+ \Pp(M_N\text{ singular},\,T^c)=o(2^{-N}). \tag{5}
+\end{equation}
+
+\section{All diagonal masks}
+Let $T_*$ denote the event that a signed twin pair of rows or columns
+is possible after some diagonal sign changes. For any fixed pair,
+the entries already have to agree up to the same sign at all
+$N-2$ unaffected positions. A union bound gives
+\[
+ \Pp(T_*)\leq 4\binom{N}{2}2^{-(N-2)}=o(1).
+\]
+The event $T_*$ is invariant under all diagonal sign switches, and
+$T\subseteq T_*$. For each fixed mask the resulting random matrix
+has the same independent uniform law as $M_N$. On $T_*^c$ any
+singular completion lies in the ordinary residual in (5), so
+\[
+ \Pp(M_N\text{ not stubborn})
+ \leq \Pp(T_*)+2^N\Pp(M_N\text{ singular},T^c)=o(1).
+\]
+This proves the theorem. $\square$
+
+\section{Formal verification and attribution}
+The original supplied Lean 4.19.0 proof ends at the declaration \path{Vu.StubbornVu116Assembly.stubborn_whp_of_xie_interfaces}, with the three exported Xie inputs as premises. Its separate Lean 4.35.0 source replay records the corresponding Xie interfaces as theorems. The preferred owner-supplied single-toolchain supplement then records a complete Lean 4.35.0 build of \texttt{Vu.StubbornCompleteModule435}, including the declaration \texttt{fully\_solved}, proving convergence to zero of the stated failure probability with no additional theorem assumptions. Its receipt covers 79 local source modules and 173 upstream modules, with only standard axioms in the listed audit. The preferred package pins its toolchain and dependency manifest; reproduction uses \texttt{lake exe cache get} and \path{lake build Vu.StubbornCompleteModule435}. The older cross-toolchain proof is preserved for provenance.
+
+A separate fresh Lean 4.33.0 reconstruction checks finite masks, twin encoding, clean-span/counting and a conditional limiting bridge. It does not independently rebuild the preferred original 4.35.0 analytic proof, the actual rare-prefix and near-atom estimates, geometry/coverage, or determinant-to-kernel bridge. Independent re-elaboration of the original 4.35.0 source and historical priority remain unconfirmed. The deduction explicitly relies on prior results of Xie and Hu--Song--Wu; the sign-specific Fourier proof uses the latter's inversion-of-randomness strategy and is not a claim of their general-support theorem. No arbitrary-site resilience statement is made.
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\begin{thebibliography}{9}
+\bibitem{Vu} V. Vu, \emph{Recent progress in combinatorial random matrix theory},
+Probability Surveys, Conjecture 11.6, p. 195.
+\url{https://par.nsf.gov/servlets/purl/10352016}
+\bibitem{Xie} X. Xie, \emph{Boolean threshold functions, neuron capacity,
+and memory retrieval}, arXiv:2609.29756v2 (2026).
+\url{https://arxiv.org/html/2609.29756v2}.
+Formal source: \url{https://github.com/XinyuanXie-hub/BooleanThreshold},
+commit \texttt{c9a7b6d} (complete hash in the supplied manifest).
+\bibitem{HSW} X. Hu, Z. Song, X. Wu, \emph{Sharp singularity
+asymptotics for discrete random matrices}, arXiv:2609.39463v2 (2026).
+\url{https://arxiv.org/html/2609.39463v2}.
+\end{thebibliography}
+\end{document}

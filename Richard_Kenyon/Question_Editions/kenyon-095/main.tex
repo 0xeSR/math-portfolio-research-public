@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Extracting a prescribed face set in Kashaev's recurrence},
+pdfsubject={Kenyon research questions, no. 95}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Extracting a prescribed face\\set in Kashaev's recurrence}\\[0.4em]
+\large Kenyon research questions, no. 95}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Melotti's taut two-color configurations give the combinatorial expansion at the Kashaev specialization. A finite character average extracts exactly those terms using a prescribed set of face variables.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Melotti~\cite{P}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Combinatorial objects for hexahedron recurrence monomials~\cite{QuestionSource}.
+
+Section~6.4 of \cite{S95} asks about the specialized recurrence. Melotti's formula \cite{P} keeps track of the multiplicities after regrouping. Each face exponent is at most one, so parity distinguishes support without losing multiplicity.
+
+\section{Two colors and face variables}
+
+The question in \href{https://arxiv.org/pdf/1308.2998\#page=36}{Kenyon--Pemantle, \S{}6.4} concerns the Kashaev specialization. \href{https://arxiv.org/pdf/1708.03239\#page=21}{Melotti, Theorems 3--4} identifies its monomials with taut two-color loop configurations. Let $F$ be the finite set of relevant faces and $\rho_f=\sqrt{g_xg_y+g_ug_v}$ their face variables. For any chosen subset $S$ the sum of the terms containing \textbf{exactly} those face variables is
+\[
+2^{-|F|}\sum_{\sigma\in\{-1,1\}^F}
+\left(\prod_{f\in S}\sigma_f\right) Z(g,\sigma\rho).
+\]
+Here $Z$ is the formal loop expression. The sign changes apply to that expression after expansion, with no assumption that independently changing branches gives the original positive recurrence. Divide by $\prod_{f\in S}\rho_f$ to get a nonnegative integral Laurent polynomial in the vertex variables. The coefficient $2^\ell$ in Melotti's normalization records the number $\ell$ of loops.
+
+\textbf{Proof.} Each face exponent is zero or one, so its sign changes exactly when that variable occurs. A term supported on $T$ contributes the product character of the symmetric difference $S\mathbin{\triangle}T$. Summing over the signs annihilates every nonempty difference. This also gives a two-evaluation filter for one selected face. The undivided identity works over any commutative ring.
+
+For distinct elementary square faces with independent vertex indeterminates, one can also interpret the signs in the field of radicals over $\mathbb Q(g)$. Each face binomial is irreducible, by viewing it as a primitive linear polynomial in one vertex variable. Different faces give nonassociate binomials. The corresponding valuations show independence modulo squares, so the usual multiquadratic extension has independent sign flips. Numerical specialization can destroy this independence. The formal formula still holds.
+
+Lean checks character orthogonality and the undivided coefficient extraction over arbitrary commutative rings. Melotti supplies the combinatorics and the squarefree face support.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{FaceSigns.orthogonal} and \texttt{FaceSigns.recover} verify the character sum and undivided extraction. The loop correspondence is due to Melotti.\par}
+
+The accompanying \texttt{Kenyon095.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S95} Richard Kenyon, Robin Pemantle, \href{https://arxiv.org/pdf/1308.2998}{\emph{Double-dimers, the Ising model and the hexahedron recurrence}}.
+\bibitem{P} P. Melotti, \emph{The free-fermionic $C^{(1)}_2$ loop model, double dimers and Kashaev's recurrence}, \href{https://arxiv.org/abs/1708.03239}{arXiv:1708.03239}.
+\bibitem{QuestionSource} Richard Kenyon, Robin Pemantle, \href{https://arxiv.org/pdf/1308.2998v1\#page=36}{Double-dimers, the Ising model and the hexahedron recurrence, \S{}6.4, question about monomials}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

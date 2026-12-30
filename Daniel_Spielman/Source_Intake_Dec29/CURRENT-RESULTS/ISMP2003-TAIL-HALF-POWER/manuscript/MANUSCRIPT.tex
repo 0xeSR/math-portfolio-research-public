@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=28mm,right=28mm,top=25mm,bottom=26mm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\gap}{\mathrm{gap}}
+\newcommand{\T}{^{\mathrm T}}
+\title{A square-root small-gap bound for\texorpdfstring{\\}{ }the linear-programming termination classifier}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the termination rule of Spielman and Teng, which guesses the optimal active constraints from the $n$ smallest primal variables and slacks, we obtain an unconditional tail with exponent $1/2$.  The argument uses one-dimensional Gaussian slices of the right-hand side and objective. It requires no condition-number estimate, and no conditioning on a realized optimal basis. The polynomial dependence on dimension is not claimed to improve the earlier bound.
+\end{abstract}
+\section{The question and the bound}
+Consider $\max\{c\T x:Ax\le b,\ x\ge0\}$, with $A\in\R^{m\times n}$. The dual minimizes $b\T y$ over $y\ge0$, $A\T y\ge c$. Let $x_*,y_*$ be feasible and have equal objectives; these are precisely primal--dual certificates of optimality. The verified attainment and multiplier theorems show that such a pair exists exactly when the primal is feasible with bounded objective, as in [1, Theorem 5.2]. For a feasible $z$ the score vector is
+\[
+        h(z)=(z_1,\ldots,z_n,b_1-A_1z,\ldots,b_m-A_m z).
+\]
+A valid answer $S$ selects $n$ indices, with every selected score no greater than every unselected score. Its target consists of the zero coordinates of $x_*$ and the rows with $y_{*j}>0$. Define $\delta$ as the infimum of gaps $c\T(x_*-z)$ of incorrect selections; the infimum of the empty set is $+\infty$. This equals the supremum of thresholds below which all certificates give correct answers. All allowable tie choices are tested; any fixed tie-breaking convention can only increase the threshold. A program with no certificate contributes no tail event. In particular, this agrees with the source convention for infeasible and unbounded instances.
+\begin{theorem}\label{t:main}
+Let the entries of $A,b,c$ be independently Gaussian, with arbitrary means and common variance $\sigma^2>0$. Set
+\[
+ N=(\|A\|_{\op}+3)^7(1+\|x_*\|_2+\|y_*\|_2)^4.
+\]
+For every $\epsilon>0$,
+\[
+ \PP\{\delta N\le\epsilon\}\ \le \frac{10}{\sqrt{\pi}}\,(m+n)(1+mn)\frac{\sqrt{\epsilon}}{\sigma}.
+\]
+Here the event ranges over optimal certificates. The estimate remains valid for any matrix law independent of $b,c$. It bounds outer probability as well.
+\end{theorem}
+The right side of [1, Lemma 6.5] is $21\epsilon^{1/3}n^{1/6}(n+1)(m+1)/\sigma^2$. Section 9 asks whether its exponent can be improved. Theorem~\ref{t:main} gives $1/2$ for the same normalized threshold. It does not give a relative probability bound after conditioning on feasibility, on boundedness, or on a specified basis.
+\newpage
+\section{The three bad events}
+Put $L=1+\sum_{ji}|A_{ji}|$, fix $r>0$, and write $p=r/L$ and $g=r^2/L^2$. For each score $h_k$ use three events:
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+\item $T_k$: the unique optimizer $x$ has $0<h_k(x)\le p$;
+\item $D_k$: an optimizer $x$ has $h_k(x)\ge p$, but a feasible $z$ within objective gap $g$ has $h_k(z)\le p/2$;
+\item $U_k$: an optimizer $x$ has $h_k(x)=0$, but a feasible $z$ within gap $g$ has $h_k(z)\ge p/2$.
+\end{itemize}
+Suppose at a uniquely optimized instance that a true zero and a true positive score are weakly reversed at $z$. If the positive score at $x$ is at most $p$, then $T_k$ holds. Otherwise that score at $z$ is at most $p/2$, giving $D_k$, or it is greater than $p/2$, giving $U_k$ for the zero score. Equality is included, so this argument never relies on a tie of measure zero among the scores of $z$.
+\subsection*{The right-hand-side slice}
+For a row score $b_j-A_jx$, move $b$ in direction $e_j$. For a variable score $x_i$, move $b$ along $A_{:i}$ and translate the primal variable by $te_i$. In common variables the change replaces a single inequality $h_k(x)\ge0$ by $h_k(x)+t\ge0$ and adds at most an irrelevant constant to the objective. Increasing $t$ relaxes that one constraint. If its slack is strictly positive at a unique optimizer at time $s$, that point stays the unique optimizer at every $t\ge s$ in these common variables. Indeed, any other feasible point with at least its objective could be mixed with the optimizer using a sufficiently small positive weight: the mixture is feasible at $s$ by the strictly positive slack, contradicting uniqueness. The slack at the common optimizer increases by $t-s$. Hence two times in $T_k$ satisfy $t-s\le p$.
+\subsection*{The objective slice}
+For a variable score take objective direction $e_i$; for a row score take $-A_j$. With $A,b$ fixed the tilted objective is $c\T z+t h_k(z)$ up to an additive constant. For $s<t$ in $D_k$, let $x$ be the earlier optimizer and $z$ a later nearly optimal point. Earlier optimality and later near-optimality give
+\[
+       (t-s)\big(h_k(x)-h_k(z)\big)\le g,
+\]
+so $t-s\le 2g/p$. For $U_k$ use the earlier near-optimal point and later zero-score optimizer, exchanging the two inequalities; the same bound follows. Both directions have Euclidean norm at most $L$, since their $\ell_1$ norms are at most $L$. The physical slice diameters therefore are at most $r,2r,2r$.
+\newpage
+\section{Probability and the exact source normalization}
+An isotropic Gaussian of variance $\sigma^2$ along each coordinate has independent normal component and orthogonal residual along any fixed unit vector. Conditional on the residual, a measurable section of diameter at most $D$ is empty or is contained in an interval of length $2D$ about any one of its points. Integrating the density upper bound $1/(\sqrt{2\pi}\sigma)$ gives $2D/(\sqrt{2\pi}\sigma)$; one does not need a measurable choice of interval center. A raw direction of zero length causes no division by zero: a nonempty event would contain a whole raw parameter line, contrary to its bounded diameter. The same calculation applies to arbitrary translations of the Gaussian.
+\par
+For $T_k$ integrate $b$ with $A,c$ held fixed; for $D_k,U_k$ integrate $c$ with $A,b$ fixed. Summing over all $m+n$ scores bounds their union by
+\[
+               \frac{10(m+n)r}{\sqrt{2\pi}\sigma}.
+\]
+The events used here are Borel. For example, the attainable optimal-value graph has a closed-witness description for attainment, minus the union of closed-witness projections for improvements of size at least $1/\ell$. Work on each compact witness ball first. The optimal objective value is unique when attained, so the value-coordinate projection is injective on this Borel graph and preserves Borel measurability by the Lusin--Souslin theorem. Distinct optimizers are detectable by a positive lower bound on their mutual distance; similarly replace strict positivity of a score by a countable union of positive closed lower bounds.
+\subsection*{Why exactly $n$ indices are relevant}
+Multiple primal optimizers form a null event. If two differ, some coordinate takes optimum values on opposite sides of two distinct rationals. Along that objective coordinate the corresponding event has diameter zero: an optimizer with larger coordinate at an earlier tilt and one with smaller coordinate at a later tilt contradict the two optimality inequalities. Countably many rational pairs suffice.
+\par
+For fixed $A$, supports $U$ and row sets $V$ with $|V|>|U|$, the equations $A_{V,U}x_U=b_V$ put $b_V$ in a proper linear subspace. A Gaussian slice in any direction outside its range proves nullity. Exchange rows and columns and integrate $c$ for the dual version. Let $P,Q$ be the positive primal and dual supports and $R,C$ their tight row and column sets. Outside the preceding finite unions, $|R|\le |P|$ and $|C|\le |Q|$. Primal--dual equal objective values give complementary slackness $Q\subseteq R$, $P\subseteq C$: the gap is a sum of nonnegative slack-times-coordinate products. Thus $R=Q$, $C=P$, $|P|=|Q|$. Precisely $n$ of the primal scores vanish at the optimum and they are the source target. Any erroneous $n$-smallest selection therefore reverses a zero and a positive score.
+\newpage
+\section{Closing the estimate and proof record}
+Put $K=1+mn$. Entrywise $|A_{ji}|\le\|A\|_{\op}$ by applying $A$ to the $i$th unit vector. Hence $L\le K(\|A\|_{\op}+3)$ and $L^2\le K^2 N$. A finite normalized threshold at most $\epsilon$ thus puts the first possible order error at gap at most $\epsilon K^2/L^2$. Take $r=K\sqrt{2\epsilon}$. The gap bound is strictly smaller than $r^2/L^2$; the definition of an infimum then supplies a witness with gap below $r^2/L^2$, without needing the infimum to be attained. The three-event union and the null exceptions cover the tail. Substituting $r$ gives Theorem~\ref{t:main}.
+\subsection*{Lean verification}
+The declaration \texttt{LPLine.verified\_gaussian\_source} combines the literal status convention, Borel measurability and the Gaussian probability estimate. Its ingredients can be replayed independently:
+\begin{enumerate}
+\item The line-geometry modules prove the optimality-preserving relaxation and the objective-tilt inequalities on the actual feasible set. The Gaussian modules prove the raw-direction slicing estimate, including the zero direction.
+\item The probability modules construct Borel optimization events and perform both orders of product integration. The genericity modules prove optimizer uniqueness when attained, nullity of oversized supported minors, and equality of the primal and dual support counts.
+\item The normalization module uses the operator norm of the map between Euclidean spaces, not a coordinatewise or Frobenius surrogate. The source classifier module proves the infimum threshold's defining safety property for every valid tie resolution.
+\item The status module proves equivalence to a nonempty feasible set with objective bounded above. It obtains an attained maximum and nonnegative multipliers from the included, previously checked LP geometry; the multipliers give a dual-feasible vector with equal objective. Conversely, weak duality gives an upper bound from any certificate.
+\item The threshold measurability proof projects countable unions of compact witness sets. The final source event is Borel, not just covered by a Borel majorant. The Gaussian specialization uses independent translated row, right-hand-side and objective laws.
+\end{enumerate}
+The replay report records the exact toolchain and axiom audits. No geometric, probability, attainment, support, or strong-duality hypothesis is assumed at the endpoint.
+\subsection*{Reference}
+[1] D. A. Spielman and S.-H. Teng, \emph{Smoothed Analysis of Interior-Point Algorithms: Termination}, arXiv:cs/0301019, especially Definition 5.5, Lemma 6.5 and Section 9. \url{https://arxiv.org/abs/cs/0301019}.
+\subsection*{AI assistance}
+AI assistance was used to develop the argument, write and check the Lean formalization, and draft this manuscript. The machine checks apply to the declarations and dependencies in the accompanying proof package.
+\end{document}

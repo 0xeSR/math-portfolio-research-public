@@ -1,0 +1,89 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=21mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\per}{\operatorname{per}}
+\title{A padding proof of the multivariate rectangular\\$k$-permanent conjecture}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Haglund and Visontai conjectured in 2009 that the sum of all $k$-permanental minors of a rectangular real column-monotone matrix, with a separate variable added to each column, is real stable. We prove the full assertion by a one-step square padding construction followed by a normalized limit. The construction uses the established square multivariate monotone column permanent theorem. A companion Lean~4 proof verifies the rectangular theorem and reconstructs the square theorem, including the matching count and stability of the limit.
+\end{abstract}
+
+\section{Statement and prior results}
+Let $\HH=\{w\in\mathbb C:\operatorname{Im}w>0\}$. For an $m\times n$ matrix $B$ define
+\[
+ \per_k(B)=\sum_{\substack{S\subseteq[n],\ T\subseteq[m]\\|S|=|T|=k}}
+       \ \sum_{\phi:S\overset{\sim}{\to}T}\ \prod_{j\in S} B_{\phi(j),j}.
+\]
+Thus $\per_0(B)=1$ and this is the sum of all $k$ by $k$ permanental minors. A polynomial is called stable here if it is nonzero on $\HH^n$.
+
+\begin{theorem}\label{thm:main}
+Let $A=(a_{ij})$ be a real $m\times n$ matrix satisfying
+$a_{ij}\le a_{i'j}$ whenever $i\le i'$. For every nonnegative integer
+$k\le\min(m,n)$, the polynomial
+\[
+ P_{A,k}(z)=\per_k\bigl((a_{ij}+z_j)_{i,j}\bigr)
+\]
+is stable.
+\end{theorem}
+This is exactly the multivariate $k$-permanent MCP conjecture of Haglund and Visontai \cite{HV09}, p.~444, with the row and column dimension names interchanged. The square case $k=m=n$ was established by Br\"and\'en, Haglund, Visontai and Wagner \cite{BHVW}; their \S4.1 and Proposition~4.2 also settle the case $m\ge n$ (all $k$), but explicitly leave the other rectangular regime of the general real multivariate problem beyond their argument. Visontai's 2007 thesis \cite{V07}, Lemma~2.8, establishes a univariate maximal rectangular result, not the entire multivariate statement.
+
+\section{A normalized padding limit}
+We first record an elementary closure lemma in the particular form needed here.
+
+\begin{lemma}\label{lem:limit}
+Suppose $F_\epsilon$ are multiaffine polynomials nonzero on $\HH^n$ for all sufficiently small $\epsilon>0$, and converge pointwise to a polynomial $F$. If $F$ is nonzero at some point of $\HH^n$, then $F$ is nonzero throughout $\HH^n$.
+\end{lemma}
+\begin{proof}
+Fix all but one variable in $\HH$. If the resulting affine function $g(w)$ is nonconstant, its root $r$ lies outside $\HH$; thus for $z,w\in\HH$,
+\[
+ |g(w)|\le |g(z)|\left(1+\frac{|w-z|}{\operatorname{Im}z}\right).
+\]
+Indeed $g(w)=c(w-r)$ and $|z-r|\ge\operatorname{Im}z$. The same inequality holds for a nonzero constant. Apply this inequality to every $F_\epsilon$ and pass to the limit, with other coordinates fixed. A zero of $F$ at an upper-half-plane tuple propagates under arbitrary changes of a single coordinate in $\HH$. Changing the finitely many coordinates in turn would make $F$ vanish at every upper-half-plane tuple, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $a=m-k$, $b=n-k$ and $N=m+b=n+a$. For sufficiently small $\epsilon>0$, append $b$ rows and $a$ columns to form the $N\times N$ real block matrix
+\[
+ \widetilde A_\epsilon=
+ \begin{pmatrix} A & -\mathbf 1_{m\times a}\\
+  \epsilon^{-1}\mathbf 1_{b\times n}&\mathbf 0_{b\times a}\end{pmatrix}.
+\]
+All its columns are nondecreasing: the added original-column entries exceed every existing entry for small enough $\epsilon$, and the new columns increase from $-1$ to $0$. Empty blocks are allowed. By the established square theorem \cite{BHVW}, add $z_j\in\HH$ to original column $j$ and $\mathrm i\epsilon\in\HH$ to each new column. Its permanent is nonzero. Multiply each added row by $\epsilon$; the resulting permanent remains nonzero and is the permanent of
+\[
+ M_\epsilon(z)=
+ \begin{pmatrix}
+ A+\mathbf 1_m z^{\mathsf T}&(-1+\mathrm i\epsilon)\mathbf 1_{m\times a}\\
+ \mathbf 1_b(\mathbf 1_n+\epsilon z)^{\mathsf T}
+   &\mathrm i\epsilon^2\mathbf 1_{b\times a}
+ \end{pmatrix}.
+\]
+Each original column variable occurs affinely, hence $F_\epsilon(z)=\per M_\epsilon(z)$ is multiaffine. The permanent is a finite sum of products, so the pointwise limit is $F_0(z)=\per M_0(z)$ with blocks $A+\mathbf 1_m z^{\mathsf T},-\mathbf 1,\mathbf 1,\mathbf 0$.
+
+A nonzero term of the latter permanent must avoid the bottom-right zero block. Exactly $a$ original rows match the new columns and exactly $b$ original columns match the new rows. The remaining original rows and columns, precisely $k$ of each, form a bijection $\phi:S\to T$ as in the definition of $P_{A,k}$. Conversely, every such partial matching extends in exactly $a!b!$ ways: biject the remaining $a$ original rows to the new columns and the remaining $b$ original columns to the new rows independently. Each contributes the same signed weight. Terms of zero weight cause no difficulty because this identity holds as a polynomial identity. Therefore
+\begin{equation}\label{eq:count}
+ F_0(z)=(-1)^a a!b! P_{A,k}(z).
+\end{equation}
+At $z_j=u$ for a sufficiently large real number $u$, all factors $a_{ij}+u$ are positive. Since a $k$-matching exists, $P_{A,k}(u,\ldots,u)>0$. A small positive imaginary perturbation gives an upper-half-plane tuple at which $P_{A,k}$, and therefore $F_0$, is still nonzero. Lemma~\ref{lem:limit} now implies that $F_0$ is stable. Dividing by the nonzero constant in \eqref{eq:count} proves the theorem.
+\end{proof}
+
+\section{Formal verification and scope}
+The companion source defines $\per_k$ literally by a sum over all column and row subsets of size $k$ and all bijections between their subtypes. The endpoint \texttt{Haglund.rectangular\_kpermanent} quantifies over all natural $m,n,k$, real matrices, and upper-half-plane complex variables, with precisely the stated monotonicity and size constraints. The proof includes an explicit equivalence between valid padded bijections and partial matchings with two complementary bijections, giving \eqref{eq:count}. The known square theorem is also reconstructed in Lean using the Ferrers recurrence, a logarithmic derivative argument for affine functions, and the nonnegative step-vector decomposition of monotone columns. No square stability theorem is assumed as an axiom. The historical Lean~4.19.0 receipt is preserved. A proof-only compatibility port to Lean~4.29.0-rc4 rebuilt all twelve modules at trust zero in a clean output directory, with warnings treated as errors, and passed separate official kernel replay. The endpoint uses only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. All theorem statements are unchanged.
+
+The contribution is the rectangular extension, not a claim of original authorship of the square theorem or its known special cases. A targeted review of the original 2009 paper, the 2011 sequel, and later source searches located no identical subsequent completion of the general multivariate statement. This is not an exhaustive priority determination. The result does not address the distinct monotone hook hafnian conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{HV09} J. Haglund and M. Visontai, On the Monotone Column Permanent conjecture, FPSAC 2009, DMTCS Proceedings AK, 443--454. \url{https://dmtcs.episciences.org/articles/2743}
+\bibitem{BHVW} P. Br\"and\'en, J. Haglund, M. Visontai, and D. G. Wagner, Proof of the monotone column permanent conjecture, in \emph{Notions of Positivity and the Geometry of Polynomials}, 2011, 63--78. \url{https://arxiv.org/abs/1010.2565}
+\bibitem{V07} M. Visontai, master's thesis (2007), Lemma 2.8, pp. 20--22. \url{https://www2.math.upenn.edu/~jhaglund/thesis/mirkoms.pdf}
+\end{thebibliography}
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{document}

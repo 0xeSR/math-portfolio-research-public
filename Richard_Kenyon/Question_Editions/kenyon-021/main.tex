@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Spanning-tree maxima at fixed size and an effective planar growth bound},
+pdfsubject={Kenyon research questions, no. 21}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Spanning-tree maxima at fixed size\\and an effective planar growth bound}\\[0.4em]
+\large Kenyon research questions, no. 21}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+At any prescribed edge count we give a finite classifier returning all maximizers. The unrestricted supremum is $\sqrt{27/8}$ by Majchrzak. For planar multigraphs a maximum through $3(72q)^2$ edges determines the supremum to a factor of $1+1/q$.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Which graphs maximize the number of spanning trees for $m$ edges, and what is the supremal tree count per edge, with and without planarity?~\cite{QuestionSource}
+
+The three questions concern different quantifiers. The finite rule retains all ties at the requested size. The planar upper bound, uniform in every larger size, turns those finite maxima into an effective value of the supremum. It does not establish the posited equality with the square-grid rate. The unrestricted theorem is credited separately.
+
+\section{Unrestricted graphs}
+For every finite multigraph with $m>0$, Majchrzak~\cite{Maj} proves
+$\tau(G)^2\,8^m<27^m$. The sharpness theorem in the same work supplies,
+for every $0<c<\sqrt{27/8}$, a finite graph with $\tau(G)>c^m$.
+The latter graph is necessarily connected, and conversely disconnected
+graphs cannot increase the supremum. Thus the general supremum is
+$\sqrt{27/8}$ and no single graph attains it. The statements
+\texttt{Kenyon.kenyon\_bound} and \texttt{Kenyon.kenyon\_sharp} belong
+to Majchrzak's separate Lean development. The planar estimate below
+uses only the elementary bound $\tau(G)\le 2^m$.
+
+\section{Statement}
+Kenyon \cite[Problem 2]{K} asks for the maximum number of spanning trees at fixed edge count and the supremal growth factor, including for planar graphs. We give a finite procedure for the planar growth factor with a prescribed error. Trees distinguish parallel edges. All graphs are finite. Write $m(G)$ for the number of edges and $\tau(G)$ for the number of spanning trees. An isolated single vertex has one tree.
+
+\begin{theorem}\label{main}
+In the class of connected planar multigraphs, put
+\[
+ B(L)=\max_{1\le m(G)\le L}\tau(G)^{1/m(G)},\qquad
+ S=\sup_{m(G)\ge1}\tau(G)^{1/m(G)}.
+\]
+For each positive integer $q$, let $L=3(72q)^2$. Then
+\[
+                 B(L)\le S\le (1+1/q) B(L).
+\]
+In the class of connected simple planar graphs the same assertion holds with $L=5(144q)^2$, with both extrema taken within this class.
+\end{theorem}
+
+The cutoff bounds the largest edge count in an exhaustive search. The search itself is expensive. We do not determine whether the limit from square grids equals $S$.
+
+\section{A decomposition with few shared incidences}
+Fix a connected graph $G$ with $m>0$ edges embedded in the sphere. We may discard loops for the upper estimate because they never enter a tree and $B(L)\ge1$. A graph consisting only of loops poses no problem. Let $h$ be a positive integer and put $K=h^2$.
+
+\begin{lemma}\label{pieces}
+The edges admit a partition into nonempty pieces $P_i$, each containing at most $K$ edges, such that the total number of boundary vertices, counted once for each piece containing them, is at most $72m/h$. Here a boundary vertex belongs to more than one piece, and the vertices of a piece are just its edge endpoints.
+\end{lemma}
+\begin{proof}
+In the medial graph the vertices represent edges of $G$. At each original vertex join consecutive incidences cyclically, counting multiplicity, so the degree of each medial vertex is four. The underlying simple graph is planar. At each node with $n>K$ medial vertices, apply the planar separator theorem \cite{LT}, removing at most $3\sqrt n$ vertices and separating the rest into two sets of size at most $2n/3$ with no cross edges. Keep the removed vertices as singleton pieces and recursively separate each set. The remaining nonempty leaves give the other pieces.
+
+If $r$ vertices were removed in total, then $r\le18m/h$. Indeed charge $3/\sqrt n$ to each vertex present at a separation. Reading the charges on a given vertex from the last separation upward, the first is at most $3/h$ and successive terms decrease by a factor at most $\sqrt{2/3}<5/6$. A vertex undergoing no separation has charge zero.
+
+If $v$ appears in $b_v\ge2$ pieces, there are at least $b_v$ changes of piece around its cyclic list of incidences. Indeed cutting the cycle at every change produces at least one run for each piece. Each change is represented by a medial edge incident to a removed vertex. In fact adjacent vertices that survive all separations cannot lie in different leaves. Consequently
+\[
+    \sum_v(b_v-1)\le4r,\qquad
+    \sum_{v:\,b_v\ge2} b_v\le4r\le72m/h .
+\]
+This uses no maximum-degree assumption on $G$.
+\end{proof}
+
+\section{Compressing the complement}
+The following step gives a quadratic cutoff. Extending a forest arbitrarily inside a piece would require identifying which edges had been added. Instead we complete it using a fixed, separately labeled set.
+
+\begin{lemma}\label{compress}
+For a nonempty piece $P$ with $b$ boundary vertices there is a connected planar multigraph $H_P$ on $V(P)$ consisting of the edges of $P$ and at most $b$ new edges. For every spanning tree $T$ of $G$, the restriction $T\cap P$ extends to a spanning tree of $H_P$ by adding only new edges. For simple $G$ one may instead use a connected simple planar extension with extra vertices and at most $2b$ new edges.
+\end{lemma}
+\begin{proof}
+Retain the vertices of $G$ and consider the complementary graph with edges $E(G)\setminus P$. In each of its components meeting $V(P)$ in at least two vertices, take a spanning tree and prune every leaf outside $V(P)$ until none remain. Mark precisely the vertices in $V(P)$. Contract unmarked vertices into neighbors one at a time along tree edges. Distinct marks are never identified. This leaves a tree on the marks. Each such mark is incident to a complementary edge and hence is a boundary vertex. Omit the components with fewer than two marks. Superimposing the surviving trees on $P$ gives a planar graph, as all operations were deletions or contractions in the embedding. The new edges are labeled even if parallel to old edges. Their total number is at most $b$.
+
+A path between vertices of $P$ in $T$ can be read as edges of $T\cap P$ interspersed with portions in the complement. Each such portion between visits to $V(P)$ can be replaced by a path in the corresponding new tree. Thus $T\cap P$ together with all the new edges is connected on $V(P)$. Start from the forest $T\cap P$ and insert new edges in a fixed order whenever they join distinct components. This gives the required tree and proves connectedness of $H_P$ as well.
+
+When $G$ is simple, subdivide each new edge once using a fresh vertex. The resulting graph is simple and planar. The old restricted forest, including all new vertices as isolated vertices, again has a connected extension using only the new edges. The same insertion rule applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the multigraph case set $h=72q$. Write $m_i=|P_i|$ and $k_i$ for the number of new edges in Lemma~\ref{compress}. Each piece has at most $2m_i$ boundary vertices. Thus $m_i+k_i\le3K=L$. By Lemma~\ref{pieces}, $k=\sum_i k_i\le m/q$.
+
+Choose the deterministic extension in each piece. The tuple of local spanning trees determines $T$, since restriction to the original edges of each piece returns precisely $T\cap P_i$. Hence for $A=B(L)$,
+\[
+                  \tau(G)\le\prod_i \tau(H_{P_i})
+                     \le A^{\sum_i(m_i+k_i)}= A^{m+k}.
+\]
+Every tree is an edge subset, so $1\le A\le2$. Bernoulli's inequality gives $2\le(1+1/q)^q$, whence $A^k\le(1+1/q)^m$. Taking $m$th roots and then the supremum proves the upper estimate. The lower estimate is immediate. In the simple case use $h=144q$ and the subdivided extensions. Now $m_i+k_i\le5K$ and $k\le144m/h=m/q$. The same proof works.
+\end{proof}
+
+\section{The finite problem}
+Let $T_m$ be the maximum tree count for a specified class at fixed edge count $m$. A disconnected graph is never optimal. For a connected graph on at least two vertices, a loop can be replaced by a parallel copy of a tree edge to increase the count. In the multigraph problem the single vertex with loops ties only at $m=1$. For each $2\le n\le m+1$, enumerate connected simple supports on $n$ vertices having at most $m$ edges, filtering for planarity when required. For each support enumerate positive edge multiplicities with sum $m$, using only ones for the simple problem. Score the resulting graph by a principal cofactor of its multiplicity-weighted Laplacian by the matrix-tree theorem. Keep every maximizer up to multiplicity-preserving isomorphism. The bound $\binom{m}{n-1}$ permits omission of vertex counts whose upper bound falls strictly below the incumbent. Comparisons of positive rational powers in $B(L)$ reduce to integer comparisons.
+
+For $m=1,\ldots,8$ this calculation gives the common maxima
+\[
+                      1,\ 2,\ 3,\ 5,\ 8,\ 16,\ 24,\ 45
+\]
+for unrestricted and planar multigraphs. The four-cycle joined to a central vertex gives the last number. For any of the classes the supremum equals the limit of $T_m^{1/m}$. Take disjoint copies of a fixed graph joined at one vertex and add pendant edges for the remainder of the edge count. Tree counts multiply, so the lower limit is at least the rate of each fixed graph.
+
+\begin{theorem}
+In the planar and unrestricted multigraph problems, with $F_0=0,F_1=1$ and the Fibonacci recursion, one has
+\[
+                     T_{m+j}\ge \tfrac12 F_{j+3}T_m
+               \qquad(m\ge1,\ j\ge0).
+\]
+For $m\ge2$, each edge of a maximizer belongs to a uniform spanning tree with probability in $[1/3,2/3]$.
+\end{theorem}
+\begin{proof}
+On a maximizer mark a nonloop edge, using one ordinary link for $m=1$. Count trees containing and omitting the marked edge by $a,b$ respectively. Doubling the edge and marking one copy gives $(a,a+b)$. Subdividing and marking one of its replacements gives $(a+b,b)$. For the latter count, each old tree omitting the edge permits either end of the subdivision to attach the new vertex. Both operations preserve planarity. Choose the operation retaining the larger old count beside the sum. After $j$ steps the total is $F_{j+1}(a+b)+F_j\max(a,b)$ by induction. This gives the claimed inequality.
+
+In particular $T_m\ge 3T_{m-1}/2$ for $m\ge2$. This excludes loops by deletion. Contraction and deletion at any edge show $a,b\le T_{m-1}$, so each lies between one third and two thirds of $T_m$.
+\end{proof}
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{CompressedPieces.counts} and \texttt{CompressedPieces.rateBound} check the passage from local encodings to global growth. \texttt{TreeGrowth.improvement} proves the two-operation recursion. The planar embedding argument is given here. Majchrzak's formalization is separate from this project.\par}
+
+The accompanying \texttt{Kenyon021.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, \emph{Tiling a rectangle with the fewest squares}, \href{https://arxiv.org/pdf/math/9411215\#page=19}{Problem 2}.
+\bibitem{LT} R.~J. Lipton and R.~E. Tarjan, \emph{A separator theorem for planar graphs}, SIAM J. Appl. Math. 36 (1979), 177--189. \href{https://doi.org/10.1137/0136016}{doi:10.1137/0136016}.
+\bibitem{Maj} F. Majchrzak, \emph{Spanning Trees per Edge: A Sharp Bound and a Question of Kenyon}, version 2.0.0, \href{https://doi.org/10.5281/zenodo.24523144}{Zenodo 24523144}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math/9411215v1\#page=19}{Tiling a rectangle with the fewest squares, \S{}9, Problem 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

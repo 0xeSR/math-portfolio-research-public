@@ -1,0 +1,88 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Positive relative distance for depth-two serial codes\protect\\with logarithmic automaton memory}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A logarithmic-memory outer automaton can yield an asymptotically good binary code after a single interleaver and a logarithmic-memory inner automaton. Both machines are ordinary deterministic transducers: they read one bit at a time, emit a fixed number of bits on every transition, and have no post-input transitions. The rate is $1/66$ and the relative minimum distance exceeds $1/2112$. The construction first encodes blocks with a delayed outer lookup and a permuted accumulator. A second channel protects the final, otherwise untransmitted, information block. We separate this strict result from a terminated variant whose inner machine is only a one-bit accumulator.
+\end{abstract}
+
+\section{The model and the question}
+For a binary input of length $n$, let $Q_o$ and $Q_i$ be deterministic finite-state transducers emitting $h_o$ and $h_i$ bits per input bit, respectively. With a fixed permutation $\pi$ of the $h_on$ intermediate coordinates, the serial code is
+\[
+        x\longmapsto Q_i(\pi(Q_o(x)))\in\{0,1\}^{h_oh_i n}.
+\]
+Memory means the binary logarithm of the number of states, not the size of an immutable transition table. The machines and interleaver may depend on block length. Bazzi, Mahdian and Spielman prove in Theorem~3 that constant outer memory and sublinear inner memory cannot yield positive asymptotic rate and relative distance. In Section~IV they ask what changes if the outer memory may grow logarithmically~\cite{BMS}.
+\begin{theorem}\label{thm}
+For each integer $k\ge1$ there is a code of the above form on \emph{all} $n=k(2^k+1)$ input bits, with $h_o=33$, $h_i=2$, and minimum distance greater than $66n/2112$. Its outer machine has at most $2^{3k+1}$ states, and its inner machine at most $2(33n+1)^2$ states.
+\end{theorem}
+Thus both memories are logarithmic. There is no assumption that the final $k$ input bits are fixed. The theorem does not require linear constituent machines or supply a uniform explicit interleaver, a decoder, or a strict-model construction with a one-bit inner machine.
+
+
+\section{A finite outer word and one accumulator}
+Fix $B=2^k$ and $N=32k(B+1)$. A maximal greedy packing of binary length-$16k$ words at pairwise distance at least $k$ has at least $2^k$ elements. Indeed the ball of radius $k-1$ has at most $2^{11k}$ elements: weighting a word of weight $w$ by $2^{16k-w}$ gives total weight $3^{16k}\le2^{26k}$, and each word in this ball has weight at least $2^{15k}$. The balls around a maximal packing cover the cube. Fix a lookup $C$ from the $2^k$ possible blocks into this packing.
+
+For a list $m$ of $B$ message blocks, make a binary word $O(m)$ of length $N$ starting with one zero block of length $32k$, followed by the $B$ words $C(m_i)$ with every bit repeated twice. Let $A$ denote prefix parity.
+\begin{lemma}\label{core}
+A single permutation $\sigma$ of these $N$ coordinates makes $F(m)=A(\sigma O(m))$ satisfy $\dist(F(m),F(m'))>N/1024$ for every $m\ne m'$.
+\end{lemma}
+\begin{proof}
+Set $H=\lfloor N/1024\rfloor$. For a fixed input support of even size $2r$, a uniform permutation gives a uniform size-$2r$ subset. Accumulation produces $r$ runs of ones (pair the sorted transition positions). If its weight is at most $H$, the support is determined by the $r$ run starts and the strictly increasing cumulative run lengths in $\{1,\ldots,H\}$. Hence the bad probability is at most
+\[
+ {\binom Nr\binom Hr}\big/{\binom N{2r}}\le 64^{-r}.
+\]
+It vanishes for $r>H$. For $r\le H$, the inequality follows from $\binom{2r}r\le4^r$ and
+$256NH\le (N+1-2r)^2$: bound the falling-factorial numerator terms by $N^rH^r$ and the denominator term below by $(N+1-2r)^{2r}$.
+
+If two block lists differ in $s>0$ positions, their outer XOR has weight $2r$ with $r\ge ks$. A difference descriptor records only an ordered pair of unequal blocks at each differing position. There are at most $2^{2k}$ choices per position. Prefix parity and permutation preserve XOR, so the union bound over nonempty descriptors is at most
+\[
+ \left(1+2^{2k}64^{-k}\right)^B-1=(1+16^{-k})^B-1
+ \le \frac{1}{1-B16^{-k}}-1\le\frac17 .
+\]
+Use $(1+x)^B(1-Bx)\le1$ for $x\ge0$ and $B16^{-k}\le1/8$. A good permutation therefore exists simultaneously for all message pairs. Integral distances greater than $H$ exceed $N/1024$.
+\end{proof}
+
+
+\section{Removing termination without discarding any input bit}
+Write the $n$ input bits as $B$ main blocks $m_0,\ldots,m_{B-1}$ followed by a further \emph{information} block $v$. At every transition the outer machine emits 32 bits from a previous-block lookup and one auxiliary bit equal to the current input bit.
+
+Its state consists of a previous complete block or an empty marker, a buffer of $k$ bits, and an index $i<k$. Emit the $i$th 32-bit chunk of the twice-repeated previous codeword (or all zeros if the marker is empty). Store the new bit at position $i$ of the buffer. At the block boundary move the completed buffer into the previous register, clear the buffer and reset $i$; otherwise increment $i$. After exactly $n$ transitions the 32-bit slots carry $O(m)$, up to a fixed relabeling independent of $m$ and $v$. The auxiliary slots carry the entire input. This machine has $(2^k+1)2^k k\le2^{3k+1}$ states.
+
+The interleaver sends the first $Bk$ auxiliary bits first, then the remaining $k$ auxiliary bits in order, and then the core coordinates in the good order $\sigma$ of Lemma~\ref{core}. These categories are disjoint and exhaust all $33n$ physical slots. The following fixed table, indexed by a $k$-bit word and a core position $j$, is part of the inner machine's transition diagram:
+\[
+        E(v)_j=F(v,v,\ldots,v)_j\qquad(0\le j<N).
+\]
+It follows immediately from the lemma that distinct suffixes have table rows at Hamming distance greater than $N/1024$.
+
+The inner machine emits two zeros in each of the first $n$ transitions. It ignores the first $Bk$ inputs and stores the following $k$ bits as $v$. When sweeping the core, it maintains one parity bit. At position $j$, update it by XOR with the incoming bit and emit the updated parity followed by $E(v)_j$. A program counter from $0$ to $33n$ makes this an ordinary time-independent transition table. The complete machine has at most $(33n+1)2^k\cdot 2\le2(33n+1)^2$ states. The suffix lookup is not a third processing layer: it is a single output bit hardwired for each state and counter value.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For distinct inputs, either the main block list differs or the suffix differs. In the first case the first core output lane has distance greater than $N/1024$ by Lemma~\ref{core}; in the second case the second lane does. The whole binary output has length $66n$ and $N=32n$, so its relative distance exceeds $1/2112$. The domain consists of all $2^n$ messages. The rate is $1/66$, and $2^k\le n$ makes both binary logarithmic memory bounds immediate.
+\end{proof}
+
+
+\section{Termination, verification, and earlier results}
+Fixing $v$ in advance instead gives a different, terminated encoder: the last $k$ transitions flush the previous lookup but carry no information. The 32-bit slots alone followed by a one-bit accumulator then have rate at least $1/64$ and relative distance greater than $1/1024$. Although the original paper notes that termination bits are used in practice, this is not the strict all-input model of its Section~III-A. Nor may the last $k$ bits simply be declared information: every choice for $v$ yields the same 32-bit lane. The auxiliary channel is precisely what removes this failure of injectivity.
+
+The isolated Lean sources encode the packing, support enumeration, union bound, bitwise outer transition, finite interleaver, program-counter simulation and Hamming-distance claim. In the namespace \texttt{TC002.Strict}, the physical-model endpoint is \texttt{source\_certificate}. The formal domain indexes an input bit by a pair (block, offset). This is a fixed bijective labeling of the $n$ chronological input positions. The outer transitions are evaluated one input bit at a time; regrouping them into chunks does not permit look-ahead. The complete twelve-module source closure has been independently freshly replayed, and a thirteenth module proves the explicit polynomial bound on the outer state count in the payload length; the final kernel replay passed. The one-bit-inner statement has its own endpoint, \texttt{terminated\_streaming\_family}, in \texttt{TC002.Streaming}. No constant-inner conclusion is drawn for unrestricted inputs.
+
+The accumulator counting argument belongs to the established uniform-interleaver approach. In particular, Guruswami and Machmouchi's Lemma~1 gives a strong sufficient weight-spectrum condition for a linear outer code followed by one accumulator~\cite{GM}. Their concrete construction employs a systematic repeat--accumulate stage with its own interleaver; their result does not assert a logarithmic-state-memory implementation of the strict outer stream above. Our elementary count uses differences of possibly nonlinear local lookups. Earlier work on multiple rate-one stages~\cite{PS} and the three-level RAA result~\cite{BMS} concern different architectures. Kolesnikov et al.\ study block--accumulate codes; their fixed-state asymptotic positive-distance analysis uses two accumulators, while the purely nonrecursive two-block-stage baseline has a square-root block-size threshold~\cite{BA}. These distinctions do not certify priority for the present proof. No matching strict-model theorem was identified in the targeted source review accompanying this package.
+
+\begin{thebibliography}{9}\small
+\bibitem{BMS} L. Bazzi, M. Mahdian, and D. A. Spielman. \emph{The minimum distance of turbo-like codes}. IEEE Trans. Information Theory 55(1), 6--15, 2009. \href{https://www.cs.yale.edu/homes/spielman/Research/tc.pdf}{Author's version}, especially Sections III-A and IV.
+\bibitem{GM} V. Guruswami and W. Machmouchi. \emph{Explicit interleavers for a Repeat Accumulate Accumulate (RAA) code construction}. IEEE ISIT, 2008. \href{https://doi.org/10.1109/ISIT.2008.4595333}{doi:10.1109/ISIT.2008.4595333}.
+\bibitem{PS} H. D. Pfister and P. H. Siegel. \emph{The serial concatenation of rate-1 codes through uniform random interleavers}. IEEE Trans. Information Theory 49(6), 1425--1438, 2003. \href{https://doi.org/10.1109/TIT.2003.811907}{doi:10.1109/TIT.2003.811907}.
+\bibitem{BA} V. Kolesnikov, S. Peceny, R. Rachuri, S. Raghuraman, P. Rindal, and H. Shah. \emph{Block-Accumulate Codes: Accelerated Linear Codes for PCGs and ZK}. CRYPTO 2026; see \href{https://eprint.iacr.org/2025/1828}{ePrint 2025/1828}, Section 7.2 of the November 2026 revision.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A finite-network criterion for gluing tight Lipschitz maps across an interface}}
+\title{A finite-network criterion for gluing tight Lipschitz maps across an interface}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sheffield and Smart ask how tight planar maps behave across interfaces between conformal and principal regions. We isolate a global interface criterion which does not require smoothness of the interface or of the maps. If a Lipschitz map on a bounded domain has a continuous local slope profile on its closure and is tight on every connected component of the complement of a relatively closed interface, then it is globally tight exactly when a family of finite weighted graph energy tests determines its value at every interface point above each slope threshold. We give the complete cutoff and rigidity proof. The generic complete-field counterpart is checked in Lean~4, including the connected-component formulation, finite minima, segment budgets, and actual tightness equivalence.
+\end{abstract}
+\section{Definitions and main result}
+Let $U\subset\R^n$, $n\ge1$, be nonempty, open and bounded. For a Lipschitz map $u:\cl U\to\R^m$, define the local Lipschitz constant
+\[
+ Lu(x)=\inf_{r>0}\Lip(u,U\cap B_r(x)),\qquad x\in U.
+\]
+A Lipschitz map $v$ on $\cl U$ is \emph{tighter} than $u$ if their boundary values agree and
+\begin{equation}\label{tighter}
+\sup\{Lv(x):Lu(x)<Lv(x)\}<\sup\{Lu(x):Lv(x)<Lu(x)\},
+\end{equation}
+where $x$ ranges over $U$ and the empty supremum is zero. A map is tight if there is no tighter map; this is the notion of Sheffield and Smart \cite[Definition 1.4]{SS}.
+
+Their Question 5.3 asks about interfaces between two conformal/principal regimes of a planar tight map. We address a global condition that applies to arbitrary interface geometry, rather than giving a local differential classification. For $s>0$ put $\rho_s(x)=\max(Lu(x),s)$. A finite network consists of finitely many vertex labels $i\in\cl U$, edges that are straight segments with interior in $U$, and nonnegative edge weights $c_{ij}$. One may use an indexed graph with repeated geometric labels or multiple edges. Set
+\[
+ \ell_{ij}=\int_{[i,j]}\rho_s\,d\mathcal H^1.
+\]
+Endpoint values do not change the integral. For $x\in U$, let $K_s(x)$ be the set of $z\in\R^m$ such that every such network containing a distinguished vertex labelled $x$ satisfies
+\begin{equation}\label{net}
+ \min_h\sum_{ij}c_{ij}\abs{h_i-h_j}^2
+ \le\sum_{ij}c_{ij}\ell_{ij}^2,
+\end{equation}
+where $h$ ranges over labels with $h_i=u(i)$ at the vertices in $\partial U$ and with $h_x=z$ at the distinguished vertex. The finite minimum exists, including when some weights vanish or some components are unanchored: orthogonal projection onto the convex hull of all prescribed labels does not increase any distance, and the resulting search is compact.
+
+\begin{theorem}\label{glue}
+Let $u$ be Lipschitz on $\cl U$ and $\Gamma\subset U$ relatively closed.
+\begin{enumerate}
+\item[(i)] The map $u$ is tight if and only if $K_s(x)=\{u(x)\}$ for all $x\in U$ and $0<s<Lu(x)$.
+\item[(ii)] Suppose $Lu$ has a continuous extension to $\cl U$ and $u$ is tight on every connected component of $U\setminus\Gamma$ with its own boundary values. Then $u$ is tight if and only if $K_s(x)=\{u(x)\}$ for all $x\in\Gamma$ and $0<s<Lu(x)$.
+\end{enumerate}
+\end{theorem}
+The network tests depend on the scalar local-slope profile and the outer boundary data, not on a prescribed formula for the map in each interface region. The theorem uses the entire family of finite tests, not a claim that finitely many tests suffice. The global criterion (i), shared with the related network characterization, is included to make the interface argument self-contained.
+
+\section{Rigidity and finite-network feasibility}
+\begin{lemma}[Rigidity]\label{rigid}
+For a Lipschitz map $u$ on $\cl U$ the following are equivalent.
+\begin{enumerate}
+\item[(a)] $u$ is tight.
+\item[(b)] If $s>0$ and $v$ is Lipschitz with $v=u$ on $\partial U$ and $Lv\le\max(Lu,s)$ in $U$, then $v=u$ on $\{Lu>s\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a)$\Rightarrow$(b). Let $v$ be as in (b), $\rho_s=\max(Lu,s)$, and suppose that $v(x)\ne u(x)$ for a point $x$ with $Lu(x)>s$. Let $m_0=\frac12(u+v)$, $d=\frac12(u-v)$, and let $B$ be a bound for $\abs{m_0}$. For small $\delta>0$ let
+\[
+w=\frac{m_0}{1+\delta\abs d^2}.
+\]
+Then $w=u$ on $\partial U$. By the parallelogram identity for the differences at two points, the local Lipschitz constant of $(m_0,d)$ in $\R^{2m}$ is at most $\max(Lu,Lv)\le\rho_s$. The derivative of $(M,D)\mapsto M/(1+\delta\abs D^2)$ at a point with $\abs M\le B$ has a norm of at most
+\[
+\frac1{1+\delta\abs D^2}\Bigl(1+\frac{4\delta^2B^2\abs D^2}{(1+\delta\abs D^2)^2}\Bigr)^{1/2}.
+\]
+If $2\delta B^2<1$, this is at most one, and it is less than one for $D\ne0$. So $Lw\le\rho_s$ everywhere and $Lw(x)<Lu(x)$. Where $Lw>Lu$, we have $Lw\le s$. So $w$ is tighter than $u$.
+
+(b)$\Rightarrow$(a). Let $v$ be tighter than $u$, and let $s>0$ be strictly between the two sides of \eqref{tighter}. Then $Lv\le\max(Lu,s)$, and there is $x$ with $Lu(x)>s$ and $Lv(x)<Lu(x)$. By (b) $v=u$ on $\{Lu>s\}$. Let $\max(s,Lv(x))<c<Lu(x)$. In a small ball around $x$ the map $v$ is $c$-Lipschitz. In the open set $\{u\ne v\}$ we have $Lu\le s$. For two points in the ball consider the segment between them. If it contains points with $u=v$, let $p,q$ be the first and the last one. Then $\abs{u(p)-u(q)}=\abs{v(p)-v(q)}\le c\abs{p-q}$, and on the two other parts $u$ has a slope of at most $s$. If there are no such points, the slope is at most $s$ on the whole segment. So $u$ is $c$-Lipschitz in the ball, and $Lu(x)\le c$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{net2}
+$K_s(x)$ is the set of all values $v(x)$ of Lipschitz maps $v$ with $v=u$ on $\partial U$ and $Lv\le\rho_s$ in $U$.
+\end{lemma}
+\begin{proof}
+For such a map $\abs{v(i)-v(j)}\le\ell_{ij}$ for every edge. To justify this, on each open subsegment the supremum of $\rho_s$ bounds the local Lipschitz constant of $v$; a finite cover of compact subsegments and continuity at endpoints bounds the endpoint difference by this supremum times the subsegment length. Sum over any partition; bounded dyadic upper step approximants converge to the upper-semicontinuous profile almost everywhere on the segment interior. Dominated convergence yields the asserted integral bound. Thus \eqref{net} holds with $z=v(x)$.
+
+Conversely let $z\in K_s(x)$. First fix a finite graph that contains $x$. We look for values $h_i$ with the given boundary values, $h_x=z$ and $\abs{h_i-h_j}\le\ell_{ij}$ for all edges. The set of all vectors $(\abs{h_i-h_j}^2+\tau_{ij})_{ij}$, $\tau_{ij}\ge0$, is convex, since $\abs{h_i-h_j}^2$ is a convex function of $h$. It is closed, since we may project all $h_i$ to the convex hull of the fixed values, which does not increase any distance. If it did not contain $(\ell_{ij}^2)$, then there would be a separating linear function. Its coefficients $c_{ij}$ are non-negative, and it would violate \eqref{net}. So the values $h_i$ exist, and we can take them in the compact convex hull of $u(\partial U)\cup\{z\}$. By Tychonoff's theorem there is a function $v$ on $\cl U$ with $v=u$ on $\partial U$, $v(x)=z$ and $\abs{v(i)-v(j)}\le\int_{[i,j]}\rho_s$ for all segments with interior in $U$. The function $\rho_s$ is upper semicontinuous in $U$, since the defining infimum of neighborhood Lipschitz constants is upper semicontinuous. On a small ball about $x$, every segment joining two points lies in $U$; its upper slope bound is at most $\rho_s(x)+\delta$ when the ball is sufficiently small. Hence $Lv(x)\le\rho_s(x)$ by letting $\delta\downarrow0$. If a segment meets $\partial U$, we use the first and the last point in $\partial U$ and the Lipschitz constant of $u$ on $\partial U$. So $v$ is Lipschitz.
+\end{proof}
+
+\section{Gluing across a relatively closed interface}
+\begin{proof}[Proof of Theorem \ref{glue}]
+(i) follows from Lemmas \ref{rigid} and \ref{net2}.
+
+(ii) The condition is necessary by (i). Let it hold, and let $s>0$ and $v$ be as in Lemma \ref{rigid}(b). By Lemma \ref{net2} $v=u$ on $\Gamma\cap\{Lu>s\}$. Suppose that $v(x)\ne u(x)$ for a point $x\in U\setminus\Gamma$ with $\lambda(x):=Lu(x)>s$. Let $U'$ be the component of $U\setminus\Gamma$ that contains $x$. Choose $s<s_1<s_2<\lambda(x)$. The sets $\{\lambda\le s_1\}$ and $\{\lambda\ge s_2\}$ in $\cl U$ are compact and disjoint. So there is a Lipschitz function $\chi$ with values in $[0,1]$ that is zero on the first and one on the second set. On $\cl{U'}$ let $w=u+\eps\chi(v-u)$. On $\partial U'$ we have $w=u$, since $v=u$ on $\partial U$ and on $\Gamma\cap\{\lambda>s\}$, and $\chi=0$ on $\{\lambda\le s\}$. Where $\lambda>s_2$, $w$ is near this point a convex combination of $u$ and $v$, and $Lw\le\lambda$. Elsewhere $Lw\le s_2+\eps\Lip(\chi)\norm{v-u}_\infty$. For small $\eps$ this is less than $\lambda(x)$. So $Lw\le\max(\lambda,s_3)$ in $U'$ with some $s_3<\lambda(x)$, and $w(x)\ne u(x)$. By Lemma \ref{rigid} $u$ is not tight in $U'$, a contradiction. So $v=u$ on $\{Lu>s\}$, and $u$ is tight by Lemma \ref{rigid}.
+\end{proof}
+
+\section{Formal verification and prior scope}
+
+The independent generic Lean endpoint specific to this interface theorem is
+\begin{center}
+\small\texttt{SmartNetworkGlueComplete.}\\[-2pt]
+\texttt{Q8\_connected\_component\_glue}.
+\end{center}
+It uses a linearly ordered field with the explicit order completeness class \texttt{CompleteOrder}, finite Euclidean coordinates, an actual nonempty bounded open domain, and the predicate $U\setminus\Gamma$ open. It assumes the map's global Lipschitz bound on the closure, an exact local-slope function, its relative continuity on the closure, and tightness on every actual connected component of the complement with its own boundary. The conclusion is precisely global tightness if and only if every prescribed interface value passing the finite minimum tests equals $u(x)$ for $0<s<Lu(x)$. Membership of $u(x)$ in the test set is proved separately by \texttt{Q8\_self\_in\_network\_set}. The global criterion is \texttt{Q8\_glue\_global}; the equivalence between a feasible weighted test and an attained finite minimum is \texttt{general\_minimum\_test\_iff}.
+
+The companion \texttt{SmartNetworkContinuousGlue.lean} establishes \texttt{continuous\_interface\_glue}, with the compact separated-level Lipschitz cutoff and exact local estimates on the high- and low-slope regions. \texttt{SmartNetworkGlueComplete.lean} further proves that polygonal reachability in an open set agrees with the connected-component relation defined by separations, in \texttt{polygon\_is\_connected\_component}. Thus the main result does not take the central gluing implication or the topological identification of the components as an opaque assumption. Both modules use Lean 4.33.0 and the archived Std-based geometric network dependency chain. Principal axiom reports contain only standard axioms.
+
+In the formal model the segment cost is the infimum of upper partition costs: each partition cell length is multiplied by the supremum of the slope profile on its open interior. The checked dependency \texttt{SmartNetworkIntegralSymm.lean} proves the symmetry, dyadic upper-step approximation and equality to an abstract interval integral with standard integration laws. For bounded upper semicontinuous real profiles, dyadic upper step values converge to the profile in the segment interior except on the countable set of dyadic endpoints, so dominated convergence identifies the infimum with the ordinary Lebesgue line integral; linear parameter scaling gives Hausdorff arc measure. Named real Lebesgue/Hausdorff integration and the original pinned Mathlib realization remain written mathematics, not an end-to-end kernel replay.
+
+The finite-graph energy-to-feasibility argument is a use of convex separation and compact projection. Related finite-graph extension theory includes Ba\v{c}\'ak, Hertrich, Neumayer and Steidl \cite{BHNS}; the finite weighted squared-distance mechanism also occurs in Chakarov, Mahabadi, Makarychev and Vakilian \cite[Appendix A]{CMMV}. We do not claim novelty for those ingredients. The claim here is the particular global interface reduction; historical priority remains unconfirmed. The local differential conditions, smooth conformal/principal interface classification, tangencies and analytic continuation questions are not claimed as checked results.
+
+\begin{thebibliography}{9}
+\bibitem{SS} S.~Sheffield and C.~K.~Smart, \emph{Vector-valued optimal Lipschitz extensions}, Comm. Pure Appl. Math. 65 (2012), 128--154; arXiv:1006.1741.
+\bibitem{BHNS} M.~Ba\v{c}\'ak, J.~Hertrich, S.~Neumayer and G.~Steidl, \emph{Minimal Lipschitz and $\infty$-harmonic extensions of vector-valued functions on finite graphs}, Information and Inference 9 (2020), 935--959.
+\bibitem{CMMV} D.~Chakarov, S.~Mahabadi, Y.~Makarychev and A.~Vakilian, \emph{Bourgain's Theorem for a Union of Euclidean Metric Spaces}, arXiv:2611.08546v1.
+\end{thebibliography}
+\section*{AI disclosure}
+AI tools assisted with developing and checking arguments, formalization, and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}
+

@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A two-row grid with an unstable dimer Jacobian},
+pdfsubject={Kenyon research questions, no. 9}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{A two-row grid with an unstable dimer Jacobian}\\[0.4em]
+\large Kenyon research questions, no. 9}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A four-variable ladder gives a zero of the reduced Jacobian numerator in the product of upper half-planes. The partition sum is nonzero there, so the zero persists for the rational determinant.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Stability of that determinant~\cite{QuestionSource}.
+
+Write the four slot activities as $y_1=X_1^{-1}, y_2=X_2, y_3=X_3^{-1}, y_4=X_4$. The factor $1+y_1+y_2$ vanishes at $X_1=i,X_2=-1+i$. The full independent-set polynomial has value $y_3(1+y_1)$ there, since $Z_4=(1+y_4)Z_2+y_3 Z_1$. Both remaining face variables can be $i$. Reversing the initial checkerboard convention merely reverses the path in this example.
+
+\section{The Jacobian determinant}
+In \cite[Problem 3]{Kslides} Kenyon asks whether $\det\nabla\Psi$ is subtraction free and whether it is stable. Let $X_1,\dots,X_d$ be the weights modulo gauge attached to a $\Z$-basis of the cycle space, for example the face weights of a planar graph. Up to a common monomial factor the weight of a dimer cover $m$ is $w(m)=X^{h(m)}$ with $h(m)\in\Z^d$. Let $Z=\sum_mw(m)$, and measure probabilities in the dual coordinates, so that $\Psi$ is the mean of $h$. Another choice of bases changes the determinant below only by a sign, a monomial factor and a monomial change of variables.
+
+\begin{theorem}\label{jac}
+For every nondegenerate bipartite graph,
+\[\det\nabla\Psi=\frac{1}{Z^{d+1}X_1\cdots X_d}\sum_{S}D(S)^2\prod_{m\in S}w(m),\]
+where $S$ runs over the sets of $d+1$ dimer covers and $D(S)$ is the determinant of the $d$ vectors $h(m)-h(m_0)$, $m\in S\setminus\{m_0\}$, for any $m_0\in S$. In particular $\det\nabla\Psi$ is subtraction free.
+\end{theorem}
+\begin{proof}
+For the probability measure $w/Z$ we have $X_j\,\partial\Psi_i/\partial X_j=\Cov(h_i,h_j)$. Hence
+\[\det\nabla\Psi=\frac{\det\Cov(h)}{X_1\cdots X_d},\qquad
+\det\Cov(h)=\det\Bigl(\,\sum_m\frac{w(m)}Z\,\tilde h(m)\,\tilde h(m)^{T}\Bigr),\quad \tilde h(m)=\binom1{h(m)},\]
+where the second equation is a Schur complement and its right side has size $d+1$. The Cauchy--Binet formula expands it as $Z^{-d-1}\sum_SD(S)^2\prod_{m\in S}w(m)$.
+\end{proof}
+For the $2\times3$ grid there is one set $S$, and we recover the example $X_2/(1+X_2+X_1X_2)^3$ of \cite{Kslides}.
+\begin{proposition}\label{stab}
+The numerator of $\det\nabla\Psi$ in Theorem~\ref{jac} is not always a stable polynomial in the face weights. For the $2\times5$ grid it is, up to a monomial factor,
+\[(X_1+1)(X_4+1)(X_1X_2+X_1+1)(X_3X_4+X_3+1).\]
+\end{proposition}
+\begin{proof}
+The factorisation is a finite computation. The third factor vanishes at $X_1=i$, $X_2=-1+i$, and both numbers have positive imaginary part.
+\end{proof}
+
+\section{A complete inversion test for every two-row grid}
+On a $2$-by-$n$ grid with $n\ge2$, invert any subset of the $d=n-1$ face variables in the preceding convention. The reduced Jacobian numerator is stable for all $2^d$ choices if $d\le3$, for exactly four choices if $d=4$, and for no choice if $d\ge5$.
+
+\textbf{Factorization.} Horizontal pairs of dominoes are occupied slots of an independent set on a path. Relative to the vertical reference matching the activities are $y_i=X_i^{\pm1}$, with alternating signs before the chosen inversions. Let $Z$ be the independent-set sum, and $P_j,S_j$ the sums for slots $1,\ldots,j$ and $j,\ldots,d$. Empty intervals have sum one. For $d\ge2$, the covariance determinant of slot occupancies is
+\[
+\det C=\frac{\prod_i y_i}{Z^{d+1}}\prod_{j=1}^{d-2} P_j\prod_{j=3}^d S_j .
+\]
+
+Indeed let $p_i$ denote the one-site probabilities, $q_i=1-p_i$, $r_i=1-p_i-p_{i+1}$. Condition each centered bit on its predecessor and subtract its conditional expectation. This triangular linear transform has determinant one and gives orthogonal residuals by the Markov property. Their variances are $p_1q_1$ and $p_i r_{i-1}/q_{i-1}$ for $i>1$. Use
+\[
+Zp_i=y_iP_{i-2}S_{i+2},\quad Zq_i=P_{i-1}S_{i+1},\quad Zr_i=P_{i-1}S_{i+2}
+\]
+
+and cancel. The full path polynomial is irreducible by the recursion $P_d=P_{d-1}+y_dP_{d-2}$ and coprimality of consecutive terms. Thus no proper prefix or suffix cancels it in the Laurent ring. Switching to face coordinates changes only monomial factors and signs. For $d=1$ the claim follows directly.
+
+\textbf{Zeros.} A one-slot factor is harmless. A two-slot factor $1+y_i+y_j$ is zero-free exactly when its activities occupy the same half-plane. This gives two independent equal-sign constraints for $d=4$, hence four choices. For $d\ge5$ the factor $P_3=(1+y_1)(1+y_3)+y_2$ always occurs. Prescribe any nonzero imaginary parts $a,b,c$. Set $y_1=-1+ia$, $y_3=-1-b/a+ic$ and $y_2=-(1+y_1)(1+y_3)$. This is a zero with exactly the requested imaginary parts. Taking reciprocals realizes every sign choice from the upper half-plane.
+
+
+\section{A direct column certificate}
+
+One can exhibit two equal columns at a regular input without
+first factoring the determinant. In the face coordinates put
+\[
+       X=(i,-1+i,1+i,i),\qquad
+       g=1+X_1+X_1X_2,\qquad u=X_3(1+X_4).
+\]
+The eight independent subsets of four consecutive slots are
+the empty set, the four singletons, and the pairs $13,14,24$.
+After multiplying each weight by $X_1X_3$ the partition sum
+and the four occupancy numerators are
+\[
+ Z^*=ug+1+X_1,\qquad
+ (1+u,\ X_1X_2u,\ 1+X_1,\ X_3X_4g).
+\]
+The first and third rows take a minus sign for the dual
+height because their activities were inverted.
+At the specified point $g=0$ and $Z^*=1+i\ne0$.
+Changing either $X_3$ or $X_4$ by $t$ gives the same
+$u=(1+i)(1+i+t)$, while $g$ remains zero.
+Thus the four rational functions of $t$ are identical under
+the two changes. Both are holomorphic near zero, proving
+equality of the third and fourth Jacobian columns. The
+certificate uses the actual derivatives. In particular it
+cannot arise from a point at which a common denominator
+vanished.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{LadderZero.exhaustive} checks all admissible slot sets. \texttt{LadderZero.witness} proves the upper-half-plane counterexample with nonzero partition sum, existing complex derivatives and zero Jacobian determinant. The general ladder classification follows in the manuscript.\par}
+
+The accompanying \texttt{Kenyon009.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Kslides} R.~Kenyon, \emph{Open problems in dimers and bundles}, slides, OPAC 2022, \url{https://www.samuelfhopkins.com/OPAC/files/slides/kenyon.pdf}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://www.samuelfhopkins.com/OPAC/files/slides/kenyon.pdf\#page=10}{Open problems in dimers and bundles, OPAC Problem 3, second question about stability}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

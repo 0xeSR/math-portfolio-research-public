@@ -1,0 +1,2 @@
+Recovered historical precursor Lean sources from the authorized handoff archive; reconstructed the final exact source endpoint and manuscript after environment deletion. Historical byte identity of the completed earlier package is not asserted.
+Source endpoint LoopFree.actual_source_inverse; actual zero-diagonal convergence with published local inverse and terminal comparison interfaces explicitly retained.

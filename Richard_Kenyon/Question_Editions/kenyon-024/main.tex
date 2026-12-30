@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A finite column exchange for the 12-6-4 lattice and directed square trees},
+pdfsubject={Kenyon research questions, no. 24}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A finite column exchange for the 12-6-4\\lattice and directed square trees}\\[0.4em]
+\large Kenyon research questions, no. 24}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We construct a finite weighted correspondence between matchings on bands of the $12$--$6$--$4$ lattice and directed square trees with explicit boundary data. Adjacent columns exchange while preserving the occupations of all outside ports and the marked edge types at the end of the pair. A gauge gives the directed weights $25,25,14,1$. In the plane the two laws admit a measure-preserving bijection modulo null sets carrying a whole line of marks. For finitely many specified marks we also give an almost surely finite coding rule with exponential tail.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can a weighted correspondence explain the matching types on the $12$--$6$--$4$ lattice and the coinciding parent probabilities on the directed square lattice?~\cite{QuestionSource}
+
+We preserve the three edge types as the three parent categories in the question. The finite construction uses annular strips with weighted end bands and a wired rectangular tree window with a specified boundary connectivity weight. The limiting matching and parent laws are the zero-field and wired laws in the question.
+
+\section{A joint version of the marginal identity}
+Section 7 of \cite{K} asks for a weighted correspondence accounting for particular edge probabilities. The general correspondence via planar Markov chains in \cite{KS} has hypotheses on the Kasteleyn data. We give a finite exchange in Section~\ref{cols} and a correspondence of the two infinite-volume laws.
+
+\textbf{Result.} For the zero-field torus-limit dimer law and the wired directed tree law with weights left 25, up 25, right 14, down 1, there is a measure-preserving bijection modulo null sets preserving a whole line of marks. For the translated black flags specified below, simultaneously at every height $j\in\mathbb Z$, the marks correspond according to this table.
+
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Matching type&Parent direction at $(0,j)$\\
+\midrule
+$6/4$&Up\\
+$12/4$&Left\\
+$12/6$&Right or down\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The substantive identity is equality of \textbf{all mixed cylinder probabilities} on the line. Completing it to full configurations uses conditional coding, which is nonlocal. The finite construction uses an exchange on a pair of columns and retains the boundary choices on the tree side.
+
+\section{Dimer symbol}
+
+Represent a vertex as a flag of the triangular lattice, choosing a triangle, an edge and an endpoint. Changing one choice gives one incident edge. The three face sizes at a flag are 12 around a lattice vertex, 6 around a triangle and 4 around an edge. Orient triangle boundaries counterclockwise. The black flag at vertex $i$ uses the outgoing side, the white flag uses the incoming side. Take the two ordered triangles
+\[
+((0,0),(1,0),(0,1)),\quad ((1,1),(0,1),(1,0))
+\]
+and their translates. Index the flags of each color by $0,1,2$ in the first and $3,4,5$ in the second. For the three mark weights $a,b,c$ in table order, the black-row symbol is
+\[
+K=\begin{pmatrix}
+c&a&0&0&b/w&0\\0&c&a&0&0&b\\a&0&c&b/z&0&0\\
+0&-bw&0&c&a&0\\0&0&-b&0&c&a\\-bz&0&0&a&0&c
+\end{pmatrix}.
+\]
+The negative signs are on the $b$ edges from the second triangle. Square, hexagon and dodecagon sign products are respectively negative, positive and negative, as required. At unit weights put
+\[
+s=w+w^{-1},\quad x=(1+w^{-1})z,\quad
+P=\det K=11-s-x-(2+s)/x.
+\]
+Use the expanded Laurent form at $w=-1$. On the unit torus $P\ge5$. For black row 5 the numerators of the three marked kernels are
+\[
+5-w,\quad 4-x,\quad P-(5-w)-(4-x).
+\]
+Indeed multiply each of the three row entries by its corresponding adjugate entry. The full column is checked by Column24, and line24.py independently expands the determinant and cofactors symbolically.
+
+For rows translated along the second period, integrate each numerator divided by $P$ over $z$ with normalized Haar measure. The entries of the mixed cylinder determinant are the appropriate $w$ Fourier coefficients of these three functions, using the requested mark in each row. This follows from \href{https://arxiv.org/pdf/math-ph/0311005\#page=18}{the periodic dimer edge formula in Section 4} and row multilinearity.
+
+\section{Tree symbol}
+
+Wire a finite box to a sink. The directed matrix-tree theorem counts rooted trees by the determinant of its reduced outgoing Laplacian. Restricting a parent to selected directions replaces the corresponding row by the sum of just those edge rows. Divide by the unrestricted determinant, multiplying on the right by the old inverse. All unaffected rows are now identity rows. This gives the mixed cylinder determinant for the parents.
+
+Conjugate by the positive function $h(i,j)=(5/\sqrt{14})^i\,5^{-j}$, using $h^{-1}Lh$, and divide by 5. The new off-diagonal magnitudes are $\sqrt{14}$ horizontally and 1 vertically, with diagonal 13. In a marked row the diagonal is still the original selected weight divided by 5. The induced diagonal similarity preserves the cylinder determinant. The inverse converges to the infinite Green kernel by the absolutely convergent path series, since $2(1+\sqrt{14})<13$. Put $q=\sqrt{14}\,z^{-1}$, so left has off-diagonal magnitude and phase $q$. The tree symbol and numerators are
+\[
+Q=13-s-q-14/q,\qquad 5-w,\quad 5-q,\quad Q-(5-w)-(5-q).
+\]
+For both models use the same convention for the $w$ coefficient, indexing a column by the displacement from its row.
+
+\section{Why the two lines agree}
+
+Under $q=x+1$ the cleared denominators agree exactly,
+\[
+xP=(11-s)x-x^2-(2+s)=(13-s)q-q^2-14=qQ.
+\]
+The first two numerators agree as well. The circle $|x|=\sqrt{2+s}$ becomes the circle centered at 1 of that radius. The circle $|q|=\sqrt{14}$ encloses the same single pole of the common rational differential. For $-2<s\le2$ the quadratic in $x$ has positive roots of product $2+s$ and sum $11-s>2\sqrt{2+s}$. Translating preserves their order. The two positive $q$ roots have product $14$ and distinct values. Thus each circle encloses the smaller root only. Inverting the tree phase reverses the integration direction and the logarithmic differential together. Consequently the averaged kernels agree by residues. The exceptional phase $w=-1$ is negligible. The third kernel follows by subtraction from one.
+
+All mixed determinants now agree, including arbitrary gaps along the line. At a single site, transverse integration gives the common scalar kernel $((13-s)^2-56)^{-1/2}$. Its constant term is the square-walk series $R/13$ of \cite{K}, since a length $2n$ return has total weight $\binom{2n}n\sum_k\binom nk^2 14^k$. Equivalently differentiate the dimer determinant
+\[
+(a^2+b^2)^3+2a^3 c^3+c^6-ab^2c^3(s+x+(2+s)/x)
+\]
+in the logarithms of the weights and divide by six, using the symmetry of the six flags. This gives the three probabilities in the question. The independent numerical test compares all 81 mark assignments at heights $0,1,2,5$.
+
+\section{An exact exchange on two finite columns}\label{cols}
+We give a finite construction as well. As with the square--octagon
+example in \cite[Section 4]{K}, weights can be carried by classes
+or by elementary copies. The following boundary convention is useful.
+Wrap a strip of circumference $h$ in the second lattice direction.
+The two ends are open, with no cross edges beyond an end. Later we
+take a rectangular tree window strictly inside the strip. The
+boundary condition for this window is specified by a finite set of
+exterior completions. We keep track of these completions explicitly.
+
+\begin{theorem}\label{strip-bij}
+For all $h\ge 3$ and arbitrarily long finite strips there is a
+weight-preserving correspondence, after a common normalization and
+splitting rational weights into copies, with the following properties.
+\begin{enumerate}
+\item The matching side has a central band of the original unweighted
+$12$--$6$--$4$ lattice. Both end bands can be built from the same
+lattice with two deletions per cell and positive integer edge weights.
+\item On the other side a rectangular window gives a directed
+spanning tree to the wired exterior. Its four bulk weights in
+left, up, right, down order are $25,25,14,1$. The finite boundary
+condition is a weight on the exit data and the connectivity of the
+dual boundary edges, described in Section~\ref{boundary-tree}.
+\item Along the dividing cut the three marks agree site by site,
+on every retained row. The exchanges between column types use only
+two neighboring columns and preserve both of their outside port
+patterns. Both the matching band and the tree window can exhaust
+the plane, with the laws in the first section as their limits.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Two columns with the same ports}
+
+Call a column of the six-flag graph $D$. Use the notation of the
+displayed dimer symbol. At each level the left ports, in order, are
+white 0 and black 2, and the right ports black 5 and white 3.
+The forward edge from black 5 to white 0 of the next column has
+sign minus, the backward one from black 2 to white 3 of the preceding
+column has sign plus. Both have weight one.
+
+A column $T$ keeps just these four vertices per level. With black
+rows ordered $2,5$ and white columns $0,3$, its symbol is
+\begin{equation}\label{Tsymbol}
+       \begin{pmatrix}
+          1-w/5 & z^{-1}-1\\
+          14/25-z & 1-w^{-1}/5
+       \end{pmatrix}.
+\end{equation}
+As before the entries list separate edges, with absolute coefficients
+as weights. Either column can follow either type using the same
+two crossing edges. At black 5 in $T$ mark the internal edge to
+white 3 of the same level by $a$, the forward edge by $b$, and the
+other two edges by $c$. In $D$ these letters retain their original
+meanings. Only black 5 at a specified cut is marked.
+
+The combined graph is planar on an annulus. One way to draw it is
+to keep the two port pairs along the respective sides of a vertical
+band in their indicated cyclic orders. In $T$ put the same-level
+four-cycle in the band and join consecutive levels along the two
+port sides. In $D$ use the two hexagons of the flag description.
+The path on the left from black 2 at one level to white 0 at the
+next has length five for $D$ and one for $T$, with sign product
+negative in either case. The path on the right from white 3 to the
+next black 5 has the same property. Thus the faces between two bands
+have length four, eight or twelve and sign product negative.
+The within-band faces are the indicated squares and hexagons with
+the required signs. At either open end the boundary length is $6h$
+or $2h$ with sign product $(-1)^h$ before inserting a seam sign.
+Use an extra minus on one vertical wrap, meaning twist $w^h=-1$,
+for the Kasteleyn rule on the annulus with the central hole treated
+as a face.
+
+\begin{lemma}\label{swap24}
+For all four outside port occupation lists, replace $DT$ by $TD$.
+The positive matching weight sum inside is unchanged, even separately
+for every word of marks at the right side of the pair. Edges to the
+exterior have the same weights in both descriptions.
+\end{lemma}
+
+\begin{proof}
+First use a generic nonzero real wrap parameter $\omega$, taking
+$w^h=\omega$ with inverse factor for the reverse crossing. We compute
+the row constraints in the signed determinant. At each column $i$
+write $u_i$ for the vector on white 0 and $x_i$ for the vector on
+white 3. Use inputs $(u_i,x_{i-1})$ and outputs $(u_{i+1},x_i)$.
+At a vertical eigenmode $w$ let $v=w^{-1}$ and put
+\[
+             H=\begin{pmatrix}7-w-v&5-v\\5-w&4\end{pmatrix}.
+\]
+The two transfer matrices on these inputs are
+\begin{equation}\label{trans24}
+                       D_w=\frac{H}{1+v},\qquad T_w=\frac{H+I}{5}.
+\end{equation}
+For example in $D$ write the white entries of the column as
+$(u_i,y_1,y_2,x_i,y_4,y_5)$. The equations other than black 5 are
+\begin{align*}
+ u_i+y_1+v y_4&=0,&y_1+y_2+y_5&=0,&u_i+y_2+x_{i-1}&=0,\\
+ -w y_1+x_i+y_4&=0,&-y_2+y_4+y_5&=0.
+\end{align*}
+They determine the five entries other than $u_i$:
+$y_2=-u_i-x_{i-1}$, $y_4=y_2-y_5$,
+$y_1=-y_2-y_5$ and the first equation has coefficient $-(1+v)$
+on $y_5$. The final equation gives $u_{i+1}=x_i+y_5$. Substitution
+gives \eqref{trans24}. In $T$ the equations are
+\[
+       x_i=(1-w/5)u_i+x_{i-1},\qquad
+       u_{i+1}=(14/25)u_i+(1-v/5)x_i .
+\]
+Thus the unmarked column operations commute, including on the whole
+vertical vector by diagonalizing the cyclic shift.
+
+We give the boundary determinant argument to ensure that commutation
+applies to individual classes. Delete a port matched outside. At
+the left set a deleted white 0 coordinate to zero, and use a free
+coordinate of $x_0$ for a deleted black 2 equation, with $x_0=0$
+in the other positions. This last convention restores the deleted
+row with a new unit pivot, so it does not change the absolute
+determinant. At the right, a deleted white 3 can be restored with
+a new unit equation requiring its value to be zero. At a deleted
+black 5 there is no final constraint, and its mark is $b$. At a
+retained black 5 the unmarked final constraint is $u_{\rm out}=0$.
+When the weights for marks $a,c$ are multiplied by arbitrary positive
+variables $a_j,c_j$ in its level, use instead
+\[
+        c_j(u_{\rm out})_j+(a_j-c_j)(x_{\rm last})_j=0 .
+\]
+Indeed the contribution of the $a$ edge is exactly $(x_{\rm last})_j$
+in both column types. All these constraints are placed \emph{after}
+the unmarked transfers. Thus mixing vertical modes in the marks or
+deletions is allowed.
+
+If the number of free input entries differs from the number of final
+constraints neither graph can be matched. Otherwise elimination gives
+the determinant on this same small space of free entries, times the
+product of the internal elimination determinants, up to sign. To
+see the latter point, keep the free inputs fixed and solve for each
+successive column's remaining variables by the displayed equations.
+The forward coefficient is $-1$, and the remaining pivot block
+depends only on that column's type and the wrap. The pivot product
+therefore agrees in either order. So do the final constraints on the
+free inputs by commutation. This proves equality of absolute
+determinants, extending by continuity through exceptional nonzero
+wrap values.
+
+For the prescribed external pattern let $d$ be the number of removed
+ports on the inner boundary of the annulus. Evaluate at
+$\omega=(-1)^{1+d}$. To verify the sign rule after deletions, consider
+an alternating cycle of length $2l$ between two remaining matchings.
+In the full graph its sign product at $\omega=-1$ is
+$(-1)^{l-1}$ times the parity sign of the number of vertices strictly
+inside, by multiplying the face rules and using Euler's formula.
+The matched vertices strictly inside have even count. The removed
+inner ports are inside exactly for essential cycles, and the removed
+outer ports are outside. Changing the twist by $(-1)^d$ therefore
+gives the required $(-1)^{l-1}$ on every alternating cycle.
+All terms now have a common sign. The unsigned matching polynomials
+agree for all positive mark variables and hence coefficient by
+coefficient.
+\end{proof}
+
+\subsection{Realizing the end bands inside the flag lattice}
+
+There is an explicit positive replacement of each $T$ by a weighted
+subgraph of a $D$ column. Delete the two edges from black 1 to
+white 2 and black 4 to white 5. Use the following signed rows, listing
+zero expressions in the same variables as in the proof. The displayed
+coefficients in absolute value are the actual edge weights.
+\[
+\begin{array}{c|l}
+0 & u_i+5y_1+v y_4\\
+1 & y_1+y_5\\
+2 & u_i+3y_2+x_{i-1}\\
+3 & -5w y_1+5x_i+14y_4\\
+4 & -y_2+y_4\\
+5 & -u_{i+1}+x_i+3y_5
+\end{array}
+\]
+Eliminate $y_5=-y_1$, $y_2=y_4$ and the square on $y_1,y_4$.
+Its determinant per mode is $5\cdot14+5wv=75$. The remaining two
+rows are exactly \eqref{Tsymbol}. This elimination preserves all
+outside port choices; for the same sign test as above it multiplies
+their weight sums by $75^h$. The deleted inner edges remove no
+vertices, so the original alternating-cycle sign test remains valid.
+One may equivalently apply square renewal to the four-cycle and
+suppress the two intervening degree-two pairs.
+
+\subsection{The boundary tree law and the bijection}\label{boundary-tree}
+
+Take two positive widths $n,m$, large enough for a window, and
+perform the following operation on the annulus:
+\[
+       T^m D^n\,\big|\,D^n T^m
+             \quad\longleftrightarrow\quad
+       D^n T^m\,\big|\,T^m D^n.
+\]
+Use the flag realization of the end bands on the left. Exchange
+adjacent columns within each half, keeping the marks at the indicated
+cut. The last exchange touching the cut from the left preserves its
+right-side word by Lemma~\ref{swap24}; the same holds at every
+earlier exchange touching it. Exchanges on the right preserve the
+cross edges. This uses no assignment of variables in the bulk based
+on a target probability.
+
+Here is a finite bijection algorithm for the exchange. Multiply the
+black 2 and black 5 rows of a $T$ column by 5 and 25, respectively.
+Interpret an integer edge weight as that many choices of a label.
+On a two-column band with the prescribed ports and marks, list the
+allowed labeled choices in lexicographic order of black vertices,
+partners and labels, including the outgoing half-edges. Send the
+element of rank $j$ to the element of rank $j$ in the other band.
+The two lists have the same size by the lemma: the scaling is
+$125^h$ on each side, including the row factors for black vertices
+paired outside. If labels are assigned on the edge, keep their
+ownership at the black end; a boundary condition fixes the occupation,
+and any labels belonging to an inside black vertex are included
+in the local list. Reverse the exchanges in reverse order to invert.
+Ranks can also be obtained by counting extensions of prefixes.
+The end-band realization is inverted by the same rule after taking
+$125^h$ copies of the flag column and $75^h$ copies of the scaled
+$T$ column, for every fixed boundary pattern. Thus the elementary
+moves are finite and use no input outside their bands other than
+the occupations at the ports. A band can run around the entire
+circumference.
+
+In a central $T$ region of the second word identify black 5 as a
+square-grid vertex $(i,j)$ with increasing $i$ pointing left.
+White 0 is the midpoint of the edge from $(i,j)$ to $(i-1,j)$.
+White 3 is the midpoint above $(i,j)$. Black 2 is the face between
+these two columns at levels $j,j+1$. This is the square overlay.
+Choose a rectangular array $V$ of primal vertices inside the band
+with a one-cell buffer and cut the vertical wrap away from it.
+Use at least two rows and two columns. Let $E$ be all primal edges
+incident to $V$, retaining distinct exiting edges on wiring the
+exterior to a sink. Let $F$ consist of the unit squares entirely
+in $V$. Retain the midpoints for $E$ and the dual vertices for $F$.
+
+Return momentarily to the unscaled positive weights of
+\eqref{Tsymbol}. Multiply each retained white vertex at level $j$
+by $5^j$, each retained black 2 by $5^{-j}$ and each retained black 5
+by $25\cdot5^{-j}$. A vertex factor multiplies every incident edge,
+so the full weight is changed by a fixed factor only. At a dual
+vertex all four weights become one. At a primal vertex the forward,
+upper, backward and lower weights become
+\[
+         25,\qquad25,\qquad25\cdot14/25=14,\qquad
+                                   25\cdot(1/5)\cdot(1/5)=1 .
+\]
+Thus the $a,b,c$ choices are exactly up, left, and right or down.
+
+Every primal site points through its matched midpoint. A two-cycle
+is impossible by the matching condition. A longer directed cycle in
+$V$ would enclose one or more dual sites. The dual arrows from them
+cannot cross it and would contain a dual cycle. Alternating primal
+and dual cycles in strictly smaller interiors is impossible. Therefore
+the arrows give a directed spanning tree $\tau$ to the wired sink.
+The following precise exterior convention finishes the finite statement.
+
+\begin{enumerate}
+\item On the faces $F$ draw dual edges across primal edges unused
+by $\tau$. Keep an outgoing stub at every such edge of the perimeter
+of the rectangle. The internal dual graph is a forest, being a
+subgraph of the planar dual tree of the complement of $\tau$.
+Record the unused exit edges and the partition of the perimeter
+stubs according to connectivity in this forest.
+\item Choose one stub in each part. Orient every component toward
+its chosen stub. This is necessary and sufficient for matching all
+internal dual vertices and all unused midpoints having both dual
+endpoints internal. A component of $l$ faces already has $l-1$
+such internal edges to match. It must therefore use exactly one
+stub, and the orientations are forced.
+\item The unchosen stubs and unused exits leave their midpoints for
+the outside. Take an arbitrary matching of these and the remaining
+exterior vertices using only the outside black vertices. Its weight
+is the product of the gauged exterior weights. Sum over these choices
+and the chosen stubs to obtain a boundary factor $b(\tau)$. A
+nonextendible boundary pattern has factor zero.
+\end{enumerate}
+This is a boundary condition on an ordinary wired directed tree:
+the factor depends only on the stated boundary data, including the
+dual connectivity partition. In particular the weight at fixed
+boundary data is proportional to the product of the four directed
+weights. Keeping the exterior choices instead of summing gives
+an inverse to the tree operation: use the primal arrows, fill in
+the forced dual matching and restore the chosen exterior. All
+weights are positive rationals on allowed objects. Vertex gauges
+and fixed global constants can be handled by clearing denominators
+on both sides and equating ranks within each underlying matching.
+This produces the asserted finite correspondence. We do not assert
+the same finite identity for an independently imposed free boundary
+on the matching and an undecorated wired square.
+
+\subsection{Passage to the two bulk laws}
+
+For a fixed even circumference $h\ge4$ the determinant has the
+unmarked wrap $w^h=-1$. All modes have $|w|=1$, $w\ne-1$.
+The matrix $H$ in \eqref{trans24} is Hermitian. Its eigenvalues
+$\lambda_-<\lambda_+$ have sum $11-s$ and product $2+s$,
+where $s=w+w^{-1}$. We have
+\[
+  0<\lambda_-<|1+w^{-1}|<\lambda_+,\qquad
+                      1+\lambda_-<5<1+\lambda_+ .
+\]
+Indeed $11-s\ge9$ and $0<2+s\le4$. Thus both transfers have the
+same stable and unstable lines, and the contraction in each proper
+direction is strict. The off-diagonal entry $5-w$ never vanishes,
+so neither coordinate axis is an eigenline.
+
+For any fixed central group of sites, letting both band lengths tend
+to infinity gives the infinite-column inverse of the central type
+at that circumference. To see this, insert a unit source in the
+linear equations there and solve in vertical modes. Outside the
+source group the transfer is homogeneous. Propagating the left axis
+$x_0=0$ forward selects the unstable line; propagating the right axis
+$u_{\rm out}=0$ backward selects the stable line. Their errors tend
+to zero as products of ratios of the two absolute eigenvalues.
+Across the fixed source group the affine equations with these
+limiting end lines are nonsingular, since the homogeneous transfers
+preserve both distinct lines. This identifies every local inverse
+entry with the bounded two-sided solution, equivalently the Fourier
+inverse in the horizontal variable. The matching cylinder probabilities
+follow by the edge-minor formula. End-band substitutions multiply
+partition sums by a constant for all port patterns, so do not affect
+these probabilities.
+
+Now let $h$ tend to infinity through even integers. The mode averages
+are Riemann sums for the unit-circle integrals since the two symbols
+are invertible on the two-torus. In $D$ this gives exactly the original
+zero-field law. In $T$, five times the determinant is
+\[
+             13-w-w^{-1}-5z-(14/5)z^{-1}.
+\]
+The four black 5 marked numerators in the same normalization, obtained
+from the inverse column, are
+\[
+              5-5z,\quad 5-w,\quad
+                  \tfrac{14}5(1-z^{-1}),\quad\tfrac15-w^{-1}.
+\]
+These are the parent numerators from the tree computation with
+$q=5z$. Moving $|q|$ from $5$ to $\sqrt{14}$ crosses no pole since
+$r+14/r\le 5+14/5<11$ throughout. The monomials recording horizontal
+displacements change only by a diagonal similarity in every mixed
+determinant. Thus \emph{all} finite parent distributions in the tree
+window converge to those of the wired directed square lattice.
+We may take a diagonal sequence of increasing finite bands and
+circumferences, with windows growing about the marked cut. The
+finite bijections therefore also give couplings in the limit
+preserving the entire line. The explicit invertible coding below
+will give a bijection on the two infinite spaces themselves.
+This completes Theorem~\ref{strip-bij}.
+
+\paragraph{Finite checks.}
+The integer enumeration \texttt{strips24.py} compares every pair of
+boundary lists and every right-side mark word at circumferences two,
+three and four, finding respectively $116$, $1{,}910$ and $32{,}868$
+nonempty marked classes with equal masses on the two sides. It
+also checks the end-band factor $75^h$ in every boundary class.
+The circumference-two check treats edges as distinct when needed.
+The transfer matrices, port arithmetic and finite fiber bijection
+are additionally checked in Lean.
+
+
+\section{Full configurations}
+
+Both laws are defined on standard Borel spaces. For the tree interpretation, Wilson's algorithm on the wired boxes passes to loop erasure of the transient walks, by last visits to each fixed finite set. The drift is nonzero. In this two-dimensional case each subsequent independent walk hits the initial infinite loop erasure almost surely. Here are details for connectivity. Use longitudinal and transverse coordinates given by the drift and its perpendicular. Look at longitudinal levels equal to expected progress at times $n_k=2^{2^k}$. For the two independent walks, along infinitely many of these levels the entire crossing set of the first walk lies above that of the second, and infinitely often below. Indeed the transverse increments from $n_{k-1}$ to $n_k$ have independent blocks with both opposite-sign separations of order $\sqrt{n_k}$ having probabilities bounded below, by the ordinary central limit theorem. Earlier transverse displacements are $o(\sqrt{n_k})$ almost surely by summable second-moment bounds. All visits to the level occur within $n_k^{3/4}$ steps of $n_k$ eventually, by bounded-increment concentration and summing over times (outside $[n_k/2,2n_k]$ use the linear drift). The maximal transverse change in that window is $o(\sqrt{n_k})$ by the maximal inequality and summability. The same separation holds for the loop-erased first path since it is a subpath in the sense of retained edges. Two crossings of a slab in reversed order must meet, and lattice edges cannot cross without sharing a vertex. The countably many subsequent walks therefore connect. The directed finite Wilson construction is recalled in the original paper.
+
+Disintegrate each law over its common mark sequence. Almost every conditional law on either side is atomless. Here are details that avoid assuming that conditioning on infinitely many observations preserves atomlessness.
+
+\begin{itemize}
+\item In the matching away from the line, a square has positive probability of admitting a flip. For its opposite $a$ edges the two-edge determinant gives $p_a^2+p_b^2>0$ by the square sign and flag symmetry. In the tree a square admits a switch when three successive sides form the oriented path east, north, west. Replace its first step by a north step to the same final vertex. This is invertible on the two specified patterns and preserves connectivity to the sink. The initial path has positive probability by Wilson's algorithm, starting at its first vertex, following those steps and then escaping without revisiting the square. Such an escape has positive probability by drifting far away first.
+\item The marked events in distant boxes mix in each full law since their determinant kernels decay exponentially off the diagonal. For the tree use the symmetric conjugation before estimating. Hence each switch occurs in infinitely many disjoint boxes away from the line almost surely, by shift ergodicity along a transverse direction. A switch preserves the line and the ratio of weights is fixed and strictly positive. This relation holds on arbitrary exterior cylinder events by finite-volume switching and passage to the limit. Disintegration preserves the relation for almost every line, simultaneously for countably many squares and a countable generating family of exterior events, hence for all measurable events. A positive conditional atom would therefore have arbitrarily many distinct switched images of uniformly comparable positive mass, impossible.
+
+\end{itemize}
+For an explicit map, order the remaining sites by square shells, encode their finite alphabets lexicographically and use the conditional cumulative distribution of the resulting sequence. The code is uniform on $[0,1]$ and is inverted almost surely by nested conditional intervals, because atomlessness makes their lengths tend to zero. The operations are measurable in the marks, using regular conditional probabilities of the countably many cylinders. Transfer the uniform coordinate and entire mark sequence unchanged to the inverse code on the other side. The reverse transfer is the inverse off null sets.
+
+
+\section{Strict correlations and their leading term}
+
+In the shared line law, let $I_j$ indicate the up-parent mark at position $j$, equivalently the matching type 6/4. At every distance $n\ge1$ the covariance is strictly positive, and
+\[\mathfit{\lim_{n\to\infty}\operatorname{Cov}(I_0,I_n)^{1/n}=\rho^2,\qquad
+\rho+\rho^{-1}=13-2\sqrt{14},\quad 0<\rho<1.}\]
+
+\textbf{Proof.} In the symmetrized tree symbol integrate over the horizontal phase $\theta$. Set $t=13-2\sqrt{14}\cos\theta$ and let $r=r(\theta)\in(0,1)$ solve $r+r^{-1}=t$. The vertical Fourier coefficients of $1/(t-w-w^{-1})$ are $r^{|j|}/\sqrt{t^2-4}$ by the two geometric series. Average them over $\theta$ to get $G_j$. The up-mark numerator $5-w$ gives kernel coefficients $K_j=5G_j-G_{j-1}$, possibly reversing all indices with the Fourier convention.
+
+Since $t\ge13-2\sqrt{14}>26/5$, we have $0<r\le\rho<1/5$. Thus $K_n<0<K_{-n}$. The mixed two-point determinant gives covariance $-K_nK_{-n}$. Each absolute factor is an integral of $r^{n-1}$ against a continuous strictly positive weight, independent of $n$. Its $n$th root tends to $\rho$, by the upper bound $r\le\rho$ and the lower bound on any small interval around $\theta=0$. This also fixes the exponential rate without a local-limit approximation.
+
+
+To sharpen the root asymptotic put $t_0=13-2\sqrt{14}$ and $D=\sqrt{t_0^2-4}$. With the covariance normalized as above we obtain
+\[
+        \operatorname{Cov}(I_0,I_n)
+        \sim \frac{5t_0-26}{4\pi \sqrt{14}\,D}\,
+                \frac{\rho^{2n}}{n}.
+\]
+Indeed $-\log r(\theta)=\operatorname{arcosh}(t/2)$ has a unique minimum on $[-\pi,\pi]$, with expansion
+\[
+       -\log\rho+\frac{\sqrt{14}}D\,\theta^2+O(\theta^4).
+\]
+In $G_n$ the part outside any fixed small neighborhood is exponentially smaller than $\rho^n$. Inside, rescale by $\theta=v/\sqrt n$. The positive quadratic term gives an integrable Gaussian majorant, so
+\[
+        G_n\sim\frac{\rho^n}{2\sqrt{\pi\sqrt{14}\,D n}}.
+\]
+The two kernel ratios to $G_n$ tend to $5-\rho^{-1}$ and $5-\rho$. Negating their product gives $5t_0-26$.
+
+
+
+\section{A finitary bijection for any prescribed finite set of marks}
+There is a stronger form of the correspondence when one prescribes a finite set $S$ of heights. Order the black flags and the tree sites separately in square shells, resolving ties by fixed rules. For each $k$, the first $k$ output symbols can be determined, almost surely, by a finite input prefix and the marks on $S$. For suitable constants $C,c>0$ independent of $S,k$, the probability that a prefix of length $n$ and these marks do not suffice is at most
+\[
+             C\,3^{\# S}4^k e^{-cn}.
+\]
+The same holds in reverse. These maps need not be compatible as $S$ grows.
+
+\begin{proof}
+For either model, every specified string on $n$ distinct sites has probability at most $e^{-cn}$ for some $c>0$. In the matching model a symbol prescribes one partner of a black flag. In the tree model it prescribes one of the four parent directions. The determinant formula for such an event has diagonal entries bounded above by a constant $p<1$. Indeed the three matching marks have positive probabilities by the one-site formulas, and each of the four individual parent directions has positive probability by the walk and escape argument. Both models have only finitely many site and mark types up to translation.
+
+An entry between distinct sites at cell distance $d$ has absolute value at most $C_0e^{-c_0d}$. For dimers the inverse matrix is analytic on a product of annuli about the unit circles, by compactness and the determinant bound. Shift both coefficient contours by fixed small factors towards or away from zero according to the exponent signs. For trees, after diagonal conjugation, the geometric series for the inverse starts at the graph distance and the norm of the step operator is strictly below one. The row restriction uses a bounded number of neighboring entries in either case.
+
+Select a maximal subset of sites separated by at least $R$ cells. Its size is at least $n/B_R$ for a fixed bound $B_R$ on the number of sites in a ball of radius $R$. Choose $R$ so the absolute off-diagonal row sum on this subset is at most $(1-p)/2$, using the summable exponential estimate. The probability of the entire string is at most that of the selected symbols. Hadamard's inequality bounds the latter by $((1+p)/2)^{n/B_R}$. This proves the claim, including impossible strings.
+
+Now partition the unit interval in the common order of the $3^{\# S}$ possible mark strings, in lengths equal to their probabilities. In each model refine this same partition by the successive site symbols in its own order, using joint probabilities as lengths. Zero-length intervals can be ignored. The exponential estimate gives vanishing mesh. Outside a null set the nested intervals therefore give a uniform coordinate with a unique inverse in each model. One way to verify uniformity is to approximate any initial interval by a union of partition cells, losing at most the mesh. Equating the coordinates defines the required bijection and preserves the chosen marks.
+
+The first $k$ output symbols are known as soon as the input interval lies inside one output cell at that level. Otherwise, up to null endpoints, the input interval contains an interior output cut. At most one input interval can straddle a given cut. There are at most $3^{\# S}4^k$ cuts, and each such input interval has length at most $e^{-cn}$. This proves the estimate. For an implementation using strict comparisons, approximate the cut locations by the cylinder integrals and test increasing input lengths in parallel. Their enclosing error bounds tend to zero by the analytic estimates above. For strict tests include both outer endpoints and count up to two adjacent cells per cut. This changes only the absolute constant. The uniform point avoids the countable set of cuts, so strict interior containment eventually holds almost surely.
+\end{proof}
+
+This version uses no auxiliary randomness. It handles the specified infinite laws. It does not supply a rule on arbitrary finite subgraphs with fixed boundary conditions.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Transfer24.first}, \texttt{Transfer24.square}, \texttt{Transfer24.commute} and \texttt{Transfer24.inner} verify the two column eliminations, commutation and the weight reduction. \texttt{StripFibers.marked\_bijection} constructs the finite fiber equivalence from equal cardinalities. \texttt{Lattice24.marked} and \texttt{Lattice24.line} check the infinite-kernel algebra. \texttt{Prefix24.undecided} gives the coding bound for partition cuts. Planarity, the boundary forest construction, convergence and measure disintegration are proved in the text.\par}
+
+The accompanying \texttt{Kenyon024.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard W. Kenyon, James G. Propp, David B. Wilson, \href{https://arxiv.org/pdf/math/9903025}{\emph{Trees and Matchings}}.
+\bibitem{KS} R. Kenyon and S. Sheffield, \emph{Dimers, tilings and trees}, \href{https://arxiv.org/abs/math/0310195}{arXiv:math/0310195}.
+\bibitem{KOS} R. Kenyon, A. Okounkov and S. Sheffield, \emph{Dimers and amoebae}, \href{https://arxiv.org/abs/math-ph/0311005}{arXiv:math-ph/0311005}.
+\bibitem{QuestionSource} Richard W. Kenyon, James G. Propp, David B. Wilson, \href{https://arxiv.org/pdf/math/9903025v2\#page=28}{Trees and Matchings, \S{}7, extension of the bijection, pp. 28--29}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

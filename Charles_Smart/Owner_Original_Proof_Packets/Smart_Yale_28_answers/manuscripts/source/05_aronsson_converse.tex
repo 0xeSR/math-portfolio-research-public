@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Solutions of the Aronsson equation\\ are absolutely minimizing for every convex Hamiltonian}
+\author{}
+\date{Draft of 27 December 2026. Not for circulation.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a convex function on $\R^n$ with $H(0)=\min H=0$ whose zero set is bounded and has empty interior. Armstrong, Crandall, Julin and Smart showed that absolutely minimizing functions for $H$ are viscosity solutions of the Aronsson equation, and asked for the converse. We prove the converse, without any regularity assumption on $H$. The proof adds one variable to pass to a Finsler norm, and then uses a recent theorem of Morfe for Finsler norms.
+\end{abstract}
+\noindent\emph{Note on methods.} This draft was prepared with substantial help from AI systems. It has not been refereed. Only two short steps were checked in Lean~4: the first claim of Lemma~\ref{J}(i) and the completion of the square in Lemma~\ref{lift}. It depends on \cite[Theorem 2]{M}, which is used as a black box.
+
+\section{The result}
+Let $H:\R^n\to\R$ satisfy
+\begin{equation}\label{H}
+H\text{ is convex},\qquad H(0)=\min H=0,\qquad\{H=0\}\text{ is bounded and has empty interior.}
+\end{equation}
+Let $U\subset\R^n$ be open. A function $u\in C(U)$ is \emph{absolutely minimizing} for $H$ if $\lVert H(Du)\rVert_{L^\infty(V)}\le\lVert H(Dv)\rVert_{L^\infty(V)}$ whenever $V$ is open, $\overline V\subset U$ is compact, and $v\in C(\overline V)$ is equal to $u$ on $\partial V$. An upper semicontinuous function $u$ is a \emph{subsolution of the Aronsson equation} if
+\begin{equation}\label{sub}
+\max_{q\in\partial H(D\varphi(x))}D^2\varphi(x)q\cdot q\ge0
+\end{equation}
+whenever $\varphi$ is smooth and $u-\varphi$ has a local maximum at $x$. Supersolutions are defined in the same way, with a local minimum, $\min$ and $\le$. A solution is both. These are the definitions of \cite{ACJS}.
+
+By \cite[Appendix A]{ACJS} absolutely minimizing functions are solutions of the Aronsson equation. Whether the converse holds is called ``an outstanding open problem in the subject'' in the introduction of \cite{ACJS}.
+
+\begin{theorem}\label{main}
+Let $H$ satisfy \eqref{H}. Every continuous viscosity solution $u$ of the Aronsson equation in $U$ is absolutely minimizing for $H$ in $U$.
+\end{theorem}
+
+For $k\ge0$ let $K_k=\{H\le k\}$ and $C_k(x)=\max_{p\in K_k}p\cdot x$. The sets $K_k$ are compact. For $k>0$ these are the cone functions of \cite[Section 2.4]{ACJS}. A function $u$ \emph{satisfies comparison with cones from above} in $U$ if
+\begin{equation}\label{cones}
+\max_{\overline V}\bigl(u-C_k(\cdot-x_0)\bigr)=\max_{\partial V}\bigl(u-C_k(\cdot-x_0)\bigr)\qquad\text{for all }k\ge0,\ \overline V\subset U\text{ compact},\ x_0\notin V .
+\end{equation}
+
+\begin{theorem}\label{cone}
+Let $H$ satisfy \eqref{H}. Every continuous subsolution of the Aronsson equation in $U$ satisfies comparison with cones from above in $U$.
+\end{theorem}
+
+\begin{proof}[Theorem \ref{cone} implies Theorem \ref{main}]
+Let $u$ be a continuous solution. By Theorem \ref{cone} and \cite[Theorem 4.8]{ACJS}, $u$ is absolutely subminimizing in every open set with compact closure in $U$: the inequality in the definition of absolutely minimizing functions holds for all $v\le u$. The function $-u$ is a subsolution for $\hat H(p)=H(-p)$, which also satisfies \eqref{H}. So $u$ is absolutely superminimizing: the inequality holds for all $v\ge u$. For general $v$ we apply this on the open sets $\{v<u\}$ and $\{v>u\}$. On the set $\{v=u\}$ the gradients agree almost everywhere.
+\end{proof}
+
+\section{A Finsler norm in one more dimension}
+We first prove Theorem \ref{cone} for a subsolution $u$ that is Lipschitz with constant $B$ in a neighbourhood $O$ of $\overline V$, and for $k>0$.
+
+Choose $R>B$ such that $K_k$ lies in the open ball $B_R$, and $\delta>0$ with $\delta\sqrt{1+R^2}<1$. For $(p,r)\in\R^n\times\R$ let
+\[
+J(p,r)=\max\Bigl\{\delta\abs{(p,r)},\ \sup_{\abs a\le R,\ q\in\partial H(a)}\bigl[q\cdot p+r\,(1+H(a)-q\cdot a)\bigr]\Bigr\}.
+\]
+The subgradients $q$ are bounded for $\abs a\le R$. So $J$ is finite, convex and positively homogeneous of degree one, and it is positive away from the origin. Such a function is called a Finsler norm in \cite{M}; it need not be even. Let
+\[
+\phi(z,s)=\max\{p\cdot z+rs:J(p,r)\le1\}
+\]
+be the dual norm. Then $J$ is the dual norm of $\phi$.
+
+\begin{lemma}\label{J}
+\begin{enumerate}
+\item[(i)] For $\abs p\le R$ we have $J(p,1)=1+H(p)$, and $\bigl(q,\,1+H(p)-q\cdot p\bigr)\in\partial J(p,1)$ for all $q\in\partial H(p)$.
+\item[(ii)] $\{p:J(p,1)\le1+k\}=K_k$.
+\item[(iii)] $\min_{s\in\R}\bigl[(1+k)\phi(z,s)-s\bigr]=C_k(z)$ for $z\in\R^n$, and there is $c>0$ with $(1+k)\phi(z,s)-s\ge c\abs s$ for all $z$ and $s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $r=1$ the expression in square brackets is $1+H(a)+q\cdot(p-a)\le1+H(p)$, with equality for $a=p$. Moreover $\delta\abs{(p,1)}<1\le1+H(p)$. For $a=p$ and $q\in\partial H(p)$ the linear function $(p',r')\mapsto q\cdot p'+r'(1+H(p)-q\cdot p)$ is at most $J$ everywhere and equal to $J$ at $(p,1)$. So its gradient is a subgradient.
+
+(ii) By (i) we only have to show that there is no $p$ with $\abs p>R$ and $J(p,1)\le1+k$. Since $J(0,1)=1$ and $J(\cdot,1)$ is convex, there would be a point $p'$ with $\abs{p'}=R$ and $J(p',1)\le1+k$, that is, $H(p')\le k$. This contradicts $K_k\subset B_R$.
+
+(iii) Let $D=\{J\le1+k\}$. Then $(1+k)\phi$ is the support function of $D$. For $p\in K_k$ we have $(p,1)\in D$ by (ii). So $(1+k)\phi(z,s)-s\ge p\cdot z$, and ``$\ge$'' follows. For the other direction let $h(r)=\max\{p\cdot z:(p,r)\in D\}$. This is a concave function on an interval, and $1$ is an interior point of the interval because $J(0,1)=1<1+k$. Let $\beta$ be a slope with $h(r)\le h(1)+\beta(r-1)$ for all $r$. For $s=-\beta$ we get
+\[
+(1+k)\phi(z,s)-s=\max_r\bigl[h(r)-\beta r\bigr]+\beta\le h(1)=C_k(z).
+\]
+For the last claim choose $c>0$ with $(0,1\pm c)\in D$. Then $(1+k)\phi(z,s)\ge(1\pm c)s$.
+\end{proof}
+
+\begin{lemma}\label{lift}
+The function $w(x,t)=u(x)+t$ satisfies, for every smooth $\Psi$ such that $w-\Psi$ has a local maximum at $(x,t)\in O\times\R$,
+\[
+\max_{\xi\in\partial J(D\Psi(x,t))}D^2\Psi(x,t)\xi\cdot\xi\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+We may assume that $w-\Psi$ has the maximum zero at $(x,t)$. In the direction of the last variable $w$ is linear with slope $1$, and in the other directions it is Lipschitz with constant $B$. So $D\Psi(x,t)=(p,1)$ with $\abs p\le B$, and
+\[
+D^2\Psi(x,t)=\begin{pmatrix}A&b\\b^T&c\end{pmatrix}\qquad\text{with }c\ge0 .
+\]
+Let $\eta>0$. For $y$ near $x$ and all $s$ near $t$ we have $u(y)\le\Psi(y,s)-s+\frac\eta2(s-t)^2$, with equality at $(x,t)$. We insert $s=t-b\cdot(y-x)/(c+\eta)$. The result is a smooth function of $y$ that touches $u$ from above at $x$. Its gradient at $x$ is $p$, and its second derivative is $A-\frac{b\otimes b}{c+\eta}$. By \eqref{sub} there is $q_\eta\in\partial H(p)$ with
+\[
+Aq_\eta\cdot q_\eta-\frac{(b\cdot q_\eta)^2}{c+\eta}\ge0 .
+\]
+Completing the square gives $Aq_\eta\cdot q_\eta+2h\,b\cdot q_\eta+(c+\eta)h^2\ge0$ for \emph{every} $h\in\R$. We take $h=1+H(p)-q_\eta\cdot p$. By Lemma \ref{J}(i) $\xi_\eta=(q_\eta,h)\in\partial J(p,1)$, and the inequality says $D^2\Psi(x,t)\xi_\eta\cdot\xi_\eta+\eta h^2\ge0$. The set $\partial J(p,1)$ is compact. Let $\eta\to0$ along a sequence for which $\xi_\eta$ converges.
+\end{proof}
+The mixed derivatives $b$ are the reason for the choice of $s$ as a function of $y$. With $s=t$ fixed one would lose them.
+
+\section{Proof of Theorem \ref{cone}}
+\emph{Step 1: $u$ is Lipschitz in a neighbourhood $O$ of $\overline V$, and $k>0$.} Lemma \ref{lift} says that $w$ belongs to the class $\mathrm{Sub}_\phi(O\times\R)$ of \cite[(8)]{M}. By \cite[Theorem 2]{M} it satisfies comparison with cones from above for $\phi$: for every $T>0$, with $V_T=V\times(-T,T)$ and the vertex $(x_0,0)\notin V_T$,
+\[
+\max_{\overline{V_T}}\bigl[u(x)+t-(1+k)\phi(x-x_0,t)\bigr]=\max_{\partial V_T}\bigl[u(x)+t-(1+k)\phi(x-x_0,t)\bigr].
+\]
+By Lemma \ref{J}(iii) the maximum of the bracket over all $t\in\R$ is $u(x)-C_k(x-x_0)$, and the bracket is at most $u(x)-c\abs t$. Let $T$ be so large that $\max_{\overline V}u-cT<\min_{\overline V}(u-C_k(\cdot-x_0))$. Then for $x\in\overline V$ the maximum over $t$ is attained in $(-T,T)$, and the values for $t=\pm T$ are smaller than all these maxima. So the left side is $\max_{\overline V}(u-C_k(\cdot-x_0))$ and the right side is $\max_{\partial V}(u-C_k(\cdot-x_0))$.
+
+\emph{Step 2: general continuous $u$, and $k>0$.} Let $\overline V\subset O$, $\overline O\subset O'$, $\overline{O'}\subset U$, where $O,O'$ are open and the closures are compact. For $\eps>0$ let
+\[
+u_\eps(x)=\max_{y\in\overline{O'}}\Bigl(u(y)-\frac{\abs{x-y}^2}{2\eps}\Bigr),\qquad x\in O .
+\]
+This function is Lipschitz on $O$, and $u_\eps\to u$ uniformly on $\overline V$ as $\eps\to0$. For small $\eps$ every maximum point $y$ lies in $O'$. If $\varphi$ is smooth and $u_\eps-\varphi$ has a local maximum at $x$, and $y$ is a maximum point for $x$, then $u-\varphi(\cdot+x-y)$ has a local maximum at $y$. So $u_\eps$ is a subsolution in $O$, because \eqref{sub} depends only on the derivatives of the test function. By Step 1, $u_\eps$ satisfies \eqref{cones} for this $V$ and $k$. The functions $J$ in Step 1 depend on $\eps$, but $C_k$ does not. Let $\eps\to0$.
+
+\emph{Step 3: $k=0$.} The compact sets $K_k$ decrease to $K_0$ as $k\to0$. So $C_k\to C_0$ locally uniformly, and \eqref{cones} for $k=0$ follows. \qed
+
+\begin{remark}
+For $H\in C^2$ the converse was known, see the introduction of \cite{ACJS}. For Finsler norms it is \cite[Theorem 2]{M}. The new part here is the reduction of all $H$ in \eqref{H} to the case of a Finsler norm. The result is as reliable as \cite[Theorem 2]{M}, which at the time of writing is a preprint.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{ACJS} S. N. Armstrong, M. G. Crandall, V. Julin, C. K. Smart, \emph{Convexity criteria and uniqueness of absolutely minimizing functions}, Arch. Ration. Mech. Anal. 200 (2011), 405--443; arXiv:1003.3171.
+\bibitem{M} P. S. Morfe, \emph{Comparison principles for the Finsler infinity Laplacian with applications to absolutely minimizing Lipschitz extensions}, arXiv:2405.05684.
+\end{thebibliography}
+\end{document}

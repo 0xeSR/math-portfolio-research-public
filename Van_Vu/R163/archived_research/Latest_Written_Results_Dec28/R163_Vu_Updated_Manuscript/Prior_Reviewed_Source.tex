@@ -1,0 +1,37 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A counterexample to the Gaussian integral spectrum conjecture}}
+\title{A counterexample to the Gaussian integral spectrum conjecture}
+\author{Sai Suhas Rangineeni}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive integer $n$ we construct an explicit family of $2^{\lceil n^2/2\rceil}$ sign matrices with entirely integral spectrum. For even $n$ a subfamily of size $2^{(n^2-n)/2}$ is nilpotent. Thus a uniformly random $n\times n$ sign matrix has a Gaussian-integral spectrum with probability at least $2^{-\lfloor n^2/2\rfloor}$. This refutes the exponent in Conjecture~9.5 of Vu's 2021 survey; the optimal exponent remains undetermined.
+\end{abstract}
+\section{The conjecture and the construction}
+Let $M_n$ have independent uniform entries in $\{-1,1\}$. Vu~\cite[Conjecture~9.5]{vu} proposes that $\Pr(\operatorname{spec}(M_n)\subseteq\mathbb Z[i])=2^{-(1+o(1))n^2}$. We give a larger explicit family with ordinary integral spectrum.
+\begin{theorem} For every $n\ge1$ there are at least $2^{\lceil n^2/2\rceil}$ distinct sign matrices of order $n$ whose complex eigenvalues are all integers. For $n=2m$, at least $2^{2m^2-m}$ distinct sign matrices are nilpotent.
+\end{theorem}
+First take $n=2m$. Partition the coordinate indices into $m$ ordered pairs, and make $M$ an $m\times m$ array of $2\times2$ blocks. Independently choose signs $a_{ij},b_{ij}\in\{-1,1\}$ in each block, using
+\[M_{ij}=\begin{cases}\begin{pmatrix}a_{ij}&b_{ij}\\a_{ij}&b_{ij}\end{pmatrix},&i\le j,\\[4pt]\begin{pmatrix}a_{ij}&-a_{ij}\\b_{ij}&-b_{ij}\end{pmatrix},&i>j.\end{cases}\]
+Let $U\subset\mathbb C^{2m}$ be the subspace of vectors equal within each pair. Every block sends a vector with equal coordinates to one with equal coordinates, so $M(U)\subset U$. In the pair-coordinate basis, the restriction $M|_U$ is upper triangular: its entry for $i\le j$ is $a_{ij}+b_{ij}$, and is zero for $i>j$. The quotient $\mathbb C^{2m}/U$ has coordinates given by pairwise differences. Equal-row blocks induce zero on this quotient, and a block with opposite columns induces multiplication by $a_{ij}-b_{ij}$. Therefore the quotient matrix is strictly lower triangular. Choosing a basis starting with a basis of $U$ makes the whole matrix block triangular, whose characteristic polynomial is the product of those of the restriction and quotient. Consequently
+\[\det(\lambda I-M)=\lambda^m\prod_{i=1}^m(\lambda-a_{ii}-b_{ii}).\]
+All roots lie in $\{0,-2,2\}$. Every choice of the $2m^2$ signs can be read back from the constructed blocks, giving exactly $2^{2m^2}$ distinct matrices in this family. Setting $b_{ii}=-a_{ii}$ independently on each diagonal block leaves $2m^2-m$ free signs. The restriction and quotient are both strictly triangular and have $m$-th power zero. Thus $M^m(\mathbb C^{2m})\subset U$ and $M^m(U)=0$, proving $M^{2m}=0$ for this subfamily.
+\section{Odd order and probability}
+For $n=2m+1$, append one singleton coordinate to the even construction. Choose its column to have two equal signs in each existing row pair, its row to have two opposite signs in each existing column pair, and its diagonal entry to be any sign. This introduces $2m+1$ independent signs. The enlarged $U$ includes the singleton, placed last in the ordered basis. Its restriction stays upper triangular with one additional diagonal sign, while the quotient is unchanged. The characteristic polynomial is the preceding product multiplied by $\lambda-c$, where $c\in\{-1,1\}$ is the singleton diagonal. All signs are recoverable, giving $2^{2m^2+2m+1}$ matrices. This also covers $m=0$.
+Both parity counts equal $2^{\lceil n^2/2\rceil}$. Dividing by the $2^{n^2}$ equiprobable sign matrices proves
+\[\Pr(\operatorname{spec}(M_n)\subseteq\mathbb Z[i])\ge 2^{-\lfloor n^2/2\rfloor}.\]
+The coefficient $1$ in the proposed quadratic exponent is therefore impossible. No optimal upper bound, matching exponent, or symmetric-matrix analogue is asserted.
+\paragraph{Related observations.} A simpler square-zero family comes from $C\otimes B$ with $C=\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$ and arbitrary sign matrix $B$, by the mixed-product identity. The paired-block construction above gives a stronger count. Small-order nilpotent sign-matrix counts are recorded in OEIS A306819~\cite{oeis}. A targeted prior-art search did not locate the same all-order construction, but first publication priority remains unconfirmed.
+\paragraph{Formal verification.} The archived original owner packet reports Lean proofs of the characteristic-polynomial, integrality and counting claims. A separate fresh reconstruction in Lean 4.33.0 (commit \texttt{d8b1897}, complete hash in the replay manifest) strictly compiled and passed independent kernel checking. The endpoints \texttt{Vu95Generic.}\allowbreak\texttt{all\_n\_endpoint} and \texttt{Vu95Generic.}\allowbreak\texttt{all\_n\_uniform\_count} verify the exact all-order finite sign family, actual row-sum eigenvector property, injective enumeration and sample-space counts over a generic field with $1\ne-1$. The endpoints \texttt{Vu95Triangular.}\allowbreak\texttt{full\_even\_conjugation} and \texttt{Vu95Triangular.}\allowbreak\texttt{full\_odd\_conjugation} give explicit triangular similarity and the exact diagonal entries via mutually inverse linear maps. The fresh reconstruction does not implement determinant or characteristic polynomial, nor a named Mathlib complex-field instance; their standard connection to triangular similarity is the written argument above. The original pinned Mathlib 4.19 source was not freshly replayed. No historical novelty or broader spectrum conjecture is claimed to have been formally established.
+\paragraph{AI assistance.} I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\begin{thebibliography}{9}
+\bibitem{vu} V.~H. Vu, \emph{Recent progress in combinatorial random matrix theory}, Probability Surveys 18 (2021), Conjecture~9.5; \href{https://doi.org/10.1214/20-PS346}{doi:10.1214/20-PS346}, \href{https://arxiv.org/abs/2005.02797}{arXiv:2005.02797}.
+\bibitem{oeis} J.~Thornton, Number of nilpotent $n\times n$ matrices with entries $\{-1,1\}$, OEIS \href{https://oeis.org/A306819}{A306819}.
+\end{thebibliography}
+\end{document}

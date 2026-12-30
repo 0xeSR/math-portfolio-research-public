@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{A Six-Packet Symplectic Rank Inequality and a Separation of Quantum and Stabilizer-Encoder Capacity}
+\author{Sai Suhas Rangineeni}\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={A Six-Packet Symplectic Rank Inequality and a Separation of Quantum and Stabilizer-Encoder Capacity}}
+\begin{document}\maketitle
+\begin{abstract}We construct an explicit correlated ten-qubit Pauli channel with positive ordinary unassisted quantum capacity that cannot faithfully transmit even one logical qubit using a stabilizer sender, regardless of block length and receiver decoding. The underlying six-packet router satisfies a tensor-stable binary symplectic rank inequality even for arbitrarily correlated isotropic spaces; the literal finite all-block inequality has independently replayed Lean proofs. A rank-two input gives an ordinary coherent-information lower bound of $15^{-16}\log_2(15)/29>0$. For every $r\ge1$, the entanglement fidelity of a stabilizer encoder and arbitrary decoder is bounded above by $(1+4^{-r})/2\le5/8$, including adaptive sender protocols with refined classical outcomes but no feedback, preshared entanglement, nonstabilizer ancillas or postselection. The operational arguments are written proofs, not end-to-end Lean-verified capacity theorems. Historical priority and expert review remain pending.\end{abstract}
+\section{The finite inequality}
+For an ambient set $[n]$ let $V=(\mathbb F_2^2)^n$ with its direct-sum standard symplectic form. For $A\subseteq[n]$, write $V_A$ for vectors vanishing outside $A$, $\pi_A$ for coordinate restriction and $L_A=L\cap V_A$. Given an isotropic subspace $L\subseteq V$, define its rank entropy by $h_L(A)=|A|-\dim L_A$. This is the standard stabilizer entropy rank expression (see Fattal et al.~\cite{fattal}); no analytic entropy properties are assumed here.
+A block consists of a designated site $k$ and five sites $p_1,\ldots,p_5$, all distinct. Its fifteen good patterns are ten triples $\{k,p_i,p_j\}$ for $i<j$ and five four-element subsets $\{p_1,\ldots,p_5\}\setminus\{p_i\}$. Adjoin fourteen copies of the empty subset to form a multiset $\mathcal P$ of size $29$.
+\begin{theorem}\label{main}Given any number of disjoint such blocks in $[n]$, choose independently a uniformly random pattern $S_b\in\mathcal P_b$ on each block $A_b$. Put $B=\bigcup_b S_b$, $E=\bigcup_b(A_b\setminus S_b)$. Then for every isotropic $L$,
+\[\mathbb E[h_L(B)-h_L(E)]\le0.\]
+Equivalently, the unnormalized sum over the $29^m$ choices, counting repeated empty patterns, is nonpositive. Sites outside the blocks need not be included in either side.\end{theorem}
+\section{A one-bit affine obstruction}
+Work first on one set of six sites. For any linear subspace $K\subseteq V$, any $c\in V$, and subset $S$, set $b(S)=1$ when $\pi_Sc\notin\pi_SK$, and $b(S)=0$ otherwise. Its values are in $\{0,1\}$.
+\begin{lemma}\label{bit}The sum of $b(S)-b(S^c)$ over the fifteen good patterns is at most $14$.\end{lemma}
+\begin{proof}Each term is at most one. If they were all one, then all pairs $\{k,p_i\}$ would have $b=0$, being complements of the four-pawn good patterns, whereas all triples $\{k,p_i,p_j\}$ would have $b=1$. Let $F=\{x\in K:x_k=c_k\}$ and let $F_i=\{x\in F:x_{p_i}=c_{p_i}\}$. Each $F_i$ is nonempty because the pair is matchable. Thus $F$ is nonempty. It is an affine space, and each $F_i$ is a nonempty fiber of the affine map $x\mapsto x_{p_i}$ from $F$ to the four-element space $\mathbb F_2^2$. Nonempty fibers have equal cardinality, so $|F_i|\ge|F|/4$. The five sets must be pairwise disjoint, since a common point realizes the allegedly unmatchable triple. This would require $|F|\ge5|F|/4$, a contradiction. At least one integer term is therefore nonpositive, proving the bound.\end{proof}
+\section{Doubled CSS reduction}
+On the six-site space, take arbitrary linear spaces $U,W\subseteq V$ with $U\subseteq W^\perp$. Define the doubled CSS rank entropy by
+\[g(S)=2|S|-\dim U_S-\dim W_S.\]
+Let $C=W^\perp$, and $I(S)=\dim\pi_SC-\dim\pi_SU$. Nondegeneracy of the coordinate symplectic pairing gives $(\pi_SC)^\perp=W_S$ within $V_S$: an element of $V_S$ orthogonal to $\pi_SC$ is precisely an element of $W$ supported on $S$. Thus $\dim\pi_SC=2|S|-\dim W_S$. Also $\dim\pi_SU=\dim U-\dim U_{S^c}$. Substitution gives
+\[g(S)-g(S^c)=I(S)-I(S^c).\tag{1}\]
+Choose a chain of subspaces $U=K_0\subset K_1\subset\cdots\subset K_r=C$ with codimension one at each step, where $r=12-\dim U-\dim W$. Select $c_j\in K_j\setminus K_{j-1}$. For every $S$ the projection dimension increases by either zero or one at each step, by one precisely when $\pi_Sc_j\notin\pi_SK_{j-1}$. Hence $I(S)=\sum_{j=1}^r b_j(S)$ with each $b_j$ as in Lemma~\ref{bit}. Summing (1) over the good patterns yields an upper bound $14r$. For the empty pattern $g(\varnothing)-g(A)=-r$. Including fourteen copies therefore proves the exact doubled CSS inequality
+\[\sum_{S\in\mathcal P}[g(S)-g(A\setminus S)]\le0.\tag{2}\]
+\section{Conditioned symplectic ranks compress to CSS}
+Now let $L$ be any ambient isotropic space, $A$ a six-site block, and $F,G$ arbitrary mutually disjoint sets also disjoint from $A$. Put
+\[U=\pi_A L_{A\cup F},\qquad W=\pi_A L_{A\cup G}.\]
+Then $U\subseteq W^\perp$ in $V_A$: lifts of a vector of $U$ and a vector of $W$ have overlapping supports only within $A$, so their symplectic pairing within $A$ is their ambient pairing, which vanishes. For $S\subseteq A$, the space $U_S$ is exactly $\pi_A L_{S\cup F}$, as any lift of an element supported in $S$ already vanishes on $A\setminus S$. The kernel of this restriction map is $L_F$. Consequently
+\[h_L(S\cup F)-h_L(F)=|S|-\dim U_S,\]
+and the corresponding relation for $G$ uses $W_S$. Their sum is the doubled CSS expression $g(S)$ in (2). Write $D_F(S,T)=h_L(F\cup S)-h_L(F\cup T)$, and likewise $D_G$. Equation (2) now gives
+\[\sum_{S\in\mathcal P}\big[D_F(S,A\setminus S)+D_G(S,A\setminus S)\big]\le0.\tag{3}\]
+The arbitrary side sets are important: the ranks can depend on all other blocks in a correlated isotropic space. No independence of $L$ across blocks is used.
+\section{The two telescopes}\label{tel}
+Fix an ordering of the $m$ blocks and a particular pattern choice. Write $T_i=A_i\setminus S_i$, $B_{<i}=\bigcup_{j<i}S_j$, $E_{>i}=\bigcup_{j>i}T_j$, and similarly $E_{<i}$ and $B_{>i}$. Set $F_i=B_{<i}\cup E_{>i}$, $G_i=E_{<i}\cup B_{>i}$. These sets are mutually disjoint and disjoint from $A_i$. The two telescoping identities are
+\[\sum_i D_{F_i}(S_i,T_i)=h_L(B)-h_L(E),\qquad\sum_i D_{G_i}(S_i,T_i)=h_L(B)-h_L(E).\]
+For the first, successive arrays replace $T_i$ by $S_i$ from first to last. For the second perform the same replacements from last to first. Thus twice the difference is the sum of the two conditional contrasts. Condition on the choices of all blocks except $i$. The sets $F_i,G_i$ are fixed under that conditioning, so (3) gives a nonpositive conditional mean of that contrast over the $29$ choices in block $i$. Take expectations and sum over $i$. Dividing by two proves Theorem~\ref{main}, including the case of zero blocks.\qed
+\section{Physical router and positive ordinary coherent information}
+Route the six input qubits according to $S$ drawn from the multiset $\mathcal P$, sending sites in $S$ to Bob and complementary sites to Eve. Both parties receive an orthogonal classical flag for $S$. The isometry is the sum of the single-pattern splitting isometries with amplitudes $\sqrt{\Pr(S)}$ and flag copies on the two sides. Distinct flags are orthogonal and probabilities sum to one, so the sum is isometric. Unused registers can be filled with fixed pure states. Both marginals are block diagonal in the flags, whose Shannon entropies cancel:
+\[
+I_c(\rho,\mathcal R)=\mathbb E_S[H(\rho_S)-H(\rho_{S^c})].
+\]
+Here $H$ is von Neumann entropy in bits.
+
+Let $\mathcal T$ be the complements of the fifteen good sets. These are the maximal unauthorized sets of the self-dual access rule (with the king at least two pawns are required; without the king at least four are required). They form an antichain. Define
+\[
+|v\rangle=|0^6\rangle,\qquad |u\rangle=15^{-1/2}\sum_{T\in\mathcal T}|w_T\rangle,
+\]
+where the zero set of the binary word $w_T$ is exactly $T$. The two vectors are orthonormal. Write $u_D,v_D$ for their reduced density matrices on $D$. For good $S$, no $T$ contains $S$, so $u_S,v_S$ have orthogonal support. For unauthorized $D$, choose a maximal unauthorized $T\supset D$ (allow equality). View $u$ as a matrix with rows on $D$ and columns on $D^c$. The column specified by $w_T$ on $D^c$ contains only the amplitude $1/\sqrt{15}$ in the vacuum row: any $T'$ giving the same outside word agrees with $T$ outside $D$ and is contained in $T$, hence equals it by the antichain property. Consequently the Gram decomposition yields
+\[
+u_D\succeq v_D/15.
+\tag{4}
+\]
+Use $\rho=(1-\epsilon)|u\rangle\langle u|+\epsilon|v\rangle\langle v|$ with $\epsilon=15^{-16}$. The pure-letter entropies on complementary subsystems agree, so each branch entropy difference equals the difference of Holevo informations for this binary ensemble. In a good branch Bob has Holevo information $h_2(\epsilon)$. For Eve set $e_u=u_{S^c},e_v=v_{S^c},c=1/15$; by (4), $\sigma=(e_u-ce_v)/(1-c)$ is a density matrix. Her ensemble is exactly simulated by the classical test $W_u=(c,1-c)$, $W_v=(1,0)$ followed by preparation of $e_v,\sigma$, respectively. Mutual-information data processing bounds her Holevo information by $I(X;Y)$ for this test. For any full-support comparison distribution $q$,
+\[
+I(X;Y)=\sum_xp_xD(W_x\Vert q)-D\!\left(\sum_xp_xW_x\Vert q\right).
+\]
+Choose $q=W_u$ to obtain the bound $\epsilon\log_2 15$. For an empty branch Bob has zero Holevo information while Eve has $h_2(\epsilon)$. Thus
+\[
+I_c(\rho,\mathcal R)\ge
+\frac{h_2(\epsilon)-15\epsilon\log_2 15}{29}
+\ge\frac{\epsilon\log_2 15}{29}>0.
+\tag{5}
+\]
+The final inequality uses $h_2(\epsilon)\ge\epsilon\log_2(1/\epsilon)$. The prior unassisted quantum coding theorem \cite{devetak} gives the same positive lower bound on quantum capacity. No exact evaluation of full ordinary capacity is claimed.
+
+\section{Exact finite-block converse}
+\begin{theorem}\label{fidelity}
+For $n$ independent uses of the six-packet router, every full stabilizer code encoding $r\ge1$ logical qubits, with arbitrary isometry onto the entire code space and arbitrary CPTP decoder, satisfies
+\[
+F_e\le(1+4^{-r})/2\le5/8.
+\]
+Entanglement fidelity $F_e$ is the overlap with the maximally entangled state of the original $r$-qubit reference and decoded output, averaged over channel randomness. The receiver knows the erasure pattern.
+\end{theorem}
+\begin{proof}
+Write $G$ for the binary isotropic label space of the stabilizer code on $N=6n$ qubits; $\dim G=N-r$. Stabilizer signs are fixed consistently without $-I$. The normalized code projector is $2^{-N}$ times the sum of signed stabilizers. Partial trace retains exactly the labels supported on the surviving subset; this reduced density is a normalized projector, so its physical entropy equals $h_G$ of Theorem~\ref{main} \cite{fattal}.
+
+For a fixed erased set $E$ and complement $B$, put $C=G^\perp$ and
+\[
+\ell_E=\dim(C\cap V_E)-\dim(G\cap V_E).
+\]
+The quotient embeds into $C/G$ of dimension $2r$, so $0\le\ell_E\le2r$. Nondegeneracy of the coordinate pairing and rank-nullity yield $\dim(C\cap V_E)=2|E|-\dim\pi_E G$ and $\dim\pi_E G=\dim G-\dim G_B$. Substitution gives
+\[
+\ell_E=r+h_G(E)-h_G(B).
+\tag{6}
+\]
+Theorem~\ref{main} thus proves $\mathbb E_S\ell_E\ge r$.
+
+Appending maximally mixed fillers on erased sites is equivalent to uniform Pauli error on $V_E$: the Pauli twirl on each erased site is complete depolarization, by its action on the Pauli operator basis. Appending and discarding filler are mutually simulating receiver postprocessings. The syndrome of error label $e$ is the linear pairing $g\mapsto\langle e,g\rangle$ on $G$; different syndrome branches occupy orthogonal joint eigenspaces. The receiver may measure this syndrome without changing the classical mixture. Every nonempty fiber of the syndrome map on $V_E$ is an affine coset of $C\cap V_E$. Undo one representative; the residual errors range uniformly over $C\cap V_E$. Modulo $G\cap V_E$, the induced logical classes are uniform and number $2^{\ell_E}$. Distinct logical Pauli operators are Hilbert--Schmidt orthogonal, and arbitrary logical basis changes only conjugate them. After correction of the representative and unencoding, each syndrome output has a Choi state $\omega$ uniform on $2^{\ell_E}$ orthogonal maximally entangled states.
+
+For logical dimension $d=2^r$ and maximally entangled projector $\Phi$, any CPTP recovery $\mathcal D$ obeys
+\[
+\begin{aligned}
+\operatorname{Tr}[\Phi(\mathrm{id}\otimes\mathcal D)(\omega)]
+&\le2^{-\ell_E}\operatorname{Tr}[\Phi(I\otimes\mathcal D(I))]\\
+&=2^{-\ell_E}\operatorname{Tr}[\mathcal D(I)]/d\\
+&=2^{-\ell_E}.
+\end{aligned}
+\]
+The first step uses $\omega\preceq 2^{-\ell_E}I$, and the last trace preservation. Undoing a most probable logical label attains the bound, since distinct labels give orthogonal Bell states. Reading the syndrome is achievable and can only help. The optimum conditional fidelity is therefore precisely $2^{-\ell_E}$. Convexity gives the endpoint chord on $[0,2r]$,
+\[
+2^{-x}\le1-\frac{1-4^{-r}}{2r}x.
+\]
+Taking expectation, and using (6), proves the theorem.
+\end{proof}
+Changing one six-site pattern changes $\ell_E$ by at most $12$: adding one erased site increases the dimension of the supported-normalizer image in $C/G$ by at most the two new label coordinates, and two patterns differ in at most six sites. Bounded differences \cite{mcdiarmid} therefore also gives
+\[
+F_e\le2^{-r/2}+\exp[-r^2/(288n)].
+\]
+The finite gap in Theorem~\ref{fidelity} already excludes faithful transmission of even one fixed qubit.
+
+\section{Adaptive stabilizer encoders}
+\begin{theorem}\label{adaptive}
+Theorem~\ref{fidelity} holds for adaptive senders starting with the maximally entangled logical input and using pure stabilizer ancillas, Clifford gates, Pauli measurements, classical coins, feedforward, discards and optional forward classical records. The receiver is unrestricted. There is no feedback, preshared entanglement, nonstabilizer resource or postselection.
+\end{theorem}
+\begin{proof}
+Refine all sender outcomes and random coins. A pure stabilizer state remains pure stabilizer after Clifford conjugation, and after a nonzero-probability Pauli projection: either the measured signed Pauli is already in its maximal group, or the commuting kernel has codimension one and adjoining the measured Pauli restores maximal rank. Pure stabilizer ancillas preserve this property. Refine any discard by computational measurements before discarding; outcome averaging exactly reproduces the original partial trace. Hence each fully refined pure Choi branch on the original reference and emitted data is stabilizer. Branch probabilities precede independent channel flags. Grant the full transcript to Bob, which cannot reduce his optimal fidelity.
+
+In branch $t$ the reference marginal is a normalized stabilizer projector of dimension $d_t=2^{r_t}$, $0\le r_t\le r$. The data marginal is a normalized stabilizer projector of the same rank, since the joint branch is pure with flat Schmidt coefficients. This is a maximally entangled $r_t$-logical full-code experiment after restriction to the supports and possible basis isometry.
+
+For original logical dimension $d=2^r$ and reference support $P_t$, the component $(P_t\otimes I)|\Phi_d\rangle$ has squared norm $d_t/d$. When normalized it is maximally entangled across the reference support and its conjugate output support. Compress Bob's output to this latter support and assign lost trace to any density there; this is a CPTP decoder to the smaller output and cannot lower the overlap with that normalized component. Thus the branch's original target fidelity is at most $d_t/d$ times the optimum smaller fidelity. For $r_t>0$ Theorem~\ref{fidelity} gives
+\[
+2^{r_t-r}(1+4^{-r_t})/2
+=\frac{2^{r_t}+2^{-r_t}}{2\cdot2^r}
+\le (1+4^{-r})/2
+\]
+because $y+1/y$ is nondecreasing for $y\ge1$. If $r_t=0$ the smaller fidelity is at most one, and the same bound applies. Averaging proves the claim even if the original receiver lacks refined records. A single arbitrary logical pre-unitary before a full-code isometry may be moved to the reference and compensated at the decoder; arbitrary interspersed non-Clifford operations are not included.
+\end{proof}
+The same branch argument gives the optional positive-rate bound $F_e\le2^{-r/2}+2^{-r/4}+\exp[-r^2/(1152n)]$ by separating branches with $r_t\le r/2$ from the rest.
+
+\section{A square ten-qubit correlated Pauli channel}
+Add four tag qubits. Label the sixteen distinct patterns (empty and fifteen good) by distinct four-bit strings, with zero the empty label. Draw $S$ by the same law, apply independent uniform Paulis on absent data and identity on retained data, then apply a uniform random $Z$-mask on the tags and the $X$-shift by the pattern label. This is a normalized mixture of ten-qubit Paulis, correlated within each use and independent between uses, without external classical flags.
+
+Initializing tags to zero, the receiver reads the exact pattern and discards erased mixed fillers, recovering the true router. By (5), data processing, and the coding theorem,
+\[
+Q(\mathcal N)\ge15^{-16}\log_2(15)/29>0.
+\]
+For any stabilizer encoding, premeasure all input tags in the computational basis, refine and grant these outcomes to Bob. This implements tag dephasing exactly even if tags are entangled with the data or reference. Apply the flagged router to conditional data. The original ten-qubit receiver can be simulated by appending mixed fillers, preparing the tag word equal to the premeasurement outcome exclusive-or the pattern label, and discarding excess records. This is receiver postprocessing of the more informative experiment covered by Theorem~\ref{adaptive}; hence its finite fidelity bound applies to the actual Pauli channel. The operational stabilizer-encoder capacity is zero, while ordinary unassisted capacity is positive. This construction does not treat iid one-qubit depolarizing noise.
+
+\section{Prior work}
+Hamada \cite{hamada} establishes achievable stabilizer-projector coherent-information rates, and Tomamichel \cite{tomamichel} gives strong converses for full joint stabilizer eigenspaces in Pauli settings. The conditional-erasure proof above does not require extending an independent-error theorem to correlated within-use errors. Lyu and He \cite{lyuhe} obtain exact restricted rates in low-noise regions of one-qubit memoryless Pauli models. Fixed-share alphabet limitations are prior in classical secret sharing \cite{cascudo}, and their relation to quantum stabilizer access structures is discussed by Matsumoto \cite{matsumoto}; we do not claim the underlying classical limitation as new. Jian \cite{jian} develops partial-measurement erasure channels and multi-use lower bounds; our base proof uses only a one-use input. The entropy singularity mechanism for rare-letter coherent information is prior \cite{singular}. Li et al.~\cite{li} give magic-dependent distillation of magic-free bipartite states; the broad phenomenon is prior, distinct from the sender-restricted binary Pauli channel investigated here. Historical priority for the precise correlated-channel result remains unresolved.
+
+\section{Verification and limits}
+The literal finite rank inequality, including the actual unnormalized all-block pattern sum, has strict Lean 4.33 and separate kernel replay. Key declarations include \path{R04CSS.projection_kernel_eq}, \path{R04EntropyRank.doubled_css_entropy_rank_compression}, \path{R04EntropyRank.doubled_css_actual_valid_and_entropy}, \path{R04KingPawn.five_pawn_collision_impossible}, \path{R04KingPawn.bit_score_king_pawn}, \path{R04KingPawn.css_king_pawn_rank_bound}, and \path{R04Multiblock.all_block_router_rank_nonpositive}. Their dependent source closure, strict and independent kernel logs, hashes and toolchain are archived. Further generic algebraic Lean packages replay physical Pauli matrix action, stabilizer projector trace/idempotence/partial trace, packed CSS, actual routing matrices, antichain witness matrix and generic complex quadratic PSD domination, and ten-qubit zero-tag/conditional routing. The archived \path{R04_complex_psd_Dec27/ROUND_SCOPE.md} inventories the 424 fresh scoped declarations across the rank, matrix and witness packages. These include \path{R04PauliOperator}, \path{R04PackedCSS}, \path{R04ActualRouting}, \path{R04FlaggedEntropy}, \path{R04OrdinaryWitness}, \path{R04OrdinaryPSD}, \path{R04ComplexPSD}, and \path{R04TagRouter}. Actual named complex spectral/log entropy realization, CP and trace recovery, adaptive branch refinement, binary entropy and quantum mutual-information data processing, and the ordinary quantum coding theorem remain external written arguments. The operational statements are independently written-audited, not end-to-end Lean-verified or externally expert-verified. Broader robustness, magic accounting, assistance, majority-channel and single-qubit Pauli claims in the historical research source are preserved there and not asserted by the present manuscript.
+\paragraph{AI assistance.} I relied heavily on AI to develop and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\begin{thebibliography}{99}
+\bibitem{fattal} D. Fattal, T. S. Cubitt, Y. Yamamoto, S. Bravyi and I. L. Chuang, \emph{Entanglement in the stabilizer formalism}, \href{https://arxiv.org/abs/quant-ph/0406168}{arXiv:quant-ph/0406168} (2004).
+\bibitem{devetak} I. Devetak, \emph{The private classical capacity and quantum capacity of a quantum channel}, \href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}; IEEE Trans. Inform. Theory 51 (2005).
+\bibitem{hamada} M. Hamada, \emph{Information rates achievable with algebraic codes on quantum discrete memoryless channels}, \href{https://arxiv.org/abs/quant-ph/0207113}{arXiv:quant-ph/0207113}.
+\bibitem{matsumoto} R. Matsumoto, \emph{Quantum stabilizer codes can realize access structures impossible by classical secret sharing}, \href{https://arxiv.org/abs/1701.02911}{arXiv:1701.02911} (2017).
+\bibitem{cascudo} I. Cascudo, R. Cramer and C. Xing, \emph{Bounds on threshold gap in secret sharing and its applications}, IEEE Trans. Inform. Theory 59 (2013), 5600--5612.
+\bibitem{mcdiarmid} C. McDiarmid, \emph{On the method of bounded differences}, Surveys in Combinatorics, London Math. Soc. Lecture Note Ser. 141 (1989), 148--188.
+\bibitem{jian} Y. Jian, \emph{An exponential gap in fixed-block estimates of quantum capacity}, \href{https://arxiv.org/abs/2612.31349v1}{arXiv:2612.31349v1} (2026).
+\bibitem{lyuhe} J. Lyu and G. He, \emph{The capacity of CSS and stabilizer codes over Pauli channels}, \href{https://arxiv.org/abs/2612.20408v1}{arXiv:2612.20408v1} (2026).
+\bibitem{tomamichel} M. Tomamichel, \emph{A strong converse for stabilizer codes over Pauli channels via the blowing-up lemma}, \href{https://arxiv.org/abs/2607.23450}{arXiv:2607.23450} (2026).
+\bibitem{li} J. Li, W. Xie, J. Wu, H. Chen and X.-Y. Li, \emph{Entanglement theory without magic}, \href{https://arxiv.org/abs/2608.18440v3}{arXiv:2608.18440v3} (2026).
+\bibitem{singular} V. Siddhu, \emph{Entropic singularities give rise to quantum transmission}, Nat. Commun. 12 (2021), \href{https://doi.org/10.1038/s41467-021-25954-0}{doi:10.1038/s41467-021-25954-0}.
+\end{thebibliography}\end{document}

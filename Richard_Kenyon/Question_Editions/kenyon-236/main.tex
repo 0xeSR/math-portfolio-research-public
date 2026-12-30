@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The Entropic Discriminant in Edge-Drop Coordinates},
+pdfsubject={Kenyon research questions, no. 236}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{The Entropic Discriminant\\in Edge-Drop Coordinates}\\[0.4em]
+\large Kenyon research questions, no. 236}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The unit-energy enharmonic equations are the reciprocal linear-space equations for the kernel of the interior incidence matrix, with a restricted right-hand side. Positive energies give diagonal rescaling. A rooted-forest determinant detects singularity of the interior equations.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Explain the relationship between enharmonic functions and the entropic discriminant of Sanyal, Sturmfels and Vinzant~\cite{QuestionSource}.
+
+The boundary fixes a linear slice in drop coordinates, while Kirchhoff's law places the reciprocal drops in the orthogonal row space. The Jacobian on this open set gives a branch test without requiring equality to all components of a projective discriminant.
+
+\section{Notation and questions}
+We consider the questions of Abrams and Kenyon \cite[Section~7]{AK}, with the question numbering of the cited version. Let a finite connected graph have $m$ edges, $p$ interior vertices and at least two boundary vertices. Each edge is on a simple path between distinct boundary vertices. Suppose first that the prescribed boundary values $u$ are distinct. For positive real edge energies $E_e$ the equations are
+\[
+             \sum_{w\sim v}\frac{E_{vw}}{h_v-h_w}=0
+                  \qquad(v\text{ interior}),\qquad h|_{\partial}=u .
+\]
+All edge drops are required to be nonzero. We count parallel edges separately. Orient the edges arbitrarily and denote the interior rows of the signed incidence matrix by $B$. Column signs are chosen to give the drop from the positive to the negative endpoint. The edge-drop vector $\delta$ has the form $\delta_0+B^T h_{\rm int}$, where $\delta_0$ is the boundary contribution. The matrix $B$ has row rank $p$ by connectedness. Write $d=m-p$ and choose the rows of a $d$ by $m$ matrix $D$ as a basis of $\ker B$. Put $b=D\delta_0$.
+
+\section{The reciprocal variety and its discriminant}
+The equations in edge coordinates are precisely
+\begin{equation}\label{eq:dual}
+       D\delta=b,\qquad (E_e/\delta_e)_e\in\operatorname{row}D .
+\end{equation}
+Indeed, the first equality says that $\delta-\delta_0\in\operatorname{im}B^T$, and the second is the equation of zero total current at each interior vertex. At unit energies these are equation (2) of Sanyal, Sturmfels and Vinzant \cite{SSV}. The matrix for the entropic discriminant is $D$, and the admissible right sides are restricted to the image of the boundary data. Each column of $D$ is nonzero by the boundary-path assumption.
+
+Equivalently, let $Y$ be the projective closure of coordinatewise reciprocals of vectors in the row space of $D$ with no zero coordinate. Equation \eqref{eq:dual} uses the torus of $\operatorname{diag}(E)Y$, followed by linear projection by $D$. Here the coordinate torus means the set in projective space where no coordinate vanishes. For general energies this gives a diagonally rescaled version of the reciprocal problem. There is no need to identify the entire discriminant of the ambient projective problem with the discriminant of the open equations.
+
+The derivative of the interior current equations in $h_{\rm int}$ is
+\[
+        -B\operatorname{diag}(E_e/\delta_e^2)B^T.
+\]
+The determinant of its negative equals
+\begin{equation}\label{eq:branch}
+                  \sum_F \prod_{e\in F} E_e/\delta_e^2,
+\end{equation}
+where $F$ runs over spanning forests having exactly one boundary vertex per component. For the Cauchy--Binet expansion, cycles and paths joining distinct boundary vertices give dependent columns, and a forest of size $p$ avoiding both has the stated form. Its minor is a unit by deleting interior leaves successively. This proves \eqref{eq:branch}. Thus the open critical locus is the vanishing set of this explicit expression at solutions. Coordinate-boundary contributions in a projective elimination must be checked separately.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Enharmonic.reciprocal} and \texttt{Enharmonic.linearCut} check the scalar reciprocal and linear implications. The incidence-space identification, Cauchy--Binet expansion and interpretation of ramification are in the text.\par}
+
+The accompanying \texttt{Kenyon236.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AK} A.~Abrams and R.~Kenyon, \emph{Fixed-energy harmonic functions}, \href{https://arxiv.org/abs/1505.05785v3}{arXiv:1505.05785v3}. See also \href{https://arxiv.org/abs/1505.05785v1}{version 1}, Section~7.
+\bibitem{SSV} R.~Sanyal, B.~Sturmfels and C.~Vinzant, \emph{The entropic discriminant}, \href{https://arxiv.org/abs/1108.2925}{arXiv:1108.2925}.
+\bibitem{QuestionSource} Aaron Abrams, Richard Kenyon, \href{https://arxiv.org/pdf/1505.05785v1\#page=18}{Fixed-energy harmonic functions, Version 1, \S{}7, item 5}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

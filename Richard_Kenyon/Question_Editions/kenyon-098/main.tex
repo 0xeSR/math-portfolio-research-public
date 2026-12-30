@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Monotonicity above the independent-edge curve},
+pdfsubject={Kenyon research questions, no. 98}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Monotonicity above the independent-edge curve}\\[0.4em]
+\large Kenyon research questions, no. 98}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For fixed edge density $e$ and one simple-graph homomorphism density above $e^{|E(H)|}$, every entropy-maximizing graphon has a coordinatewise nondecreasing representative. We give a quantitative approximation when edge probabilities are bounded below.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Monotonicity of optimizers above the Erd\H{o}s--Rényi curve~\cite{QuestionSource}.
+
+The single-edge distribution is preserved by the sorting construction. The interpolation back to the required density converts a strict homomorphism gain into an entropy gain. The proof first excludes endpoint mass at positive entropy and then treats the zero-entropy case separately. The conclusion is up to graphon equivalence, as in \cite{KRRS}.
+
+\section{Conventions}
+A graphon $W$ is a symmetric measurable function of two independent uniform labels, taking values in $[0,1]$. We use atomless standard probability spaces, writing integrals without specifying the probability measure. For a finite simple graph $H$, its density $t_H(W)$ is the expectation of the product of $W$ over the edges, with independent labels at the vertices. Write
+\[
+ h(x)=-x\log x-(1-x)\log(1-x),\qquad S(W)=\int h(W)
+\]
+with continuous endpoint values. This is ordered-pair entropy. For a finite list of graph densities let $s(c)$ be the supremal entropy at density vector $c$.
+
+The questions of Kenyon, Radin, Ren and Sadun \cite{KRRS} concern the structure of optimizers. No uniqueness or multiplier hypothesis is needed for the monotonicity argument.
+\section{Monotonicity at the optimizer}
+For a finite simple graph $H$ let $m$ denote its number of edges. Fix edge density $e$ and homomorphism density $t>e^m$. Every entropy-maximizing graphon for these constraints is equivalent to a coordinatewise nondecreasing graphon. This concerns \href{https://arxiv.org/pdf/1405.0599\#page=27}{Kenyon--Radin--Ren--Sadun, Question 2}, with graphons understood up to equivalence. No differentiability of optimal entropy is assumed. Compare the related extremal objective in \href{https://arxiv.org/abs/2002.12117}{Threshold Graphs Maximize Homomorphism Densities}.
+
+Write $h(x)=-x\log x-(1-x)\log(1-x)$ and $S(W)=\int h(W)$. Necessarily $0<e<1$, and $H$ has adjacent edges. An optimizer cannot be replaced by a graphon of the same edge density, at least as much entropy and strictly higher $H$-density. Indeed interpolate that graphon with the constant $e$ until the target is attained. The density is continuous on this segment and strict concavity increases entropy.
+
+\section{Distribution-preserving sorting}
+
+Give each new vertex two independent old labels, an independent fair bit, a continuous uniform priority and an independent active flag with probability $1/2$. For an edge start with the old value indexed by the two bits. At each active endpoint sort the two entries along its bit, smaller at zero, larger at one. If both endpoints are active, sort in increasing priority order. This defines a symmetric measurable graphon on an atomless probability space. Unused coordinates are simply ignored.
+
+Condition on the samples, priorities and flags of all vertices in a copy of $H$. At a single vertex flip its bit and pair the summands. The two old products are $C=\prod f_i$ and $D=\prod g_i$, indexed by edges, and the new ones are $A=\prod\max(f_i,g_i)$ and $B=\prod\min(f_i,g_i)$. Nonincident factors agree. We have $AB=CD$, $A\ge C,D$, and
+\[
+A(A+B-C-D)=(A-C)(A-D).
+\]
+
+Thus the sum never falls, including when $A=0$. It rises strictly when every maximum is positive and two comparisons are strictly opposite. Sorting in global priority order is consistent with each edge's individual definition. Every single-edge histogram is preserved exactly, including its mean and entropy. Every homomorphism density weakly increases. Consequently every iterated lift of an optimizer is an optimizer with the same histogram.
+
+Write
+\[
+b(x,y)=\int (W(x,z)-W(y,z))_+\,dz,\qquad
+M=\int b(x,y)b(y,x)\,dx\,dy .
+\]
+
+The two-star density increases by at least $M/8$. Just use the event that only its center is active, which has probability $1/8$. Given the two center samples the gain averaged over the two leaves is $b(x,y)b(y,x)$ by expansion. The other events contribute nonnegative gain. Therefore $M$ can be made arbitrarily small among the lifts, since the two-star density is bounded by one.
+
+\section{Positive entropy excludes a positive mass of endpoint values}
+
+Suppose that the histogram has positive mass in $[\delta,1-\delta]$ for some $0<\delta<1/2$. Let $p$ be half that mass. Put $k=|V(H)|-1$, and let $F(x,y)$ indicate membership in this band with $\deg(x)\le\deg(y)$. By symmetry its integral is at least $p$. The probability that $F(x,y_i)=1$ for all $k$ independent leaves is at least $p^k$ by Jensen.
+
+If on this event $W(y_i,y_j)<\delta/2$, then $(W(x,y_j)-W(y_i,y_j))_+\ge\delta/2$. The probability of that failure for a specified pair is at most $2\int F(x,y)b(x,y)/\delta$. On the indicated degree order $b(x,y)\le b(y,x)$, so Cauchy--Schwarz bounds the integral by $\sqrt M$. Choose a lift with $2\binom{k}{2}\sqrt M/\delta<p^k$. With positive probability all leaves are mutually joined by weights at least $\delta/2$ and all central edges are in the band.
+
+On this lift mark vertices independently with probability $u$, giving each marked vertex an independent uniform sign. Only on edges from a marked vertex to an unmarked vertex and in the band, add its sign times $\delta/2$. The edge density is unchanged, entropy loss is at most $2u\log 2$, and all former zeros and ones remain. For a fixed set of marks the changed factors split into disjoint groups by their unique marked endpoint. Averaging each sign keeps all even terms, which are nonnegative. In particular when just a vertex of degree at least two is marked, the two-change term is strictly positive on the event just constructed. Its integral gives a gain at least $g u$ for all small $u$ and some $g>0$.
+
+Now mix this graphon with the constant $e$ in proportion $\lambda u$, where $0<\lambda<g/m$. The $H$-density falls by at most $m\lambda u$ by telescoping the product. If the original histogram places mass $z>0$ at zero, the entropy contribution there becomes $z h(e\lambda u)$. At one use $z h((1-e)\lambda u)$. Elsewhere any loss is at most $\lambda u\log 2$ by concavity. Since $h(cu)/u$ tends to infinity for fixed $c>0$, the total entropy increases for small $u$. The preceding interpolation argument gives a contradiction.
+
+Thus at positive entropy we have $0<W<1$ almost everywhere. A positive $M$ then gives strict gain in the one-vertex sort at a vertex of degree at least two. Indeed opposite inequalities occur with positive probability on two independent leaves and all other factors are positive almost surely. Therefore $M=0$.
+
+\section{Zero entropy and boundary cases}
+
+Suppose a vertex of $H$ has two nonadjacent neighbors. Even when there are zeros, $M>0$ still gives strict gain. Here are details of the support argument.
+
+Repeated lifts retain an unaltered old vertex type with positive probability (inactive throughout). They also produce, with positive probability, a high type made of $2^r$ independent original labels (both children recursively high, active and bit one at every step). Between high types the value is the maximum across all pairs of original labels. Against an unaltered vertex it is the maximum against its single original label. This follows by induction since maxima commute.
+
+In the last lift activate only the chosen center of $H$. Let its two old samples and the two specified leaves be unaltered, with the two comparisons strictly opposite. Each of the four original labels has positive degree almost surely on that event, by Fubini. Require every other vertex to be high. Use separate slots in its list of labels for each required incidence, using sufficiently many levels. To connect a high vertex to an unaltered one costs positive conditional probability since the latter has positive degree. For two high vertices allocate fresh independent slots at both ends, giving positive probability since $e>0$. These finitely many tests use disjoint random variables. No edge is required between the two specified leaves. Thus with positive probability every edge maximum is positive, giving a strict increase. This contradicts optimality.
+
+It remains to treat disjoint unions of cliques, since the absence of an induced path of length two makes adjacency with equality transitive. At least one clique has size $r\ge3$. Zero entropy implies a zero-one graphon. Suppose $M>0$. Write $c(x,y)=\int W(x,z)W(y,z)\,dz$ and $a=b(x,y)$, $d=b(y,x)$. Then $c+a$ and $c+d$ are the two degrees. Hence
+\[\mathfit{\int c^2+M\le\int(c+a)(c+d)=e^2,\qquad
+t(K_3,W)^2=\left(\int Wc\right)^2\le e\int c^2<e^3.}\]
+
+For four vertices, require the two disjoint edges $xz,yw$. Their probability is $e^2$, but with probability $M$ the two edges $yz,xw$ are both missing while $xz,yw$ are present. Thus $t(K_4,W)\le e^2-M$. Cover an odd clique by a triangle and disjoint edges and an even clique of size at least four by a four-clique and disjoint edges. Independence gives $t(K_r,W)<e^{r/2}$ for every $r\ge3$. Isolated vertices contribute one and isolated edges contribute $e$. The clique on a set of measure $\sqrt e$ therefore gives strictly greater $H$-density and the same zero entropy. Interpolation contradicts optimality.
+
+Finally $M=0$ gives comparable rows for almost every pair. In the order by degree, breaking ties by the ordinary coordinate, the downward excess integral vanishes. Equal-degree comparable rows agree almost everywhere. This gives a monotone representative by \href{https://arxiv.org/pdf/1101.4296}{Bollobás, Janson and Riordan, Theorem 4.11}.
+\section{A stability estimate above the independent-edge density}
+For two graphons the coupled $L^1$ distance is the infimum of the $L^1$ difference on a common label space over couplings of their labels. A monotone graphon has a version nondecreasing separately in the two coordinates of $[0,1]^2$.
+
+\begin{theorem}\label{thm:quant}
+Let $H$ have $v$ vertices, $m$ edges and $k>0$ vertices of degree at least two. Let $W\ge a>0$ have edge density $e$ and $H$-density $t>e^m$. Define
+\[
+ p=\frac{k}{v}(1-1/v)^{v-1},\qquad
+ \delta=s(e,t)-S(W),\qquad g=h(e)-S(W).
+\]
+There is a monotone graphon at coupled distance $D$ satisfying
+\[
+ D^4\le\frac{64m\delta}{p a^{m-2}g}
+       \le\frac{32m^3\delta}{p a^{m-2}(t-e^m)^2}.
+\]
+The comparison graphon is not required to have the specified $H$-density.
+\end{theorem}
+
+For $x,y$ put
+\[
+ b(x,y)=\int (W(x,z)-W(y,z))_+\,dz,\qquad
+ M=\int b(x,y)b(y,x)\,dx\,dy.
+\]
+We first bound the entropy deficit from below by a multiple of $M$.
+
+\begin{lemma}
+Under the hypotheses of Theorem~\ref{thm:quant}, $\delta\ge p a^{m-2} M g/m$.
+\end{lemma}
+\begin{proof}
+Use two independent old labels at each new vertex, an independent fair bit, an independent continuous priority and a flag activated with probability $1/v$. On an edge these two pairs of old labels define a two-by-two array of values of $W$. At each active endpoint sort along that endpoint's bit, putting smaller values first. For two active endpoints sort in increasing priority order. Evaluate the final array at the two bits. These rules define a symmetric graphon. Conditional on the old labels, flags and priorities, sorting permutes the entries in the array. Hence the new graphon has exactly the old single-edge distribution and entropy.
+
+In a sample of $H$ perform the sorts in global priority order. At a vertex fix the other bits and pair the products at its two possible bit values. If the old incident products are $C,D$ and the products of the respective maxima and minima are $A,B$, then
+\[
+ AB=CD,\qquad A(A+B-C-D)=(A-C)(A-D)\ge0 .
+\]
+Every sort weakly increases the density after averaging. With probability $p$, exactly one vertex is active and it has degree at least two. Fix two neighbors of that vertex. When the two comparisons there are opposite, write their pairs as $(r,s)$ and $(u,w)$ with $r>s$ and $w>u$. Let $F$ be the product of the other incident maxima, so $A=rwF$. Then $A-C\ge r(w-u)F$ and $A-D\ge w(r-s)F$. Thus the increase of the paired sum is at least $(r-s)(w-u)F$. Including nonincident factors gives a lower bound $a^{m-2}(r-s)(w-u)$. If the comparisons are reversed the same argument applies. The two possibilities contribute equally after integration, canceling the factor $1/2$ from averaging the active bit. The neighbor labels are independent given the two center labels. Hence the total gain in $H$-density is at least $p a^{m-2}M$.
+
+Mix the sorted graphon towards the constant $e$ until the required density $t$ is reached. This is possible by continuity. The fraction $\lambda$ used is at least $p a^{m-2}M/m$ by telescoping the product over $m$ edges. Concavity gives entropy gain at least $\lambda g$, proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:sort}
+For every graphon, there is a monotone graphon at coupled distance $D$ with $D^4\le64M$.
+\end{lemma}
+\begin{proof}
+Use a uniform rank $R(x)\in[0,1]$ in increasing degree order, randomizing ties by adjoining an independent uniform label on each atom of the degree distribution. This is the probability integral transform with uniformization of jumps. Pull the graphon back by ignoring the extra label. All pairs with $R(x)<R(y)$ satisfy $b(x,y)\le b(y,x)$ up to a null set. Therefore
+\[
+ I=\int_{R(x)<R(y)} b(x,y)\,dx\,dy,\qquad
+ I^2\le \tfrac12\int_{R(x)<R(y)} b(x,y)^2\,dx\,dy\le M/4 .
+\]
+
+For a section $f$ taking values in $[0,1]$, write $f^\uparrow$ for its quantile evaluated at the rank. For a threshold $s$, the set $\{f>s\}$ and the top interval of ranks of the same measure have symmetric difference of measure $2d_s$. Every point missed in the top interval lies above every excess point outside it. Hence the ordered pairs contributing to the inversion integral of the indicator have measure at least $d_s^2$. Layer integration and Cauchy--Schwarz give
+\[
+ \|f-f^\uparrow\|_1
+ \le 2\left(\int_{R(x)<R(y)}(f(x)-f(y))_+\,dx\,dy\right)^{1/2}.
+\]
+The quantile operation is order preserving and contracts $L^1$. For the contraction, at each threshold the distance between top intervals equals the absolute difference of their measures, at most the distance of the original indicators. Integration proves the claim.
+
+Apply this operation to all sections in the first coordinate, then in the second. These operations are measurable, for instance using quantiles defined by rational levels. Each applied separately to $W$ costs at most $2\sqrt I$ by the section inequality and Jensen. By contraction the cost from $W$ to the composition is at most $4\sqrt I$. The composition is a function of the two ranks only and is nondecreasing in each, since sorting the second coordinate preserves first-coordinate order. Symmetrizing by averaging with the transpose preserves monotonicity and cannot raise the distance to the original symmetric $W$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quant}]
+Combine the two lemmas. Finally $h''\le-4$ gives $g\ge2\int(W-e)^2$ by the tangent inequality, whereas $t-e^m\le m\|W-e\|_1$ by telescoping. This proves the second bound and the strict positivity of $g$.
+\end{proof}
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Polar98.sorting}, \texttt{Polar98.lift} and \texttt{Polar98.strict\_at} verify the finite rearrangement. \texttt{Polar98.entropy\_repair} and \texttt{SortGap.orderedApprox} check the perturbation and quantitative implications. The graphon realization is proved here.\par}
+
+The accompanying \texttt{Kenyon098.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KRRS} R.~Kenyon, C.~Radin, K.~Ren and L.~Sadun, \emph{Multipodal structure and phase transitions in large constrained graphs}, \href{https://arxiv.org/abs/1405.0599}{arXiv:1405.0599}.
+\bibitem{QuestionSource} Richard Kenyon, Charles Radin, Kui Ren, Lorenzo Sadun, \href{https://arxiv.org/pdf/1405.0599v3\#page=27}{Multipodal Structure and Phase Transitions in Large Constrained Graphs, Question 2}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

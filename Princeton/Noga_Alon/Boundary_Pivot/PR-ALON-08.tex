@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Classification of the generalized boundary pivot property for lattice colorings}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For proper $q$-colorings of $\mathbb Z^d$, the generalized boundary pivot property holds precisely when $q\leq 3$ or $q\geq d+2$, for $q\geq2$ and $d\geq1$. The positive cases are known. A finite corner wire with pinned colors and capped endpoints establishes failure throughout the remaining range $4\leq q\leq d+1$, answering Question 5.3 of Alon, Brice\~no, Chandgotia, Magazinov and Spinka. The new negative result on the infinite lattice is formally verified in Lean.
+\end{abstract}
+\section{Statement}
+A boundary $N$-pivot changes a proper coloring only on a translate of $[N]^d$. Given a coloring $a$ and a box $[n]^d$, its boundary class consists of all proper colorings agreeing with $a$ off the box. The generalized boundary pivot property asks for one fixed positive integer $N$ such that any two members of every boundary class can be connected by finitely many boundary $N$-pivots staying within that class \cite[Question 5.3]{alon}.
+\begin{theorem}
+For $d\geq1$ and $q\geq2$, the generalized boundary pivot property holds if and only if $q\leq3$ or $q\geq d+2$.
+\end{theorem}
+\begin{proof}
+A proper $2$-coloring of a connected lattice is determined by one vertex; hence agreement off a finite box implies equality. The positive cases $q=3$ and $q\geq d+2$ are established in \cite[Section 5.2]{alon} for $d\geq2$. For $d=1$ and $q\geq3$, transform a finite interval from left to right. At each site other than the last, set that site to its target color and simultaneously recolor the next site to a color different from the target color just set and the color at the following site. Such a choice exists because $q\geq3$. The left neighbor is already equal to its target color (or is fixed outside the interval), so every intermediate coloring is proper. At the last site the target color is different from both the already settled left neighbor and the fixed exterior right neighbor. Thus two-site moves suffice in dimension one.
+
+It remains to show failure for $4\leq q\leq d+1$. Let $N\geq1$ be arbitrary and set $n=N+1$. Write vertices as $(x,z)\in\mathbb Z\times\mathbb Z^{d-1}$, and take the box
+\[
+ B=[1,n]\times[0,n-1]^{d-1}, \qquad W=\{(x,0):1\leq x\leq n\}.
+\]
+Use colors $0,\ldots,q-1$. Choose $c_1,\ldots,c_{d-1}\in\{2,\ldots,q-1\}$ so that every such color occurs; this is possible because $d-1\geq q-2$. Define
+\[
+ h(z)=\sum_{i=1}^{d-1}c_i|z_i|\pmod q.
+\]
+Along a normal edge $h$ changes by $\pm c_i\not\equiv0\pmod q$. Also $h(0)=0$ and $h(\pm e_i)=c_i$.
+
+Let $\tau$ swap $0$ and $1$ and cyclically permute the remaining $q-2$ colors. It has no fixed point. Let $\rho$ be translation by $2$ modulo $q$. Inside the box's axial interval let $\pi_x=\mathrm{id}$ for odd $x$ and $\pi_x=\tau$ for even $x$. For $x\leq0$ let $\pi_x=\rho$ for even $x$ and $\pi_x=\mathrm{id}$ for odd $x$. For $x\geq n+1$ let $\pi_x=\rho\circ\pi_n$ when $x-n$ is odd, and $\pi_x=\pi_n$ otherwise. Each $\pi_x$ is a permutation and consecutive permutations differ pointwise, including at the seams. Consequently
+\[
+ a(x,z)=\pi_x(h(z))
+\]
+is proper on every lattice edge.
+
+On $W$, the coloring alternates between $0$ and $1$. All normal neighbors of $W$ have colors in $\{2,\ldots,q-1\}$, and the two axial neighbors $(0,0),(n+1,0)$ have colors in $\{2,3\}$. Therefore the coloring $b$ obtained by swapping $0,1$ on $W$ alone is proper and agrees with $a$ outside $B$.
+
+Consider any proper coloring $u$ agreeing with $a$ off $B$. For every site $(x,0)$ of $W$, the exterior neighbors $(x,-e_i)$ are fixed, and their colors cover all of $\{2,\ldots,q-1\}$. Therefore $u$ uses only $0,1$ on $W$. Adjacent wire sites must differ, so the entire wire has one of two alternating phases. Changing phase changes every one of its $n=N+1$ consecutive sites. No translate of $[N]^d$ contains both endpoints of $W$. Hence any permitted $N$-pivot within the boundary class preserves the wire phase. A finite sequence of such pivots cannot take $a$ to $b$. Translation of $B$ gives the required box $[n]^d$. Since $N$ was arbitrary, the property fails. 
+\end{proof}
+
+\section{Prior work and verification}
+The blocked-wire idea is inspired by the proof of failure of topological strong spatial mixing in \cite[Theorem 4.4]{alon}. The corner placement and end caps give a finite prescribed-boundary obstruction, not just an infinite frozen region. The result concerns Question 5.3; it does not answer Question 5.4 on Kempe moves, since flipping the whole wire is itself a Kempe move.
+
+The accompanying three Lean modules formalize the actual lattice $\mathbb Z\times\mathbb Z^{d-1}$, proper colorings, box moves, the explicit construction, and the endpoint \texttt{BoundaryPivot.no\_box\_moves} for every $q\geq4$, $d-1\geq q-2$ and move bound $N$. Both supplied Lean 4.19.0 source-only trust-zero logs and a fresh Lean 4.29.0-rc4 replay record six endpoints with only the standard axioms. All three byte-identical modules also pass a fresh independent kernel replay. The positive cases are cited theorems and are not separately formalized in this package. The retained source hashes and replay instructions identify the exact checked files.
+
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, R. Brice\~no, N. Chandgotia, A. Magazinov and Y. Spinka, \emph{Mixing properties of colorings of the $\mathbb Z^d$ lattice}, Combinatorics, Probability and Computing (2021). \href{https://arxiv.org/abs/1903.11685}{arXiv:1903.11685}, Question 5.3.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

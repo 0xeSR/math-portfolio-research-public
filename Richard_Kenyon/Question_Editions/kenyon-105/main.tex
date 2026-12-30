@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Coefficient Positivity for Noninterlaced Matrix Minors},
+pdfsubject={Kenyon research questions, no. 105}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Coefficient Positivity for\\Noninterlaced Matrix Minors}\\[0.4em]
+\large Kenyon research questions, no. 105}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Every nonzero coefficient of the Laurent expansion of a noninterlaced minor in the full small central set of a general matrix is a positive integer. We also characterize the directions of strict convexity in logarithmic coordinates.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Coefficient positivity in the small central minors~\cite{QuestionSource}.
+
+The two ingredients are the cyclic weak separation of the full central family and the determinant sign in the alternating Grassmannian chart. Completing the family to a cluster gives coefficient positivity. Reconstruction from the original central variables makes specialization of all auxiliary coordinates harmless.
+
+\href{https://arxiv.org/pdf/1411.7425}{Kenyon and Wilson, Section 4} prove a Laurent expansion for disjoint minors and a subtraction-free rational expression for noninterlaced ones. The missing sign conclusion concerns the actual coefficients after division and collection.
+
+\section{All coefficients are positive on the support}
+
+Write $R_i,C_i$ in alternating order around a circle of $2n$ slots, numbered $2i,2i+1$ respectively. Put $R=\{R_i\}$. Encode a disjoint minor with row set $A$ and column set $B$ by
+\[
+P(A,B)=(R\setminus R_A)\cup C_B.
+\]
+\subsection{1. The small central coordinates are weakly separated}
+
+Let $c=n+(n\bmod 2)$. For the paper's central parameters $x,y$ take the cyclic interval $I=[x-y-1,x+y-1)$ of $2y$ slots. The encoded set keeps row slots outside $I$ and takes column slots inside $I+c$. Indeed its first deleted row is $\lfloor(x-y)/2\rfloor$, and its first inserted column is $\lfloor(x-y+n-((n-1)\bmod2))/2\rfloor$. The empty interval gives $R$. This argument includes all \textbf{nonsymmetric} small central minors, with the paper's parity convention on the last level.
+
+Take two intervals and rotate the origin, exchanging them if needed, to write $I=[0,a)$ and $J=[d,d+b)$ with $0\le d\le n$. Both $a,b$ are at most $\min(c,2n-c)$. Put $U=I\setminus J$ and $V=J\setminus I$. The first encoded set minus the second consists of row slots in $V$ and column slots in $U+c$. These are all in the single interval
+\[
+[\min(\max(a,d),c),\ \max(d+b,c+a)).
+\]
+The opposite difference lies outside. Indeed $U$ lies below both $a$ and the cut whenever $d\ge a$, and when $d<a$ the lower end of the cut is $a$. An unwrapped point of $V+c$ lies above the cut, while a wrapped one is less than both $d$ and $c$. Thus the differences cannot alternate. Intervals105 checks the separating interval including the wrap and nesting cases. Central105 verifies the indexing.
+
+\subsection{2. Noninterlaced minors have the correct sign}
+
+Use the chart of $\operatorname{Gr}(n,2n)$ with base minor $\Delta_R=1$ and with the columns of $R$ equal to the identity matrix. Define $M_{ij}$ by the sorted single-replacement minor $\Delta_{P(\{i\},\{j\})}$. Each is a signed entry in the other $n$ columns. These signs can be assigned independently, so this chart realizes an arbitrary matrix.
+
+For noninterlaced $A,B$ put the cyclic cut before $A$ so all the replaced slots precede all the inserted slots. This is legitimate because moving a column past the cut with multiplier $(-1)^{n-1}$ preserves every sorted maximal minor. List the rows in increasing order and the columns in decreasing order after the cut. Then
+\[
+\Delta_{P(A,B)}=\det M_A^B.
+\]
+To see this, before sorting, keep each replacement column in its paired row slot. The untouched identity columns reduce the determinant to the replaced block. The sorting sign of a single move from $u$ to $v>u$ is the product of two signs, one from each endpoint, given by the parity of the number of original slots strictly beyond that endpoint. Thus single-move signs factor into row and column signs. The product for the reverse pairing equals the simultaneous sorting sign. Each pair of moved slots is nested, so its relative order flips exactly once in the single moves and once in the simultaneous move. Untouched slots pose no further issue. Parity105 and Plucker105 check this for arbitrary sizes.
+
+\subsection{3. Complete the cluster and discard extra coordinates}
+
+Extend the finite weakly separated family, including $R$, to a maximal one. By \href{https://arxiv.org/pdf/1109.4434}{Oh--Postnikov--Speyer, Theorem 1.6}, these coordinates are an extended cluster for the Grassmannian. Any other Plücker coordinate also belongs to an extended cluster by the same argument starting from its singleton. Apply \href{https://arxiv.org/pdf/1306.2415}{Lee--Schiffler, Theorem 1.1} for skew-symmetric cluster algebras. This gives a Laurent polynomial with nonnegative integral coefficients in the completed cluster. Frozen variables are included.
+
+Set the base and all extra cluster variables to one. This substitution is legitimate on the seed torus. By the contiguous-minor corollary of \href{https://arxiv.org/pdf/1411.7425}{Kenyon--Wilson, Section 4}, each off-diagonal entry is determined by the small central minors alone. Our target uses only such entries. It is therefore unchanged under the specialization, which deletes factors in each Laurent monomial without subtracting any terms. Since seed coordinates are independent, this proves coefficient positivity in the original small central variables. The identity holds formally wherever the Laurent expression is defined. For a symmetric matrix, identify opposite variables in odd size. In even size a missing off-center partner is the sum of two products divided by the other partner, by the condensation identity of Section 4.2. One must check denominator powers before making any claim about that reduced symmetric set. The proof here concerns the full set for a general matrix asked about at the start of Section 4.2.
+
+Laurent105 checks the transfer from a full Plücker expansion and reconstruction. The two general cluster theorems and the published reconstruction result are external inputs. This is a Lean verification of the new reduction. It does not re-formalize those published theories.
+
+\section{Logarithmic curvature}
+
+For any nonzero minor covered by the coefficient theorem, write $p(x)=\sum_\alpha c_\alpha x^\alpha$ on its finite Laurent support, so $c_\alpha>0$. Along $x_i(t)=x_i(0)e^{t u_i}$ put $w_\alpha=c_\alpha x(t)^\alpha$ and $s_\alpha=\alpha\cdot u$. Then
+\[\mathfit{\frac{d^2}{dt^2}\log p(x(t))=
+ \frac{\sum_{\alpha,\beta} w_\alpha w_\beta (s_\alpha-s_\beta)^2}
+ {2(\sum_\alpha w_\alpha)^2}.}\]
+
+Thus the logarithm is strictly convex along this line unless all supported exponents have the same scalar product with $u$. In the exceptional case the logarithm is affine on the entire line.
+
+\textbf{Proof.} Differentiate the finite sum twice. The numerator before symmetrization is the product of the zeroth and second weighted moments minus the square of the first. Expand both products and interchange the indices in half the sum. Every pair has strictly positive weight. This proves the stated equality criterion. In particular the Hessian kernel in logarithmic coordinates is independent of the chosen positive point and equals the orthogonal complement of the span of all exponent differences. Lean checks the variance identity, its sign and the exact degeneracy criterion.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Central105.weak} verifies the separating interval argument. \texttt{Central105.minor} and \texttt{Central105.transfer} check the chart and coefficient transfer, and \texttt{LaurentFaces.hessian} checks the variance calculation. The Grassmannian cluster and positivity theorems and central reconstruction are external inputs.\par}
+
+The accompanying \texttt{Kenyon105.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/1411.7425v3\#page=23}{The space of circular planar electrical networks, \S{}4.2, coefficient sign question}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

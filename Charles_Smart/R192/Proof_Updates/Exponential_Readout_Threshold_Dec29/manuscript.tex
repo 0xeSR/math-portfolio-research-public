@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A threshold for energy-wise Anderson spectral readout\\
+and an evanescent propagation obstruction}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify a sufficient replacement for the common-energy bad-site cover
+in the conditional spectral readout of the proposed R192 dimension transfer.
+An energy-wise exponential tail at rate strictly larger than the logarithm
+of the geometric propagation threshold yields a uniform resolvent-diagonal
+$L^p$ bound and hence absolute continuity. A genuine random spectral atom
+shows the threshold is sharp for the abstract readout implication:
+even the critical energy-wise exponential rate does not prevent an atom.
+We also give an exact evanescent mode of the free lattice showing that
+a deterministic forward-path propagation argument based only on the local
+equation and cover cannot have a polynomial loss. These statements do not
+verify the missing higher-dimensional stochastic induction or solve
+Ding--Smart Problem 1.3.
+\end{abstract}
+
+\section{Source and remaining dependency}
+Ding--Smart \cite{DS}, Problem 1.3, ask whether for each $D\ge3$ and
+each sufficiently small positive interior energy margin, the nearest-neighbor
+Anderson operator with independent fair $0,1$ site potentials has almost
+surely no eigenvalues in the corresponding interior free-band interval
+when the fixed disorder is sufficiently weak. The recent report of
+Hokanson \cite{H} concerns the stronger absolutely continuous conclusion
+in $D=3$. Its source-level statement and checksum audit were already
+documented in the R192 supplement; neither that full upstream formal
+development nor the all-dimensional legal-state induction has been
+independently kernel-replayed. A $D=3$ statement is not an implication
+to general $D$.
+
+The R192 conditional readout requires finite tori with a damped active
+set $A(E)$, a bounded damped inverse on that set, and a cover by sites
+whose every forward path of length $n$ encounters $A(E)$. Write
+$q_i(E)=\Im\langle\delta_i,(H-E-it)^{-1}\delta_i\rangle$.
+The deterministic compressed-resolvent argument already checked in
+the previous supplement gives, for fixed constants $K>1$ and $C\ge1$,
+\[
+ \sum_{i:q_i(E)>K^n}q_i(E)\le C\sum_{i\in B_n(E)}q_i(E),
+\tag{1}
+\]
+where $B_n(E)$ is the set of noncovered sites and may include all sites
+on a discarded sample. R192 as written uses energy-independent covering
+events to integrate the right-hand side against each site's spectral mass.
+Here we analyze a distinct sufficient condition involving only energy-wise
+probabilities.
+
+\section{A sufficient energy-wise exponential criterion}
+\begin{theorem}\label{criterion}
+Suppose (1) holds at almost every energy of a fixed nonempty bounded
+interval $I$, almost surely, on every finite torus in a sequence
+$t\downarrow0$. Suppose further that for constants $C_0,c>0$ independent
+of $t,n,i,E$,
+\[
+ \mathbb P(i\in B_n(E))\le C_0 e^{-cn}
+ \qquad(c>\log K)
+\tag{2}
+\]
+whenever $K^n<1/t$. Then for every $1<p<c/\log K$ the expected
+spatially averaged integral of $q_i(E)^p$ over $I$ is uniformly bounded.
+For translation-invariant finite laws this is the corresponding uniform
+expected integral at any fixed site. If the usual finite-to-infinite
+diagonal resolvent approximation at $t$ holds, the local infinite-volume
+spectral measure is almost surely absolutely continuous on $I$ with
+an $L^p$ density. No energy-independent choice of bad event is required
+for this criterion.
+\end{theorem}
+
+\begin{proof}
+Use the product probability space of the underlying sample, a uniformly
+chosen site of the finite torus, and energy uniformly distributed on $I$.
+Let $Q$ be the corresponding $q_i(E)$ and let $\mathcal B_n$ denote the
+bad-site event in this probability space.
+The scalar spectral theorem gives $0\le Q\le1/t$ and
+$\mathbb E Q\le\pi/|I|$, since each site measure has total mass one.
+Averaging (1) gives
+\[
+ F_n:=\mathbb E[Q1_{Q>K^n}]\le
+ C\mathbb E[Q1_{\mathcal B_n}].
+\]
+For $K^n\ge1/t$ the left side is zero, so it does not require a
+bad-event bound. Otherwise H\"older and (2), writing $M_p=\mathbb E Q^p$,
+give
+\[
+ F_n\le C C_0^{1-1/p} M_p^{1/p}\,e^{-cn(1-1/p)}.
+\tag{3}
+\]
+The moment $M_p$ is finite for each torus. Its exact tail identity is
+\[
+ M_p=(p-1)\int_0^\infty u^{p-2}
+       \mathbb E[Q1_{Q>u}]\,du .
+\]
+Indeed for each value of $Q$, integration over $0<u<Q$ gives $Q^p$.
+The portion $u<K$ is bounded by $K^{p-1}\mathbb E Q$.
+For $u\in[K^n,K^{n+1}]$, $n\ge1$, use (3). The remaining integral is at most
+a constant times
+\[
+ M_p^{1/p}\sum_{n\ge1}
+ \exp\{n[(p-1)\log K-c(1-1/p)]\}.
+\]
+The exponent is negative exactly when $p\log K<c$. Thus
+$M_p\le A+B M_p^{1/p}$ with finite constants independent of $t$.
+This gives an absolute uniform bound: if $M_p>2A$, then
+$M_p^{1-1/p}\le2B$. Translation invariance identifies the spatial mean
+with the expected fixed-site moment.
+
+The conditional infinite-volume passage uses the same resolvent locality
+as the R192 readout: for bounded nearest-neighbor hopping, the diagonal
+finite/infinite comparison error at imaginary height $t$ is bounded by
+a polynomial factor in $1/t$ times $\exp(-c't L)$ and therefore tends
+to zero for the torus scale $L\ge t^{-20}$. The infinite-volume
+diagonal kernels then have uniformly bounded expected $L^p(I)$ moments.
+Fatou implies that almost surely their $L^p(I)$ norm has finite liminf.
+Choose a sample-dependent subsequence bounded in $L^p(I)$, then a weakly
+convergent further subsequence by reflexivity. The Poisson kernel
+approximation to the identity identifies this weak limit, on compactly
+supported continuous tests in $I$, with $\pi$ times the sample's scalar
+spectral measure there. Thus that measure has an $L^p$ density.
+A countable intersection over lattice sites gives the operator conclusion.
+\end{proof}
+
+\section{Sharpness at the critical rate}
+\begin{theorem}
+For any $K>1$, the abstract implication from (1)--(2) fails at
+$c=\log K$, even when the diagonals are genuine Poisson transforms
+of spectral probability measures.
+\end{theorem}
+\begin{proof}
+Let $U$ be uniform on $(0,1)$ and let the random scalar operator have
+the single eigenvalue $U$, with scalar spectral probability measure
+$\delta_U$. For $I=(0,1)$ its diagonal Poisson transform is
+\[
+ q_t(E)=\frac{t}{(E-U)^2+t^2}.
+\]
+Set the bad event at energy $E$ to $\mathcal B_n(E)=\{q_t(E)>K^n\}$.
+The one-site version of (1) holds with equality and $C=1$.
+If $\lambda=K^n$ and $q_t(E)>\lambda$, then $t<1/\lambda$ and
+$(E-U)^2<t/\lambda-t^2<1/\lambda^2$. Thus
+\[
+ \mathbb P(\mathcal B_n(E))\le2K^{-n}
+\]
+uniformly in $E,t,n$. This is precisely the critical exponential
+rate $c=\log K$, and in particular is stronger than an inverse power
+of $n$. Nevertheless each sample's spectral measure is purely atomic.
+For every fixed $n$, almost surely
+$\int_0^1 q_t(E)\,dE\to\pi$, while
+$\int_0^1 q_t(E)1_{q_t(E)\le K^n}\,dE\to0$ by bounded convergence.
+The integrated tail therefore tends to $\pi$, also in expectation
+by the bound $\int q_t\le\pi$. Absolute continuity and uniform
+integrability both fail.
+\end{proof}
+This is a rigorous obstruction to an abstract readout implication,
+not a Bernoulli lattice counterexample. It shows that even uniformly
+small per-energy failure probabilities, without sufficient tail strength
+or a common-energy argument, cannot alone exclude sample-dependent atoms.
+
+\section{The free forward-path recurrence can grow exponentially}
+\begin{theorem}
+For $D\ge3$ at energy zero, no subexponential deterministic
+propagation factor in path length follows solely from the local
+nearest-neighbor equation and the forward path cover used in R192.
+\end{theorem}
+\begin{proof}
+Let $a=D-1>1$, $r=a-\sqrt{a^2-1}\in(0,1)$, so that
+$r+r^{-1}=2a$. On the infinite lattice, or on a finite transverse
+torus times an unrestricted first coordinate, define
+$\psi(x)=(-r)^{x_1}$. It is constant in transverse coordinates.
+At every site the neighbor sum is
+$[-r-r^{-1}+2(D-1)]\psi(x)=0$, so
+$(-\operatorname{Adj})\psi=0$ pointwise.
+Take the covered set to be the two complete transverse planes
+$x_1=n,n+1$. Every forward path of length $n$ starting at the origin
+with steps $e_1,2e_1,e_1\pm e_j$ reaches one of those planes,
+because the first coordinate increases by one or two at each step.
+Yet $|\psi(0)|=1$ whereas the supremum on the two planes is $r^n$.
+Any deterministic inequality bounding that origin value by the
+covered-plane supremum from these local premises alone must therefore
+have factor at least $r^{-n}$. The same ratio holds between normalized
+transverse $\ell^2$ norms on the slices.
+\end{proof}
+The function is not asserted to be a global square-summable eigenvector;
+it is an exact local homogeneous solution. The obstruction concerns
+weakening the deterministic recurrence using only the local premises,
+not full resolvent estimates using extra global structure.
+
+\section{Scope}
+The proposed dimension-transfer path-cover estimate has inverse-power
+tails in path length, with a common energy-independent cover essential
+to its stated readout. Such polynomial energy-wise tails by themselves
+do not meet Theorem~\ref{criterion}; the scalar counterexample explains
+why one cannot simply exchange the order of energy and probability.
+The higher-dimensional legal-state induction remains to be independently
+established. The attached Lean file verifies the Lorentzian width,
+evanescent parameter identity and a quadratic moment-bootstrap special
+case; the measure-theoretic and operator arguments are written proofs,
+not end-to-end formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{DS} J. Ding and C. K. Smart, \emph{Localization near the edge for
+the Anderson Bernoulli model on the two dimensional lattice},
+arXiv:1809.09041, Problem 1.3.
+\bibitem{H} S. Hokanson, \emph{Purely absolutely continuous spectrum for
+weak Bernoulli disorder in three dimensions}, Hexagon 2612.05938v1.
+\end{thebibliography}
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

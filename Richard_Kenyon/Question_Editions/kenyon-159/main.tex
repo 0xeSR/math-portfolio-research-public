@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Rational Realization of Marked Maps and the Cost of Exact Coefficients},
+pdfsubject={Kenyon research questions, no. 159}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Rational Realization of Marked Maps\\and the Cost of Exact Coefficients}\\[0.4em]
+\large Kenyon research questions, no. 159}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A linear-size family of realizable quadratic portraits forces exponential degree for any coefficient field. Thus polynomial time is impossible for dense exact output in this model. We give a construction search for general realizable maps and a polynomial precision algorithm for the quadratic family.
+
+\end{abstract}
+
+\section*{Question and result}
+
+How can an efficient procedure explicitly construct a rational realization of a given critically finite branched map?~\cite{QuestionSource}
+
+The fixed critical point lets us normalize over the alleged field of definition. The other critical orbit forces an Eisenstein polynomial of degree $2^{j+1}-1$. The construction distinguishes listing algebraic samples from recognizing a marking. The lower bound is for dense exact coefficients, with no implication for general succinct or approximate output.
+
+\section{What is meant by efficient construction}
+Cannon, Floyd, Kenyon and Parry \cite[Question 5.1]{CFKP} ask for efficient explicit realization of a critically finite branched covering. We consider orientation-preserving maps of the two-sphere specified by finite marked cellular data, up to Thurston equivalence. Three issues have different costs: producing an algebraic list for a branch portrait, recognizing the prescribed marking, and writing the answer. Rational realizability and construction algorithms already exist \cite{BBY,BD}. Our main observation concerns the size of the answer even on promised realizable inputs.
+
+Dense exact output means giving the coefficients in a number field presented by the coefficient list of a defining polynomial and an embedding, or giving the individual algebraic coefficients by dense defining polynomials and isolating data. Bit precision $p$ means an absolute error at most $2^{-p}$.
+
+\begin{theorem}\label{t:size}
+For every $j\ge1$ there is a realizable degree-two input of $O(j)$ cells with the following property. Every rational realization over a number field $E$ satisfies
+\[
+                           [E:\mathbb Q]\ge2^{j+1}-1.
+\]
+Consequently no algorithm can always return dense exact output in time polynomial in the size of the marked input. For these same inputs a normalized representative to $p$ bits is computable in time polynomial in $j+p$.
+\end{theorem}
+
+\section{The required critical orbit}
+Put $f_c(z)=z^2+c$ and $F_m=f_c^{\circ m}(0)$. Define
+\[
+    S_0(X)=1,\qquad S_{m+1}(X)=1+XS_m(X)^2,\qquad R_j=S_{j+1}+S_j.
+\]
+Then $F_{m+1}=cS_m(c)$. Exact first entry into a fixed point at time $j+2$ forces $F_{j+2}=-F_{j+1}$ since two distinct points with the same image under a centered quadratic are negatives. This gives $R_j(c)=0$.
+
+The following Eisenstein observation is the fixed-target case of the familiar preperiodic polynomial calculation, compare \cite{BEK}. The polynomial $R_j$ is monic of degree $2^{j+1}-1$ with constant term 2. Modulo 2, $R_0=X$ and $R_{j+1}=XR_j^2$. Thus all lower coefficients are even and $4$ does not divide the constant term. The polynomial is irreducible over $\mathbb Q$.
+
+For an explicit real example set $c=-t$ and $1\le t\le2$. Define
+\[
+       y_0(t)=(\sqrt{1+4t}-1)/2,\qquad
+       y_{i+1}(t)=\sqrt{t+y_i(t)} .
+\]
+The negative fixed point is $-y_0$. The $y_i$ are strictly increasing in $i$ and less than the positive fixed point $1+y_0$ by the increasing positive inverse branch. Solve
+\[
+                      B_j(t)=t^2-t-y_{j-1}(t)=0 .
+\]
+It is negative at one and positive at two. The functions $y_i$ satisfy the common one-sided bound $y_i(t)-y_i(s)\le3(t-s)/4$ for $1\le s\le t\le2$. For $i=0$ subtract the equations $y_0^2+y_0=t$ and use $y_0\ge1/2$. Thereafter each new square root is at least $7/6$, so the difference bound propagates with multiplier at most $(1+3/4)/(2\cdot7/6)=3/4$. Hence
+\[
+                      B_j(t)-B_j(s)\ge(t-s)/4 .
+\]
+There is exactly one root in this interval. The orbit is
+\[
+       0,\quad -t,\quad y_{j-1},\,y_{j-2},\ldots,y_0,\quad -y_0,\quad -y_0,\ldots .
+\]
+These values are distinct before repetition, since $t>y_0$.
+
+\section{Finite input and invariance of the obstruction}
+The real circle with vertices the postcritical points, 0 and infinity gives a finite cellulation with two hemispheres. Its preimage consists of the real and imaginary circles meeting at 0 and infinity. Mark all preimages of the vertices. Each open quadrant maps homeomorphically to a hemisphere and every preimage edge maps homeomorphically to a target edge. The original vertices occur among the new vertices. Hence a cellular description with $O(j)$ incidences suffices, or $O(j\log(j+2))$ bits with indexed lists. It needs no numerical coordinate for $t$. The real vertex order is given by the displayed orbit and the monotonicity of the $y_i$. All finite marked values are at least $-t$, so their two real inverse branches are ordered by monotonicity, coalescing at 0 above $-t$. These rules specify the subdivision and the vertex maps combinatorially.
+
+Under marked equivalence there is a unique fixed critical point and the other critical point has the indicated first-entry time. If a rational representative has coefficients in $E$, the unique fixed critical point is $E$-rational by Galois invariance, and so is the other critical point. Send them to infinity and zero by a change over $E$. The first is totally ramified, so the map becomes $az^2+b$. Scaling by $a$ gives $z^2+ab$. Thus $E$ contains a root of $R_j$, proving the degree bound. Even if the finitely many coefficients are encoded separately, their compositum degree is at most the product of their degrees. A fixed number of such encodings still forces exponential length in $j$ for at least one list.
+
+\section{Numerical contrast in the same family}
+The nested inverse formula needs no large polynomial. Bisect in $[1,2]$ on a grid of denominator $Q=2^{p+10}$. Enclose each square root by integer square root and outward rounding on that grid. At the first step the enclosure width is at most $2/Q$. At later steps a width $w$ becomes at most $w/2+2/Q$ since both radicands are at least one. The interval for $B_j$ therefore has width at most $5/Q$. If its sign is determined, keep the appropriate half. If the interval $[a,b]$ contains zero, the root lies between $t-4b$ and $t-4a$ by the gap estimate. This already has the requested width. There are $O(p+1)$ bisections using $O(j)$ integer square roots on $O(p+1)$-bit integers per step. This proves the precision assertion in Theorem~\ref{t:size}. A succinct recurrence for the defining polynomial also avoids the dense size obstruction.
+
+\section{General algebraic construction}
+For completeness here is a way to separate a bounded list calculation from the marking step. Use degree $d\ge2$ and mark the finite postcritical set $P$, its complete preimage $Q$, the inclusion $P\subset Q$ and the local degrees $e_a$ for $a\in Q$. Supply these from the cellular map by lifting each marked point. If only the branch portrait is given, ordinary additional preimages can be labelled arbitrarily.
+
+Write the candidate as $[F:G]$ for two binary forms of degree $d$. Use one projective coordinate pair $[x_a:y_a]$ per marked preimage. Require distinct labels to be distinct points and the resultant to be nonzero. For every $p\in P$ impose an identity of binary forms
+\[
+       y_p F(X,Y)-x_p G(X,Y)
+           =s_p\prod_{a\mapsto p}(y_a X-x_a Y)^{e_a},
+                         \qquad s_p\ne0 .
+\]
+Check $\sum_{a\mapsto p}e_a=d$ and $\sum_{a\in Q}(e_a-1)=2d-2$. The identities and Riemann--Hurwitz now specify all critical points with no extra ramification. Split variables into real and imaginary parts. One may include intermediate gates for products and the determinant or impose coprimality by a homogeneous B\'ezout identity. For instance require both $X^{2d-1}$ and $Y^{2d-1}$ to lie in the span of the degree $d-1$ monomial multiples of $F,G$. The Sylvester matrix gives this condition, which excludes a common projective zero. This makes the number of small-degree equations, inequalities, variables and input coefficient bits polynomial in the explicit portrait size.
+
+Real algebraic sampling \cite[Theorem 2.16 and Section 2.5]{B} gives a list of algebraic points meeting every connected component in singly exponential arithmetic complexity, filtering by the required signs. The standard sample descriptions use a real univariate representation and isolating data. The complexity claim here is for producing the list. Once the algebraic descriptions are given, ordinary univariate root isolation and refinement compute the coefficients to $p$ bits in time polynomial in the dense algebraic data and $p$. For example one can first eliminate the parameter from each rational coordinate by a univariate resultant, isolate its distinct real roots, and distinguish the required one by the sample signs. Denominators are nonzero at the selected root. Factors common to the defining polynomial and a denominator away from that root can first be removed.
+
+\begin{lemma}
+All points in a connected component of the marked system give Thurston equivalent maps.
+\end{lemma}
+\begin{proof}
+Join two points by a semialgebraic path. The distinct marked preimages travel without collision. Isotopy extension on the sphere supplies a continuous family of changes of coordinates starting at the identity and carrying the initial labels to the current labels. Conjugating by this family to hold labels fixed, we have a continuous family of coverings between the two fixed punctured spheres. Lift the family through the initial covering, starting with the identity on the source. At each time the lift is a local homeomorphism and is proper, since composition with the initial covering is proper. It is a covering of degree one by multiplication of degrees, hence a homeomorphism. It extends over the punctures and fixes them throughout. Indeed a small punctured neighborhood above a branch-value disk stays in its original lift component under small changes of time, by continuity and the fixed local degrees. Shrinking the disks gives continuity of the extension in the family. This isotopy supplies the required equivalence, and undoing the simultaneous coordinate changes preserves it.
+\end{proof}
+
+For a specified topological covering, the marking must still be tested. In particular equal portraits alone are insufficient. One can use the biset computation and equivalence search of \cite[Algorithms V.5 and V.8]{BD} in the hyperbolic case. A uniform positive search, also for flexible classes, is as follows. Triangulate each sample map as a branched covering by lifting a triangulation containing the marked values, recording its embedding by semialgebraic decomposition. Enumerate marked target homeomorphisms up to isotopy, for example by words in generators of the punctured-sphere mapping class group after a reference identification. For each, lift its composition with the input through the sample covering on punctured spheres. Test all choices over a basepoint by the finite generator lifting criterion. Retain lifts extending with the requested markings and inducing the same marked isotopy class as the target identification. These are finite tests on arcs: lift paths in the triangulations and compare the induced outer actions on the punctured-sphere group, using faithfulness for at least three punctures. Smaller marked sets have trivial pure orientation-preserving mapping class group. An equivalence in the promised case appears after finitely many words by the lemma and the homotopy lifting property. For a decision on arbitrary inputs one can first apply the established realizability algorithms \cite{BBY,BD} with the usual separate parabolic cases.
+
+The word search can have additional cost. We give no singly exponential bound for that step. The lower bound on dense exact output does not exclude an efficient general algorithm for numerical approximations or arithmetic circuits.
+
+\section*{Verification}
+The Lean files \texttt{CriticalDegree.lean} and \texttt{CriticalInverse.lean} prove the degree, reduction modulo two and irreducibility over the rationals, and the inverse-branch and gap bounds. The script \texttt{critical\_selector.py} checks exact endpoint signs against the forward equation for the first ten indices and an 850-bit enclosure at $j=400$. The topological and complexity arguments are given in prose.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{CriticalDegree.irreducible} and \texttt{CriticalDegree.degreeR} check the polynomial obstruction. \texttt{CriticalInverse.gap} checks inverse-branch separation. The marking argument, sample algorithm and complexity interpretation are written mathematics.\par}
+
+The accompanying \texttt{Kenyon159.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CFKP} J. Cannon, W. Floyd, R. Kenyon and W. Parry, \href{https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf}{Constructing rational maps from subdivision rules}, Section 5.
+\bibitem{BEK} X. Buff, A. Epstein and S. Koch, \href{https://public.websites.umich.edu/kochsc/Misiurewicz.pdf}{Rational maps with a preperiodic critical point}.
+\bibitem{B} S. Basu, Algorithms in real algebraic geometry: a survey, \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}.
+\bibitem{BBY} S. Bonnot, M. Braverman and M. Yampolsky, Thurston equivalence to a rational map is decidable, \href{https://arxiv.org/abs/1009.5713}{arXiv:1009.5713}.
+\bibitem{BD} L. Bartholdi and D. Dudko, Algorithmic aspects of branched coverings, \href{https://arxiv.org/abs/1512.05948}{arXiv:1512.05948}.
+\bibitem{QuestionSource} James W. Cannon, William J. Floyd, Richard Kenyon, Walter R. Parry, \href{https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf\#page=24}{Constructing rational maps from subdivision rules, \S{}5, Question 5.1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

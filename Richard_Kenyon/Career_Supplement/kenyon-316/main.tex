@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Matching distances for the small Newton polygons},
+pdfsubject={Kenyon research questions, no. 316}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Matching distances for the\\small Newton polygons}\\[0.4em]
+\large Kenyon research questions, no. 316}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a toroidal bipartite graph, one optimal matching in a chosen direction gives supporting values for all pairs of deleted vertices by directed shortest paths. A finite list of integer directions suffices. Rounding face potentials shows that every integral point of the generic cofactor hull is attained. We distinguish this hull from the rational bounding polygon of George, Goncharov and Kenyon.
+
+\end{abstract}
+
+\section{Two polygons in the source}
+
+George, Goncharov and Kenyon \cite[Section 5]{G} discuss
+the difficulty of describing small polygons directly from
+matchings. There are two related objects. The rational polygon
+$N_{bw}$ of Definition~3.3 is defined by bounding inequalities.
+It need not be integral, and Corollary~5.3 gives containment
+for the Newton polygon of the cofactor $Q_{bw}$. Appendix~B.1
+already provides a combinatorial description of the bound.
+We give a separate computation of the actual support.
+
+Take a finite bipartite graph embedded on a torus with a perfect
+matching. Orient edges black to white. After choosing lifts
+of vertices, label each edge by its integer displacement
+$\ell_e\in\Z^2$ in a period basis. Use independent formal edge
+weights. Each term of the cofactor comes from a matching after
+deleting $b,w$ and has exponent
+\[
+                       \ell(M)=\sum_{e\in M}\ell_e.
+\]
+Signs cannot cancel distinct monomials in the independent edge
+weights. Let $P_{bw}$ be the convex hull of these exponents,
+empty if no matching exists. Changing lifts translates the set
+by a vector depending only on the surviving vertices.
+
+\section{One optimization for all deletions}
+
+Fix a linear functional $\xi$, set $c_e=\langle\xi,\ell_e\rangle$
+and take a maximum-cost perfect matching $M$ on the full graph
+of cost $H$. Direct a matched edge from black to white with
+length $c_e$. Direct any other edge from white to black with
+length $-c_e$. Denote the resulting directed distance by $d$.
+
+\begin{theorem}
+There are no negative directed cycles. For every black $b$
+and white $w$, the deletion is feasible if and only if
+$d(b,w)<\infty$, and in the feasible case
+\[
+                    h_{P_{bw}}(\xi)=H-d(b,w).
+\]
+\end{theorem}
+\begin{proof}
+A simple directed cycle alternates with $M$ and flipping it
+reduces cost by exactly its length. A negative cycle would
+contradict optimality. Every directed walk from $b$ to $w$
+can therefore be shortened to a simple path without increasing
+length. Flipping a shortest such path leaves precisely its
+endpoints unmatched and attains the displayed cost.
+
+Conversely compare $M$ to an arbitrary matching of the deletion.
+The symmetric difference is a path from $b$ to $w$ and disjoint
+alternating cycles. Traversing the path from $b$ follows the
+specified directions. Each cycle has nonnegative length, so the
+total cost loss is at least $d(b,w)$. Finally the maximum of a
+linear functional is unchanged by taking the convex hull.
+\end{proof}
+
+For an auditable certificate of $H$, give vertex potentials
+$r_b,s_w$ satisfying $c_{bw}\le r_b+s_w$ on every edge with
+equality on $M$. Summing over any perfect matching proves the
+upper bound, with equality on $M$. A distance label with
+$D(b)=0$ and $D(v)\le D(u)+l_{uv}$ on every reachable arc
+certifies a lower bound on path length. A realizing path gives
+the reverse inequality. Negative lengths pose no difficulty
+for a shortest-path method allowing negative edges.
+
+\section{Finite reconstruction}
+
+Put $m=\max(1,\sum_e\|\ell_e\|_\infty)$. All vertices of every
+$P_{bw}$ lie in the integer square $[-m,m]^2$. Use all nonzero
+integer directions in $[-2m,2m]^2$. The resulting supporting
+half-planes recover every nonempty polygon. Indeed for an edge
+from $(x,y)$ to $(X,Y)$, both signs of $(Y-y,x-X)$ occur,
+including the outward sign. For a segment both normal signs
+force the line and the two signs of the edge direction cut out
+the endpoints. For a singleton the coordinate directions suffice.
+An unreachable vertex pair records the empty set. This finite
+method does not enumerate the matchings.
+
+\section{Integral points have witnesses}
+
+\begin{proposition}
+Every $u\in P_{bw}\cap\Z^2$ is the exponent of a matching
+of the deletion.
+\end{proposition}
+\begin{proof}
+Take a convex combination $x$ of matching indicators with
+exponent $u$, and fix one matching $m_0$ in the deletion.
+Regard these vectors as real edge chains. Their difference
+$x-m_0$ is a cycle because the prescribed incident sums agree.
+Its homology coordinates are $u-\ell(m_0)$, which are integers.
+
+Extend the embedded graph to a finite cellulation of the torus,
+allowing extra edges of capacity zero. If an edge must be
+subdivided in a refinement, carry its oriented coefficient
+unchanged along the successive segments. Choose an integral
+cellular cycle $c$ representing this same homology class.
+Since the difference is null homologous over the reals,
+\[
+                      x=m_0+c+\partial h
+\]
+for a real face chain $h$. On each oriented edge the right
+side has the form $k+h_L-h_R$ with integer $k$. An inequality
+$h_L-h_R\le j$ with integral $j$ is preserved by taking floors
+of both face potentials, since $\lfloor h_R+j\rfloor
+=\lfloor h_R\rfloor+j$. Apply this also to the reverse
+inequality. Thus the rounded chain still obeys $[0,1]$
+capacities on original edges and $[0,0]$ on extra edges.
+It has the same boundary as $m_0$ by $\partial^2=0$, so
+subdivided segments agree and the result is a matching.
+It has the required homology relative to $m_0$, hence exponent
+$u$.
+\end{proof}
+
+The proof also gives a direct feasibility test for an individual
+integer exponent by solving difference constraints on faces.
+It uses no assumption that the integral hull of a larger
+rational bounding region is the actual support.
+
+\section{Recovering the separate rational bound}
+
+For completeness, in the normalization of \cite[Equations
+(19)--(21)]{G} write $a_\rho$ for the side coefficient of the
+large polygon, $m_\rho$ for the side's lattice length and
+$u_\rho$ for its primitive inward normal. The rational Abel
+coordinate difference $D_\rho(w)-D_\rho(b)$ is obtained by
+summing signed intersections of a chosen lifted path with
+zigzags of class $\rho$ and dividing by $m_\rho$. With
+$k_\rho(b)$ the number of such zigzags through $b$, use
+\[
+ b_\rho=a_\rho-D_\rho(w)+D_\rho(b)-k_\rho(b)/m_\rho,\qquad
+ N_{bw}=\bigcap_\rho\{u:\langle u,u_\rho\rangle\ge-b_\rho\}.
+\]
+This is the source's rational construction, equivalently its
+strip rule. Computing $P_{bw}$ by distances instead answers
+the support question independently of unused lattice positions
+in an outer description.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{MatchingSupport.dualUpper} and \texttt{MatchingSupport.dualTight} check assignment certificates. \texttt{MatchingSupport.supportHull} and \texttt{MatchingSupport.normalRange} check convex averaging and the finite normal range. \texttt{IntegralPeriods.floorDiff}, \texttt{IntegralPeriods.roundedCapacity} and \texttt{IntegralPeriods.occupancy} check integer rounding for face differences and unit capacities. The path decomposition, topology and polynomial interpretation are in prose.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon316.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{G} T.~George, A.~Goncharov and R.~Kenyon,
+\href{https://arxiv.org/pdf/2207.10146v2\#page=29}{The inverse spectral map for dimers},
+\href{https://arxiv.org/pdf/2207.10146v2\#page=15}{Definition 3.3},
+Corollary 5.3 and
+\href{https://arxiv.org/pdf/2207.10146v2\#page=43}{Appendix B.1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

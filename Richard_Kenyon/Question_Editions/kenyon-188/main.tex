@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Response-Matrix Proof of the Triangular Grove Product},
+pdfsubject={Kenyon research questions, no. 188}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{A Response-Matrix Proof\\of the Triangular Grove Product}\\[0.4em]
+\large Kenyon research questions, no. 188}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Electrical duality and a determinant-preserving response calculation give a second proof of the Carroll--Speyer power-of-three enumeration. With weights $a,b,c$ constant in each direction the exact answer is $(ab+bc+ca)^{\lfloor N^2/4\rfloor}$.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Give a second derivation of the Carroll--Speyer triangular grove enumeration using network response matrices~\cite{QuestionSource}.
+
+The dual boundary permutation forces each terminal leaf edge. Removing the leaves converts the marked partition to the one on the next smaller triangle. Elimination preserves the new response while the pivots account for the determinant factor, giving an inhomogeneous recursion as well.
+
+\section{Boundary data}
+Let $T_N$ be a triangular portion of the triangular grid of side $N\ge1$, with each of its $3N$ boundary vertices marked. A grove is a spanning forest in which every component meets the marked set. Its weight is the product of its edge conductances. Label the vertices around the boundary modulo $3N$ with corners $0,N,2N$. The partition $\pi_N$ has the corners as singletons. At each corner $s$ it has the pairs
+\[
+              \{s-j,s+j\},\qquad 1\le j<N/2.
+\]
+When $N$ is even, the midpoints of the sides form a single triple. Write $Z_N$ for the weight of groves inducing $\pi_N$.
+
+The unit enumeration is due to Carroll and Speyer \cite{CS}. Its relation to grove shuffling is developed by Petersen and Speyer \cite{PS}. Kenyon and Wilson \cite[Section 9]{KW} ask for a derivation by their electrical network method. Here we reduce the response polynomials and their determinant normalizations together, without using the value of the enumeration or a sampling rule.
+
+\begin{theorem}\label{t:weighted}
+For each downward unit face $d$ of the upright triangle, let $a_d,b_d,c_d$ be the conductances of its three sides. Put $s_d=a_db_d+b_dc_d+c_da_d$. Give the edges of $T_{N-1}$ the conductances obtained on the triangle of neighboring upward face centers by assigning $a_d/s_d$ to the edge parallel to the side of weight $a_d$, and likewise for the other two sides. For $N\ge2$ one has
+\[
+               Z_N(\mathbf c)=\Big(\prod_d s_d\Big) Z_{N-1}(\mathbf c').
+\]
+In particular for weights constant by direction,
+\[
+                     Z_N(a,b,c)=(ab+bc+ca)^{\lfloor N^2/4\rfloor}.
+\]
+\end{theorem}
+
+\section{Dual boundary reduction}
+Use the circular planar dual with one boundary leaf in each gap, labelled $i$ for the gap from $i$ to $i+1$. Give dual edges reciprocal conductances. Complementing the edge set is the grove duality of \cite[Section 4.1]{KW}. A cycle or a component missing the boundary on one side of the duality is excluded by the corresponding separation obstruction on the other. The complementary partition connects the gaps bounding the same region between primal components. The weight is multiplied back by the product of all primal conductances.
+
+In detail let $p$ cycle each primal block in boundary order. Walking along the boundary of a complementary region from gap $i$ first reaches $i+1$ and leaves its block at the preceding member. Thus the dual permutation is $q(i)=p^{-1}(i+1)$. Its blocks are
+\[
+      \{s-1-j,s+j\},\qquad 0\le j<\lfloor N/2\rfloor
+      \quad(s=0,N,2N)
+\]
+and, for odd $N$, the three remaining gaps at side centers form a triple. To check this, $q(s-1-j)=s+j$ by the singleton or pair at $s$. In the reverse direction use the pair at distance $j+1$ when $j+1<N/2$. At equality the predecessor of that midpoint in the primal triple is the previous side midpoint, again $s-1-j$. In the odd case the midpoint gap maps to the midpoint gap on the next side. This accounts for all gaps.
+
+No dual gap is a singleton. Every dual leaf edge must be used. After removal, the end gaps meeting each corner become one marked vertex of the smaller triangle, and the pair for $j=0$ becomes a singleton. All other gaps mark distinct upward face centers. The remaining pairs with $j\ge1$ and the possible triple are exactly $\pi_{N-1}$. Removing the forced leaves and restoring them are inverse operations, since each marked center receives its specified leaves. Their reciprocal factors cancel the primal boundary weights. This leaves a factor $\prod_d a_db_dc_d$, since every nonboundary edge borders exactly one downward face.
+
+\section{Response polynomials and the determinant}
+For a network $G$ with positive Laplacian $K$ and interior set $I$, let $D(G)=\det K_{II}$, and let $L(G)$ be its boundary response (we use the positive Laplacian sign). Denote by $P_\pi$ the normalized polynomial of \cite[Theorem 2.5]{KW}, with off-diagonal arguments $-L_{ij}$. The rooted forest theorem and the response formula give
+\[
+                     Z_\pi(G)=D(G)P_\pi(L(G)).
+\]
+In particular for the odd triangular pairing $P_\pi$ is the tripartite Pfaffian after omitting the singleton positions. The even tripod can equivalently be evaluated through the dual pairing. This equality lets us work with the entire normalized polynomial through each elimination.
+
+The remaining dual network $G$ has a vertex at every face center. Its downward centers are independent interior vertices of degree three. For a downward face with weights $a,b,c$, the corresponding pivot is
+\[
+            u=a^{-1}+b^{-1}+c^{-1}=(ab+bc+ca)/(abc).
+\]
+Elimination replaces the star by a triangle. Between the neighbors formerly joined by the $1/b$ and $1/c$ legs, the new conductance is $(1/b)(1/c)/u=a/(ab+bc+ca)$. The resulting edge is parallel to the side of weight $a$. The upward centers form the full triangle $T_{N-1}$, since their rows have lengths $1,\ldots,N$. Each adjacent pair has exactly one common downward neighbor. Boundary centers are precisely the marked vertices from the leaf step.
+
+Successive Schur complements give
+\[
+ \begin{aligned}
+ L(G)&=L(T_{N-1},\mathbf c'),\\
+ D(G)&=\Big(\prod_d u_d\Big)D(T_{N-1},\mathbf c').
+ \end{aligned}
+\]
+The normalized response polynomial therefore remains unchanged, while the product of pivots multiplies the rooted determinant. Together with the surviving primal factors this proves the product recursion of Theorem~\ref{t:weighted}.
+
+For constant direction weights put $s=ab+bc+ca$. There are $N(N-1)/2$ downward centers. The smaller grove has $N(N+1)/2$ vertices and $3+\lfloor 3(N-2)/2\rfloor=\lfloor 3N/2\rfloor$ components. Its number of edges is the difference $E$. By homogeneity
+\[
+   Z_N(a,b,c)=s^{N(N-1)/2-E}Z_{N-1}(a,b,c)
+             =s^{\lfloor N/2\rfloor}Z_{N-1}(a,b,c).
+\]
+The base value is $Z_1=1$. Summing the exponents gives $\lfloor N^2/4\rfloor$. The polynomial identity extends to zero weights by continuity in the direction-constant formula.
+
+\section{A direct check on the original matrices}
+For odd sizes take the response of the original triangle, remove the corners, set within-side blocks to zero, and use the negative off-diagonal response above the diagonal of a skew matrix. Multiply its Pfaffian by $D(T_N)$. For even sizes use the dual response $B^{\mathsf T}L^\dagger B$, where column $i$ of $B$ is the difference of the unit vectors at $i$ and $i+1$ cyclically. This is \cite[Lemma 4.1]{KW}. The three classes are now the $N$ gaps of each side. The normalizer after multiplying back the primal product is the primal tree weight $D(T_N)\det L^{[1]}$, since separate dual leaves correspond to the single primal component. These calculations use the primal matrix alone.
+
+For instance $N=7$ gives a rooted determinant of $135418115000$ and a normalized Pfaffian of $531441/135418115000$. The accompanying script \texttt{triangle\_pfaffian.py} checks the dual permutations and performs exact Pfaffian elimination through $N=14$ for unit weights and through $N=10$ for $(2,3,5)$. The file \texttt{TriangleResponse.lean} verifies the local energy identity, the reciprocal weight algebra, the exponent calculation and the induction assuming the reduction. The boundary argument and response interpretation are given above.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TriangleResponse.transformed} and \texttt{TriangleResponse.elimination} check conductance and pivot identities. \texttt{TriangleResponse.count} checks the exponent induction under the reduction. Duality and the identification of the smaller boundary partition are in the text.\par}
+
+The accompanying \texttt{Kenyon188.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CS} G. Carroll and D. Speyer, The cube recurrence, \href{https://arxiv.org/abs/math/0403417}{math/0403417}.
+\bibitem{PS} T. K. Petersen and D. Speyer, An arctic circle theorem for groves, \href{https://arxiv.org/abs/math/0407171}{math/0407171}.
+\bibitem{KW} R. Kenyon and D. Wilson, Combinatorics of tripartite boundary connections for trees and dimers, \href{https://arxiv.org/abs/0811.1766}{arXiv:0811.1766}.
+\bibitem{QuestionSource} Richard W. Kenyon, David B. Wilson, \href{https://arxiv.org/pdf/0811.1766v1\#page=20}{Combinatorics of Tripartite Boundary Connections for Trees and Dimers, \S{}9, paragraph on the power of three}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

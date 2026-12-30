@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Annular roots, harmonic multipliers and a component-count transition},
+pdfsubject={Kenyon research questions, no. 76}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Annular roots, harmonic multipliers\\and a component-count transition}\\[0.4em]
+\large Kenyon research questions, no. 76}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Kenyon's periodic-strip theorem gives $2m-1$ distinct harmonic multipliers at width $m$. The reciprocal factorization yields a Bernoulli representation for the number of essential forest components and an exponentially accurate transition law.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kenyon~\cite{K17}. The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+Simplicity of the nontrivial annular roots and maximal count of multipliers~\cite{QuestionSource}.
+
+Lift the connected annular network to its periodic strip. A harmonic function of multiplier $z$ is a null vector of the corresponding twisted Laplacian. The rank count comes from the extreme Laurent degrees and the one double root in \cite[Theorem 3.1]{K17}. The nontrivial roots are simple.
+
+\section{The periodic annular lift}
+For the periodic strip in \cite[Theorem 3.1]{K17}, the Laurent determinant has extreme degrees $\pm m$ at width $m$. On clearing the pole, the ordinary root at one has multiplicity two and all other roots are positive and simple. They come in reciprocal pairs, so there are exactly $2m-1$ distinct multipliers. This is the spectral input to the next formula.
+
+Use \href{https://arxiv.org/pdf/1702.03802\#page=14}{Kenyon, Theorem 3.1 and equations (4)--(5)}. Write $1<\lambda_2<\cdots<\lambda_m$ for the expanding multipliers. On the $n$-period annulus weight every essential cycle-rooted spanning forest by its ordinary weight times $t^J$, where $J$ counts components and $t>0$. Put $d_i=\lambda_i^n+\lambda_i^{-n}-2$. Then
+\[\mathfit{J\ \overset{\rm law}=\ 1+\sum_{i=2}^m B_i,\qquad
+B_i\ \text{independent},\qquad \Pr(B_i=1)=t/(t+d_i).}\]
+
+The independent variables represent the count in distribution. They need not identify individual geometric cycles.
+
+\textbf{Proof.} At $x=2-z-z^{-1}$ the determinant counts forests with parameter $x$. Its reciprocal pairs at $\lambda_i^{\pm n}$ and the double root at one give the polynomial $C_n x\prod_{i=2}^m(x+d_i)$ with $C_n>0$. Divide the value at $tz$ by the value at $t$ to obtain the probability generating function.
+
+\textbf{Transition window.} Fix $j$ and put $t=r d_j$ for any $r>0$. Once $\lambda_2^n\ge2$, the total variation distance from $j-1+\mathrm{Bernoulli}(r/(1+r))$ is at most
+\[\mathfit{\frac4r\sum_{2\le i<j}(\lambda_i/\lambda_j)^n+
+4r\sum_{j<i\le m}(\lambda_j/\lambda_i)^n .}\]
+
+Couple the $j$th bit exactly. Each lower-index bit fails with probability at most $d_i/t$ and each higher-index bit succeeds with probability at most $t/d_i$. Use $\lambda_i^n/4\le d_i\le\lambda_i^n$ and the union bound. The convergence is exponentially fast uniformly for $r$ in compact subsets of $(0,\infty)$. Width one has $J=1$ identically.
+
+Lean checks the product normalization, growth and bit bounds, and the exact middle probability. The spectral factorization and coupling argument use the cited result and the proof above.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Annulus76.multipliers} proves the distinct-count implication with these root hypotheses. \texttt{StripTransition.law} and \texttt{StripTransition.crossover} check the product law and the middle probability. The spectral theorem and coupling argument are separate.\par}
+
+The accompanying \texttt{Kenyon076.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K17} R. Kenyon, \emph{Determinantal spanning forests on planar graphs}, \href{https://arxiv.org/abs/1702.03802}{arXiv:1702.03802}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028v3\#page=20}{Spanning forests and the vector bundle Laplacian, Theorem 12 discussion on root simplicity, also p. 2 on multipliers}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

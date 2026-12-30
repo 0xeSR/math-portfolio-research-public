@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Positive Definiteness of the Three-Web Meander Matrix},
+pdfsubject={Kenyon research questions, no. 131}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Positive Definiteness of the\\Three-Web Meander Matrix}\\[0.4em]
+\large Kenyon research questions, no. 131}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For each fixed boundary word, the planar three-web trace matrix is a positive definite Gram matrix. This proves invertibility and recovers the reduction matrix from the extended pairing. We give a divisibility bound for its determinant.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Invertibility of the SL$_{3}$ analogue of the meander matrix~\cite{QuestionSource}.
+
+Leading boundary colorings and minimal cuts impose a triangular order on the rows of the unsigned extension matrix. Independence is obtained at the counting specialization itself. The closed planar sign rule then identifies its Gram matrix with the pairing in the question.
+
+\section{The three-web Gram matrix}
+
+For a fixed boundary sign string let $C_{wc}$ count proper edge colorings extending boundary coloring $c$ of reduced web $w$. The planar trace rule and reflection in \href{https://arxiv.org/pdf/2312.14761}{Kenyon and Shi, \S{}\S{}2.5 and 5} give $M=CC^{\mathsf T}$ by cutting through the nodes. Indeed on the glued sphere the sign of each closed planar coloring is positive by the closed-web sign rule used in their Lemma 1. Cutting a coloring at the seam is reversible, and the two restrictions have exactly the same colors there. The resulting sum over seam colorings therefore contains the unsigned counts on both sides. Web131.lean checks this counting identity.
+
+Take the leading state for each web from \href{https://arxiv.org/pdf/q-alg/9712046\#page=11}{Khovanov and Kuperberg, Proposition 1 and the proof of Theorem 2}. Their construction supplies an actual coloring and a sequence of cuts from the initial boundary gap to each later gap, with crossing counts equal to the leading state prefix sums. The labeled webs are distinguished by these sums since differences recover the state string. The three colors carry values $1,0,-1$ with sign reversed at opposite boundary types. Equivalently a flow line follows or opposes the bipartite orientation, or is absent. At every internal vertex the three values sum to zero.
+
+Any extension of the leading coloring of $j$ on web $i$ forces each prefix sum of $j$ to be at most the cut capacity on $i$. Sum the divergences on one side of that cut. Every crossing contributes at most one and internal edges cancel. Even if a cut crosses an edge several times, the absolute net incidence is bounded by the crossing count. Consequently, unless $i=j$, the sum of all prefix sums strictly increases from $j$ to $i$. In a nonzero row relation choose an index of maximal such sum. Its leading column contains no other contributing row and has a positive diagonal entry, a contradiction. Cut131.lean proves the cut inequality, independence, invertibility and $P=M^{-1}E$ from these data and $MP=E$. The combinatorial growth theorem is an external input. No specialization of independence from a rational function field is needed.
+
+
+\section{An integral determinant constraint}
+
+Fix a nonempty boundary word with $d\ge1$ reduced webs. In the unsigned coloring Gram formula, the positive integer determinant of the web pairing matrix is divisible by
+\[
+3^d\,2^{d-1}.
+\]
+If no constant boundary coloring extends, it is divisible by $6^d$.
+
+Indeed global permutation of three colors gives a bijection of extending colorings on every web. Thus columns of the coloring-count matrix are identical within each boundary-color orbit. The three constant strings form one orbit of size three. Every other orbit has size six because a permutation fixing two distinct colors fixes the third. Keep one column per orbit to form $B$ and let $D$ be the diagonal matrix of orbit sizes. The pairing is $BDB^{\mathsf T}$.
+
+Cauchy--Binet expands the determinant as a sum of squares of integral maximal minors of $B$, multiplied by the corresponding products of orbit sizes. Each product uses at most one factor three, with all remaining factors six. If the constant column is zero, every summand using it vanishes. The earlier prefix-cut argument supplies nonsingularity. Lean checks divisibility of every product and the sum of squares. The orbit argument uses the integer extension counts.
+
+
+\section{Divisibility of all minors}
+
+The same argument has a version for arbitrary square minors,
+including ones with different row and column selections.
+For a nonempty boundary word every minor of order $k\ge1$
+is a multiple of $3^k2^{k-1}$. If every selected row
+has a trivalent vertex, or every selected column does,
+the minor is a multiple of $6^k$. In particular this last
+conclusion holds throughout the matrix when the two
+boundary signs have unequal multiplicities.
+
+\begin{proof}
+The orbit calculation above writes the selected matrix as
+\[
+                  3xy^{\mathsf T}+6Q
+\]
+with integral $Q$, where $x,y$ count extensions of a fixed
+constant boundary coloring on their respective selections.
+On a web with a trivalent vertex the involution exchanging
+the other two colors preserves the boundary and fixes no
+extension, because all three colors occur at that vertex.
+Thus its count is even. A vertex-free reduced web pairs
+opposite signs by arcs, so needs equally many boundary signs.
+
+Factor out three from every row. Even $x$ or even $y$
+gives the stronger divisibility immediately. Otherwise take
+an odd $x_j$. To each row $i\ne j$ add $x_i$ times row $j$.
+All these rows become even since $1+x_j$ is even, proving
+the assertion. This argument does not require any selected
+minor to be nonsingular.
+\end{proof}
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Web131.crossing} and \texttt{Web131.independent} prove the cut inequality and independence from the specified leading cut data. \texttt{Web131.conjecture} and \texttt{Web131.recover} give invertibility and inversion. \texttt{WebFactors.expansion} checks the divisibility sum. The growth and cut construction is cited from Khovanov and Kuperberg. \texttt{WebIntegral.positive} and \texttt{WebIntegral.determinant} give positive definiteness and determinant positivity. \texttt{WebIntegral.divisor} and \texttt{WebIntegral.orbitMatrix} prove both minor bounds given the integral orbit decomposition.\par}
+
+The accompanying \texttt{Kenyon131.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard Kenyon, Haolin Shi, \href{https://arxiv.org/pdf/2312.14761v1\#page=26}{Planar 3-webs and the boundary measurement matrix, Conjecture on invertibility before the comparison with SL$_{2}$}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,8 @@
+# R192 — Weak Bernoulli disorder in every dimension at least three: HOLD
+
+The existing properly formatted private HOLD draft is at Yale_Professor_Master_Staging/HOLD_DO_NOT_CIRCULATE/Original_Format_Only/19_weak_bernoulli.tex (SHA256 cdb2122c5a52f383fc6ee38b2550405f4caafdb7691c59d1061d9ae3becd2005) and matching 14-page .pdf (SHA256 3e65dda4e46a6cb6e5bacfbd084da7cd3b446cfffd27e701574cd4e12a5a4d70). Author Sai Suhas Rangineeni. The existing front matter explicitly labels PRIVATE HOLD DRAFT, not for circulation, AI-assisted, unrefereed and not formally verified. Preserve that label and status.
+
+
+Exact proposed statement: fixed integer D≥3 and epsilon>0, sufficiently small fixed Bernoulli disorder depending D,epsilon, absence of eigenvalues on interior interval [epsilon,4D−epsilon], proposed stronger absolute continuity on a neighborhood. Not entire spectrum. The lengthy finite-volume induction is inherited from Silas Hokanson, Hexagon 2612.05938v1 (Dec22 2026), unrefereed primarily AI-generated source whose main theorem has not been independently checked in this portfolio; reported Lean development was not replayed and does not establish this extension. No fresh Lean or cross-agent principal proof verification. Therefore do not assert Ding–Smart Problem 1.3 resolved, and do not circulate this as an established research manuscript. Preserve original exact mathematical draft and dependencies for specialist review.
+
+All 14 pages of the existing HOLD PDF rendered into three contact sheets and visually inspected; no clipping or apparent layout defects. Some original chapter pages have intentional whitespace. This confirms formatting only, not mathematical validity or release readiness.

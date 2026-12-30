@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A complex equation and holomorphic data for six-vertex surface tensions},
+pdfsubject={Kenyon research questions, no. 225}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A complex equation and holomorphic\\data for six-vertex surface tensions}\\[0.4em]
+\large Kenyon research questions, no. 225}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+A single complex equation encodes the scalar Euler--Lagrange and compatibility system even when the surface tension has no Hessian. On a disk we characterize the admissible holomorphic data and give a convergent inversion procedure using the reflected resolvent of the tension. Strict convexity determines the interior height gradient uniquely for each admissible datum. This applies in particular to the monotone six-vertex class. We give a positive six-vertex counterexample to unrestricted ellipticity and distinguish a scalar gradient principle from conformal invariance alone.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can the six-vertex Euler--Lagrange and mixed-partial equations be combined in one complex equation with an analytic parametrization, and does this extend to conformally invariant models?~\cite{QuestionSource}
+
+We interpret the requested complex equation as a first-order equation in the two spatial coordinates, as in the worked example preceding the question. The analytic slope chart is local. The disk construction below works also with nonsmooth tensions and neither uses local invertibility of the slope map nor excludes critical points. The last sections specify the cases in which uniqueness or the one-coordinate description fails.
+
+\section{An interior slope patch}
+
+The local reduction in the \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2018/ICM-2018-vol4-ver1-eb.pdf\#page=452}{ICM question} is a property of analytic elliptic gradient variational problems, including any six-vertex liquid with such a surface tension. See also \href{https://arxiv.org/pdf/2006.01219\#page=6}{Kenyon and Prause}.
+
+Write the Hessian of the surface tension as entries $a,b,b,c$, with $a>0$ and $d=\sqrt{ac-b^2}>0$. Choose the slope coordinate $z$ locally by solving
+\[
+z_t=(b+id)z_s/a,\qquad z(s,t_0)=s.
+\]
+The analytic Cauchy theorem applies. The two real coordinate derivatives are independent since the ratio has nonzero imaginary part. Then $s_y=t_x$ and $as_x+b(t_x+s_y)+ct_y=0$ combine into
+\[
+z_x=f z_y,\qquad f=(-b+id)/a .
+\]
+The complex equation recovers both real equations by taking real and imaginary parts. Its local characteristic series is given in the next section. The height follows by integrating $s\,dx+t\,dy$.
+
+This requires neither a universality assumption nor trivial potential. It is local and does not supply a six-vertex surface tension at arbitrary weights. Lean checks the diagonalization and the recovery of the two real equations.
+
+
+\section{The analytic Cauchy problem}
+
+For local analytic solutions of $z_x=f(z,\bar z)z_y$ every real-analytic $f$ works. Prescribe analytic $z(0,y)$ and recursively set
+\[\mathfit{z_{n+1}(y)=\frac1{n+1}[x^n]f(Z_n,\bar Z_n)\partial_y Z_n,
+ \qquad Z_n=\sum_{j\le n}x^j z_j(y).}\]
+
+The \href{https://encyclopediaofmath.org/wiki/Cauchy-Kovalevskaya_theorem}{analytic Cauchy theorem} gives convergence and uniqueness, including at critical points.
+
+\textbf{Characteristic form.} When $\Im f\ne0$ and the solution is locally invertible, complexify the inverse using $z,w$ in place of $z,\bar z$. Let $g$ extend $\bar f$. For $p=x_z,q=x_w$ solve
+\[
+p_w=q_z=(g_w p-f_z q)/(f-g).
+\]
+Give $p(z,w_0)$ an arbitrary holomorphic germ nonzero at the base point and $q(z_0,w)$ its conjugate. Integrate the right side along the two coordinate segments and iterate. On a small bidisk the operator is a contraction since the coefficients are bounded and segment lengths shrink. Integrate $dx=p\,dz+q\,dw$ and $dy=-gp\,dz-fq\,dw$. Both forms are closed and real on the real slice. The Jacobian $(g-f)pq$ is nonzero there. Invert to recover the solution.
+
+Lean checks compatibility and the inverse identities. These are converging series, with no global or elementary closed-form assertion.
+
+
+
+
+\section{A determinant test on the constitutive equation}
+Writing $A=D^2\sigma$ and $d=\sqrt{\det A}$, the polynomial $a f^2+2bf+c$ has roots $(-b\pm i d)/a$. Thus a nonreal characteristic ratio of this form exists exactly when $ac-b^2>0$. When $a>0$ and the determinant vanishes the two roots coalesce. For a zero Hessian the Euler equation has lost its entire principal part. An invertible real change in the slope coordinates cannot create a nonreal root there, since a characteristic direction is defined by the kernel of the real principal symbol. This is why the argument is local to the elliptic region. The calculation depends on a scalar height and its slope energy. The next construction works with the full convex graph, including at singular slopes.
+
+\section{One complex equation without second derivatives}
+The combination can be made before any Hessian is calculated.
+This matters for the six-vertex question since even the existence
+of a usable formula for the Hessian can be a separate problem. For
+the classical geometric approach see \cite{KP,Du}, and for the
+free-fermionic Burgers equation see \cite{RS}.
+
+Identify vectors in the plane with complex numbers. Let $\sigma$ be
+a proper lower semicontinuous convex surface tension, extended by
+$+\infty$ off its slope set when appropriate. On a disk $D$ consider
+the weak form with square-integrable slope $p=s+it$ and flux
+$j=X+iY$:
+\begin{equation}\label{graph}
+              j\in\partial\sigma(p),\qquad
+                  X_x+Y_y=0,\qquad s_y-t_x=0 .
+\end{equation}
+Here the first symbol is the convex subdifferential. The derivatives
+in the two equations are distributional. With $\partial$ and
+$\bar\partial$ the Wirtinger derivatives in $x+iy$, define
+\[
+ J(w)=\mathop{\rm argmin}_{v\in\mathbb C}
+                  \big(\sigma(v)+|w-v|^2/2\big),\qquad
+                     R(w)=2J(w)-w .
+\]
+The minimum exists and is unique by the affine lower bound on a
+closed convex function and the strict quadratic penalty. The
+optimality condition shows that $w=p+j$ parametrizes the entire graph
+in \eqref{graph}, with $p=J(w)$ and $j=w-p$. This is the reflected
+resolvent construction.
+
+\begin{theorem}\label{weak}
+In the single complex variable $u=\overline{p+j}$ the weak
+Euler--Lagrange and compatibility system is exactly
+\begin{equation}\label{bel}
+                     \bar\partial u=\partial R(\bar u).
+\end{equation}
+The function $R$ is nonexpansive. The resulting $p$ determines a
+height uniquely up to a constant. This assertion includes
+nondifferentiable constitutive laws, with the chosen flux recorded.
+\end{theorem}
+\begin{proof}
+Writing $R(\bar u)=p-j$ gives
+\[
+   \bar\partial u-\partial R(\bar u)=X_x+Y_y+i(s_y-t_x).
+\]
+Monotonicity of the subdifferential follows by adding two supporting
+inequalities. Thus for two graph points, with differences indicated
+by $\Delta$,
+\begin{equation}\label{deficit}
+      |\Delta w|^2-|\Delta R|^2
+              =4\,\Delta p\cdot\Delta j\ge0 .
+\end{equation}
+The last equation of \eqref{graph} gives the asserted potential by
+the Poincar\'e lemma on a disk. Also any such weak solution minimizes
+the energy against compactly supported changes with finite energy
+and square-integrable gradients, by integrating the supporting
+inequality and using $\operatorname{div}j=0$.
+\end{proof}
+
+\section{Parametrization by a holomorphic function on the physical disk}
+Use the planar Beurling transform $\mathcal B$ in its Fourier
+definition with multiplier
+$(i\xi_1+\xi_2)/(i\xi_1-\xi_2)$ away from zero. Its modulus is one,
+so Plancherel gives an $L^2$ isometry. Direct multiplication gives
+$\bar\partial\mathcal B f=\partial f$ in distributions. Write
+$B_D f$ for the restriction to $D$ after extension of $f$ by zero
+and application of $\mathcal B$. It has norm at most one.
+
+\begin{theorem}\label{data}
+All solutions of \eqref{graph} on $D$ are obtained as follows.
+Use a square-integrable holomorphic datum $g$ on $D$ and put
+\[
+             T_g u=g+B_D R(\bar u).
+\]
+For each integer $n\ge0$ start at zero and iterate
+$u\mapsto T_g u/(1+1/(n+1))$ to convergence, calling the limit
+$u_n$. The datum occurs precisely when the norms $\|u_n\|_2$ are
+bounded. In that case $u_n$ converge strongly to the solution of
+least norm for this datum.
+\begin{enumerate}
+\item If $\sigma$ is strictly convex on the interior of its slope
+set, $g$ determines the height gradient of every solution whose
+slopes are interior almost everywhere. No differentiability is
+required for this uniqueness. If $\sigma$ is also differentiable
+there, $g$ determines the flux of such a solution as well.
+\item If $R$ has Lipschitz constant $k<1$, every such $g$ occurs and
+the direct iteration of $T_g$ converges geometrically to the unique
+solution. This includes globally strongly convex tensions with
+Lipschitz gradient on the plane.
+\item In complete generality, replacing zero by an arbitrary anchor
+$b\in L^2(D)$ and iterating
+\[
+                 u\longmapsto
+              \frac{T_g u+b/(n+1)}{1+1/(n+1)}
+\]
+selects the solution closest to $b$ whenever $g$ occurs. The
+remaining freedom in the slope is confined pointwise to common
+affine faces of the tension.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The map $T_g$ is nonexpansive on the real Hilbert space
+$L^2(D;\mathbb C)$ by \eqref{deficit}. It is defined everywhere
+since $D$ has finite area. The holomorphic datum of a solution is
+$g=u-B_D R(\bar u)$, by \eqref{bel} and Weyl's lemma for
+$\bar\partial$. Conversely every fixed point gives a solution.
+Two fixed points for the same $g$ have
+\[
+ \|\Delta u\|_2\le\|\Delta R\|_2\le\|\Delta u\|_2 .
+\]
+Consequently $\Delta p\cdot\Delta j=0$ almost everywhere. Both
+supporting inequalities are equalities, so each flux supports the
+tension at both slopes. A segment between distinct slopes with even
+one interior endpoint contains a nontrivial interior segment on which
+$\sigma$ is affine. This proves the first and last uniqueness claims,
+including comparison of an interior solution with the least-norm one.
+
+For strong convexity of modulus $m>0$ and gradient Lipschitz constant
+$L$, \eqref{deficit} gives $k^2\le1-4m/(1+L)^2$. When $k<1$ the
+contraction theorem applies directly. On any sufficiently small
+smooth elliptic slope patch one can use this assertion after extension.
+Indeed subtract the second Taylor polynomial at the center, multiply
+the remainder by a smooth cutoff of radius $r$ equal to one on
+the half-radius disk, and add the polynomial back. Continuity of
+the Hessian makes the Hessian of the cut-off remainder $o(1)$
+uniformly. Retain solutions taking slopes in the unchanged patch.
+
+For the general construction translate the anchor to zero, replacing
+$T_g$ by $T(u)=T_g(u+b)-b$. For every $a>0$ the equation
+$T x_a=(1+a)x_a$ has a unique solution by contraction. For $a>c\ge0$
+use any fixed point for $x_0$ when $c=0$. Cauchy--Schwarz gives
+\[
+      \langle T x_a-T x_c,x_a-x_c\rangle\le\|x_a-x_c\|^2.
+\]
+Substitute and rearrange to obtain
+\[
+   (a+c)\|x_a-x_c\|^2
+          \le (a-c)(\|x_c\|^2-\|x_a\|^2).
+\]
+Thus the norms increase as the positive parameter decreases and
+are bounded above by the norm of any fixed point. If bounded,
+the displayed inequality makes the sequence at $a=1/(n+1)$
+Cauchy in norm. Its limit is a fixed point by continuity, necessarily
+the closest to zero. The same inequality with $c=0$ proves uniqueness
+of this closest point. Translating back proves the procedure. Taking
+a solution itself as anchor shows that it covers the entire solution
+set.
+\end{proof}
+
+\section{Consequences for the six-vertex model}
+Take the convex surface tension defined by the stationary variational
+principle. In the height formulation slopes are bounded and the local
+alphabet is finite. Define the tension as minus the supremum of the combined score
+(specific entropy plus mean log weight) at prescribed slope. It is
+closed and convex because entropy is upper
+semicontinuous by block subadditivity and affine under ergodic
+decomposition. This is the tension in the Lipschitz variational
+framework of \cite{LT}. It may thus be used directly in
+Theorems~\ref{weak} and~\ref{data}. In particular wherever the
+original two equations make classical sense one can use the complex
+unknown $u$ even without a formula for $D^2\sigma$. The weak version
+specifies the solution class by the flux condition \eqref{graph}.
+
+For the six positive vertex weights in the notation of
+\cite[Figure 8 and Theorem 13.16]{LT}, the inequality
+\[
+                      c_+c_-\ge\max(a_+a_-,b_+b_-)
+\]
+gives strict convexity in the interior. Thus throughout this class,
+including equal weights, an interior solution of \eqref{graph}
+is determined up to a height constant by its holomorphic datum.
+The bounded-iterate test supplies an admissibility criterion and the
+iteration reconstructs its slope. The conclusion uses no assumed
+smooth formula for the six-vertex Hessian. A uniformly elliptic patch
+also has the geometric convergence statement. The smooth coordinate
+and characteristic formulas in the first sections give the more
+familiar slope-variable version under their indicated regularity.
+
+\subsection{A positive-weight degeneracy}
+There cannot be a universal nondegenerate elliptic conclusion for
+all six-vertex weights and slopes. Here is an explicit obstruction
+with every local weight positive. Use east and north path bits with
+conserved sum at each vertex. Take the stochastic weights
+\[
+ \begin{array}{c|cc}
+       \text{input}&\multicolumn{2}{c}{\text{output and weight}}\\\hline
+       00&00:1&\\
+       11&11:1&\\
+       10&10:a&01:1-a\\
+       01&01:b&10:1-b
+ \end{array}
+ \qquad 0<a,b<1,\quad a\ne b .
+\]
+This is the six-vertex rule, with a fixed affine choice of coordinates
+for the two slope components. Indeed incoming equals outgoing total,
+and rotation of the conserved flow gives the gradient of a height.
+Changing to the arrow convention translates and rescales the slope.
+
+For any stationary law the score is at most zero. Order the vertices
+by increasing diagonal time and then by column. The entropy rate is
+the expected conditional entropy of the output given the ordered
+past, which includes the two inputs. This follows by the chain rule
+on boxes, bounding from below by the full past and from above by
+each finite part of it, ignoring a vanishing boundary fraction.
+Adding the mean log weight gives minus the expected conditional
+relative entropy against the displayed rule. On a cut let the two
+species have independent Bernoulli bits with odds
+$z$ and $z(1-a)/(1-b)$, for $z>0$. The product law is preserved at
+each update by equality of the two exchange flows. Successive
+independent updates from such cuts therefore define a two-sided
+stationary law attaining score zero. The two densities trace a
+nonlinear curve, since their odds have unequal proportionality
+factors and the endpoints are $(0,0)$ and $(1,1)$. By mixing,
+the tension is flat on a convex hull with nonempty interior.
+
+Inside that flat region the flux can be taken identically zero and
+any sufficiently small smooth compact perturbation of an affine
+height gives another solution. All such perturbations leave the
+holomorphic datum unchanged: for a real bump $v$ the change in $u$
+is $2\partial v$ and in $R(\bar u)$ it is $2\bar\partial v$, and
+$\mathcal B\bar\partial v=\partial v$ by the multiplier identity.
+These solutions can agree on a collar while differing in its interior.
+The elliptic analytic continuation principle and a unique reconstruction
+from that datum would both fail here.
+
+\section{What conformal invariance contributes}
+In the scalar gradient setting Theorems~\ref{weak} and~\ref{data}
+do not require a symmetry hypothesis. A stronger symmetry statement
+about the \emph{energy itself} has a particularly simple answer.
+If, after subtraction of an affine term, the density is invariant
+under rotations and scales according to
+$\sigma(rOp)=r^2\sigma(p)$ for $r>0$ and rotations $O$, then
+$\sigma(p)=c|p|^2$ by evaluating on a unit vector. In the nontrivial
+convex case $c>0$, and the height is harmonic. Its complex gradient
+$s-it$ is holomorphic.
+
+Conformal invariance of a limiting random model by itself does not
+imply a single scalar height description. Two independent planar
+Dirichlet Gaussian free fields are conformally invariant by invariance
+of the Dirichlet form \cite{GFF} and independence. Their two-component
+Dirichlet energy admits arbitrary affine maps as local solutions,
+with four independent real slope coordinates. A smooth local change
+to one complex slope coordinate with a smooth inverse would have
+derivative of rank at most two on this four-dimensional open space.
+Thus the unrestricted assertion for conformally invariant models is
+false. The scalar constitutive law, the solvability of the flux
+equations and the requested degree of regularity are the relevant
+hypotheses for the positive conclusions.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{AnalyticCoordinates.coordinate} and \texttt{AnalyticCoordinates.compatibility} check the classical system. \texttt{MintyDisk.two\_real\_equations} checks the weak-form algebra. \texttt{MintyDisk.disk\_bijection} proves the abstract contraction bijection, \texttt{MintyDisk.solve} gives unique regularized solutions, and \texttt{MintyDisk.regularization} proves the boundedness criterion and strong convergence in a real Hilbert space. The Fourier realization, variational arguments, analytic regularity and lattice applications are in the text.\par}
+
+The accompanying \texttt{Kenyon225.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{KP} R.~Kenyon and I.~Prause, \emph{Gradient variational problems in $\mathbb R^2$}, \href{https://arxiv.org/abs/2006.01219}{arXiv:2006.01219}.
+\bibitem{Du} E.~Duse, \emph{Conformal structure of autonomous Leray--Lions equations in the plane and linearisation by hodograph transform}, \href{https://arxiv.org/abs/2201.11721}{arXiv:2201.11721}.
+\bibitem{RS} N.~Reshetikhin and A.~Sridhar, \emph{Integrability of limit shapes of the six vertex model}, \href{https://arxiv.org/abs/1510.01053}{arXiv:1510.01053}.
+\bibitem{LT} P.~Lammers and M.~Tassy, \emph{Macroscopic behavior of Lipschitz random surfaces}, \href{https://arxiv.org/pdf/2004.15025}{arXiv:2004.15025}, Sections 4 and 13.4.
+\bibitem{GFF} S.~Sheffield, \emph{Gaussian free fields for mathematicians}, \href{https://arxiv.org/abs/math/0312099}{arXiv:math/0312099}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2018/ICM-2018-vol4-ver1-eb.pdf\#page=452}{Limit shapes and their analytic parameterizations, \S{}4, item 2, printed p. 3169}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

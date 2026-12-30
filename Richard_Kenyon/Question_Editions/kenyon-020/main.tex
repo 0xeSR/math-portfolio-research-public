@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Optimal constants for square tilings of rectangles},
+pdfsubject={Kenyon research questions, no. 20}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Optimal constants for square tilings of rectangles}\\[0.4em]
+\large Kenyon research questions, no. 20}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The optimal upper coefficient of $\log_2 p$ is $41/(7\log_2 7)$ for integer square tilings. For the lower bound with real tile sizes we give finite integer maxima enclosing the optimal coefficient of $\log_2 q$ to absolute error $2^{-n}$ for every $n\ge0$.
+
+\end{abstract}
+
+\section*{Question and result}
+
+What are the sharp constants in both square-count bounds of Kenyon's Theorem~1?~\cite{QuestionSource}
+
+In the upper bound, a weak inequality holds at the sharp coefficient. With the strict sign in the original statement and $p>1$, the admissible coefficients form the open interval above it, by the $7$ by $8$ example. For $p=1$ the minimum is exactly $q$, so no coefficient can give a strict bound on that whole domain. The factor of $q/p$ is forced by the same examples. For the lower coefficient the effective enclosure specifies its value without presupposing a closed form.
+
+The first question in Section 9 of \cite{K} asks for the sharp constants in two bounds for square tilings. Here we address the upper bound with integral tile sizes. The second part treats the lower constant when tile sizes are arbitrary real numbers. All finite layout records for the present upper bound are supplied in the accompanying Lean project \texttt{Kenyon020}.
+
+\section{Statement}
+
+Write $N(p,q)$ for the minimum number of integer squares in a tiling of a rectangle with positive integer sides $p\le q$. Then
+\[\mathfit{\boxed{\displaystyle N(p,q)\le\frac qp+
+                           \frac{41\log p}{7\log7}.}                  \qquad\text{(1)}}\]
+
+Equality occurs at $7\times8$. In the paper's base-two convention the best coefficient is
+\[
+C_*=\frac{41}{7\log_2 7}=2.0863563816\ldots .
+\]
+For the printed \textbf{strict} upper inequality on $1<p<q$ coprime, the set of admissible coefficients is precisely $(C_*,\infty)$. For a weak inequality it is $[C_*,\infty)$. If $p=1$ is included in the strict statement, no coefficient works. A $1\times2$ rectangle already witnesses the issue.
+
+ExactUpper20 proves both equivalences and this exception. SharpUpper20 proves (1) with a list of natural-coordinate squares and the exact multiplicity of every unit cell, also outside the target. OptimalSeven20 proves that a list satisfying the same cell condition for $7\times8$ has at least seven entries. In a finite geometric tiling, positive-length edge contacts propagate the boundary orientation to every tile. A generic path between tile interiors can avoid vertices and cross only such contacts. Integral side lengths put all corners at integral coordinates by slicing horizontally and vertically through tile interiors. Conversely exact cell coverage gives a geometric tiling after removing zero-size entries. The formal convention is equivalent to the integer tiling convention by these elementary observations.
+\section{A matching lower witness}
+
+Give the cells at $(x,y)$, with $x=0,\ldots,6$ indexing rows and $y=0,\ldots,7$ indexing columns, the following integer weights.
+\[
+\begin{pmatrix}
+ 4&4&4&4&1&4&4&1\\
+ 4&-8&-2&-2&1&-2&-5&4\\
+ 4&1&-7&4&1&-7&2&3\\
+ -3&2&4&-9&-6&4&-5&4\\
+ 4&1&-7&4&1&-7&4&1\\
+ 4&-5&4&-2&1&-2&-8&4\\
+ 4&1&-2&4&1&4&4&4
+ \end{pmatrix}.
+\]
+The total is 25. Every integer square inside the rectangle has weight at most 4. One can check all 168 placements directly. DualSeven20 gives a finite test even for squares extending outside. Put weight $-100$ on the next row and column of the $8\times9$ array and zero elsewhere. The suffix sums then clamp at indices 8 and 9. It suffices to check origins through those indices and sides through 9, since any larger side has the same clamped far corners. Summing over a tiling gives $4N\ge25$. Two fours, two threes, a two and two ones suffice.
+
+\section{The two reductions}
+
+Put $B(x)=41\log x/(7\log7)$. Induct on the short side. First subtract full $p$-squares to leave $p\times(p+D)$, with $0\le D<p$, paying exactly the decrease in $q/p$. A square handles $D=0$. If $p\le5D$, remove one square and apply induction at $D$. The inequality needed is
+\[
+1/x+B(x)\le x\qquad(1/5\le x\le1)
+\]
+at $x=D/p$. ShortArc20 establishes this from concavity after multiplication by $x$. The endpoint $1/5$ uses $7^{168}\le5^{205}$. Scaling down a common factor of $p,D$ can only improve the bound. We can now assume $0<5D<p$ and coprimality.
+
+There are two remaining kinds of dissection. Almost all cases leave \textbf{one opening} after placing a bounded number of squares. When $3\mid D$ and $100D\le p$, a dissection with \textbf{two openings} is available. The single-opening obstruction explains the need for another construction. The two-opening case calls a separate theorem on rectangles of difference six.
+
+\section{Difference six}
+
+For every $m\ge144$ we have
+\[
+N(m,m+6)\le B(m)-3.                       \qquad\text{(2)}
+\]
+This uses a completely separate strong induction. A repeating layout with parameters $k,T,c$ has $m=k^2z+T$ and at most $c$ exterior squares. Its opening measures $kz\times k(z+6)$. The coordinates are integral linear forms in $(z,1)$, and $7^{7c}\le(k^2)^{41}$ pays for every step with $144\le z<m$.
+
+SixPlans20 contains 114 such rules. The last 49 have $k=7$ and $T\le288$, with one representative per residue modulo 49. Thus $m\ge7400$ always has a valid step. Below 7400, the 7,256 cases are split among A, B, C and D. The 1,064 direct layouts have 16,388 squares altogether. Each direct count $j$ passes $7^{7(j+3)}\le m^{41}$. The other 6,192 cases cite a checked rule at a smaller size. SixCheck20 checks the two forms of certificate. AllSix20 proves (2).
+
+\section{Joining two openings}
+
+Suppose $D=3a,\ p\ge300a$. Take
+\[\mathfit{b=\lceil a/2\rceil,\quad m=\lfloor(p-3a-b)/(2a)\rfloor,\quad
+ u=am,\quad r=p-2u-D,\quad s=D-r .}\]
+
+Then $m\ge144$, $a/2\le r,s$ and $p=2u+2r+s$. Use these pieces.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Piece&Lower left&Width&Height\\
+\midrule
+First opening&$(0,0)$&$u$&$u+2D$\\
+Second opening&$(u,p-u)$&$r$&$s$\\
+Square&$(u,0)$&$p-u$&$p-u$\\
+Square&$(0,u+2D)$&$u+r$&$u+r$\\
+Square&$(u+r,p-u)$&$u+D$&$u+D$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use (2) scaled by $a$ in the first opening. Write $v=\min(r,s)$, $w=D/v\in[2,6]$. Induction on $v$ pays for the second. The total is at most
+\[
+3+B(m)-3+w-1+B(v)\le1+B(p).
+\]
+Indeed $p/(mv)\ge2w/3$, and $w-2\le B(2w/3)$ by concavity and the endpoints 2 and 6. See SharpLog20, SharpJoin20 and the general dissection in Join20.
+
+\section{How to check a one-opening layout}
+
+Write $t=D/p$, $G=11\,468\,800$. A record gives a closed interval $[l/G,r/G]$ and a condition $\rho p+\sigma D\equiv0\bmod a$. Its integer linear forms are paired coefficients. A pair $U=(b,c)$ represents $(bp+cD)/a$, and similarly $V=(d,e)$. Let $u=b+ct,\ v=d+et$. The child dimensions are $pu/a,pv/a$. The actual opening may scale them by an integer and interchange the axes.
+
+The record supplies the left and bottom positions and a signed side for each exterior square. A negative side reverses both coordinate directions. To test divisibility, a fixed linear functional on coefficient pairs supplies the multiplier taking $(\rho,\sigma)$ to each required pair modulo $a$. Checking both ends of the interval ensures all square corners have nonnegative coordinates after evaluation.
+
+For a rectangle based at $(x,y)$ of width $w$, height $h$, use the signed sum
+\[
+f(x,y)+f(x+w,y+h)-f(x+w,y)-f(x,y+h).
+\]
+The checker matches the positive and negative corner lists of all pieces, subtracting the target, as a permutation of coefficient pairs with multiplicity. Evaluation gives the identity for every $f$. The indicator of $x\le i,\ y\le j$ then recovers the cell multiplicity exactly. Sector20, Signed20 and Frame20 verify divisibility, signs and placement.
+
+Suppose there are at most $m$ exterior squares. We require $0<u<a,\ u\le5v$. Induction and the rotation inequality of the elementary reduction then give child cost at most $v/u+B(pu/a)$ even if $v<u$. The remaining inequality is
+\[
+F(t)=u(1+t-m+B(a)-B(u))-v\ge0.
+\]
+When $c>0$, demand also $4u\le5c$. All these linear tests need only the two endpoints. With $\lambda=41/(7\ln7)>5/2$, we have
+\[
+F''(t)=2c-\lambda c^2/u\le0 .
+\]
+Thus checking $F$ at the endpoints suffices too. At $t=j/G$ put $X=bG+cj$, $Y=dG+ej$. A rational witness $k/h$ verifies
+\[
+7^{7k}X^{41h}\le(aG)^{41h},\qquad
+      (mX+Y)Gh\le(Gh+jh+kG)X .
+\]
+These are integer tests. SharpArc20, ArcBill20, ArcLift20 and Chart20 prove the deductions, including the strict reduction of the short side.
+
+\section{Why the records suffice}
+
+DeckBook20 collects 36 groups of layouts from the twelve files beginning with Deck0x20 and ending with Deck11x20. There are 858 layouts and 8,914 ordinary square entries. The two-opening result supplies one more record, valid for $3\mid D$ and $t\le1/100$.
+
+The selection proof starts with the identity matrix $A$ and the interval $[0,1/5)$. At a node the side vector $(p,D)$ belongs to $A\mathbb Z^2$. A layout applies throughout a subinterval if its congruence annihilates both columns and its cost interval contains that subinterval. The remaining intervals are passed unchanged to each child. To split by a prime $j\in\{2,3,5\}$, replace the two columns $U,V$ by one of
+\[
+(jU,V),\qquad(U+iV,jV),\quad 0\le i<j .
+\]
+Indeed if the coefficient of $U$ is divisible by $j$, take the first option. Otherwise match the second coefficient modulo $j$ by multiplying the first by $i$. A node with both columns divisible by a common integer greater than one is empty in the reduced case.
+
+LatticeArc20, LatticeSplit20 and LatticeRoute20 prove the rules. The 556 nodes involve 5,074 uses of records. Four subtrees one, two, three and four are assembled in CompleteArc20. The proof covers the interval by adjacent half-open pieces, with $t=1/5$ handled by the Euclidean case. No sampling of the real ratio is used.
+
+An independent check in sharp20.py instead normalizes primitive pairs modulo $16,81,25$. In each prime power $h$ of prime $j$ use $(i,1)$ for $0\le i<h$, or $(1,ji)$ for $0\le i<h/j$. The Chinese remainder theorem gives $24\cdot108\cdot30=77\,760$ classes. All record moduli divide $32\,400$, so a union of intervals in each class suffices. The exact arithmetic check agrees with Lean.
+
+\section{Equality cases}
+\begin{theorem}
+The bound in (1) is attained exactly when $p=1$, or when $p=7$ and $q\equiv1\pmod 7$.
+\end{theorem}
+\begin{proof}
+\textbf{Necessity.} A common divisor greater than one would give strict inequality by scaling the bound for the reduced rectangle, so assume coprimality. For $p>1$ equality with integer $m=N(p,q)$ implies
+\[
+p^{41p}=7^{7(mp-q)} .
+\]
+Taking the valuation at 7 gives $41p\,v_7(p)=7(mp-q)$. Hence $p$ divides $7q$ and therefore divides 7. The case $p=7$ forces $7m=q+41$.
+
+\textbf{Sufficiency.} The unit case is immediate. Write $q=7a+1$ with $a\ge1$. The upper bound is $a+6$. Suppose an integer tiling used only $a+e$ squares with $e\le5$. Remove all $a-j$ full-width squares, then stack the remaining strips. Its height is $7j+1$ and it contains $j+e$ squares. Each generic horizontal slice has at least two parts, so the section bound below gives $4(7j+1)\le7(j+e)$. Thus $j\le1$. Adding $1-j$ full-width squares would tile $7$ by $8$ with at most six squares, contradicting the seven-square witness theorem.
+
+For the section bound, write $H=7j+1$ for the height of the stack and $s_i$ for the $j+e$ remaining side lengths. Each generic horizontal slice meets at least two squares since none has side seven. Thus $\sum s_i\ge2H$ by integration, while $\sum s_i^2=7H$ by area. Cauchy--Schwarz gives $4H^2\le (j+e)7H$.
+\end{proof}
+
+
+\section*{Proof files and reproduction}
+The supplementary project \texttt{Kenyon020} contains the full layout and routing tables, along with the elementary upper-bound proof. Its named conclusions in the namespace \texttt{Square20.Layout.Sharp} include \texttt{strict\_optimal\_upper}, \texttt{optimal\_upper}, \texttt{square\_count} and \texttt{seven\_optimal}. The coverage predicate records the multiplicity of each unit cell. The upper inequality and the seven-square obstruction are proved for this predicate. The file \texttt{SevenFamily.lean} checks the arithmetic for the equality cases and the last contradiction from the section bound and the obstruction. The geometric reduction and cutting and stacking argument are in prose.
+
+The separate Python program \texttt{sharp20.py} reads the certificate files in the same directory. With arguments $p,q$ it returns triples giving the lower left coordinates and side lengths. A run without arguments checked all 858 variable layouts, the 77,760 residue classes and 16,130 explicit tilings, including a 1,693-square construction at $2^{1024}$ by $2^{1024}+18$. These tests are independent of the universal Lean calculation. The paper describes the finite verification procedure. Replaying the full calculation requires the supplementary source files.
+
+\section*{The optimal lower coefficient}
+We address the lower coefficient in Theorem 1 of \cite{K}, as asked in Problem 1 there. The integer upper estimate used for the specializations is supplied by the first part of this paper. Its proof does not use the present argument.
+
+In the lower estimate the larger reduced side is $q$ and square sides can be arbitrary real numbers. Write $c_-$ for the largest multiplier of $\log_2 q$ in that estimate. The independent area estimate $m\ge q/p$ follows since no square has area more than $p^2$.
+
+\section{Value as a convergent sequence of rational numbers}
+
+For $n=0,1,\ldots$, form the integers
+\[
+Q=2^{n+3},\quad t=2n+13,\quad L=4t+32,\quad K=2^{2t+14},\quad B=K(1+5L).
+\]
+Take the connected loopless planar multigraphs with $1\le m\le B$ edges. In each choose distinct vertices $v,w$ for which adding the edge $vw$ preserves planarity. Call their tree and separating two-forest counts $T,F$, respectively. Equivalently these are principal minors of the ordinary Laplacian, deleting $v$ for the first and $v,w$ for the second. The following \textbf{finite} maximum defines an integer.
+\[\mathfit{J_n=\max_{G,v,w}\max\left\{j\in\{0,\ldots,Q\}:
+              2^{mj}\le\left(\frac{\max(T,F)}{\gcd(T,F)}\right)^Q\right\}.}\]
+
+The lower coefficient is determined by
+\[\mathfit{\boxed{\displaystyle c_-=\lim_{n\to\infty}\frac{2^{n+3}}{J_n},
+   \qquad \frac{Q}{J_n+2}\le c_-\le \frac{Q}{J_n},\qquad
+   \frac{Q}{J_n}-\frac{Q}{J_n+2}\le2^{-n}.}                         \qquad\text{(1)}}\]
+
+Every quantity on the right of the finite rule uses integer arithmetic. The cutoff is specified before any graphs are examined. There is no optimization over unbounded rectangle sizes in computing one term. Formula (1) specifies a real number to any prescribed absolute error. It does not decide the further question of equality to $\pi\log 2/(2G_{\rm Cat})$, with $G_{\rm Cat}$ Catalan's constant.
+
+The prefix implementation needs Python and NetworkX. Run \texttt{python3 -B height20.py --through 8} to test a small initial search and \texttt{python3 -B height20.py --parameters 0} to see the smallest theoretical cutoff. Even this is $462\,894\,395\,293\,696$ edges. The proof supplies the convergence guarantee. Only the initial cases are used for illustration. For one through eight edges the computed maxima of the larger reduced side in the loopless class are $1,2,3,5,8,13,24,40$.
+
+\section{Electrical representation}
+
+Logarithms in this proof have base two. The \href{https://arxiv.org/pdf/math/9411215\#page=5}{electrical correspondence} identifies the reciprocal $H=1/c_-$ with the supremum of $(\log q)/m$ for these two-terminal networks over all finite edge counts, where $q=\max(T,F)/\gcd(T,F)$. The two directions follow from the same construction.
+
+\begin{itemize}
+\item Each tiled rectangle gives a unit network, with the connected horizontal boundary segments as vertices and one edge per square. The heights are potentials. Kirchhoff's law is equality of the widths on the two sides of each internal segment. The exterior terminals are cofacial. The effective resistance is height divided by width, which equals $F/T$ by the matrix tree theorem and Cramer's rule.
+\item For a plane unit network with cofacial terminals, pass current between them and use the potential and dual stream coordinates. Each square has side equal to its absolute current, equal to its absolute potential drop. More explicitly, a horizontal slice at a nonvertex level separates connected lower and upper vertex sets by the maximum principle. The crossing edges, including a return edge on the common face, form a bond. Its dual is a cycle on which all stream increments except that of the return edge have the same sign. They give one exact partition of the width at that level. Discard zero currents. This gives at most $m$ squares of real sides in the reduced aspect. See also \href{https://carlo-hamalainen.net/stuff/Brooks\%2C\%20Smith\%2C\%20Stone\%2C\%20Tutte\%20-\%20The\%20dissection\%20of\%20rectangles\%20into\%20squares\%20\%281940\%29.pdf}{Brooks, Smith, Stone and Tutte}.
+
+\end{itemize}
+An aspect of one contributes zero. Loops can only decrease the exponent. The two-edge path gives $H\ge1/2$, and counting subsets of the $m$ edges gives $H\le1$. Let $b$ be the maximum exponent through $B$ edges. It is enough to prove
+\[
+H\le b+11L/2^t.                           \qquad\text{(2)}
+\]
+\section{The height of a piece}
+
+Let $P$ be a connected plane graph with $m_0\ge1$ unit edges. A port will mean two distinct vertices together with a proposed edge between them, drawn in a face. Require that all the proposed edges can be added simultaneously without crossing. Orient them arbitrarily. They do not yet carry conductance. Several faces may be used. Put the signed terminal-pair incidence columns in $J$, deleting a fixed ground row, and let $D$ be the grounded Laplacian of $P$. The matrix
+\[
+R=J^\mathsf{T}D^{-1}J
+\]
+is the Gram matrix of the unit electrical currents through the ports, with the ordinary inner product on edge space. In particular it is rational, symmetric and positive semidefinite. Write $s$ for the number of ports.
+
+With one variable conductance $z_i$ at each proposed edge the tree polynomial, divided by its constant term, is
+\[\mathfit{\det(I+\operatorname{diag}(z) R)
+                         =\sum_{A\subseteq[s]}\det R_{A,A}\prod_{i\in A}z_i.}\]
+
+This is the matrix determinant lemma and Kirchhoff's theorem. Include the empty minor, equal to one. Let $d_R$ be the smallest positive integer clearing all principal minors, and put
+\[
+\mathcal H(R)=d_R\max_A\det R_{A,A}.
+\]
+Equivalently, divide the integer tree coefficient vector by its common divisor and take its maximum. Indeed division by the constant term gives the rational vector above. A coefficient of the original polynomial counts subsets of the $m_0$ ordinary edges with the specified proposed edges, so $\mathcal H(R)\le2^{m_0}$. No ports give height one.
+
+\textbf{Minor lemma.} The same $d_R$ clears every square minor, and every minor after scaling by $d_R$ has absolute value at most $\mathcal H(R)$.
+
+The real bound follows by Cauchy--Schwarz on exterior powers of the current vectors. For integrality fix a prime and choose a principal minor of maximum nonarchimedean absolute value. View $\binom I R$ as a frame of $s$ columns in $2s$ rows. Principal minors, up to sign, are the maximal minors choosing one row from each top--bottom pair. Every square minor of $R$ is also a maximal frame minor by filling out with identity rows.
+
+Swap top with bottom on the chosen index set, negating the new bottom rows there. Right multiply by the inverse of the new top matrix so the frame is $\binom I Y$. The matrix $Y$ is symmetric. Indeed the original columns are mutually orthogonal for the alternating form $\sum_i dx_i\wedge dy_i$, and both operations preserve this property. Every maximal minor has been divided in absolute value by the selected principal minor. Consequently every principal minor of $Y$ has absolute value at most one at this prime. First its diagonal entries, then $Y_{ii}Y_{jj}-Y_{ij}^2$, show that every entry is integral at the prime. All its frame minors are therefore integral. Undoing the normalization proves the assertion prime by prime. Place20.lean verifies the nonarchimedean entry and determinant implications.
+
+For a block diagonal matrix the heights multiply. The coefficient vector is the tensor product of the block vectors. A tensor product of primitive integer vectors is primitive, by reduction modulo each prime, and the maximum nonnegative entries multiply.
+\section{Gluing the pieces without multiplying spurious common factors}
+
+Take a connected plane unit graph with $m\ge1$ edges and cofacial terminals. Partition its edges into nonempty connected pieces $P_i$ by the planar separator argument below, splitting any disconnected leaf into its nontrivial connected components. The bound proved there, retaining the explicit square root, is
+\[\mathfit{m_i\le K,\qquad D_*=\sum_i |V(P_i)|-|V(G)|
+                    \le 72m/\sqrt K\le m/2^t .}\]
+
+Make the medial graph on the edges of the original plane graph, joining consecutive edges in the cyclic lists at each vertex. Its underlying simple graph is planar. Apply Lipton and Tarjan recursively to parts with more than $K$ vertices, retaining removed vertices as singleton pieces and passing to two separated sets of sizes at most two thirds the current size. Charge $3/\sqrt n$ to each of the $n$ vertices present at each separation. The charges on a vertex, read in reverse order, decrease at least geometrically by a factor $\sqrt{2/3}<5/6$, starting below $3/\sqrt K$. Thus removing at most $3\sqrt n$ vertices at each medial separator node of size $n>K$ costs in total at most $18m/\sqrt K$ removed medial vertices. Any change of piece in an original cyclic list uses one of the at most four incidences at a removed medial vertex. The lost copies at a vertex are at most the number of changes. Splitting into connected pieces does not split any incident edge list further at a shared vertex.
+
+Insert a \textbf{test edge} between the terminals in the plane, separately from the partition. Split each vertex shared by pieces into its copies. Join the copies by an arbitrary tree of zero-resistance connectors, totaling $D_*$ links. Attach the test edge at one copy of each terminal and give it resistance $z$.
+
+For a piece $P_i$, mark the vertices incident to links or the test edge. In each face of the piece, connect the marks on its boundary by chords of that face along successive occurrences in the boundary walk, omitting loops. This can be done without crossings by working just inside the face, even at repeated vertices. It suffices to include the boundary occurrences at which an outside edge arrives, and a spanning forest of the resulting chord graph suffices. Retain such a forest as the ports. A single mark needs no chord. Then
+\[\mathfit{s_i\le |V(P_i)|-1\le m_i,\qquad
+              s_*=\sum_i s_i\le 2D_*+2.                           \qquad\text{(3)}}\]
+
+Here is the geometric property used below. Collapse every whole piece to a node, keeping the links and the test edge. A circulation in this auxiliary graph prescribes currents into the copies in each piece, with the total at each piece zero. \textbf{Its demands within a piece can be routed along that piece's ports.} To see this, complete the circulation through every other piece using arbitrary spanning trees. Trace the resulting outside paths between marks in the chosen piece. After identifying the copies at every shared vertex these paths are walks outside the piece, possibly of length zero from a vertex to itself. Split a walk at every visit to a vertex of the chosen piece. Each nonempty portion has its interior in a single face, so its endpoint difference is routed by the ports. Portions meeting at an intermediate marked vertex cancel there. This also handles a piece with several holes. No electrical connection across the interior of a hole is being assumed.
+
+Choose a spanning tree of the auxiliary graph using links only. Its fundamental cycles, including one for the test edge, give an integral cycle basis. Let $A_i$ record the signed port routings of these cycles, in rows indexed by the ports in $P_i$. They are unique since the ports form a forest. Stack the $A_i$ and append the row giving the test-edge coefficient, to form $A$. \textbf{Every minor of $A$ is $0,1$ or $-1$.} Indeed extend each port forest to a tree of the piece vertices with dummy edges. Take the union with the chosen auxiliary spanning tree. This is an abstract spanning tree on all copies, regardless of the dummy drawing. Each fundamental cycle gives a signed tree path with zeros at the dummy edges by the routing property. Such a path matrix is totally unimodular. One proof is to ground the vertex incidence matrix of the tree, multiply its inverse by the remaining incidence columns, and use Cramer's rule for minors. Replacing any set of tree columns by an equal number of the other columns yields a reduced incidence determinant $0,\pm1$. Taking a row subset and appending the test-edge unit row preserves the assertion.
+
+Write $\tau_i$ for the ordinary number of trees in $P_i$, $T$ for the number in $G$, and $F$ for the separating forest count in $G$. The exact identity is
+\[\mathfit{Tz+F=\left(\prod_i\tau_i\right)
+           \det\left(A^\mathsf{T}\operatorname{diag}(R_1,\ldots,R_l,z)A\right).   \qquad\text{(4)}}\]
+
+To prove it, form the cycle Gram matrix in the graph of copies with resistances as edge weights. Use local fundamental cycles within each piece followed by arbitrary integral lifts of the auxiliary fundamental cycles, for instance lifts along actual spanning trees of the pieces. This is an integral basis since projection to the auxiliary cycles is onto and its kernel is the direct sum of the internal cycle groups. The cycle Gram determinant is the sum over spanning trees of the product of resistances of the omitted edges, by Cauchy--Binet on a fundamental cycle matrix. Indeed a maximal minor has absolute value one exactly on a tree complement and otherwise is zero. Zero-resistance links must belong to each contributing tree, leaving $Tz+F$.
+
+The internal cycle blocks have determinants $\tau_i$. Taking their Schur complement replaces each lift inside a piece by its orthogonal projection off the internal cycles, the unique minimum-energy flow for its demands. Its Gram form is exactly $A_i^\mathsf{T} R_i A_i$. The links contribute zero energy. The test edge gives the last row with weight $z$. This proves (4).
+
+Multiply the determinant on the right of (4) by $\prod_i d_{R_i}$, ignoring the common scalar $\prod_i\tau_i$. Both resulting coefficients are integers. Indeed expanding twice by Cauchy--Binet gives products of two minors of $A$, a square minor from each used block and possibly $z$. Terms with different row and column counts in a block vanish. The empty minor in any unused block is one. The minor lemma gives integrality and bounds each term by $\prod_i\mathcal H(R_i)$. There are at most $4^{s_*+1}$ terms. The resulting nonnegative integer pair is proportional to $T,F$, hence bounds their reduced entries, simultaneously. Thus
+\[
+\log q\le 2(s_*+1)+\sum_i\log\mathcal H(R_i).            \qquad\text{(5)}
+\]
+In particular (5) never requires that the individual contents of overlapping forest expansions multiply as divisors of an unnormalized count.
+
+\section{Turning responses into two-terminal heights}
+Recall that $b$ is the maximal exponent on graphs with at most $B$ edges. All logarithms in this argument are base two. We first work with one piece having $m_0\le K$ ordinary edges and $s\le m_0$ ports.
+\subsection{Separate disjoint supports and connect the remaining variables}
+
+For each port take the support of its electrical current, excluding zero entries. This is connected, since every nonzero edge, oriented down the potential, lies on a directed path from source to sink by conservation and strict descent. Group ports by connected components of the \textbf{intersection graph of these supports}. Different groups use disjoint sets of ordinary edges and have zero mutual Gram entries. In a group retain just the union of its supports. That graph is connected. All the original currents of the group are unchanged there, because they are still gradients and have the required divergences. Their Gram matrix is unchanged, the total edge count of the groups is at most $m_0$, and all the proposed edges can still be drawn.
+
+Inside one group, make the graph on its variables in which $i,j$ are adjacent if $R_{ij}\ne0$. It can have several components despite the support intersections. Add at most one less than the number of these components in new variables to make the graph connected. Indeed, whenever two components have currents nonzero on the same ordinary edge, make a new port parallel to this edge. Its Gram entries with those currents are exactly their signed values there, by reciprocity, so the new variable joins the components. The support intersection graph ensures that the process can continue. Parallel copies can be placed next to the original edges with no crossings. We can choose each added edge once, since it connects all original currents using that edge.
+
+Adding variables does not decrease the primitive height. The old tree coefficients are the subvector obtained by setting the new variables to zero, so any new common divisor divides the old one. Across all groups there are now at most $2s$ variables. The height in each group is still at most $2^{m_0}$ by counting ordinary edge subsets.
+
+\subsection{Remove one variable by a rational specialization}
+
+In a group with at least two remaining variables, choose one and write the current primitive tree coefficient vector as the two lists $U,V$, using $U$ for the constant slice and $V$ for the linear slice. They are nonnegative integers of joint gcd one. They are linearly independent. Indeed a neighbor with nonzero Gram entry makes the two-by-two coefficient determinant from these two variables a nonzero multiple of $-R_{ij}^2$. This remains true after earlier positive specializations, by using the updated response matrix.
+
+Set $N=2^L=16K^2$. Try $z=i/N$ for integers $N\le i<2N$. The new integer coefficient vector before reducing is
+\[
+W_i=N U+i V .
+\]
+The response on the other ports changes by
+\[
+R'_{ab}=R_{ab}-\frac{z R_{ai}R_{ib}}{1+zR_{ii}},
+\]
+where the subscripts $i$ here refer to the port being removed. This is the rank-one inverse update. Each former adjacency and each pair of former neighbors of the removed port is nonzero after the update except for at most one value of $z$. The numerator is affine and is not identically zero in either case. Preserving these edges keeps the new graph connected. There are fewer than $(2K)^2$ pairs, so at least $3N/4$ choices survive.
+
+\subsection{A logarithmic loss per removal}
+
+Write $H=\max(U,V)$ for the old height and $g_i$ for the gcd of $W_i$. Fix any nonzero two-row determinant $\Delta$ of $U,V$. Then
+\[
+g_i\mid N\Delta,\qquad \gcd(g_i,g_j)\mid N(i-j).
+\]
+For the second relation eliminate in both directions to get divisibility of $N(i-j)$ times every original entry, then use joint primitivity. At each prime choose an index $i$ of maximum valuation of $g_i$. For that index use the first relation, and for all the others the second. The product of the nonzero absolute differences from $i$ is $(i-N)!(2N-1-i)!$, dividing $(N-1)!$. Multiplying the valuation bounds gives
+\[
+\prod_i g_i\ \mid\ N^N|\Delta|(N-1)! .
+\]
+Write $h=H$ for the height at this step, unrelated to the global reciprocal. In particular $\log h\le K+2K(L+2)$ by the upper bound $3Nh$ at each of at most $2K$ steps. Hence $2\log h\le NL/4$ and $\sum_i\log g_i\le(9/4)NL$. Among the surviving choices one has $\log g_i\le3L$. The unreduced new vector has maximum \textbf{at least $Nh$} by nonnegativity. The loss in log height is therefore at most $2L$.
+
+Denote the chosen integer by $i'$. To realize $i'/N$ by unit edges, use the sharp integer construction on $N\times i'$ with the appropriate orientation. The cost is at most $2+(17/8)L\le(9/4)L$, since $2^{328}\le7^{119}$ bounds the sharp coefficient by $17/8$. Cofacial terminals allow insertion into the neighborhood of the eliminated port. The remaining response polynomial changes by the conductance substitution and an overall positive factor. Taking primitive coefficients cancels this factor. When one port remains, its primitive height is precisely the larger reduced integer of the effective resistance. The corresponding two terminals are still cofacial.
+
+There are $j_i\le2s_i$ eliminations in the piece. All groups in it use at most $m_i+(9/4)Lj_i\le B$ ordinary edges together, and each final graph contributes its exponent at most $b$. Thus
+\[
+\log\mathcal H(R_i)\le m_i b+((9/4)b+2)Lj_i.
+\]
+This includes a piece with no ports, which has height one. Using $b\le1$, $L\ge32$ and $D_*\le(72/128)m/2^t$ in (5) gives
+\[
+\log q\le mb+9Ls_*+2
+               \le m(b+11L/2^t)+19L .
+\]
+The additive term disappears by taking two copies of the same aspect, rotating one, and placing them at equal height. The new reduced integers are $pq,p^2+q^2$, with gcd one. Each iteration at least doubles $\log q$ at no more than twice the cost. Divide by the number of copies and take the limit. This proves (2).
+
+\section{Precision and a shorter cutoff}
+For clarity, the symbols $H,b$ once again denote the reciprocal of the lower coefficient and its finite approximation. The argument up to (2) is valid with any integer $t\ge 1$ and the associated $L,K,B$. With $Q=2^{n+3}$ it is enough to require
+\[
+                   11(4t+32)Q\le 2^t.
+\]
+The cutoff definition gives $J_n=\lfloor Q b\rfloor\ge Q/2$. Since $11(8n+84)\le1024\cdot2^n$, we have $11L/2^t\le1/Q$. Therefore $J_n/Q\le H\le (J_n+2)/Q$. Inverting, the interval width is at most $8/Q=2^{-n}$, proving (1).
+
+The choice $t=2n+13$ used in (1) can be shortened to
+\[
+             t=n+13+\ell,\qquad
+             \ell=\lceil\log_2(n+1)\rceil.
+\]
+Indeed $\ell\le n$, $n+1\le 2^\ell<2(n+1)$, and
+$11(4t+32)\le11(8n+84)\le1024(n+1)$. The sufficient inequality still holds. With the new cutoff recompute $J_n$ by the same finite rule. Both sides of the enclosure and the error estimate in (1) remain valid, and now
+\[
+       B\le 2^{42}\cdot421\,(n+1)^3\,4^n
+\]
+because $2^t\le2^{14}(n+1)2^n$ and $1+5L\le421(n+1)$. This is a bound on graph size. The number of graphs examined by an exhaustive search can grow much faster.
+
+\section*{Verification scope}
+The files \texttt{Place20.lean}, \texttt{Port20.lean} and \texttt{Sample20.lean} in the companion project check the local determinant, divisibility and sampling estimates. The improved budget uses \texttt{CostHeight20.lean}, \texttt{HeightCost20.lean} and \texttt{LimitCost20.lean}. These check the numerical specialization cost, summation, separator constants, precision and the inversion of the supremum bounds from their stated hypotheses. The file \texttt{FastCutoff.lean} checks the shorter choice of $t$ and the graph-size estimate. The graph decompositions, current spaces, network replacement and their assembly are written arguments. Exact independent tests cover 60 marked graphs, two support configurations and 24 examples with ports in two faces. These tests do not evaluate the finite maxima at the full cutoffs.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright The formal results include the universal integer upper bound, its optimality certificate and the precision estimates for the lower coefficient. \texttt{FastCutoff.cut} gives the improved parameter choice. The graph gluing and specialization arguments are mathematical proofs in the second part.\par}
+
+The accompanying \texttt{Kenyon020.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, \emph{Tiling a rectangle with the fewest squares}, \href{https://arxiv.org/abs/math/9411215}{arXiv:math/9411215}, Theorem 1 and Problem 1.
+\bibitem{LT} R.~J. Lipton and R.~E. Tarjan, \emph{A separator theorem for planar graphs}, SIAM J. Appl. Math. 36 (1979), 177--189, \href{https://doi.org/10.1137/0136016}{doi:10.1137/0136016}.
+\bibitem{BSST} R.~L. Brooks, C.~A.~B. Smith, A.~H. Stone and W.~T. Tutte, \emph{The dissection of rectangles into squares}, Duke Math. J. 7 (1940), 312--340.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math/9411215v1\#page=19}{Tiling a rectangle with the fewest squares, \S{}9, Problem 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

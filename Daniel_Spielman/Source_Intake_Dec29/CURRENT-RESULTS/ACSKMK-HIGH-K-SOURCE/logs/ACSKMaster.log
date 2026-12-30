@@ -1,0 +1,22 @@
+ACSKGraph.high_k_source_counterexample (sched : ℕ → ℕ) (a B C δ W : ℝ) (ha : 0 < a) (hB : 0 < B) (hδ : 0 < δ)
+  (hW : 0 < W) (hlo : ∀ᶠ (m : ℕ) in atTop, a * Real.log ↑m ^ 2 ≤ ↑(sched m))
+  (hhi : ∀ᶠ (m : ℕ) in atTop, ↑(sched m) ≤ B * Real.log ↑m ^ 2) :
+  ∃ q,
+    0 < q ∧
+      ∀ᶠ (N : ℕ) in atTop,
+        let k := sched (N ^ 2);
+        ∃ (hN : q + 4 * k < N),
+          have M := weak k / ↑N;
+          have D := N / 4;
+          (padSupp hN D).Connected ∧
+            #(padSupp hN D).edgeFinset = N ^ 2 ∧
+              LegalPrefix hN M D ∧
+                0 < M ∧
+                  (∀ (x y : V N 0 ⊕ Fin (padding N q k)),
+                      if (padSupp hN D).Adj x y then 0 < (padInput hN M D).weight x y ∧ (padInput hN M D).count x y = k
+                      else (padInput hN M D).weight x y = 0 ∧ (padInput hN M D).count x y = 0) ∧
+                    W / (↑N ^ 2) ^ δ < prob (sourceRun hN M D) fun cs => ¬relativeGuarantee (padInput hN M D) cs C
+'ACSKGraph.high_k_source_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACSKGraph.coreMinThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACSKGraph.allLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACSKGraph.minAt_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

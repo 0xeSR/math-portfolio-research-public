@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Returns of periodic resistor networks in spectral coordinates},
+pdfsubject={Kenyon research questions, no. 326}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Returns of periodic resistor\\networks in spectral coordinates}\\[0.4em]
+\large Kenyon research questions, no. 326}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Kenyon highlighted the problem of understanding torus conductance dynamics intrinsically. George's spectral transform places a generic star--triangle orbit on a cover of a Prym variety. We separate the permutation of the boundary labels from the translation and deduce a return criterion stable under changes of basepoint.
+
+\end{abstract}
+
+\section{Conductances as the dynamical variables}
+
+Kenyon describes the resistor locus of a torus dimer system
+and notes the difficulty of understanding the conductance
+dynamics beyond this embedding \cite[p.~6]{K}. The question
+concerns the transformation of the edge parameters. The
+underlying graph returns to its original form after a finite
+sequence of local moves.
+
+On a star with arms $a,b,c>0$, eliminating the central vertex
+gives the three triangle conductances
+\[
+             A=\frac{bc}{a+b+c},\qquad
+             B=\frac{ca}{a+b+c},\qquad
+             C=\frac{ab}{a+b+c}.
+\]
+For instance $a=B+C+BC/A$, by substitution. Thus the moves
+are rational on the generic complex domain and invertible for
+positive local data. Conductances in the spectral problem are
+taken modulo common scaling.
+
+\section{The spectral description}
+
+Take a minimal biperiodic network and a sequence of
+star--triangle moves ending at an isomorphic torus graph,
+with a fixed identification back to the initial chart.
+Use the generic spectral locus of George \cite{G}, including
+his markings at infinity. A spectral triple consists of the
+Laplacian curve $C$, an effective divisor $S$ on its
+normalization and a labeling $\nu$ of the points at infinity
+by the zigzags. In this section $C$ denotes the curve rather
+than a triangle conductance. The involution of the spectral
+curve comes from inversion of both torus coordinates.
+The relevant Prym variety is the connected abelian part of
+the kernel of the norm to the quotient by that involution.
+
+George's Theorems 7.1 and 8.1 identify the return map
+birationally. The curve stays fixed, the labels are
+permuted, and the new divisor class is
+\[
+             [S']=[S]+d(v)-d(\phi_T^{-1}(v))
+\]
+in the notation of \cite[Theorem 8.1]{G}. Here $v$ is the
+chosen reference vertex, $\phi_T$ the graph identification
+in that convention and $d$ the discrete Abel map transported
+through the moves. Differences have degree zero. The divisor
+is generically determined by its class. The motion on the
+marked spectral fiber is thus linearized on a cover of the
+Prym variety. This is the intrinsic description used below.
+
+\section{Exact return after finitely many moves}
+
+Let $m$ be the least positive return time of the initial
+labeling. Once the spectral curve is fixed the translation
+increment $a_i$ is determined by that step's labeling and
+the transported vertex data. Thus $a_{i+m}=a_i$ in the
+degree-zero group. Write $x_i=[S_i]$ and
+$D=\sum_{i=0}^{m-1}a_i$.
+
+\begin{proposition}
+On the marked regular locus the orbit is periodic if and
+only if $D$ is torsion, with zero having order one. For
+$\operatorname{ord}(D)=r$ the least positive return time
+of the marked state is $mr$.
+\end{proposition}
+\begin{proof}
+Any marked return must restore the labeling, so has length
+divisible by $m$. Since $x_{i+1}=x_i+a_i$, a block of length
+$m$ adds $D$. Induction gives $x_{jm}=x_0+jD$. Equality of
+these classes with restored labels gives equality of the
+spectral states on this locus. The birational inverse then
+restores the network class. This proves both assertions.
+\end{proof}
+
+Changing the origins on the successive label sheets can add
+$b_i-b_{i+1}$ to each increment. Summing around a full cycle
+adds $b_0-b_m=0$, so the return test is independent of that
+choice. A further quotient that forgets the marking may
+shorten the return time. The formula uses the marked space
+on which the spectral transform is invertible.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{PrymPeriod.iterateLabels} and \texttt{PrymPeriod.telescope} check summation of translations and cancellation of changes of origin. \texttt{PrymPeriod.blocks} and \texttt{PrymPeriod.returnIff} prove the return criterion after a complete cycle of labels. \texttt{PrymPeriod.recoverStar} checks the elementary inverse star formula. The spectral identification and linearization are George’s theorems.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon326.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon,
+\href{https://arxiv.org/pdf/1203.1256v1\#page=6}{The Laplacian on planar graphs and graphs on surfaces},
+introduction, discussion of conductance dynamics.
+\bibitem{G} T.~George,
+\href{https://arxiv.org/abs/1901.06353}{Spectra of biperiodic planar networks},
+\href{https://arxiv.org/pdf/1901.06353\#page=21}{Theorem 7.1} and
+\href{https://arxiv.org/pdf/1901.06353\#page=23}{Theorem 8.1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

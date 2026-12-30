@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Higher Area Moments of a Uniform Spanning Unicycle},
+pdfsubject={Kenyon research questions, no. 240}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Higher Area Moments of a\\Uniform Spanning Unicycle}\\[0.4em]
+\large Kenyon research questions, no. 240}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For each integer $k\ge2$ the $k$th area moment has a positive domain-dependent leading constant times $n^{2k-2}$ in the planar approximations of Kassel and Kenyon. We give cross-order inequalities for these constants.
+
+\end{abstract}
+
+\par\medskip\noindent\textbf{Attribution and contribution.} This manuscript presents a literature-derived answer to the original question, with the established result credited to Kassel and Kenyon (see the cited sources within the main text). The exposition, any additional arguments, calculations and formal checks are presented separately below; no claim of being the first to resolve the original question is made.\par
+
+
+\section*{Question and result}
+
+For every integer k $\geq$ 2, does the kth moment of unicycle area have a positive leading constant times n\textasciicircum{}(2k$-$2)?~\cite{QuestionSource}
+
+The domain-dependent statement is Corollary~22 of Kassel and Kenyon. Weighting the uniform law by the square of the area expresses all the normalized higher moments using a single bounded continuum area law. Cauchy--Schwarz then yields log convexity.
+
+\section{Moments under the area bias}
+
+\href{https://arxiv.org/pdf/1211.6974v2\#page=29}{Kassel and Kenyon, Corollary 22} gives the asserted positive constants in the stated planar domain approximation setting. The \href{https://arxiv.org/pdf/1203.4858v2\#page=8}{later square version, Theorem 8} further describes the area moments.
+
+For clarity, write $A$ for the number of enclosed lattice faces and let $Q_n$ bias the uniform unicycle measure by $A^2/\mathbb E A^2$. For every $j\ge0$,
+\[\mathfit{\frac{\mathbb E A^{j+2}}{n^{2j+2}}=
+ \frac{\mathbb E A^2}{n^2}\ \mathbb E_{Q_n}[(A/n^2)^j].}\]
+
+Lean checks the identity for arbitrary finite laws. Under the cited limit theorem the right side converges to a positive multiple of a moment of a bounded positive area.
+
+\textbf{Test across orders.} If $a_k$ denotes the resulting constant then $a_{k+1}^2\le a_k a_{k+2}$ by Cauchy--Schwarz, for every $k\ge2$. Each ratio $a_{k+1}/a_k$ is at most the area of the domain in the same normalization.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{UnicycleBatch.moment} checks the finite change-of-measure identity. The scaling theorem and positivity of the continuum moments are used from the literature.\par}
+
+The accompanying \texttt{Kenyon240.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Adrien Kassel, Richard Kenyon, Wei Wu, \href{https://arxiv.org/pdf/1203.4858v1\#page=30}{On the uniform cycle-rooted spanning tree in $\mathbb{Z}$$^{2}$, Version 1, Conjecture 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite exchange routing with an exact first-moment balance},pdfauthor={Sai Suhas Rangineeni}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm i}
+\title{Finite exchange routing with an exact first-moment balance}
+\author{Sai Suhas Rangineeni}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An alternating sequence of the two nearest-neighbor matchings on an arbitrary open chain of \(n\) sites returns every label to its starting site after \(2n\) steps and visits each site exactly twice per label. An explicit reflected modular phase and exact two-time characterization of visits are checked in Lean for every \(n\ge1\). A separate written argument replaces each exchange by a positive bounded-amplitude shaped pulse, realizing any prescribed final matching layer with exactly uniform first-order spatial averaging over the entire continuous control duration. The continuous Hamiltonian, trigonometric integration and physical control proof are written, not end-to-end formal theorems. No hardware experiment or new general dynamical-decoupling principle is claimed.
+\end{abstract}
+
+\section{The checked arbitrary-length finite schedule}
+Label the sites of the open chain \(0,\ldots,n-1\), where \(n\ge1\). At each step activate all disjoint nearest-neighbor bonds of one parity: the bonds with left endpoint \(j\equiv p\pmod2\), \(j<n-1\), for \(p=0\) or \(1\). Swap the two labels on every active bond; unmatched endpoints remain fixed. Alternate the parity at each step. Let \(P_t(i)\) be the position at time \(t\) of a label initially at site \(i\).
+\begin{theorem}[All-length routing certificate]\label{finite}
+For all \(n\ge1\), either initial parity \(p\), and all \(i,j\in\{0,\ldots,n-1\}\),
+\[
+ P_{2n}(i)=i,\qquad
+ \#\{t:0\le t<2n,\ P_t(i)=j\}=2 .
+ \tag{1}
+\]
+More precisely, writing \(s(q)=q\) for \(0\le q<n\) and \(s(q)=2n-1-q\) for \(n\le q<2n\), set
+\[
+ a=\begin{cases}i,&i\equiv p\pmod2,\\
+ 2n-1-i,&i\not\equiv p\pmod2.
+ \end{cases}
+\]
+Then \(P_t(i)=s((a+t)\bmod 2n)\), for every \(t\ge0\).
+In addition, for any \(m\)-step periodic list \(x_m=x_0\) of integers or real numbers,
+\[
+ \sum_{t=0}^{m-1}(x_t+x_{t+1})=2\sum_{t=0}^{m-1}x_t .
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+The parity and position jointly determine the next move. The phase \(q=(a+t)\bmod2n\) has parity \(p+t\pmod2\), because \(2n\) is even. If \(q<n-1\), the label is at \(q\) of matching parity and moves right. If \(q=n-1\), it is unmatched and waits while the phase increases to \(n\). If \(n\le q<2n-1\), its site \(2n-1-q\) has opposite parity and the label moves left. At \(q=2n-1\) the site is zero, unmatched; it waits as the phase wraps to zero. In each case the next site equals \(s((q+1)\bmod2n)\). The initial phase has site \(i\) and parity \(p\), so induction proves the trajectory formula, including the degenerate one-site path.
+
+For \(0\le t<2n\), the phase is a bijection on \(\{0,\ldots,2n-1\}\). Explicitly the inverse time for a phase \(q\) is \(q-a\) if \(q\ge a\), and \(q+2n-a\) otherwise. For a site \(j<n\) its two distinct phase preimages are \(j\) and \(2n-1-j\). Thus precisely their two distinct inverse times constitute the complete set of visits, proving (1). Equation (2) follows from telescoping: the difference between its two sides is \(x_m-x_0\). The modular phase proof, its explicit inverse and the exact two-time visit characterization have also been checked in Lean.
+\end{proof}
+
+For a fixed physical site \(j\), the label occupying it before time \(t\) is \(P_t^{-1}(j)\), since every step is a permutation. Equation (1) says that every incoming label occurs exactly twice over the \(2n\) steps. The same is true of the outgoing list \(P_{t+1}^{-1}(j)\), because \(P_{2n}=P_0\). If a step of equal duration replaces the contribution of that physical site by the arithmetic mean of its incoming and outgoing label values, its complete sequence average is therefore the uniform average of all \(n\) labels. This is the combinatorial balance used below.
+
+\section{A positive finite-duration pulse: written analysis}
+In units where a full SWAP at maximum exchange takes one time unit, use a Heisenberg exchange on two spins \(S_j\cdot S_{j+1}\) with strength \(0\le J(t)\le\pi\). For a Cartesian component write \(D=S_j^\mu-S_{j+1}^\mu\). The exchange propagator, up to scalar phase, is
+\[
+ V(t)=e^{-\ii \theta(t) F/2},\qquad
+ \theta(t)=\int_0^t J(u)\,du ,
+\]
+where \(F\) is the SWAP operator. Since \(F^2=I\) and \(FDF=-D\),
+\[
+ V(t)^\dagger D V(t)=D\cos\theta(t)+\ii FD\sin\theta(t).
+\]
+The sum of the two spin components is invariant. Consequently any pulse with
+\(\int_0^\tau e^{\ii\theta(t)}\,dt=0\)
+averages either spin component to half their sum over its full duration.
+
+\begin{lemma}[Written positive pulse construction]\label{pulse}
+For every target angle modulo \(2\pi\), a nonnegative exchange pulse of duration less than four, with at most three constant pieces, has that endpoint up to scalar phase and zero complex first moment. The duration can be increased by time dilation and inverse amplitude scaling.
+\end{lemma}
+\begin{proof}
+Choose the target representative \(\theta_*=\pi b\), \(3/2\le b<7/2\). A sweep at speed \(\pi\) from \(0\) to \(\pi b\) contributes
+\[
+ \frac{2}{\pi}e^{\ii\pi b/2}\sin(\pi b/2)
+\]
+to the moment. If \(b\ge2\), interrupt the sweep at \(\pi b/2\) by waiting for \(-2\sin(\pi b/2)/\pi\ge0\). This cancels the moment. The duration is \(b-2\sin(\pi b/2)/\pi\), increasing on the interval and strictly less than \(7/2+\sqrt2/\pi<4\).
+
+If \(b<2\), wait at both endpoints for \(-\tan(\pi b/2)/\pi\ge0\) each. Their phasors sum to \((1+e^{\ii\pi b})\) times the waiting time, exactly the negative of the sweep contribution. Here each waiting time is at most \(1/\pi\), so duration is less than \(2+2/\pi<4\). In both cases omitted zero-duration pieces cause no difficulty. Replacing \(t\) by \(t/c\), \(c\ge1\), and \(J\) by \(J/c\) preserves the angle and multiplies the zero moment by \(c\).
+\end{proof}
+
+\section{Written continuous-control extension to a final gate}
+\begin{theorem}[Written continuous-control assertion]\label{physical}
+Let \(n\ge3\). For any simultaneous layer of exchange rotations on an even or odd matching of a path of \(n\) spin-\(\tfrac12\) systems, there is a positive bounded-exchange schedule of \(2n\) alternating matchings, total duration \(T<8n\) in full-SWAP units, whose endpoint is the target layer up to phase and whose full propagator \(U_c(t)\) satisfies
+\[
+ \frac1T\int_0^T U_c(t)^\dagger S_j^\mu U_c(t)\,dt
+ =\frac1n\sum_{k=0}^{n-1}S_k^\mu
+ \qquad(0\le j<n,\ \mu=x,y,z).
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+By Theorem \ref{finite}, the \(2n\)-periodic position list for every label is a cyclic shift of \(0,1,\ldots,n-1,n-1,\ldots,1,0\). The product of the \(2n\) unmodified SWAP matchings is identity.
+
+Begin with parity opposite the target. In the first \(2n-1\) matchings prescribe full SWAPs. In the final matching, whose parity is the target parity, prescribe angle \(\pi+\phi_j\) on each bond instead of \(\pi\), with \(\phi_j\) the desired rotation. The full target layer is the product of its commuting bond rotations; each commutes with the SWAP on the same bond. The endpoint therefore equals the target layer, since the unmodified permutation cycle is identity. Shape each pulse with Lemma \ref{pulse} and equalize every matching's duration to a single value \(\tau<4\), the maximum of the finitely many pulse durations. Unpaired sites are idle.
+
+All completed matchings before the last are spin permutations up to phase. During each matching Lemma \ref{pulse} makes the time-mean conjugated spin component at a paired physical site exactly the average of its two incoming label components. This is the arithmetic mean of its incoming and its hypothetical outgoing component under the unmodified full-SWAP permutation. The same statement is true of the last matching even though its actual endpoint is not a SWAP, because the moment construction is independent of its target angle. At an idle site the incoming and hypothetical outgoing labels agree. Over the full unmodified cycle either label list contains every label twice at each physical site. Equal durations now give (3) as an operator identity on the entire spin Hilbert space. The total duration is \(2n\tau<8n\).
+\end{proof}
+
+For example, a static local-field perturbation \(\sum_{j,\mu}S_j^\mu\otimes B_{j,\mu}\), with time-independent bath operators \(B_{j,\mu}\), has exactly collective first control-frame moment under (3). The spatially centered component thus has zero first integral. This is a statement about an ideal control propagator, not a vanishing exact coupled open-system dynamics. For a weak scaled static perturbation, omitting the centered term changes the propagator at second order in the perturbation strength: the collective term commutes with all exchange controls, and its interaction-frame conjugation of the centered term differs from the frozen one at first order in the collective strength. The second-order Dyson remainder then gives the usual fourth-order failure-probability implication for a projection passed with certainty by the collective-only model. Fast bath dynamics, calibration errors, finite bandwidth and residual couplings are not eliminated by this first-moment argument.
+
+\section{Prior work and exact formal scope}
+Exchange-only permutation decoupling and conversion of local fields to collective couplings are established methods, e.g. West and Fong \cite{WF}. Hickman et al.~\cite{HWKD} gave dynamically corrected arbitrary encoded rotations with nonnegative exchange couplings; Setiawan et al.~\cite{SHKWD} gave robust encoded two-qubit gates with nonnegative couplings and leading hyperfine cancellation. Sun et al.~\cite{Sun} subsequently demonstrated full-permutation decoupling experimentally in triple-dot spin qubits. The general ideas of positive composite pulses, permutation decoupling and first-order dynamically corrected exchange gates are therefore not discoveries claimed here. The specific schedule investigated is the uniform \(2n\)-matching reflecting cycle with the gate included in the last equal-duration shaped matching. Historical priority of this specialized construction is unconfirmed.
+
+The archived Lean source \path{lean}, from the Dec.\ 25 portfolio archive, was migrated to Lean 4.33.0 with the preserved Mathlib pin and independently kernel-replayed. The declaration \path{six_site_cycle} checks the literal six-site alternating routing recurrence \path{route}, \path{position} and \path{visits}, all initial parities and all pairs of sites in (1), with no axioms. The declaration \path{mean_cycle} proves (2) for real lists with \(x_{12}=x_0\) with standard axioms; \path{echo_weights} proves an additional scalar echo identity for the related six-spin schedule. These are part of the same fifteen-declaration replay shared with the thermal and hardware companion manuscripts; they are not independent full paper verifications counted separately.
+
+A new Std-only formalization \path{lean} in Lean 4.33.0 proves the all-\(n\) discrete routing claim, with no physical assumptions beyond the alternating matching recurrence. The endpoints \path{position_phase}, \path{cycle_return} and \path{every_site_twice} prove respectively the literal reflected modular trajectory, the exact return after \(2n\) steps and the existence of two distinct visit times below \(2n\), characterizing every such time by membership in that pair. The integer equation (2), for every period \(m\), is checked by \path{mean_cycle_cleared}; its real or operator version is the same written additive telescoping identity, not a new Mathlib result. Fresh root strict Lean elaboration (warnings as errors) and separate independent kernel replay passed; the endpoint axiom reports contain only Lean's standard axioms (propositional extensionality, quotient soundness, and classical choice for the visit endpoint). 
+
+The principal arbitrary finite-length routing assertion of Theorem \ref{finite} is formally checked. Quantum conjugation, trigonometric pulse integrals, the physical endpoint and operator Hamiltonian moment in Theorem \ref{physical} are not end-to-end Lean formalized. Neither the numerical error reductions from the original six-spin CNOT simulations nor actual experimental performance is claimed as part of this formal result. The original broader exchange-control manuscript, its source data and its full HOLD status are retained separately.
+
+\begin{thebibliography}{9}
+\bibitem{WF} J.~R.~West and B.~H.~Fong, \emph{Exchange-only dynamical decoupling in the three-qubit decoherence free subsystem}, New J.\ Phys.\ 14, 083002 (2012); arXiv:1203.4296.
+\bibitem{HWKD} G.~T.~Hickman, X.~Wang, J.~P.~Kestner and S.~Das Sarma, \emph{Dynamically corrected gates for an exchange-only qubit}, Phys.\ Rev.\ B 88, 161303(R) (2013); arXiv:1303.6950.
+\bibitem{SHKWD} F.~Setiawan, H.-Y.~Hui, J.~P.~Kestner, X.~Wang and S.~Das Sarma, \emph{Robust two-qubit gates for exchange-coupled qubits}, Phys.\ Rev.\ B 89, 085314 (2014); arXiv:1312.0949.
+\bibitem{Sun} B.~Sun et al., \emph{Full-permutation dynamical decoupling in triple-quantum-dot spin qubits}, PRX Quantum 5, 020356 (2024); arXiv:2208.11784.
+\end{thebibliography}
+\section*{AI disclosure}
+AI tools assisted with developing and checking arguments, formalization, and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}

@@ -1,0 +1,10 @@
+# R177 / Charles Smart — actual perpendicular compensation and assembled exponent inequality
+Private mathematical verification checkpoint, 27 December 2026. 12 fresh named Lean 4.33 strict compiler and independent kernel passes, prior source SmartScaling.from_five reused (not recounted).
+
+Actual PSD Cauchy–Schwarz including the zero-denominator case; actual shift A−λI PSD for the elliptic matrix. For each orthonormal perpendicular basis vector e_i and p in the original plane, apply PSD Cauchy to A−λI and sum to prove directly
+sum_i [e_i·Ap]^2 ≤ [T−lλ]·(p·Ap),
+where T=sum_i e_i·Ae_i and l=#perpendicular directions. This is an alternative elementary proof of the source trace compensation, no maximum-direction or square root of matrix needed. Verified actual perpendicular cross Cauchy and dual basis |x·y|/GramW ≤ ||p||||q|| from Gram positivity.
+
+Main named theorem actual_dual_exponent_bound starts with the actual finite-coordinate vectors, orthonormal complement, elliptic A, positive real-square-root data, and the actual limiting viscosity inequality for every rank-one covariance (the CIL/compact real-analysis input). By the prior verified Hessian/covariance contraction derives equation (5); by actual geometric compensation discharges every scalar premise of the earlier source from_five theorem. It concludes the source strict exponents and product inequality with k=lλ/Λ. The scalar equation (5) is no longer a premise. For actual n-dimensional real space l=n−2 follows from the standard orthogonal complement dimension theorem.
+
+Remaining core real/PDE realization: cited homogeneous fundamental solutions and composition of real subjets, minimum of log-wedge functional, CIL theorem-on-sums plus compact limiting A extraction and real-log derivative; real spectral/covariance and orthonormal basis/positive-root realization. Planar global gradient diffeomorphism and Legendre uniqueness still external. Not complete R177 PDE Lean verification; no priority assertion. AI assisted.

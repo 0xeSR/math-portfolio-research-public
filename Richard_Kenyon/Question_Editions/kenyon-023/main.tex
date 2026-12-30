@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Optimal rates for successive rectangle cuts},
+pdfsubject={Kenyon research questions, no. 23}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Optimal rates for successive rectangle cuts}\\[0.4em]
+\large Kenyon research questions, no. 23}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We optimize the two moves of Kenyon's construction under three rate conventions. With a fixed prefactor the optimal uniform area rate is $2^{-2/3}$. We also prove a strict improvement on the conjectured golden lower bound for the wider class of all successive square-tiled transverse strips. For rows of congruent squares spanning either side we obtain the sharp rate $3/4$ with unit prefactor, also optimal step by step.
+
+\end{abstract}
+
+\section*{Question and result}
+
+How small can the area decay rate be in the successive algorithms of Kenyon's Section~4, and is $(3-\sqrt5)/2$ a lower bound?~\cite{QuestionSource}
+
+The source asks about similar algorithms without specifying a formal class. We give sharp answers for the two moves in the construction and a limiting formula for all transverse strips leaving a single active rectangle. We count every individual square. A bound relative to the initial area with prefactor one differs from a bound relative to the immediately preceding area. The concluding counting argument uses the single-rectangle condition.
+
+Kenyon's construction in Section~4 of \cite{Kenyon} uses two types of transverse strip. His question about optimizing similar algorithms admits several rate conventions. We fix the move set and optimize under two uniform area criteria. The results concern this move set only.
+
+\begin{theorem}
+Write $A_j$ for the area remaining after $j$ individual squares. For every rectangle of initial aspect at most two, allow a schedule depending on that rectangle. The least $r>0$ for which $A_j\le M r^j A_0$ holds for every $j$ and every input with one common finite $M>0$ is $2^{-2/3}$. One may take $M=9/2$. With $M=1$ required, the least rate is $r=(3+d)/4$, where $d$ is the unique root in $(0.04718,0.04719)$ of
+\[
+ (1-d)((3+d)/4)^{17}=d(1-17d).
+\]
+\end{theorem}
+\section{The two-move problem}
+
+An input has sorted lengths $x\ge y>0$, initially $x\le2y$. At a block boundary $F$ removes a full square, costing one, and $H$ removes two half-side squares in a transverse strip, costing two. In either case the still-active region is again a rectangle after the complete move. We count the uncovered area between the two squares of $H$. The normalized area bound under consideration is $A_j\le M r^j A_0$ for \textbf{every} prefix, including $j=0$. The positive constants $M,r$ are shared by all inputs. Schedules may depend on the input. A completed tiling has uncovered area zero thereafter.
+
+The finite-horizon predicate \textbf{Plan} stores a remaining budget $C$ and two sorted sides. A full cut sends $C$ to $Cr$. A half cut first tests $xy-y^2/4\le Cr$ and sends $C$ to $Cr^2$ at the completed strip. Each recursion level is a whole move. When $y=0$ the remaining area is zero and a word can be padded by null moves. Having a plan to every finite depth is equivalent to having a single infinite or padded schedule. For each fixed input take the finitely branching tree of feasible prefixes and follow a child with arbitrarily deep descendants. No measurable choice of schedules over inputs is required. Both upper bounds below in fact give simple deterministic policies.
+
+\section{Allowing a fixed prefactor}
+
+Put $r=2^{-2/3}$. Use the row containing $t=y/x$ in this table, resolving shared endpoints by the first such row.
+
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Initial $t$ & Word & Cost & Sorted output divided by $x$ & Sum divided by $x$\\
+\midrule
+$[1/2,2/3]$ & $F$ & 1 & $t,1-t$ & $1$\\
+$[2/3,3/4]$ & $FF$ & 2 & $2t-1,1-t$ & $t$\\
+$[3/4,4/5]$ & $FFF$ & 3 & $3t-2,1-t$ & $2t-1$\\
+$[4/5,6/7]$ & $HFF$ & 4 & $2-2t,3t/2-1$ & $1-t/2$\\
+$[6/7,1]$ & $HF$ & 3 & $1-t/2,3t/2-1$ & $t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row ends in the starting aspect interval. The ratios of the final to initial sums of sides are bounded, in order, by $2/3$, $1/2$, $1/2$, $1/3$ and $1/2$. Squaring gives at most $r^k$ in each case. Hence an initial budget $C\ge(x+y)^2$ suffices at every block boundary. At any of the at most three intermediate square times the remaining area is at most the starting area, bounded by $C/4=C r^3$. Finally $(x+y)^2\le(9/2)xy$ for these initial aspects.
+
+\subsection{Why a square cannot be used to evade the lower bound}
+
+Suppose an exponential rate $0<r<1$ works. Any positive state $(C,x,y)$ from which all depths are feasible satisfies
+\[
+(1-r)x^2\le4C.
+\]
+
+Indeed after $n$ moves the area is at least $xy-ny^2$ and the budget at most $Cr^n$. Set $n=\lfloor x/(2y)\rfloor$. Then $xy\le2Cr^n$ and $x<2(n+1)y$. Use $(n+1)(1-r)r^n\le1$.
+
+Let $U$ be the set of states with irrational $x/y$ viable at every depth. Both cuts and reordering preserve irrationality. At least one of the two successors stays in $U$ since the first choice is binary. Taking closure preserves the size inequality and the existence of a successor. The two successor maps are continuous and the union of the inverse images of the closed set is closed. In particular $(M,1,1)$ lies in this closure by approaching the square through irrational inputs. This reasoning denies a zero-area but positive-length limiting state an arbitrarily cheap termination. 
+
+On the resulting orbit only the following states and marks occur.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Shape & Mark $p$\\
+\midrule
+$x=y$ or $y=0$ & $x^3$\\
+$x=2y$ & $x^3/4$\\
+$2x=3y$ & $y^3/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both cuts preserve this list after sorting, with $0\le p\le x^3$ and $p\le2^k p'$ at cost $k\in\{1,2\}$. These four transitions per move follow by direct substitution. If $4r^3<1$, after $n$ moves of total cost $j\ge n$ we have
+\[
+(1-r)^3\le 4^j(1-r)^3 p_j^2\le64 M^3(4r^3)^j\le64 M^3(4r^3)^n.
+\]
+
+Letting $n$ increase contradicts positivity of the left side. This proves sharpness.
+
+\section{Fixing the prefactor to one}
+
+Write $r=(3+d)/4$. The polynomial $(1-d)r^{17}-d(1-17d)$ changes sign between $0.04718$ and $0.04719$. Choose any root there. We show it gives the least possible rate, which also proves uniqueness in that interval.
+
+\textbf{Necessary.} At $(1,1-d)$ the first half-size square leaves the exact fraction $r$. If a smaller rate is required, the first move must be full. It leaves area $d(1-d)$ with shorter side $d$. The next 16 individual squares can remove at most $16d^2$. In the formal proof one can even allow 16 complete moves, since each removes at most $d^2$ and the budget decreases at least once per move. Thus the rate must be at least $(d(1-17d)/(1-d))^{1/17}=r$.
+
+\textbf{Sufficient.} At a balanced rectangle let $u=1-y/x$. If $u\le d$, use $H$. The initial area fraction after one square is $(3+u)/4\le r$ and the fraction after both is $(1+u)/2\le r^2$. The new rectangle is balanced. Otherwise choose $F$ and keep taking full squares until balanced again. During such a run, after $k$ full squares and before any further reversal of the axes, the remaining fraction is $u(1-ku)/(1-u)$. It suffices to prove
+\[
+u(1-ku)\le(1-u)r^k\quad(d\le u\le1/2,\ k\ge1).
+\]
+
+For $k\le10$ the left is at most $1/(4k)$ and $2k(3/4)^k\ge1$. For $k\ge11$ the ratio decreases on this interval because $k(2u-u^2)>1$. At $k=17$ evaluate at $d$. At $11\le k\le21$ with $k\ne17$ use $0.04718$ as a smaller argument and $(3+0.04718)/4$ as a smaller rate. All ten rational comparisons hold. At $k\ge22$ the numerator is nonpositive. The ten rational comparisons can also be checked by clearing the denominators.
+
+\section{Scope}
+
+This answers two natural uniform versions for the two moves specified by Kenyon. The stronger requirement that every individual removal improve on the immediately preceding area by the same factor gives $(3-\sqrt2)/2$ by the one-step calculation below. Arbitrary full-span square-tiled strips include these two moves, so their optimum with prefactor is at most $2^{-2/3}$. The lower argument uses the four-shape closure and is specific to the two moves. It should not be transferred to larger menus.
+
+\paragraph{One-step comparison.}
+Put $e=(\sqrt{2}-1)/2$. Use $F$ at aspect at least $1+e$ and $H$ below it. All block-boundary aspects stay in $[1,1/e]$. A full square removes at least fraction $e$. The first of a pair removes at least $1/(4(1+e))=e$, and the second fraction is larger. At input $1+e$, either choose the pair, or the first full cut leaves a $1$ by $e$ rectangle in which the next square removes at most fraction $e$. This proves the one-step assertion.
+
+\section{Finite envelopes for the full strip class}
+
+Allow a fixed multiplicative prefactor. A move removes from one end of the long dimension a full transverse strip of width $r$ times the short side, leaving the corner rectangle at the other end. Tile the strip by $k$ squares with real side lengths. Count every square, including those inside a move. Consider either the paper's menu $(r,k)=(1,1),(1/2,2)$, or \textbf{all} finite square-tiled strips. For either menu let $\lambda_*$ be the infimum of $\lambda$ for which every input of aspect in $[1,2]$ has a strategy leaving area at most $C\lambda^n$ after $n$ squares, uniformly in the input and $n$. One may start instead at an arbitrary aspect $x\ge1$ after the usual initial $\lfloor x\rfloor-1$ unit removals. Here is an elementary-number formula for the sharp rate, together with bounds.
+
+Start with sides $(1,t)$, $1/2\le t\le1$. Enumerate words of cost at most $n$ in the menu, including the empty word. From ordered sides $u\ge v$, replace them by $(u-rv,v)$ in either possible new order. Record the interval of $t$ for which all chosen inequalities hold and the \textbf{final} ordered sides $u',v'$ satisfy $u'\le 2v'$. Require nonnegative sides. The determinant of the transformation is $\pm1$, so a balanced final pair is strictly positive.
+
+Each retained word gives an interval $J_w$ and an affine function $h_w(t)=u'$. Define the rational number
+\[
+D_n=\inf\left\{s:\ [1/2,1]\subseteq
+\bigcup_w\big(J_w\cap\{h_w\le s\}\big)\right\}.
+\]
+
+This is a finite calculation with rational numbers. Take the upper bound of the lower envelope on the subdivision by interval endpoints and pairwise intersections of the affine functions, including one-sided limits. The answer is
+\[\mathfit{\boxed{\displaystyle \lambda_*=\inf_{n\ge1} D_n^{\,2/n}
+=\lim_{n\to\infty}D_n^{\,2/n}},\qquad
+0.38291344\le\lambda_*\le 2^{-2/3}<0.630 .}\]
+
+The infimum is an exact limiting expression. These bounds are not a high-precision evaluation or a two-sided error estimate for the limit.
+
+For the wider menu the possibilities for $r$ at cost $k$ are finite. By \href{https://arxiv.org/pdf/math/9411215\#page=5}{the electrical proof in \S{}3}, the numerator and denominator are bounded by $2^k$ using a spanning-tree count and a two-forest count. For each candidate, existence of a tiling by $k$ squares is a real feasibility test on their sizes and lower corners with pairwise disjoint interiors and the required total area. Alignment follows by propagating along positive-length interfaces. The width obeys $r\le k$ by projection. strips23.py implements the finite test for the two-cut menu and optionally equal-square bands. The upper bound for both classes follows from the policy proved above.
+
+\textbf{Why it is sharp.} Concatenating balanced outputs gives $D_{m+n}\le D_mD_n$. Repeating a word selection of budget $n$ gives the rate $D_n^{2/n}$ with a uniform prefactor, since each block of at most $n$ squares shrinks the longest side by at least that factor's square root raised to $n$. Intermediate untiled sets are contained in the preceding rectangle. Use $D_n<1$ when repeating so no selected block is empty. Submultiplicativity gives the limit.
+
+Conversely suppose area is $O(\gamma^{2n})$, $0<\gamma<1$. Work first at irrational aspect, so no finite completion is possible. From time $n$ the sum of all future side lengths is at most $C'\gamma^n$ by the geometric series. At a completed cut this bounds each remaining dimension by projection, since the area left forever is zero. If time $n$ falls inside a strip, its eventual remaining rectangle still has the old short dimension, so this is at most $C'\gamma^n$. Each of the at most $n$ squares already used in that strip has side at most the old short dimension. Projection therefore bounds the dimensions at the last completed cut by $(n+1)C'\gamma^n$.
+
+We can end balanced for at most this same budget with only a further polynomial factor. If already balanced, stop. Otherwise trace back to the last change in which dimension is larger. There must be one since a non-reversing cut cannot increase aspect. From that change until now the short side has stayed fixed and the removed widths sum to at most $n$ times that side. Just after the change, therefore, the longest side was at most $(n+1)$ times its final value. It equals the old short side $v$. If the pre-change rectangle was balanced, stop there. Otherwise its sides were $x,v$ with $x>2v$. The crossing cut cost $k$ with $x-rv\le v$ and $r\le k$. Replace that cut by $\lceil x/v-2\rceil\le k$ ordinary full squares. The new sides are between $v$ and $2v$. This proves $D_n\le2(n+1)^2 C'\gamma^n$ on irrational inputs. The finite union of closed word intervals at this threshold includes their closure, giving all inputs. Taking roots proves the reverse inequality.
+
+\section{A strict gap above the golden rate}
+
+Let $\phi=(1+\sqrt5)/2$. A one-square reverse move is a shear with Euclidean operator norm $\phi$. For $k\ge2$ the reverse norm is at most $b^k$ with $b=39/25$, since $r\le k$ and $k b^k\le b^{2k}-1$. The elementary norm estimate follows by completing a square, as in Strip23. This alone proves $\phi^{-2}$ is a lower bound for an individual irrational input with exponential decay. Greedy cuts attain it on the golden rectangle.
+
+A uniform algorithm faces an additional obstruction. Take unnormalized inputs $(x,1)$ with $1\le x\le2$, budget $n=25m$, and $g=1547/2500$. Pad unused budget with identity moves. Call all slots in multiple-square moves and all padding slots exceptional. If both final sides are at most $g^n$, and $d$ is the number of exceptional slots, reversing gives
+\[
+1\le g^n a^{n-d}b^d,\qquad a=16181/10000>\phi .
+\]
+
+Since $g^{25}a^{24}b<1$, necessarily $d<m$.
+
+Encode each ordinary slot by one of two order choices. For a cost-$k$ exceptional block use $k$ slots. Store one bit per slot of each of the numerator and denominator minus one, a bit for the end of the block and a bit for the new order. This needs 16 symbols. A seventeenth exceptional symbol denotes padding. Thus the number of relevant words is at most
+\[
+256^m(2+17/256)^{25m},
+\]
+
+by assigning weight $1/256$ to every exceptional symbol. For any fixed word the successful inputs have diameter at most $g^{2n}$, since the determinant of two output vectors is, up to sign, the difference of their input aspects. Both products in that determinant lie between zero and $g^{2n}$. The total covered length is less than one because
+\[
+256\big((2+17/256)g^2\big)^{25}<1.
+\]
+
+Count23 checks the weighted count, the defect bound and the strict inequality. If the rate were below $g^2$, the previous polynomial-prefactor argument would give such a cover for all sufficiently large $m$, a contradiction.
+
+
+\section{Changing the direction of a strip}
+
+There is another exact optimum if either side may be
+spanned. At each move take a complete row of any
+number of congruent squares from a side of the current
+rectangle, leaving a rectangle beyond it. The row must
+be completed before starting a new one. Rows may have
+different sizes and orientations. A complete rectangular
+array of congruent squares gives the same area sequence
+as successive parallel rows. In a finished rectangle
+the convention is to pad the schedule with zero area.
+
+\begin{theorem}
+For initial aspect at most two the sharp rate in this
+class is $3/4$ both for $A_{j+1}\le r A_j$ and for
+$A_j\le r^j A_0$. Neither statement allows a separate
+constant prefactor.
+\end{theorem}
+
+\begin{proof}
+Let $x\ge y$ be the sorted lengths. Maintain $x\le4y$.
+If $3x\ge4y$, take a square of side $y$. This removes
+at least one quarter and $y/3\le x-y\le3y$. Otherwise
+take two squares of side $x/2$, spanning the \emph{long}
+side. Each removes at least a quarter of the area at
+the start of that row, and $y-x/2\ge x/4$. Both
+choices preserve the bound on aspect.
+
+For the converse suppose $0<r<3/4$. Choose an integer
+$n>32$ so large that $n(3-4r)>1$. Set
+$d=1/(4n)$ and start with sides $x=1+d$ and $1$.
+Then $r<1-x/4$. Any row of at least two squares has
+side at most $x/2$ per square and therefore leaves
+fraction at least $1-x/4$ after the first square.
+A one-square first row must take the unit square.
+The remainder is $1$ by $d$, in which every later
+square has side at most $d$. After another $n$
+squares the remaining area is at least
+$d-nd^2\ge d/2=1/(8n)$. The proposed bound gives
+at most $2(3/4)^n<1/(8n)$, since
+$16n(3/4)^n<1$ at $32$ and decreases thereafter.
+This proves both claims.
+\end{proof}
+
+\paragraph{An infinite schedule for the original moves.}
+There is a definite choice in the earlier finite-depth
+argument. At any viable state take the full square
+whenever its successor permits every depth. Otherwise,
+some finite horizon $m$ rules out that successor.
+For every $n$ the original plan of depth $m+n+1$
+must therefore start with the half strip. It meets
+its intermediate area bound and its successor admits
+depth $n$. Iterating gives one infinite schedule. The
+completed costs increase by one or two, and the latter
+step accounts for its missing intermediate time
+exactly once. Thus every individual square count has
+a unique remaining area. The rule is a mathematical
+selection from feasible schedules. The explicit
+policies above avoid testing infinitely many horizons.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{CriticalCut.both\_optima} proves the two uniform optima in the finite-depth formulation. \texttt{Rect23.necessary} and \texttt{Rect23.uncovered} verify the weighted counting obstruction. The geometric strip encoding and finite envelopes are proved in the text. \texttt{ForeverCuts.optima} transfers both finite-depth optima to single infinite schedules. \texttt{ForeverCuts.uniqueCost}, \texttt{ForeverCuts.exhausted} and \texttt{ForeverCuts.uniqueRoot} check every time, area exhaustion and uniqueness. \texttt{StripRate.optimum} proves the two sharp bounds for congruent rows with either orientation.\par}
+
+The accompanying \texttt{Kenyon023.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Kenyon} R.~Kenyon, \emph{Tiling a rectangle with the fewest squares}, \href{https://arxiv.org/abs/math/9411215}{arXiv:math/9411215}, Section~4.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/math/9411215v1\#page=6}{Tiling a rectangle with the fewest squares, Paragraph giving a conjectural lower bound for $\lambda$}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

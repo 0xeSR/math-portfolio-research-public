@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Exact Arc Counts and Finite Certificates for Square Sandpile Tilings}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the exact lattice-point count recurrence for a family of ternary Stern--Brocot polygons used in candidate Apollonian square sandpile tilings. The count differs from $\ell^2/14$ by an explicit linear error for every odd $\ell$, with a closed formula when $\ell$ is a power of three. We prove a total area identity for recursive Descartes patch multiplicities at every square side length. We also establish an independent finite certificate: parity-boundary cancellation and total area imply a genuine tiling; compatible local increments glue to a unique integer potential; ordered boundary-cycle burning and local interior resistance certify its exact least-action property. Five Lean modules check the finite arithmetic and certificate implications. These results do not establish the local geometric and odometer interface conditions for every Apollonian placement, and therefore do not resolve the full square sandpile open problems.
+\end{abstract}
+
+\section{Context and scope}
+Pegden and Smart \cite[Open Problems 2 and 3]{PS} ask for sharper pattern convergence in the square Abelian sandpile, and for the absence of interior pattern defects when the side length is a power of three. Levine, Pegden and Smart \cite{LPS} give the Apollonian tiles and their integer superharmonic representatives for the square lattice. The recursive geometry of patches and strings, including ternary recursive boundary curves, arises in Paoletti's work \cite[Section 5.6]{P} and in related work of Caracciolo, Paoletti and Sportiello \cite{CPS}. We study a precise finite counting and certificate formulation of this geometry, not a claim of priority for the underlying curves or patch structure.
+
+The first two theorems below are unconditional integer and lattice-geometric statements. The later certificate theorem applies to any finite candidate tiling satisfying its explicit input conditions. A separate proposed full construction for the sandpile requires substantial additional contact-path, tile-incidence and local-height checks that are not asserted here.
+
+\section{The recursive lattice polygons}
+For each odd positive integer $\ell$ put $q_\ell=(\ell-1)/2$. If $\ell\ge3$ there are unique odd $\ell'\ge1$ and $e\in\{0,1,2\}$ with
+\[
+ \ell=3\ell'+2e,\qquad q_\ell=3q_{\ell'}+e+1.
+ \tag{1}
+\]
+Indeed for $q=q_\ell\ge1$, division of $q-1$ by three gives $q'=\lfloor(q-1)/3\rfloor$ and $e=(q-1)\bmod3$, with $\ell'=2q'+1$. Iterating gives a finite digit list.
+
+For a finite digit list $\mathbf e=(e_1,\ldots,e_k)$, recursively define $q(\varnothing)=0$,
+$q(e,\mathbf e')=3q(\mathbf e')+e+1$. For vectors $a,b\in\Z^2$, construct a list of steps by
+\[
+ {\cal S}_{\varnothing}(a,b)=(),\qquad
+ {\cal S}_{(e,\mathbf e')}(a,b)
+ ={\cal S}_{\mathbf e'}(a,a+b),\
+ \underbrace{(a+b),\ldots,(a+b)}_{e+1\text{ copies}},\
+ {\cal S}_{\mathbf e'}(a+b,b).
+ \tag{2}
+\]
+For the polygon $\Delta_\ell$ use the digit list of $\ell$, with $a=(1,0)$, $b=(0,1)$. Starting at $(q_\ell,0)$, a step $(s,t)$ in the list moves by $(-s,t)$. The polygon is bounded by this path and the two coordinate-axis segments to the origin. For $\ell=1$ it is just the point $(0,0)$.
+
+\begin{lemma}
+The path ends at $(0,q_\ell)$, is the graph of a decreasing convex function, and consists of primitive lattice segments. If $B_\ell$ denotes the number of its primitive steps and $L_\ell$ the doubled area between the path and its chord, then
+\[
+ B_1=L_1=0,\qquad
+ B_\ell=2B_{\ell'}+e+1,\quad
+ L_\ell=2L_{\ell'}+q_{\ell'}(q_\ell+e+1).
+ \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+For any input $a,b$, induction in (2) gives total displacement $q_\ell(a+b)$. Every listed step is a positive integer combination of $a,b$, since the assertion passes to the bases $(a,a+b)$ and $(a+b,b)$.
+
+Write $[a,b]=a_1b_2-a_2b_1$. If $[a,b]=1$, both child bases are unimodular. Every listed step has an integer companion with determinant one: this holds recursively in each child basis, and a middle step $a+b$ has companion $b$. Such a vector is primitive, since any common divisor of its coordinates would divide the determinant.
+
+For chronological order, suppose $[a,b]\ge0$. A left step is $ra+s(a+b)$, a middle step is $a+b$, and a right step is $t(a+b)+wb$, with $r,s,t,w>0$. Their cross determinants from left to middle, middle to right, and left to right are
+\[
+ r[a,b],\qquad w[a,b],\qquad (rt+rw+sw)[a,b].
+\]
+All are nonnegative, and inside each recursive list the same statement holds by induction. For the initial standard basis the step coordinates are positive and the ratios $t/s$ occur in nondecreasing order. Because the path is traversed with decreasing first coordinate, its graph as a function of the first coordinate is convex. Its monotonicity and endpoint sums give the stated simple polygon.
+
+The length of the list gives the first recurrence in (3). For a list of positive-coordinate steps $s_1,\ldots,s_m$, elementary summation of signed determinants in the polygon area formula gives the doubled gap from the chord as
+\[
+ \sum_{i<j}[s_i,s_j].
+\]
+More generally, concatenating two lists adds their individual cross sums and the determinant of their total vectors. In (2) the three blocks have total vectors
+$q'(2a+b)$, $(e+1)(a+b)$ and $q'(a+2b)$, where $q'=q_{\ell'}$. The middle block has zero cross sum. The cross terms between blocks total
+\[
+ (3q'^2+2(e+1)q')[a,b]=q'(q_\ell+e+1)[a,b].
+\]
+Induction gives the second recurrence at the standard basis.
+\end{proof}
+
+Define $f_\ell$ to count the points of $\Delta_\ell\cap\Z^2$ with first coordinate at least one.
+
+\begin{theorem}\label{thm:count}
+For $\ell=1$, $f_1=0$. For every odd $\ell\ge3$,
+\[
+ f_\ell=2f_{\ell'}+2q_{\ell'}^2+2(e+1)q_{\ell'}
+             +\frac{(e+1)(e+2)}2 .
+ \tag{4}
+\]
+For every odd $\ell\ge3$ one has
+\[
+ 0\le14 f_\ell-\ell^2\le13q_\ell.
+ \tag{5}
+\]
+When $\ell=3^k$, $k\ge0$, the exact formula is
+\[
+ 14f_{3^k}=9^k+6\cdot2^k-7.
+ \tag{6}
+\]
+\end{theorem}
+\begin{proof}
+For $\ell\ge3$, the polygon has area $(q_\ell^2-L_\ell)/2$, by subtracting the chord gap from the triangle of side lengths $q_\ell$. Its boundary contains $2q_\ell+B_\ell$ lattice points by primitivity of the segments and counting each vertex once. Pick's theorem gives the count of all lattice points as area plus half the boundary count plus one. Removing the $q_\ell+1$ points on the vertical axis gives
+\[
+ 2f_\ell=q_\ell^2-L_\ell+B_\ell.
+\]
+Inserting (1) and (3) proves (4), including the base case by direct inspection.
+
+Put $E_\ell=14f_\ell-\ell^2$. Equation (4) gives the exact recurrence
+\[
+ E_1=-1,\qquad
+ E_\ell=2E_{\ell'}+4e q_{\ell'}+3e^2+9e+7.
+ \tag{7}
+\]
+Inductively $E_\ell\ge-1$ for all $\ell$, and once $\ell>1$ it is positive, since the last constant is at least seven. Also $E_1\le0=13q_1$. If $E_{\ell'}\le13q_{\ell'}$, then
+\[
+ E_\ell\le(26+4e)q_{\ell'}+3e^2+9e+7
+          \le13(3q_{\ell'}+e+1).
+\]
+The last inequality is immediate for $e=0,1,2$ (the three constant terms are $7,19,37$, at most $13,26,39$). This proves (5). For $\ell=3^k$ all digits are zero, $E_{3^k}=2E_{3^{k-1}}+7$, so $E_{3^k}=6\cdot2^k-7$ by induction. This proves (6).
+\end{proof}
+
+In particular $f_\ell/\ell^2\to1/14$ for arbitrary odd side lengths, with an explicit $O(1/\ell)$ error rather than a subsequential limit only.
+
+\section{The recursive area balance}
+Here we use only the curvatures and indexed numbers of tiles, without asserting the seam geometry. In the notation of \cite{LPS}, a tile of a circle of curvature $c>0$ consists of $c$ unit squares, while a line is assigned area zero. A Descartes cell has parent curvatures $(a,b,c)$, child curvature $d$, and sum $\sigma=a+b+c$. Its three subcells have parent triples $(a,b,d)$, $(b,c,d)$, $(c,a,d)$ and child curvatures
+\[
+ 2(a+b+d)-c,\quad 2(b+c+d)-a,\quad 2(c+a+d)-b.
+ \tag{8}
+\]
+These are the Descartes reflections in the excluded parent, and sum to $6d+3\sigma$. The parent-curvature sums of the three subcells sum to $3d+2\sigma$.
+
+Given the odd size $\ell$, a cell of size one produces no tiles. A larger cell with $\ell',e$ as in (1) has three sectors indexed by $\Delta_{\ell'}\cap\Z^2$, with child-tile counts as follows. If $e=0$ the apexes coincide and the three common axes are counted once, so there are $3f_{\ell'}+1$ child tiles: each sector contains $f_{\ell'}+q_{\ell'}+1$ centers, each common axis contains $q_{\ell'}+1$, and the central point is shared by all three. The three cones determined by cyclic vectors $v_1+v_2+v_3=0$ with $[v_i,v_j]>0$ for successive pairs have disjoint interiors, so these are exactly the ray duplications in this case. If $e=1$, the three indexed sectors contribute $3(f_{\ell'}+q_{\ell'}+1)$ tiles. If $e=2$, three indexed columns of $q_{\ell'}+1$ additional child tiles are included. For both nonzero digits we count placements with multiplicity; possible geometric overlap is not assumed absent. Together the child-tile multiplicity is
+\[
+ m_d=3f_{\ell'}+3e q_{\ell'}+(e+1)(e+2)/2.
+\]
+One also includes $e q_{\ell'}$ tiles of each parent curvature, the string multiplicities of the candidate construction. All three subcells have size $\ell'$.
+
+Let $F_\ell(a,b,c,d)$ be the total area with multiplicity of the tiles generated by the entire recursive cell, using the above counts and (8).
+
+\begin{theorem}\label{thm:area}
+For all odd positive integers $\ell$,
+\[
+ 2\bigl(F_\ell+f_\ell\sigma\bigr)
+ =q_\ell(q_\ell+1)(d+\sigma).
+ \tag{9}
+\]
+For the corner cell with $d=\sigma=1$, take four copies. Include a central patch of unit squares with multiplicity $4f_{n}+1$ for odd $n$, and $4(f_{n-1}+q_{n-1}+1)$ for even $n$, where the corner-cell size is $n$ or $n-1$ respectively. The total area with multiplicity is exactly $n^2$ for every integer $n\ge1$.
+\end{theorem}
+\begin{proof}
+The base case $\ell=1$ is immediate. In the induction step set $q'=q_{\ell'}$ and $f'=f_{\ell'}$. By (8), the sum of the three subcell identities (9) gives
+\[
+ 2\sum F_{\ell'}=
+ q'(q'+1)(9d+5\sigma)-2f'(3d+2\sigma).
+\]
+The current patch contributes $m_d d+e q'\sigma$. Add this to the subcell areas and include the term $f_\ell\sigma$. Using (4) and collecting coefficients gives
+\[
+ 2(F_\ell+f_\ell\sigma)
+ =\bigl(9q'^2+(9+6e)q'+(e+1)(e+2)\bigr)(d+\sigma),
+\]
+which equals $(3q'+e+1)(3q'+e+2)(d+\sigma)$, proving (9).
+
+For the corner cell, (9) says $F_\ell=q_\ell(q_\ell+1)-f_\ell$. For odd $n$ the given central count is that of four sectors sharing their four coordinate rays and common center, exactly as in the three-sector argument. The sum over four corners and the central patch is
+$4q_n(q_n+1)+1=(2q_n+1)^2=n^2$. For even $n$, the four indexed shifted sectors have total multiplicity $4(f_{n-1}+q_{n-1}+1)$, and the sum is
+$4(q_{n-1}+1)^2=n^2$. This is an identity of area with multiplicity, prior to any claim of geometric disjointness.
+\end{proof}
+
+\section{A finite tiling and least-action certificate}
+We next prove a general sufficient certificate for a proposed placement. It separates global elementary conditions from the difficult task of verifying local Apollonian geometry.
+
+Let $Q=[0,n]^2$, its grid of unit squares, and let $\mathcal T$ be a finite indexed family of tiles that are unions of unit lattice squares. The area of a tile is its number of unit squares. A selected subfamily may be represented by its mod-two cell chain $A$; the cell chain of $Q$ is denoted by $B$.
+
+\begin{lemma}\label{lem:parity}
+If $\partial A=\partial B$ as mod-two edge chains and the total area of the entire indexed family is $n^2$, then every square of $Q$ belongs to exactly one tile and no tile contains a square outside $Q$.
+\end{lemma}
+\begin{proof}
+For finite mod-two square chains on the grid, equality of their vertical edge boundaries alone implies equality of the chains. In fact fix a row of squares. Far enough to the right both chains vanish. At an edge between consecutive squares the boundary value is the exclusive-or of the two adjacent cell values. Equality of this value and equality of the right cell imply equality of the left cell. Induct backwards along the row, and do this for every row. Thus $A=B$.
+
+Every square of $Q$ must therefore occur in an odd number of selected tiles, in particular in at least one tile in the full family. There are $n^2$ such squares and the total number of squares of the full family counted with multiplicity is $n^2$. Consequently each occurs just once, with no square remaining outside $Q$.
+\end{proof}
+
+For each tile let its local function take integer values on its vertices. Suppose that on each common unit edge the two assigned directed increments agree. The tiling then defines consistent horizontal and vertical increments $h(i,j)$ and $v(i,j)$ throughout $Q$. Each unit square belongs to exactly one tile, so
+\[
+ h(i,j)+v(i+1,j)=v(i,j)+h(i,j+1).
+\]
+The function
+\[
+ u(i,j)=\sum_{r=0}^{i-1}h(r,0)+\sum_{s=0}^{j-1}v(i,s)
+ \tag{10}
+\]
+has exactly those increments: vertical increments follow immediately, while horizontal increments follow by summing the displayed curl identity up from the bottom row. It is integer and unique up to an additive integer constant, because equality of edge increments forces equality up to a constant along every path. If all boundary increments are zero, this normalization yields $u=0$ on $\partial Q$, and we extend by zero outside $Q$.
+
+Write $\Delta u(x)=\sum_{y\sim x}(u(y)-u(x))$ for the four-neighbor Laplacian and call $x$ a web vertex if it belongs to a tile boundary. At sites away from the web, the function $u$ is just a translated local tile function up to a constant.
+
+\begin{theorem}[Boundary and interior certificate]\label{thm:burn}
+Suppose the preceding parity and gluing conditions hold, and $\Delta u\le2$ on $Q^\circ\cap\Z^2$. Suppose that the web is covered by a finite ordered list of boundary cycles of lattice-neighbor edges, each with at least three vertices and distinct predecessor and successor at every vertex. Suppose that when a cycle is processed:
+\begin{enumerate}
+\item At least one of its vertices is outside $Q^\circ$ or belongs to an earlier cycle.
+\item With at most one exception, every vertex not outside $Q^\circ$ and not on an earlier cycle has $\Delta u\ge2$. If there is an exception, its height is at least one.
+\end{enumerate}
+Finally, suppose that each interior vertex not on the web lies in a set $T$ satisfying:
+\begin{enumerate}
+\item[(i)] Every neighbor of a point of $T$ belongs to $T$, the web, or the exterior of $Q^\circ$.
+\item[(ii)] For every nonempty subset $Y'\subseteq T$ there is $x\in Y'$ with
+$\Delta u(x)+\#\{y\sim x:y\notin Y'\}>2$.
+\end{enumerate}
+Then $u$ is the least integer function $v$ on $\Z^2$ with $\Delta v\le2$ on $Q^\circ\cap\Z^2$ and $v\ge0$ outside $Q^\circ$.
+\end{theorem}
+\begin{proof}
+If $u>v$ somewhere for an admissible competitor $v$, the integer gap $u-v$ has positive maximum $M$, attained on a nonempty set $Y\subset Q^\circ$ since the latter is finite and the gap is nonpositive outside. At $x\in Y$, each neighbor outside $Y$ has gap at most $M-1$. Hence
+\[
+ \Delta u(x)+\operatorname{out}_Y(x)
+ \le \Delta v(x)\le2,\quad
+ \operatorname{out}_Y(x)=\#\{y\sim x:y\notin Y\}.
+ \tag{11}
+\]
+An occupied vertex of height at least two forces all its neighbors into $Y$. An occupied vertex of height at least one permits at most one missing neighbor.
+
+Consider the ordered cycles. The vertices outside $Q^\circ$ or on already cleared cycles cannot be in $Y$. On the current cycle, all occupied nonexceptional vertices force both cycle neighbors, and an occupied exceptional vertex forces at least one cycle neighbor, because predecessor and successor are distinct. Such a cycle is either entirely occupied or entirely empty: index a possible exceptional vertex by zero, and follow the path of remaining vertices with indices $1,\ldots,m-1$. Occupation of any of them propagates both ways on that path and to zero. Occupation only at zero is impossible, since it forces one of its two neighbors. The anchor hypothesis excludes an entirely occupied cycle. Induction therefore excludes all web vertices from $Y$.
+
+If $x\in Y$ remains, take a set $T$ in (i)--(ii) containing it and put $Y'=Y\cap T$. This set is nonempty. At every $z\in Y'$, any neighbor outside $T$ is on the web or exterior by (i), hence is absent from $Y$. Thus $\operatorname{out}_{Y'}(z)=\operatorname{out}_Y(z)$. Equation (11) contradicts (ii). There is no positive gap, so $u\le v$ for every admissible competitor. The assumed admissibility of $u$ proves the least-action assertion.
+\end{proof}
+
+In an Apollonian tile application the resistance condition (ii) has a useful reduction to the prior maximality property in \cite[proof of Lemma 10.5]{LPS}. Suppose on the tile interior $\Delta u=1+\Delta g$ with the LPS representative $g$ having $\Delta g\le1$ on the infinite lattice. If $Y'$ is a nonempty finite lowering set violating (ii), its infinite exterior connected component $X$ is contained in its complement (the exterior of a sufficiently large square belongs to a single component). At $x\in Y'$ one has
+$\Delta(g+\mathbf1_X)(x)\le\Delta g(x)+\operatorname{out}_{Y'}(x)\le1$.
+At $x\in X$ the added Laplacian is nonpositive, and outside $X\cup Y'$ it vanishes because different complementary components have no edge between them. Thus $\Delta(g+\mathbf1_X)\le1$, contradicting the stated LPS property that such an infinite connected $X$ must equal $\Z^2$. This supplies local resistance where the prescribed tile potential really agrees with its LPS representative.
+
+For the proposed power-of-three square construction, the intended certificate has web height two except for triple-patch junctions of height one. Ordering patches by their parent relations and traversing the connected tile adjacency graph from each parent contact would give condition (1) and clear all earlier-parent junctions. To apply the theorem, one must still establish that each tile has at most one remaining junction, that the actual unit-edge contact chains cancel globally as required in Lemma \ref{lem:parity}, that the increments agree on all interfaces and have zero boundary increments, and that the asserted local heights hold at every junction. These are geometric and local odometer obligations for the specific placement; the area identity alone does not imply them. The theorem is not a claimed verification of those obligations or of Open Problem 3.
+
+\section{Formal verification and scope}
+The fresh Lean 4.33.0 modules use \texttt{Std} and local dependencies.
+\texttt{SandpileArc.lean} defines the actual recursive list of integer vectors, and proves \texttt{step\_sum}, \texttt{step\_gap}, \texttt{primitive\_certificate}, and \texttt{chronological}. The geometric interpretation by the polygon area formula and Pick's theorem is written, not kernel-checked real geometry. \texttt{SandpileArea.lean} implements the actual terminating ternary digit recursion and exact count and Descartes area recurrences; endpoints include \texttt{lattice\_count\_identity}, \texttt{error\_upper}, \texttt{nonempty\_error}, \texttt{power\_three\_count}, \texttt{tree\_area}, and \texttt{all\_odd\_area}/\texttt{all\_even\_area}.
+
+\texttt{SandpileChains.lean} proves the literal finite cell-chain boundary uniqueness and \texttt{tiling\_from\_}\allowbreak\texttt{boundary\_area}: the flattened list of all tile squares is a permutation of the reference no-duplicate square list under the stated boundary and count conditions. \texttt{SandpileGlue.lean} checks the actual finite rectangular grid potential (10), its edge increments, uniqueness and zero boundary normalization. \texttt{SandpileBurn.lean} implements the four-neighbor integer Laplacian and missing-neighbor rule, cycle dichotomy, ordered web clearing and local interior reduction. Its endpoint \texttt{certified\_least} proves comparison with every integer stable competitor on the finite square under the explicit web and local-resistance conditions, including bounded maximum existence. These are finite mathematical interfaces checked without sample-size restrictions. The local strict Lean compilation and axiom reports use only standard axioms.
+
+The prior LPS infinite-lattice tile theorem, real geometry of the actual contact paths and tiles, and construction of the full list of valid web and interior certificates for every square size remain outside this verification. The original all-$n$ pattern-convergence and power-of-three no-defect claims are not presented as resolved. Historical priority of the corrected count and certificate formulation is not asserted.
+
+\begin{thebibliography}{9}
+\bibitem{LPS} L. Levine, W. Pegden, and C. K. Smart, \emph{The Apollonian structure of integer superharmonic matrices}, Ann. of Math. 186 (2017), 1--67, arXiv:1309.3267.
+\bibitem{PS} W. Pegden and C. K. Smart, \emph{Stability of patterns in the Abelian sandpile}, Ann. Henri Poincar\'e 21 (2020), 1383--1399, arXiv:1708.09432.
+\bibitem{P} G. Paoletti, \emph{Deterministic Abelian Sandpile Models and Patterns}, Ph.D. thesis, Universit\`a di Pisa, 2012; Springer Theses, 2014, Section 5.6.
+\bibitem{CPS} S. Caracciolo, G. Paoletti, and A. Sportiello, \emph{Deterministic Abelian Sandpile and square-triangle tilings}, arXiv:1508.06107.
+\end{thebibliography}
+\paragraph{AI assistance.} AI tools assisted with developing and checking arguments, formalization and manuscript preparation. I directed the research and take responsibility for the claims stated here.
+\end{document}
+

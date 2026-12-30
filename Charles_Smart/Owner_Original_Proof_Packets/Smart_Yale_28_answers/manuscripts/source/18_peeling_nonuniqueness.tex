@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\hp}{h^{+}}
+\newcommand{\hm}{h^{-}}
+\title{Non-uniqueness for the convex peeling equation\\ with a continuous density that vanishes}
+\author{}
+\date{Draft of 26 December 2026. Not for circulation.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Calder and Smart ask for a proof of uniqueness in the limit equation of convex hull peeling when the density $f$ is allowed to vanish \cite[Problem 1.6]{CS}. We show that uniqueness fails in general, also among quasi-concave solutions. For every $\beta<1/2$ there is a $\beta$-H\"older continuous density $f(x,y)=\Theta(y)\ge0$ on a square for which the equation has two different quasi-concave solutions with zero boundary values. The density consists of thin horizontal layers on infinitely many scales. Each layer alone is removed quickly, but it is protected as soon as there is any mass above it, however small.
+\end{abstract}
+
+\noindent\emph{Note on methods.} This draft was prepared with substantial help from AI systems. It has not been refereed.
+
+\section{Result}
+
+Let $U\subset\R^2$ be a bounded open convex set and $f\ge0$ continuous on $\bar U$. We consider continuous viscosity solutions of
+\begin{equation}\label{pde}
+F(Dh,D^2h)=f^2\ \text{ in }U,\qquad h=0\ \text{ on }\partial U,\qquad F(p,X)=\abs p^2\bigl(-\ip{Xe}e\bigr)_+,\quad e\perp p,\ \abs e=1,
+\end{equation}
+with $F(0,X)=0$. This is the planar case of the equation in \cite{CS}. For smooth $h$ the left side is $\kappa\abs{Dh}^3$, where $\kappa$ is the curvature of the level curve. If near a point the level curves are graphs $y=g(x,t)$, with $h=t$ on the curve and $\{h>t\}$ below it, then
+\begin{equation}\label{graph}
+F(Dh,D^2h)=\frac{(-g_{xx})_+}{(-g_t)^3}.
+\end{equation}
+Calder and Smart prove existence, uniqueness and comparison for $f>0$ \cite[Theorems 3.2 and 3.5]{CS}. For $f\ge0$ they ask for uniqueness \cite[Problem 1.6]{CS}, and they expect a comparison theorem if the supersolution is quasi-concave \cite[Remark 3.3]{CS}. A function is quasi-concave if its superlevel sets are convex. Without this condition there are simple examples with several solutions.
+
+\begin{theorem}\label{main}
+Let $U=(-1,1)^2$ and $0<\beta<\frac12$. There is a $\beta$-H\"older continuous function $\Theta:[-1,1]\to[0,1]$ such that \eqref{pde} with $f(x,y)=\Theta(y)$ has at least two quasi-concave solutions.
+\end{theorem}
+
+The exponent $\frac12$ is optimal for densities of this form. If $\Theta$ is H\"older continuous with an exponent larger than $\frac12$, there is only one quasi-concave solution. This is shown in a separate draft of the same project (\texttt{peeling\_symmetry.pdf}), which also gives uniqueness for all radial densities $\Theta(\abs x)$ with continuous $\Theta\ge0$. For general planar densities we know uniqueness if the exponent is larger than $\frac34$ (\texttt{peeling\_holder.pdf}). Between $\frac12$ and $\frac34$ the question is open.
+
+\emph{Idea.} Think of $h(x,y)$ as the time at which a point is removed. Take $n$ horizontal strips (lines) of thickness $\ell$ on which $f=a$, and $f=0$ between them.
+\begin{itemize}
+\item If nothing else is present, the lines are removed one after the other. The top line forms a flat side, and it is removed in a time of order $(a\ell)^{2/3}$. The empty space below it costs no time. The total time is of order $n(a\ell)^{2/3}$.
+\item Suppose now that there is a small density $\eta$ (dust) between the lines. If $n\eta^2$ is large, the lines cannot be removed one after the other, because this would leave too little curvature for the front to pass through the dust. So the front is curved and cuts many lines at the same time, and each line is removed only from its two ends. The front then moves as if the density were $\eta_0=(na^2\ell)^{1/2}$, the $L^2$ average. The total time is of order $\eta_0^{2/3}$.
+\end{itemize}
+The second time is much larger than the first one if $n^2\ell$ is small. The dust itself can be replaced by lines on a finer scale together with much finer dust, and so on. If we stop after finitely many scales and omit the dust, all lines are removed quickly. If we keep the dust and let its density go to zero, the time stays bounded below. Both procedures give a solution for the same limit density.
+
+\section{The density}\label{density}
+
+Let $\alpha\in(0,1)$ with $\beta=\alpha/(6-4\alpha)$. Choose $\gamma\in(1,\frac76)$ so close to $1$ that
+\[
+\rho=8-2\alpha-6\gamma>0 .
+\]
+Let $\eta_0\in(0,1)$ be small, depending on $\alpha$ and $\gamma$. For $k\ge1$ let
+\begin{equation}\label{par}
+\eta_k=\eta_{k-1}^{\gamma},\quad a_k=\eta_{k-1}^{\alpha},\quad n_k=\bigl\lfloor2^{-3k-24}\,\eta_0^2\,a_k^2\,\eta_{k-1}^{-4}\bigr\rfloor,\quad\ell_k=\frac{4\eta_{k-1}^2}{a_k^2n_k}.
+\end{equation}
+Here $n_k$ is the number of cells on scale $k$, and $a_k$ and $\ell_k$ are the height and the thickness of the lines. Since $\eta_k=\eta_0^{\gamma^k}$ decays faster than any exponential in $k$, uniformly as $\eta_0\to0$, we have for small $\eta_0$ and all $k\ge1$
+\begin{equation}\label{small}
+n_{k+1}\ge4n_k\ge4,\qquad8\eta_{k-1}\le a_k\le1,\qquad n_k\ell_k=4\eta_{k-1}^{2-2\alpha}\le\frac1{40(k+1)} .
+\end{equation}
+
+Let $\Theta_0(y)=1$ for $y\le\frac18$, $\Theta_0(y)=0$ for $y\ge\frac14$, and let $\Theta_0$ be linear in between. We construct for $k=1,2,\dots$ finitely many intervals $J\subset(0,1)$ of length $\ell_k$, called lines of scale $k$. Let $G_k$ be the function that is $a_k$ on the middle half of each of these intervals, $0$ outside of them, and linear on the remaining parts. Let
+\[
+\Theta_k=\max\{\Theta_0,G_1,\dots,G_k\},\qquad\Theta=\sup_k\Theta_k .
+\]
+Suppose the scales below $k$ are done. Divide $(0,1)$ into $n_k$ cells of length $1/n_k$. Let $C'$ be the middle half of a cell and
+\[
+A=\{y\in C':\Theta_{k-1}(y)\ge8\eta_{k-1}\}.
+\]
+\begin{itemize}
+\item[(i)] If $\abs A\ge1/(8n_k)$, there is no line of scale $k$ in this cell.
+\item[(ii)] If $\abs A<1/(8n_k)$, we choose one line $J$ such that the concentric interval $5J$ of length $5\ell_k$ is contained in $C'\setminus A$.
+\end{itemize}
+This is possible. For $j<k$ the lines of scale $j$ are in the middle halves of different cells, so their distance is at least $1/(2n_j)\ge2/n_k$, and at most one of them meets $C'$. So $A$ is the union of at most $k$ intervals, one for each of $\Theta_0,G_1,\dots,G_{k-1}$. Hence $C'\setminus A$ has at most $k+1$ components and length at least $3/(8n_k)$. By \eqref{small} one component is longer than $5\ell_k$.
+
+\begin{lemma}\label{dens}
+\begin{enumerate}
+\item[(a)] $\Theta$ is $\beta$-H\"older continuous and $\Theta_k\to\Theta$ uniformly.
+\item[(b)] If $J$ is a line of scale $k$, then $\Theta\le a_k$ on $5J$.
+\item[(c)] For each $k\ge1$ there is a function $D_k\ge0$ on $\R$ with $D_k^2$ smooth and periodic with period one, $D_k\le\Theta$ on $(0,1)$, and
+\[
+b_k(y)=\int_0^yD_k^2=\eta_{k-1}^2\,y+\beta_k(y),\qquad\abs{\beta_k}\le\eta_{k-1}^2/n_k .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $a_k\to0$ gives uniform convergence. $G_k$ changes from $0$ to $a_k$ on intervals of length $\ell_k/4$, and different lines are farther apart. So its $\beta$-H\"older seminorm is at most $2a_k(\ell_k/4)^{-\beta}$. By \eqref{par}, $\ell_k\ge4\eta_{k-1}^2/(a_k^2\cdot\eta_0^2a_k^2\eta_{k-1}^{-4})\ge4\eta_{k-1}^{6-4\alpha}$, and $\eta_{k-1}^{(6-4\alpha)\beta}=\eta_{k-1}^\alpha=a_k$. So the seminorms are bounded, and this carries over to the supremum.
+
+(b) On $5J$ we have $\Theta_{k-1}\le8\eta_{k-1}\le a_k$, and $G_j\le a_j\le a_k$ for $j\ge k$.
+
+(c) In every cell we choose $D_k$ smooth with compact support in the cell and $\int D_k^2=\eta_{k-1}^2/n_k$. In case (i) we take $D_k\le8\eta_{k-1}$ with support in $A$. This is possible since $64\eta_{k-1}^2\abs A>\eta_{k-1}^2/n_k$. In case (ii) we take $D_k\le a_k$ with support in the middle half of $J$. This is possible since $a_k^2\ell_k/2>\eta_{k-1}^2/n_k$. Then $D_k\le\Theta$. We extend $D_k$ periodically. $\beta_k$ vanishes at the end points of the cells, and the bound follows.
+\end{proof}
+
+\section{The small solution}
+
+\begin{lemma}\label{fast}
+Let $u\in C(\bar U)$ be a subsolution of \eqref{pde} for a density $f\le1$, with $u\le0$ on $\partial U$. Let $t\ge0$, $a\in[0,1]$, $s>0$ and $y_1\le1$. Suppose that $u\le t$ on $\bar U\cap\{y\ge y_1\}$ and $f\le a$ on $U\cap\{y_1-3s<y<y_1\}$. Then $u\le t+3(as)^{2/3}$ on $\bar U\cap\{y\ge y_1-s\}$.
+\end{lemma}
+\begin{proof}
+We may assume $a>0$, since $a=0$ follows by letting $a\to0$. On the set $D=U\cap\{y<y_1\}$ let $Y=(y_1-y)/(1+x^2)$. The curves $Y=\mathrm{const}$ are parabolas, and by \eqref{graph}
+\[
+F(DY,D^2Y)=2Y(1+x^2)^{-3}\ge Y/4 .
+\]
+Let $\zeta$ be a function on $(0,\infty)$ with $\zeta(0+)=0$, smooth, with $\zeta'(Y)=(5a^2/Y)^{1/3}$ for $Y\le s$, $\zeta'(Y)\ge(5a^2/Y)^{1/3}$ for all $Y$, and $\zeta'(Y)\ge(5/Y)^{1/3}$ for $Y\ge\frac32s$. Let $\varphi=t+\zeta(Y)$. Then $F(D\varphi,D^2\varphi)=\zeta'(Y)^3F(DY,D^2Y)>f^2$ in $D$. Indeed, $y_1-y\le2Y$, so $f\le a$ where $Y<\frac32s$. We have $u\le\varphi$ on $\partial D$. Since $u$ is a subsolution, $u-\varphi$ has no interior maximum in $D$. So $u\le\varphi$. If $y_1-y\le s$, then $Y\le s$ and $\zeta(Y)\le\zeta(s)=\frac32\,5^{1/3}(as)^{2/3}\le3(as)^{2/3}$.
+\end{proof}
+
+\begin{proposition}\label{lower}
+There is a quasi-concave solution $\hm$ of \eqref{pde} for $f=\Theta(y)$ with $\hm\le\frac1{32}\eta_0^{2/3}$ on $\{y\ge\frac12\}$.
+\end{proposition}
+\begin{proof}
+Let $h_K$ be a quasi-concave solution for the density $\Theta_K(y)$. It exists, as the limit of the solutions for the densities $\Theta_K+\eta$ as $\eta\downarrow0$. We estimate $h_K$ on $\{y\ge\frac12\}$ from above by going down from $y_1=1$, where $h_K=0$. Suppose we know $h_K\le t$ on $\{y\ge y_1\}$ with $y_1>\frac12$.
+
+If there are lines $J$ of scale at most $K$ with $\inf J<y_1\le\sup J$, take one of the smallest scale $k$. Let $s=y_1-\inf J\le\ell_k$. The interval $(y_1-3s,y_1)$ is contained in $5J$. So Lemma~\ref{dens}(b) and Lemma~\ref{fast} give $h_K\le t+3(a_k\ell_k)^{2/3}$ on $\{y\ge\inf J\}$. We continue with $y_1$ replaced by $\inf J$.
+
+If there is no such line, let $y_2\ge\frac12$ be the largest number below $y_1$ that is equal to $\frac12$ or to $\sup J$ for some line $J$ of scale at most $K$. Then $\Theta_K=0$ on $(y_2,y_1)$. We apply Lemma~\ref{fast} with $a=0$ and $s=\frac13(y_1-y_2)$. It gives $h_K\le t$ for $y\ge y_1-s$. We repeat this infinitely often and get $h_K\le t$ on $\{y\ge y_2\}$, by continuity.
+
+After finitely many steps we reach $y_1\le\frac12$. Every line is used at most once. There are at most $n_k$ lines of scale $k$, so on $\{y\ge\frac12\}$
+\begin{align*}
+h_K&\le\sum_{k=1}^K3n_k(a_k\ell_k)^{2/3}=\sum_{k=1}^K3n_k\Bigl(\frac{4\eta_{k-1}^2}{a_kn_k}\Bigr)^{2/3}\le\sum_{k=1}^K8\,n_k^{1/3}\eta_{k-1}^{4/3}a_k^{-2/3}\\
+&\le\sum_{k=1}^K2^{-k-5}\eta_0^{2/3}\le\tfrac1{32}\eta_0^{2/3},
+\end{align*}
+by the choice of $n_k$. By \cite[Corollary 3.6]{CS} the functions $h_K$ have a common modulus of continuity. A subsequence converges uniformly. The limit $\hm$ is a quasi-concave solution for $\lim\Theta_K=\Theta$.
+\end{proof}
+
+\section{The large solution}
+
+Let $\hp$ be the limit of the solutions $h_{f+\eta}$ for the densities $f+\eta=\Theta(y)+\eta$ as $\eta\downarrow0$. These functions decrease as $\eta\downarrow0$ by comparison, they are quasi-concave and equicontinuous, and $\hp$ is a quasi-concave solution of \eqref{pde}.
+
+\begin{proposition}\label{upper}
+If $\eta_0$ is small, then $h_{f+\eta_K}(0,\frac12)\ge\frac1{16}\eta_0^{2/3}$ for all $K\ge1$. So $\hp(0,\frac12)\ge\frac1{16}\eta_0^{2/3}$.
+\end{proposition}
+
+Propositions \ref{lower} and \ref{upper} imply Theorem~\ref{main}. For the proof of Proposition~\ref{upper} we construct a subsolution. We fix $K$ and let
+\[
+W=4\eta_0^{-2/3},\quad V=2W,\quad\xi_k=2^{-k-1}\ (0\le k\le K),\quad p_k=\tfrac18W^3\eta_k^2\,\xi_k ,\quad\mu_k=2W^3\eta_{k-1}^2/n_k .
+\]
+We define fronts $y=g(x,t)$, even in $x$, for $0\le\abs x\le\xi_0=\frac12$ and $t\in\R$. In the top zone
+\begin{equation}\label{top}
+g(x,t)=1-Vt-\tfrac12W^3\eta_K^2x^2\qquad(\abs x\le\xi_K).
+\end{equation}
+Then we go outwards. Let $1\le k\le K$ and suppose that $g$ is defined for $\abs x\le\xi_k$. Let $y_k(t)=g(\xi_k,t)$. For $\xi_k\le x\le\xi_{k-1}$ we put $g(x,t)=y_k(t)-z$, where $z=z(x,y_k)$ is given by
+\begin{equation}\label{zone}
+x-\xi_k=I(z,y_k):=\int_0^{z}\frac{d\sigma}{\sqrt{D(\sigma,y_k)}},\qquad D(\sigma,y_k)=p_k^2+2W^3\bigl(\eta_{k-1}^2\sigma-\beta_k(y_k-\sigma)\bigr).
+\end{equation}
+
+\begin{lemma}\label{front}
+If $\eta_0$ is small, then for all $K$ and all $1\le k\le K$ the following holds in the zone $\xi_k\le x\le\xi_{k-1}$.
+\begin{enumerate}
+\item[(a)] With $D_0(\sigma)=p_k^2+2W^3\eta_{k-1}^2\sigma$ we have $\frac12D_0\le D\le\frac32D_0$. So $g$ is well defined, $C^2$ in the zone, and
+\[
+g_x=-\sqrt D,\qquad g_{xx}=-W^3D_k(g)^2 .
+\]
+\item[(b)] $\frac12W^3\eta_{k-1}^2(x-\xi_k)\le-g_x\le W^3\eta_{k-1}^2\xi_{k-1}$.
+\item[(c)] $\bigl|\partial z/\partial y_k\bigr|\le2^{-k-2}$.
+\item[(d)] At $x=\xi_k$ the function $g(\cdot,t)$ has an upward jump of $g_x$, that is, $g_x(\xi_k-,t)<g_x(\xi_k+,t)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{dens}(c), $\abs{D-D_0}\le\mu_k$. We claim $\mu_k\le\frac12p_k^2$. This means that $n_k$ is at least $256\,\eta_{k-1}^2W^{-3}\eta_k^{-4}\xi_k^{-2}$. Since $W^3=64\eta_0^{-2}$, this number is $2^{2k+4}\eta_0^2\,\eta_{k-1}^{2-4\gamma}$. On the other hand $n_k\ge2^{-3k-25}\eta_0^2\,\eta_{k-1}^{2\alpha-4}$. The quotient of the two is at most $2^{5k+29}\eta_{k-1}^{6-2\alpha-4\gamma}$. The exponent is $\rho+2(\gamma-1)>0$, so the claim holds for small $\eta_0$ and all $k$. This gives the bounds for $D$. The formula for $g_x$ follows from \eqref{zone}. We differentiate $g_x^2=D$ in $x$ and use $\partial_\sigma D=2W^3(\eta_{k-1}^2+\beta_k'(y_k-\sigma))=2W^3D_k(y_k-\sigma)^2$.
+
+(b) Let $q(x)=\sqrt{D_0(z(x))}$. Then $q'=W^3\eta_{k-1}^2z'/q$ and $z'=\sqrt D$ is between $q/\sqrt2$ and $\sqrt{3/2}\,q$. So $W^3\eta_{k-1}^2/\sqrt2\le q'\le\sqrt{3/2}\,W^3\eta_{k-1}^2$. Since $q(\xi_k)=p_k$, this gives the lower bound, and
+\[
+-g_x\le\sqrt{\tfrac32}\,q\le\sqrt{\tfrac32}\,p_k+\tfrac32W^3\eta_{k-1}^2(\xi_{k-1}-\xi_k)\le W^3\eta_{k-1}^2\xi_{k-1},
+\]
+because $\xi_k=\frac12\xi_{k-1}$ and $p_k\le\frac1{16}W^3\eta_{k-1}^2\xi_{k-1}$.
+
+(c) From \eqref{zone}, $\partial z/\partial y_k=-\sqrt{D(z)}\,\partial I/\partial y_k$. Since $\partial_{y_k}D=-2W^3\beta_k'(y_k-\sigma)=2W^3\eta_{k-1}^2-\partial_\sigma D$,
+\[
+\frac{\partial I}{\partial y_k}=-\frac12\int_0^zD^{-3/2}\,\partial_{y_k}D\,d\sigma=-W^3\eta_{k-1}^2\int_0^zD^{-3/2}d\sigma+D(0)^{-1/2}-D(z)^{-1/2}.
+\]
+The same expression with $D_0$ in place of $D$ is zero. By (a) and $D_0\ge p_k^2$,
+\begin{gather*}
+\abs{D^{-1/2}-D_0^{-1/2}}\le\sqrt2\,\mu_kp_k^{-3},\\
+W^3\eta_{k-1}^2\int_0^z\abs{D^{-3/2}-D_0^{-3/2}}d\sigma\le6\sqrt2\,\mu_kW^3\eta_{k-1}^2\int_0^\infty D_0^{-5/2}d\sigma=2\sqrt2\,\mu_kp_k^{-3}.
+\end{gather*}
+So $\abs{\partial I/\partial y_k}\le6\mu_kp_k^{-3}$, and with (b)
+\[
+\Bigl|\frac{\partial z}{\partial y_k}\Bigr|\le\frac{12W^3\eta_{k-1}^2}{n_k}\cdot\frac{8^3}{W^9\eta_k^6\xi_k^3}\cdot W^3\eta_{k-1}^2\xi_{k-1}=\frac{96\,\eta_0^2\,\eta_{k-1}^4}{n_k\,\eta_k^6}\,2^{2k+3}\le2^{5k+35}\,\eta_{k-1}^{\,8-2\alpha-6\gamma}.
+\]
+The exponent is $\rho>0$. So the right side is at most $2^{-k-2}$ for small $\eta_0$ and all $k$.
+
+(d) On the outer side $-g_x(\xi_k+)=\sqrt{D(0)}\le\sqrt{3/2}\,p_k<\frac14W^3\eta_k^2\xi_k$. On the inner side $-g_x(\xi_k-)=W^3\eta_K^2\xi_K$ if $k=K$, by \eqref{top}. If $k<K$, then (b) for the zone $k+1$ gives $-g_x(\xi_k-)\ge\frac12W^3\eta_k^2(\xi_k-\xi_{k+1})=\frac14W^3\eta_k^2\xi_k$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{upper}]
+\emph{The fronts.} In the top zone $-g_t=V$. In zone $k$ we have $-g_t=-y_k'(t)\,(1-\partial z/\partial y_k)$. So Lemma~\ref{front}(c) gives, for all $\abs x\le\frac12$,
+\[
+-g_t\ \ge\ V\prod_{k=1}^K(1-2^{-k-2})\ \ge\ \tfrac12V=W .
+\]
+In particular $g(x,\cdot)$ is a decreasing bijection of $\R$. Let $\tau(x,y)$ be the number $t$ with $g(x,t)=y$. This is a continuous function on $[-\frac12,\frac12]\times\R$. Let
+\[
+R=(-\tfrac12,\tfrac12)\times(0,1),\qquad\underline h=\max\{\tau,0\}\ \text{ on }\bar R .
+\]
+
+\emph{$\underline h$ is a subsolution in $R$ for the density $f+\eta_K$.} In the open zones $\tau$ is $C^2$. By \eqref{graph} and Lemma~\ref{front}(a), $F(D\tau,D^2\tau)=W^3D_k(y)^2/(-g_t)^3\le D_k(y)^2\le\Theta(y)^2$ in zone $k$. In the top zone $F(D\tau,D^2\tau)=W^3\eta_K^2/V^3\le\eta_K^2$. Now consider a point with $\abs x=\xi_k$, say $x=\xi_k$. There $g$ and $g_t$ are continuous in $x$, and $\tau_x=g_x/(-g_t)$. So by Lemma~\ref{front}(d) the derivative of $\tau(\cdot,y)$ jumps upwards at $x=\xi_k$. Therefore no differentiable function touches $\tau$ from above at such a point, and nothing has to be checked. So $\tau$ is a subsolution, and so is the maximum of $\tau$ and the constant $0$.
+
+\emph{Boundary values.} By \eqref{top} and Lemma~\ref{front}(b) for $k=1$, for $t\ge0$
+\[
+g(\pm\tfrac12,t)\le y_1(t)-\tfrac14W^3\eta_0^2(\xi_0-\xi_1)^2\le1-\tfrac14\cdot64\cdot\tfrac1{16}=0 .
+\]
+So $\underline h=0$ on the vertical sides of $R$. Since $g(x,0)\le1$, also $\underline h=0$ on the top side. On the bottom side $\underline h\le1/V=\frac18\eta_0^{2/3}$, because $g(x,t)\le1-Vt$ at $x=0$ and $g$ is decreasing in $\abs x$. On the other hand $h_{f+\eta_K}\ge0$, and for $\abs{x_0}\le\frac12$ the ball $B$ of radius $\frac18$ about $(x_0,0)$ is contained in $U$ and $f=1$ on $B$. The function $\frac34\bigl(8^{-4/3}-r^{4/3}\bigr)$, $r$ the distance to $(x_0,0)$, solves \eqref{pde} in $B$ with density $1$. So comparison gives $h_{f+\eta_K}(x_0,0)\ge\frac34\,8^{-4/3}=\frac3{64}$, which is larger than $\frac18\eta_0^{2/3}$ for small $\eta_0$.
+
+\emph{Conclusion.} We have $\underline h\le h_{f+\eta_K}$ on $\partial R$. The density $f+\eta_K$ is positive, so \cite[Theorem 3.2]{CS} gives $\underline h\le h_{f+\eta_K}$ in $R$. By \eqref{top}, $\underline h(0,\frac12)=1/(2V)=\frac1{16}\eta_0^{2/3}$.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}
+A numerical test of the mechanism on one scale: we solved the evolution of the front numerically (implicit time steps, errors of perhaps twenty percent) for $n$ lines with $a=1$ and thickness $\ell$, for dust of density $\eta$, and for both together. The table shows the time until everything above a fixed base is removed. The last column is the time for a constant density $\eta_0=(n\ell)^{1/2}$. This is an illustration and not used in the proof.
+\begin{center}
+\begin{tabular}{rrr|rrrr}
+$n$ & $\ell$ & $\eta/\eta_0$ & lines & dust & lines and dust & density $\eta_0$\\\hline
+50 & $10^{-6}$ & 0.30 & 0.0033 & 0.0144 & 0.0261 & 0.0321\\
+200 & $10^{-8}$ & 0.15 & 0.0008 & 0.0036 & 0.0112 & 0.0128\\
+600 & $10^{-10}$ & 0.08 & 0.0001 & 0.0008 & 0.0035 & 0.0045
+\end{tabular}
+\end{center}
+\end{remark}
+
+\begin{remark}
+The example is unstable. If $\Theta$ is replaced by $(\Theta-\delta)_+$ with $\delta>0$, only finitely many scales are left, and the new density vanishes near all but finitely many of its zeros. In that case there is only one quasi-concave solution, by the separate draft on symmetric densities mentioned above.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CS} J. Calder, C. K. Smart, \emph{The limit shape of convex hull peeling}, arXiv:1805.08278.
+\end{thebibliography}
+\end{document}

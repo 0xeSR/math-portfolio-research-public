@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export LEAN_PATH="$PWD"
+lean --version
+for module in Q2GraphGlue Q2Principal Q2TraceGlobal Q2GraphWalk Q2JointReplay Q2PhaseSegmentation Q2TraceDictionary Q2ExceptionalOrigins Q2GraphNames Q2JointThreshold Q2LongDictionary Q2MarkedPhases Q2Sentinel Q2ActualMarkSplit Q2IntervalPlan Q2JointExpiry Q2SentinelLegal Q2ActualExpansion Q2PlanConstruct Q2UnclippedBridge Q2ExpansionException Q2RawDecomp Q2ActualExtrema Q2Profiles Q2StarPlan Q2PriorityOrigins Q2TraceBuild Q2ChosenTrace Q2ExtremalReplay Q2LocalChoices Q2Priority Q2PriorityRecurrence Q2JointPrincipal Q2Offsets Q2RankClipping Q2CenterFinite Q2Disjoint Q2TimestampBridge Q2ActualTraceRank Q2Phase Q2ThresholdDictionary Q2UnboundedNorm Q2CenterPrincipal Q2History Q2TraceOpBridge Q2FullTraceBridge Q2SignedDictionary Q2Tails Q2Centers Q2GlobalCount Q2PermutationBridge Q2ActualCount Q2JointStartRank Q2JointProfileBridge Q2UniformCount Q2ActualPrefix Q2ActualJointStay Q2ActualLegal Q2ActualAtomsBridge Q2GenuineTrace Q2ActualCenterClosure Q2IntegratedCount Q2ReachTable Q2LocalConditions Q2RetainedActual Q2UniformReachCount Q2GeneratedTableCount Q2StarProgram Q2LegChoices Q2PrunedAlgorithm Q2MemoizedAlgorithm Q2RawProgram Q2GlobalProgram Q2GraphLegs Q2ProgramWeights Q2FiniteScheduler Q2SchedulerBlock; do
+  lean -t 0 -DwarningAsError=true -o "$module.olean" "$module.lean"
+  leanchecker "$module"
+done

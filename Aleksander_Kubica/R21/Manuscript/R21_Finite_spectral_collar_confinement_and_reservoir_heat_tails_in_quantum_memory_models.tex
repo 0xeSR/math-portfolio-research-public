@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\id}{\mathbf 1}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Finite spectral-collar confinement and reservoir heat tails in quantum memory models}}
+\title{Finite spectral-collar confinement and reservoir heat tails in quantum memory models}
+\author{Sai Suhas Rangineeni}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate two finite statements used in a passive quantum-memory model. A power of a banded Hamiltonian, restricted to an interior collar, yields a dimension-independent upper bound on the overlap of that collar's center with a spectral subspace of the full Hamiltonian; no spectral gap or lower energy bound in the exterior is required. Separately, an arbitrary finite Gibbs reservoir coupled unitarily to a finite-dimensional system satisfies an exponential upper bound on its two-measurement energy loss, with prefactor controlled by the system dimension rather than the reservoir size. Their physical interpretations are given separately. We do not assert a complete passive-memory lifetime theorem, a specific Hamiltonian compiler, or experimentally realized storage.
+\end{abstract}
+
+\section{Scope and motivation}
+Passive storage arguments often rely on energy and correctability conditions in a restricted region of a quantum system's Hilbert space. These conditions do not necessarily hold in the entire state space. Likewise, bounds depending on the entire thermal environment can become uninformative as the bath volume grows. The finite results below separate an interior spectral leakage estimate from a reservoir energy-transfer estimate. They are precise parts of the longer supplied memory manuscript \cite{Memory}; this note does not reassert that manuscript's complete dynamical, compiler, or spectral-resolution claims.
+
+Throughout, a projection is orthogonal, products of operators act in their written order, and the norm of an operator on a finite-dimensional Hilbert space is its operator norm.
+
+\section{Noncommutative confinement}
+
+We first state a general algebraic result. It makes no commutativity assumption on the operators.
+
+\begin{theorem}[Collar power filter]\label{abstract}
+Let $K,C,F,L$ belong to a unital normed ring with $\norm{1}=1$. Let $R_0,\ldots,R_m$ be elements, and suppose
+\begin{align}
+ R_jC&=R_j &&(0\le j\le m),\label{inside}\\
+ R_jKR_{j+1}&=R_jK &&(0\le j<m),\label{step}\\
+ KFL&=F .\label{inverse}
+\end{align}
+Suppose also $\norm{R_0},\norm{F}\le1$, $\norm{CKC}\le a$, and $\norm{L}\le b$. Then
+\begin{equation}\label{normbound}
+ \norm{R_0F}\le (ab)^m.
+\end{equation}
+In fact
+\begin{equation}\label{powers}
+ R_0K^m=R_0(CKC)^m .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $1\le j\le m$, induction gives $R_0K^jR_j=R_0K^j$. For $j=1$ this is \eqref{step} with index zero. For the inductive step insert $R_j$ after $R_0K^j$ and use \eqref{step} once more. Consequently, $R_0K^jC=R_0K^j$ for $j\ge1$, and this also holds for $j=0$ by \eqref{inside}. Now
+\[
+ R_0K^j(CKC)=R_0K^{j+1}C=R_0K^{j+1}
+\]
+for $0\le j<m$. Induction proves \eqref{powers}, including $m=0$.
+
+Equation \eqref{inverse} gives $K^iFL^i=F$ for every nonnegative integer $i$. In fact $K^{i+1}FL^{i+1}=K^i(KFL)L^i=K^iFL^i$. Thus
+\[
+ R_0F=R_0K^mFL^m=R_0(CKC)^mFL^m.
+\]
+Submultiplicativity and the stated norm bounds prove \eqref{normbound}; the parameters $a,b$ are automatically nonnegative.
+\end{proof}
+
+\begin{corollary}[Interior spectral leakage]\label{physical}
+Let $H$ be a Hermitian operator with $\norm H\le hn$ where $n>0$, and let $C$ be an orthogonal projection such that
+\[
+ CHC\succeq \lambda n C,\qquad \lambda<h.
+\]
+Set $K=hI-H/n$. Suppose $R_0,\ldots,R_m$ are orthogonal projections satisfying \eqref{inside}--\eqref{step}. Let $F_e=\id_{(-\infty,en]}(H)$ for $e<\lambda$. Then
+\begin{equation}\label{spectral}
+ \norm{R_0F_e}\le
+ \left(\frac{h-\lambda}{h-e}\right)^m .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The norm assumption implies $K\succeq0$, so $0\preceq CKC\preceq(h-\lambda)C$ and $\norm{CKC}\le h-\lambda$. On $F_e$ the eigenvalues of $K$ are at least $h-e>0$. Let $L$ be the inverse of $K$ on the spectral subspace $F_e$, extended by zero on its orthogonal complement. Then $\norm L\le1/(h-e)$ and $KF_eL=F_e$. Theorem~\ref{abstract} applies.
+\end{proof}
+
+For example, suppose a quantum code admits nested error-weight spans with orthogonal shell projections $\pi_j$, indexed by the nonnegative integer $j$, and
+$P_j=\sum_{i\le j}\pi_i$ (terms above the last shell are zero). Write $\Delta=\sum_jj\pi_j$. Suppose the Hamiltonian changes shell index by at most a fixed integer $q\ge1$ and that
+\[
+ P_tHP_t\succeq P_t(a\Delta-bn I)P_t,\quad a\ge0.
+\]
+For integers $u<t$, let $C=P_t-P_u$ and choose $\lambda\le a(u+1)/n-b$. Then $CHC\succeq\lambda nC$. If $r$ is a middle index in the interval $(u,t]$, choose $R_j$ to include the shells of distance at most $(j+1)q$ from $r$ and choose $m$ so that all these shells lie within $(u,t]$. Bandedness of $H$ gives \eqref{step}, since multiplication from the shell neighborhood of radius $(j+1)q$ reaches at most that of radius $(j+2)q$. For collar widths proportional to $n$, such an $m$ can grow proportionally to $n$ when $q$ is fixed. For fixed ratios $e<\lambda<h$, the upper bound \eqref{spectral} then decays exponentially in $n$.
+
+The spectral projector $F_e$ is that of the \emph{full} Hamiltonian, not of the Hamiltonian compressed to the correctable region. In particular, \eqref{spectral} does not exclude low-energy states far outside the collar and does not establish a global spectral gap. It controls their aggregate overlap with the collar's interior. Constructing actual code families and locally interacting Hamiltonians satisfying the shell and energy premises is a separate problem.
+
+As an elementary reference-complete interpretation, if a density operator $\rho$ on the memory has high-energy mass $\Tr((I-F_e)\rho)\le p$, then
+\[
+ \norm{R_0\rho^{1/2}}_2
+ \le \norm{R_0F_e}+\sqrt p .
+\]
+Indeed split $\rho^{1/2}=F_e\rho^{1/2}+(I-F_e)\rho^{1/2}$ and apply the triangle inequality and operator/Hilbert--Schmidt norm inequality. The same estimate holds with a reference included by tensoring the projectors with its identity and evaluating the physical marginal, without a reference-dimension factor. This is a static estimate, not a dynamical memory guarantee.
+
+\section{Finite reservoir energy-loss bound}
+
+\begin{theorem}[Gibbs-weighted column bound]\label{cold}
+Let $I$ be a finite nonempty index set and $E_i\in\mathbb R$. Suppose $P_{ij}\ge0$ and $\sum_iP_{ij}\le D$ for each $j$, and let $\beta\ge0$ and $L\in\mathbb R$. Then
+\[
+ \sum_{i,j:E_i-E_j\ge L} e^{-\beta E_i}P_{ij}
+ \le D e^{-\beta L}\sum_j e^{-\beta E_j}.
+\]
+\end{theorem}
+\begin{proof}
+For each summand in the restricted sum,
+$e^{-\beta E_i}\le e^{-\beta L}e^{-\beta E_j}$. Extend the resulting nonnegative sum to all $i,j$ and apply the column-sum bound, obtaining the claimed inequality.
+\end{proof}
+
+\begin{corollary}[Reservoir heat tail]\label{bath}
+Let $S$ be a system of dimension $d_S$, with arbitrary initial density operator $\rho_S$, and let $B$ be a finite bath with Hamiltonian $H_B$, initially independent of $S$ in the Gibbs state $\gamma_B=e^{-\beta H_B}/Z_B$. Let $U$ be any unitary on the combined system and bath. Define $Q_B=E_{\rm in}-E_{\rm out}$ by two energy measurements on the bath, before and after $U$. Then
+\begin{equation}\label{tail}
+ \Pr(Q_B\ge L)
+ \le \min\{1,d_S\norm{\rho_S}_\infty e^{-\beta L}\}
+ \le \min\{1,d_S e^{-\beta L}\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Choose an orthonormal eigenbasis $|i\rangle$ of the bath including multiplicities, and put
+\[
+ P_{ij}=\Tr\!\left[(I_S\otimes |j\rangle\langle j|)
+ U(\rho_S\otimes|i\rangle\langle i|)U^\dagger\right].
+\]
+These are nonnegative conditional transition probabilities. Since the initial bath state is Gibbs, its energy measurement does not disturb it; choosing a basis within any degenerate eigenspace gives the same joint distribution after grouping equal energies. For each $j$, unitarity and
+$\rho_S\preceq\norm{\rho_S}_\infty I_S$ imply
+\[
+ \sum_iP_{ij}
+ =\Tr\!\left[(I_S\otimes|j\rangle\langle j|)
+ U(\rho_S\otimes I_B)U^\dagger\right]
+ \le d_S\norm{\rho_S}_\infty .
+\]
+The probability of the event is the sum in Theorem~\ref{cold} divided by $Z_B$. This gives \eqref{tail}, also using that probabilities are at most one and $\norm{\rho_S}_\infty\le1$.
+\end{proof}
+
+No conservation-of-energy requirement for $U$ was needed, and no bath-volume factor occurs. If the input system is entangled with an untouched reference, the same bath distribution is obtained from the system marginal, so the dimension is still that of the interacting system, including any retained scratch. The assumption that the bath starts independently in the Gibbs state is essential to this proof. Equation \eqref{tail} concerns a single finite unitary process with a specified initial bath, not arbitrary bath reset schedules or a general time-dependent thermal noise model.
+
+For perspective the exponential-moment identity
+\[
+ \mathbb E[e^{\beta Q_B}]
+ =\sum_j\frac{e^{-\beta E_j}}{Z_B}\sum_iP_{ij}
+\]
+follows directly from the same sums and is a special nonunital fluctuation relation. The probability estimate is a Markov bound on this moment. In particular the thermodynamic mechanism is related to the nonunital Jarzynski identity of Rastegin and \.Zyczkowski \cite{RZ}; we do not claim a first fluctuation theorem or first discovery of exponential-moment bounds.
+
+\section{Formal verification and limits}
+
+The two exact principal algebraic statements are \texttt{MemoryBounds.confined\_paths} and \texttt{MemoryBounds.barrier} in the shared \texttt{MemoryBounds.lean} source. They quantify over an arbitrary normed ring (with norm-one class for the latter), powers of arbitrary natural order, and the literal multiplication identities in Theorem~\ref{abstract}. The exact finite weighted reservoir statement is \texttt{MemoryBounds.cold\_tail}. It quantifies over arbitrary finite index sets, real energies, nonnegative transition weights and a column bound. The shared archive contains a fourth exact population statement, \texttt{MemoryBounds.hot\_tail}, for a stationary Gibbs-weighted transition law and an initially dominated population; it is not needed for the results above.
+
+The source of these declarations is the authorized recovered research package, member
+\begin{center}
+\small\texttt{R21\_R40\_R48\_Exchange\_Thermal\_Memory/lean/}\\
+\texttt{MemoryBounds.lean}.
+\end{center}
+The archived independently replayed port uses Lean 4.33.0 and Mathlib commit
+\begin{center}
+\small\texttt{db584cd6d46c92f209a44c0f1c829460d327499d}.
+\end{center}
+The original source and its historical replay record are retained in the recovered portfolio, but the named Mathlib pin was not freshly replayed in this review. To independently reproduce the principal statements without that pin, the fresh Std-only source \texttt{MemoryBoundsStd.lean} checks literal products and powers of arbitrary order under unital associativity and explicit nonnegative submultiplicative norm laws, as well as finite Gibbs-weighted sums under explicit exponential order, positivity and addition identities. These are standard normed-ring and real-exponential facts realized in writing above. The fresh principal declarations \texttt{confined\_paths}, \texttt{barrier} and \texttt{cold\_tail} have only standard \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} axiom reports. This is the same shared source as the companion active exchange work, not an additional independent set of all fifteen declarations.
+
+The operator spectral theorem, actual physical Hilbert-space and stabilizer-shell realization, squared density and unitary trace identities in the corollaries are written standard finite-dimensional mathematics, rather than separately realized as named quantum operators in that source. The longer passive-memory argument requires additional ingredients, notably a bound on dynamical transfer of bare energy for the actual Hamiltonian, compiler correctability and local interactions, plus an integrated channel-distance estimate. A finite-dimensional static spectral filter and a single heat-tail bound alone do not prove that lifetime theorem. The fully resolved-generator entanglement-loss result in the original joint manuscript is also outside this proof scope. Related equilibrium quantum-memory work includes Liu et al.\ \cite{Liu}; no claim of superiority over that work or priority is made.
+
+
+\section*{Formal verification and reproducibility}
+The corresponding noncommutative norm and finite population inequalities have machine-checked proofs in Lean~4.
+
+This manuscript has not been peer reviewed.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Memory} S.~S. Rangineeni, \emph{Thermal Spin Memory}, recovered supplied mathematical manuscript, December 2026, sections on the interior power estimate and static thermal environment.
+\bibitem{RZ} A.~E. Rastegin and K.~\.Zyczkowski, Jarzynski equality for quantum stochastic maps, \emph{Phys. Rev. E} 89 (2014), 012127. arXiv:1307.5370.
+\bibitem{Liu} J. Liu et al., \emph{Robust Quantum Memory in Thermal Equilibrium}, arXiv:2611.36879.
+\end{thebibliography}
+
+\end{document}
+

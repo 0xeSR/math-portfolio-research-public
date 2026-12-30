@@ -1,0 +1,76 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An Exact Partition Reduction for Metric Repair on Planar Graphs of Small Width}
+\author{Sai Suhas Rangineeni}\date{}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={An Exact Partition Reduction for Metric Repair on Planar Graphs of Small Width}}
+\begin{document}\maketitle
+\begin{abstract}
+We give an explicit reduction from the positive integer equal-sum partition decision problem to both unrestricted and increase-only metric repair. The same planar graph has treewidth at most three, pathwidth at most four, and only $6m+2$ vertices for $m$ input items. It has a repair changing at most $m$ edges exactly when the items split into two equal-sum subsets. This note isolates the finite mathematical reduction; it does not assert a separately formalized computational-complexity classification or the pathwidth-three tractability theorem.
+\end{abstract}
+\section{Statement}
+A weighted undirected graph is consistent if no edge is longer than a walk joining its endpoints. A repair changes edge weights to positive real values to make the graph consistent, with cost one per changed edge. In increase-only repair every changed edge is lengthened. The consistency definition is equivalent to the existence of a vertex metric restricting to the edge weights for our connected positive-weight graphs.
+
+Etgar, Gilbert and Tucker-Foltz~\cite[Theorem 5.1 and Section 8]{egt} give a Partition reduction to both repair variants on graphs of pathwidth at most six and ask where weak hardness starts between treewidth two and pathwidth six. Our finite rail graph sharpens the width bounds of the reduction to treewidth at most three and pathwidth at most four. No matching lower bound on the first hard pathwidth is asserted here.
+\begin{theorem}
+Let $m=n+1\ge1$, $x_0,\ldots,x_n$ be positive integers of total $2T$, where $T$ is a positive integer. There is an explicit connected simple planar graph with $6m+2$ vertices, positive integer lengths at most $4T+6n+8$, treewidth at most three and pathwidth at most four. The following conditions are equivalent:
+\begin{enumerate}
+\item the $x_i$ split into two subfamilies each of sum $T$;
+\item the graph admits an unrestricted repair of cost at most $m$;
+\item the graph admits an increase-only repair of cost at most $m$.
+\end{enumerate}
+The forward implication in fact gives positive integer repaired edge lengths.
+\end{theorem}
+
+\section{The rail graph}
+Set $\Lambda=T+3$. Use terminals $s,t$, and two rails indexed by $r\in\{+,-\}$. At each stage $i=0,\ldots,n$, each rail has three private vertices $P_i^r,M_i^r,Q_i^r$ and a short edge $P_i^rQ_i^r$ of length $2$. Its detour consists of $P_i^rM_i^r,M_i^rQ_i^r$, each of length $x_i+1$. Join $P_i^+$ to $P_i^-$ by a rung of length $2T+6$, and $Q_i^+$ to $Q_i^-$ by a rung of length $2T$. Consecutive stages on each rail have a link $Q_i^rP_{i+1}^r$ of length $4$. Join $s$ to both $P_0^r$, and both $Q_n^r$ to $t$, by edges of length $\Lambda$. Finally add the edge $st$ of length
+\[
+ W=2\Lambda+6n+2+2T=4T+6n+8.
+\]
+All vertices designated private are distinct, and the edges listed are distinct undirected pairs, with no loops. There are exactly $6m+2$ vertices. All edge lengths are at most $W$ since each $x_i\le2T$; the graph is connected.
+
+\section{Necessity}
+At each stage the quadrilateral on $P_i^+,Q_i^+,Q_i^-,P_i^-$ is broken: its longer rung has length $2T+6$ whereas the other three edges sum to $2T+4$. A consistent repair must change at least one of those four edges. The quadrilaterals of different stages have disjoint edge sets. Hence a budget of $m$ changes forces exactly one change in each quadrilateral and no other changes, irrespective of the replacement lengths.
+
+Assign item $i$ to the rail whose short edge was changed, if it was a short edge. If the changed edge was a rung, assign it arbitrarily to one rail. On rail $r$, traverse the two-edge detour at its assigned stages and the short edge at its unassigned stages. The detours are unchanged by the budget argument, and an unassigned short edge is unchanged by construction. All links, terminal edges and $st$ are unchanged. If $X_r$ is the sum of the items assigned to rail $r$, the entire $s$--$t$ walk has length
+\[
+ 2\Lambda+2m+4n+2X_r=W-2T+2X_r.
+\]
+Consistency at $st$ gives $X_r\ge T$ for each rail. Since $X_++X_-=2T$, both equal $T$. This proves necessity even for unrestricted real replacement values.
+
+\section{Sufficiency}
+Given a partition, assign each item to its part's rail. Lengthen its assigned short edge from $2$ to $2+2x_i$; leave all other edges unchanged. We realize every edge length exactly as an $\ell_\infty$ distance of three-coordinate real vectors.
+
+The first coordinate is cumulative distance along each rail using the revised short edges, with $s$ at $0$ and $t$ at $W$. At $P_i^r$ it is
+\[
+ \Lambda+6i+2\sum_{\substack{j<i\\j\text{ assigned to }r}}x_j.
+\]
+At $Q_i^r$ add the revised short-edge length. Each rail ends at $W$ after the last terminal link, since its assigned sum is $T$. At either pair of rung endpoints the first-coordinate difference is at most $2T$, since each cumulative assigned sum lies in $[0,T]$.
+
+For the second coordinate use opposite signs on the two rails. At $P_i^r$ its magnitude is $T+3$ and at $Q_i^r$ its magnitude is $T-1$ on the assigned rail and $T+1$ on the other. Both terminals have second coordinate zero. The two $P$ values differ by exactly $2T+6$ and the two $Q$ values by exactly $2T$. The second-coordinate difference across a short edge is $4$ if changed, $2$ otherwise, both at most its intended length (as $x_i\ge1$). On interstage links it is either $4$ or $2$, and on terminal links it is at most $\Lambda$.
+
+All vertices just specified have third coordinate zero. Give $M_i^r$ the midpoint of its neighbors $P_i^r,Q_i^r$ in the first two coordinates and third coordinate $x_i+1$. The first-coordinate half-difference is at most $x_i+1$, and the second-coordinate half-difference at most $2\le x_i+1$. The third-coordinate difference is exactly $x_i+1$, so both detour edges have the intended length. Every other edge has already been checked and attains its intended length in its first or second coordinate.
+
+The maximum-norm distance is a pseudometric even if some nonadjacent sites have identical coordinates. Its triangle inequality implies the distance of every edge is at most the length of every connecting walk, so the repaired positive edge weights are consistent. Equivalently the maximum of this pseudometric with the discrete metric of off-diagonal distance one is an ordinary metric preserving every repaired edge. All changes are increases and their number is $m$.
+
+\section{A planar drawing and small-width certificates}
+For planarity draw $P_i^\pm,Q_i^\pm$ at horizontal coordinates $4i+1,4i+3$ respectively, with vertical coordinates $4$ on one rail and $2$ on the other. Place their midpoint-detour vertices at $4i+2$ and vertical coordinates $5$ and $1$, respectively. Place $s=(0,0)$ and $t=(4n+4,0)$, joining every edge by a straight segment. Each open detour edge lies strictly outside the vertical rail strip $[2,4]$, in its own horizontal stage interval. Rungs lie at the stage endpoint abscissae and strictly between the rail heights. Shorts and interstage links occupy disjoint horizontal intervals at their respective rail heights. Terminal links lie outside the stage intervals, in strips $0<x<1$ or $4n+3<x<4n+4$; at either terminal, the two link segments have distinct slopes. The edge $st$ lies horizontally at height zero. These open segments are pairwise disjoint and contain no unrelated vertex, proving planarity.
+
+For width, give $s$ label $0$ and assign labels $4i+1,4i+2,4i+3,4i+4$ to $P_i^-,P_i^+,Q_i^-,Q_i^+$ respectively. For every index $0\le j\le4n+4$, form a spine bag consisting of $t$ and all labeled vertices of labels in $[j,j+2]$. Arrange the spine bags in index order. Their sizes are at most four. Every non-detour edge has both endpoints together in some such bag: if neither is $t$, its labels differ by at most two, and otherwise $t$ belongs to every bag. The occurrences of each labeled vertex are a nonempty interval of bag indices. For each $M_i^r$ attach a pendant bag $\{P_i^r,M_i^r,Q_i^r\}$ to the spine bag indexed by the label of $P_i^r$. Its two other vertices are already in that spine bag, so connectedness of their occurrences is preserved. Pendant vertices occur only in their own bags. This gives an actual tree decomposition with bag size at most four. Alternatively remove the pendant bags and add each $M_i^r$ to its parent spine bag; the parent indices are distinct. It is a path decomposition with bag size at most five. This proves the stated width upper bounds.
+
+\section{Formal scope and prior work}
+The finite reduction is checked in the independent Lean 4.33 development \path{GilbertRail.lean}; in particular \path{GilbertRail.walk_equivalence} states both unrestricted and increase-only finite-walk repair equivalences for arbitrary positive item data in the stated generic ordered-field setting. The code supplies the literal graph, endpoint incidence, budget argument and three-coordinate witness. The separate \path{GilbertRailPlanar.straight_line_embedding} checks the actual straight-line embedding, including injectivity, no vertex in an unrelated open segment, and disjoint open edge interiors. The width module \path{GilbertRailWidth.lean} gives \path{path_decomposition_certificate}, \path{tree_decomposition_certificate}, \path{vertex_count_exact}, and \path{weight_bound}, with an actual connected acyclic bag graph in its tree construction. The three archives \path{R197_GilbertQ2_Rail_Partition_Replay}, \path{R197_GilbertQ2_Planar_Replay}, and \path{R197_GilbertQ2_Width_Size_Replay} contain exact verified sources, strict compilation and independent kernel-check receipts. The supplied older Mathlib Lean 4.24 package and named Mathlib real interpretation were not freshly replayed. The finite mathematical reduction is not a formalization of the source NP-completeness classification of Partition, a full machine-level encoding or runtime theorem, or a proof of the proposed pathwidth-three upper algorithm. These latter tasks are separate. No first-priority claim or unrestricted width-threshold conclusion is made.
+
+
+\section*{Formal verification and reproducibility}
+The finite graph construction, both equivalences, the straight-line planar drawing and bag certificates have independent Lean replays.
+
+\paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{egt} A. Etgar, A. C. Gilbert and J. Tucker-Foltz, \emph{Structural Tractability Frontiers for Metric Repair}, \href{https://arxiv.org/abs/2607.29649}{arXiv:2607.29649} (2026), Section 8.
+\end{thebibliography}\end{document}
+

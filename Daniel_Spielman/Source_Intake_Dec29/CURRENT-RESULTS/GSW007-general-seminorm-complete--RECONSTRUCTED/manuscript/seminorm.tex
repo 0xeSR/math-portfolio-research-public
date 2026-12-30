@@ -1,0 +1,66 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=22mm}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Exact finite-population design under seminorm moment constraints}
+\author{Sai Suhas Rangineeni}
+\date{28 December 2026 (reconstructed manuscript)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Harshaw, Sävje, Spielman and Zhang raise generalized seminorm moment constraints as a design-robustness issue. We characterize exactly which finite randomized treatment designs have uniformly finite Horvitz--Thompson risk under an arbitrary seminorm on the pair of potential-outcome vectors, and which prescribed inclusion probabilities are feasible. Joint robustness and balance budgets give an exact compact convex design formulation. The criterion recovers constant-outcome obstructions and yields an explicit reduction from signed partition.
+\end{abstract}
+\section{Actual assignment model}
+Fix $n\geq1$ and $0<\pi_i<1$. A design draws $s\in\{0,1\}^n$ with known finite law $w_s\geq0$, $\sum_s w_s=1$, $\sum_s w_s s=\pi$. Let $x=(a,b)$ be the treatment and control potential-outcome vectors and write
+\[
+\tau(x)=n^{-1}\sum_i(a_i-b_i),\quad
+\widehat\tau_s(x)=n^{-1}\sum_i\left(\frac{s_i a_i}{\pi_i}-\frac{(1-s_i)b_i}{1-\pi_i}\right).
+\]
+The linear error functional is $f_s(x)=\widehat\tau_s(x)-\tau(x)$. The marginal equations imply unbiasedness, so $\sum_s w_s f_s(x)^2$ is precisely the variance. Let $p$ be any seminorm on $E=\mathbb R^n\times\mathbb R^n$, and $K=\ker p$.
+\section{Exact feasibility and trade-off}
+\begin{theorem}
+For any finite assignment law, $\sup_{p(x)\leq1}\sum_s w_s f_s(x)^2<\infty$ if and only if $f_s|_K=0$ for every positive-mass assignment. Define $S_p(\pi)=\{s:f_s|_K=0\}$. There exists a design with marginal probabilities $\pi$ and uniformly finite risk if and only if
+\[
+\pi\in\operatorname{conv} S_p(\pi).
+\]
+\end{theorem}
+\begin{proof}
+If $f_s(k)\neq0$ and $w_s>0$ for some $k\in K$, all multiples $t k$ have seminorm zero and contribute at least $w_s t^2 f_s(k)^2$, which diverges. Conversely, each positive-mass functional then factors through $E/K$; the induced seminorm is a norm on a finite-dimensional space. Its dual norm is finite, so $|f_s(x)|\leq C_s p(x)$. Summing the corresponding squares bounds risk by $\sum_s w_s C_s^2$. The convex hull condition is now precisely the barycenter condition on the supported assignment vectors. Conversely a finite convex combination gives an admissible assignment law.
+\end{proof}
+For fixed covariates $X\in\mathbb R^{n\times d}$ and budgets $R,B\geq0$, all feasible design weights are exactly those satisfying the probability and marginal equations plus the inequalities
+\[
+\sum_s w_s f_s(x)^2\leq R\quad(p(x)\leq1),\qquad
+\sum_s w_s\langle u,2X^{\mathsf T}(s-\pi)\rangle^2\leq B\quad(\|u\|_2\leq1).
+\]
+This is a closed convex subset of the finite probability simplex, hence compact. Every continuous linear objective over a nonempty feasible set therefore attains its optimum. This characterization is exact, not an approximation by finitely many directions; it does not claim a polynomial-time separation algorithm.
+\section{Explicit obstructions}
+For a nonzero vector $c$, choose $k$ with $c_k\ne0$ and define
+\[
+p_c(a,b)=\max\left\{\max_i|c_k a_i-c_i a_k|,\ \max_i|b_i|\right\}.
+\]
+Its kernel is the line spanned by $(c,0)$. With all $\pi_i=1/2$, an assignment is allowed precisely when $\sum_i(2s_i-1)c_i=0$. If one such assignment exists, its complementary assignment is also allowed and the two receive equal mass, giving the prescribed marginals. Conversely a feasible law must have a positive-mass allowed assignment. Thus uniform-marginal robust design feasibility for this explicit seminorm is exactly signed partition.
+ 
+The ordinary finite-population moment constraint based on the sum of within-treatment and within-control population variances has kernel consisting of independent constant vectors. Indeed
+\[
+V(a,b)=n^{-1}\sum_i\big[(a_i-\bar a)^2+(b_i-\bar b)^2\big]
+\]
+vanishes exactly on these constant potential-outcome schedules. A positive-mass assignment must then satisfy both
+\[
+\sum_i s_i/\pi_i=n,\qquad \sum_i (1-s_i)/(1-\pi_i)=n.
+\]
+The first follows by applying its error functional to $(\mathbf1,0)$, the second to $(0,\mathbf1)$; together they suffice by linearity. For $n=2$, $\pi=(1/4,3/4)$, the possible first sums are $0,4,4/3,16/3$, never $2$. Consequently no assignment law can guarantee uniformly finite risk under the actual constraint $V(a,b)\leq1$, even though the two inclusion probabilities are interior and sum to an integer. The proof is direct: each positive-mass assignment has nonzero error on a constant schedule, and scaling that schedule does not increase $V$.
+\section{Source, priority and replay}
+The source's older version Appendix A3.2 (physical PDF p.78) discusses generalized seminorm moment restrictions and a necessary covariance-kernel condition; its current supplement S7.3 points to generalized robustness and balance trade-offs \cite{gsw}. The exact arbitrary-marginal feasibility condition above is a finite constructive characterization. Kallus \cite{kallus} develops important prior mixed-strategy and quotient-space experimental design principles; that broad design framework is credited. No claim is made that all empirical or asymptotic trade-offs are resolved, or that the general design optimization is efficient.
+
+The reconstructed eight-module Lean development checks the finite-dimensional functional bound, finite risk equivalence, exact Horvitz--Thompson identity, feasibility hull, compact convex budget system, signed partition equivalence and the actual population variance obstruction. The accompanying fresh replay receipts establish the new reconstructed tree's verification, not byte identity with a former release.
+
+\medskip\noindent\textbf{AI disclosure.} OpenAI assistance was used for research, derivation, formalization, drafting and artifact recovery. No independent expert review or external submission is claimed.
+\begin{thebibliography}{9}
+\bibitem{gsw} C. Harshaw, F. Sävje, D. A. Spielman, P. Zhang.
+\emph{Balancing Covariates in Randomized Experiments with the Gram--Schmidt Walk Design}. arXiv:1911.03071v5, v7. \url{https://arxiv.org/abs/1911.03071}.
+\bibitem{kallus} N. Kallus. \emph{Optimal a priori balance in the design of controlled experiments}. JRSS B, 80(1), 85--112 (2018).
+\end{thebibliography}
+\end{document}

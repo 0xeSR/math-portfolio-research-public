@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\makeatletter
+\renewcommand{\verbatim@font}{\normalfont\ttfamily\footnotesize}
+\makeatother
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\hypersetup{hidelinks}
+\title{Prefix extrema characterize Schubert monomial shifts}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{An affirmative solution to Mészáros--Tanjaya Conjecture 5.4}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For permutations avoiding 1423 and 1432, Mészáros and Tanjaya asked
+whether their sufficient family of diagram monomials is also necessary
+for coefficientwise dominance by a monomial times the Schubert
+polynomial of a single-entry deletion. We prove necessity using only
+support inclusion, by analyzing minimum and maximum prefix degrees and
+singleton degrees of the column generating functions. The affected Rothe
+columns have a particularly simple structure: all but at most one have a
+forced deleted row. An exact finite cardinality formulation of both
+directions is verified in Lean.
+\end{abstract}
+
+\section{1. Statement and notation}\label{statement-and-notation}
+
+Use the definitions of Karola Mészáros and Arthur Tanjaya,
+\emph{Inclusion-exclusion on Schubert polynomials}, Algebraic
+Combinatorics 5(2) (2022), 209--226, DOI 10.5802/alco.200, Conjecture
+5.4 (p.225); preprint arXiv:2102.11179. Let w be a permutation of
+{[}n{]} avoiding 1423 and 1432, let k be a position, let l=w(k), and let
+π be obtained by deleting that entry and standardizing. Let D be the
+Rothe diagram of w, with columns \[
+D_j=\{i:i< w^{-1}(j),\ j<w(i)\}.
+\] Write \(\widehat D\) for D with row k and column l deleted, retaining
+the original index labels. For sets A,C of equal size, write C≤A if the
+sorted entries of C are coordinatewise at most those of A. Equivalently,
+for every prefix {[}q{]}, \(|C\cap[q]|\ge |A\cap[q]|\); for diagrams
+this order is columnwise. Write \(x^E=\prod_i x_i^{|\{j:i\in E_j\}|}\).
+
+Define Purple as in Definition 4.2: a box is purple if it is present in
+some C≤D but in no \(\widehat C\) such that C≤D and
+\(\widehat C≤\widehat D\). Let P be the family from Definition 4.3,
+generated from \(D\setminus\widehat D\) under columnwise lowering to
+all-purple diagrams.
+
+\textbf{Theorem.} For every monomial \(M=x^m\) with nonnegative integer
+exponents, \[
+\mathfrak S_w(x)-M(x)\mathfrak S_\pi(x_1,\ldots,\widehat{x_k},\ldots,x_n)
+\] has nonnegative coefficients if and only if M is \(x^K\) for some
+\(K\in P\). Moreover, mere monomial-support inclusion of the shifted
+second polynomial in the first already implies this condition.
+
+This settles the original Conjecture 5.4 for its full stated class. The
+more general Question 5.3, Conjecture 5.1 and Question 5.5 are not
+asserted.
+
+\section{2. Structural properties of affected
+columns}\label{structural-properties-of-affected-columns}
+
+Set \[
+R=\{j<l:w^{-1}(j)>k\},\quad p=|R|,\quad B=D_l,\quad h=|B|,\quad b=\max B
+\] with b=0 when B is empty. Thus b\ensuremath{<} k. The elements of R are
+precisely the columns containing row k.
+
+\textbf{Lemma 1.} For all j in R except its largest member (if any),
+\([k]\subseteq D_j\).
+
+\emph{Proof.} Choose j' in R with j\ensuremath{<} j'. If some i\ensuremath{<} k
+satisfies w(i)\ensuremath{<} j, then the entries at i,k and the positions of
+j and j' have order 1423 or 1432, according to the ordering of their two
+positions. Both are excluded. Equality w(i)=j is impossible because j is
+to the right of k. Consequently every i\ensuremath{<} k has
+w(i)\ensuremath{>} j, and every row i≤k satisfies both defining conditions
+of D\_j. ∎
+
+\textbf{Lemma 2.} For every j in R, \([b]\subseteq D_j\setminus\{k\}\).
+
+\emph{Proof.} If B is empty there is nothing to prove. Otherwise
+w(b)\ensuremath{>} l. For i\ensuremath{<} b, if w(i)\ensuremath{<} j, the entries at
+i,b,k and the position of j have order 1432. Again equality is
+impossible. Thus w(i)\ensuremath{>} j for i≤b. All these rows precede the
+position of j and differ from k. ∎
+
+\section{3. Degree comparisons}\label{degree-comparisons}
+
+By the published Corollary 2.7 and Lemma 3.11, the first Schubert
+polynomial counts independently chosen columns C\_j≤D\_j by their
+monomials, and the embedded deletion polynomial counts
+C'\_j≤\(\widehat D_j\), with k forbidden in every column. In each case
+all coefficients are nonnegative. These formulas are the only external
+algebraic inputs.
+
+Assume the shifted support is contained in the first support. For any
+set of rows S let m(S)=Σ\_\{i∈S\}m\_i. Comparing the minimum and maximum
+S-degrees among the shifted and original supports bounds m(S) below and
+above, respectively. The minimum of the original support is no larger
+than that of the shifted support, and its maximum is no smaller. All
+supports are nonempty, and homogeneity gives Σ\_i m\_i=p+h.
+
+\textbf{Lemma 3 (lower prefix degrees).} For every q\ensuremath{<} k, \[
+m([q])\ge |B\cap[q]|.
+\] \emph{Proof.} The minimum {[}q{]}-degree of a column drawn from A is
+\textbar A∩{[}q{]}\textbar, achieved by A itself. For the deletion
+diagram A itself avoids k, so the same holds. Deleting row k changes no
+prefix of length q\ensuremath{<} k; deleting column l removes exactly
+\textbar B∩{[}q{]}\textbar. Sum over columns and compare minima. ∎
+
+\textbf{Lemma 4 (exact prefix degree).} m({[}b{]})=h.
+
+\emph{Proof.} Lemma 3 gives the lower bound. For a column A, the maximum
+{[}b{]}-degree is min(b,\textbar A\textbar), achieved by the earliest
+\textbar A\textbar{} row indices. If k is forbidden and k\ensuremath{>} b
+and A avoids k, the earliest \textbar A\textbar{} allowed indices
+achieve the same maximum and are dominated by A. Consequently every
+unaffected column has the same maximum before and after deletion. By
+Lemma 2 the affected columns also have maximum b both before and after
+deletion. The removed column has maximum h, so maximum-degree comparison
+yields m({[}b{]})≤h. ∎
+
+\textbf{Lemma 5 (singleton degrees).} For i≠k, m\_i≤1\_\{i≤b\}, except
+that one additional unit is possible in an interval of rows strictly
+above the largest row of the exceptional reduced column and strictly
+below k. This interval, if nonempty, is disjoint from {[}b{]}.
+
+\emph{Proof.} A row i can occur in a column dominated by A exactly if
+i≤max A. To see sufficiency, start from A and substitute i for its
+largest element if necessary. For necessity, if i\ensuremath{>} max A then
+prefix domination at max A puts every chosen row within that prefix. The
+same criterion holds for i≠k in a column A avoiding k, with k forbidden.
+The difference of maximum singleton degrees is therefore a unit from
+column l when i≤b, plus a unit from an affected column only if i≤k but
+no row in its reduced column is ≥i. All nonexceptional affected columns
+contain {[}k{]} by Lemma 1, so they contribute nothing for i≠k. For the
+exceptional column j*=max R, if its maximum row exceeds k there is no
+contribution. Otherwise its maximum is k and, writing a for the maximum
+of its reduced column (0 if empty), the possible extra rows are
+a\ensuremath{<} i\ensuremath{<} k. Lemma 2 gives a≥b. No unaffected column
+contributes. ∎
+
+\textbf{Lemma 6 (forced deleted row).} If p≥1, m\_k≥p−1.
+
+\emph{Proof.} By Lemma 1, the first k sorted rows in each nonexceptional
+affected column are precisely {[}k{]}. Every dominated column must
+retain these k rows. Therefore the original polynomial has minimum
+x\_k-degree at least p−1. Its deletion polynomial has x\_k-degree zero,
+giving the asserted minimum-degree inequality. ∎
+
+\section{4. Reconstructing the permitted
+diagram}\label{reconstructing-the-permitted-diagram}
+
+Lemmas 3--5 show that the set B'=\{i≤b:m\_i=1\} has size h and B'≤B.
+Indeed the prefix counts of B' are at least those of B, and both are
+contained in {[}b{]}. The total exponent outside {[}b{]} equals p.~If
+p=0, M is exactly the monomial of B' in column l.
+
+If p\ensuremath{>}0, Lemma 6 shows that outside {[}b{]} there are at least
+p−1 units at row k, leaving exactly one additional unit at a row r. By
+Lemma 5 this row is k or satisfies a\ensuremath{<} r\ensuremath{<} k in the
+exceptional column. Construct K with column l equal to B', each
+nonexceptional affected column equal to \{k\}, the exceptional column
+equal to \{r\}, and every other column empty. It is columnwise dominated
+by \(D\setminus\widehat D\), and its row weight is m.
+
+It remains to verify that all boxes of K are purple. Every box of B' in
+column l can appear in some dominated diagram and cannot remain after
+column deletion. The same availability and non-retention hold for row k
+of every affected column. If r≠k in the exceptional column, it can
+appear by replacing k with the smaller row r; no column dominated by the
+reduced column can contain it because r exceeds its largest row. Thus
+every K-box is purple. Since K is obtained from the base diagram by one
+permitted lowering, K∈P. This proves necessity, even under support
+inclusion.
+
+Sufficiency is the authors' Theorem 1.6. In this avoidance class there
+is also a direct coefficient injection: for each admissible reduced
+diagram E, add the fixed K. The published Lemma 4.6 gives disjointness
+and domination; these also follow immediately from the definition of
+purple, by first extending E by the actual deleted boxes. The union E∪K
+has row weight rowWeight(E)+m and uniquely determines E by subtracting
+K, so it embeds every reduced coefficient class into the corresponding
+original class. ∎
+
+\section{5. Formal verification}\label{formal-verification}
+
+The Lean source translates all the new finite argument and proves the
+coefficient-cardinality equivalence for all n, permutations, deletion
+positions and nonnegative-integer exponent functions; it checks the
+exact Purple definition and inductive downward closure P, not just the
+explicit reconstructed family. See the endpoint
+\texttt{MeszarosTanjaya.conjecture54\_coefficients} and the stronger
+support criterion \texttt{conjecture54\_support\_iff} (in Closure.lean).
+The source additionally proves the coefficient injection and its
+injectivity. All files use ordinary Lean standard axioms; no
+computational axioms, sorry, native\_decide or unproved assumptions. The
+published identity equating the Schubert coefficients with these
+cardinalities is invoked in the written proof rather than formalized
+anew. Lean uses zero-based Fin n indices; the one-based subset order is
+exactly the finite prefix count order (equal sizes, all prefix counts
+dominate). The standard algebraic identification and the elementary
+index relabeling are explicitly outside the formal model.
+
+\section{Verification record}\label{verification-record}
+
+Archived Lean 4.19.0 receipts verify the complete finite
+coefficient-cardinality equivalence and stronger support criterion for
+arbitrary finite size in the stated avoidance class. The published
+Corollary 2.7 and Lemma 3.11 identify these finite coefficients with
+Schubert coefficients; that external published identity is not itself
+reformalized. The source/receipt hashes were rechecked and independent
+ordinary divided differences were rerun through size six (2,925
+deletions); the Lean build was not freshly rerun in this formatting
+audit.
+
+\section{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  K. Mészáros and A. Tanjaya, \emph{Inclusion-exclusion on Schubert
+  polynomials}, Algebraic Combinatorics 5(2) (2022), 209--226, DOI
+  \href{https://doi.org/10.5802/alco.200}{10.5802/alco.200};
+  arXiv:2102.11179.
+\end{itemize}
+
+\section{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

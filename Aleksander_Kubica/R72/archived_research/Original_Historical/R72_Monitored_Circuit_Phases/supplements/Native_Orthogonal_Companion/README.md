@@ -1,0 +1,3 @@
+# Orthogonal vs unitary high-monitoring companion
+
+Sai Suhas Rangineeni. Condensed five-page mathematical manuscript of the independently checked global-real and native-real orthogonal entropy spectra, including exact freezing at order 3/4 and the native high-monitoring logarithmic memory theorem. For common component geometry, renewal, concentration and coding lemmas read the named complex-native manuscript ../Native_High_Monitoring_Complete. The original full written sources and independent audits are linked in SOURCE_DIGESTS.sha256. This is a written-proof consolidation, not end-to-end Lean or external expert validation. No full phase boundary/lifetime claim. No outreach or interim ZIP. PDF built from matching TeX, every page rendered and visually checked.

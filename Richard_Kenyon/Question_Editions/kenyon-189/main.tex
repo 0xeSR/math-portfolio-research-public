@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Joint face passage probabilities in the free half-plane},
+pdfsubject={Kenyon research questions, no. 189}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Joint face passage probabilities\\in the free half-plane}\\[0.4em]
+\large Kenyon research questions, no. 189}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+For a loop-erased walk between two boundary vertices of the free square-lattice half-plane we give the joint side probabilities for any finite collection of faces. The algorithm produces polynomials in $1/\pi$ with rational coefficients. It also applies as the right endpoint tends to infinity.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Obtain explicit upper-half-plane probabilities for a loop-erased walk to pass on specified sides of two marked faces~\cite{QuestionSource}.
+
+Cutting from the faces to the boundary turns the tree into a grove. Signed crossings of the cut edges recover the desired events. The block minima and maxima order the normalized response minors into a triangular system, and a block determinant removes the inverse before the infinite-volume limit.
+
+\section{Passage indicators}
+We consider the discrete problem at the end of \cite[Section~11.2]{K}. Use unit conductances on $\mathbb Z\times\mathbb Z_{\ge0}$ with free boundary. Start at $s=(a,0)$ and stop on hitting $t=(b,0)$, $a<b$, then erase loops in chronological order. Close this simple path by an arc below the boundary from $t$ to $s$. For the face with lower left corner $f=(p,q)$ let $I_f$ indicate that its center is inside the closed curve. Thus we specify the side convention by the boundary interval $[a,b]$, and the other side is obtained by complementation.
+
+\begin{theorem}
+For every finite list of faces the joint law of $(I_f)_f$ is given by the finite polynomial procedure below. Its coefficients are rational when the argument is $1/\pi$. The degree is at most the number of distinct terminals defined below minus one. The same conclusions hold in the limit $b\to+\infty$.
+\end{theorem}
+
+For example with $a=0,b=2$ and faces $(0,0),(1,0)$ the joint table, in the order $0,1$ on each axis, is
+\[
+ \begin{pmatrix}
+    2/\pi-1/4&3/4-2/\pi\\
+    3/4-2/\pi&2/\pi-1/4
+ \end{pmatrix}.
+\]
+At the same start and faces with $b\to+\infty$ it becomes
+\[
+ \begin{pmatrix}
+   1/(2\pi)&1/(2\pi)\\
+   1/2-3/(2\pi)&1/2+1/(2\pi)
+ \end{pmatrix}.
+\]
+
+\section{Cutting a tree}
+First work in a sufficiently large free rectangle. Use the uniform spanning tree path from $s$ to $t$, which has the required law by Wilson's algorithm \cite{W}. For each face cut the set $C_f$ of horizontal edges from $(p,j)$ to $(p+1,j)$ for $0\le j\le q$. Use the union $C$ of these sets, counting a repeated edge only once. This cut is a collection of vertical dual slits meeting the exterior. The remaining graph $H$ is connected, since one can move above the slits. All cut endpoints, together with $s,t$, are now on the same face. These distinct vertices are the terminals. List them in cyclic boundary order, choosing one occurrence per vertex if the boundary walk repeats vertices, and rotate the list to put $t$ last. This is a boundary version of the cutting idea used for intensities in \cite[Section~8]{KW}.
+
+The restriction of the tree to $H$ is a grove, meaning a spanning forest each of whose components contains a terminal. The components give a noncrossing partition $\sigma$ of the terminal list. This remains true for repeated boundary visits, by tracing an exterior contour and joining each chosen occurrence to the corresponding vertex by a short disjoint segment. Conversely a grove and a subset $B\subset C$ give a tree precisely when the edges $B$ form a tree on the blocks of $\sigma$, counting loops and parallel edges in this test. For each such choice take the route on these blocks from the block of $s$ to that of $t$. Only its directed edges can contribute to crossings of any slit. In particular
+\begin{equation}\label{eq:pass}
+ I_f={\bf1}_{a\le p<b}-
+       \sum_{e\in C_f\ {\rm on\ route}}\operatorname{sgn}(e),
+\end{equation}
+where a step to the right has sign $+1$. This is the signed intersection number of the closed curve with the downward ray from the face center. Take the closing arc just below the real axis, so its contribution is the interval indicator. The bits are consequently determined by $\sigma,B$.
+
+\section{Normalized minors}
+Let there be $m$ terminals, with $P$ the $m$ by $m-1$ matrix of columns $e_i-e_m$. In the original graph ground $t$ and restrict the inverse grounded Laplacian to the other terminals, writing $R$ for the resulting matrix. The terminal response matrix with positive diagonal is $P R^{-1}P^T$, by elimination of the nonterminals and the zero row sums. If $D$ is the terminal Laplacian of the cut edges, the response matrix of $H$ is
+\[
+                      L=P R^{-1}P^T-D .
+\]
+Indeed the eliminated block has not changed. By the matrix-tree theorem and the same elimination, the ratio of the weight of groves with all terminals separate to the original tree count is $\det R$. One can use the original or cut graph for these separate groves since no cut edge can be present.
+
+For a partition $\sigma$ let $z_\sigma$ be the number of its groves in $H$ divided by the original tree count. For equal-sized sets $I,J$ of terminal indices write $A=I^c$, $B'=J^c$, with all lists increasing. The all-minors forest identity gives
+\begin{equation}\label{eq:forest}
+ (-1)^{\sum I+\sum J}\det R\,\det L_{A,B'}
+       = \sum_{\sigma\ {\rm compatible}}\operatorname{sgn}(\sigma:I\to J)\,z_\sigma.
+\end{equation}
+Compatibility means each block has exactly one element of $I$ and one of $J$. They can be the same. The permutation matches the two ordered lists by their blocks. For completeness, in the minor of the full cut Laplacian delete rows $I$ and columns $J$. Expand the product of the two incidence matrices by Cauchy--Binet. A nonzero term must be a forest with exactly one deleted row and column per component. Each incidence minor then has absolute value one by removing leaves. To see the sign, extend each incidence minor to a full determinant by adjoining the corresponding coordinate vectors. Vectors of vertices in the same block are equal modulo the edge columns. Thus the ratio of the two extended determinants is the matching sign. Expanding in the coordinate columns gives the displayed index parity. Schur elimination and division by the original tree count give \eqref{eq:forest}.
+
+For each noncrossing partition $\pi$ take $I,J$ to be the sets of its block minima and maxima. The coefficient of $\pi$ is a sign. Any other compatible partition has strictly larger total span, the sum of the block maxima minus the sum of the minima. Indeed its minimum in each block is no larger than its marked $I$ element, its maximum no smaller than its marked $J$ element. Equality requires both sets of extrema to be unchanged. Those sets determine a noncrossing partition uniquely. Scan in order, creating a block at a minimum, assigning a nonminimum to the most recently opened unfinished block, and closing at a maximum. Failure to use the most recent such block would force a crossing. Thus decreasing total span gives a triangular solution with diagonal $\pm1$.
+
+The left side is polynomial in $R$. More precisely,
+\[
+ \det R\,\det L_{A,B'}
+ =\det\begin{pmatrix}
+    R & (P_{B',:})^T\\
+    -P_{A,:}&-D_{A,B'}
+ \end{pmatrix}.
+\]
+This is the block determinant identity and its right side remains defined even at singular substitutions. Each resulting polynomial has degree at most $m-1$. Now sum $z_\sigma$ once for every admitted subset of cut edges with the desired indicators \eqref{eq:pass}. This finishes the finite prescription. Its size can grow exponentially with the number of terminals.
+
+\section{An explicit lattice kernel}
+For the full square grid define
+\[
+ A(v)=\int_{[-\pi,\pi]^2}\frac{1-\cos(v\cdot\theta)}
+          {4-2\cos\theta_1-2\cos\theta_2}\,\frac{d^2\theta}{(2\pi)^2},
+ \qquad B(x,y)=A(x-y)+A(x-y^*),
+\]
+where $y^*=(y_1,-1-y_2)$. In the upper half-plane substitute
+\begin{equation}\label{eq:image}
+          R_{xy}= B(x,t)+B(t,y)-B(x,y)-B(t,t).
+\end{equation}
+To verify this, $\Delta A=-\delta_0$ for the positive Laplacian. Even reflection across height $-1/2$ makes the missing bottom edge contribute zero. The displayed column is a potential for one unit from $y$ to $t$, zero at $t$. It is bounded in $x$, since the Fourier numerator of the difference of the two source terms is $O(|\theta|)$ at zero uniformly in $x$. The corresponding potentials on large rectangles lie between zero and the resistance from $y$ to $t$, bounded by any fixed path length. Every subsequential limit is a bounded potential for the same sources. The upper half-plane is recurrent by reflecting the recurrent square-lattice walk, ignoring the resulting holding steps at the boundary. Bounded harmonic functions are therefore constant, so every such limit gives \eqref{eq:image}. The finite walk stopped on hitting $t$ also converges by recurrence, coupling up to the first visit to a receding side of the rectangle. Erasing loops gives the desired passage law.
+
+For numerical or symbolic evaluation use symmetries of $A$, $A(0)=0$, $A(1,0)=1/4$, harmonicity away from zero, and
+\[
+                     A(k,k)=\frac1\pi\sum_{r=1}^k\frac1{2r-1}.
+\]
+For the last identity put $\theta_1=u+v$, $\theta_2=u-v$, using invariance of normalized torus measure under this surjective covering. Integrating in $v$ gives the factor $1/(4|\sin u|)$ from the denominator. The difference from $k-1$ to $k$ reduces to
+$(2\pi)^{-1}\int_0^\pi\sin((2k-1)u)\,du$. To get off-diagonal entries apply harmonicity at a diagonal point to obtain its two equal outer neighbors, then fill each successive column from the preceding ones. This proves that every entry in \eqref{eq:image} belongs to $\mathbb Q+\pi^{-1}\mathbb Q$.
+
+\section{A receding target}
+Keep $s$ and the faces fixed. For sufficiently large $b$ the terminal order, the cuts and the interval indicators are fixed, with $t$ still the last terminal. In the block determinant formula one may now use simply $R_{xy}=-B(x,y)$. Here is the justification. For each fixed $v$,
+\[
+ A((b,0)+v)-A(b,0)=O_v(\log b/b).
+\]
+In the difference integral pull out the oscillation $e^{ib\theta_1}$. The remaining multiplier is $O(1/|\theta|)$ with derivative $O(1/|\theta|^2)$. The disk of radius $1/b$ contributes $O(1/b)$ and one integration by parts in $\theta_1$ off that disk gives the claimed bound, including its boundary term. Also $A(b,0)=O(\log b)$ and tends to infinity. The upper bound follows by splitting the integral at $1/b$. For a lower bound restrict to $1/b<\theta_1<1$ and $|\theta_2|<\theta_1$, obtaining a positive multiple of $\int_1^b(1-\cos v)\,dv/v$.
+
+Consequently \eqref{eq:image} differs from $-B(x,y)$ by the common scalar $4A(b,0)-A(0,1)$ and an error $O(\log b/b)$. In a polynomial of bounded degree the latter costs $o(1)$. Each probability is bounded, so the resulting polynomial of the common diverging scalar must be constant. Setting it to zero computes the limit, as asserted.
+
+\section{Verification scope}
+The script \texttt{two\_faces.py} implements the formula and checks all 39 choices of two distinct faces and ordered left-to-right boundary endpoints in three small rectangles against direct spanning-tree enumeration. It also checks exact one-face marginals of five lattice examples. Lean file \texttt{ZipperGroves} verifies the block determinant identity, the strict span inequality from marked extrema, and uniqueness for the resulting triangular systems. The forest correspondence, planarity and analytic limits are proved here.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{ZipperGroves.block}, \texttt{ZipperGroves.larger} and \texttt{ZipperGroves.triangular} verify the determinant formula, span comparison and triangular uniqueness. The cut correspondence and lattice limits are established in the manuscript. The included enumeration checks the two-face calculation on 39 finite inputs.\par}
+
+The accompanying \texttt{Kenyon189.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R. Kenyon, \emph{Spanning forests and the vector bundle Laplacian}, \href{https://arxiv.org/abs/1001.4028v3}{arXiv:1001.4028v3}, Section~11.
+\bibitem{KW} R. Kenyon and D. Wilson, \emph{Spanning trees of graphs on surfaces and the intensity of loop-erased random walk on planar graphs}, \href{https://arxiv.org/abs/1107.3377v2}{arXiv:1107.3377v2}.
+\bibitem{W} D. Wilson, \href{https://www.cs.cmu.edu/~15859n/RelatedWork/RandomTrees-Wilson.pdf}{\emph{Generating random spanning trees more quickly than the cover time}}, STOC, 1996.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://arxiv.org/pdf/1001.4028v3\#page=30}{Spanning forests and the vector bundle Laplacian, End of \S{}11.2, pp. 27--30}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

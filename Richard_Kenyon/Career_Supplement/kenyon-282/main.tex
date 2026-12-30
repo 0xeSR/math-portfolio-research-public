@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={The binary multiplicative shift with a forbidden triple},
+pdfsubject={Kenyon research questions, no. 282}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{The binary multiplicative\\shift with a forbidden triple}\\[0.4em]
+\large Kenyon research questions, no. 282}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We evaluate the dimension formulas of Peres, Schmeling, Seuret and Solomyak for $x_k x_{2k} x_{3k}=0$. A recurrence keeping only a short suffix gives $0.93733595<D_H<0.93733644$ and $0.94398980<D_M<0.94398990$. We also correct a prefix count and give a short exact certificate excluding the numerical Minkowski interval in the cited preprint.
+
+\end{abstract}
+
+\section{The set and the dimension formulas}
+Kenyon, Peres and Solomyak \cite[p.~2]{K} single out the real numbers
+with binary digits $x_j$ satisfying
+\[
+                     x_jx_{2j}x_{3j}=0\qquad(j\ge1).
+\]
+Write $E$ for this set. The dimension problem was subsequently
+answered by Peres, Schmeling, Seuret and Solomyak \cite{P}.
+We give a finite computation with explicit errors. In particular
+we check the numerical information in version 1 of \cite{P}
+separately from the dimension theorems.
+
+Write $\ell_1,\ell_2,\ldots$ for the numbers $2^a3^b$ in increasing
+order, with $a,b\ge0$. Put $w_j=1/(3\ell_j)$. Then
+$\sum_j w_j=1$ by two geometric series. Every positive integer has
+a unique representation $d\ell_j$ with $(d,6)=1$. The restrictions
+within each such copy are identical and there is no restriction
+between different copies. In one copy let $A_j$ count admissible
+prefixes on $\ell_1,\ldots,\ell_j$, with $A_0=1$. Any prefix not
+already violating a constraint extends by zeros.
+
+By Theorem 2.1 of \cite{P}, the Minkowski dimension is
+\begin{equation}\label{box}
+             D_M=\sum_{j\ge1}w_j\log_2(A_j/A_{j-1}).
+\end{equation}
+For the Hausdorff dimension start at level $K$ with potential zero.
+For a prefix $u$ of length $j-1$ define in descending order
+\begin{equation}\label{press}
+          V(u)=w_j\log_2\left(\sum_{ua\ {\rm allowed}}
+                          2^{V(ua)/w_j}\right).
+\end{equation}
+Let $H_K=V(\varnothing)$ and $R_K=1-\sum_{j=1}^K w_j$. Then
+\begin{equation}\label{boundh}
+                H_K\le D_H\le H_K+R_K .
+\end{equation}
+Indeed in Lemma 2.4 and Theorem 2.5 of \cite{P} take
+$V(u)=w_{|u|}\log_2 t(u)$ for nonempty $u$, and
+$V(\varnothing)=\log_2 t(\varnothing)$. Their equations become
+\eqref{press}, and their terminal bounds become $[0,R_K]$.
+The operation in \eqref{press} preserves order and commutes
+with a common additive shift. This proves \eqref{boundh} and
+convergence. Both formulas apply to the binary image. A prefix
+of length $k$ has image diameter at most $2^{-k}$, and conversely
+an interval of that length meets at most three closed dyadic
+intervals of the same size. This transfers both types of
+dimension, including the binary endpoint convention.
+
+\section{Two independent numerical checks}
+\begin{proposition}
+The fourteenth prefix count is $6774$. Also
+\[
+                D_M\le \frac{5159}{5400}<0.9573399 .
+\]
+\end{proposition}
+\begin{proof}
+At level 14 the numbers end at 36. Index the positions from zero.
+The forbidden triples, in order of their largest entry, are
+\[
+\begin{gathered}
+ (0,1,2),\ (1,3,4),\ (2,4,6),\ (3,5,7),\\
+ (4,7,9),\ (5,8,10),\ (6,9,11),\ (7,10,13).
+\end{gathered}
+\]
+Enumerate the binary integers $0\le x<2^{14}$ with the low bit
+in position zero, retaining $x$ exactly when no triple has all
+three bits set. Splitting each interval of completions into its
+two halves gives $6774$, as checked by kernel reduction in
+\texttt{CornerCounts.prefix14}. The entry for $A_{14}$ on
+p.~19 of the cited preprint is $6772$. The preceding and
+following entries are consistent with direct enumeration.
+
+For the second assertion only the first eleven levels are needed.
+The same test on $0\le x<2^j$ pads later bits by zeros. It gives
+the counts in the following table. In each column the last
+row is an integer $b_j$ with $A_j^{100}\le 2^{b_j} A_{j-1}^{100}$.
+\[
+\begin{array}{c|rrrrrr}
+ j &3&5&7&8&10&11\\\hline
+ \ell_j&3&6&9&12&18&24\\
+ A_{j-1}&4&14&50&90&320&584\\
+ A_j&7&25&90&160&584&1039\\
+ b_j&81&84&85&84&87&84
+\end{array}
+\]
+All other logarithms in \eqref{box} are at most one by binary
+branching. Subtracting just these six deficits yields
+\[
+          D_M\le 1-\sum_{j\text{ in table}}
+              \frac{100-b_j}{300\ell_j}=\frac{5159}{5400}.
+\]
+This contradicts the numerical lower bound on p.~20 of
+\cite{P} independently of the fourteenth entry. The computation
+uses the dimension formula in that paper without modifying it.
+\end{proof}
+
+\section{A finite recurrence with limited memory}
+When reading the digit at $s=\ell_j$, retain from the earlier
+digits precisely the suffix with indices at least $s/3$. A
+future triple with last index $t\ge s$ has its first index at
+least $s/3$. This proves that all prefixes with the same suffix
+have the same legal continuations. If $3$ divides $s$, the new
+digit can be one exactly when the pair at $s/3,2s/3$ is not
+both one. If $3$ does not divide $s$, either digit is allowed.
+Append the chosen bit and discard the newly obsolete digits.
+Each smooth index is recorded by its position in the ordered list.
+
+For a fixed power $2^a$ there is at most one $b$ such that
+$s/3\le 2^a3^b<s$, as the interval excludes its upper endpoint.
+The number of retained bits is therefore at most
+$1+\lfloor\log_2 s\rfloor$. Up to a cutoff $L$ there are
+$O((1+\log L)^2)$ levels and at most $2L$ states per level.
+The forward recurrence starts with a single empty word and
+adds its multiplicity to each legal successor. Summing all
+multiplicities at level $j$ gives $A_j$. The backward recurrence
+uses \eqref{press}, keeping both children whenever both are
+allowed, even if they lead to the same stored state.
+
+For a useful lower bound on the remaining terms of
+\eqref{box}, prefix sets are closed under changing any one
+to zero. Hence the fraction of prefixes with two specified
+positions both one is at most $1/4$. To see this fix the other
+bits. Whenever the pair $11$ occurs all four choices occur.
+Thus $7/4\le A_j/A_{j-1}\le 2$. If $M_K$ denotes the
+partial sum, the final bounds are
+\[
+       M_K+R_K\log_2(7/4)\le D_M\le M_K+R_K.
+\]
+
+\section{Evaluation and rounding}
+At $L=2^{24}$ there are $K=202$ levels and the maximum suffix
+length is 24. The residual weight is exactly
+$345685535/722204136308736$. The results with endpoints
+rounded outwards are
+\[
+\begin{aligned}
+  0.937335954746&\le D_H\le0.937336434332,\\
+  0.943989801478&\le D_M\le0.943989893689 .
+\end{aligned}
+\]
+The forward counts use four unsigned 64-bit limbs, sufficient
+since $A_j\le 2^{202}$. The script uses exact fractions and
+80-digit correctly rounded decimal logarithms enlarged by
+$10^{-76}$ in each direction before division. All positive
+integer inputs to the logarithm are below $2^{230}$, so this
+enclosure exceeds the rounding error.
+
+For clarity on the nonlinear calculation, the program stores
+the unscaled $\log_2 t(u)$ in units $2^{-32}$. For two
+children with logarithms $a,b$ form
+\[
+       \max(a,b)+f(|a-b|),\qquad f(x)=\log_2(1+2^{-x}).
+\]
+Use the single child directly when the other is forbidden.
+Multiply the result by $\ell_{j-1}/\ell_j$ for the move from
+level $j$ to level $j-1$, using $1/3$ for $j=1$.
+The two-child expression is increasing in each variable.
+Use lower child endpoints together for a lower bound, and
+upper child endpoints together for an upper bound.
+
+The MPFR table encloses $f$ on a grid of spacing $h=2^{-14}$
+from zero to 36 by directed rounding at 96 bits and conversion
+outwards to integer units. For $x\ge36$ use zero and one unit,
+since $f(x)\le2^{-x}/\log 2$. In each other cell the secant
+is above $f$ and exceeds it by at most $h^2/32$, since
+$0\le f''\le(\log 2)/4<1/4$. This is less than one unit.
+The code rounds the interpolant upwards at the upper endpoint
+and downwards minus one unit, clipped at zero, at the lower
+endpoint. All ratios are rounded outwards with 128-bit
+intermediate products. The final interval for $H_K$, in units,
+is $[4025827271,4025827275]$. Adding the residual weight to
+the upper endpoint gives the first reported interval.
+
+The verification project contains the counts and the two
+programs. With GMP and MPFR on the compiler search path, use
+\begin{verbatim}
+cc -std=c11 -O3 dimension282.c -lmpfr -lgmp -o dimension282
+./dimension282 24 > run.txt
+python3 -B enclose282.py run.txt
+\end{verbatim}
+For a smaller run use 18 in place of 24. The C program uses
+a compiler supporting unsigned 128-bit integers. The Python
+program needs only the standard library and independently
+enumerates the level-14 words.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{CornerCounts.small} and \texttt{CornerCounts.prefix14} check the initial binary counts and the fourteenth count. \texttt{DimensionBound.correction} checks the contradiction from the weighted series and its six specified terms. \texttt{DimensionPressure.envelope}, \texttt{DimensionPressure.tail} and \texttt{DimensionPressure.error\_limit} verify comparison and convergence. The dimension formulas are literature inputs. The 202-level computation and its interval arithmetic use the accompanying programs.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon282.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, Y.~Peres and B.~Solomyak, \href{https://arxiv.org/pdf/1105.3441v2\#page=2}{Hausdorff dimension of the multiplicative golden mean shift}, p.~2.
+\bibitem{P} Y.~Peres, J.~Schmeling, S.~Seuret and B.~Solomyak, \href{https://arxiv.org/pdf/1206.4742v1\#page=19}{Dimensions of some fractals defined via the semigroup generated by 2 and 3}, version 1, Theorems 2.1 and 2.5 and pp.~19--20.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

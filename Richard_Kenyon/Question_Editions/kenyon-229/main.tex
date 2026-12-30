@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={A Pointwise Obstruction to a Universal Five-Vertex Amoeba Map},
+pdfsubject={Kenyon research questions, no. 229}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{A Pointwise Obstruction to a\\Universal Five-Vertex Amoeba Map}\\[0.4em]
+\large Kenyon research questions, no. 229}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The two product coordinates alone cannot give the magnetic field by a universal pointwise formula. We exhibit a family of admissible weights with constant product coordinates and nonzero first derivative of the field.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Can the five-vertex amoeba map be expressed simply in terms of the product coordinates Z and W without the parameters $\alpha$ i and $\beta$ j?~\cite{QuestionSource}
+
+The interaction regime, periods and uniformizing parameter are all held fixed. A moving pair of roots absorbs the change in a third factor while preserving the product. The field derivative survives because the angular terms distinguish the factors.
+
+\section{A universal pointwise formula fails}
+
+\href{https://arxiv.org/pdf/2101.04195v1\#page=23}{Kenyon and Prause, version 1, \S{}5, Question 1} asks whether one can simplify the map using only the product coordinates $Z,W$, independently of the weights. The answer is negative if a single pointwise map is to work for all allowed parameters. A formula using the entire spectral curve would be a different request.
+
+\section{A fixed product with varying weights}
+
+Use the small-interaction case and the notation of \href{https://arxiv.org/pdf/2101.04195v1\#page=13}{equation (13), p. 13}. Take $m_1=1$, $m_2=3$, $u=i$ and $\alpha_1=1/2$. Then $W=i/(1/4+i)$ is constant. Write the three values of $\beta_j^2$ as $t,b,c$. Set $q=\sqrt3$ and $a=q+1/q=4/q$.
+
+At $t=1$, take $b=1/q$ and $c=q$. Near this value, let $b<c$ be the roots whose sum and product are
+\[
+s(t)=\frac{a(1+t)}{1+t^2},\qquad
+  p(t)=1-\frac{a(t-1)}{1+t^2}.
+\]
+The roots are smooth, positive and less than four near $1$, since the initial discriminant $a^2-4$ is positive. All three products $\alpha_1\beta_j$ remain strictly less than one. Direct multiplication gives
+\[
+Z^{-1}=(1+it)(1+ib)(1+ic)=-a+ia.
+\]
+Thus both complex coordinates, both periods and the auxiliary uniformizing variable are fixed. If separate factors below one are desired, replace $\alpha_1$ by $3\alpha_1/2$, each $\beta_j$ by $2\beta_j/3$, and $u$ by $9u/4$. The individual coordinates and all interactions are unchanged, and every factor is then below one on a small neighborhood.
+
+\section{The first field coordinate changes}
+
+For positive $r$, write $v(r)=1/(1-ir)$ and $G(r)=\mathcal B(v(r))$. By \href{https://arxiv.org/pdf/2101.04195v1\#page=5}{the source's formula (4)} and the averaging identity on p. 13, the first magnetic field coordinate is
+\[
+X(t)=-\tfrac13\bigl(G(t)+G(b(t))+G(c(t))\bigr).
+\]
+Differentiating the dilogarithm using $d\operatorname{Li}_2(v)=-\log(1-v)\,dv/v$ gives
+\[
+\pi\,d\mathcal B(v)=\arg(v)\,d\log|1-v|-\arg(1-v)\,d\log|v|.
+\]
+Here the arguments are $\arctan r$ and $\arctan r-\pi/2$ respectively, with no branch cut crossed. Hence
+\[
+G'(r)=\frac{\arctan r}{\pi r}-\frac{r}{2(1+r^2)}.
+\]
+The second term is the derivative of $-\frac14\log(1+r^2)$. Its sum along the path is zero because the product of $1+r^2$ is $|Z|^{-2}$.
+
+Let $U=b'(1)$ and $V=c'(1)$. Differentiation gives $U+V=qU+V/q=-a/2$. Therefore $qU=1-q$ and $V/q=q/3-1$. At $1,1/q,q$ the three arctangents are $\pi/4,\pi/6,\pi/3$. Substitution yields
+\[\mathfit{X'(1)=-\tfrac13\left(\tfrac14+\tfrac{qU}{6}+\tfrac{V}{3q}\right)=\frac{2\sqrt3-3}{108}>0.}\]
+
+A function of $Z,W$ alone would be constant along the path. This contradiction does not require any continuity assumption on the proposed universal function.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{AmoebaPoint.fixed\_product} and \texttt{AmoebaPoint.universal\_obstruction} verify the path and obstruction with the stated derivative data. The three derivatives are calculated from the dilogarithm in the text.\par}
+
+The accompanying \texttt{Kenyon229.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QuestionSource} Richard Kenyon, István Prause, \href{https://arxiv.org/pdf/2101.04195v1\#page=23}{The genus-zero five-vertex model, Version 1 only, \S{}5, Question 1, notation from p. 22}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

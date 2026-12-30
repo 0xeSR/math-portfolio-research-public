@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Rational degree of the dimer probability map},
+pdfsubject={Kenyon research questions, no. 10}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Rational degree of the dimer probability map}\\[0.4em]
+\large Kenyon research questions, no. 10}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The generic degree of the marginal map on the gauge quotient equals the absolute Euler characteristic of the complement of the partition hypersurface in the quotient torus.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Rational degree of the probability map $\Psi$~\cite{QuestionSource}.
+
+The question on slide 10 concerns $\Psi$. Use the closed embedding $x\mapsto(x,Z(x))$ into a torus of dimension $d+1$, with its last coordinate nonzero. The graph is smooth because its domain is an open subset of the $d$-torus. Huh's theorem applies to the logarithmic one-form restricted from the ambient torus. The ratios of its generic coefficients give a generic target of $\Psi$. A proper coordinate stratum of a rational extension has dimension less than $d$ and cannot supply generic preimages. This also gives the generic count in an affine chart. The derivative map is a different object.
+
+\section{From edge weights to edge probabilities}
+Let $G$ be a connected nondegenerate bipartite graph with $2k$ vertices, $d=|E|-2k+1$, and let $\Psi$ be the map from edge weights modulo gauge to edge probabilities. Set the weights to $1$ on a spanning tree and let $x_1,\dots,x_d$ be the other weights. Then $Z(x)=\sum_mx^{m}$ and $\Psi$ is given by $p_i=x_i\partial_iZ/Z$. By \cite[Theorem 2]{K} it is a diffeomorphism from $\R_{>0}^d$ to the interior of the matching polytope.
+
+\subsection{The degree}
+\begin{theorem}\label{deg}
+The degree of $\Psi$ as a rational map on $\C^d$ is $|\chi(U)|$, where $U=\{x\in(\C^*)^d:Z(x)\ne0\}$.
+\end{theorem}
+\begin{proof}
+For $u_0\neq0$, the critical points on $U$ of the function $x_1^{u_1}\cdots x_d^{u_d}Z^{u_0}$ are the solutions of \[u_i+u_0\,\frac{x_i\,\partial_iZ}{Z}=0\quad(1\le i\le d),\qquad\text{that is, of}\quad\Psi(x)=(-u_i/u_0)_i.\] The variety $U$ is smooth and very affine of dimension $d$, so by Huh \cite[Theorem 1]{Huh} the number of critical points for general $u$ is $(-1)^d\chi(U)$. The map $\Psi$ is dominant because it is a local diffeomorphism at positive points, and its degree is the number of preimages of a general point.
+\end{proof}
+
+\section{An explicit rational inverse for tree exclusion models}
+The project degree formula uses an Euler characteristic. There is a direct inverse for the two-row grids in the sample table and, more generally, for the independent-set model on any finite forest. Write $p_i$ for occupancy probabilities, $q_i=1-p_i$ and $r_{ij}=1-p_i-p_j$ for each edge. With $d_i$ the degree, the activity is
+\[
+y_i=\frac{p_i q_i^{d_i-1}}{\prod_{j\sim i}r_{ij}}.
+\]
+
+Hence the rational map has degree one in this family. For a ladder the variables are horizontal-pair activities, as in \#9.
+
+\textbf{Proof.} Work first with $0<p_i<1$ and $r_{ij}>0$. Root each component. At its root choose a Bernoulli bit of mean $p_i$. A child $j$ of $i$ must be empty if $i$ is occupied and otherwise is occupied with probability $p_j/q_i$. Use independent choices in distinct child branches. Induction gives the desired marginals. Given empty neighbors of $i$, the odds of changing it from zero to one are $p_i/r_{hi}$ from the transition at its parent $h$, or $p_i/q_i$ at a root. Each child $j$ contributes a ratio $q_i/r_{ij}$. Multiplication gives precisely $y_i$, including an isolated vertex.
+
+Removing occupied vertices one by one now shows that the joint mass is proportional to the product of activities over the occupied set. Conversely the positive independent-set model factorizes across child subtrees given the parent bit. Its transition probabilities are therefore the same functions of its marginals. Both compositions are identities on open real sets and hence as rational maps. The argument concerns the probability map $\Psi$, with no inference about the degree of a different gradient map.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{TreeMarginals.transition} and \texttt{TreeMarginals.path} verify the local odds identities for the explicit rational inverse on trees. The general degree computation uses Huh's theorem.\par}
+
+The accompanying \texttt{Kenyon010.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Huh} J.~Huh, \emph{The maximum likelihood degree of a very affine variety}, \href{https://arxiv.org/abs/1207.0553}{arXiv:1207.0553}.
+\bibitem{K} R.~Kenyon, \emph{Some combinatorial problems arising in the dimer model}, \href{https://arxiv.org/abs/2401.01876}{arXiv:2401.01876}.
+\bibitem{QuestionSource} Richard Kenyon, \href{https://www.samuelfhopkins.com/OPAC/files/slides/kenyon.pdf\#page=10}{Open problems in dimers and bundles, OPAC Problem 3, rational degree of $\Psi$}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\makeatletter
+\renewcommand{\verbatim@font}{\normalfont\ttfamily\footnotesize}
+\makeatother
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\hypersetup{hidelinks}
+\title{A six-entry Schubert-polynomial obstruction to monomial-shift
+inclusion--exclusion}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A negative answer to the original Question 5.5}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that monomial shifts cannot always make the alternating sum in
+Question 5.5 of Mészáros and Tanjaya coefficientwise nonnegative. In
+fact the obstruction persists even if every proper subword is allowed an
+arbitrary monic monomial shift, not necessarily an individually
+coefficient-dominated shift, while the full word is unshifted.
+\end{abstract}
+
+\section{Statement}\label{statement}
+
+Karola Mészáros and Arthur Tanjaya, \emph{Inclusion-exclusion on
+Schubert polynomials}, Algebraic Combinatorics 5(2) (2022) 209--226, DOI
+10.5802/alco.200, Question 5.5 (p.225); arXiv:2102.11179. The question
+asks for shifts chosen from their sufficient monomials in Theorem 1.6,
+or from a characterization of coefficient-dominated shifts asked for in
+Question 5.3, such that the alternating subword sum has nonnegative
+coefficients. The natural full-word shift is 1, as no deletion occurs.
+We exhibit a counterexample to this question, and also to arbitrary
+monic shifts of each proper subword with unshifted full word. We make no
+claim about arbitrary signed or nonunit scalar multiples, which are not
+the products of variables in the cited formulation.
+
+\section{1. Explicit Schubert
+polynomials}\label{explicit-schubert-polynomials}
+
+Let w=163452, u=162. The three deletable entries (positions 3,4,5) are
+indexed by the variables c,d,e; set a=x1, b=x2, f=x6. Every word between
+u and w is obtained by deleting an arbitrary subset of these three
+entries, then standardizing for the Schubert polynomial and retaining
+the original variable names. Put H\_j=Σ\_\{i=0\}\^{}j a\^{}i
+b\^{}\{j-i\}.
+
+The polynomial for the full word is \[
+F_3=H_4cde+abH_3(cd+ce+de).
+\] For a single deletion of x\_i∈\{c,d,e\}, the remaining two variables
+x\_j,x\_k give \[
+F_{2,i}=H_3x_jx_k+abH_2(x_j+x_k).
+\] For a double deletion of x\_i,x\_j and remaining x\_k, \[
+F_{1,ij}=H_2x_k+abH_1;
+\] for the triple deletion the polynomial is F\_0=H\_1. These identities
+follow by the standard divided-difference recurrence starting with the
+longest permutation. In the appendix and Lean certificate, each
+intermediate sparse polynomial is listed and its divided-difference step
+checked. An independent direct recurrence recomputes all eight
+polynomials.
+
+Their total degrees are 7, 5, 3 and 1, respectively; their values at all
+variables equal to 1 are 17, 10, 5 and 2 respectively.
+
+Suppose that with monic monomial shifts S\_i for singles, D\_ij for
+doubles, and T for the triple, the alternating sum with full term F\_3
+is coefficientwise nonnegative. Its evaluation at 1 is 17−30+15−2=0,
+irrespective of shifts. Therefore it is identically zero, equivalently
+\[
+F_3+\sum_{ij}D_{ij}F_{1,ij}
+=\sum_i S_i F_{2,i}+TF_0. \tag{1}
+\]
+
+\section{2. All terms have total degree
+7}\label{all-terms-have-total-degree-7}
+
+In a degree group other than 7, let r be the number of double deletions,
+s the number of single deletions and t∈\{0,1\} indicate the triple.
+Evaluation at all variables equal to 1 in that homogeneous group forces
+5r=10s+2t. Since 0≤r,s≤3, the only nonempty possibility is r=2,s=1,t=0.
+But set a=b=f=1 and c=d=e=z in such a group. Each shifted double has the
+form z\^{}p(3z+2), and the single the form z\^{}q(4z²+6z). The two
+doubles together have leading coefficient 3 or 6; the single has leading
+coefficient 4. They cannot be equal. Therefore every term in (1) has
+total degree 7. In particular deg S\_i=2, deg D\_ij=4, deg T=6.
+
+\section{3. Marker degree pins the
+shifts}\label{marker-degree-pins-the-shifts}
+
+Under a=b=f=1 and c=d=e=z, let s\_i, p\_ij, r denote the z-degrees of
+the shifts. Equation (1) becomes \[
+5z^3+12z^2+\sum z^{p_{ij}}(3z+2)
+=\sum z^{s_i}(4z^2+6z)+2z^r, \tag{2}
+\] where s\_i∈\{0,1,2\}, p\_ij∈\{0,1,2,3,4\}, r∈\{0,\ldots,6\}. For
+clarity here is a short arithmetic proof of the unique degree pattern.
+Let S\_j count s\_i=j, P\_j count p\_ij=j, and R\_j=1 if r=j and 0
+otherwise. The counts S and P each sum to 3, R sums to 1. Degrees 6 and
+5 in (2) give R\_6=0 and 3P\_4=2R\_5, hence P\_4=R\_5=0. Degrees 0 and 1
+give P\_0=R\_0 and 3P\_0+2P\_1=6S\_0+2R\_1, so P\_0=R\_0=0 by parity.
+Degrees 2,3,4 give \[
+12+3P_1+2P_2=4S_0+6S_1+2R_2,\quad
+5+3P_2+2P_3=4S_1+6S_2+2R_3,\quad
+3P_3=4S_2+2R_4.
+\] Thus P\_1,P\_3 are even and P\_2 odd. If P\_2=1, exactly one of
+P\_1,P\_3 is 2. P\_1=2 is incompatible with 2P\_1=6S\_0+2R\_1. P\_3=2
+forces S\_0=R\_1=0, S\_2=R\_4=1, S\_1=2, and the degree-2 equation
+forces R\_2=1, a contradiction. Hence P\_2=3, P\_1=P\_3=0; then
+S\_2=S\_0=0, S\_1=3 and R\_3=1. In conclusion all s\_i=1, all p\_ij=2
+and r=3.
+
+Now specialize only a=b=f=1, keeping c,d,e separate. Use s\_i=1,
+p\_ij=2, r=3 and compare terms of marker degree 2: \[
+4(cd+ce+de)+2\sum_{ij}D'_{ij}
+=3\sum_i S'_i(x_j+x_k), \tag{3}
+\] where primes denote specialized shifts. At each of cd,ce,de,
+reduction modulo 3 implies the monomial occurs a number congruent to 1
+among the three D' shifts. Therefore they are exactly cd,ce,de, each
+once. The left side has no squares, so the right side has no squares
+either. Each S'\_i is one of c,d,e; choosing a variable other than the
+deleted variable makes a square in the corresponding summand. Thus
+S'\_i=x\_i.
+
+The marker degree 3 equation now is \[
+5cde+3\sum_{ij}D'_{ij}x_k=12cde+2T'. \tag{4}
+\] Modulo 3 at cde we obtain T'=cde; the remaining equation forces
+D'\_ij=x\_i x\_j for each double deletion (all the terms D'\_ij x\_k
+must equal cde). Restoring a,b,f, we have S\_i=x\_i A\_i with
+A\_i∈\{a,b,f\}, D\_ij=x\_i x\_j B\_ij with B\_ij a degree-2 monomial in
+a,b,f, and T divisible by cde.
+
+\section{4. Pairwise incompatibility}\label{pairwise-incompatibility}
+
+Extract the coefficient of the marker pair x\_i x\_j in (1), and divide
+by ab. The full word contributes H\_3; the double shift contributes
+B\_ij H\_1; the two singles contribute (A\_i+A\_j)H\_2. No triple term
+contributes. Thus \[
+H_3+B_{ij}H_1=(A_i+A_j)H_2. \tag{5}
+\] The coefficient of a³ on the left is at least 1, so at least one of
+A\_i,A\_j is a. Similarly the coefficient of b³ on the left is at least
+1, so at least one of them is b. This requires every pair among
+A\_c,A\_d,A\_e to contain both a and b. Three elements cannot satisfy
+this condition. Contradiction.
+
+Hence (1) is impossible, even with arbitrary monic monomial shifts of
+the proper subwords. This proves the negative answer to the original
+question. The scalar inclusion-exclusion Conjecture 5.1 is not refuted:
+this example has scalar alternating sum exactly zero.
+
+\section{Verification scope}\label{verification-scope}
+
+The included Lean code checks the eight Schubert polynomial identities
+by exact elementary divided-difference steps and proves a universal
+no-go for \textbf{all individually coefficient-dominated monomial
+shifts}, as called for in the original Question 5.5 (including any
+product of allowed one-deletion shifts, which is individually dominated
+by transitive coefficientwise comparison). It derives the complete
+candidate tables from the full polynomial and excludes all
+2³·3³·13=2,808 combinations using kernel computation, not
+native\_decide. The stronger arbitrary-monic-shift argument in Section~Section~2--4 is
+a written mathematical proof separately audited; it is not asserted to
+have been fully formalized. The direct coefficientwise comparison
+corresponds to multiset inclusion of exponent vectors. The standard
+Schubert divided-difference definition is used explicitly; no
+representation theory is required.
+
+\section{Verification record}\label{verification-record}
+
+Archived Lean 4.19.0 receipts verify the exact divided-difference
+polynomials and exclusion of all individually coefficient-dominated
+monic shifts, including the complete 2,808-candidate comparison for the
+stated witness. The proof excluding every arbitrary monic shift of
+proper subwords is a stronger written argument, not an end-to-end Lean
+theorem. The archived source/receipt hashes were rechecked and the exact
+polynomial/candidate verifier was rerun; the Lean build was not freshly
+rerun in this formatting audit.
+
+\section{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  K. Mészáros and A. Tanjaya, \emph{Inclusion-exclusion on Schubert
+  polynomials}, Algebraic Combinatorics 5(2) (2022), 209--226, DOI
+  \href{https://doi.org/10.5802/alco.200}{10.5802/alco.200};
+  arXiv:2102.11179.
+\end{itemize}
+
+\section{AI disclosure}\label{ai-disclosure}
+
+I relied heavily on AI tools to write and revise this manuscript,
+explore proof strategies, check arguments, and prepare verification
+materials. I directed the research and take responsibility for the
+claims in this manuscript. This preprint has not been independently peer
+reviewed.
+
+\end{document}

@@ -1,0 +1,545 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.93in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sampled-Action Minimax Budgets and the Limits of a Universal Near-Floor Crossover},
+  pdfauthor={Sai Suhas Rangineeni},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Sampled-Action Minimax Budgets and the Limits of a Universal
+Near-Floor Crossover}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Class-dependent causal identification}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the sampled-action minimax budget for fixed compact
+semialgebraic causal model classes satisfying the stated margin,
+Lipschitz regret-identifiability and richness hypotheses. Explicit
+finite algebraic games converge to the exact risk, with a
+positive-regret error modulus. The irreducible ambiguity has an exact
+finite algebraic radius formula, and logarithmic-order budgets hold
+above a structural multiple of this floor. Two classes with identical
+structural constants and identical risk floor show that no universal
+sharp near-floor budget law can hold in those parameters. The exact
+finite randomized-tree obstruction receives fresh scoped Lean
+verification; real semialgebraic, compactness and logarithmic interfaces
+are distinguished.
+\end{abstract}
+
+\section*{Results and scope}\label{results-and-scope}
+\addcontentsline{toc}{section}{Results and scope}
+
+We answer the problem for the specified fixed compact semialgebraic
+class \(\mathcal N\), with explicit margin, Lipschitz
+regret-identifiability modulus and richness box as in A2 Problems 4.3
+and 4.5 (O25 and O2). The exact minimax risk at every integer budget is
+determined by an explicit convergent sequence of finite algebraic games.
+At positive regret we give a deterministic error modulus for the
+sequence. We give an exact finite algebraic formula for the irreducible
+risk floor, including graph ambiguity, and sharp logarithmic-order
+budget above a structural constant multiple of this floor. We prove by
+two explicit instances with identical structural constants and identical
+exact risk floor that there is \textbf{no universal sharp near-floor
+budget law} of the proposed structural-constant form. The class-specific
+algebraic budget formula handles that dependence.
+
+The exact budget characterization below is a mathematical formula, not a
+claim that comparison of a limiting real value with an exactly equal
+target always has a terminating decision procedure. Nor do we claim a
+closed analytic near-floor rate for every individual semialgebraic
+class. At zero regret the finite game sequence converges but we do not
+give a general modulus of its convergence. These distinctions matter.
+
+\section{Model and notation}\label{model-and-notation}
+
+We use the canonical signed \emph{unnormalized} utility gap
+\(g_w(M,q)=\Delta_M^{O'}(\sigma,w)\) for a task \(q=(\sigma,O')\). For
+\(p=(p_w)\) its regret is \[
+R_M(q,p)=\sum_w \big(\max\{g_w,0\}-p_wg_w\big).
+\] Every term is nonnegative. Let \(B_\delta(M)\) be the family of
+admissible oracles; conditional responses obey the question's fresh
+Bernoulli sampling, with the optional response flip \(\zeta\). Let
+\(R_N(\delta,\zeta)\) denote the worst-case expected error minimized
+over randomized depth-\(N\) strategies. The error is the original
+graph/table error, bounded by one; output tables need not lie in
+\(\mathcal N\).
+
+For model \(M\), all masked gaps at profile mixtures are linear in the
+mixture weights; on a pure profile they are polynomials in the CPTs.
+Write \(Q\) for the total number of pure-profile, mask, observation
+coordinates in the full transform. These are finitely many, independent
+of the desired precision.
+
+A useful elementary inequality, valid for every \(p\in[0,1]\), is \[
+|\max(g,0)-pg-\max(g',0)+pg'|\le |g-g'|.
+\] Summing proves the regret Lipschitz inequality in the gap vector. For
+mixtures \(\sigma,\sigma'\) of the same task mask,
+\(\sum_w|g_w(M,\sigma)-g_w(M,\sigma')|\le\|\sigma-\sigma'\|_1\), since
+each profile has total absolute unnormalized gap at most one.
+
+\section{Exact identification and minimax risk
+floor}\label{exact-identification-and-minimax-risk-floor}
+
+For a fixed task and finite tuple \(T\) of models, let
+\(a_{Mw}=\max(g_w(M),0)\), \(b_{Mw}=\max(-g_w(M),0)\).
+Finite-dimensional linear-programming duality gives the least
+simultaneous regret \[
+r_q(T)=\min_{p\in[0,1]^W}\max_{M\in T}R_M(q,p)
+=\max_{t\in\Delta(T)}\sum_w
+\min\left\{\sum_M t_Ma_{Mw},\sum_M t_Mb_{Mw}\right\}.
+\] Indeed, minimax interchanges \(p\) and \(t\), and each scalar \(p_w\)
+minimizes a convex combination of two numbers at an endpoint. For a
+pair, only opposite-gap observations contribute; at a single observation
+with opposite magnitudes \(A,B\), the answer is \(AB/(A+B)\). A tuple
+has a common admissible family exactly when \(\sup_q r_q(T)\le\delta\),
+because the policy constraints for different tasks are separate. Strict
+infeasibility persists under small perturbations of the task, so using
+rational mixtures gives the same common-family condition. This condition
+is explicit semialgebraic: for every mixture and every mask, there
+exists a vector \(p\) satisfying a finite set of polynomial
+inequalities. Real quantifier elimination determines it.
+
+For an oracle family \(P\), let \(C(P)\) be the compact set of models
+consistent with that family. For each graph \(G\) represented in \(C\),
+let \(r_G=\tfrac12\operatorname{diam}_\infty(C_G)\). The minimax
+within-graph radius is exactly \(r_G\): coordinatewise midrange is a
+valid CPT table and attains it; the two endpoints of a diameter give the
+lower bound by the triangle inequality. Random table estimates cannot
+improve it (conditional mean and convexity of sup norm). If output graph
+\(G\) is chosen with probability \(u_G\), worst risk on that graph is
+\(1-u_G(1-r_G)\). Equalizing these quantities gives the exact randomized
+radius \[
+\operatorname{rad}(C)=1-\left(\sum_{G:C_G\ne\emptyset}
+                     \frac1{1-r_G}\right)^{-1}.
+\] The denominators are positive because \(r_G\le1/2\). With one graph
+this is half the diameter, not the full diameter called \(\varphi\) in
+the agenda.
+
+The worst possible infinite-data radius \(R_*\) is an exact finite
+algebraic optimization: for each nonempty subset of graphs choose at
+most two models per graph with a COMMON admissible family, and maximize
+the above formula using half their within-graph pair distances. Every
+\(C(P)\) has such a witness tuple (diameter attained by compactness);
+conversely every compatible tuple is contained in some \(C(P)\), so the
+optimization is exact. The family condition above, compactness, and
+finitely many graph choices give attainment and a semialgebraic formula
+by quantifier elimination. For small \(\delta\) precluding shared
+distinct graphs, \(R_*=\varphi_{\mathcal N}(\delta)/2\), with the
+diameter restricted to the actual estimation class.
+
+Every budget has risk at least \(R_*\), by the common-family witness. To
+prove \(R_N\to R_*\), fix \(\eta>0\). For each graph subset, the compact
+set of witness tuples of radius at least \(R_*+\eta\) has no common
+admissible family. Each tuple has a task with strict simultaneous-regret
+separation above \(\delta\). By continuity of the finite cube minimum,
+this persists in a neighborhood; choose a rational task nearby. A finite
+subcover gives finitely many rational tasks and a positive minimum
+separation. Estimate every policy coordinate on these tasks with
+uniformly small error using fresh Bernoulli samples and deconvolving the
+known flip rate (if present). Admit all models whose regret under the
+estimated policy vectors is at most \(\delta\) plus the estimation
+tolerance times an explicit bound. With high probability the true model
+is admitted and no tuple of radius \(R_*+\eta\) is admitted. The
+coordinatewise midrange and graph probabilities above give risk at most
+\(R_*+\eta\) on this event; the failure loss is at most one. Thus
+\(R_N\downarrow R_*\). Every strict target below this floor is
+impossible; every strict target above it has a finite budget.
+
+For a quantitative above-floor finite design, minimize over the compact
+radius-\((R_*+\eta)\) tuples the maximum over all tasks of
+\(r_q(T)-\delta\). Call this positive separation \(s(\eta)\) (if the
+tuple set is empty there is no separation needed). It is a computable
+semialgebraic function of the class and regret, by the finite tuple and
+LP formula. A rational mixture net of \(\ell^1\) mesh at most
+\(s(\eta)/4\) retains a witness for every tuple. Estimate all policy
+coordinates there to a sufficiently small multiple of \(s(\eta)\), with
+total failure probability at most \(\eta\). If \(\Pi\) is the number of
+pure profiles, this gives a bound of order at most
+\(s(\eta)^{-(\Pi+2)}(1-2\zeta)^{-2}\log(C/(\eta s(\eta)))\) with fixed
+structural constants, by a simplex grid and Hoeffding. Semialgebraic
+positive growth gives a power lower bound on \(s(\eta)\) as
+\(\eta\downarrow0\) on each nonempty regime; the actual exponent and
+geometry are class-specific. This is an effective near-floor upper
+bound, not a universally matching exponent. Section 5 explains why no
+such universally matching near-floor law exists.
+
+\section{Sharp joint risk order at fixed structural
+data}\label{sharp-joint-risk-order-at-fixed-structural-data}
+
+For sufficiently small regret and accuracy in the fixed class, there are
+constants depending on the structural data for which \[
+c_1\min(\delta,\rho)+c_2\exp(-C_2 I_\zeta N/K)
+\le R_N(\delta,\zeta)
+\le C_3\delta+C_4\exp(-c_4 I_\zeta N/Q),
+\] where \(I_\zeta=1-H_2(\zeta)\) is binary symmetric channel capacity.
+Constants in both exponentials may include the allowed structural
+parameters; \(I_\zeta\asymp(1-2\zeta)^2\) uniformly. Thus for targets
+above a sufficiently large structural multiple of \(\delta\), the
+optimal budget is logarithmic in inverse accuracy, with the
+binary-channel capacity factor up to constants. There is no additional
+inverse-square-in-accuracy regime when the target is separated from the
+floor by that constant factor.
+
+\subsection{Upper bound: robust switching-surface
+search}\label{upper-bound-robust-switching-surface-search}
+
+For each pure-profile gap \(d\in[-1,1]\) at a given mask and
+observation, the hard anchors guaranteed by M2--M3 have known gaps
+\(g_+\ge\lambda\) and \(g_-\le-\lambda\), with magnitude at most one.
+Fix weight \(a=\lambda/(1+\lambda)>0\) on the chosen profile. For any
+proposed threshold \(s\in[-1,1]\), choose the remaining mixture weights
+on the two anchors so their weighted gap is \(-as\). This is possible
+since \(a/(1-a)=\lambda\). The query gap is exactly \(a(d-s)\). When
+\(|d-s|\ge 4\delta/a\), the wrong action probability is at most one
+quarter (individual nonnegative regret term). After known independent
+response corruption the correct probability is at least
+\(1/2+(1-2\zeta)/4\).
+
+To respect rational queries, use rational approximations of the three
+weights with gap error at most \(aw/16\) at target grid mesh \(w\). All
+gap values are bounded, so this is possible uniformly, including at zero
+regret. Use two deterministic grids of mesh \(w\), shifted by \(w/2\),
+clipped to \([-1,1]\) with exterior endpoint sentinels. At least one
+grid has every internal boundary at distance at least \(w/4\) from
+\(d\). For \(w\ge 32\delta/a\), even after rational approximation, every
+comparison on that grid has the above constant signal-to-corruption
+guarantee. No assumption is made about the other grid or any comparison
+in the gray band.
+
+Here is a complete bounded-budget noisy search implementation. Build a
+balanced binary tree of candidate cells, padding to a power of two by
+sentinel cells outside the interval. Attach a dummy chain of length
+greater than the total walk budget to every leaf. At a node make two
+comparisons with its interval boundaries: if they indicate nonmembership
+move to its parent (stay at root if necessary); otherwise at an internal
+node compare the midpoint and descend accordingly; at a leaf or chain
+node descend the chain. Amplify each comparison independently by a
+majority of \(O((1-2\zeta)^{-2})\) fresh answers so its error
+probability, when outside the gray band, is at most \(1/24\). On the
+good grid at every step, conditionally on the entire past, all relevant
+calls are correct with probability at least \(7/8\). Such a step is
+along the shortest path to the true leaf and then down its chain. The
+potential is the depth of the last common ancestor with the true leaf
+chain minus the distance from that ancestor to the current node. Each
+good step increases it by one; any other step decreases by at most one.
+If \(T=4l\) steps are made with \(l\) at least the tree height, fewer
+than \(l\) bad steps imply the correct leaf chain. The conditional bad
+probability is at most \(1/8\). Therefore the exponential moment of the
+number \(B\) of bad steps is bounded by \(\mathbb E2^B\le(9/8)^T\), and
+\[
+\Pr(B\ge l)\le (6561/8192)^l.
+\] This uses only the conditional failure bound, not identically
+distributed errors. The two-grid wrapper and this budgeted walk avoid
+the quadratic-log overhead of independent high-confidence bisection.
+
+Run both searches. Validate their two cell midpoint candidates by
+comparisons at candidate \(\pm2w\), using exterior sentinels if needed.
+A candidate within \(w\) passes, and any candidate farther than \(3w\)
+fails, except with probability \(O(\exp(-cT))\) using
+\(O(T(1-2\zeta)^{-2})\) fresh answers. Output any passing candidate, or
+a fixed default. For \(w\) at least \(32\delta/a\) and of order at least
+\(\exp(-c'T)\), the total bounded budget is \(O(T(1-2\zeta)^{-2})\) and
+error is \(O(w)\) except with exponential failure. These statements do
+not require any structure of the adversary inside the indifference band.
+
+Apply to the \(Q\) coordinates. With the simultaneous error bound choose
+a model \(\widehat M\) in the compact class nearest the estimated
+transform in sup norm. True and estimated model transforms differ by at
+most \(O(w)\) at every pure profile, hence every mixture. Any optimal
+family of \(M\) has regret at most a structural multiple of \(w\) in
+\(\widehat M\), by the gap Lipschitz bound above. The assumed Lipschitz
+regret-identifiability modulus gives \(e(M,\widehat M)=O(L w)\), below
+the stated threshold (otherwise use error at most one). The failure
+contribution is at most \(O(Q\exp(-cT))\). Choose \(T\) proportional to
+\((1-2\zeta)^2 N/Q\) and \(w=\max\{32\delta/a,\exp(-c'T)\}\). This
+proves the upper risk bound.
+
+\subsection{Lower bound: information plus regret
+floor}\label{lower-bound-information-plus-regret-floor}
+
+The packing/capacity lower bound is already the A2 information floor:
+the rich \(K_0\)-dimensional box on a fixed skeleton admits
+\((c/\varepsilon)^{K_0}\) separated models; deterministic optimal
+families are admissible at every regret level. Conditional on the past,
+each corrupted binary answer has information at most \(I_\zeta\); chain
+rule and Fano give \(N=\Omega(K_0\log(1/\varepsilon)/I_\zeta)\) for
+small accuracy. The fixed ratio \(K_0/K\) is absorbed into the permitted
+class-dependent constants in (3.1). Inverting yields the exponential
+risk term.
+
+For the regret term, vary one CPT entry by \(h\) within the rich box.
+Use shared random uniforms to generate each chance variable in
+topological order in both models under any fixed profile. All mechanisms
+agree until the single differing CPT entry; its divergence probability
+is at most \(h\), including a flip or fixing profile. The joint
+probability table TV distance is therefore at most \(h\) under every
+profile and mixture. Bounded utility implies all policy values change by
+at most \(h\); an optimal family in one model has regret at most \(2h\)
+in the other. Taking \(h=\min(\rho,\delta/2)\) creates a common family
+and forces minimax risk at least \(h/2\), by the triangle inequality.
+Combining the two lower bounds (maximum dominates half their sum) proves
+the claim.
+
+\section{Exact class-specific finite-budget
+formula}\label{exact-class-specific-finite-budget-formula}
+
+This is needed because Section 5 proves that no universally sharp
+near-floor analytic budget formula in the allowed structural parameters
+alone can hold.
+
+For each integer \(k\ge1\), use the finite rational mixture grid with
+denominator \(k!\) (all nonnegative compositions of \(k!\) among the
+finite profiles), all masks and observations, and the CPT output grid
+with denominator \(k!\) for every graph. These grids are nested and
+cover every rational query eventually. Let \(h_k\) be an explicit mesh
+bound in mixture \(\ell^1\) and output entrywise distance, for example
+\(2\Pi/k!\) where \(\Pi\) is the number of profiles.
+
+Define \(V_{N,k}(\delta,\zeta)\) by the following finite real algebraic
+game.
+
+\begin{itemize}
+\tightlist
+\item
+  Enumerate all rooted binary query trees of depth \(N\) using the
+  finite query grid, with a grid estimator at each leaf. Let
+  \(x_T\ge0\), \(\sum_T x_T=1\) be a probability distribution over those
+  trees.
+\item
+  For each graph/model in the compact semialgebraic class, nature
+  chooses variables \(p_{q,w}\in[0,1]\) for all grid tasks and
+  observations, with the finite regret inequalities
+  \(R_M(q,p_q)\le\delta\). These variables are shared across every tree,
+  as precommitment requires.
+\item
+  The finite game loss is \[
+  \sum_T x_T\sum_{\ell\in\text{leaves}(T)}
+       e(M,\widehat M_{T,\ell})
+       \prod_{(q,w,b)\in\text{path}(T,\ell)}
+        (\zeta+(1-2\zeta)p_{q,w})^b
+        (1-\zeta-(1-2\zeta)p_{q,w})^{1-b}.
+  \] Minimize over \(x\), maximize over the models and allowed \(p\).
+  All variables are finite, all constraints semialgebraic and the loss
+  polynomial on finitely many absolute-value/max cells. Quantifier
+  elimination yields the exact finite-game value. Compactness ensures
+  the min/max exist.
+\end{itemize}
+
+Then the exact continuous problem's value is \[
+\boxed{R_N(\delta,\zeta)=\inf_{k\ge1}V_{N,k}(\delta,\zeta).}
+\] \textbf{All budgets and regret levels, including zero, are covered.}
+The inequality \(R_N\le V_{N,k}\) is immediate. For the converse, round
+the outputs of any randomized depth-\(N\) strategy to a sufficiently
+fine finite CPT grid, increasing worst expected error by at most that
+mesh. Given its random seed, the strategy is a deterministic tree on all
+hypothetical binary responses. Because all queries have rational weights
+and outputs now finite, these trees form a countable set. Its
+distribution has a finite subset of mass at least \(1-\eta\). Replace
+the others with any one fixed grid tree, increasing bounded loss by at
+most \(\eta\), uniformly over precommitted oracles. The finitely many
+retained rational queries lie in some factorial grid. This gives the
+claimed limit, even at zero regret, without requiring continuous policy
+families.
+
+At positive \(\delta\) there is a \textbf{uniform effective error
+certificate}: \[
+0\le V_{N,k}-R_N\le h_k+N\frac{h_k}{\delta+h_k}.
+\] Round each query to the grid, while internally emulating the original
+strategy and retaining its original queries. For an arbitrary grid
+adversary extend its response at the rounded task to one at the original
+task by mixing with an optimal policy, fraction \(t=h_k/(\delta+h_k)\).
+The gap Lipschitz inequality gives regret of the unmodified response at
+most \(\delta+h_k\), hence the repaired family is admissible at
+\(\delta\). This repair is per task, not per transcript, so yields a
+valid precommitted family. Every response changes in TV by at most
+\(t\); independent corruption cannot increase the change. Sequential
+coupling through the actual adaptive tree bounds the loss difference by
+\(Nt\). Output rounding adds \(h_k\). Infimizing proves the bound.
+
+The requested budget, as an exact mathematical formula depending only on
+the given finite skeleton and semialgebraic class description, is \[
+\boxed{N(\varepsilon,\delta,\zeta)=
+\min\{n\ge0:\inf_{k\ge1}V_{n,k}(\delta,\zeta)\le\varepsilon\}}
+\] with the convention \(\min\emptyset=\infty\). Equivalently at
+positive regret, writing \(E_{n,k}=h_k+n h_k/(\delta+h_k)\), a budget
+\(n\) fails exactly when there is a finite algebraic certificate
+\(V_{n,k}>\varepsilon+E_{n,k}\) for some \(k\). The budget is the number
+of failing integers \(n\ge0\) (possibly infinite), because risk is
+nonincreasing with budget. Thus one can also write it as the sum over
+\(n\) of these existential finite certificates. This formula includes
+equality targets; it is not a claim of a terminating equality comparison
+of computable real numbers. For strict comparisons at positive regret
+the brackets eventually decide the comparison. At zero regret we
+establish exact convergence, not a uniform convergence rate. This
+reduction eliminates the original infinite-dimensional strategy and
+oracle optimizations in favor of explicit finite polynomial games.
+
+\section{No universal near-floor budget law under the stated
+assumptions}\label{no-universal-near-floor-budget-law-under-the-stated-assumptions}
+
+Take the same skeleton in two instances: one hidden binary chance
+variable \(X\), no observations, utility \(u(d,x)=1_{d=x}\). All margin
+conditions hold with \(\lambda=1/10\), the edge condition vacuous. A
+model is its Bernoulli parameter \(a\). The four profiles give gaps
+\(\pm(2a-1),\pm1\); every mixture gap has the form
+\(\alpha(2a-1)+\beta\) where \(|\alpha|+|\beta|\le1\). All such pairs
+are realized by mixtures.
+
+For two parameters at distance \(d\), opposite gap magnitudes satisfy
+\(A+B\le2d\); the common-regret formula gives \(AB/(A+B)\le d/2\). Hence
+if \(d\le2\delta\), there is a common family. Conversely, center a
+mixture at the two parameters' midpoint by choosing
+\(\alpha=1/(1+|a+b-1|)\ge1/2\) and \(\beta=-\alpha(a+b-1)\). Its gaps
+are \(\pm\alpha d\), common regret at least \(d/4\); therefore the
+inverse modulus constant \(L=4\) is valid. If model parameters or those
+weights are irrational, rational approximants give the same supremum by
+continuity.
+
+Fix \(\delta=1/20\), some fixed \(\zeta\in(0,1/2)\), and \[
+\mathcal N_A=[1/5,3/10],\qquad
+\mathcal N_B=[1/5,3/10]\cup[7/10,4/5].
+\] These classes share the skeleton, \(m,K,\lambda,L,\rho=1/10\), and
+even their exact minimax risk floor \(R_*=1/20\). In each interval
+endpoint parameters are separated by \(1/10\) and share an admissible
+family. Since regret is convex in the parameter for any fixed response,
+the whole interval shares that family. Model pairs across the two
+intervals of \(\mathcal N_B\) have opposite identity gaps of magnitude
+at least \(2/5\); they cannot share a policy at regret \(1/20\). Thus
+there is no larger identified diameter in either class.
+
+Without loss of generality the estimator outputs the common graph and a
+scalar in {[}0,1{]}: replacing an incorrect graph by a valid scalar
+never increases loss, and clipping improves scalar error. For
+\(\mathcal N_A\), the fixed output \(1/4\) attains the floor with zero
+queries. For \(\mathcal N_B\), take the two common families of the two
+endpoint pairs. For any estimate \(x\), the average absolute error
+against one interval's endpoints equals \(1/20\) plus distance of \(x\)
+to that interval. If worst expected error is at most \(1/20+\eta\), the
+expected distance to each interval under its own family is at most
+\(\eta\).
+
+Because every corrupted answer probability is in \([\zeta,1-\zeta]\),
+the likelihood of each depth-\(N\) adaptive binary transcript under the
+second family is at least \(r^N\) times that under the first, with
+\(r=\zeta/(1-\zeta)>0\). This inequality holds conditionally on each
+random seed and hence for expected nonnegative loss after integration
+over seeds. Pointwise, the distances to the two intervals sum to at
+least \(2/5\). It follows that \[
+\eta\ge r^N(2/5-\eta).
+\] In particular, no finite budget attains the floor in
+\(\mathcal N_B\). For \(\eta\downarrow0\) the required budget is
+\(\Omega_\zeta(\log(1/\eta))\). This is tight: repeatedly query the
+identity profile. Its true response means in the lower and upper
+intervals are at most \(1/8\) and at least \(7/8\), respectively, by
+regret. Majority classification of the interval with known corruption
+has exponentially small error using \(O((1-2\zeta)^{-2}\log(1/\eta))\)
+samples; output its midpoint.
+
+Thus even with identical structural constants, regret, corruption and
+exact risk floor, one class has zero budget at floor and near it, the
+other has infinite budget at floor and logarithmically diverging budgets
+near it. The universal near-floor crossover cannot be determined from
+those constants. Section 4's class-specific formula is therefore
+essential, rather than an evasion of a universally valid analytic
+crossover. The earlier upper/lower risk rate is sharp in the universal
+separated-from-floor regime.
+
+\section*{Formal verification and
+scope}\label{formal-verification-and-scope}
+\addcontentsline{toc}{section}{Formal verification and scope}
+
+The original proof packet and its pinned toolchain receipts are retained
+verbatim. A fresh Lean 4.33/Std reconstruction establishes the exact
+integer-scaled rational finite counterexample at the risk floor,
+endpoint-distance identities, adaptive transcript likelihood
+comparisons, common-regret response intersections and finite randomized
+mixtures. Its terminal theorem
+\texttt{R165Headline.exact\_finite\_budget\_counterexample} checks
+one-box zero-query vs two-box impossibility of attaining the same floor
+at any finite weighted randomized adaptive tree budget. The original
+semialgebraic minimax limit, continuum randomization, real compactness,
+analytical logarithmic-rate estimates and full class correspondence
+remain written or owner-pinned evidence, not a fresh named real replay.
+The result does not assert a terminating equality test for a limiting
+real minimax risk.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+Lionel Levine, \emph{Math for AI safety: an invitation for
+mathematicians},
+\href{https://arxiv.org/abs/2609.15289}{arXiv:2609.15289}, 2026,
+MAIS-O2.
+
+Math for AI Safety, \emph{Causal world-models and their
+identifiability},
+\href{https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A2}{MAIS-A2},
+exact question on sampled actions (O2), regret-identifiability and
+noiseless budget problems.
+
+\section*{AI disclosure}\label{ai-disclosure}
+\addcontentsline{toc}{section}{AI disclosure}
+
+AI assisted in mathematical research, formalization, manuscript
+preparation and verification. This is an unrefereed research draft;
+independent peer review and exhaustive priority confirmation remain
+pending.
+
+\end{document}

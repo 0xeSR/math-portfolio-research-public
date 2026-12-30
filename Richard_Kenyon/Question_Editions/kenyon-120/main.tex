@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Aggregate Conformal Tiles with Oscillating or Collapsing Shapes},
+pdfsubject={Kenyon research questions, no. 120}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{Aggregate Conformal Tiles with\\Oscillating or Collapsing Shapes}\\[0.4em]
+\large Kenyon research questions, no. 120}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Even one oriented combinatorial quadrilateral type can have two distinct normalized aggregate limits. Finite rules can produce prescribed periodic rational aspect ratios or exponential collapse. We classify the outcomes for synchronous deterministic rectangular refinements.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Limit shapes of general aggregate conformal tiles~\cite{QuestionSource}.
+
+At each generation the affine realization is a regular square grid, so uniformization preserves its rectangular ratios. Rotating the designated side after subdivision alternates the two factors. These are general combinatorial examples, outside the dense rotated-pair hypothesis for geometric substitution convergence.
+
+\section{Aggregate shapes can oscillate or collapse}
+
+Start with the combinatorial square grid. Subdivide each marked quadrilateral into an $a$-column, $b$-row grid with $a>b\ge2$. Give every child the base direction rotated by a quarter turn from its parent. This is one oriented combinatorial type. At each level all tiles agree in orientation and all shared-edge subdivisions match. The affine realization with regular quadrilaterals is the ordinary unit square grid, with four right angles at every vertex. Its conformal uniformization is thus the plane grid up to a similarity.
+
+At even depth $2n$ a level-zero tile aggregates to an $(ab)^n$ by $(ab)^n$ square. At odd depth $2n+1$ it aggregates to a rectangle with sides $a(ab)^n,b(ab)^n$. Normalize the long side to one. The two subsequences are exactly a square and a rectangle of short side $b/a$. Their distinct similarity classes rule out a single limit, even with marked corners forgotten. If the base direction never rotates, the short side is $(b/a)^n$ and the sets collapse to a segment.
+
+There is a wider family. Given any periodic positive rational sequence $p_i/q_i$ with initial value one, use a finite cycle of states. At step $i$ take $2p_i q_{i+1}$ columns and $2p_{i+1}q_i$ rows. The height divided by width telescopes to $p_n/q_n$ at depth $n$. Choosing distinct ratios at most one gives any desired finite period of distinct shapes. More generally in a synchronously periodic rectangular rule, the product of the aspect multipliers around one period decides between a finite shape cycle and collapse after normalizing the longest side.
+
+This answers the general convergence question negatively. The oriented example has no dense pair of differently oriented copies at a fixed level. The convergence theorem for geometric substitutions with the paper's standing assumption is unaffected. Aggregate120 verifies both closed forms, nonconvergence and collapse. Cycles120 checks the periodic construction at every depth.
+\section{Uniform grid refinements}
+
+Consider the grid refinement family when every tile at a given generation has the same state and orientation. The next state, the subdivision numbers and the quarter turn are deterministic functions of the current state. Include the parity of the orientation relative to the original axes in the state. For finitely many states the normalized shapes are either eventually periodic or converge exponentially to a segment.
+
+\textbf{Proof.} The enlarged state eventually enters a cycle of length $p$. Take the products $A,B$ of the horizontal and vertical subdivision counts along this cycle, measured in the original axes. Within each residue class of the cyclic part the ratio of height to width has the form
+\[
+x_{j+kp}=x_j(B/A)^k .
+\]
+If $A=B$ the shapes repeat, and convergence occurs precisely when the periodic shapes agree up to the chosen equivalence. Otherwise after normalization by the longer side, the shorter side eventually equals a positive residue-dependent constant times $\min(A/B,B/A)^k$. This also identifies the decay exponent per generation. The products are integers, so distinguishing the two outcomes uses an exact comparison.
+
+This covers deterministic synchronous grids with compatible seams. It places no restriction on general subdivisions with different states at different tiles of a generation. Lean checks the multiplicative progression and the decay for unequal products.
+
+
+\section{Distance between two aggregates}
+
+Keep the original horizontal base marked from $0$ to $1$.
+An $a$ by $b$ array of closed squares of side $1/a$
+has union
+\[
+              R(b/a)=\{x+iy:0\le x\le1,\ 0\le y\le b/a\}.
+\]
+Indeed on either axis take the integer part of the scaled
+coordinate, using the last cell at the far endpoint.
+For $s,t\ge0$ the Euclidean Hausdorff distance of
+$R(s)$ and $R(t)$ is exactly $|s-t|$. Clamping the
+vertical coordinate gives the upper bound. The top
+left corner of the taller rectangle gives the reverse
+bound against every point of the shorter one.
+In particular the two successive shapes in the
+rotating example remain $1-b/a$ apart. The triangle
+inequality rules out convergence to \emph{any}
+nonempty compact set. In the fixed example the exact
+distance at generation $n$ from the base segment is
+$(b/a)^n$. For the periodic construction the same
+formula for distance computes the diameter of the
+family in the marked normalization as the
+largest prescribed ratio minus the smallest.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Aggregate120.evenOdd} and \texttt{Aggregate120.collapse} check the distinct subsequences and degeneration. \texttt{Aggregate120.aspect} and \texttt{SubdivisionData.recursiveRatio} check the ratio laws. The Euclidean uniformization of the grid is used in the text. \texttt{AggregateShape.unionRect} identifies the union of the normalized square cells. \texttt{AggregateShape.distance} gives its exact Hausdorff distance from every rectangle with the same marked base. \texttt{AggregateShape.alternating} rules out every nonempty compact limit, and \texttt{AggregateShape.degenerates} proves convergence to a segment without the rotations.\par}
+
+The accompanying \texttt{Kenyon120.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S118} Richard Kenyon, Kenneth Stephenson, \href{https://arxiv.org/pdf/1703.04371}{\emph{Shape Convergence for Aggregate Tiles in Conformal Tilings}}.
+\bibitem{QuestionSource} Richard Kenyon, Kenneth Stephenson, \href{https://arxiv.org/pdf/1703.04371v1\#page=12}{Shape Convergence for Aggregate Tiles in Conformal Tilings, \S{}7, Question 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

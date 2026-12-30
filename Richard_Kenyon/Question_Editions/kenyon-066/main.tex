@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={One-step construction of self-affine tilings with prescribed expansion},
+pdfsubject={Kenyon research questions, no. 66}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+
+\title{\textbf{One-step construction of self-affine\\tilings with prescribed expansion}\\[0.4em]
+\large Kenyon research questions, no. 66}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We construct a repetitive self-affine tiling with finite local complexity for each expanding diagonalizable map satisfying the algebraic conjugate-multiplicity condition. The construction also works block by block under Kwapisz's Jordan multiplicity condition. The expansion is the prescribed linear map itself.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Are the conjugate-multiplicity conditions sufficient for an expanding diagonalizable operator to be a self-affine tiling expansion?~\cite{QuestionSource}
+
+The proof uses lattice layers with a strict separation between physical and complementary expansion. The key geometric issue is to prescribe a repeatable patch by a local rule while the least expansion may be arbitrarily close to one. Delaying the large prescriptions separates their centers before they influence the rule. The final section uses truncated Taylor coefficients to realize the same strict separation for each prescribed Jordan block.
+
+\textbf{Theorem.} Let $\Phi$ be an expanding real linear operator diagonalizable over $\mathbb C$. Suppose its eigenvalues are algebraic integers. Suppose also that for every eigenvalue and each conjugate of at least its modulus, the latter occurs with at least the multiplicity of the former. Then there is a repetitive self-affine tiling with finite local complexity and expansion $\Phi$, in the sense of \href{https://arxiv.org/pdf/0801.1993}{Kenyon and Solomyak, introduction and Section 2}. In particular, the conclusion concerns \textbf{one application of $\Phi$}. The types are allowed to carry finite labels as in the source. Connectedness of individual tiles is not required there.
+
+We give the construction and the conversion of its point sets to tiles in detail. The main difficulty when the expansion is close to one is that a local rule can need more information than fits in the next scaled patch. We use two different distances. Ordinary decisions have a bounded range fixed first. A decision capable of prescribing a much larger standard patch takes effect only after its site has survived many generations. Such sites are then widely separated, and their influence near a prescribed patch can be determined even if the full range of the rule extends beyond the patch.
+
+\section{A lattice with a strict gap in expansion}
+
+Group the eigenvalues by their monic minimal polynomial $p$. For each $j=1,\ldots,\max_\alpha m_\alpha$, take the roots $\alpha$ of $p$ with multiplicity $m_\alpha\ge j$ in $\Phi$, once each. This set is closed under complex conjugation. Every omitted root has modulus \textbf{strictly} smaller than every selected root by the hypothesis. Treat a single such layer first.
+
+In the real embedding of $\mathbb Z[t]/(p)$ take one coordinate for each real root and one complex coordinate for each nonreal conjugate pair, evaluated at the roots. These evaluations form a full lattice $\Gamma$ by the Vandermonde determinant. Projection to any one retained root is injective on this lattice, by irreducibility and the representative of degree less than $\deg p$. Denote the retained Euclidean space by $E$, the remaining one by $F$, and a lattice point by $(x,x^\star)$, using the injective projection. Multiplication by $t$ acts as $A\oplus B$, preserving $\Gamma$ in the sense of inclusion. Complex factors are ordinary rotation-dilations. In these Euclidean coordinates
+\[
+a=\min_{|x|=1}|Ax|>1,\qquad b=\|B\|<a,\qquad d=\dim E.
+\]
+Use $b=0$ if $F=0$. Sections 2--8 require only these properties of the lattice and the two operators.
+
+Finite products of the resulting tilings, with ordered tuples of types, give a tiling for the direct sum. Indeed products preserve coverage, disjoint interior, closure of interior and the subdivision rule. Any finite patch is contained in a product of finite patches, whose occurrences are relatively dense by taking the product of their sets of translation vectors. Finite local complexity follows the same way. A real change of coordinates then gives $\Phi$. This uses diagonalizability, including arbitrary multiplicities.
+
+\section{Admissible point sets and a local predictor}
+
+Let $D>0$ exceed the covering radius of $\Gamma$, and put $w=2D$. For any 1-Lipschitz $f:E\to F$, set
+\[
+P(f)=\{x:(x,x^\star)\in\Gamma,\ |x^\star-f(x)|\le w\}.
+\]
+The collection of these point sets has three uniform properties.
+
+\medskip\noindent\textbf{1.}\quad Every point of $E$ is within $D$ of a site. Indeed approximate $(x,f(x))$ by a lattice point and use the Lipschitz bound.
+\medskip\noindent\textbf{2.}\quad For sites $x,y$ at distance at most $r$, the internal displacement is at most $2w+r$. Lattice discreteness gives a finite list of possible displacements for every $r$. In particular there is a positive uniform separation, so a uniform bound $N(r)$ on the number of sites in a closed ball of radius $r$.
+\medskip\noindent\textbf{3.}\quad The physical displacements determine the internal ones uniquely. Translating between two identical pointed patches of sites translates their internal coordinates by one common vector. Thus quantities involving only internal \textbf{differences} can be computed on a finite patch without knowing its absolute position.
+
+The evolving data are the sites, a finite auxiliary color and some marked sites with an age. A 1-Lipschitz function witnessing admissibility need not be stored. Here is how to predict the next graph from the sites alone. At $x\in E$ let $p(x)$ be the nearest site, breaking ties lexicographically by displacement, and put $g(x)=p(x)^\star$. For any witness $f$, $\|g-f\|_\infty\le w+D$. Average $g$ over the cube of radius $r_0$ in the supremum norm, obtaining $\bar g$. The average of $f$ is 1-Lipschitz. For the remaining bounded error, two such cubes displaced by $z$ have symmetric difference divided by the cube volume at most $\sum |z_i|/r_0$, by moving one coordinate at a time. Therefore the predictor
+\[
+h(x)=B\bar g(A^{-1}x)
+\]
+has Lipschitz constant at most
+\[
+u=(b/a)(1+\sqrt d(w+D)/r_0)<1
+\]
+upon choosing a sufficiently large fixed $r_0$. Its value needs sites only within $r_*=\sqrt d\,r_0+D$ of $A^{-1}x$. For every old site $p$,
+\[
+|h(Ap)-Bp^\star|\le H:=b(2w+D+\sqrt d\,r_0).
+ \qquad\mathrm{(2.1)}
+\]
+The added constant arises by comparing $\bar g(p)$ first with the average of $f$ and then with $p^\star$. Fix these parameters from now on.
+
+\section{Prescribing an exact patch without losing the Lipschitz bound}
+
+At a selected old site $p$, write $z=Ap$, $Z=Bp^\star$. For a prescribed core radius $R\ge1$ replace $h$ on the ball of radius $e^L R$ about $z$ by
+\[
+h'(x)=h(x)+\chi_R(|x-z|)(Z-h(x)),\qquad
+ \chi_R(t)=\max(0,\min(1,1-L^{-1}\log(t/R))).
+\]
+Set $\chi_R(0)=1$. Choose $L>0$ so $H+u\le L(1-u)$. This choice works for all $R\ge1$. On the core the new graph is constant $Z$, and at the outer edge it agrees with $h$.
+
+For $0\le t\le t'$ the cutoff difference lies in $[0,(t'-t)/(L\max(R,t))]$, by $\log(1+x)\le x$. Compare two points at these radii. In the difference of their new values the predictor term costs at most $u$ times their distance. The cutoff term costs at most another
+\[
+\frac{H+ut}{L\max(R,t)}\le1-u
+\]
+times their distance, using (2.1). Hence $h'$ is 1-Lipschitz. Disjoint balls of modification are handled simultaneously by splitting line segments at the ball boundaries. In our application there are only finitely many such balls on a compact segment.
+
+Now use $P(h')$ for the output sites. On a prescribed core, translation by $-z$ gives precisely the sites of $P(0)$ there, since $(z,Z)\in\Gamma$. In particular $z$ itself is an output site. We will use this prescription with $R=1$ for ordinary surviving markers, and with a larger radius $T$ for mature ones.
+
+\section{The exact one-step rule}
+
+Here we give the rule, making explicit the order in which constants can be chosen. All distances in output space are ordinary Euclidean distances. Fix a separation $s>4e^L+4$. Choose a color comparison radius
+\[
+d_0\ge\max\{s,2Da/(a-1)\}.
+\]
+Use a palette of $N(d_0)+1$ colors. A proper coloring means distinct colors on distinct sites at distance at most $d_0$. Any countable set of admissible sites admits one by greedy coloring.
+
+Take $T\ge1$ and an integer waiting time $k\ge1$, to be chosen in Section 5. Put $J=e^L T$. Some input sites are marked and have ages in $\{0,\ldots,k\}$. Two distinct marked sites of ages $i,j$ must be at distance at least $s a^{\min(i,j)}$. Ages equal to $k$ are called mature. We impose no initial density requirement on marks. The input is properly colored.
+
+\textbf{Step A.} Send every mark at $p$ to $Ap$ and replace its age $i$ by $\min(k,i+1)$. Call the resulting age-$k$ destinations the new mature centers, including those that have just matured. They are separated by at least $S=s a^k$. Require $S>2(J+d_0+s+e^L)$. Keep every new mature center. Discard each younger destination at distance at most $J+s+e^L$ from one of them, retaining all others. Surviving pairs satisfy the age separation condition, because the smaller age went up by at most one and all distances increased by at least $a$.
+
+\textbf{Step B.} Use the local predictor of Section 2 and the disjoint modifications of Section 3 about all retained destinations, of core radius $T$ at a mature center and 1 elsewhere. Disjointness follows by the distances just imposed. Use the resulting sites as the new point set, transferring the retained markers and their ages. This step makes sense regardless of which witness $f$ existed at input.
+
+\textbf{Step C.} Color every mature core by the same proper coloring of the finite patch $P(0)\cap\overline B_T(0)$ translated to its center. Use any one fixed coloring of this patch, for example lexicographic greedy. Distinct cores are farther apart than $d_0$.
+
+For all remaining output sites $x$, use the following bounded number of simultaneous coloring rounds. Take as provisional key the old color of $p(A^{-1}x)$ and the lexicographic rank of $x$ among all output sites with this same nearest old site (including any already colored ones). A fiber lies in a ball of radius $\|A\|D$ around the expanded old site, so the number of keys is bounded independently of $T,k$. If two outputs are within $d_0$, their nearest old sites are within $d_0/a+2D\le d_0$. Hence their keys differ unless they are identical. Process keys in order, simultaneously giving all uncolored sites of that key the first palette color unused by previously colored sites within $d_0$. There is always an available color. This establishes the new proper coloring by a rule involving only differences.
+
+\textbf{Step D.} Forbid new births within distance $J+s+e^L$ of any mature center. Outside these zones add age-zero marks in palette order to all sites at distance greater than $s$ from the marks already present. Within one color, additions do not interfere. This gives the separation bound also for newborns. Every output site is either in the forbidden zone, marked, or within $s$ of a mark. Thus the marks are a net with covering radius at most $D+J+s+e^L$.
+
+\textbf{Parents.} For every output site in a mature core use as parent the old mark giving that core. Elsewhere use the nearest old site to $A^{-1}x$, the one used for the provisional key. This is a unique assignment. Put $P_0=\max(T,\|A\|D)$, so $|x-Ap|\le P_0$ for every child and its assigned parent $p$. The parent is additional data for reading the substitution. It has no influence on the next step.
+
+Every operation commutes with translating a lattice patch by $p$ and its image by $Ap$, with internal shifts $p^\star,Bp^\star$ respectively. In particular the rule does not rely on a distinguished absolute origin. The next section justifies locality, including its role in extending identical central patches.
+
+\section{Two ranges of dependence}
+
+There is a constant $c$, independent of $T,k$, and for each $T$ a constant $B_0\ge T$, independent of $k$, with the following property. To decide the output near a point $x$ it suffices to have
+
+\begin{itemize}
+\item ordinary input data within $c$ of $A^{-1}x$, and
+\item the locations and relative lattice coordinates of the \textbf{new mature centers} within $B_0$ of $x$.
+
+\end{itemize}
+The second list is obtained from old marks of age at least $k-1$, with no dependence on further decisions. We verify the range assertion at a point, then use the union of the indicated balls for a patch.
+
+The predictor needs the old radius $r_*$. A young modification needs to check old markers whose images are within $e^L$, and whether one of these was canceled can be read from the separate mature list out to $J+s+2e^L$. The larger modifications, the forced coloring and the birth exclusion zones likewise need only the mature list. To decide a provisional rank one checks output sites within $2\|A\|D$ and their nearest old sites. If $C_0=N(d_0)+1$ and $K_0=C_0N(\|A\|D)$, the remaining coloring and birth decisions require at most $K_0$ rounds with radius $d_0$ and $C_0$ rounds with radius $s$. Thus, for instance, take
+\[
+U=2\|A\|D+(K_0+2)d_0+(C_0+2)s+2e^L+2,
+ \quad c=r_*+D+U/a+1,\qquad
+ B_0=U+J+s+2e^L+2 .
+\]
+All sets of relevant candidate lattice sites in a bounded patch are finite by discreteness and the bounded predictor values there. The precoloring of a large core is a fixed lookup by displacement from its center. It does not require a search for other ordinary neighbors out to radius $T$. This is why $c$ does not grow with the large core. For an unpointed comparison one also needs a reference lattice offset, supplied by the central point in every patch comparison below.
+
+Set $1<\theta<a$, choose $T\ge1$ so $ac\le(a-\theta)T$, and \textbf{then} take $k$ large enough that
+\[
+S=s a^k>2(J+d_0+s+e^L),
+ \qquad (a-\theta)S>a B_0.
+ \qquad\mathrm{(5.1)}
+\]
+There is no circular choice. These inequalities implement the delay.
+
+Center two inputs at mature markers. The outputs agree, up to translation, on the closed $T$-ball about their expanded centers, with all colors and ages. Indeed the graph there is flat with the prescribed star shift, there is exactly one mark and the colors were fixed. Furthermore if the inputs agreed on a ball of radius $r\ge T$ they now agree on the $\theta r$-ball. Ordinary dependence is covered by
+\[
+\theta r/a+c\le r.
+\]
+For the additional list either $\theta r+B_0\le ar$, in which case all needed preimages are known, or $\theta r+B_0<S$, in which case there can be no other new mature center. For the latter implication use $r<B_0/(a-\theta)$ if the first inequality fails, and then (5.1). The argument works no matter how old the mature central marker is beyond the cap.
+
+There is an analogous statement for parents. In the first output every site in the $T$-ball is a child of the chosen central marker. For $r\ge T$ every site within $\theta r$ has parent within $r$. The nearest-parent rule has that bound since $D\le c$. An assignment to a mature center either uses the chosen center or one within $\theta r+T$, whose preimage must be within $r$ by the same two alternatives.
+
+\section{A fixed configuration generated by a single site}
+
+Begin with $P(0)$, any proper coloring and a single mature marker at the origin. Iterate Steps A--D. The origin remains a mature marked site. After $j\ge1$ iterations any two such centered inputs agree on the $\theta^{j-1}T$-ball. In particular this applies to an input and any later iterate of it. Every bounded patch stabilizes exactly. The stabilized configuration $P$ has the same bounds on separation, covering radius and possible displacements. The equations and proper coloring pass to the limit since all rules have finite range for the constants now fixed.
+
+For precision there is no need to take a limit of the witness functions through the closed window defining $P(f)$. Compute the predictor and modifications directly on the stabilized configuration. They are 1-Lipschitz after modification because each bounded computation agrees exactly with that on a sufficiently late iterate, up to the fixed lattice reference at 0. The resulting window gives the stabilized sites by local agreement, so supplies an admissibility witness. In particular the fixed configuration obeys the rule even in case of equality on a window boundary.
+
+All marked sites together are relatively dense by Step D. The mature sites alone are relatively dense too. Starting with any marked site, follow its successive destinations. On cancellation follow the mature center that caused the cancellation. At each step a marked site is found within $J+s+e^L$ of the predicted image, with age at least the previous age plus one up to the cap. After $k$ steps it is mature. For a target point $y$, start with a mark near $A^{-k}y$. An error $r$ grows at most to $\|A\|r+J+s+e^L$ at each step. This gives a finite uniform covering radius in the fixed configuration.
+
+For any fixed $j$, the $j$-fold images of all mature sites are relatively dense. Around each, the $\theta^{j-1}T$-ball is a copy of the centered patch at zero. Thus every patch of $P$ recurs relatively densely, since every finite patch lies in some centered ball. In addition, by the parent statement in Section 5 every site in that centered ball descends from 0 after $j$ generations. This is stronger than recurrence and will prevent nonlegal overlaps in the tile construction.
+
+\section{Finite types and removal of transient sites}
+
+Choose a collar radius $r_1$ sufficiently large that
+\[
+(r_1+P_0)/a+c\le r_1,\qquad
+ (r_1+P_0+B_0)/a\le r_1 .
+\]
+The type of a site is its pointed, colored and marked $r_1$-patch up to translation. There are finitely many types by the displacement bound and finite colors and ages. By these inequalities, the sites assigned to a given parent, their offsets from its $A$-image, and their full output collars are determined by its type. In fact all possible children lie within $P_0$ of the image and every decision for their collars is covered by the two ranges from Section 5. Parent assignment itself is decided in the same ranges. Thus we have a finite substitution on sites, with offsets $d$ in
+\[
+p\longmapsto Ap+d .
+\]
+The offsets in this display are vectors in $E$. At each step all output sites of the fixed configuration occur exactly once. Every occurrence of a type has the same list of typed child offsets, so this remains true for any iterated list from an actual occurrence.
+
+Let $v$ be the type at the origin. There is an edge $v\to v$ at offset zero. Every type is reachable from $v$, by the single-site generation property. Retain exactly the types that can reach $v$, with their original collars as labels. A parent of a retained site must be retained. Thus restriction of the substitution gives a disjoint fixed configuration $P_*$, still relatively dense since the sites of type $v$ are relatively dense. Every path from $v$ to a retained type stays in the retained set. Consequently the retained incidence matrix is primitive. Indeed route each pair through $v$ and pad there by its loop to one common length. Every finite patch of $P_*$ occurs in some iterated descendant list at 0, and every retained type occurs relatively densely. These properties apply to labeled sites, including any information about former neighbors encoded in their collars.
+
+\section{The resulting tiles}
+
+Here is a direct representability argument. Compare the general legal-cluster criterion in \href{https://link.springer.com/content/pdf/10.1007/s00454-003-0781-z.pdf\#page=12}{Lee, Moody and Solomyak, Theorem 3.7}. We do not need to assume representability.
+
+For each retained type $i$ let $T_i$ consist of the convergent sums
+\[
+\sum_{\ell\ge1} A^{-\ell}d_\ell
+\]
+over infinite paths of child offsets starting at $i$. These are nonempty compact sets by finite branching, bounded offsets and $\|A^{-1}\|<1$. If $M_{ij}$ counts children of type $j$ for a type $i$ parent, the construction gives
+\[
+A T_i=\bigcup_{i\xrightarrow{d}j}(d+T_j).
+ \qquad\mathrm{(8.1)}
+\]
+Each $T_i$ fits in a common ball. The collection $p+T_{\mathrm{type}(p)}$, $p\in P_*$, covers $E$. To prove this, approximate $A^n x$ by a uniformly nearby retained site $q_n$, and take its $n$-step ancestor $p_n$. Then $A^{-n}q_n$ is $p_n$ plus a partial sum of the displayed series. Extend the path arbitrarily, with error $O(a^{-n})$. Only finitely many $p_n$ can occur for fixed $x$ since the sums are bounded. Passing to a subsequence and using compactness proves coverage.
+
+By Baire, some $T_i$ has nonempty interior. Every type reaches that type, so every $T_i$ has nonempty interior by (8.1). Each is the closure of its interior, since the shrinking subpieces containing any given point have nonempty interiors and diameter tending to zero.
+
+To prove nonoverlap put $V_i=\operatorname{vol}(T_i)>0$, $L_0=|\det A|^{-1}M$. Equation (8.1) gives $V\le L_0V$. The vector $L_0^jV$ is bounded uniformly in $j$. In fact every descendant list of depth $j$ from a real site $p$ consists of distinct retained sites within $A^j(p+\overline B_C)$ for a constant $C$, by the bounded partial sums. Place a ball of fixed sufficiently small radius about each of these separated points. All the balls fit in $A^j(p+\overline B_{C+1})$, giving a bound $C'|\det A|^j$ on their number.
+
+If there were a strict inequality in any coordinate of $V\le L_0V$, primitivity would make all coordinates strict after some common number $k$ of further applications. Then for $W=L_0^k V$ we would have $L_0W\ge (1+\epsilon)W$ for some $\epsilon>0$. This contradicts boundedness upon iteration. Hence equality holds, also for every iterated subdivision. Each union in each iterated equation therefore has no positive-measure overlaps. In particular no two pieces in a common descendant list have intersecting interiors. Every pair of sites in $P_*$ belongs to such a list from the origin. This proves global interior disjointness.
+
+We have obtained a tiling. Its actual subdivision is (8.1) translated by $Ap$ at a site $p$. Labeled types of sites give legitimate types of tiles. Finite local complexity passes to the tiles by bounded sizes and the finite displacement property. For repetitivity take the finite collection of sites in any tile patch, enclose it in a centered ball, and use the relatively dense copies of that ball from Section 6. If the convention for a patch includes every tile meeting a fixed ball, enlarge the site ball by the uniform bound on the tile radii before doing this. Thus all the requirements in the source are satisfied.
+
+\section{Local and global verification}
+
+\begin{itemize}
+\item Layers66.lean verifies the strict spectral separation, window bound, predictor inequality and logarithmic cutoff estimate.
+\item Flatten66.lean verifies the exact core and exterior values and the vector-valued Lipschitz estimate for the correction.
+\item Delay66.lean proves the age-separation step, existence of a long enough delay, the two alternatives for the dependence radius, the collar inequality and stabilization.
+\item Seed66.lean proves capture of arbitrary finite subsets, primitivity from a returning seed, and incompatibility of exponential excess with the packing bound.
+\item Volume66.lean proves the finite palette and provisional-color bounds and the volume rigidity implication for the normalized positive operator.
+\item Return66.lean proves the mature-net recurrence including canceled marks and the density of fixed iterates of a net.
+
+\end{itemize}
+The lattice realization, geometric implementation of the local rule, passage to the fixed configuration and the geometric use of the packing estimate are in prose. For the order of parameter choices, the important facts are that provisional color keys use \textbf{ranks in uniformly bounded physical fibers}, and only the widely separated mature destinations require the larger radius. In particular the choice of $T$ precedes that of $k$, and the site-to-tile conversion retains the one-step rule.
+
+
+
+
+\section{Jordan blocks via jets of a single root}
+The construction through Section 8 has a further consequence. We use the real Jordan convention in which a nonreal block and its conjugate specify one real block. For a complex root $\alpha$, let $m_{\alpha,r}$ count its complex Jordan blocks of size \emph{exactly} $r$.
+
+\begin{theorem}\label{gen}
+Let $\Phi$ be an expanding real linear map. There exists a repetitive self-affine tiling of finite local complexity with expansion $\Phi$ if and only if all eigenvalues are algebraic integers and, for each $r\ge1$ and every pair of algebraic conjugates $\alpha,\beta$,
+\[
+       |\beta|\ge|\alpha|\qquad\Longrightarrow\qquad
+                   m_{\beta,r}\ge m_{\alpha,r}.
+\]
+Missing blocks have multiplicity zero. Thus the one-step construction supplies the sufficiency direction for the Jordan condition of \cite[Definition 1.3]{Q}.
+\end{theorem}
+
+\begin{proof}
+Necessity is Kwapisz's Theorem 1.1~\cite{Q}. For sufficiency, repeat the layer construction of Section 1, now separately for each monic minimal polynomial $p$, block size $r$ and index $1\le j\le\max_\alpha m_{\alpha,r}$. Select the roots of $p$ with $m_{\alpha,r}\ge j$. They are closed under complex conjugation. Every omitted root has strictly smaller modulus than every retained root. Each selected root must contribute one whole block of size $r$.
+
+For this layer use $\mathbb Z[t]/(p^r)$ with the basis of powers of $t$ of degree below $r\deg p$. For each root $\alpha$ take the $r$ coefficients of
+\[
+                     f(\alpha+X)\pmod {X^r}.
+\]
+Use real coordinates at real roots and one complex vector of length $r$ per conjugate pair otherwise. The real-linear map on the real coefficient space is invertible. Indeed a kernel polynomial has a zero of multiplicity at least $r$ at every root, including the complex conjugates, so is divisible by $p^r$ and is zero by degree. The dimensions agree. Thus the integral coefficient vectors give a full lattice.
+
+There is a stronger injectivity statement on this lattice. If the jet at even one retained root vanishes, the same is true at all its conjugates because the polynomial has rational coefficients. Equivalently, $p$ divides it first, and removing a factor of $p$ decreases the root order by exactly one since $p$ is separable. Iterating gives divisibility by $p^r$. Thus the physical projection of the lattice is injective. This single-root statement is formalized in \texttt{Jets66.faithful}.
+
+Multiplication by $t$ preserves the integral lattice since $p^r$ is monic integral. On a jet $(a_0,\ldots,a_{r-1})$ its output is
+$(\alpha a_i+a_{i-1})_{0\le i<r}$, with $a_{-1}=0$. Use the coordinates $\delta^i a_i$ for some fixed $\delta>0$. The operator is now the direct sum of the scalar root actions plus $\delta$ times the truncated shifts. The latter shifts have Euclidean operator norm at most one, by deleting one squared entry and adjoining a zero. Scaling is a real change of basis on the full lattice embedding and preserves the injectivity just proved.
+
+Let $a_0'$ be the least retained modulus and $b_0'$ the largest omitted modulus, or zero if there are none. Choose
+\[
+  0<\delta<\min\{a_0'-1,(a_0'-b_0')/2\}.
+\]
+For the physical operator $A$ and complementary operator $B$ the triangle inequalities give
+\[
+                \inf_{|x|=1}|Ax|\ge a_0'-\delta>1,\qquad
+                \|B\|\le b_0'+\delta<a_0'-\delta .
+\]
+These and the lattice properties are the entire linear input of Sections 2--8. In particular the local predictor uses $\|B\|\|A^{-1}\|$, the waiting time uses the least expansion of $A$, and the volume argument uses $|\det A|$. None uses a diagonal basis. The resulting layer has precisely the desired block at each selected root. Take products over all layers, order their types, and undo the real changes of basis as in Section 1. The block multiplicities telescope exactly, proving the result for $\Phi$ itself.
+\end{proof}
+
+This argument addresses the spectral converse, including the iterate question in \cite[Conjecture 1.2]{Q}. A comparison using only the largest absolute determinant among real invariant subspaces of a fixed dimension is different. Such a comparison can miss a complex pair that has no invariant real line.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Expansion66.radius}, \texttt{Expansion66.grow} and \texttt{Expansion66.rigidity} check the comparison of dependence ranges, stabilization and volume implication. \texttt{Jets66.faithful} proves the single-root injectivity step and \texttt{Jets66.scaled} checks multiplication in the scaled coordinates. The infinite configuration and the geometric assembly are proved in the text.\par}
+
+The accompanying \texttt{Kenyon066.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, Boris Solomyak, \href{https://arxiv.org/pdf/0801.1993}{\emph{On the characterization of expansion maps for self-affine tilings}}.
+\bibitem{L} J.-Y. Lee, R.~V. Moody and B. Solomyak, \emph{Consequences of pure point diffraction spectra for multiset substitution systems}, \href{https://doi.org/10.1007/s00454-003-0781-z}{Theorem 3.7}.
+\bibitem{Q} J. Kwapisz, \emph{Inflations of Self-Affine Tilings are Integral Algebraic Perron}, \href{https://math.montana.edu/jarek/documents/papers/expTil.pdf}{Theorem 1.1, Conjecture 1.2, Definition 1.3 and Example 1}.
+\bibitem{QuestionSource} Richard Kenyon, Boris Solomyak, \href{https://arxiv.org/pdf/0801.1993v2\#page=4}{On the characterization of expansion maps for self-affine tilings, Conjectured converse, before Figure 3}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

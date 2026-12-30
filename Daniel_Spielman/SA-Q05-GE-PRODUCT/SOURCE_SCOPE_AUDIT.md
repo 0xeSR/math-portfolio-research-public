@@ -1,0 +1,9 @@
+# Source-scope audit
+
+Primary source independently checked: Sankar–Spielman–Teng, revised preprint §5 Conjecture 2, PDF page 20, https://arxiv.org/pdf/cs/0310022#page=20 . It asserts that for a norm≤1 deterministic mean matrix and independent real Gaussian perturbations of variance σ²≤1, the upper tail of the joint quantity ρ_L(A)ρ_U(A)κ(A) is at most n^c1 (log x)^c2/(xσ) for fixed universal constants c1,c2. This is about joint unpivoted triangular-factor growth and the Euclidean condition number.
+
+Exact Lean endpoint `GEProductRecovery.conjecture2_false` disproves every pair of real exponents for the allowed n=2, σ=1, zero-center instance. The finite Gaussian measure is an actual product of independent `gaussianReal 0 1` coordinates in Euclidean space. The box has nonzero determinant and first pivot, and yields actual legal LU factors, actual inverse and condition number, actual normalized infinity row-sum growth. `tail_mass` establishes probability ≥ gaussianPDFReal(0,1,2)^4/(256√x) at x=exp t≥1. `tailSet_measurable` verifies Borel measurability. Consequently this universal conjecture is false, without relying on unpivoted failure events or large condition number. Separate partial pivoting and logarithmic precision remain outside the claim.
+
+All nine source modules passed fresh trust-zero Lean 4.34.1 replay with pinned Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612. Independent leanchecker accepted the final actual tail dependency closure. Principal conjecture, tail, measurability and LU/inverse declarations use only standard axioms. Compatibility edits preserve all theorem assumptions and types. The exact source and prior scope are recorded in the archive; related classical separate-factor results are credited and no worldwide priority guarantee is given.
+
+**Complete resolution** of the printed Conjecture 2. Existing historical source ID SAQ05GEPRODUCT / GE-product-tail-counterexample, not a new research lane or second count of SAQ05.

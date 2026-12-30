@@ -1,0 +1,39 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A counterexample to the finite conjecture on maximum shattering}
+\author{Sai Suhas Rangineeni}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove the finite conjecture of Alon, Sivashankar and Zhu in Section 5.1 of \emph{Maximum Shattering}. A cyclic $11$ by $11$ binary matrix gives $c(11,3)\ge 60/121>24/49=c_3$. Their separate asymptotic conjecture is not addressed.
+\end{abstract}
+The proposed first plateau of $c(k,d)$ in \cite{ASZ} states that $c(k,d)=c_d$ for $d>2$ and $2^d\le k<(3/2)2^d$. We give an explicit counterexample at $(k,d)=(11,3)$.
+
+Index rows and columns by $\mathbb Z/11\mathbb Z$. Let $R=\{1,3,4,5,9\}$ and define the binary matrix $M_{ij}=1$ if and only if $j-i\in R$. This is the classical cyclic difference-set incidence matrix associated to the Paley construction. Every row and column has five ones, and $|R\cap(R+h)|=2$ for each nonzero $h$ modulo 11, as checking the ten shifts confirms. In particular, distinct rows have exactly two common ones, as do distinct columns.
+
+For any three distinct columns, write $t$ for the number of rows with pattern $111$. Distinct rows cannot both have ones in three common columns, so $t\in\{0,1\}$. The counts of the eight patterns follow by inclusion-exclusion from the single-column counts of five and pairwise counts of two:
+\[
+\begin{array}{c|c}
+\text{pattern}&\text{multiplicity}\\ \hline
+111&t\\
+110,101,011&2-t\text{ each}\\
+100,010,001&1+t\text{ each}\\
+000&2-t
+\end{array}
+\]
+Therefore the triple is shattered exactly when $t=1$. Counting each such triple by its unique all-one row gives $11\binom53=110$ shattered triples. The columns are distinct since each has five ones and every pair shares only two.
+
+Assign weight $1/11$ to each of these 11 columns in the shattering hypergraph $H(11,3)$ of \cite[Definition 2.1]{ASZ}, and zero elsewhere. Its normalized Lagrangian is
+\[
+c(11,3)\ge 3!\cdot\frac{110}{11^3}=\frac{60}{121}.
+\]
+Equivalently, repeating each column $m$ times gives exactly $110m^3$ shattered triples among $11m$ columns and yields the same bound using Corollary 2.4. In contrast, Lemma 4.1 gives $c_3=(8-2)(8-4)/(8-1)^2=24/49$. The strict inequality follows from $60\cdot49-24\cdot121=36>0$. Since $8\le11<12$, the finite conjecture is false. We make no claim about the exact value of $c(11,3)$ or the distinct conjecture for $\gamma_\infty$.
+
+The accompanying Lean files verify the explicit matrix pattern predicate, 660 ordered shattered triples, strict rational comparison and arbitrary replication. The novelty is the application of the classical design to this named conjecture, not a new incidence design.
+\begin{thebibliography}{9}
+\bibitem{ASZ} N. Alon, V. Sivashankar, D. G. Zhu, \emph{Maximum Shattering}, J. Combin. Des. 33 (2025), 456--470; \href{https://arxiv.org/abs/2409.12945v2}{arXiv:2409.12945v2}, Section 5.1.
+\end{thebibliography}
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

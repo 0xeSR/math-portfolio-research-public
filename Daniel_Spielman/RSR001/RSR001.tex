@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{One additional random-self-reduction query\protect\\ separates Boolean languages}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The first question of Section 6 in Feigenbaum, Fortnow, Lund and Spielman asks whether their one-query random-self-reduction hierarchy holds for Boolean sets. For every polynomially bounded $k(n)$, we exhibit a Boolean language with an oblivious nonadaptive $(k(n)+1)$-query uniform random-self-reduction but no adaptive $k(n)$-query random-self-reduction, under the source definitions. The upper bound uses cyclic queries and a fair fallback; the lower bound uses the average success of adaptive decision trees and protects all query lengths in a countable finite-injury diagonalization.
+\end{abstract}
+
+\section{The model}
+The source~\cite{FFLS} defines a nonadaptive reduction as polynomial-time functions $\sigma(i,x,r)$ and $\phi(x,r,a_1,\ldots,a_q)$. A uniform reduction has each query uniformly distributed on the strings of input length. An adaptive reduction is a polynomial-time oracle machine with at most $k(n)$ queries, each position's query distribution independent of the input of that length, and accuracy at least $2/3$ at every input. The hiding law applies to the actual oracle. Queries may be correlated, may repeat, and need not preserve length for a general adaptive reduction. An absent query is recorded by an extra symbol.
+
+\begin{theorem}
+For every polynomially bounded $k:\mathbb N\to\mathbb N$, there exists a Boolean language $L$ that admits an oblivious, nonadaptive, uniform $(k(n)+1)$-query reduction but no adaptive $k(n)$-query random-self-reduction.
+\end{theorem}
+
+\section{Oblivious upper bound}
+At length $n$, identify strings with $[D]=\{0,\ldots,D-1\}$, where $D=2^n$. Write $q=k(n)+1$ and $N=3k(n)+1=3q-2$. Declare a length good when $D\ge10q^2$; at other lengths the function is zero. At a good length choose a hidden assignment $s\in\{0,1\}^N$ and define
+\[
+ f(x)=s_{x\bmod N}.
+\]
+Choose uniform $r\in[D]$ and an independent fair bit $c$. Query the $q$ strings $(r+i-1)\bmod D$ for $i=1,\ldots,q$. Every query is a cyclic translation of $r$, and hence uniform, oblivious and nonadaptive. If a queried residue modulo $N$ matches $x\bmod N$, return its answer; otherwise return $c$ (and return zero at nongood lengths).
+
+Put $M=\lfloor(D-q)/N\rfloor$. The first $M$ whole blocks of $N$ starting residues do not wrap around $D$ during the query window. In each such block exactly $q$ starts hit the target residue, since $q\le N$. Therefore at least $Mq$ starts hit. Writing $D=MN+e+q$ with $0\le e<N$, we have $3Mq-D=2M-e-q\ge0$: indeed $D\ge10q^2$ gives $M\ge2q$ and $e+q<4q$. Hit probability is at least $1/3$, so total success is at least $1/3+(2/3)/2=2/3$.
+
+The query generator does not require computing $k(n)$: it receives the index $i$. The decoder recovers $q$ from its supplied answer list, computes $N$, and scans for a matching residue. These operations take polynomial time in their input lengths. This is exactly the source's indexed-pair formulation, including a potentially noncomputable polynomially bounded query schedule. When the schedule is efficiently computable, an ordinary oracle program issues the calls explicitly. Polynomial boundedness ensures that sufficiently large lengths are good.
+
+\section{Finite adaptive lower bound}
+Fix a good length and fix the oracle at all other lengths. For a fixed random tape and input, any finite-time oracle program is a finite binary tree of possible oracle answers. Each query of length $n$ asks one hidden bit (the residue); each exterior query follows its fixed answer. Count exterior queries as steps. Restrict the target to the $N$ representative inputs $0,\ldots,N-1$.
+
+For a candidate machine, if some hidden assignment violates query budget or hiding, choose it immediately. Otherwise these two properties hold for every hidden assignment. Fix a hidden assignment $s$. Let $H(s,x,r)$ indicate that at least one query accesses residue $x$. All query positions, including repetition, use the actual trace along $s$. The raw hiding property implies hiding of its coarsening to the residue or an exterior symbol. For each position $j$ and target $x$, the probability of querying block $x$ is the same as for any fixed representative input. Summing the union bound over all target blocks gives
+\begin{equation}
+ \sum_{x,r} H(s,x,r)\le k(n)|\mathcal R|,
+ \label{eq:hit}
+\end{equation}
+where $\mathcal R$ is the finite random tape space.
+
+Let $s^{(x)}$ be $s$ with just bit $x$ flipped. If a tree never queries $x$ on $s$, it has exactly the same trace and output on $s^{(x)}$: the proof is induction along the path of queries. The correct answers differ. Writing $A(s,x,r)$ for the success indicator, we obtain
+\[
+ A(s,x,r)+A(s^{(x)},x,r)\le1+H(s,x,r).
+\]
+The map $s\mapsto s^{(x)}$ is an involution. Sum this inequality over all assignments, target representatives and tapes, then use~\eqref{eq:hit}. Average success is at most
+\[
+ \frac12+\frac{k(n)}{2N}
+ =\frac12+\frac{k(n)}{2(3k(n)+1)} < \frac23.
+\]
+Hence some assignment and input violate accuracy. This proves failure for every finite tree family allowing arbitrary adaptiveness, repeated queries, early stopping or exterior query lengths.
+
+\section{One language for every machine}
+Enumerate all polynomial-clocked randomized oracle machines. At stage $i$, choose a good length strictly beyond all previous stages' maximal accessed oracle lengths. Keep the sections at earlier lengths fixed, and temporarily use zero everywhere else. Apply the finite lower bound to choose a hidden assignment at the new length defeating machine $i$. A polynomial-time bound gives a finite maximum length of all possible accessed strings on this input length, across every answer history and random tape. Preserve every section through that bound. Later witness lengths never invalidate the previous stage. Assign zero to every unselected length. The upper bound works for every section, while the diagonal defeats all machines.
+
+For an efficiently computable query budget, the construction meets the source's small-space bound. It can be implemented in $\operatorname{DSPACE}(n^{\beta(n)})$ for unbounded nondecreasing $\beta$ with $n^{\beta(n)}$ time-constructible. Enumerate clocked machines with increasing clock exponents, using lengths where $\beta(n)$ is sufficiently above the current exponent and a fixed padding exponent. At a given witness length, enumerate each possible hidden assignment and tape one at a time, simulating the bounded computation and comparing exact integer counts; the counters and all prior selected sections occupy polynomial space in the current running-time bound. Given input length $n$, reconstruct stages only through $n$; before searching a new stage, compare its proposed length to $n$. The space bound follows from the clock restriction and nondecreasing $\beta$. We do not assert a recursive-space bound for arbitrary noncomputable budgets. The printed question asks the Boolean hierarchy's existence, which holds for all polynomially bounded schedules under the indexed-pair definition.
+
+\section{Prior art and verification}
+The 1992 conference precursor~\cite{FFLS92} and the 1994 paper ask the Boolean question. Related work by Fischlin~\cite{Fischlin} studies a conditional hierarchy in the depth of length-preserving queries, a different quantity from the unconditional total-query hierarchy proved here. No matching exact result was found in our targeted primary-literature search; this is not a certification of publication priority. This paper does not address the two other questions in Section 6.
+
+The original Lean endpoint\\ \texttt{RSR001.boolean\_hierarchy\_source} gives the exact finite success, uniform bijections, arbitrary polynomial budget, and finite-injury lower bound. The raw-address endpoint\\ \texttt{boolean\_raw\_point\_source} derives the coarsened finite decision trees from raw queries at every length through each finite clock bound, and checks preservation of traces, actual oracle answers, and converts the actual individual query-address point distributions to the required coarsened equality. The ordinary polynomial-time simulation and low-space resource argument are mathematical, not a mechanized Turing-machine cost analysis. The accompanying normalized replay uses the pinned Lean 4.29.0-rc4 and mathlib commit 294b7c26a7cac74c34b43ddace82c85ebff331b1. It verifies the finite oracle hierarchy, with an elementary replacement of the exponential-growth lemma having its original theorem type. A supplementary executable decoder theorem \texttt{RSR001.boolean\_raw\_scan\_source} replaces the abstract choice of a matching query by a deterministic left-to-right finite scan, proves agreement on every honest oracle tape, and bounds the number of residue tests by $k(n)+1$. The polynomial-time realization of the indexed algorithms and the machine-cost interpretation are not Lean-encoded.
+
+
+
+\begin{thebibliography}{9}
+\bibitem{FFLS} J. Feigenbaum, L. Fortnow, C. Lund and D. A. Spielman, The Power of Adaptiveness and Additional Queries in Random-Self-Reductions, \emph{Computational Complexity} 4 (1994), 158--174, \S\S2,4,6. \url{https://lance.fortnow.com/papers/files/rsr2.pdf}.
+\bibitem{FFLS92} Same authors, conference precursor, Structures in Complexity Theory, 1992.
+\bibitem{Fischlin} M. Fischlin, Cryptographic limitations on parallelizing membership and equivalence queries with applications to random-self-reductions, \emph{Theoretical Computer Science}, 2001.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

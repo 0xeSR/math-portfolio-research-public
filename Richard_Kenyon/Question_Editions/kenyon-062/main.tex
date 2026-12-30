@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Normal motion at a polymer contact and recovery from two measurements},
+pdfsubject={Kenyon research questions, no. 62}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newsavebox{\eqmeasure}
+\newcommand{\mathfit}[1]{%
+  \sbox{\eqmeasure}{$\displaystyle #1$}%
+  \ifdim\wd\eqmeasure>\linewidth
+    \resizebox{.99\linewidth}{!}{\usebox{\eqmeasure}}%
+  \else
+    \usebox{\eqmeasure}%
+  \fi}
+\title{\textbf{Normal motion at a polymer contact\\and recovery from two measurements}\\[0.4em]
+\large Kenyon research questions, no. 62}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+At a regular single-cycle contact the local change of angular volume is a normal velocity. After rescaling by the area factor it is the projection of a single planar vector. Two nonparallel contacts recover that vector.
+
+\end{abstract}
+
+\section*{Question and result}
+
+Is there a geometric interpretation of the local changes in the volumes of the tree regions of planar branched polymers?~\cite{QuestionSource}
+
+We consider the codimension-one wall used in Section~2.3 of \cite{K}, with signed volume positive when the admissible side expands. The fixed-angle velocity of the polygonal gap is independent of which tree edge is omitted. In the common coordinates on the wall the corresponding projections sum to zero. This is a local change formula at regular contacts.
+
+\section{Measuring the local change}
+
+Traverse the unique contact polygon cyclically, with edge vectors $p_e=l_e(\cos t_e,\sin t_e)$, and omit the edge $m$ to obtain the tree. For a length velocity $u_e$ let
+\[
+V=\sum_e u_e(\cos t_e,\sin t_e).
+\]
+This is the gap that would open per unit time if all directions were frozen. For a single radius changing at speed one, $V$ is the sum of the two incident unit vectors in traversal order.
+
+The signed volume gained per unit time per unit Euclidean hypersurface area in the tree's angular coordinates is
+\[
+\boxed{\frac{-p_m\cdot V}{\sqrt{\sum_{e\ne m}[p_e,p_m]^2}}}.
+\]
+Here $[p,q]$ is oriented parallelogram area. Off-cycle variables have zero entries in the normal and pass through unchanged. Reversing an angle convention by adding $\pi$ does not change the angular volume element.
+
+Indeed put $P=\sum_{e\ne m}p_e$ and $g=(|P|^2-l_m^2)/2$. The admissible side is $g>0$. The angular gradient has coordinates $[p_e,P]$. On the wall $P=-p_m$, the fixed-angle derivative is $-p_m\cdot V$. Differentiate $g=0$ along a moving contact and project its velocity onto the outward unit normal $-\nabla g/|\nabla g|$. This gives the boxed formula. At a regular contact at least one area in the denominator is nonzero. Local normal coordinates identify this speed with the first-order volume of the swept slab per unit area. This calculation is for the smooth part specified in Section 2.3.
+
+The numerators sum to zero by polygon closure. To compare volumes between trees, keep the area factors. For example, if another edge $k$ has $[p_m,p_k]\ne0$, the graph area factor from eliminating $t_k$ is $|\nabla g|/|[p_m,p_k]|$. The resulting density in the remaining coordinates is $-p_m\cdot V/|[p_m,p_k]|$. The denominator is precisely the absolute two-column determinant for the two missing angles in the polygon closure equations. This explains the common coordinate measure used in cancellation.
+
+Wall62.lean differentiates the trigonometric constraint, checks the unit normal and proves the speed formula. Cycle62.lean proves the projection and cancellation identity. Normal coordinates and the graph area interpretation use the usual Euclidean volume element as in the source.
+
+
+\section{Reconstructing the velocity}
+
+Use the cycle vectors $p_m$ and the frozen-angle velocity $V$ of the contact formula. Let $\nu_m$ be the signed normal speed when edge $m$ is omitted, and set
+\[
+d_m=-\nu_m\sqrt{\sum_{e\ne m}[p_e,p_m]^2}.
+\]
+Then $d_m=p_m\cdot V$. In a noncollinear contact polygon, \textbf{any two nonparallel edges} suffice to recover the two components of $V$. If $p_i=(a,b)$ and $p_j=(c,d)$, the answer is
+\[
+V=\frac{(d\,d_i-b\,d_j,\ a\,d_j-c\,d_i)}{ad-bc}.
+\]
+Thus all signed transfers vanish precisely when $V=0$. An error at most $\eta$ in each rescaled measurement causes coordinate errors bounded by $(|b|+|d|)\eta/|ad-bc|$ and $(|a|+|c|)\eta/|ad-bc|$ respectively. Among a fixed collection of bounded edge lengths, choosing a pair with maximal absolute cross product gives the smallest common bound from that length cap.
+
+These statements reconstruct the two-dimensional aggregate motion. Many distinct changes in individual radii can produce the same $V$. Collinear contacts remain excluded.
+
+Lean checks the exact inverse for arbitrary real edge vectors with nonzero cross product. The error bound follows by subtraction.
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{Wall62.derivative}, \texttt{Wall62.flux} and \texttt{Wall62.balance} prove the derivative, normal speed and projection cancellation. \texttt{ContactRates.recover} checks the inverse. Identification of the wall element with angular volume uses ordinary change of variables.\par}
+
+The accompanying \texttt{Kenyon062.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} Richard Kenyon, Peter Winkler, \href{https://arxiv.org/pdf/0709.2325}{\emph{Branched Polymers}}.
+\bibitem{QuestionSource} Richard Kenyon, Peter Winkler, \href{https://arxiv.org/pdf/0709.2325v1\#page=16}{Branched Polymers, \S{}4, item 1}.
+\end{thebibliography}
+
+\normalsize
+\section*{AI disclosure}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
+\end{minipage}
+\par
+\end{document}

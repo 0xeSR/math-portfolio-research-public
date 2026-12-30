@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\Om}{\Omega}\newcommand{\cOm}{\overline\Omega}
+\title{Two short answers: tug-of-war at small scales,\\ and an inradius on the lattice $\Z^d$}
+\author{}\date{Draft of 27 December 2026. Not for circulation.}
+\begin{document}\maketitle
+\begin{abstract}
+(1) Armstrong and Smart asked if a nonzero running payoff $f$ can create uncontrolled oscillations, at scales below the step size, in the value functions of boundary-biased tug-of-war. We show that a modulus of continuity of the value function on all scales implies one for $f$. Conversely, on convex domains a modulus of continuity of $f$ is enough to control the value functions on all scales. If $f$ is positive the estimate is of the same order as the modulus of $f$, and for $f$ of arbitrary sign it is logarithmic. (2) Feldman and Smart asked for a formula for the inradius of a set $\{H\le1\}$ related to a lattice free boundary problem in dimension $d\ge3$. It is $e^{-z_d/2}$, where $z_d$ is the spanning tree constant of $\Z^d$. For $d=3$ a closed form follows from work of Guttmann and Rogers.
+\end{abstract}
+
+\section{Tug-of-war at small scales}
+\paragraph{Setting.} Let $\Om\subset\R^n$ be bounded, open and convex, $D=\operatorname{diam}\Om$, and $0<\varepsilon\le D$. For $x,y\in\cOm$ put $\rho(x,y)=\max\{|x-y|,\varepsilon\}$ if $x,y\in\Om$, and $\rho(x,y)=|x-y|$ if $x$ or $y$ is in $\partial\Om$. Let
+\[S^+u(x)=\sup_{y}\frac{u(y)-u(x)}{\rho(x,y)},\qquad S^-u(x)=\sup_{y}\frac{u(x)-u(y)}{\rho(x,y)},\qquad -\Delta^\varepsilon_\infty u=\frac{S^-u-S^+u}\varepsilon,\]
+with suprema over $y\in\cOm$, $|x-y|\le\varepsilon$. The value functions of the game in \cite{AS} solve
+\begin{equation}\label{eq}-\Delta^\varepsilon_\infty u=f\ \text{in }\Om,\qquad u=g\ \text{on }\partial\Om .\end{equation}
+For $f\equiv0$ and Lipschitz $g$, $u$ is Lipschitz with the constant of $g$ \cite[Prop.\ 3.11]{AS}. For general $f$ there is an estimate only in terms of $\rho(x,y)$, that is, on scales larger than $\varepsilon$ \cite[Lemma 3.10]{AS}. Open Problem 7.5 of \cite{AS} asks: ``Is the hypothesis $f\equiv0$ necessary, or should we expect a nonzero running payoff function to create oscillations in the value functions on small scales which cannot be controlled?''
+
+\begin{proposition}\label{nec}
+Let $u$ solve \eqref{eq} and $|u(x)-u(y)|\le\omega(|x-y|)$ for all $x,y\in\cOm$, with $\omega$ nondecreasing. Then $\varepsilon^2|f(x)-f(y)|\le4\,\omega(|x-y|)$ for all $x,y\in\Om$ with distance larger than $\varepsilon$ from $\partial\Om$.
+\end{proposition}
+\begin{proof}
+At such points \eqref{eq} reads $2u(x)-\max_{\overline B_\varepsilon(x)}u-\min_{\overline B_\varepsilon(x)}u=\varepsilon^2f(x)$. The maximum and the minimum over $\overline B_\varepsilon(x)$ change by at most $\omega(|x-y|)$ if $x$ is replaced by $y$.
+\end{proof}
+So for each fixed $\varepsilon$ smaller than the inradius of $\Om$ there is no estimate on all scales that depends on $f$ only through $\|f\|_\infty$, as Lemma 3.10 does: take $1\le f\le2$ with faster and faster oscillations. In this sense oscillations cannot be controlled. But they come only from the oscillations of $f$:
+
+\begin{theorem}\label{suf}
+Let $g$ be Lipschitz with constant $K_g$, and let $f\in C(\cOm)$ satisfy $f\ge f_0>0$ and $|f(x)-f(y)|\le\omega_f(|x-y|)$ with $\omega_f$ nondecreasing. Let $u$ be the solution of \eqref{eq}. Then
+\[|u(x)-u(y)|\le C\Bigl(|x-y|+\frac{\omega_f(|x-y|)}{f_0}\Bigr)\qquad\text{for all }x,y\in\cOm,\]
+where $C$ depends only on $D$, $K_g$, $\|g\|_\infty$ and $\|f\|_\infty$, not on $\varepsilon$. In particular $u$ is Lipschitz uniformly in $\varepsilon$ if $f$ is a positive constant.
+\end{theorem}
+By symmetry the same holds for $f\le-f_0<0$. The solution is unique and continuous by \cite[Cor.\ 2.8, Thm.\ 2.9]{AS}. Write $F=\|f\|_\infty$.
+
+\begin{lemma}\label{cone}
+There is $K$, depending only on $D,K_g,F$, such that $|u(x)-g(x_0)|\le K|x-x_0|$ for $x\in\Om$, $x_0\in\partial\Om$, and $0\le S^\pm u\le K$ in $\Om$.
+\end{lemma}
+\begin{proof}
+Let $r=|x-x_0|$. The proof of \cite[Lemma 3.8]{AS} gives
+\begin{equation}\label{as}|u(x)-g(x_0)|\le2K_gr+F\bigl(\tfrac18\varepsilon^2+(\varepsilon+D)r\bigr).\end{equation}
+For $r\ge\varepsilon$ this is a bound of the desired form. Let $r<\varepsilon$ and $s=(u(x)-g(x_0))/r$. Suppose $s>K_g$. Then $s\le S^-u(x)=S^+u(x)+\varepsilon f(x)$. By \eqref{as}, $|u(y)-u(x)|\le C_1\varepsilon$ for $y\in\cOm$ with $|y-x|\le\varepsilon$. So the values $y\in\Om$ contribute at most $C_1$ to $S^+u(x)$. A point $y\in\partial\Om$ with $|x-y|=t$ contributes at most
+\[\frac{g(x_0)+K_g(r+t)-u(x)}t=K_g+\frac{(K_g-s)r}t<K_g .\]
+So $s\le\max\{C_1,K_g\}+DF$. The lower bound is similar. This gives the first claim with some $K_1$ in place of $K$.
+
+Let $s=S^+u(x_0)>0$, now with $x_0\in\Om$. As long as $x_k\in\Om$ choose $x_{k+1}$ which attains $S^+u(x_k)$. This is possible while $S^+u(x_k)>0$. Since $S^+u(x_{k+1})\ge S^-u(x_{k+1})-\varepsilon F\ge S^+u(x_k)-\varepsilon F$, we have $S^+u(x_k)\ge s-k\varepsilon F$. Suppose $s>3DF$, and stop at the first $x_N\in\partial\Om$ or at $N=\lceil D/\varepsilon\rceil$. Then $N\varepsilon\le2D$. With $\ell=\sum_{k<N}\rho(x_k,x_{k+1})$ we get $u(x_N)-u(x_0)\ge\ell(s-2DF)$. If $x_N\in\partial\Om$, the left side is at most $K_1|x_N-x_0|\le K_1\ell$. Otherwise $\ell=N\varepsilon\ge D$ and the left side is at most $2K_1D$. In both cases $s\le2K_1+2DF$. The argument for $S^-u$ is the same.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{suf}]
+Lemma \ref{cone} and steps of length at most $\varepsilon$ along a segment give $|u(x)-u(y)|\le K(|x-y|+\varepsilon)$. So we may assume $|x-y|<\varepsilon$. Fix $0<h<\varepsilon$, let $\theta(d)=Kd$ for $0\le d\le h$ and $\theta(d)=Kd+2K\varepsilon$ for $d>h$, and
+\[\tilde u(x)=\max_{y\in\cOm}\bigl(u(y)-\theta(|x-y|)\bigr),\qquad x\in\cOm .\]
+Since $\theta$ is lower semicontinuous, the maximum exists and $\tilde u$ is upper semicontinuous. Clearly $\tilde u\ge u$, and $\tilde u=g$ on $\partial\Om$ by Lemma \ref{cone}. We claim
+\begin{equation}\label{sub}-\Delta^\varepsilon_\infty\tilde u\le f+\omega_f(h)\quad\text{in }\Om .\end{equation}
+Let $x\in\Om$, let $y$ be a maximum point, and $d=|x-y|$. Then $d\le h$, since $u(y)-\theta(d)<u(x)$ for $d>h$. If $y\in\partial\Om$, then $\tilde u(x)\le u(x)$ by Lemma \ref{cone}, so $y=x$ is also a maximum point. So let $y\in\Om$. Put $\sigma=S^+u(y)$ and $\tau=S^-u(y)$, both in $[0,K]$. We show $S^+\tilde u(x)\ge\sigma$ and $S^-\tilde u(x)\le\tau$. Then the left side of \eqref{sub} at $x$ is at most $(\tau-\sigma)/\varepsilon=f(y)\le f(x)+\omega_f(h)$.
+
+\emph{$S^+$.} Let $\sigma>0$ and let $y^+$ attain $\sigma$, $t=|y-y^+|\le\varepsilon$. If $|x-y^+|>\varepsilon$, let $x^+$ be the point of the segment $[x,y^+]$ at distance $\varepsilon$ from $x$, otherwise let $x^+=y^+$. Then $|x^+-y^+|\le d$ and $\tilde u(x^+)\ge u(y^+)-K|x^+-y^+|$.
+If $y^+\in\Om$, then $x^+\in\Om$, both steps have $\rho=\varepsilon$, and $\tilde u(x^+)-\tilde u(x)\ge u(y^+)-u(y)=\varepsilon\sigma$.
+If $y^+\in\partial\Om$ and $x^+=y^+$, then
+\[\tilde u(x^+)-\tilde u(x)\ge\sigma t+Kd\ge\sigma(t+d)\ge\sigma|x-x^+|=\sigma\rho(x,x^+).\]
+If $y^+\in\partial\Om$ and $x^+\in\Om$, then $|x^+-y^+|\le d+t-\varepsilon$, so $\tilde u(x^+)-\tilde u(x)\ge\sigma t+K(\varepsilon-t)\ge\sigma\varepsilon$.
+
+\emph{$S^-$.} Let $z\in\cOm$, $|x-z|\le\varepsilon$. If $|y-z|>\varepsilon$, let $y^-$ be the point of $[y,z]$ at distance $\varepsilon$ from $y$, otherwise $y^-=z$. Then $|z-y^-|\le d$ and $\tilde u(z)\ge u(y^-)-K|z-y^-|$.
+If $z\in\Om$, then $\tilde u(x)-\tilde u(z)\le u(y)-u(y^-)\le\tau\varepsilon=\tau\rho(x,z)$.
+Let $z\in\partial\Om$ and $r=|x-z|=\rho(x,z)$. If $y^-=z$, then $\tilde u(x)-\tilde u(z)\le\tau|y-z|-Kd\le\tau r$. If $y^-\ne z$, then $|z-y^-|\le d+r-\varepsilon$ and
+\[\tilde u(x)-\tilde u(z)\le\tau\varepsilon-Kd+K(d+r-\varepsilon)=\tau\varepsilon-K(\varepsilon-r)\le\tau r .\]
+This proves \eqref{sub}.
+
+Let $\eta=\omega_f(h)$, $G=\|g\|_\infty$ and $v=(1+\eta/f_0)(u+G)-G$. Then $-\Delta^\varepsilon_\infty v=(1+\eta/f_0)f\ge f+\eta$ and $v\ge g$ on $\partial\Om$. By the comparison principle \cite[Cor.\ 2.8]{AS}, $\tilde u\le v$. So for $|x-y|\le h$
+\[u(y)-Kh\le\tilde u(x)\le u(x)+\frac{\eta}{f_0}\,(\|u\|_\infty+G).\]
+With $h=|x-y|$ this is the claim.
+\end{proof}
+The next theorem needs no sign of $f$, and it holds for every solution, although solutions need not be unique. Its proof was found by a second AI system (Codex, OpenAI) in a check of this note; we give a quantitative version.
+
+\begin{theorem}\label{signed}
+Let $g$ be Lipschitz with constant $K_g$, $f\in C(\cOm)$, $|f(x)-f(y)|\le\omega_f(|x-y|)$ with $\omega_f$ nondecreasing, and let $K$ be as in Lemma \ref{cone}, $B=2\|g\|_\infty+2KD$. Let $u\in C(\cOm)$ be a solution of \eqref{eq}, $0<h<\varepsilon$, $E=Kh+D^2\omega_f(h)$ and $M=\max\{u(x)-u(y):|x-y|\le h\}$. Then
+\[M\le8Kh\qquad\text{or}\qquad 3M\,2^{-2B/M}\le16\,E .\]
+In particular $M\to0$ as $h\to0$, uniformly in $\varepsilon$ and for given $D$, $K_g$, $\|g\|_\infty$, $\|f\|_\infty$ and $\omega_f$.
+\end{theorem}
+\begin{proof}
+The proof of Lemma \ref{cone} uses only $\|f\|_\infty$, so the lemma holds for $f$ of any sign. Hence $\max u-\min u\le B$. Let $M>8Kh$. Suppose that $|x-y|\le h$, $u(x)-u(y)\ge M-e$ and $e+E<\frac3{16}M$. Then $x,y\in\Om$ by Lemma \ref{cone}, because $M-e>Kh$. We show
+\begin{equation}\label{step}
+\text{there are }w,z\in\Om,\ |w-z|\le h,\quad u(w)-u(z)\ge M-(2e+E),\quad u(z)\le u(y)-\tfrac12M .
+\end{equation}
+
+\emph{First, $S^+u(x)\le S^+u(y)+(e+Kh)/\varepsilon$.} Let $z$ attain $\sigma=S^+u(x)>0$, $t=|x-z|\le\varepsilon$. Let $w=z$ if $|y-z|\le\varepsilon$, and otherwise let $w$ be the point of $[y,z]$ at distance $\varepsilon$ from $y$. Then $|w-z|\le h$, so $u(w)-u(y)\ge u(z)-M-u(y)\ge u(z)-u(x)-e$. If $z\in\Om$, this gives the claim. If $z\in\partial\Om$ and $w\ne z$, then $t\ge\varepsilon-h$ and $u(w)-u(y)\ge\sigma t-e\ge\sigma\varepsilon-Kh-e$. If $w=z\in\partial\Om$, then $u(z)-u(y)\ge\sigma t+\frac12M\ge\sigma(t+h)\ge\sigma|y-z|$, so $S^+u(y)\ge\sigma$.
+
+By \eqref{eq} it follows that
+\begin{equation}\label{sm}
+S^-u(x)\le S^-u(y)+\frac{e+E}\varepsilon,\qquad\text{and}\qquad S^-u(x)\ge\frac{u(x)-u(y)}\varepsilon\ge\frac{M-e}\varepsilon .
+\end{equation}
+Let $z$ attain $\sigma'=S^-u(y)$; here $\sigma'>0$ by \eqref{sm}. Let $t=|y-z|$, and let $w=z$ if $|x-z|\le\varepsilon$, and otherwise let $w$ be the point of $[x,z]$ at distance $\varepsilon$ from $x$. Again $|w-z|\le h$.
+
+\emph{The case $z\in\partial\Om$ is impossible.} If $w=z$, then $u(x)-g(z)\ge\sigma't+\frac12M$ and $|x-z|\le t+h$, so $S^-u(x)\ge\sigma'+\frac{M/2-\sigma'h}{t+h}\ge\sigma'+\frac{3M}{16\varepsilon}$. If $w\ne z$, then $t\ge\varepsilon-h$ and $u(w)\le g(z)+Kh$, so $\varepsilon S^-u(x)\ge u(x)-u(w)\ge\sigma't+\frac12M-Kh\ge\sigma'\varepsilon+\frac12M-2Kh\ge\sigma'\varepsilon+\frac14M$. Both contradict \eqref{sm}.
+
+So $z\in\Om$, $w\in\Om$ and $u(y)-u(z)=\varepsilon\sigma'$. By \eqref{sm}, $u(x)-u(w)\le\varepsilon S^-u(x)\le u(y)-u(z)+e+E$, that is, $u(w)-u(z)\ge u(x)-u(y)-(e+E)\ge M-(2e+E)$. Also $\varepsilon\sigma'\ge M-2e-E\ge\frac12M$. This proves \eqref{step}.
+
+Start with a pair for which $M$ is attained and $e_0=0$, and iterate \eqref{step} with $e_{k+1}=2e_k+E$, so that $e_k+E=2^kE$. If $2^{N-1}E<\frac3{16}M$, then $N$ steps are possible, and $\frac12NM\le B$. For $N=\lfloor2B/M\rfloor+1$ this is false. Hence $2^{2B/M}E\ge2^{N-1}E\ge\frac3{16}M$.
+\end{proof}
+So the answer to Problem 7.5 is: a running payoff can create oscillations on small scales, but only as far as it oscillates itself on these scales. In one dimension we tested the theorem numerically. For $f=1$ and $f=1+|x-0.4|$ the Lipschitz constants stay bounded under refinement below $\varepsilon$. For $f=\frac32+\frac12\cos(\pi j x/\varepsilon)$ with large $j$ the oscillation of $u$ on the scale $\varepsilon/j$ does not tend to $0$.
+
+\section{The inradius of \texorpdfstring{$\{H\le1\}$}{H<=1}}
+Feldman and Smart \cite{FS} study a discrete one-phase free boundary problem on $\Z^d$. The slope condition of the scaling limit is $H(\nabla u)=1$ with
+\[H(p)^2=2d\,\exp\Bigl(\sum_{q\in\Z^d,\ p\cdot q=0}\hat S(q)\Bigr)|p|^2,\qquad S(\theta)=\log\Bigl(1-\frac1d\sum_{j=1}^d\cos\theta_j\Bigr),\quad \hat S(q)\le0 .\]
+For almost every direction only $q=0$ contributes, and $\max_{|p|=1}H(p)^2=2d\,e^{\hat S(0)}$ \cite[Thm.\ 2.14]{FS}. They remark \cite[Remark 2.16]{FS} that for $d=2$ the inradius of $\{H\le1\}$ is $\exp(-\frac2\pi\mathbf K)$, with Catalan's constant $\mathbf K$, and that they do not know an explicit formula for $d\ge3$.
+
+\begin{proposition}
+For every $d\geq2$ the inradius of $\{H\le1\}$ (the radius of the largest ball centred at $0$) is $r_d=e^{-z_d/2}$, where
+\[z_d=\frac1{(2\pi)^d}\int_{[0,2\pi]^d}\log\Bigl(2d-2\sum_{j=1}^d\cos\theta_j\Bigr)d\theta=\int_0^\infty\Bigl(e^{-t}-e^{-2dt}I_0(2t)^d\Bigr)\frac{dt}t\]
+is the spanning tree constant of $\Z^d$, that is, the limit of $\frac1{|V|}\log(\text{number of spanning trees})$ for large boxes $V$.
+\end{proposition}
+\begin{proof}
+$H$ is homogeneous of degree one, so $r_d^{-2}=\max_{|p|=1}H(p)^2=2d\,e^{\hat S(0)}=e^{z_d}$. The second formula for $z_d$ follows from $\log a=\int_0^\infty(e^{-t}-e^{-at})\frac{dt}t$ and $\frac1{2\pi}\int_0^{2\pi}e^{2t\cos\theta}d\theta=I_0(2t)$. The interpretation of $z_d$ is classical.
+\end{proof}
+For $d=2$, $z_2=\frac4\pi\mathbf K$, which is the known value. For $d=3$, Guttmann and Rogers \cite[eq.\ (49)]{GR} express $z_3$ in closed form by five values of hypergeometric functions at algebraic points. So the case $d=3$ is explicit too. Numerically
+\[z_3=1.67338930\ldots,\quad r_3=0.43313983\ldots,\quad z_4=1.99970764\ldots,\quad r_4=0.36793322\ldots\]
+For $d\ge4$ we only have the one-dimensional integral.
+
+\paragraph{Use of AI.} Apart from Theorem \ref{signed}, the results and proofs were found and written by an AI system (Claude, Anthropic) at the request of the author. They have not been refereed. Proposition~\ref{nec}, and the value of the inradius as a consequence of the formula for $H$ in \cite{FS}, were checked in Lean~4; the rest was not.
+
+\begin{thebibliography}{9}
+\bibitem{AS} S.~N. Armstrong, C.~K. Smart, \emph{A finite difference approach to the infinity Laplace equation and tug-of-war games}, Trans. Amer. Math. Soc. 364 (2012), 595--636. arXiv:0906.2871.
+\bibitem{FS} W.~M. Feldman, C.~K. Smart, \emph{A free boundary problem with facets}, Arch. Ration. Mech. Anal. 232 (2019), 389--435. arXiv:1711.00965.
+\bibitem{GR} A.~J. Guttmann, M.~D. Rogers, \emph{Spanning tree generating functions and Mahler measures}, J. Phys. A 45 (2012), 494001. arXiv:1207.2815.
+\end{thebibliography}
+\end{document}

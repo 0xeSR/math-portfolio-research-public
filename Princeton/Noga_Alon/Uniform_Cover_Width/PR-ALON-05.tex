@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Uniform-cover width is unbounded for graphs of maximum degree two}
+\author{Sai Suhas Rangineeni}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Noga Alon asks whether the width of a uniform cover of a bounded-degree graph inside a complete graph can be bounded solely in terms of its maximum degree. We answer negatively even for degree two. For every $m\ge2$ there is a path with $m$ edges together with isolated vertices whose minimum uniform-cover width equals $m$. In the constructed family this width is of order the square root of the vertex count. The lower bound follows by double counting two pools of nonedges, and does not require equal multiplicities on the original edges.
+\end{abstract}
+\section{Statement and proof}
+Alon \cite{alon}, Definition 3.4, defines a uniform cover of width $s$ of $(G,H)$, with $H$ a subgraph of $G$, as a finite multiset of copies $H'$ of $H$ inside $G$. Each copy has at most $s$ edges absent from $H$. Every original edge of $H$ has the same multiplicity in the multiset, and every edge of $G$ absent from $H$ has a common strictly positive multiplicity. The final question in Section 4 asks whether the width can be bounded by a function of the maximum degree alone when $G=K_n$ and $H$ is an arbitrary graph on $n$ vertices.
+\begin{theorem}
+For every integer $m\ge2$, let $b$ be an integer satisfying $b>2m(m+1)$. Let $H$ be a path with $m$ edges together with $2b$ isolated vertices, and set $n=m+1+2b$. The minimum width of a uniform cover of $(K_n,H)$ is exactly $m$. In particular, the answer to Alon's question is negative at maximum degree two.
+\end{theorem}
+\begin{proof}
+Write $A$ for the $m+1$ vertices of the original path and partition the isolated vertices into $B_1,B_2$ with $|B_1|=|B_2|=b$. Put $B=B_1\cup B_2$. Let $P$ be the pool of all edges between $B_1$ and $B_2$, and $Q$ the pool of all edges between $A$ and $B$. Both are disjoint from the original edge set, and
+\[
+ |P|=b^2,\qquad |Q|=2b(m+1).
+\]
+Suppose a uniform cover $\mathcal H$ has width $s<m$. For each member $H'$, let
+\[
+ p(H')=|E(H')\cap P|,\qquad q(H')=|E(H')\cap Q|.
+\]
+If $p(H')>0$, then the path component of $H'$ meets $B$. It cannot be contained in $B$, because all of its $m$ edges would then be absent from the original $H$, contrary to $s<m$. Thus the path also meets $A$. Along the path there is an edge crossing between $A$ and $B$, so $q(H')\ge1$. Since each copy has exactly $m$ edges, we conclude
+\[
+ p(H')\le m q(H')
+\]
+for every member, including those for which $p(H')=0$.
+
+Let $c>0$ be the common multiplicity of every nonedge of $H$. Counting the incidences of edges in the two pools with the members of $\mathcal H$, including all repetitions, gives
+\[
+ b^2c=\sum_{H'\in\mathcal H}p(H')
+ \le m\sum_{H'\in\mathcal H}q(H')=2mb(m+1)c .
+\]
+Dividing by $bc>0$ contradicts $b>2m(m+1)$. This lower bound uses only uniform positive multiplicity on nonedges.
+
+For sharpness, take the multiset indexed by every permutation of the $n$ vertices, using the corresponding relabelling of $H$. The symmetric group acts transitively on the unordered pairs of distinct vertices, so every edge of $K_n$ has the same multiplicity. This multiplicity is positive since $H$ has $m>0$ edges. Each member contains exactly $m$ edges, hence at most $m$ new edges. This is a uniform cover of width $m$.
+\end{proof}
+Taking $b=2m(m+1)+1$ gives $n=4m^2+5m+3$, so the exact width in this family is $\Theta(\sqrt n)$. To refute any proposed bound $s$ at degree two, choose $m=s+2$. The maximum degree is exactly two because the path has an internal vertex. The construction does not rely on nonexistence of uniform covers.
+\section{Relation to the source and verification}
+The final question in Section 4 of \cite{alon} concerns ordinary graphs. The proof of the source's Theorem 3.8 establishes the positive $2d$-width bound for $d$-regular graphs by considering transpositions, and the final question reports a negative result for a 3-uniform hypergraph family. Neither settles the general ordinary bounded-degree graph case. Isolated vertices are permitted by the original question. Our example does not address connected graphs considered separately, and it does not settle the adjacent Conjecture 4.1 on fair edge-color representation.
+
+The accompanying Lean source represents ordinary graph edges as increasing endpoint pairs, copies as injective labelled paths or full vertex permutations, and a family as a finite indexed list allowing repetition. The endpoint \texttt{original\_question\_negative} quantifies every proposed natural width bound and produces a complete graph with a spanning subgraph of maximum degree exactly two, proving that no family of actual full-vertex permutation copies meets the uniform-cover conditions. The stronger endpoint \texttt{no\_narrow\_cover} proves the lower bound using only nonedge coverage. The formal proof includes edge cardinalities, path crossing, relabelling and double counting. The upper width-$m$ construction is given in writing above and is not needed for the formal negative answer.
+
+The original source and two independent archived Lean 4.19.0 trust-zero receipts are retained with exact hashes. The unchanged source also freshly compiled on Lean 4.29.0-rc4 with the pinned Mathlib revision in the audit, and an independent kernel replay passed. The seven printed theorem axiom sets contain only propositional extensionality, classical choice, and quotient soundness. A targeted literature screen found no matching published counterexample for ordinary graphs, but is not an exhaustive priority determination.
+
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, Fair partitions, in \emph{Surveys in Combinatorics 2022}, London Mathematical Society Lecture Note Series 481, Cambridge University Press, 2022, pp.~1--20. Definition 3.4 and Section 4, final question. \href{https://web.math.princeton.edu/~nalon/PDFS/fair1.pdf}{Author preprint}.
+\end{thebibliography}
+
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

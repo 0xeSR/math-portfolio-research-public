@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\title{Boolean uniform random self-reduction\protect\\ beyond every countable advice class}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The second question of Section 6 in Feigenbaum, Fortnow, Lund and Spielman asks whether their Theorem 5.1 also holds for Boolean sets. For every countable function class $\mathcal C$ and every polynomially bounded schedule $k(n)=\omega(1)$, we give a Boolean language outside $\mathcal C/\mathrm{poly}$ that has a nonadaptive uniform $k(n)$-query random-self-reduction with zero error. Affine-cube parity of binary polynomials gives the reduction, and homogeneous squarefree polynomial layers supply enough distinct functions for the countable advice diagonalization.
+\end{abstract}
+
+\section{The source and the query model}
+Theorem 5.1 of the source~\cite{FFLS} treats multi-output functions, while Section 6 explicitly asks for Boolean sets. Definition 2.1 of that paper uses a pair of polynomial-time functions $\sigma(i,x,r)$ and $\phi(x,r,a_1,\ldots,a_k)$; each query marginal must be independent of the input, and a uniform reduction requires every marginal uniform on all length-$n$ strings. Correlated queries and queries equal to the original input are allowed. The schedule $k(n)$ is polynomially bounded, and $k(n)=\omega(1)$ means that for every fixed integer $j$ it is eventually at least $j$.
+
+\begin{theorem}
+For every countable class $\mathcal C$ and every polynomially bounded $k(n)=\omega(1)$, there is a Boolean language outside $\mathcal C/\mathrm{poly}$ admitting a nonadaptive $k(n)$-query uniform random-self-reduction. The decoder is correct for every random tape.
+\end{theorem}
+
+\section{The binary affine-cube identity}
+Identify the strings of length $n$ with $\F^n$ and let $P$ be a squarefree polynomial of degree $d$. In characteristic two define
+\[
+ \Delta_vP(x)=P(x+v)+P(x).
+\]
+The degree of $\Delta_vP$ is at most $d-1$, since the highest monomial of each nonconstant squarefree monomial cancels under expansion. For a constant, the difference is zero. Thus for $m>d$ and any directions $v_1,\ldots,v_m$,
+\[
+ 0=\Delta_{v_m}\cdots\Delta_{v_1}P(x)
+  =\sum_{S\subseteq[m]}P\left(x+\sum_{j\in S}v_j\right).
+\]
+It follows that the sum over the $2^m-1$ nonempty subsets equals $P(x)$. Directions can be zero or coincide; the identity counts all generating subsets with multiplicities, so the correctness is exact even for degenerate cubes.
+
+\section{The source reduction}
+At length $n$, set
+\[
+ m(n)=\min\{n,\lfloor\log_2(k(n)+1)\rfloor\}.
+\]
+Then $2^{m(n)}-1\le k(n)$ and $m(n)\to\infty$. Draw $n$ independent uniform directions $V_1,\ldots,V_n\in\F^n$, using $n^2$ random bits. For index $1\le i<2^n$, let $S(i)$ be the nonempty set of positions in its binary mask, and query
+\[
+ \sigma(i,x,V)=x+\sum_{j\in S(i)}V_j.
+\]
+For any other index, pad by querying $x+V_1$ if $n>0$, or the empty string if $n=0$. Every marginal is uniform: conditional on all but one selected uniform direction, the query is a translation of that direction. Explicitly, for different target values $y,z$, shifting one chosen direction by $y+z$ is a bijection between the sets of tapes producing $y$ and $z$. Shifting the input from $x$ to $x'$ translates the target by $x+x'$, so the finite fiber counts also agree across different inputs. Neither argument requires independence of different query positions.
+
+Choose the length-$n$ Boolean function $f_n$ to be zero or a homogeneous squarefree polynomial of degree $j<m(n)$. The first $2^{m(n)}-1$ query indices enumerate exactly the nonempty subsets of the first $m(n)$ directions. The decoder XORs these answers and ignores the padding; the cube identity proves that the returned value is precisely $f_n(x)$ on every tape. If $m(n)=0$, use $f_n=0$ and the empty XOR.
+
+The query generator computes just the bitmask and the indicated sum, independent of any knowledge of $k(n)$. The decoder obtains $k(n)$ from the supplied answer list, computes $m(n)$ and scans the indicated prefix. The bit operations require polynomial time in the input lengths. This directly fits the source's indexed-pair model even for arbitrary noncomputable schedules. Under an efficiently computable budget, an ordinary oracle machine implements the same calls.
+
+\section{Count distinct admissible functions}
+Fix an integer $j\ge0$. The degree-$j$ squarefree homogeneous functions are
+\[
+ P_c(x)=\sum_{\substack{S\subseteq[n]\\ |S|=j}}c_S\prod_{i\in S}x_i,
+ \qquad c_S\in\F .
+\]
+Evaluating $P_c$ at the indicator vector of a set $T$ with $|T|=j$ gives exactly $c_T$. Thus all $2^{\binom nj}$ coefficient assignments represent distinct Boolean functions. For any fixed integers $a,p$, choose $j=p+1$. For arbitrarily large $n$, we have $j<m(n)$ and
+\[
+ \binom nj>a n^p.
+\]
+Indeed, for $n\ge2j$ each numerator factor in the product for the binomial coefficient is at least $n/2$, giving $\binom nj\ge(n/2)^j/j!$. Consequently this single layer contains more than $2^{a n^p}$ source-correct Boolean functions.
+
+\section{Diagonalize the advice algorithms}
+Enumerate the countable class $\mathcal C$ together with all polynomial upper bounds on advice length. For each algorithm and budget $B=a n^p$, there are $\sum_{j=0}^{B}2^j=2^{B+1}-1$ advice strings of length at most $B$. If $n^p>0$, this finite set embeds into the fixed-width advice space with $(a+1)n^p$ bits; if $n^p=0$, there is just one advice string and the same bound holds. Thus the truth tables with variable-length advice are contained in a padded polynomial table. Enumerating all triples (algorithm, coefficient, exponent) ensures every bound is included.
+
+Successively choose a fresh, increasing witness length for each enumerated pair so that one admissible polynomial layer contains strictly more functions than its entire finite advice table. Select a layer function outside the table. Set every other section to zero. The resulting single Boolean language has the fixed source reduction of Section 3 at every length and disagrees with every advice algorithm for at least one length. Therefore it lies outside $\mathcal C/\mathrm{poly}$. No recursive decision procedure is claimed; the source permits arbitrary countable classes, including all recursive functions with advice.
+
+\section{Prior art and verification}
+The local correction of low-degree polynomials and the cube identity are classical; see, for example, Gemmell and Sudan~\cite{GS}. The source's own Theorem 5.1 proves the multi-output case. The contribution here is the Boolean construction at every eventually unbounded query schedule, under its exact uniform query model, combined with countable advice-class exclusion. A targeted primary-literature search found no matching exact theorem; this is not an exhaustive priority determination. We do not answer either the Boolean one-query hierarchy question or the constant-query outside-$NP/\mathrm{poly}$ question in this manuscript.
+
+The Lean certificate\\ \texttt{RSR002.boolean\_all\_countable\_advice} proves all-input finite query uniformity, the exact decoder at every random tape, the query budget, and simultaneous countable variable-length advice exclusion for every integer polynomial bound. The variable-length cardinal count and embedding into the padded tables are also mechanized. The module closure verifies cube cancellation, coefficient injectivity, fiber bijections, actual binary indexing and padding, schedule divergence, binomial growth and cardinality diagonalization. Ordinary bit-cost complexity and the enumeration of an abstract countable class as algorithms are described mathematically; a Turing-machine cost model is not mechanized. Supplementary checked operation-count lemmas show that the query adds at most $n$ direction vectors, the decoder uses at most $k(n)$ XOR summands, and the random tape cardinality is exactly $2^{n^2}$. The accompanying normalized source replay uses the pinned Lean 4.29.0-rc4 and mathlib commit 294b7c26a7cac74c34b43ddace82c85ebff331b1.
+
+
+
+\begin{thebibliography}{9}
+\bibitem{FFLS} J. Feigenbaum, L. Fortnow, C. Lund and D. A. Spielman, The Power of Adaptiveness and Additional Queries in Random-Self-Reductions, \emph{Computational Complexity} 4 (1994), 158--174, \S\S2,5,6. \url{https://lance.fortnow.com/papers/files/rsr2.pdf}.
+\bibitem{GS} P. Gemmell and M. Sudan, Highly resilient correctors for polynomials, \emph{Information Processing Letters} 43 (1992), 169--174.
+\end{thebibliography}
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{document}

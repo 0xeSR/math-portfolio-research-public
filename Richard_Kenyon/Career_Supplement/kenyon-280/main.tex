@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Conditional laws for binary words with prescribed pattern counts},
+pdfsubject={Kenyon research questions, no. 280}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[1]
+% Author edition, Colin de Verdiere reference layout.
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\widetilde K}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\SL}{\mathrm{SL}}
+\title{\textbf{Conditional laws for binary words\\with prescribed pattern counts}\\[0.4em]
+\large Kenyon research questions, no. 280}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Under four fixed binary subsequence densities the uniform laws can fail to converge even along the lengths at which the constraints are feasible. We classify the exact words in this example. For arbitrary constraints we give an exact sampler and a finite description of the shape law to any prescribed spatial accuracy. For shrinking windows with $n\varepsilon_n\to\infty$ the profiles concentrate exponentially on the set of constrained entropy maximizers.
+
+\end{abstract}
+
+\section{Exact conditioning can prevent a limit}
+
+The second question of \cite[pp.~2--3]{K} asks for the shape
+of a long word of prescribed pattern densities. We use the
+uniform law on all qualifying words. For a binary word $x$
+of length $n$ let $N_w(x)$ count increasing index sets with
+pattern $w$ and put $p_w=N_w/\binom{n}{|w|}$. Define its
+profile $F_x$ by joining linearly the points
+\[
+ (j/n,\ n^{-1}\#\{i\le j:x_i=1\}),\qquad 0\le j\le n .
+\]
+This is the cumulative form of the word limit in \cite{HKP}.
+We use the uniform distance on profiles.
+
+\begin{theorem}\label{example}
+Impose the four constraints
+\[
+ (p_1,p_{01},p_{0101},p_{1010})=(2/5,2/5,0,0).
+\]
+For $n\ge4$ a necessary condition is $5\mid n$. When it
+holds, include each of the following words exactly when the
+condition to its right holds. These are all possible words.
+\[
+\begin{array}{ll}
+ A_n=0^{(n-1)/2}\,1^{2n/5}\,0^{(n+5)/10}
+    & n\equiv1\pmod 2,\\[2pt]
+ B_n=1^{(n+5)/15}\,0^{3n/5}\,1^{(n-1)/3}
+    & n\equiv1\pmod 3.
+\end{array}
+\]
+In particular the conditional law of the profile has no weak
+limit along the nonempty lengths.
+\end{theorem}
+
+\begin{proof}
+The forbidden alternating subsequences exclude four or more
+runs. Both letters must occur. Thus either the ones form
+a single block or the zeros do. There are $2n/5$ ones, and
+$N_{01}=n(n-1)/5$. In the first case if $a$ zeros precede
+the ones then $N_{01}=a(2n/5)$, giving $a=(n-1)/2$.
+In the second case if $b$ ones follow the zeros then
+$N_{01}=(3n/5)b$, giving $b=(n-1)/3$. The remaining run
+lengths follow by subtraction. They are positive integers
+in precisely the stated cases, and direct substitution
+checks sufficiency.
+
+At lengths $30t+15$ the only word is $A_n$. At lengths
+$30t+10$ it is $B_n$. At lengths $30t+25$ both occur with
+probability $1/2$ each. The first two subsequences of
+profiles tend uniformly to different functions. The
+derivative of the first is one on $(1/2,9/10)$ and zero
+elsewhere. The second has derivative one on
+$(0,1/15)\cup(2/3,1)$ and zero elsewhere. Evaluation at
+$1/20$ is a bounded continuous statistic with limits zero
+and $1/20$. This proves the assertion about laws.
+\end{proof}
+
+The formal proof uses the count up to $\lfloor n/20\rfloor$
+divided by $n$, at distance at most $1/n$ from this
+evaluation. It proves that even an arbitrary sequence of
+expectations agreeing on singleton fibres cannot have a
+limit along all feasible lengths. Both patterns and words
+are stored in reverse order in the run classification.
+
+\section{An algorithm for an arbitrary exact conditional law}
+Fix a finite list $W$ of patterns. The acceptance test may
+be any decidable predicate of the terminal counts. For
+exact rational densities it consists of integer equalities
+after clearing denominators.
+
+Keep the counts $s_u$ of all prefixes of patterns, initialized
+to zero except $s_{\varnothing}=1$. Appending $b$ gives
+\[
+ (T_b s)_{ua}=s_{ua}+\mathbf1_{\{a=b\}}s_u,\qquad
+ (T_b s)_{\varnothing}=1 .
+\]
+This splits index sets according to whether their last
+position was just appended. For $j$ positions remaining
+compute the number $Z_j(s)$ of accepted continuations by
+\[
+ Z_0(s)=\mathbf1_{\{\text{accepted}(s)\}},\qquad
+ Z_{j+1}(s)=Z_j(T_0s)+Z_j(T_1s).
+\]
+Zero at the initial state detects infeasibility. Otherwise
+choose one uniform integer in $[0,Z_n(s))$. At a node with
+$j+1$ positions to go, assign the first $Z_j(T_0s)$ indices
+to the zero branch and the rest to the one branch,
+subtracting that first size in the latter case. Induction
+on $j$ proves a bijection with the accepted words because
+the two branches have distinct initial letters. This gives
+the exact conditional sample, with no rejection of proposed
+words. The table has polynomially many entries for fixed
+$W$. Each $s_u$ is at most $\binom n{|u|}$, and the numbers
+of completions have at most $n+1$ bits.
+
+\begin{proposition}
+For any $1\le k\le n$, a distribution on at most $(n+1)^k$
+polygonal profiles can be computed with a coupling to the
+true conditional law of uniform error at most $1/k+1/n$.
+The running time is polynomial in $n$ for fixed patterns and
+fixed $k$, with polynomial-time acceptance tests.
+\end{proposition}
+
+\begin{proof}
+Divide the positions into $k$ consecutive blocks with sizes
+differing by at most one. Add the cumulative counts of ones
+at the ends of completed blocks to the state, and track the
+current count of ones. Accumulate the multiplicity of each
+state in forward time, starting with multiplicity one.
+Sum over accepted terminal states with a common vector of
+block counts and normalize. Interpolate those values on the
+block grid. Coupling each accepted word to its own interpolate
+gives the bound since both paths are nondecreasing and
+1-Lipschitz and coincide at block endpoints.
+\end{proof}
+
+Thus, for example, $k=\lceil\log(n+1)\rceil$ gives vanishing
+error in time $\exp(O_W((\log(n+1))^2))$. The output describes
+multiple shapes and their actual probabilities, including
+situations with no common limit. For a 1-Lipschitz functional
+the same bound controls the error in its expectation.
+The file \texttt{wordtable.py} implements the histogram and
+the exact unranking algorithm. It checks every word through
+length nine against direct index enumeration and tests
+Theorem~\ref{example} at the multiples of five through 60.
+
+\section{A uniform conclusion for shrinking windows}
+Here is a precise setting for the entropy prescription in
+\cite[Section~5]{K}. Let $\mathcal P$ consist of nondecreasing
+1-Lipschitz profiles $F$ with $F(0)=0$, and write $f=F'$.
+For $m=|w|$ let $P_w(F)$ be the probability of $w$ on
+sorting $m$ independent uniform times marked with independent
+bits of conditional means $f(t)$. Set
+\[
+ h(p)=-p\log p-(1-p)\log(1-p),\qquad
+ H(F)=\int_0^1 h(f(t))\,dt
+\]
+with $0\log0=0$. Fix a vector $z$ for which the compact
+fibre $C=\{F:P_w(F)=z_w,\ w\in W\}$ is nonempty.
+
+\begin{theorem}
+Let $\varepsilon_n\to0$ and $n\varepsilon_n\to\infty$.
+Let $D_n$ be the words for which
+$\max_{w\in W}|p_w(x)-z_w|\le\varepsilon_n$. Then
+\[
+ \lim_{n\to\infty}n^{-1}\log |D_n|=H_*:=\max_C H .
+\]
+In particular $D_n$ is eventually nonempty. For every open
+neighborhood of the set of maximizers the uniform conditional
+probability of its complement is at most $e^{-cn}$ for some
+$c>0$ and all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+Compactness of $\mathcal P$ follows by Arzel\`a--Ascoli.
+Changing one rank at a time in the ordered integral gives
+$|P_w(F)-P_w(G)|\le2m^2\|F-G\|_\infty$. Indeed, after
+fixing the other times, integrating the changed factor over
+its interval costs at most $2\|F-G\|_\infty$, and the
+remaining simplex volume is $1/(m-1)!$ against the
+normalization $m!$. Also
+$|p_w(x)-P_w(F_x)|\le\binom m2/n$ by excluding collisions
+of sampled cells. These estimates justify compactness of
+$C$ and show that any accumulation point from $D_n$ lies in $C$.
+
+For a finite partition $\pi$ let $H_\pi(F)$ sum, over its
+intervals, the interval length times $h$ of the average
+slope there. This is continuous. On successive dyadic
+refinements it decreases to $H$ by Jensen's inequality,
+almost everywhere differentiation and bounded convergence.
+In particular $H$ is upper semicontinuous and attains its
+maximum on $C$.
+
+For any closed $K\subset\mathcal P$ we claim the upper
+exponential rate of words in $D_n$ with profile in $K$
+is at most $\max_{C\cap K}H$, with the empty maximum taken
+as $-\infty$. If $C\cap K$ is empty, compactness already
+implies eventual emptiness. Otherwise fix a dyadic partition
+and move its cuts to the nearest word boundaries. The
+multiplicity at specified block counts $b_i$ with block
+lengths $\ell_i$ is at most
+$\exp(\sum_i\ell_i h(b_i/\ell_i))$, by the binomial bound.
+Only polynomially many count vectors occur at this fixed
+partition. Take a subsequence approaching the upper rate,
+and a word in $D_n$ with profile in $K$ from a block vector
+of largest such multiplicity among those represented.
+A further subsequence converges uniformly into $C\cap K$.
+After division by $n$ the block entropy tends to $H_\pi$
+of that limit. This bounds the rate by
+$\max_{C\cap K}H_\pi$. The maxima decrease to
+$\max_{C\cap K}H$ since a sequence of maximizers has a
+converging subsequence and every fixed coarser continuous
+functional bounds the refining ones from above.
+
+For the lower bound fix any $F\in C$. Take
+$k=\lceil\sqrt{n/\varepsilon_n}\rceil$ nearly equal blocks,
+so $k=o(n)$ and $k\varepsilon_n\to\infty$. At each block
+endpoint $j$ prescribe cumulative count
+$\lfloor nF(j/n)\rfloor$. The increments are admissible
+counts. Every ordering within blocks gives uniform distance
+at most $1/k+2/n$ from $F$ and so belongs to $D_n$ for all
+large $n$. For each block the elementary bound
+\[
+ \binom{\ell}{b}\ge
+ \frac{\exp(\ell h(b/\ell))}{\ell+1}
+\]
+follows because $b$ is a mode for the binomial distribution
+of mean $b$. Each rounded slope differs from its true block
+average by at most $1/\ell$. The minimum block length tends
+to infinity. Uniform continuity of $h$ and Jensen's inequality
+therefore give a lower rate of at least $H(F)$, since the
+logarithmic loss is at most $k\log(1+\lceil n/k\rceil)=o(n)$.
+Apply this at a maximizer. Finally for $K$ disjoint from the
+maximizers the compact upper bound is strictly below $H_*$.
+Dividing the two estimates proves the probability assertion.
+\end{proof}
+
+\subsection*{Reproducible source identification}
+
+{\raggedright \texttt{WordTable.enumerate}, \texttt{WordTable.noDuplicates}, \texttt{WordTable.exactCount} and \texttt{WordTable.unrank} prove that the sampling indices enumerate every admissible word exactly once. \texttt{WordRuns.iffRuns} and \texttt{ExactWords.exact} classify the entire example. \texttt{ExactWords.noLimit} proves failure of convergence of the prefix expectations along feasible lengths. The metric estimate, the passage to laws and the entropy theorem are proved in the text.\par}
+
+The independent Lean~4.37.0 archive \texttt{Kenyon280.zip} includes the checked types, dependency reports and replay instructions.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.35em}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{K} R.~Kenyon, \href{https://arxiv.org/pdf/2601.04078v1\#page=2}{Patterns in sequences}, arXiv:2601.04078v1, pp.~1--3 and Section~5.
+\bibitem{HKP} H.~H\`an, M.~Kiwi and M.~Pavez-Sign\'e,
+\href{https://arxiv.org/pdf/2003.03664}{Quasi-random words and limits of word sequences}, arXiv:2003.03664.
+\end{thebibliography}
+
+\normalsize
+\section*{AI assistance}
+I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript. This preprint has not been independently peer reviewed.
+\end{minipage}
+\par
+\end{document}

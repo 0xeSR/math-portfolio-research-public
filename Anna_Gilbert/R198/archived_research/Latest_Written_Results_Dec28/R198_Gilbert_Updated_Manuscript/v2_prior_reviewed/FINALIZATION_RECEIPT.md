@@ -1,0 +1,8 @@
+# R198 manuscript update receipt
+
+- Deliverables R198_Polynomial_Interval_Repair_Scoped_v2.tex/.pdf (seven pages). Original canonical interval proof and written algorithm retained; abstract, runtime scope and verification section updated. Sai Suhas Rangineeni; generic AI disclosure unchanged.
+- Prior reviewed PDF/TeX copied to prior_reviewed and compared byte-identical with Yale_Professor_Master_Staging/Manuscripts_and_Verification/R198 originals; historical package untouched.
+- Fresh root source Master_Deadline_Dec28/formalization_waves/R198_Gilbert_Lean; final root receipt ALL 13 MODULES PASS; 94 theorem/lemma declarations. Prior dependencies excluded.
+- Exact fresh scope: value-equivalent metered list operations, cached interval solver, recovery selection, output and structural/numeric charges; finite cache and trace storage and actual endpoint/trace bit bounds; compiler expression size at most 6 times supplied bag-list count with bags of size at most three; R198GraphMeter.meterRepairBags_exact literal output equality to repairBagsCached and meterRepairBags_bound explicit polynomial charge bound with N≤6|L| and C≤N. Eager scans upper-bound original; no native VM or bit-time theorem. Broader metric interpretation, named real graph instances and sharper sorting complexity separate written scope; original pinned Mathlib 4.24 full package not freshly replayed.
+- Two final pdflatex passes, no warnings or box errors. All seven final pages rendered and individually inspected; no clipping/overlap. Hashes of sources, PDF, logs and prior reviewed bytes retained.
+- Staged only; no publication or external delivery.

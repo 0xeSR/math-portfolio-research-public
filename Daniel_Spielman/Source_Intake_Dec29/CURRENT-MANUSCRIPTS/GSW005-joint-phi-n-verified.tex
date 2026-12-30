@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=21mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{A non-tight worst-case lower bound for pair assignment probabilities of the Gram--Schmidt Walk}
+\author{Sai Suhas Rangineeni}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Harshaw, S\"avje, Spielman and Zhang conjectured that their worst-case lower bound on second-order assignment probabilities was tight. We prove that the ratio of the actual worst pair probability to the printed bound tends to infinity, uniformly in the design parameter, sample covariates, and signs. The proof uses inverse-Gram locality, a protected finite prefix of the random-priority walk, and a stopped martingale phase estimate. It refutes constant-factor asymptotic tightness, not the valid lower-bound inequality itself.
+\end{abstract}
+\section{Exact source and statement}
+The proof following Lemma 4 in the 2021 working-paper version \cite{source} explicitly conjectures tightness of
+\[
+ L_n(\phi)=\frac{1}{4n}\min\{\phi,\phi^2/(1-\phi)\},\quad 0<\phi<1.
+\]
+The subsequent estimate independent of $n$ covers $\phi$ close to one. The same statement appears in the fifth arXiv version \cite{v5} and in the author's 2021 dissertation \cite{thesis}. We treat the historical uniform-marginal design and the actual randomized pivot law, not fixed-priority or nonuniform initial assignments.
+
+Normalize rows $x_i\in\R^d$ to have $\norm{x_i}\le1$ (the source divides by a positive bound on the row norms). Let $b_i=(\sqrt\phi e_i,\sqrt{1-\phi}x_i)$, $B=[b_1,\dots,b_n]$, and $G=B^\top B$. Thus $G\succeq\phi I$, $G_{ii}\le1$. Start at $z=0$ and draw a uniform random priority permutation. Among alive coordinates $A=\{i:|z_i|<1\}$, retain the last pivot if alive, otherwise choose the highest-priority alive coordinate $p$. Minimize $\norm{Bu}^2$ subject to $u_p=1$ and zero frozen coordinates. Choose a maximal signed step in the cube with conditional mean zero. At least one coordinate freezes per step, and the two possible step magnitudes are at most two. The terminal signs are denoted $Z$. For distinct $i,j$ and signs $a,c\in\{-1,1\}$ set $P=\Pp(Z_i=a,Z_j=c)$.
+\begin{theorem}\label{main}
+For every $C>0$ there exists $N$ such that for every $n\ge N$, every $0<\phi<1$, all normalized covariate matrices in any finite dimension, all distinct pairs and all signs, $P\ge C L_n(\phi)$.
+\end{theorem}
+This resolves the source's conjecture negatively in the uniform constant-factor asymptotic sense, even when $\phi$ varies with $n$; it does not determine the sharp tail order.
+
+\section{One good direction and small robustness}
+For a live set $A$ and pivot $p$, let $u^A_p$ denote the minimizing direction. Comparing with $e_p$ gives $\phi\norm{u_p^A}^2\le\norm{Bu_p^A}^2\le1$. The force $f=Gu_p^A$ vanishes on $A\setminus\{p\}$ and $|f_r|\le1$ by Cauchy--Schwarz. If all coordinates are active, $u_p=K e_p/K_{pp}$ for $K=G^{-1}$.
+
+\begin{lemma}\label{good}
+For two live vertices $p,q$, at least one of $|u^A_p(q)|,|u^A_q(p)|$ is at most $1-\phi$.
+\end{lemma}
+\begin{proof}
+Eliminating the other live variables from the quadratic gives an effective two-variable Gram matrix $H\succeq\phi I$ with diagonal entries at most one. Its off-diagonal satisfies $H_{pq}^2\le(H_{pp}-\phi)(H_{qq}-\phi)$. The product of the two absolute cross-coordinates is $H_{pq}^2/(H_{pp}H_{qq})\le(1-\phi)^2$.
+\end{proof}
+\begin{lemma}\label{small}
+For every $n\ge2$, $P\ge \phi\sqrt\phi/(4n)$.
+\end{lemma}
+\begin{proof}
+Choose the good orientation in Lemma~\ref{good}; its pivot comes first with probability $1/n$. At zero the step magnitudes agree and are at least $\sqrt\phi$ by the direction norm bound. Choose the desired pivot sign with probability $1/2$. For the resulting state $z'$, the sum of the two desired signed coordinates is at least $\phi\sqrt\phi$. The terminal coordinate means conditional on this step equal the current values, by the martingale property and bounded finite termination. The Fr\'echet lower bound on the joint event is therefore at least $\phi\sqrt\phi/2$ conditionally.
+\end{proof}
+The ratio to $L_n(\phi)$ thus grows at least as $(1-\phi)/\sqrt\phi$ for $\phi<1/2$.
+
+\section{Inverse-Gram locality}
+Since $\norm{K}_{\mathrm{op}}\le1/\phi$, each row squared norm is at most $1/\phi^2$. Join distinct coordinates by an edge if $|K_{rs}|\ge\eta$ and adjoin self-neighbors. If $D\phi^2\eta^2\ge1$, the neighbor bound is $D+1$; the ball of radius $M+2$ about $\{p,q\}$ contains at most $Q=2(D+1)^{M+2}$ vertices.
+
+Writing $F$ for the frozen set, the force identity $u^A_p=Kf$ has support of $f$ in $F\cup\{p\}$. Thus $|u_p^A(t)|\le(|F|+1)\eta$ whenever the associated inverse entries into $t$ are below $\eta$. If $p,q$ is a good full-active orientation with $v=u_p(q)$, then $K_{pq}=vK_{pp}$, giving
+\[
+ u_p^A(q)-v=\sum_{r\in F}(K_{rq}-vK_{rp})f_r.
+\]
+If all frozen inverse entries into $p,q$ have magnitude at most $\eta$ and $|F|\le M$, this shows $|u_p^A(q)|\le1-\phi+2M\eta$.
+
+\begin{lemma}[Protected prefix]\label{prefix}
+Suppose before pivot $p$ the fixed priority order selects no member of the radius-$M+2$ ball about $\{p,q\}$. If $2M(M+1)\eta\le\rho<1$, then prior to $p$ or more than $M$ frozen coordinates, the shrinking radius-$M+2-f$ ball (where $f$ is the number frozen) has all magnitudes at most $2f(M+1)\eta$. In particular the radius-one ball remains alive and bounded by $\rho$.
+\end{lemma}
+\begin{proof}
+Initially the bound is zero. At each step the frozen count increases. For vertices in the new smaller ball, every frozen vertex from before the step lies outside its one-step enlargement, since that enlargement was protected and strictly interior. The pivot before $p$ lies outside the original ball by hypothesis. All relevant inverse entries into the smaller ball are below $\eta$, so the direction bound is $(M+1)\eta$. The signed step has magnitude at most two. Induction with the increasing frozen count gives the claimed bound.
+\end{proof}
+
+\section{Stopped phase gain}
+Put $S(z)=az_p+cz_q$. At a terminal sign vector $S^2+2S=8\,1_{\{Z_p=a,Z_q=c\}}$. Since $S$ is a bounded martingale from zero, $\E S(Z)^2=8P$.
+
+Write $N_1$ for the radius-one threshold ball and stop when more than $M$ units freeze or a member of $N_1$ freezes. Fix a priority order in which the earlier priorities through $p$ form a set $T$ of size at most $k$. Before the stop, including the phase of $p$, the pivot lies in $T$. For each subset $U$, the conditional expected increment in squared coordinate energy is $V\sum_{i\in U}u_i^2$ with $V$ the conditional second moment of the step. Consequently $\phi\norm{z}^2-\sum_{i\in T}z_i^2$ is a supermartingale, because $\phi\norm{u}^2\le1$ and the pivot direction is one. Each frozen coordinate contributes one to $\norm{z}^2$, while the energy on $T$ is at most $k$. The probability of a bad stop with more than $M$ frozen is therefore at most $k/(\phi M)$. Choose $k\le\phi M/2$.
+
+By Lemma~\ref{prefix}, at the start of the good pivot's phase the state $w$ has $|w_i|\le\rho$ on $N_1$. Before stopping assume $2M\eta\le\phi/2$; the inverse estimate gives $|u_p^A(q)|\le1-\phi/2$. Therefore
+\[
+ (a+cu_p^A(q))^2\ge \phi^2/4\ge (\phi^3/4)\sum_{i\in N_1}u_i^2.
+\]
+The centered-square increment identity makes
+\[
+ S(z)^2-(\phi^3/4)\sum_{i\in N_1}(z_i-w_i)^2
+\]
+a submartingale during the phase. Unless the bad stop occurs, the phase reaches a step freezing a protected coordinate (the pivot itself must eventually freeze), for which the latter energy is at least $(1-\rho)^2$. The ordinary square of $S$ is a submartingale after stopping. Thus for every such fixed order, setting $G_\phi=\phi^3(1-\rho)^2/4$, the terminal second moment is at least $G_\phi/2$. The pair probability is at least $G_\phi/16$.
+
+\section{Random priorities and the limit}
+The first member of $\{p,q\}$ appears in the first $k$ positions with probability at least $k/n$. Conditional on their positions, the preceding at most $k-1$ vertices are sampled without replacement from the other $n-2$. Their expected number in the original threshold ball is at most $(k-1)Q/(n-2)$. If this is at most $1/8$, Markov's inequality at threshold $1/2$ ensures that at least $3/4$ of early orders contain no such vertex. Swapping the two priorities preserves these events and interchanges their first orientations; at least half are good. Hence
+\[
+ P\ge\frac{3 G_\phi k}{128n}.
+\]
+For any $0<\epsilon<1$ and $D_0>0$, fix $\rho=1/16$, $G_0=\epsilon^3(1-\rho)^2/4$, choose $k\ge1$ with $3G_0 k/128\ge D_0$, then $M\ge1$ with $k\le\epsilon M/2$. Set $\eta=\min\{\rho/[2M(M+1)],\epsilon/(4M)\}$, choose integer $D\ge1/(\epsilon^2\eta^2)$, and define $Q$ as above. For $n\ge\max\{k,3,8(k-1)Q+2\}$ the hypotheses hold uniformly over $\epsilon\le\phi<1$, so $nP\ge D_0$. To prove Theorem~\ref{main}, take $\epsilon=\min\{1/2,1/(4C^2)\}$. When $\phi<\epsilon$, Lemma~\ref{small} yields $P\ge C L_n(\phi)$ since $C\sqrt\phi\le1-\phi$. When $\phi\ge\epsilon$, take $D_0=C/4$ and use $\min(\phi,\phi^2/(1-\phi))\le1$. The dimension and covariates never enter the choice of $N$.
+
+\section{Formal verification and priority}
+The complete 34-module dependency closure uses the actual finite probability tree and random permutation, not a moment surrogate. Key endpoint:
+\begin{quote}\ttfamily\small
+SpielmanGSWLocal.worst\_pair\_joint\_phi\_not\_tight
+\end{quote}
+The proof packet includes exact pinned dependency versions and fresh replay logs. The original paper and the dissertation already prove an $n$-independent bound near robustness one. The uniform all-parameter improvement here is distinct. Targeted source and literature searches did not locate an earlier matching result, but priority remains provisional pending independent scholarly review.
+\paragraph{AI disclosure.}
+AI assistance was used for the proof and its Lean formalization, literature checking and preparation of this manuscript. No external submission or peer review has taken place.
+\begin{thebibliography}{9}
+\bibitem{source} C. Harshaw, F. S\"avje, D. A. Spielman and P. Zhang, Balancing covariates in randomized experiments with the Gram--Schmidt Walk design, working paper, 2021 working-paper version, Lemma 4, \href{https://cowles.yale.edu/sites/default/files/2022-11/balancingcovariates-balancing-covariates-randomized-experiments-gram-schmidt-walk-design.pdf#page=95}{p. 95}; \href{https://arxiv.org/abs/1911.03071}{arXiv:1911.03071}.
+\bibitem{v5} Harshaw, S\"avje, Spielman and Zhang, fifth arXiv version, Lemma A2.3 and \href{https://arxiv.org/pdf/1911.03071v5#page=74}{discussion at pp. 73--74}.
+\bibitem{thesis} C. Harshaw, Algorithmic Advances for the Design and Analysis of Randomized Experiments, Yale dissertation, 2021, Lemma 2.22 and \href{https://www.chrisharshaw.com/wp-content/uploads/2021/09/main.pdf#page=170}{discussion p. 170}.
+\end{thebibliography}
+\end{document}
