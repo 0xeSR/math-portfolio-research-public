@@ -1,10 +1,10 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
+
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=27mm]{geometry}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{array,graphicx}
@@ -53,16 +53,33 @@ For each fixed boundary word, the planar three-web trace matrix is a positive de
 
 Invertibility of the SL$_{3}$ analogue of the meander matrix~\cite{QuestionSource}.
 
-Leading boundary colorings and minimal cuts impose a triangular order on the rows of the unsigned extension matrix. Independence is obtained at the counting specialization itself. The closed planar sign rule then identifies its Gram matrix with the pairing in the question.
+The source itself records linear independence of the signed boundary trace functions, citing Kuperberg's spider theorem. Combining that theorem with reflection gives a short Gram proof of the conjecture in the source. The argument below uses the classical trace specialization directly; it requires no additional leading-cut construction. The integral minor bounds are separate contributions.
 
 \section{The three-web Gram matrix}
 
-For a fixed boundary sign string let $C_{wc}$ count proper edge colorings extending boundary coloring $c$ of reduced web $w$. The planar trace rule and reflection in \href{https://arxiv.org/pdf/2312.14761}{Kenyon and Shi, \S{}\S{}2.5 and 5} give $M=CC^{\mathsf T}$ by cutting through the nodes. Indeed on the glued sphere the sign of each closed planar coloring is positive by the closed-web sign rule used in their Lemma 1. Cutting a coloring at the seam is reversible, and the two restrictions have exactly the same colors there. The resulting sum over seam colorings therefore contains the unsigned counts on both sides. Web131.lean checks this counting identity.
+Fix a boundary word and let $\Lambda$ be the set of its reduced webs in the sense of Kenyon and Shi. Let $C_{\lambda,c}$ be the unsigned number of proper edge colorings of $\lambda$ extending a boundary coloring $c$. Let $W_{\lambda,c}$ be their signed sum using the trace convention in \cite[Section 2.5]{QuestionSource}. The local sign is positive for counterclockwise color order at a black internal vertex and is reversed at a white vertex.
 
-Take the leading state for each web from \href{https://arxiv.org/pdf/q-alg/9712046\#page=11}{Khovanov and Kuperberg, Proposition 1 and the proof of Theorem 2}. Their construction supplies an actual coloring and a sequence of cuts from the initial boundary gap to each later gap, with crossing counts equal to the leading state prefix sums. The labeled webs are distinguished by these sums since differences recover the state string. The three colors carry values $1,0,-1$ with sign reversed at opposite boundary types. Equivalently a flow line follows or opposes the bipartite orientation, or is absent. At every internal vertex the three values sum to zero.
+\begin{theorem}
+The web pairing matrix $M$ of \cite[Section 5]{QuestionSource} equals
+\[
+M=WW^{\mathsf T}=CC^{\mathsf T}
+\]
+and is strictly positive definite whenever its index set is nonempty. In particular, $P=M^{-1}E$ in the notation of that paper.
+\end{theorem}
 
-Any extension of the leading coloring of $j$ on web $i$ forces each prefix sum of $j$ to be at most the cut capacity on $i$. Sum the divergences on one side of that cut. Every crossing contributes at most one and internal edges cancel. Even if a cut crosses an edge several times, the absolute net incidence is bounded by the crossing count. Consequently, unless $i=j$, the sum of all prefix sums strictly increases from $j$ to $i$. In a nonzero row relation choose an index of maximal such sum. Its leading column contains no other contributing row and has a positive diagonal entry, a contradiction. Cut131.lean proves the cut inequality, independence, invertibility and $P=M^{-1}E$ from these data and $MP=E$. The combinatorial growth theorem is an external input. No specialization of independence from a rational function field is needed.
+\begin{proof}
+Reflecting the second web into the exterior reverses cyclic order. To glue across a boundary node, the two incident half edges must join internal vertices of opposite bipartite types; equivalently the exterior web has its black and white types interchanged. These two changes cancel in the local sign rule, so reflection with type exchange preserves the sign of each extension. A closed coloring of the glued web is exactly a pair of extensions with matching boundary colors, including when some components are arcs. Thus its signed sum is the dot product of the two rows of $W$. This proves the first identity without requiring a planar sign rule for nonplanar graphs.
 
+Every coloring of the closed planar web has positive sign by the closed-web trace theorem cited in \cite[Section 2.5, Lemma 1]{QuestionSource}. Hence if two extensions (even from different reduced webs) have the same boundary coloring, their signs must agree: glue one to the reflected, type-exchanged other. Consequently there is a common sign $\epsilon_c\in\{-1,1\}$ for each extendible boundary coloring $c$, with $W_{\lambda,c}=\epsilon_c C_{\lambda,c}$; for a nonextendible coloring choose either sign. This proves the second identity.
+
+By the classical $SL_3$ spider basis theorem of Kuperberg~\cite{Spider}, as stated explicitly for these trace functions in \cite[p.~12, after (5)]{QuestionSource}, the functions $\operatorname{Tr}_\lambda$ are linearly independent. They are multilinear functions on tensor products of the standard representation and its dual. Evaluation on all tensor products of basis vectors and dual basis vectors is injective on multilinear functions. Since these evaluations are the entries of $W$, its rows are linearly independent over $\mathbb R$. For every nonzero row vector $a$,
+\[
+aMa^{\mathsf T}=\sum_c\left(\sum_{\lambda\in\Lambda}a_\lambda W_{\lambda,c}\right)^2>0.
+\]
+This proves strict positivity, and the source's Theorem 5, $MP=E$, then yields the stated inversion.
+\end{proof}
+
+The argument is a literature-based proof of the source conjecture using the classical spider theorem and the source trace convention. The earlier finite leading-cut Lean statements remain valid as implications under their specified cut data, but they are not required by this proof. The source trace independence and the geometric gluing identification are not end-to-end Lean formalized here.
 
 \section{An integral determinant constraint}
 
@@ -74,7 +91,7 @@ If no constant boundary coloring extends, it is divisible by $6^d$.
 
 Indeed global permutation of three colors gives a bijection of extending colorings on every web. Thus columns of the coloring-count matrix are identical within each boundary-color orbit. The three constant strings form one orbit of size three. Every other orbit has size six because a permutation fixing two distinct colors fixes the third. Keep one column per orbit to form $B$ and let $D$ be the diagonal matrix of orbit sizes. The pairing is $BDB^{\mathsf T}$.
 
-Cauchy--Binet expands the determinant as a sum of squares of integral maximal minors of $B$, multiplied by the corresponding products of orbit sizes. Each product uses at most one factor three, with all remaining factors six. If the constant column is zero, every summand using it vanishes. The earlier prefix-cut argument supplies nonsingularity. Lean checks divisibility of every product and the sum of squares. The orbit argument uses the integer extension counts.
+Cauchy--Binet expands the determinant as a sum of squares of integral maximal minors of $B$, multiplied by the corresponding products of orbit sizes. Each product uses at most one factor three, with all remaining factors six. If the constant column is zero, every summand using it vanishes. The preceding Gram proof supplies nonsingularity. Lean checks divisibility of every product and the sum of squares. The orbit argument uses the integer extension counts.
 
 
 \section{Divisibility of all minors}
@@ -111,7 +128,7 @@ minor to be nonsingular.
 
 \subsection*{Reproducible source identification}
 
-{\raggedright \texttt{Web131.crossing} and \texttt{Web131.independent} prove the cut inequality and independence from the specified leading cut data. \texttt{Web131.conjecture} and \texttt{Web131.recover} give invertibility and inversion. \texttt{WebFactors.expansion} checks the divisibility sum. The growth and cut construction is cited from Khovanov and Kuperberg. \texttt{WebIntegral.positive} and \texttt{WebIntegral.determinant} give positive definiteness and determinant positivity. \texttt{WebIntegral.divisor} and \texttt{WebIntegral.orbitMatrix} prove both minor bounds given the integral orbit decomposition.\par}
+{\raggedright \texttt{Web131.crossing} and \texttt{Web131.independent} prove the cut inequality and independence from the specified leading cut data. \texttt{Web131.conjecture} and \texttt{Web131.recover} give invertibility and inversion. \texttt{WebFactors.expansion} checks the divisibility sum. The cut implications assume supplied data; the revised written argument instead uses the classical spider basis and reflection. \texttt{WebIntegral.positive} and \texttt{WebIntegral.determinant} give positive definiteness and determinant positivity. \texttt{WebIntegral.divisor} and \texttt{WebIntegral.orbitMatrix} prove both minor bounds given the integral orbit decomposition.\par}
 
 The accompanying \texttt{Kenyon131.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
 
@@ -121,6 +138,7 @@ The accompanying \texttt{Kenyon131.zip} contains the Lean~4.37.0 project, its de
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{QuestionSource} Richard Kenyon, Haolin Shi, \href{https://arxiv.org/pdf/2312.14761v1\#page=26}{Planar 3-webs and the boundary measurement matrix, Conjecture on invertibility before the comparison with SL$_{2}$}.
+\bibitem{Spider} G. Kuperberg, Spiders for rank 2 Lie algebras, Comm. Math. Phys. 180 (1996), 109--151; arXiv:q-alg/9712003.
 \end{thebibliography}
 
 \normalsize

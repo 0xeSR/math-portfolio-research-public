@@ -261,3 +261,15 @@ Credited annular law and audited finite cofactor, zero-mode, area/modulus and he
 **Entropy and All Maximizing Permutons for Two Increasing Patterns.** [Source](https://arxiv.org/pdf/1506.02340v2#page=32) · [Revised paper](kenyon-110/kenyon-110.pdf) · [Lean](kenyon-110/Kenyon110.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732465).
 
 Global exact nested finite-sum limiting representation and local analytic uniqueness/cubic entropy expansion; no global closed analytic optimizer law or finite-time convergence bound. Finite and local algebraic statements, not explicit global analytical classification.
+
+## K097
+
+**Finite Graphon Types at Quadratic Entropy Contacts.** [Source](https://arxiv.org/pdf/1405.0599v3#page=27) · [Revised paper](kenyon-097/kenyon-097.pdf) · [Lean](kenyon-097/Kenyon097.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732417).
+
+The purported analytic-phase proof addresses the literal source question when an analytic entropy phase supplies quadratic support. Two internal reviews found no concrete gap in the variational and analytic mechanism, but external specialist validation is outstanding. Credit Alvarado–Ramon–Wang (arXiv:2607.22383, July 2026) for almost-everywhere multipodality in a related broader constraint framework; do not claim priority over overlapping results. The Lean results establish auxiliary contradiction/selection implications under rate and differential hypotheses. The written graphon variation, analytic continuation, valuation and compactness arguments are not fully formalized.
+
+## K131
+
+**Positive Definiteness of the Three-Web Meander Matrix.** [Source](https://arxiv.org/pdf/2312.14761v1#page=26) · [Revised paper](kenyon-131/kenyon-131.pdf) · [Lean](kenyon-131/Kenyon131.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732625).
+
+Use Kuperberg's classical signed web-basis independence, as stated in the original Kenyon–Shi paper, and reflection gluing to identify the signed boundary pairing as a positive-definite Gram matrix; this answers the stated invertibility conjecture in writing. Retain the separate integral minor bounds under their orbit hypotheses. Explicitly credit the basis theorem. Web131.gram proves the sign-corrected Gram identity; Web131.invertible_of_web_basis assumes row independence, and the cut-based theorems assume abstract cuts. The external spider-basis theorem and identification with the source pairing are written literature inputs rather than a full Lean derivation.
