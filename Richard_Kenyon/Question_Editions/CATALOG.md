@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **210** | **48** |
+| **258** | **211** | **47** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -62,7 +62,7 @@
 | **K067** | Real invariant three-planes and a Jordan obstruction for tile expansions | Complete resolution | [✅ Yes](kenyon-067/Kenyon067.zip) | [Paper](kenyon-067/kenyon-067.pdf) | [10.5281/zenodo.25732211](https://doi.org/10.5281/zenodo.25732211) |
 | **K068** | Scaling of the square-grid dimer height exponential | Partial resolution (subcritical charge) | [Supporting statements](kenyon-068/Kenyon068.zip) · [Scope correction](Source_Scope_Corrections.md#k068) | [Revised paper](kenyon-068/kenyon-068.pdf) | [10.5281/zenodo.25732238](https://doi.org/10.5281/zenodo.25732238) (prior edition) |
 | **K069** | All-order dimer expansions and a parity gap for polygonal regions | Partial resolution | [Supporting statements](kenyon-069/Kenyon069.zip) · [Fresh supporting Lean](kenyon-069/K069-Rectangle-Parity-Supporting-Lean.zip) · [Scope correction](Source_Scope_Corrections.md#k069) | [Revised paper](kenyon-069/kenyon-069.pdf) | [10.5281/zenodo.25732249](https://doi.org/10.5281/zenodo.25732249) (original v1) |
-| **K072** | Curvature and the probability of a cycle in a surface network | Partial resolution (one-cycle law) | [Supporting statements](kenyon-072/Kenyon072.zip) · [Scope correction](Source_Scope_Corrections.md#k072) | [Revised paper](kenyon-072/kenyon-072.pdf) | [10.5281/zenodo.25732260](https://doi.org/10.5281/zenodo.25732260) (prior edition) |
+| **K072** | Curvature and the probability of a cycle in a surface network | Complete concrete written answer (unconditioned finite law) | [Supporting statements](kenyon-072/Kenyon072.zip) · [Scope correction](Source_Scope_Corrections.md#k072) | [Revised paper](kenyon-072/kenyon-072.pdf) | [10.5281/zenodo.25732260](https://doi.org/10.5281/zenodo.25732260) (prior edition) |
 | **K073** | A signed cycle formula for higher-rank connection Laplacians | Complete resolution | [✅ Yes](kenyon-073/Kenyon073.zip) · [Update](kenyon-073/K073-Intrinsic-Closed-Walk-Laplacian-Exact-Lean.zip) | [Paper](kenyon-073/kenyon-073.pdf) | [10.5281/zenodo.25732268](https://doi.org/10.5281/zenodo.25732268) |
 | **K074** | Cycle laws for three-dimensional monotone arrows | Complete resolution | [✅ Yes](kenyon-074/Kenyon074.zip) | [Paper](kenyon-074/kenyon-074.pdf) | [10.5281/zenodo.25732276](https://doi.org/10.5281/zenodo.25732276) |
 | **K075** | Finite recognition of determinant polynomials on a three-holed sphere | Complete resolution | [✅ Yes](kenyon-075/Kenyon075.zip) | [Paper](kenyon-075/kenyon-075.pdf) | [10.5281/zenodo.25732280](https://doi.org/10.5281/zenodo.25732280) |
