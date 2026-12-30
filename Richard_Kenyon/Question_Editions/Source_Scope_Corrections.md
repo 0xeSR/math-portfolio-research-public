@@ -237,3 +237,27 @@ Upper sharp coefficient in integer-size convention identified; lower constant is
 **A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
 
 Complete unreﬂected geodesic flow has no invariant probability; rooted forward digit decoder samples specified dimer cylinder law at stated information cost. Intrinsic canonical entropy-preserving dynamical geometric identification remains open. Coding/countable-orbit statements, not intrinsic geometric equivalence.
+
+## K024
+
+**A finite column exchange for the 12-6-4 lattice and directed square trees.** [Source](https://arxiv.org/pdf/math/9903025v2#page=28) · [Revised paper](kenyon-024/kenyon-024.pdf) · [Lean](kenyon-024/Kenyon024.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731998).
+
+Finite weighted exchange under explicit annular/wired boundary conventions, stationary line-mark cylinder identity and proposed nonlocal Borel coding preserve a line. Full sitewise geometric correspondence and full exchange/forest assembly remain unreviewed. Finite matching and column-exchange statements, not universal sitewise correspondence.
+
+## K081
+
+**Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
+
+Literal canonical total-space rank obstruction and specified compact three-cycle model obstruction; mirror lattice comparison under stated conventions. Other physical or enriched relative or noncompact period constructions and general IIB/quantum identification are not settled. Finite lattice arguments, not full IIB duality.
+
+## K086
+
+**Surface loop laws from annular explorations and heat traces.** [Source](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised paper](kenyon-086/kenyon-086.pdf) · [Lean](kenyon-086/Kenyon086.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732338).
+
+Credited annular law and audited finite cofactor, zero-mode, area/modulus and heat-trace normalizations. Moving-slit surface convergence, boundary chart and straightening bridges remain unverified; arbitrary general source continuum law not settled. Finite supporting identities, not continuum identification.
+
+## K110
+
+**Entropy and All Maximizing Permutons for Two Increasing Patterns.** [Source](https://arxiv.org/pdf/1506.02340v2#page=32) · [Revised paper](kenyon-110/kenyon-110.pdf) · [Lean](kenyon-110/Kenyon110.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732465).
+
+Global exact nested finite-sum limiting representation and local analytic uniqueness/cubic entropy expansion; no global closed analytic optimizer law or finite-time convergence bound. Finite and local algebraic statements, not explicit global analytical classification.
