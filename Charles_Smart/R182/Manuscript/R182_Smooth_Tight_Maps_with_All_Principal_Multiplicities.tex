@@ -7,13 +7,15 @@
 \hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Smooth tight maps with all principal multiplicities}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\title{Smooth Tight Maps with All Principal Multiplicities}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Smooth Tight Maps with All Principal Multiplicities and Finite Stress Certificates}
 \author{Sai Suhas Rangineeni}
-\date{December 27, 2026}
+\date{December 30, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every dimension \(N\geq2\) we construct a non-affine \(C^\infty\) map of \(\mathbb R^N\) into itself, tight on the open unit cube, such that the set where the largest eigenvalue of \(Du^{\mathsf T}Du\) has multiplicity \(k\) contains an open ball for every \(1\leq k\leq N\). The construction uses a flat exponential perturbation of the identity and an unaltered coordinate direction which certifies tightness against all Lipschitz competitors. This addresses the existence-of-examples part of Sheffield and Smart's Question 5.5. The ordinary real exponential facts and the interpretation in the named Mathlib real analytic structures are separated from the independently checked generic theorem. The earlier principal/conformal examples of Sheffield and Smart are credited; no classification or historical-priority claim is made.
+For every dimension \(N\geq2\) we construct a non-affine \(C^\infty\) map of \(\mathbb R^N\) into itself, tight on the open unit cube, such that the set where the largest eigenvalue of \(Du^{\mathsf T}Du\) has multiplicity \(k\) contains an open ball for every \(1\leq k\leq N\). The construction uses a flat exponential perturbation of the identity and an unaltered coordinate direction which certifies tightness against all Lipschitz competitors. This answers the existence clause of Sheffield and Smart's Question 5.5. For its general-behavior clause we also give an exact finite equilibrated-stress characterization of tightness, quantitative cap-relative principal-direction alignment, and a balanced boundary-ray criterion when local slope is constant on a convex domain. The ordinary real exponential facts and the interpretation in the named Mathlib real analytic structures are separated from the independently checked generic theorem. The earlier principal/conformal examples of Sheffield and Smart are credited; no classification or historical-priority claim is made.
 \end{abstract}
 
 \section{Setting}
@@ -34,7 +36,7 @@ For a differentiable map set
  S_k(u)=\left\{x\in U:
  \dim\ker\!\left(Du(x)^{\mathsf T}Du(x)-\lambda_{\max}(Du(x)^{\mathsf T}Du(x))I\right)=k\right\}.
 \]
-Question 5.5 of \cite{ss} asks both about the general behavior on these strata and the existence of nontrivial tight maps for which all the strata have interior. Section 4 of that paper already constructs planar principal/conformal pieces and interfaces. Its Theorem 1.5 treats smooth maps with a simple largest eigenvalue throughout the domain, a hypothesis not imposed here. This note supplies a particularly simple smooth higher-dimensional example and a formal proof of its properties; the classification problem and any priority claim remain outside scope.
+Question 5.5 of \cite{ss} asks both about the general behavior on these strata and the existence of nontrivial tight maps for which all the strata have interior. Section 4 of that paper already constructs planar principal/conformal pieces and interfaces. Its Theorem 1.5 treats smooth maps with a simple largest eigenvalue throughout the domain, a hypothesis not imposed here. The first part below supplies a particularly simple smooth higher-dimensional example and a generic formal proof of its properties. The second part integrates the subsequent December 29 general-strata stress supplement. Together they give a written response to both literal clauses of Question 5.5; they do not claim a complete intrinsic local PDE classification, a nonzero limiting interior stress, or historical priority.
 
 \begin{theorem}\label{thm:main}
 Let \(N\geq2\) and \(U=(0,1)^N\). Define
@@ -172,6 +174,144 @@ The companion Lean formalization proves the full construction over a generic ord
 
 Historical priority and external mathematical review remain unconfirmed.
 
+\section{General stratum behavior: setting and exact scope}
+For bounded nonempty open $U\subset\R^n$ and Lipschitz $u:\overline U\to\R^m$, define
+\[
+\ell(x)=L_u(x)=\inf_{r>0}\Lip(u;U\cap B_r(x)).
+\]
+Definition 1.4 of Sheffield and Smart \cite{ss} says an alternative Lipschitz map $v$ agreeing on $\partial U$ is tighter if
+\[
+\sup_{L_v<L_u}L_u>\sup_{L_v>L_u}L_v. \tag{S1}
+\]
+Empty nonnegative suprema are zero. Tightness means no such competitor exists.
+For differentiable $u$ let $\lambda=\|Du\|_{\rm op}\leq\ell$, let $E_x$ be the top eigenspace of $Du(x)^TDu(x)$, and set $S_k=\{x:\dim E_x=k\}$. Question 5.5 of \cite{ss}, p.~23, asks: \textquotedblleft What can one say in general about the behavior of $u$ on $S_k$?\textquotedblright\ It also asks for tight maps having interior in every stratum, addressed by the preceding construction. Here we supply general dual and geometric behavior statements.
+
+Local slope is bounded and upper semicontinuous for any Lipschitz map: if its value is below $t$, a neighborhood has Lipschitz norm below $t$, so the same bound applies nearby. For $C^1$ maps $\lambda=\ell$ by integration along straight segments of small balls and directional difference quotients.
+
+\section{Slope probes and localization}
+Fix $x\in U$, $0\leq c\leq a<\ell(x)$ and an open ball $B$ centered at $x$ with $\overline B\subset U$. Define the cap
+\[
+g(y)=
+\begin{cases}\min(\max(\ell(y),c),a), & y\in B,\\
+\max(\ell(y),c), &y\notin B .
+\end{cases} \tag{S2}
+\]
+It is bounded, nonnegative and upper semicontinuous.
+
+\begin{lemma}\label{probe}
+Tightness is equivalent to infeasibility of every probe (S2), i.e. no globally Lipschitz boundary-agreeing $v$ on $\overline U$ satisfies $L_v\leq g$.
+\end{lemma}
+\begin{proof}
+A feasible probe gives a decrease at $x$ with $\ell(x)>c$, whereas all increases have $L_v\leq c$. Conversely for a tighter $v$ choose $c$ strictly between the sides of (S1), and $x$ with $\ell(x)>c$ and $L_v(x)<\ell(x)$. Choose $\max(c,L_v(x))<a<\ell(x)$. Upper semicontinuity gives a sufficiently small ball with $L_v\leq a$, and everywhere $L_v\leq\max(\ell,c)$.
+\end{proof}
+\begin{lemma}\label{local}
+Every restriction of a tight map to the closure of a nonempty open $V\subset U$ is tight on $V$.
+\end{lemma}
+\begin{proof}
+Suppose $w$ is tighter there, and glue $w$ on $V$ to $u$ outside. The glued map $W$ is globally Lipschitz with bound the maximum of the original global bounds: for a cross pair take the first exit of the segment from $V$ and use the two bounds, since the data agree at that exit. Same-piece pairs are immediate.
+
+Choose $c$ between the two suprema on $V$. Then $L_w\leq\max(\ell,c)$ on $V$. At an interface point $y\in\partial V\cap U$, upper semicontinuity of $\ell$ bounds the local slope of both pieces near $y$ by $\max(\ell(y),c)+\varepsilon$. Along any short segment in that neighborhood, $W$ and $u$ are Lipschitz functions of the segment parameter. Their derivatives agree almost everywhere on the closed complement of $V$ along the segment, since their difference vanishes on that set and therefore has derivative zero at every nonisolated differentiability point of the set. Inside $V$ the local slope bound controls the derivative. Integrating and letting $\varepsilon\downarrow0$ gives $L_W(y)\leq\max(\ell(y),c)$. Hence all increases are at most $c$, while the strict decrease at slope $>c$ remains inside $V$, a contradiction.
+\end{proof}
+
+\section{Exact finite equilibrated stress characterization}
+For a probe, fix $M>\Lip(u;\overline U)$ and $h>0$. A finite directed multigraph has vertices in $\overline U$, fixed at boundary vertices and free at interior vertices. Distinct endpoint pairs $s_e,t_e$ have length $d_e=|t_e-s_e|$. Global edges have allowance $w_e=Md_e$; local edges satisfy $[s_e,t_e]\subset U$ and $d_e\leq h$, with allowance $w_e=\int_{[s_e,t_e]}g\,ds$ (Euclidean arclength).
+A stress consists of vectors $p_e\in\R^m$ with equilibrium at each free vertex $z$:
+\[
+\sum_{t_e=z}p_e=\sum_{s_e=z}p_e. \tag{S3}
+\]
+\begin{theorem}\label{dual}
+A Lipschitz map $u$ on $\overline U$ is tight if and only if for every probe, every such $M$ and every $h>0$, there exists a finite graph and equilibrated stress satisfying
+\[
+\sum_e p_e\cdot(u(t_e)-u(s_e))>\sum_e\|p_e\|w_e . \tag{S4}
+\]
+\end{theorem}
+\begin{proof}
+A globally $M$-Lipschitz map $v$ satisfying $L_v\leq g$ obeys every edge inequality. For a local edge the segment restriction is absolutely continuous, with arclength derivative norm at most $g$ almost everywhere; integrate. Conversely all the global inequalities imply the global Lipschitz bound, and all short local-segment inequalities imply $L_v\leq g$ by taking the supremum of $g$ on a shrinking interior ball and using upper semicontinuity.
+
+Consider a countable dense set $D\subset\overline U$ consisting of dense interior and boundary samples, including a boundary anchor $b_0$. It suffices to enforce the edges on $D$. Indeed global bounds extend any assignment uniquely to a continuous $M$-Lipschitz map on $\overline U$. An arbitrary interior segment of length at most $h$ is approximated by interior sample endpoint pairs, all in a compact neighborhood in $U$. For equality at length $h$, first approximate by shorter segments. By upper semicontinuity and reverse Fatou for bounded functions of the segment parameter in $[0,1]$, the limit superior of the approximating line integrals is at most the desired integral. Thus the inequalities persist.
+
+All sample values can be confined to compact balls of radius $M\,\mathrm{diam}(\overline U)$ centered at $u(b_0)$. The product of these balls is compact. Edge inequalities and boundary equalities are closed constraints. If no satisfying assignment exists, the finite intersection property gives a finite infeasible family. Include the anchor and global edges from it to all participating vertices, so the same compact bounds hold for the finite problem without extra constraints.
+
+For this finite graph, the possible edge differences form a nonempty closed affine subspace $A\subset(\R^m)^E$. The admissible set $C=\prod_e\overline B(0,w_e)$ is compact convex. Infeasibility means they are disjoint. Choose a nearest pair $\alpha\in A,\beta\in C$ by minimizing the distance to the closed affine space over compact $C$, with orthogonal projection onto $A$. Let $p=\alpha-\beta\ne0$. Minimizing squared distance along affine lines gives $p\cdot(a'-\alpha)=0$ for every $a'\in A$. The one-sided derivative along a segment in $C$ gives $p\cdot(b'-\beta)\leq0$ for every $b'\in C$. Thus
+\[
+\inf_{a'\in A}p\cdot a'=p\cdot\alpha
+=p\cdot\beta+\|p\|^2>\sup_{b'\in C}p\cdot b'.
+\]
+Constancy on $A$ is precisely equilibrium (S3), by varying each free vertex independently. Its value can be evaluated at the original $u$, and the support function of $C$ is $\sum_e\|p_e\|w_e$. This proves (S4). Conversely (S3)--(S4) exclude every feasible assignment by summing the edge inequalities.
+
+If $u$ is tight, Lemma \ref{probe} gives infeasibility for every probe even without a global bound $M$. Conversely, if not tight, that lemma supplies a probe and a globally Lipschitz feasible $v$. Take $M$ larger than both global constants; all graphs for that probe are feasible, excluding every stress (S4).
+\end{proof}
+
+\section{Quantitative concentration on all principal strata}
+\begin{theorem}\label{conc}
+Suppose $u$ is tight and differentiable throughout $U$. Fix $x$ with $\ell(x)>c\geq0$, $M>\Lip(u;\overline U)$ and $h>0$. For every $0<\delta<\ell(x)-c$, there is a small ball about $x$ and a witness for the cap $a=\ell(x)-\delta$ whose total normalized deficit from uncompressed edge allowances is less than $2\delta W_B$, where
+\[
+ W_B=\sum_{e\;{\rm local}}\|p_e\|\,\mathcal H^1([s_e,t_e]\cap B)>0.
+\]
+The normalization is $\sum_e\|p_e\|d_e=1$, so $W_B\leq1$.
+Write $a_e=(t_e-s_e)/d_e$ and $b_e=p_e/\|p_e\|$ for nonzero forces. On a region $T\subset S_k$, $k<n$, where the spectral gap $G(y)$ to the next Gram eigenvalue is at least $\gamma>0$ and $0<\lambda(y)\leq L$, the witness satisfies
+\[
+\sum_{e\ {\rm local}}\|p_e\|\int_{[s_e,t_e]\cap T}
+ \|P_{E_y^\perp}a_e\|^2 ds<4L\delta W_B/\gamma . \tag{S5}
+\]
+Here $T$ is measurable along the segments. For $k=n$ the angular error is zero. On all positive derivative-slope portions,
+\[
+\sum_{e\ {\rm local}}\|p_e\|\int_{\lambda>0}
+ \frac{\lambda(y)}2\left\|b_e-\frac{Du(y)a_e}{\lambda(y)}\right\|^2 ds<2\delta W_B . \tag{S6}
+\]
+Global edges have normalized mass less than $2\delta W_B/(M-\Lip(u;\overline U))$, local mass on $\{\ell\leq c-\varepsilon\}$ less than $2\delta W_B/\varepsilon$, and weighted local integral of $\ell-\lambda$ less than $2\delta W_B$.
+\end{theorem}
+\begin{proof}
+By upper semicontinuity choose $B$ with $\ell(y)\leq\ell(x)+\delta$ there. Then compression is zero outside $B$ and reduces a local allowance by at most $2\delta\mathcal H^1([s_e,t_e]\cap B)$. Take the witness of Theorem \ref{dual}, discard zero forces and normalize $\sum_e\|p_e\|d_e=1$. Let $w_e^0$ be the uncompressed allowance (local integrand $\max(\ell,c)$). All deficit terms are nonnegative because $u$ meets the uncompressed bounds. Inequality (S4) gives
+\[
+0\leq\sum_e(\|p_e\|w_e^0-p_e\cdot\Delta u_e)
+<\sum_e\|p_e\|(w_e^0-w_e)\leq2\delta W_B . \tag{S7}
+\]
+Because the left side is nonnegative, strict inequality forces $W_B>0$ and, more specifically, some nonzero force on a positively compressed edge. Global loss is at least $(M-\Lip(u;\overline U))\|p_e\|d_e$. Local loss per unit arclength and unit force is $\max(\ell,c)-b_e\cdot Du(y)a_e$, by absolute continuity. It bounds both $\ell-\lambda$ and $c-\ell$.
+For unit vectors $a,b$ and $\lambda>0$, using the spectral decomposition,
+\[
+\max(\ell,c)-b\cdot Du\,a\geq\lambda-\|Du\,a\|
+\geq\frac{\lambda^2-\|Du\,a\|^2}{2\lambda}
+\geq\frac{G}{2\lambda}\|P_{E^\perp}a\|^2 .
+\]
+Also $\|Du\,a/\lambda\|\leq1$, hence
+\[
+\lambda-b\cdot Du\,a\geq\frac\lambda2\|b-Du\,a/\lambda\|^2.
+\]
+Substitution into (S7) proves all the estimates.
+\end{proof}
+For any sequence $\delta_j\downarrow0$ and $h_j\downarrow0$, the exceptional normalized masses and the integrated angular errors on uniformly gapped portions tend to zero. Moreover (S5)--(S7) remain valid after dividing the entire witness by its positive inside-cap mass $W_B$: the new inside-cap mass is one and all the deficit bounds are of order $\delta$, uniformly relative to the cap. In this latter normalization the total stress arclength need not be bounded. In the total-mass normalization, $W_B$ may tend to zero. Consequently neither normalization is asserted to produce a finite limiting stress supported in the interior or assigning positive mass to the probe ball. This is a quantitative concentration assertion for finite witnesses only. Lemma \ref{local} localizes the theorem to any open subdomain, including open sublevel domains of continuous slope.
+
+\section{Constant-slope boundary geometry}
+\begin{theorem}\label{ray}
+Let $V$ be bounded convex open and $u$ Lipschitz on $\overline V$, differentiable on $V$, with constant local slope $L_u=L>0$ on $V$. Tightness is equivalent to
+\[
+\bigcap_{b\in\partial V}\overline B(u(b),L|b-x|)=\{u(x)\}
+\quad (x\in V). \tag{S8}
+\]
+Equivalently, for every interior $x$, zero belongs to the convex hull of the active displacements $u(x)-u(b)$ with $|u(x)-u(b)|=L|x-b|$. Each $x\in S_k$ has a balanced combination of at most $k+1$ active boundary rays in $E_x$. On every such ray $u$ is affine at speed $L$.
+\end{theorem}
+\begin{proof}
+Convexity and straight-segment integration of the local slope bound give global $L$-Lipschitzness. A tighter competitor must likewise have all local slopes at most $L$, hence be globally $L$-Lipschitz, and decrease strictly somewhere. Thus (S8) excludes it.
+
+If (S8) fails at $x$, take a second feasible value $y$ and midpoint $z=(u(x)+y)/2$. The exact squared identity gives
+\[
+|z-u(b)|^2\leq L^2|x-b|^2-\tfrac14|u(x)-y|^2 .
+\]
+Boundary compactness gives uniform positive distance slack. The partial map equal to $z$ on a sufficiently small closed ball about $x$, and $u$ on the boundary, is therefore $L$-Lipschitz. By Kirszbraun's theorem \cite{kir} it extends to an $L$-Lipschitz map on Euclidean space. Its local slope is zero on the open ball, and at most $L$ elsewhere; so its restriction is strictly tighter.
+
+Write $d_b=u(x)-u(b)$ for active endpoints. If a convex combination $\sum_b\omega_bd_b=0$ exists, summing the squared active ball inequalities for any feasible $y$ gives $|y-u(x)|^2\leq0$. Conversely, no active endpoints implies uniform slack. If the compact active convex hull omits zero, strict separation gives $w$ with $w\cdot d_b>0$ uniformly on active endpoints. Extend positivity to a neighborhood of them; the complementary compact boundary portion has uniform slack. Expanding squares shows $u(x)-\varepsilon w$ is feasible for small $\varepsilon>0$.
+
+Along any active ray equality holds in the triangle and Lipschitz inequalities, forcing the map to be affine at speed $L$. Differentiating at $x$ gives $Du(x)(x-b)=d_b$, hence $\lambda(x)=L$ and $x-b\in E_x$. As $Du(x)$ is injective on $E_x$, a balanced image combination gives a balanced domain combination. Carath\'eodory in dimension $k$ reduces it to at most $k+1$ rays.
+\end{proof}
+
+\section{Prior work and verification boundary}
+The source's Theorems 1.5 and 1.6 address the smooth simple-principal and analytic planar conformal cases, respectively; Proposition 2.3 compares finite-graph tightness notions. The earlier R180 and R181 companion notes \cite{r180,r181} already establish finite-network slope-budget feasibility and rigidity criteria, including a global interface gluing application and effective-resistance reconstruction of tight-map values. Thus finite networks, threshold budgets and compact feasibility are not claimed here as new. Theorem \ref{dual} reformulates feasibility using localized strict slope probes and the linear equilibrium of vector forces, rather than scalar weighted Dirichlet energies. The additional general behavior statement is the relative deficit bound (S7) and its spectral consequences (S5)--(S6), applying at every multiplicity level, without the continuous profile or interface hypotheses of the R180 gluing theorem. Finite separation and compactness are classical, and vector-measure transport duality is developed by Ciosmak \cite{transport}. Katzourakis \cite{katz} develops vectorial supremal variational PDEs and discusses differences between operator-norm systems and tightness.
+
+For Theorem \ref{ray}, the midpoint and constant-ball extension method already appears in Kirchheim, Spadaro and Sz\'ekelyhidi \cite{kss}, Proposition 4.4 and surrounding lemmas, for equidimensional short maps. Ciosmak \cite{amle}, Sections 3--5, studies the corresponding Hilbert-space degeneracy set and its AMLE role. Thus we explicitly credit the extension geometry underlying (S8); the application to the source's tight comparison identifies balanced active rays within the principal stratum. A targeted primary-source screen and searches for vector-valued tight extensions, equilibrated dual stresses and principal directions did not identify the exact probe-dependent concentration theorem. This is not an exhaustive priority search. Question 5.5 is phrased as an open-ended request for general behavior rather than a fixed classification conjecture. The present theorem gives an exact global criterion together with quantitative principal-direction behavior for all dimensions, and the preceding examples address the existence question. It does not imply an intrinsic local PDE classification.
+
+The accompanying Dec29 module R182StressCore.lean checks supporting finite-dimensional algebra, including equilibrium, midpoint, spectral and target angular bounds, cap-normalization and weighted compression; its original Lean 4.29.0-rc4 strict receipt reports only standard axioms. This module does not formalize the full continuum stress proof. No local PDE classification, nonzero limiting interior-stress theorem, historical novelty guarantee, or end-to-end Lean verification is asserted.
+
 \paragraph{AI assistance.} I relied heavily on AI tools to write and revise this manuscript, explore proof strategies, check arguments, and prepare verification materials. I directed the research and take responsibility for the claims in this manuscript.
 
 \begin{thebibliography}{9}
@@ -180,6 +320,13 @@ S.~Sheffield and C.~K. Smart,
 \emph{Vector-valued optimal Lipschitz extensions},
 Communications on Pure and Applied Mathematics \textbf{65} (2012), 128--154,
 \href{https://arxiv.org/abs/1006.1741}{arXiv:1006.1741}, especially Definition 1.4, Theorem 1.5, Section 4 and Question 5.5.
+\bibitem{kir} M. D. Kirszbraun, \"Uber die zusammenziehende und Lipschitzsche Transformationen, Fundamenta Mathematicae 22 (1934), 77--108.
+\bibitem{kss} B. Kirchheim, E. Spadaro and L. Sz\'ekelyhidi Jr., Equidimensional isometric maps, Comment. Math. Helv. 90 (2015), 761--798. \href{https://arxiv.org/abs/1408.6737}{arXiv:1408.6737}.
+\bibitem{amle} K. J. Ciosmak, Absolutely minimising Lipschitz extensions between Hilbert spaces (2026), \href{https://arxiv.org/abs/2610.17194}{arXiv:2610.17194}.
+\bibitem{transport} K. J. Ciosmak, Optimal transport of vector measures, Calc. Var. (2021), \href{https://doi.org/10.1007/s00526-021-02095-2}{doi:10.1007/s00526-021-02095-2}.
+\bibitem{r180} S. S. Rangineeni, A finite-network criterion for gluing tight Lipschitz maps across an interface (R180, companion research note, December 2026).
+\bibitem{r181} S. S. Rangineeni, A finite-network criterion for tight Lipschitz maps (R181, companion research note, December 27, 2026).
+\bibitem{katz} N. Katzourakis, $L^\infty$ variational problems for maps and the Aronsson PDE system, J. Differential Equations (2012), \href{https://www.sciencedirect.com/science/article/pii/S0022039612002239}{article}.
 \end{thebibliography}
 \end{document}
 

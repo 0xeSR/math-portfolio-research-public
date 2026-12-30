@@ -7,6 +7,7 @@
 
 | Entry | Correction | GitHub revision | Zenodo |
 |---|---|---|---|
+| R182 | Consolidated smooth existence example and previous finite stress and alignment theorem into both-clause written answer; full named real/PDE formalization not freshly replayed. | [Consolidated manuscript](Charles_Smart/R182/README.md) | Held; no DOI |
 | R202 | Complete affirmative smaller-than-cubic bound via Yim (2026), fresh supporting Lean and stronger weighted example, optimal exponent open. | [Revised manuscript and verification](Anna_Gilbert/R202/README.md) | Pending version |
 | PR-SEY-01 | Corrected earlier Davis/Hossain attribution; seven fresh finite Lean checks, not original discovery. | [Revised literature note](Princeton/Paul_Seymour/Tournament_Triangles/README.md) | Pending version |
 | GE-SYMMETRIC-MASKED-56 | Earlier standalone partial-pivot question answered; later complete-pivot clause remains open. Original proofs preserved. | [Revised manuscript and package](Daniel_Spielman/GE-SYMMETRIC-MASKED-56/README.md) | Pending version |

@@ -177,3 +177,9 @@ Homogeneous-box five-vertex path ensemble with specified free/fixed endpoint pre
 **Scaling Limits of Gaussian Multinomial Edge Fields.** [Source](https://arxiv.org/pdf/2506.12171v3#page=66) · [Revised paper](kenyon-137/kenyon-137.pdf) · [Lean](kenyon-137/Kenyon137.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732669).
 
 Gaussian critical-edge scaling under one-white/one-black per cell with positive or convergent weighted regular domain and gradient-density hypotheses; arbitrary periodic cells, uncontrolled cracks and irregular sequences remain open. Scale137 supporting local elimination, Fourier covariance and example tensor; discrete Gaussian inputs, compactness, homogenization and Sobolev convergence written.
+
+## K111
+
+**Analytic Phases for Two Graph Densities: Above-Curve Result and General Candidate.** [Source](https://arxiv.org/pdf/1509.05370v1#page=2) · [Revised paper](kenyon-111/kenyon-111.pdf) · [Lean](kenyon-111/Kenyon111.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732474).
+
+Independent shorter written proof for open dense maximal-entropy analytic locus above independent-edge curve, including forest feasible interiors; all-regime global complex-analytic finite-row argument retained as candidate pending specialist proof audit. Exact original entropy-only phase definition. Credits Alvarado–Ramon–Wang July 2026 finite-step optimization preprint Thm5.25, distinct from analyticity theorem. Original checked conditional finite-row/local analytic density statements (13 modules, 54 historical declarations), not complete graphon theorem; no fresh full replay.
