@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **213** | **45** |
+| **258** | **214** | **44** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -93,7 +93,7 @@
 | **K107** | Recognizing the Unmarked Hyperbolic Hexagon Tiling Law | Complete resolution | [✅ Yes](kenyon-107/Kenyon107.zip) | [Paper](kenyon-107/kenyon-107.pdf) | [10.5281/zenodo.25732453](https://doi.org/10.5281/zenodo.25732453) |
 | **K108** | Invariant Random Tilings by a Nonregular Trigonometric Hexagon | Complete resolution | [✅ Yes](kenyon-108/Kenyon108.zip) | [Paper](kenyon-108/kenyon-108.pdf) | [10.5281/zenodo.25732461](https://doi.org/10.5281/zenodo.25732461) |
 | **K110** | Entropy and All Maximizing Permutons for Two Increasing Patterns | Partial resolution (exact nested representation and local analytic solution) | [Supporting statements](kenyon-110/Kenyon110.zip) · [Scope correction](Source_Scope_Corrections.md#k110) | [Revised paper](kenyon-110/kenyon-110.pdf) | [10.5281/zenodo.25732465](https://doi.org/10.5281/zenodo.25732465) (prior edition) |
-| **K111** | Analytic Phases for Two Graph Densities: Above-Curve Result and General Candidate | Partial resolution (above-curve theorem; all-regime candidate) | [Supporting statements](kenyon-111/Kenyon111.zip) · [Scope correction](Source_Scope_Corrections.md#k111) | [Revised paper](kenyon-111/kenyon-111.pdf) | [10.5281/zenodo.25732474](https://doi.org/10.5281/zenodo.25732474) (prior edition) |
+| **K111** | Analytic Phases for Two Graph Densities: Complete Written Proof Candidate | Complete written proof candidate (all regimes; specialist review pending) | [Supporting statements](kenyon-111/Kenyon111.zip) · [Scope correction](Source_Scope_Corrections.md#k111) | [Revised paper](kenyon-111/kenyon-111.pdf) | [10.5281/zenodo.25732474](https://doi.org/10.5281/zenodo.25732474) (prior edition) |
 | **K112** | Coupling the Two Interface Walks of Weighted Bipolar Maps | Complete resolution | [✅ Yes](kenyon-112/Kenyon112.zip) | [Paper](kenyon-112/kenyon-112.pdf) | [10.5281/zenodo.25732481](https://doi.org/10.5281/zenodo.25732481) |
 | **K113** | Four Alternating Poles and Marked Toroidal Bipolar Maps | Partial resolution | [Supporting statements](kenyon-113/Kenyon113.zip) · [Scope correction](Source_Scope_Corrections.md#k113) | [Revised paper](kenyon-113/kenyon-113.pdf) | [10.5281/zenodo.25732492](https://doi.org/10.5281/zenodo.25732492) (original v1) |
 | **K114** | Path and graph metric limits of uniform bipolar maps | Partial resolution | [Supporting statements](kenyon-114/Kenyon114.zip) · [Scope correction](Source_Scope_Corrections.md#k114) | [Revised paper](kenyon-114/kenyon-114.pdf) | [10.5281/zenodo.25732499](https://doi.org/10.5281/zenodo.25732499) (prior edition) |
