@@ -183,3 +183,15 @@ Gaussian critical-edge scaling under one-white/one-black per cell with positive 
 **Analytic Phases for Two Graph Densities: Above-Curve Result and General Candidate.** [Source](https://arxiv.org/pdf/1509.05370v1#page=2) · [Revised paper](kenyon-111/kenyon-111.pdf) · [Lean](kenyon-111/Kenyon111.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732474).
 
 Independent shorter written proof for open dense maximal-entropy analytic locus above independent-edge curve, including forest feasible interiors; all-regime global complex-analytic finite-row argument retained as candidate pending specialist proof audit. Exact original entropy-only phase definition. Credits Alvarado–Ramon–Wang July 2026 finite-step optimization preprint Thm5.25, distinct from analyticity theorem. Original checked conditional finite-row/local analytic density statements (13 modules, 54 historical declarations), not complete graphon theorem; no fresh full replay.
+
+## K023
+
+**Optimal rates for successive rectangle cuts.** [Source](https://arxiv.org/pdf/math/9411215v1#page=6) · [Revised paper](kenyon-023/kenyon-023.pdf) · [Lean](kenyon-023/Kenyon023.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731996).
+
+Sharp optima for stated two-move menu and prefactor conventions; wider transverse-strip limiting envelope and strict lower-bound result. Does not optimize arbitrary multiactive rectangles or non-strip square placement; exact broader strip numerical optimum remains unresolved. Checked finite algebra and supporting inequalities for stated moves and strips; no universal optimization theorem.
+
+## K203
+
+**Extremal blue facets in a quadratic five-vertex example.** [Source](https://arxiv.org/pdf/1812.11934v3#page=29) · [Revised paper](kenyon-203/kenyon-203.pdf) · [Lean](kenyon-203/Kenyon203.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733002).
+
+Exact linear forced blue facet and parabolic largest possible blue facet for neutral variational continuations of same outer trace; actual microscopic probabilistic selected blue-white boundary remains unresolved. Supporting red characteristic and gap estimates; microscopic selection is not formalized.

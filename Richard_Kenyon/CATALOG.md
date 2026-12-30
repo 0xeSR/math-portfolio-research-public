@@ -6,9 +6,9 @@
 
 | Manuscripts | Complete catalog answers | Partial manuscript | Public DOIs |
 | ---: | ---: | ---: | ---: |
-| **319** | **292** | **27** | **319** |
+| **319** | **290** | **29** | **319** |
 
-292 provisional complete catalog-classified answers, including 66 credited literature notes; 27 partial manuscripts. [Correction: K063/K064](Question_Editions/Polymer_Questions_Correction.md). The 61 new supplement answers are included in their stated scopes. The Lean links identify exact checked statements, not necessarily end-to-end proofs.
+290 provisional complete catalog-classified answers, including 66 credited literature notes; 29 partial manuscripts. [Correction: K063/K064](Question_Editions/Polymer_Questions_Correction.md). The 61 new supplement answers are included in their stated scopes. The Lean links identify exact checked statements, not necessarily end-to-end proofs.
 
 [Additional scope corrections](Question_Editions/Source_Scope_Corrections.md).
 
@@ -34,7 +34,7 @@
 | **K020** | Optimal constants for square tilings of rectangles | Complete resolution | [✅ Yes](Question_Editions/kenyon-020/Kenyon020.zip) | [Paper](Question_Editions/kenyon-020/kenyon-020.pdf) | [10.5281/zenodo.25731979](https://doi.org/10.5281/zenodo.25731979) |
 | **K021** | Spanning-tree maxima at fixed size and an effective planar growth bound | Partial resolution | [Supporting statements](Question_Editions/kenyon-021/Kenyon021.zip) · [Scope correction](Question_Editions/Source_Scope_Corrections.md#k021) | [Revised paper](Question_Editions/kenyon-021/kenyon-021.pdf) | [10.5281/zenodo.25811060](https://doi.org/10.5281/zenodo.25811060) (v2) |
 | **K022** | Computing minimum cube tilings and the eventual law for long boxes | Complete resolution | [✅ Yes](Question_Editions/kenyon-022/Kenyon022.zip) | [Paper](Question_Editions/kenyon-022/kenyon-022.pdf) | [10.5281/zenodo.25731994](https://doi.org/10.5281/zenodo.25731994) |
-| **K023** | Optimal rates for successive rectangle cuts | Complete resolution | [✅ Yes](Question_Editions/kenyon-023/Kenyon023.zip) | [Paper](Question_Editions/kenyon-023/kenyon-023.pdf) | [10.5281/zenodo.25731996](https://doi.org/10.5281/zenodo.25731996) |
+| **K023** | Optimal rates for successive rectangle cuts | Partial resolution (specified cuts/strips) | [Supporting statements](Question_Editions/kenyon-023/Kenyon023.zip) · [Scope correction](Question_Editions/Source_Scope_Corrections.md#k023) | [Revised paper](Question_Editions/kenyon-023/kenyon-023.pdf) | [10.5281/zenodo.25731996](https://doi.org/10.5281/zenodo.25731996) (prior edition) |
 | **K024** | A finite column exchange for the 12-6-4 lattice and directed square trees | Complete resolution | [✅ Yes](Question_Editions/kenyon-024/Kenyon024.zip) | [Paper](Question_Editions/kenyon-024/kenyon-024.pdf) | [10.5281/zenodo.25731998](https://doi.org/10.5281/zenodo.25731998) |
 | **K027** | Perfect matchings for two special Tutte evaluations | Complete resolution | [✅ Yes](Question_Editions/kenyon-027/Kenyon027.zip) | [Paper](Question_Editions/kenyon-027/kenyon-027.pdf) | [10.5281/zenodo.25732004](https://doi.org/10.5281/zenodo.25732004) |
 | **K030** | Mesoscopic domino densities in a forced boundary wedge | Complete resolution | [✅ Yes](Question_Editions/kenyon-030/Kenyon030.zip) | [Paper](Question_Editions/kenyon-030/kenyon-030.pdf) | [10.5281/zenodo.25732006](https://doi.org/10.5281/zenodo.25732006) |
@@ -176,7 +176,7 @@
 | **K200** | Degenerating the Chromatic Integral to Two-Terminal Factors | Complete resolution | [✅ Yes](Question_Editions/kenyon-200/Kenyon200.zip) | [Paper](Question_Editions/kenyon-200/kenyon-200.pdf) | [10.5281/zenodo.25732985](https://doi.org/10.5281/zenodo.25732985) |
 | **K201** | A Four-Wire Interval Outside Type A Bruhat Order | Complete resolution | [✅ Yes](Question_Editions/kenyon-201/Kenyon201.zip) | [Paper](Question_Editions/kenyon-201/kenyon-201.pdf) | [10.5281/zenodo.25732989](https://doi.org/10.5281/zenodo.25732989) |
 | **K202** | Zero Entropy for Return Exchanges with Null Boundary | Complete resolution | [✅ Yes](Question_Editions/kenyon-202/Kenyon202.zip) | [Paper](Question_Editions/kenyon-202/kenyon-202.pdf) | [10.5281/zenodo.25732994](https://doi.org/10.5281/zenodo.25732994) |
-| **K203** | Extremal blue facets in a quadratic five-vertex example | Complete resolution | [✅ Yes](Question_Editions/kenyon-203/Kenyon203.zip) | [Paper](Question_Editions/kenyon-203/kenyon-203.pdf) | [10.5281/zenodo.25733002](https://doi.org/10.5281/zenodo.25733002) |
+| **K203** | Extremal blue facets in a quadratic five-vertex example | Partial resolution (extremal variational continuations) | [Supporting statements](Question_Editions/kenyon-203/Kenyon203.zip) · [Scope correction](Question_Editions/Source_Scope_Corrections.md#k203) | [Revised paper](Question_Editions/kenyon-203/kenyon-203.pdf) | [10.5281/zenodo.25733002](https://doi.org/10.5281/zenodo.25733002) (prior edition) |
 | **K204** | Boundary Tangents of a Harmonic Plane Envelope | Complete resolution | [✅ Yes](Question_Editions/kenyon-204/Kenyon204.zip) | [Paper](Question_Editions/kenyon-204/kenyon-204.pdf) | [10.5281/zenodo.25733006](https://doi.org/10.5281/zenodo.25733006) |
 | **K205** | Nonuniqueness of the Infinite Honeycomb Critical Gauge | Complete resolution | [✅ Yes](Question_Editions/kenyon-205/Kenyon205.zip) | [Paper](Question_Editions/kenyon-205/kenyon-205.pdf) | [10.5281/zenodo.25733012](https://doi.org/10.5281/zenodo.25733012) |
 | **K206** | A non-Gaussian harmonic mode in Aztec fortress fluctuations | Complete resolution | [✅ Yes](Question_Editions/kenyon-206/Kenyon206.zip) | [Paper](Question_Editions/kenyon-206/kenyon-206.pdf) | [10.5281/zenodo.25733016](https://doi.org/10.5281/zenodo.25733016) |
