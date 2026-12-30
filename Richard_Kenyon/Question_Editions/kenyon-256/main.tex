@@ -38,9 +38,12 @@ pdfsubject={Kenyon research questions, no. 256}}
 
 \begin{abstract}
 
-We prove convergence to chordal $\mathrm{SLE}_4$ of the path between the two lower corner defects of an even square, in the uniform curve topology modulo increasing reparametrizations. The proof uses ordinary half-plane loops, an interior Gaussian identity and a comparison by height translation. A mixed-boundary spectral formula gives the first two terms of the corner-deletion partition ratio. A signed current formula holds also with common positive edge weights.
+We propose a convergence argument to chordal $\mathrm{SLE}_4$ of the path between the two lower corner defects of an even square, in the uniform curve topology modulo increasing reparametrizations. The proof uses ordinary half-plane loops, an interior Gaussian identity and a comparison by height translation. A mixed-boundary spectral formula gives the first two terms of the corner-deletion partition ratio. A signed current formula holds also with common positive edge weights.
 
 \end{abstract}
+
+\paragraph{Independent-audit scope update (30 December 2026).} Rohde--Schramm Problem 9.8 asks for the full curve scaling limit with exactly the two lower corner squares deleted. The finite signed-current identity below is independent of the asymptotic argument. The proposed curve scaling proof relies on the ordinary half-plane double-dimer loop convergence preprint and a separate, same-author companion manuscript for a Gaussian identity uniform over exterior observables. These inputs and the subsequent comparison, height translation and local-set identification require independent specialist validation. The accompanying Lean checks establish finite identities and inequalities; they do not prove conformal convergence or the complete SLE identification. The original conjecture is therefore not claimed to be independently established here.
+
 
 \section*{Question and result}
 
@@ -64,7 +67,7 @@ The first matching occupies the full board. In the second, precisely the two bot
 \section{The model}
 We consider the question attributed to Richard Kenyon in \cite[Problem 9.8 and Figure 9.4]{RS}. Divide the unit square $\Q=(0,1)^2$ into $2m$ by $2m$ small squares and write $\delta=1/(2m)$. Take independent uniform domino tilings, the first of the full board and the second of the board with only the two lower corner squares removed. Draw edges between centers of squares covered by a domino. The superposition has doubled edges, cycles, and a single path joining the two removed sites. Denote this path, oriented from left to right, by $\eta_\delta$. One may add stubs to the bottom boundary or the actual corners.
 
-\begin{theorem}\label{main}
+\begin{theorem}[Candidate curve limit, conditional on stated inputs]\label{main}
 Using the two half-plane inputs below, $\eta_\delta$ converges in law as an unparametrized curve to chordal $\SLE$ in the square from $(0,0)$ to $(1,0)$. The topology is uniform distance in the closed square up to increasing reparametrization.
 \end{theorem}
 
@@ -448,7 +451,7 @@ Indeed the displayed extension vanishes on the deleted row and column. Multiplyi
 \section{A side probability}
 Close the open path by an exterior arc from $w$ to $b$ passing just below the bottom row, without touching the graph elsewhere. For any point $z$ in a face, take a polygonal test arc from the unbounded component to $z$ transverse to the edges and avoiding vertices. The closed simple curve has clockwise orientation by its exterior part. Count crossings into its right side positively and out negatively. The signed count is exactly the indicator of $z$ lying inside, by telescoping changes of that indicator. Thus its probability is the sum of the deterministic contribution of the closing arc and the corresponding signed linear combination in the theorem.
 
-If rescaled paths converge in the uniform curve topology modulo reparametrization to a simple chord avoiding $z$ almost surely, the winding test converges in probability under a coupling with almost sure curve convergence. Indeed the limiting compact closed curve has positive distance from $z$, and two sufficiently close parametrizations are homotopic by linear interpolation in its complement. Consequently these bounded finite side probabilities must converge to the limiting side probabilities. For the uniform square the convergence proved above thus gives a continuum value for these finite sums. In the normalization used above the probability tends to $(u(z)+\lambda)/(2\lambda)$, by taking the expectation of the conditional label.
+If rescaled paths converge in the uniform curve topology modulo reparametrization to a simple chord avoiding $z$ almost surely, the winding test converges in probability under a coupling with almost sure curve convergence. Indeed the limiting compact closed curve has positive distance from $z$, and two sufficiently close parametrizations are homotopic by linear interpolation in its complement. Consequently these bounded finite side probabilities must converge to the limiting side probabilities. If the proposed uniform-square convergence argument above holds, it gives a continuum value for these finite sums. In the normalization used above the probability tends to $(u(z)+\lambda)/(2\lambda)$, by taking the expectation of the conditional label.
 
 \paragraph{Checks for the current.}
 The script \texttt{corner\_current.py} enumerates both matchings in each pair, follows the unique path and compares every expected signed edge current with an exact rational inverse calculation. On the $2$ by $2$, $4$ by $2$, $4$ by $4$, $6$ by $4$ and $4$ by $6$ boxes, this covers 44,837 pairs and 114 edges. The file \texttt{CornerCurrent.lean} checks the row equation for the correction, the vanishing entry and marginal algebra, the implication of a weight-preserving exchange for a finite uniform sum, and the telescoping identity. The dimer interpretation and winding argument use the written proof.

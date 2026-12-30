@@ -10,9 +10,9 @@ Fixed-edge-count exact enumeration and an effective planar growth enclosure. Unr
 
 ## K062
 
-**Normal motion at a polymer contact and recovery from two measurements.** [Original question](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised PDF](kenyon-062/kenyon-062.pdf) · [Lean package](kenyon-062/Kenyon062.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732178).
+**Normal motion at a polymer contact and recovery from two measurements.** [Original question](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised PDF](kenyon-062/kenyon-062.pdf) · [Lean package](kenyon-062/Kenyon062.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732178). · [Fresh verified supporting Lean](kenyon-062/K062-Global-Contact-Metric-Supporting-Lean.zip).
 
-Local regular single-cycle geometric change formula for the 2007 preprint question; no general geometric structure on polymer space for the broader 2009 published question. Supporting regular-contact derivative and projection identities; no formal global geometry of polymer space.
+Affirmative answer to the broader published 2009 Q1: global contact-based metric-measure geometry for anchored polymer configurations, compatible with ambient topology and exact angular Hausdorff measure, including singular strata and a regular-wall coarea flux identity. Extends to centers in any dimension ≥2; independent written proof review. No novelty or full end-to-end Lean claim. Fresh official Lean 4.37 proof of rational pairwise variance identity, Cauchy path bound and squared displacement bound; checked supporting finite analogue. Real semialgebraic topology, Hausdorff geometry and wall calculus are written proofs.
 
 ## K113
 
@@ -60,9 +60,9 @@ Expectation-centered height fluctuations in stated regular interlacing/polygonal
 
 ## K069
 
-**All-order dimer expansions and a parity gap for polygonal regions.** [Original question](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised PDF](kenyon-069/kenyon-069.pdf) · [Lean package](kenyon-069/Kenyon069.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732249).
+**All-order dimer expansions and a parity gap for polygonal regions.** [Original question](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised PDF](kenyon-069/kenyon-069.pdf) · [Lean package](kenyon-069/Kenyon069.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732249). · [Fresh verified supporting Lean](kenyon-069/K069-Rectangle-Parity-Supporting-Lean.zip).
 
-All-order partition expansions for Figure 16 polygon and cut hexagons, parity obstruction for regions with a hole; no arbitrary-polygon asymptotic expansion. Supporting algebraic and asymptotic ingredients; no universal polygon theorem.
+Additional exact simple-polygon obstruction: tiled 2n×n square-grid domino rectangles have parity-dependent constant terms in the expansion. Figure 16 and cut-hexagon expansions remain; arbitrary polygon asymptotics unresolved. Fresh official Lean 4.37 core verifies rectangle recurrence closed form and negative-power parity; full asymptotic analysis written, not end-to-end Lean.
 
 ## K089
 
@@ -141,3 +141,16 @@ A specified disk deformation addressing a collective workshop research direction
 **The Size and Perimeter Law of a Typical Spanning-Tree Bush.** [Original question](https://arxiv.org/pdf/1001.4028v3#page=4) · [Revised PDF](kenyon-268/kenyon-268.pdf) · [Lean package](kenyon-268/Kenyon268.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733353).
 
 Exact finite determinant size/perimeter law answers the finite-law question; stronger mass and tail asymptotics depend on K239 candidate, not an independently proved asymptotic theorem. Direct theorem for stated finite determinant expression and conditional limits; stronger tail development uses K239 candidate.
+
+## K256
+
+**Double-dimer paths between corners of the even square.** [Original question](https://arxiv.org/pdf/math/0106036#page=46) · [Revised PDF](kenyon-256/kenyon-256.pdf) · [Lean package](kenyon-256/Kenyon256.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733313).
+
+Exact finite signed-current identity; proposed continuum square-corner SLE4 theorem depends on companion half-plane/exterior-observable identity (K187) and additional written scaling comparison. Continuum conclusion remains a candidate pending source-to-proof verification. Finite current and arithmetic statements checked; new continuum comparison and K187 bridge not formalized end to end.
+
+
+## K264
+
+**Exponent Growth in Cyclically Colored Plane Partitions.** [Original question](https://arxiv.org/pdf/0802.3948v2#page=27) · [Revised PDF](kenyon-264/kenyon-264.pdf) · [Lean package](kenyon-264/Kenyon264.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733331).
+
+Restricted monomial MacMahon/Euler product classes excluded. The open-ended phrase nice product formula in the source does not fix a class, so other product forms are not excluded. Supporting finite exponent identities; no formal unrestricted product nonexistence claim.

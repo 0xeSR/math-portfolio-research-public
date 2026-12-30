@@ -42,12 +42,14 @@ pdfsubject={Kenyon research questions, no. 69}}
 
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
 \renewcommand{\labelitemii}{\ensuremath{\circ}}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\labelitemii}{\ensuremath{\circ}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 
-We derive an even inverse-power expansion of the log partition function for the exact polygon in Kenyon's Figure~16 and a family of cut hexagons. We also give a family of exactly dilated honeycomb regions with a rhombic hole for which a single series fails. Both parity classes admit all-order expansions, and the difference of their constant terms is an explicit, strictly negative logarithm.
+We derive an even inverse-power expansion of the log partition function for the exact polygon in Kenyon's Figure~16 and a family of cut hexagons. We also give a family of exactly dilated honeycomb regions with a rhombic hole for which a single series fails. Both parity classes admit all-order expansions, and the difference of their constant terms is an explicit, strictly negative logarithm. We give an additional elementary obstruction on an exactly dilated square-grid domino rectangle that is simply connected and tileable at every scale: its two parity classes have distinct constant terms.
 
 \end{abstract}
 
@@ -830,6 +832,47 @@ lattice. The results provide recursions in the stated cases and
 a counterexample to unrestricted mesh independence. They do not
 classify the possible expansions on every simply connected
 honeycomb polygon.
+
+\section*{An elementary parity obstruction without holes on the square grid}
+
+The source's broad all-order question is sensitive to the discretization convention even for simply connected exactly dilated polygons. Here is a square-grid example that is tileable at every integer scale. The calculation uses the classical rectangle enumeration of Kasteleyn and of Temperley--Fisher (1961), not a new rectangle partition formula. It is included to show why a parity-free asymptotic series needs an additional hypothesis; it does not claim to resolve the arbitrary-polygon problem or to invalidate expansions with prescribed residue classes.
+
+Let $Z_n$ be the number of domino tilings of the $2n$-by-$n$ rectangle. These are exact mesh-$1/n$ discretizations of the $2$-by-$1$ rectangle, with no rounding of vertices. By horizontal pairings every $Z_n$ is nonzero. We prove that there are real constants $A,B,C$ independent of parity with
+\[
+ \log Z_n=A n^2+B n+C+C_{(-1)^n}+o(1),\qquad
+ C_\pm=\sum_{j=0}^\infty \log(1\pm e^{-\pi(j+1/2)}).
+\]
+In particular $C_+>C_-$, so no single constant term is valid along all mesh scales after subtracting the common extensive terms.
+
+\paragraph{Proof.} The Kasteleyn--Temperley--Fisher enumeration is the fourth root of
+\[
+ \prod_{j=1}^{2n}\prod_{k=1}^{n}
+ \left(4\cos^2\frac{j\pi}{2n+1}+4\cos^2\frac{k\pi}{n+1}\right).
+\]
+Pair $j$ with $2n+1-j$. For $j=1,\ldots,n$ set $a_j=2\cos(j\pi/(2n+1))>0$. For each fixed $j$, the remaining square root of the product over $k$ equals
+\[
+ D_n(a_j)=\prod_{k=1}^{n}\left(a_j+2i\cos\frac{k\pi}{n+1}\right)>0.
+\]
+Indeed the cosine terms pair by opposite signs, with the middle term $a_j$ if $n$ is odd. Equivalently $D_n(a)$ is the determinant of the $n$-by-$n$ tridiagonal matrix with diagonal $a$ and adjacent off-diagonal entries $i$, whose eigenvalues are the displayed factors by the sine basis. Its consecutive principal determinants obey $D_0=1,D_1=a,D_k=aD_{k-1}+D_{k-2}$. Solving this recurrence, with $y=\operatorname{arsinh}(a/2)>0$, gives
+\[
+ D_n(a)=\frac{e^{(n+1)y}-(-1)^{n+1}e^{-(n+1)y}}{2\cosh y}.
+\]
+This expression has the two initial values because the roots $e^y,-e^{-y}$ have sum $a$ and product $-1$. For $y_j=\operatorname{arsinh}(\cos(j\pi/(2n+1)))$, taking the logarithm of the product of $D_n(a_j)$ yields the exact identity
+\[
+ \mathfit{\log Z_n=(n+1)\sum_{j=1}^n y_j-\sum_{j=1}^n\log(2\cosh y_j)+\sum_{j=1}^n \log(1+(-1)^n e^{-2(n+1)y_j}).}
+\]
+The first two finite sums have parity-independent full Euler--Maclaurin expansions. For clarity, their summands are smooth functions on $[0,\pi/2]$, sampled at $jh$, $h=\pi/(2n+1)$, with upper endpoint $nh=\pi/2-h/2$. The Euler--Maclaurin formula for the grid from $0$ to $nh$ followed by removal of the $j=0$ term expresses each sum as an integral divided by $h$ plus explicit endpoint derivatives and a remainder of arbitrarily prescribed order (uniformly bounded derivatives on this fixed compact interval). Taylor expanding the moving endpoint $nh$ about $\pi/2$ gives fixed coefficients in powers of $h$, then in powers of $1/n$. The first two sums in the exact identity therefore equal $An^2+Bn+C+o(1)$ with the same constants on both parities.
+
+For the last sum reindex by $k=n-j$, so
+\[
+ y_{n-k}=\operatorname{arsinh}\!\left(\sin\frac{\pi(k+1/2)}{2n+1}\right),\qquad 0\le k<n.
+\]
+For each fixed $k$, $2(n+1)y_{n-k}\to\pi(k+1/2)$. Uniformly in $n,k$ use $\sin u\ge2u/\pi$ for $0\le u\le\pi/2$ and $\operatorname{arsinh}v\ge v/\sqrt2$ for $0\le v\le1$. Then $2(n+1)y_{n-k}\ge\sqrt2(k+1/2)$. For $0\le z\le e^{-1/\sqrt2}<1$, both $|\log(1+z)|$ and $|\log(1-z)|$ are bounded by a fixed constant times $z$. Extend the summands by zero for $k\ge n$ and apply dominated convergence along each parity. This proves the asserted absolutely convergent limits $C_+$ and $C_-$. Every term in $C_+$ is strictly positive, every term in $C_-$ strictly negative, so the two constants differ. \hfill$\square$
+
+The finite determinant recurrence and sign parity identity have been checked in the accompanying independent core-Lean auxiliary file RectangleRecurrence.lean over rational coefficients. The standard real spectral product, Euler--Maclaurin and dominated-convergence steps remain written mathematics. The exact rectangle enumeration is classical: see P. W. Kasteleyn, \emph{The statistics of dimers on a lattice}, Physica 27 (1961), \href{https://doi.org/10.1016/0031-8914(61)90063-5}{DOI: 10.1016/0031-8914(61)90063-5}; also H. N. V. Temperley and M. E. Fisher, \emph{Dimer problem in statistical mechanics---an exact result}, Philosophical Magazine 6 (1961). The auxiliary numerical program corroborates the finite formula by exact tiling enumeration at sizes $n=1,\ldots,5$; the proof does not rely on numerical approximation.
+
+
+\paragraph{Scope.} These are specific exact polygon families and explicit parity obstructions, not a universal arbitrary-polygon asymptotic formula.
 
 \subsection*{Reproducible source identification}
 

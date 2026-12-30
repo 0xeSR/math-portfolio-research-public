@@ -45,7 +45,7 @@ pdfsubject={Kenyon research questions, no. 62}}
 
 \begin{abstract}
 
-At a regular single-cycle contact the local change of angular volume is a normal velocity. After rescaling by the area factor it is the projection of a single planar vector. Two nonparallel contacts recover that vector.
+At a regular single-cycle contact the local change of angular volume is a normal velocity. After rescaling by the area factor it is the projection of a single planar vector. Two nonparallel contacts recover that vector. We also construct an intrinsic contact-angle metric on the entire polymer configuration space whose top-dimensional Hausdorff measure is the established angular measure, thereby addressing the broader published question on global geometry. The global metric argument is written mathematics, not end-to-end Lean formalization.
 
 \end{abstract}
 
@@ -93,6 +93,70 @@ Thus all signed transfers vanish precisely when $V=0$. An error at most $\eta$ i
 These statements reconstruct the two-dimensional aggregate motion. Many distinct changes in individual radii can produce the same $V$. Collinear contacts remain excluded.
 
 Lean checks the exact inverse for arbitrary real edge vectors with nonzero cross product. The error bound follows by subtraction.
+
+\section*{A global contact-angle metric and its angular volume}
+
+The broader question in the 2009 published version of Kenyon--Winkler, Section 8, item 1, asks for a natural geometric structure on polymer space. We give a canonical intrinsic metric, including at configurations with more than one spanning contact tree, whose top-dimensional volume is exactly the usual polymer measure. The description is compatible with the contact-graph stratification studied by Billey, Boothby, Eichwald and Fox (2009); a general semialgebraic stratification is not claimed as a new discovery. The construction below is an explicit metric-measure answer, distinct from the local flux formula; no claim of the uniqueness of this choice, or of priority over all previous geometrizations, is made.
+
+\paragraph{Definition.} Fix $n\ge2$ radii $r_i>0$, and write $\ell_{ij}=r_i+r_j$. Anchor the first center at zero. Let $\mathcal P_R$ consist of vectors $q=(q_1,\ldots,q_n)\in(\mathbb R^2)^n$ with $q_1=0$, all distances at least $\ell_{ij}$, and connected contact graph $E(q)=\{ij:|q_i-q_j|=\ell_{ij}\}$. For an anchored velocity $v=(v_1,\ldots,v_n)$ put
+\[
+ \|v\|_q=\left(\sum_{ij\in E(q)}\frac{|v_i-v_j|^2}{\ell_{ij}^2}\right)^{1/2}.
+\]
+This uses every actual contact, not a choice of spanning tree. For an absolutely continuous path $q:[0,1]\to\mathcal P_R$ define its contact-angle length to be $\int_0^1\|\dot q(t)\|_{q(t)}\,dt$. On each connected component define $d_R(x,y)$ as the infimum over such joining paths. Normalize Hausdorff measure so that $\mathcal H^d$ in Euclidean $\mathbb R^d$ is ordinary Lebesgue measure.
+
+\paragraph{Theorem.} Each connected component is a compact length-metric space under $d_R$, its metric topology is precisely the Euclidean configuration topology, and the construction commutes with rotations, reflections, relabeling with reanchoring, and a common positive scaling of centers and radii. On every open tree-contact region, angle coordinates are locally isometric for $d_R$ to the Euclidean angle metric. If a finite metric on the whole space is desired, define $D=1+\max_C\operatorname{diam}_{d_R}(C)$ and let points in different components have distance $D$; distances within a component remain $d_R$. This extension preserves symmetry, topology and local volume, and is a length metric only componentwise. Its $(n-1)$-dimensional Hausdorff measure is the sum over tree regions of the ordinary angular Lebesgue measures, with all additional-contact configurations of measure zero. The rotation action is by isometries; fixing the first center removes translations but does not quotient rotations, as in the source's angular measure. The same statements hold trivially when $n=1$, with a one-point zero-dimensional component. In particular, for the whole configuration space, summing across components,
+\[
+ \sum_C \mathcal H^{n-1}_{d_R}(C)= (n-1)!(2\pi)^{n-1},
+\]
+where the last identity is the established polymer volume theorem of Brydges--Imbrie and Kenyon--Winkler, not a new evaluation.
+
+\paragraph{Proof.} There are finitely many labelled spanning trees. The connected-contact condition is the union of the conditions that all edges of one such tree are contacts. Thus $\mathcal P_R$ is a closed semialgebraic set (finite unions of polynomial equalities and inequalities in the center coordinates). It is bounded because every center is joined to the anchor by a contact path with at most $n-1$ edges and edge lengths at most $L=\max\ell_{ij}$. It is therefore compact.
+
+Set $l=\min\ell_{ij}>0$. For any anchored velocity, choose a spanning tree inside $E(q)$. Along the tree path from the anchor to $i$, Cauchy--Schwarz gives $|v_i|^2\le(n-1)\sum_{e\in T}|v_{e_+}-v_{e_-}|^2$. Sum over $i\ne1$ to obtain
+\[
+ \frac{|v|}{(n-1)L}\le\|v\|_q\le\frac{\sqrt{2(n-1)}}{l}|v|.
+\]
+The upper bound uses the corresponding sum over every unordered pair of vertices. The norm is Borel because the contact conditions are closed and finite. Thus all path lengths exist (possibly infinite for nonrectifiable paths) and on absolutely continuous paths they are uniformly comparable to ordinary Euclidean path length. In particular $d_R(x,y)\ge |x-y|/((n-1)L)$, symmetry follows by reversing paths, and the triangle inequality follows by concatenation and reparametrization.
+
+We justify the distance finiteness and topology at singular configurations. Use the standard finite semialgebraic triangulation theorem for compact semialgebraic sets, applied to $\mathcal P_R$ (one may also require compatibility with the finitely many exact-contact sets). A component is the image under a semialgebraic homeomorphism $h$ of a connected finite union of closed simplices. A simplicial polygonal path becomes a finite concatenation of continuous semialgebraic arcs, each rectifiable: every such arc has finitely many intervals of coordinate monotonicity. Euclidean arclength reparametrization gives an absolutely continuous joining path and the displayed upper bound gives finite $d_R$.
+
+Fix a point $x$ and consider $y\to x$ in the same component. Write $a=h^{-1}(x)$, $b=h^{-1}(y)$. For all sufficiently near $b$, every closed simplex containing $b$ must also contain $a$, since the complex is finite. Choose such a simplex. The path $s\mapsto h((1-s)a+sb)$ stays in the component. Its Euclidean length tends to zero: the whole image stays uniformly near $x$ by continuity of $h$, and the number of monotonicity intervals of each coordinate along these paths is bounded uniformly in $(a,b)$ by semialgebraic cell decomposition with parameters. More explicitly, partition the parameter family of one-dimensional semialgebraic functions into finitely many monotonicity cells; each fiber has at most that finite number of monotonic pieces. Total variation of each coordinate is at most that number times its oscillation, which tends to zero. The Euclidean length is bounded by the sum of coordinate variations, and hence its contact-angle length tends to zero as well. Together with the lower bound for $d_R$, this proves identity of the two topologies and compactness. There are finitely many components. As $d_R$ is the infimum of path costs, it is a length metric: the $d_R$-length of any absolutely continuous path is at most its contact-angle cost, by splitting it into subpaths, and is at least the distance of the endpoints. Approximate the infimum. Finite components may be treated separately; no arbitrary distance between disconnected components is needed.
+
+For a tree $T$, orient its edges away from the anchor and parameterize each by the unit direction $e^{i\theta_e}$. Given a contact-tree configuration, the positions are recovered by summing $\ell_e e^{i\theta_e}$ on root paths. The region with contact graph exactly $T$ is an open subset of the angle torus: all its nonedge separation inequalities are strict. The tree-contact region is also relatively open in $\mathcal P_R$: near any of its points no new contacts can appear, and a connected subset of its tree edges must equal the whole tree. On a smooth path there,
+\[
+ \dot q_{e_+}-\dot q_{e_-}=\ell_e\,i e^{i\theta_e}\dot\theta_e,
+ \qquad \|\dot q\|_q^2=\sum_{e\in T}|\dot\theta_e|^2.
+\]
+The identity also holds almost everywhere for absolutely continuous paths in a small regular angle chart. After restricting to a small convex angle neighborhood and then a sufficiently smaller one, an arbitrarily short path between the smaller-neighborhood points cannot leave the larger neighborhood: leaving costs at least a fixed positive Euclidean displacement times $1/((n-1)L)$. A straight angle segment stays in the chart, and every remaining path has angular length at least the Euclidean angle distance of its endpoints. Thus the two distances agree locally, not only infinitesimally. This proves the local flat metric and its angular volume.
+
+For the measure-zero assertion, a non-tree contact graph contains a spanning tree $T$ and an additional edge $ij\notin T$. In the angle torus of $T$ the additional contact requires
+\[
+ \left|\sum_{e\in P_{ij}}\pm\ell_e e^{i\theta_e}\right|^2=\ell_{ij}^2,
+\]
+where $P_{ij}$ is the unique tree path and the signs orient it consistently. This real-analytic equation is not identically true: orient every vector along the path in a common direction in the sum. The resulting length is the sum of its edge lengths, strictly greater than $r_i+r_j$ because the path has at least two edges and all internal radii are positive. In unit-circle coordinates the zero set is semialgebraic, with empty interior and dimension at most $n-2$; there are finitely many choices of $T,ij$. The map from the angle torus to centers is semialgebraic, so their images have that same dimension upper bound. Decompose the resulting additional-contact set into finitely many smooth semialgebraic strata. On each local smooth chart, restrict to countably many compact subcharts of bounded derivative with convex parameter domains. The contact-angle distance between images of two chart points is bounded above by a constant times the Euclidean parameter distance, by using the straight chart path and the global upper norm bound. Hence each chart image has vanishing $(n-1)$-dimensional $d_R$-Hausdorff measure. Countable union shows that all additional-contact configurations contribute zero.
+
+The disjoint open tree regions therefore carry the entire top-dimensional measure, equal to their ordinary angular measures by local isometry and countable chart covers. The standard total angular-volume theorem gives the final equality. Invariance under rotations, reflections and relabeling is immediate from the formula in edge differences, and scaling leaves each velocity-to-contact-length quotient unchanged. \hfill$\square$
+
+\paragraph{Compatibility with the local contact flux.} At a regular single-cycle contact the global construction also supplies a common geometric interpretation of the flux densities from the preceding local formula. Write the cyclic contact-edge vectors as $p_1,\ldots,p_m$, let $J$ be rotation by $\pi/2$, and let $A$ have columns $a_i=Jp_i$, so the space of angular tangent vectors on the fixed-length cycle is $W=\ker A$. Regularity means $\operatorname{rank}A=2$. The smooth all-contact angle metric on the wall is Euclidean on $W$, with independent off-cycle angle variables. Denote its induced smooth area element by $dA_{\mathrm{all}}$; we make no claim that it equals the ambient path metric's wall Hausdorff measure. Omitting the $i$th contact to form a tree projects away the $i$th angle in $W$. The area Jacobian of that projection is
+\[
+j_i=\sqrt{1-\|P_W e_i\|^2}=\sqrt{a_i^{\mathsf T}(AA^{\mathsf T})^{-1}a_i}.
+\]
+Indeed if the columns of $U$ are an orthonormal basis of $W$, then the projected Gram matrix is $I-U^{\mathsf T}e_ie_i^{\mathsf T}U$, whose determinant is $1-\|U^{\mathsf T}e_i\|^2$. The orthogonal projector onto $W^\perp$ is $A^{\mathsf T}(AA^{\mathsf T})^{-1}A$. Thus the smooth wall element in the omitted-edge tree chart is $dA_i=j_i dA_{\mathrm{all}}$. Further,
+\[
+\sum_{k\ne i}[p_k,p_i]^2=a_i^{\mathsf T}\operatorname{adj}(AA^{\mathsf T})a_i=\det(AA^{\mathsf T})j_i^2,
+\]
+using the $2\times2$ identity $\operatorname{adj}(aa^{\mathsf T})=(Ja)(Ja)^{\mathsf T}$ and linearity of the adjugate on $2\times2$ matrices. In the notation of the local speed formula, the signed volume-change element is therefore
+\[
+\nu_i\,dA_i=\frac{-p_i\cdot V}{\sqrt{\det(AA^{\mathsf T})}}\,dA_{\mathrm{all}}.
+\]
+Every omitted-edge contribution is expressed using the same smooth all-contact angle element. Their sum is zero by $\sum_i p_i=0$. This links the global metric's smooth contact-stratum energy directly to the original local transfer question, while allowing the actual intrinsic distance to exploit nearby paths at singular walls.
+
+\paragraph{Other ambient dimensions.} The same formula and proof apply to anchored disks replaced by balls in $\mathbb R^D$ for every integer $D\ge2$. Replace the angle torus by the product of $n-1$ unit spheres $S^{D-1}$ for each tree. A contact edge has vector $\ell_e u_e$ with $|u_e|=1$, so its contribution to the squared speed is $|\dot u_e|^2$. Thus each tree region is locally isometric to an open subset of the product standard round metric (use a smaller geodesically convex neighborhood instead of a Euclidean angle box). The non-tree contact equation is again a nonidentically zero real analytic and semialgebraic equation on the connected sphere product, by orienting the path vectors in one common direction as in the planar proof. Its dimension is at most $(D-1)(n-1)-1$. All topology and measure arguments are unchanged, and normalized $(D-1)(n-1)$-dimensional Hausdorff measure agrees with the product spherical-angle volume summed over the tree regions. This gives a natural geometric construction even if the published question is understood in every dimension; no formula for the total volume in general $D$ is asserted here. For $D=1$ the tree direction choices are finite, hence the configuration set is finite with its discrete topology and each connected component is a point.
+
+The semialgebraic geometric inputs here are the standard cell decomposition and monotonicity, smoothness, and triangulation theorems (e.g. van den Dries, \emph{Tame Topology and O-minimal Structures}, Chapters 3, 7 and 8, \href{https://doi.org/10.1017/CBO9780511525919}{DOI: 10.1017/CBO9780511525919}). Prior contact-stratum and angular-volume constructions also appear in K. Mészáros and A. Postnikov, \emph{Branched Polymers and Hyperplane Arrangements}, Discrete \& Computational Geometry 50 (2013), 22--38, \href{https://arxiv.org/pdf/0909.4547v2}{Section 2 and Section 8}. The earlier contact-stratification investigation is S. Billey, T. Boothby, M. Eichwald and C. Fox, \emph{REU Project on Branch Polymers} (2009), \href{https://sites.math.washington.edu/~reu/papers/2009/Morgan/Polymers.pdf}{2009 report}. The question is in R. Kenyon and P. Winkler, \emph{Branched Polymers}, American Mathematical Monthly 116 (2009), pp. 612--628, \href{https://math.dartmouth.edu/~pw/papers/polymer.pdf}{published paper}, Section 8, item 1, p. 626.
+
+This global metric and its topology/measure proof are written mathematics, not presently formalized end to end. The existing local-flux Lean checks do not certify this theorem. The separate core-Lean file ContactMetric.lean proves the exact rational finite path displacement/Cauchy bound underlying the lower norm comparison (including telescoping increments and the two-coordinate inequality); it does not formalize the real path metric, its topology or Hausdorff measure.
+
 
 \subsection*{Reproducible source identification}
 
