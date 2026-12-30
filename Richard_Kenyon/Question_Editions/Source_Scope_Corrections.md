@@ -74,7 +74,7 @@ Finite network common-noise forest and bundle GFF identity; does not establish i
 
 **The full loop-count law by determinant interpolation.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-090/kenyon-090.pdf) · [Lean package](kenyon-090/Kenyon090.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732380).
 
-Exact finite loop-count law by interpolation and conditional continuum count convergence; broader Levi-Civita loop-law framework not established. Restricted direct theorem verifies finite law and conditional limit; no complete continuum framework.
+The source asks for a Levi–Civita continuum framework and its count distribution. The manuscript combines its existing finite determinant interpolation and total-variation limit with exact direct continuum annular SLE and scalar heat-trace integrals from the revised K086 proof candidate. The exact count coefficients and entire probability generating function, with locally uniform convergence on the complex plane and convergence of all derivatives, follow by the published superexponential loop-count tail. Internal cross-check passed; this candidate depends on the written K086 identification, not an independently specialist-validated closed elementary formula. Original Lean archive byte-identical: finite interpolation and conditional count convergence, not the K086 analytic continuum theorem or its complete direct count-law consequence. No end-to-end formalization claim.
 
 ## K092
 
@@ -254,7 +254,7 @@ Literal canonical total-space rank obstruction and specified compact three-cycle
 
 **Surface loop laws from annular explorations and heat traces.** [Source](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised paper](kenyon-086/kenyon-086.pdf) · [Lean](kenyon-086/Kenyon086.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732338).
 
-Credited annular law and audited finite cofactor, zero-mode, area/modulus and heat-trace normalizations. Moving-slit surface convergence, boundary chart and straightening bridges remain unverified; arbitrary general source continuum law not settled. Finite supporting identities, not continuum identification.
+The revised manuscript gives a direct continuum definition of all three nondegenerate Kassel–Kenyon surface loop laws in the source's stated domains, using annular SLE2 reference explorations, scalar relative heat traces and holonomy/curvature weights. Repairs the previously incomplete acute triangulation, common geodesic embedding, physical boundary charts, moving-slit Mosco convergence and relative heat trace estimates. Internal review found no remaining specific gap after these repairs. The written identification relies on published convergence and annular-loop theorems and merits specialist review; the flat trivial-holonomy law is undefined, and no unrestricted sphere curvature-square claim is made. Original finite supporting Lean archive retained byte-identically; finite determinant/energy/cancellation and conditional integral/gluing lemmas, not full geometric and analytic continuum theorem. No new end-to-end Lean claim.
 
 ## K110
 

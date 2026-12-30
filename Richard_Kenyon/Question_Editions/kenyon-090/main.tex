@@ -47,13 +47,13 @@ pdfsubject={Kenyon research questions, no. 90}}
 
 \begin{abstract}
 
-Vertex colors turn the loop-count generating function into a finite list of bundle determinants. Interpolation recovers the entire probability vector. Under the surface convergence theorem the extracted distributions converge in total variation to the continuum count law, with a finite-truncation bound.
+Vertex colors turn the loop-count generating function into a finite list of bundle determinants. Interpolation recovers the entire probability vector. Under the surface convergence theorem the extracted distributions converge in total variation to the continuum count law, with a finite-truncation bound. Using the direct continuum reconstruction from companion answer K086, we further give explicit annular SLE and scalar heat-trace integrals for each count probability; the entire generating function is the locally uniform limit of the discrete generating functions on the complex plane.
 
 \end{abstract}
 
 \section*{Question and result}
 
-\paragraph{Scope of the source question.} Question 5 in the source asks both for the right framework for the Levi--Civita loop law and for its loop-count distribution. The present result gives a determinant-interpolation formula for the entire finite count law and convergence of these count probabilities under the stated surface-convergence and count-identification hypotheses. It does not provide a full new continuum framework independent of the approximating forests. The Lean declarations certify the algebraic identities and conditional convergence theorem, not that broader framework.
+\paragraph{Scope of the source question.} Question 5 in the source asks both for the right framework for the Levi--Civita loop law and for its loop-count distribution. Sections 1--2 give the finite determinant extraction and full count-law convergence. The later continuum formula uses the internally reviewed analytic reconstruction in K086 to specify the law directly. The Lean declarations certify the finite algebraic identities and conditional convergence theorem, not the complete continuum framework. Independent specialist review of the written continuum identification is still required.
 
 Loop count under the Levi-Civita law~\cite{QuestionSource}.
 
@@ -103,6 +103,38 @@ Indeed every nonzero minor uses distinct rows and occurs $|V|!$ times. The denom
 Each count fiber is open and closed. Thus $p_i(k)\to p(k)$, and the overlap $\sum_k\min(p_i(k),p(k))$ tends to one by domination by $p$. Twice one minus the overlap is the asserted distance. Restricting the overlap to $F$ gives the finite estimate. Finally $|z^k|\le1$ for $|z|\le 1$, proving the last claim.
 \end{proof}
 The result uses weak convergence in the cited topology. A topology in which entire components may disappear would require a separate count-tightness and identification argument.
+
+\section{Direct continuum distribution and entire probability-generating function}
+
+The source's question includes the framework for the Levi--Civita loop law, not only the finite graph count. Use the continuum annular reconstruction developed in the companion answer K086, with its explicit comparison to the Kassel--Kenyon scaling theorem. The following gives an exact expression for the count distribution using only continuum loops, heat traces and curvature. The identification relies on the written analytic proof in K086, including relative heat-trace convergence; it is not a new end-to-end Lean derivation of that continuum theorem.
+
+Let $M$ be the compact Riemannian surface, and assume the nondegenerate Levi--Civita law exists as in~\cite{KK}. On the disjoint union of simple multiloop spaces, take the countable cover of annular charts and a continuous subordinate partition of unity $\chi_a$ from K086. Chart $a$ consists of disjoint annuli $U_{a,1},\dots,U_{a,k_a}$, with one essential simple loop $\gamma_i$ per annulus, positively separated from its artificial walls on the support of the cutoff. Choose the common auxiliary flat conical metric of K086. Write $U_a=\bigcup_i U_{a,i}$ and $T=\bigcup_i\gamma_i$. The Neumann heat traces on $M,U_a$ are $H_M(t),H_{U_a}(t)$; superscript $T$ denotes additional Dirichlet conditions on the indicated loops. Set
+\[
+ J_a(T)=\int_0^\infty\frac{H_M-H_M^T-H_{U_a}+H_{U_a}^T-(1-k_a)(1-e^{-t})}{t}\,dt.
+\]
+Let $\nu_{U_{a,i}}$ be the normalized annular continuum SLE loop law (Benoist--Dub\'edat, arXiv:1405.7880, Theorem 1.2 and the exploration of Theorem 4.10); $m(U)$ is conformal modulus in the height/circumference convention. The angle $\theta_i$ is the Levi--Civita holonomy modulo $2\pi$, defined on nonsmooth loops by the curvature comparison with an essential smooth reference. The chart's direct continuum mass is the explicit nonnegative integral
+\[
+ M_a=\int \chi_a(T)\frac{|M|}{\prod_i |U_{a,i}|}e^{J_a(T)}
+       \prod_{i=1}^{k_a}\left[(2-2\cos\theta_i)m(U_{a,i})\,d\nu_{U_{a,i}}(\gamma_i)\right].
+\]
+This involves no discrete forest approximation in its definition. The analytic relative determinant and localization proof of K086 identifies the sum of these chart masses, $Z=\sum_a M_a$, as finite and strictly positive, and the normalized chart law as the Levi--Civita law. Since $N(T)$ is the fixed integer $k_a$ on each chart, multiplication of the test by $z^{N(T)}$ yields
+\[
+ \mathbb P_{LC}(N=k)=\frac{\sum_{a:k_a=k} M_a}{\sum_a M_a},\qquad
+         F(z)=\frac{\sum_a z^{k_a}M_a}{\sum_a M_a}.
+\]
+Thus the entire distribution is specified by annular exploration, curvature holonomy and ordinary scalar heat traces. It is invariant under the choices of cover, cutoff and auxiliary metric by the identified probability law. The expression is an exact integral formula, not an assertion of an elementary closed form or an evaluated numerical count distribution for every curved surface.
+
+\begin{theorem}
+The generating function $F$ is entire, and the finite-graph generating functions extracted by the counting identity in Section~1 converge locally uniformly to $F$ on the whole complex plane. Consequently all their derivatives (including all fixed factorial moments at one) converge locally uniformly; for every positive radius $r$ and integer $k\ge0$,
+\[
+ \mathbb P_{LC}(N=k)=\frac{1}{2\pi r^k}\int_0^{2\pi}F(re^{i\vartheta})e^{-ik\vartheta}\,d\vartheta.
+\]
+\end{theorem}
+\begin{proof}
+Kassel--Kenyon~\cite[Lemma 10]{KK} prove that for every $0<\xi<1$ there exist integers $K_0,n_0$ such that $\Pr(N_n\ge k)\le\xi^k$ for all $k\ge K_0$ and $n\ge n_0$ in the conformal approximations considered there. The point probabilities converge by the clopen fiber argument in Section~1. For every fixed $k\ge K_0$ the same bound passes to $p(k)=\Pr(N=k)$ (or apply convergence to the tail event, which is also clopen). Given a disk $|z|\le R$ choose $\xi<1/(1+R)$. Uniformly for $n\ge n_0$ and all $|z|\le R$, the series tails starting at $K\ge K_0$ are bounded by $\sum_{k\ge K}(R\xi)^k$ for both the finite and limiting laws. This tends to zero and the first finitely many coefficients converge, proving local uniform convergence. The limiting power series has infinite radius, and Cauchy's integral formula implies convergence of all fixed derivatives on smaller disks and gives the displayed coefficient identity. In particular the continuum chart formula also converges absolutely locally uniformly, because grouping by $k_a$ gives precisely the nonnegative coefficients of this entire power series.
+\end{proof}
+
+The count identity, the existing finite determinant interpolation and the directly specified chart integrals together answer the count law question. The tail and distributional convergence theorems of Kassel--Kenyon and the independent annular SLE construction are credited inputs. The analytic continuum identification from K086 and the present ordinary complex-analysis argument are written, not fully formalized by the archived Lean statements.
 
 \subsection*{Reproducible source identification}
 

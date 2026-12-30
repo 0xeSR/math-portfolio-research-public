@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **215** | **43** |
+| **258** | **217** | **41** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -72,11 +72,11 @@
 | **K083** | Computable mean lengths of spanning unicycles on integer lattices | Complete resolution | [✅ Yes](kenyon-083/Kenyon083.zip) | [Paper](kenyon-083/kenyon-083.pdf) | [10.5281/zenodo.25732313](https://doi.org/10.5281/zenodo.25732313) |
 | **K084** | Three vertices in the floating tree of a two-component forest | Complete resolution | [✅ Yes](kenyon-084/Kenyon084.zip) | [Paper](kenyon-084/kenyon-084.pdf) | [10.5281/zenodo.25732326](https://doi.org/10.5281/zenodo.25732326) |
 | **K085** | Noncollapse of curvature-weighted loops and the disk mark kernel | Complete resolution | [✅ Yes](kenyon-085/Kenyon085.zip) | [Paper](kenyon-085/kenyon-085.pdf) | [10.5281/zenodo.25732330](https://doi.org/10.5281/zenodo.25732330) |
-| **K086** | Surface loop laws from annular explorations and heat traces | Partial resolution (finite identities and continuum candidate) | [Supporting statements](kenyon-086/Kenyon086.zip) · [Scope correction](Source_Scope_Corrections.md#k086) | [Revised paper](kenyon-086/kenyon-086.pdf) | [10.5281/zenodo.25732338](https://doi.org/10.5281/zenodo.25732338) (prior edition) |
+| **K086** | Surface Loop Laws from Annular Explorations and Heat Traces | Complete written proof candidate (direct continuum law; specialist review pending) | [Supporting statements](kenyon-086/Kenyon086.zip) · [Scope correction](Source_Scope_Corrections.md#k086) | [Revised paper](kenyon-086/kenyon-086.pdf) | [10.5281/zenodo.25732338](https://doi.org/10.5281/zenodo.25732338) (prior edition) |
 | **K087** | Real curvature lifts and marked shapes on the round sphere | Complete resolution | [✅ Yes](kenyon-087/Kenyon087.zip) | [Paper](kenyon-087/kenyon-087.pdf) | [10.5281/zenodo.25732351](https://doi.org/10.5281/zenodo.25732351) |
 | **K088** | The disk enclosure function from a single loop-erased path | Complete resolution | [✅ Yes](kenyon-088/Kenyon088.zip) | [Paper](kenyon-088/kenyon-088.pdf) | [10.5281/zenodo.25732359](https://doi.org/10.5281/zenodo.25732359) |
 | **K089** | A common-noise coupling of a bundle Gaussian field and random forests | Partial resolution | [Supporting statements](kenyon-089/Kenyon089.zip) · [Scope correction](Source_Scope_Corrections.md#k089) | [Revised paper](kenyon-089/kenyon-089.pdf) | [10.5281/zenodo.25732370](https://doi.org/10.5281/zenodo.25732370) (original v1) |
-| **K090** | The full loop-count law by determinant interpolation | Partial resolution | [Restricted direct theorem](kenyon-090/Kenyon090.zip) · [Scope correction](Source_Scope_Corrections.md#k090) | [Revised paper](kenyon-090/kenyon-090.pdf) | [10.5281/zenodo.25732380](https://doi.org/10.5281/zenodo.25732380) (original v1) |
+| **K090** | The Full Loop-Count Law by Determinant Interpolation | Complete written proof candidate (count law; depends on K086) | [Restricted direct theorem](kenyon-090/Kenyon090.zip) · [Scope correction](Source_Scope_Corrections.md#k090) | [Revised paper](kenyon-090/kenyon-090.pdf) | [10.5281/zenodo.25732380](https://doi.org/10.5281/zenodo.25732380) (original v1) |
 | **K091** | Prediction errors in the triangular holonomy matrix | Complete resolution | [✅ Yes](kenyon-091/Kenyon091.zip) | [Paper](kenyon-091/kenyon-091.pdf) | [10.5281/zenodo.25732391](https://doi.org/10.5281/zenodo.25732391) |
 | **K092** | Microscopic cycles obstruct finite multiloop limits in higher dimensions | Partial resolution | [Supporting statements](kenyon-092/Kenyon092.zip) · [Scope correction](Source_Scope_Corrections.md#k092) · [New reviewed proof supplement](kenyon-092/Magnetic_3D_Cycles/K092_3D_magnetic_small_cycles.md) | [Revised paper](kenyon-092/kenyon-092.pdf) | [10.5281/zenodo.25732399](https://doi.org/10.5281/zenodo.25732399) (original v1) |
 | **K093** | Convergence and escape for loop weights beyond connections | Complete resolution | [✅ Yes](kenyon-093/Kenyon093.zip) | [Paper](kenyon-093/kenyon-093.pdf) | [10.5281/zenodo.25732403](https://doi.org/10.5281/zenodo.25732403) |
