@@ -275,13 +275,13 @@ Answers Kassel–Kenyon–Wu's exact closing question 1 in arXiv:1203.4858v2: fo
 
 ## K020
 
-**Optimal constants for square tilings of rectangles.** [Source](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised paper](kenyon-020/kenyon-020.pdf) · [Lean](kenyon-020/Kenyon020.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731979).
+**Optimal constants for square tilings of rectangles.** [Source](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised paper](kenyon-020/kenyon-020.pdf) · [Lean](kenyon-020/Kenyon020.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829772) · [Prior DOI](https://doi.org/10.5281/zenodo.25731979).
 
 Upper sharp coefficient in integer-size convention identified; lower constant is characterized by certified arbitrary-precision enclosures, not explicitly evaluated. No closed-form lower value claimed. Encoding, upper bound and error estimates checked; geometric and network arguments written.
 
 ## K053
 
-**A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
+**A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829785) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
 
 Complete unreﬂected geodesic flow has no invariant probability; rooted forward digit decoder samples specified dimer cylinder law at stated information cost. Intrinsic canonical entropy-preserving dynamical geometric identification remains open. Coding/countable-orbit statements, not intrinsic geometric equivalence.
 
@@ -289,19 +289,19 @@ Independent written review of finite KS entropy for the regular specular hyperbo
 
 ## K024
 
-**A finite column exchange for the 12-6-4 lattice and directed square trees.** [Source](https://arxiv.org/pdf/math/9903025v2#page=28) · [Revised paper](kenyon-024/kenyon-024.pdf) · [Lean](kenyon-024/Kenyon024.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731998).
+**A finite column exchange for the 12-6-4 lattice and directed square trees.** [Source](https://arxiv.org/pdf/math/9903025v2#page=28) · [Revised paper](kenyon-024/kenyon-024.pdf) · [Lean](kenyon-024/Kenyon024.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829804) · [Prior DOI](https://doi.org/10.5281/zenodo.25731998).
 
 Finite weighted exchange under explicit annular/wired boundary conventions, stationary line-mark cylinder identity and proposed nonlocal Borel coding preserve a line. Full sitewise geometric correspondence and full exchange/forest assembly remain unreviewed. Finite matching and column-exchange statements, not universal sitewise correspondence.
 
 ## K081
 
-**Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
+**Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829811) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
 
 Literal canonical total-space rank obstruction and specified compact three-cycle model obstruction; mirror lattice comparison under stated conventions. Other physical or enriched relative or noncompact period constructions and general IIB/quantum identification are not settled. Finite lattice arguments, not full IIB duality.
 
 ## K086
 
-**Surface loop laws from annular explorations and heat traces.** [Source](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised paper](kenyon-086/kenyon-086.pdf) · [Lean](kenyon-086/Kenyon086.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732338).
+**Surface loop laws from annular explorations and heat traces.** [Source](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised paper](kenyon-086/kenyon-086.pdf) · [Lean](kenyon-086/Kenyon086.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829818) · [Prior DOI](https://doi.org/10.5281/zenodo.25732338).
 
 The revised manuscript gives a direct continuum definition of all three nondegenerate Kassel–Kenyon surface loop laws in the source's stated domains, using annular SLE2 reference explorations, scalar relative heat traces and holonomy/curvature weights. Repairs the previously incomplete acute triangulation, common geodesic embedding, physical boundary charts, moving-slit Mosco convergence and relative heat trace estimates. Internal review found no remaining specific gap after these repairs. The written identification relies on published convergence and annular-loop theorems and merits specialist review; the flat trivial-holonomy law is undefined, and no unrestricted sphere curvature-square claim is made. Original finite supporting Lean archive retained byte-identically; finite determinant/energy/cancellation and conditional integral/gluing lemmas, not full geometric and analytic continuum theorem. No new end-to-end Lean claim.
 
