@@ -307,31 +307,31 @@ The revised manuscript gives a direct continuum definition of all three nondegen
 
 ## K110
 
-**Entropy and All Maximizing Permutons for Two Increasing Patterns.** [Source](https://arxiv.org/pdf/1506.02340v2#page=32) · [Revised paper](kenyon-110/kenyon-110.pdf) · [Lean](kenyon-110/Kenyon110.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732465).
+**Entropy and All Maximizing Permutons for Two Increasing Patterns.** [Source](https://arxiv.org/pdf/1506.02340v2#page=32) · [Revised paper](kenyon-110/kenyon-110.pdf) · [Lean](kenyon-110/Kenyon110.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829828) · [Prior DOI](https://doi.org/10.5281/zenodo.25732465).
 
 The revised article proves the source's observed analytic-density phenomenon for every interior constrained 12/123 entropy optimizer, including the previously missing low-density supporting-direction degeneracy, via localized positive normal Hessian and exact entropy repair. Finite multipliers and a Volterra Banach ODE yield positivity and joint spatial analyticity. Optimizer compactness and finite-dimensional analytic Fredholm charts imply local entropy subanalyticity, open dense analyticity and local semiconvexity, with exact directional derivatives described by optimizer multipliers. A terminating certified two-sided value algorithm supplies exactly feasible computable near-optimal step permutons and effective outer compact descriptions of every optimizer for computable interior targets. Separate internal adversarial review passed; full proof appendices and source files included. This is a complete written candidate for the global analytic and computational interpretation of the source, not elementary closed analytic formulas or a classification of phase identities/multiplicity/transition curves, and no arbitrary exact optimizer selection or effective Hausdorff modulus is claimed. Specialist review and independent priority audit remain pending. Original Lean archive byte-identical, covering prior finite approximations/directional selection/local algebra; the new global positivity, analytic structure, and terminating computation theorem are written and internally reviewed, not principal end-to-end Lean proofs.
 
 ## K097
 
-**Finite Graphon Types at Quadratic Entropy Contacts.** [Source](https://arxiv.org/pdf/1405.0599v3#page=27) · [Revised paper](kenyon-097/kenyon-097.pdf) · [Lean](kenyon-097/Kenyon097.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732417).
+**Finite Graphon Types at Quadratic Entropy Contacts.** [Source](https://arxiv.org/pdf/1405.0599v3#page=27) · [Revised paper](kenyon-097/kenyon-097.pdf) · [Lean](kenyon-097/Kenyon097.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829844) · [Prior DOI](https://doi.org/10.5281/zenodo.25732417).
 
 The purported analytic-phase proof addresses the literal source question when an analytic entropy phase supplies quadratic support. Two internal reviews found no concrete gap in the variational and analytic mechanism, but external specialist validation is outstanding. Credit Alvarado–Ramon–Wang (arXiv:2607.22383, July 2026) for almost-everywhere multipodality in a related broader constraint framework; do not claim priority over overlapping results. The Lean results establish auxiliary contradiction/selection implications under rate and differential hypotheses. The written graphon variation, analytic continuation, valuation and compactness arguments are not fully formalized.
 
 ## K131
 
-**Positive Definiteness of the Three-Web Meander Matrix.** [Source](https://arxiv.org/pdf/2312.14761v1#page=26) · [Revised paper](kenyon-131/kenyon-131.pdf) · [Lean](kenyon-131/Kenyon131.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732625).
+**Positive Definiteness of the Three-Web Meander Matrix.** [Source](https://arxiv.org/pdf/2312.14761v1#page=26) · [Revised paper](kenyon-131/kenyon-131.pdf) · [Lean](kenyon-131/Kenyon131.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829861) · [Prior DOI](https://doi.org/10.5281/zenodo.25732625).
 
 Use Kuperberg's classical signed web-basis independence, as stated in the original Kenyon–Shi paper, and reflection gluing to identify the signed boundary pairing as a positive-definite Gram matrix; this answers the stated invertibility conjecture in writing. Retain the separate integral minor bounds under their orbit hypotheses. Explicitly credit the basis theorem. Web131.gram proves the sign-corrected Gram identity; Web131.invertible_of_web_basis assumes row independence, and the cut-based theorems assume abstract cuts. The external spider-basis theorem and identification with the source pairing are written literature inputs rather than a full Lean derivation.
 
 ## K157
 
-**Typical and expected diameter of two glued polygon triangulations.** [Source](https://publications.mfo.de/bitstream/handle/mfo/3305/OWR_2012_34.pdf?isAllowed=y&sequence=1#page=55) · [Revised paper](kenyon-157/kenyon-157.pdf) · [Lean](kenyon-157/Kenyon157.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732772).
+**Typical and expected diameter of two glued polygon triangulations.** [Source](https://publications.mfo.de/bitstream/handle/mfo/3305/OWR_2012_34.pdf?isAllowed=y&sequence=1#page=55) · [Revised paper](kenyon-157/kenyon-157.pdf) · [Lean](kenyon-157/Kenyon157.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829879) · [Prior DOI](https://doi.org/10.5281/zenodo.25732772).
 
 The claimed glued independent Catalan polygon triangulation diameter exponent is supported by two internal source-to-proof reviews, including the Brownian record-excursion and finite walk transfer. The induced mated-CRT interval exponent at gamma=sqrt(2) already follows from Gwynne–Pfeffer, arXiv:1901.06860 Theorem 3.1, with the Gwynne–Holden–Sun coupling; credit that prior result. The new polygon model transfer is distinguished from it without an asserted priority claim or external specialist endorsement. The archived Lean check covers the finite/supporting estimates stated in the package; the analytic scaling exponent and polygon walk transfer are written arguments rather than fully formalized.
 
 ## K147
 
-**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
+**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829893) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
 
 Source 1511.04068v2 Remark 1 contains distinct finite-second-moment and broad exceptional-regime characterization questions. The finite-second-moment Brownian excursion result, Brownian versus non-Brownian dichotomy, empirical frequencies and escaped degree were independently structurally reviewed without concrete defect; finer scaling limits and law-by-law characterization in exceptional regimes remain open. Both clauses share this catalog entry. The archive supports the specified renewal and finite inequalities, but the conditioned excursion convergence, escape analysis and exceptional-map characterization are written arguments, not end-to-end Lean.
 
