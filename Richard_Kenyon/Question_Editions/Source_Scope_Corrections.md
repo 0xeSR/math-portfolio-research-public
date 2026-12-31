@@ -10,6 +10,8 @@ Fixed-edge-count exact enumeration and an effective planar growth enclosure. Unr
 
 Credited independent prior preprint by Majchrzak (Dec 15, 2026, DOI 10.5281/zenodo.25242968) gives a stronger general planar bound 1.804993720^m; official exact rational finite verifier independently replayed. The separate portfolio 1.826127605319 bound is weaker, not an improvement over that literature. Exact planar extremum remains open. [Scoped supplement](kenyon-021/Prior_Planar_Bound_Attribution/K021_prior_planar_rate_check.md). Original Lean package unchanged.
 
+Independent internal written review of exact equivalence between the sharp finite planar tree-entropy upper conjecture and the upper conjecture of Champanerkar–Kofman arXiv:2505.05688 in the cellular doubly periodic class with 2-connected primal and dual torus quotients. Exact k-block serial substitution formula, equality of suprema and nonattainment of the finite supremum by any finite graph. No evaluation of the supremum, fixed-m maximizing graphs or principal Lean verification. [Scoped supplement](kenyon-021/Periodic_Sharp_Rate_Reduction/K021_periodic_reduction.md). Original Lean package unchanged.
+
 ## K062
 
 **Normal motion at a polymer contact and recovery from two measurements.** [Original question](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised PDF](kenyon-062/kenyon-062.pdf) · [Lean package](kenyon-062/Kenyon062.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829306) · [Prior DOI](https://doi.org/10.5281/zenodo.25732178). · [Fresh verified supporting Lean](kenyon-062/K062-Global-Contact-Metric-Supporting-Lean.zip).
@@ -127,6 +129,8 @@ The literal universal symmetry-family prediction in Kenyon–Radin–Ren–Sadun
 Exact finite lattice dimer count algorithm; source lecture's statistical-mechanical context concerns thermodynamic asymptotics, which are not determined. The finite enumeration question is completely addressed, not a bulk solution. Direct finite theorem on integer lattice enumeration; no asymptotic theorem.
 
 Reviewed nonnegative orientation weights and explicit O(N^{-1/2}) normalized open-boundary error by refined shell. Prior portfolio already contains reflected signature and capping method; Friedland–Peled spectral computability credited. Standard cubic leading thermodynamic limit was already controlled, broader lattice and closed form remain outside scope. [Scoped supplement](kenyon-154/Nonnegative_Activity_Refinement/K154_nonnegative_weight_refinement.md). Original Lean package unchanged.
+
+Independent internally reviewed exact absolutely convergent close-packed pressure moment series and explicit O(K^(-1/2)) certified positive tail for weighted, balanced color-class-transitive periodic bipartite lattices including weighted bipartite Bravais and cubic cases, using alternating-component correlation injection and exact weighted path-tree moments. Exact finite rational checks; classical unweighted small-root and matching-measure results credited. General arbitrary lattices and boundary conditions remain unclassified and no elementary closed form or principal Lean proof claimed. [Scoped supplement](kenyon-154/Weighted_Close_Packed_Pressure_Series/K154_weighted_perfect_dimer_series.md). Original Lean package unchanged.
 
 ## K155
 
@@ -380,6 +384,8 @@ Reviewed full functional fixed-boundary cadlag J1 contour and partition limits f
 Reviewed noncritical positive-drift regularly varying per-split law theorem: exactly two macroscopic face widths delta N, endpoint times and essentially vertical/horizontal jumps, deterministic interior contour (delta t,delta(1−t)). Irregular strictly positive radius-one noncritical law constructed with incompatible sublinear Brownian and deterministic linear-condensation subsequences. Five fresh supporting uniform split arithmetic Lean declarations pass trust-zero/kernel, not principal stochastic proof. General arbitrary exceptional-law classification remains open. [Scoped supplement](kenyon-147/Noncritical_Regular_And_Irregular_Condensation/K147_positive_drift_regular_two_giant_faces.md). Original Lean package unchanged.
 
 Reviewed sharp regular noncritical two-giant partition asymptotic with explicit positive boundary-sum constant and total-variation convergence to independent microscopic prefix/suffix layer laws. BFR exact generating identity and classical Lagrange inversion credited. Broader arbitrary exceptional weights and principal stochastic Lean formalization remain unresolved. [Scoped supplement](kenyon-147/Sharp_Noncritical_Boundary_Layers/K147_noncritical_sharp_partition_and_boundary_layers.md). Original Lean package unchanged.
+
+Independently reviewed all-admissible-weight law-by-law local oriented planar-map characterization, including cyclic orders, empirical edge-rooted neighborhood law in probability and actual infinite facial orbit mass d in the exceptional regimes. Exact finite rotation verification on 54,124 excursions. The source characterization is complete in this local topology, not arbitrary macroscopic scaling. Principal proof written, not end-to-end Lean; broad partial label retained. [Scoped supplement](kenyon-147/All_Weight_Local_Planar_Map_Law/K147_all_weight_local_planar_map_law.md). Original Lean package unchanged.
 
 ## K181
 
