@@ -148,6 +148,8 @@ New independently reviewed explicit random-Cantor full-support singular law with
 
 New independently reviewed fixed full-support singular continuous random-Cantor law at critical dimension with logarithmic correction: all finite one-sided exact observation posteriors nonatomic, but every finite two-endpoint block conditional kernel singular relative to unconditional observation marginal, hence no positive common-reference dominated component. This establishes rigorous failure of proposed atom-or-dominated-block universal sufficient-condition dichotomy, NOT failure of exponential forgetting itself. Additional independent review of block forgetting included. [Reviewed supplement](kenyon-251/Critical_Singular_Barrier/K251_critical_singular_outside_criteria.md).
 
+Further independently reviewed critical singular law has nonatomic target posterior even with unlimited left past and any finite future cutoff, by L² prefix collision decay and known-hidden-boundary separation. Infinite two-sided exact recovery remains unproved, so no failure of mean TV forgetting established. [Reviewed supplement](kenyon-251/Critical_Singular_Barrier/K251_critical_infinite_past_nonatomic.md).
+
 ## K263
 
 **Random Beltrami Coefficients in Small Disks on a Torus.** [Original question](https://aimath.org/WWN/randomzeros/arcc2.pdf#page=2) · [Revised PDF](kenyon-263/kenyon-263.pdf) · [Lean package](kenyon-263/Kenyon263.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733322).
