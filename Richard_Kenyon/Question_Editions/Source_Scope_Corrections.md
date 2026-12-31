@@ -369,7 +369,7 @@ The claimed glued independent Catalan polygon triangulation diameter exponent is
 
 ## K147
 
-**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25831207) · [Prior DOI](https://doi.org/10.5281/zenodo.25830781) · [Prior DOI](https://doi.org/10.5281/zenodo.25829893) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
+**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Current DOI (v5)](https://doi.org/10.5281/zenodo.25834367) · [Prior DOI](https://doi.org/10.5281/zenodo.25831207) · [Prior DOI](https://doi.org/10.5281/zenodo.25830781) · [Prior DOI](https://doi.org/10.5281/zenodo.25829893) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
 
 Source 1511.04068v2 Remark 1 contains distinct finite-second-moment and broad exceptional-regime characterization questions. The finite-second-moment Brownian excursion result, Brownian versus non-Brownian dichotomy, empirical frequencies and escaped degree were independently structurally reviewed without concrete defect; finer scaling limits and law-by-law characterization in exceptional regimes remain open. Both clauses share this catalog entry. The archive supports the specified renewal and finite inequalities, but the conditioned excursion convergence, escape analysis and exceptional-map characterization are written arguments, not end-to-end Lean.
 
