@@ -1,6 +1,6 @@
 # Additional source-question scope corrections
 
-**30 December 2026.** These revisions distinguish the specific written results and checked Lean declarations from the complete original source questions. The original files are retained in the historical DOI versions. The revised files are on GitHub; the old DOI remains identified until the new version is published. Original formal sources and historical verification receipts remain unchanged; no new kernel replay or proof of a stronger theorem is claimed.
+**30 December 2026.** These revisions distinguish the specific written results and checked Lean declarations from the complete original source questions. The original files are retained in the historical DOI versions. The revised files on GitHub are synchronized with the current verified DOI versions, retaining earlier versions for history. Original formal sources and historical verification receipts are retained; any fresh supporting Lean checks are separately identified, and no end-to-end principal verification is implied.
 
 ## K021
 
