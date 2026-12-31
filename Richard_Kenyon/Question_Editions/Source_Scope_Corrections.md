@@ -343,7 +343,7 @@ New independently reviewed stronger universal single zero-radius law realizing e
 
 ## K181
 
-**Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
+**Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829912) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
 
 Independently reviewed expanded parameter theory for Kenyon–Wilson pre-Lemma 1: negative uniform cube-root extension, sharp separated thresholds, growing detuning and joint singular order-zero windows, exact radial activity correction throughout near-critical regime with sharp fixed-q endpoints, all-A order-zero classification under stated mesh and tiny-factor conditions including a tuned far-supercritical root, fixed-q arbitrary activity/detuning classification under tiny-factor condition, singular subcritical A≤1 finite signed alias criterion across the whole h→0 regime, and exact negative-binomial Fourier alias characterization for nonsingular subcritical activity with polynomially growing q, including all detuning. Six written appendices and independent cross-reviews supplied. Uniform simultaneous arbitrary growing q with singular A approaching 1 outside the mesh regime, higher derivatives at singular factors, and arbitrary tiny-factor failures remain open. The far-supercritical cancellation is outside the original physical critical-resonance regime. No claim that all possible parameter trajectories have been classified. Original Kenyon181.zip retained byte-identically. Fresh supporting finite arithmetic checks ResonanceDetuning/ResonanceActivity are included in source bundle with trust-zero Lean and independent kernel passes, not analytic asymptotics. Principal new results are internally independently reviewed written proofs.
 
@@ -351,25 +351,25 @@ Internally reviewed full arithmetic alias error cluster formula in the nonsingul
 
 ## K191
 
-**Dense double-dimer chords and the Dirichlet arc loop ensemble.** [Source](https://arxiv.org/pdf/1007.2006v2#page=17) · [Revised paper](kenyon-191/kenyon-191.pdf) · [Lean](kenyon-191/Kenyon191.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732940).
+**Dense double-dimer chords and the Dirichlet arc loop ensemble.** [Source](https://arxiv.org/pdf/1007.2006v2#page=17) · [Revised paper](kenyon-191/kenyon-191.pdf) · [Lean](kenyon-191/Kenyon191.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829923) · [Prior DOI](https://doi.org/10.5281/zenodo.25732940).
 
 Answers the original Kenyon–Wilson Figure 6 dense-square chord invariance question, not only sequential continuum nodes: the unordered endpoint-pair point measure off the diagonal converges to the conformally invariant Dirichlet arc loop ensemble endpoint law for the full even square and independently matched perimeter-stripped square. The revised proof supplies a direct square-specific mixed inverse argument and a fiberwise conditional L² harmonic remainder repair. Two separate internal adversarial reviews audited the finite glued-board covariance, cited 2026 half-plane CLE4 convergence theorem's scope, companion 187 exterior-uniform Ward identity and companion 256 odd-height comparison, compactness, mixed parity covariance, tightness, separation and endpoint reconstruction; no specific remaining gap identified. The external theorem is credited, not itself re-proved; same-author companion arguments and the joint proof await specialist validation. No assertion of full arc curve-topology convergence. Original finite covariance and cut-reconstruction Lean archive byte-identical; principal simultaneous analytic theorem is a reviewed written candidate, not end-to-end Lean or external specialist-confirmed.
 
 ## K114
 
-**Path and graph metric limits of uniform bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=24) · [Revised paper](kenyon-114/kenyon-114.pdf) · [Lean](kenyon-114/Kenyon114.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732499).
+**Path and graph metric limits of uniform bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=24) · [Revised paper](kenyon-114/kenyon-114.pdf) · [Lean](kenyon-114/Kenyon114.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829936) · [Prior DOI](https://doi.org/10.5281/zenodo.25732499).
 
 KMSW §4.2 asks stronger uniform embedded-path convergence and a separate ordinary graph-metric GHPU convergence. The coarse conformal embedding transfer, based on the express Holden–Yu theorem, was independently reviewed. The original graph-metric candidate's local passage rigidity and extensive subsequent conditioning chain still lack complete independent proof review. Preserve both the supported conformal result and explicit unverified candidate for the stronger metric claim. Finite coupling, counting and comparison lemmas. No end-to-end formalization of the conformal or graph-metric scaling theorem.
 
 ## K254
 
-**Algebraic relations among dimer and Ising energy correlations.** [Source](https://arxiv.org/pdf/1404.1354v2#page=2) · [Revised paper](kenyon-254/kenyon-254.pdf) · [Lean](kenyon-254/Kenyon254.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733303).
+**Algebraic relations among dimer and Ising energy correlations.** [Source](https://arxiv.org/pdf/1404.1354v2#page=2) · [Revised paper](kenyon-254/kenyon-254.pdf) · [Lean](kenyon-254/Kenyon254.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829946) · [Prior DOI](https://doi.org/10.5281/zenodo.25733303).
 
 Kenyon–Pemantle 1404.1354v2 p2 deliberately asks in what sense local identities exhaust relations. The fixed-graph toric support, universal dimer ideal with urban-renewal auxiliary charts, and Ising energy ideal via Pfaffian condensation answer the expressly stated algebraic interpretation. No assertion that physical Yang–Baxter moves suffice for arbitrary marked interior bonds. Supporting algebraic identities in the Lean archive; the full geometric and universal ideal construction is written.
 
 ## K148
 
-**Gibbs laws, torus limits and coexistence in the periodic five-vertex model.** [Source](https://arxiv.org/pdf/2101.04195v3#page=4) · [Revised paper](kenyon-148/kenyon-148.pdf) · [Lean](kenyon-148/Kenyon148.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732736).
+**Gibbs laws, torus limits and coexistence in the periodic five-vertex model.** [Source](https://arxiv.org/pdf/2101.04195v3#page=4) · [Revised paper](kenyon-148/kenyon-148.pdf) · [Lean](kenyon-148/Kenyon148.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829963) · [Prior DOI](https://doi.org/10.5281/zenodo.25732736).
 
 Kenyon–Prause arXiv:2101.04195v3 §§2.1–2.2 asks existence, uniqueness and selection across fixed-winding/field ensembles. Independently checked Part I concrete answers include coordinate-side nonuniqueness, explicit smooth-field nonuniqueness, positive-diagonal equal mixture, approach to full occupancy and distinct full/one-vacancy limits above one, including a floor-sector nonconvergence counterexample. Parts II–VI have since received substantive separate internal written review, including the full open pure-liquid chain. Individual gate, finite comparison and algebraic supporting statements are verified. Long-range Gibbs uniqueness, contour selection and ensemble limit theorems are written candidate arguments, rather than end-to-end Lean.
 
