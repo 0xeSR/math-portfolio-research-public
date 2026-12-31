@@ -1,0 +1,519 @@
+\section{K268 --- exact bush distribution and exact first-order
+asymptotics}\label{k268-exact-bush-distribution-and-exact-first-order-asymptotics}
+
+\textbf{Status:} new complete written proof candidate, passed separate
+independent internal mathematical review of \S{}\S{}3--6; no end-to-end Lean
+claim. It depends on the already internally reviewed K239 candidate for
+the weighted shell bounds, unparametrized loop convergence, and local
+Fourier estimates. It does NOT assume the stronger natural-length limit
+which was removed from the old K239 manuscript. It establishes that
+missing limit weakly and in the first moment, enough to determine the
+K268 mass and tail constants and the normalized conditional perimeter
+law. It does not claim convergence of all positive moments.
+
+\subsection{1. Exact source and first
+statement}\label{exact-source-and-first-statement}
+
+Kenyon, \emph{Spanning forests and the vector bundle Laplacian},
+arXiv:1001.4028v3, p.~4, introduction: ``What is the distribution of the
+`bush size,' the finite component of the tree obtained by removing a
+single random edge?'' See https://arxiv.org/pdf/1001.4028v3\#page=4 .
+This question asks the size law, not specifically an explicit elementary
+expression for its asymptotic constant. The exact determinant
+probability formula below is unconditional, including the
+infinite-volume Palm convention. The asymptotics below substantially
+strengthen the prior conditional answer: an actual exact
+(continuum-defined positive finite) mass/tail constant and weak
+conditional perimeter law.
+
+Let T be the full-plane nearest-neighbor UST on Z\textsuperscript{2}, almost surely
+connected and one-ended by the USF theorem
+(Benjamini--Lyons--Peres--Schramm). Orient toward its end. Let B be the
+finite component of deleting the outgoing edge of 0; write
+K=\textbar B\textbar{} and P=\textbar\ensuremath{\partial}B\textbar, counting edge boundary
+in the lattice.
+
+\textbf{Exact theorem.} Let A\_k be a list of representatives of every
+translation class of finite connected k-site sets S. Choose an arbitrary
+boundary edge e\_S of S. Let U be the transfer-current kernel of the
+whole-plane UST, restricted to any orientation of the selected edges.
+Then for all integers k,l\ensuremath{\ge}1 \[
+ \Pr(K=k,P=l)=l\sum_{S\in A_k,\;|\partial S|=l}\det(I-U_{\partial S\setminus\{e_S\}}).
+\]This is finite, exact and computable as a rational-coefficient
+polynomial in t=1/\ensuremath{\pi} of degree \ensuremath{\le}2k+1. In particular p\_k is the sum over
+l=1,\ldots,2k+2, and the law sums to one.
+
+\textbf{Proof of Palm and infinite-volume exactness.} Every vertex has
+exactly one outgoing edge and every unoriented tree edge occurs exactly
+once as an outgoing edge, a translation-equivariant bijection. For a
+square Q\_N, the number of T edges with both endpoints in Q\_N differs
+from \textbar Q\_N\textbar{} by at most the number of sites in its inner
+vertex boundary (outgoing edges with tail inside, head outside).
+Conditional on T, the uniform measures on outgoing edges with tail in
+Q\_N and internal edges have total variation discrepancy at most
+O(N/\textbar Q\_N\textbar), uniformly in T. Taking expectations and
+using stationarity gives the B law as the limiting tree-edge counting
+Palm law. Equivalently a fixed horizontal lattice bond conditioned
+present has the same finite-side law: its two possible directions
+contribute disjoint equal probabilities by translation and reflection,
+and at 0 each outgoing direction has one fourth of the joint probability
+of any shape-independent size/perimeter event by quarter-turn
+invariance. Since the bond is present with probability 1/2,
+normalization cancels. The tree is one-ended and both infinite rays
+merge, so cutting any edge leaves exactly one finite and one infinite
+component; no probability is missing.
+
+For fixed finite S, connected or not, avoiding all cut edges except one
+e forces precisely one crossing in a connected tree. The induced
+restrictions on the two sides must then be trees: a simple path between
+two vertices on the same side cannot traverse that sole crossing twice.
+If the outside or inside lattice subgraph is disconnected, the event is
+impossible. In a finite wired approximation containing S and its
+neighboring sites, on the sole-crossing event exchange e with another e'
+of the same cut. It gives a bijection of spanning trees with inverse
+reverse exchange, hence equal probabilities. Passing to the infinite UST
+uses convergence of the finite cylinder events (all cut edges finite).
+Thus the value d(S) is independent of e\_S. The transfer-current theorem
+via inclusion-exclusion gives d(S)=det(I\ensuremath{-}U\_F) with F=\ensuremath{\partial}S\{e\_S\};
+changing orientations conjugates by signs and leaves determinant
+unchanged. When S contains 0, B=S iff the sole exit's inside endpoint is
+0: every site in S must reach the infinite end by that exit, and a ray
+from outside cannot enter and leave that edge without repeating it. Sum
+over placements of S containing 0, translating each possible inside
+endpoint to 0. Each boundary edge counted exactly once, even if multiple
+boundary edges share a vertex. A finite set has trivial translation
+stabilizer. Summing over shapes gives the displayed formula. On a
+positive shape event the inside tree is independently uniform, and the
+exit edge is uniform over cut edges before translation, by independent
+exchange/replacement.
+
+The lists A\_k can be generated by considering k-cell connected sets
+within {[}0,k\ensuremath{-}1{]}\textsuperscript{2} with coordinate minima zero (every pair in a
+connected set joins by a path \ensuremath{\le}k\ensuremath{-}1). Connectivity implies at least k\ensuremath{-}1
+adjacent pairs, so l=4k\ensuremath{-}2(\#adjacent pairs)\ensuremath{\le}2k+2. The whole-plane
+potential kernel a for the combinatorial Laplacian satisfies a(0)=0,
+a(1,0)=1/4 and \[
+ a(j,j)=\frac1\pi\sum_{i=1}^j(2i-1)^{-1}.
+\] (The torus integral and harmonicity are already derived in prior
+K268. The transfer-current entry
+U((x,y),(u,v))=a(y\ensuremath{-}u)\ensuremath{-}a(x\ensuremath{-}u)\ensuremath{-}a(y\ensuremath{-}v)+a(x\ensuremath{-}v).) Every value a(m,n) is
+constructed by symmetry and the discrete recurrence: for gap d=m\ensuremath{-}n=1,
+a(n+1,n)=2a(n,n)\ensuremath{-}a(n,n\ensuremath{-}1) from diagonal harmonicity, starting a(1,0).
+For gap d\ensuremath{\ge}2, first compute n=0 by harmonicity at (m\ensuremath{-}1,0), using
+reflection in the second coordinate; then increase n in that gap via
+a(m,n)=4a(m\ensuremath{-}1,n)\ensuremath{-}a(m\ensuremath{-}2,n)\ensuremath{-}a(m\ensuremath{-}1,n\ensuremath{-}1)\ensuremath{-}a(m\ensuremath{-}1,n+1). The term a(m\ensuremath{-}1,n\ensuremath{-}1) has
+same gap and smaller n; all others have smaller gap. This computes all
+affine rational combinations of 1 and t. A determinant of order
+\ensuremath{\le}l\ensuremath{-}1\ensuremath{\le}2k+1 yields exact rational polynomial, as claimed. This is a
+computable expression (not an efficient enumeration claim). Existing
+first two exact masses 8t\textsuperscript{2}\ensuremath{-}16t\textsuperscript{3}, and 27/8\ensuremath{-}54t+282t\textsuperscript{2}\ensuremath{-}576t\textsuperscript{3}+384t\textsuperscript{4} remain
+valid.
+
+\subsection{2. Exact relation to unicycle
+law}\label{exact-relation-to-unicycle-law}
+
+This uses no new scaling statement. For connected, co-connected S, the
+finite lattice edge cut \ensuremath{\partial}S is a bond (minimal nonempty cut). Its dual
+edges form a finite even-degree graph (round each square the number of
+in/out transitions is even). Any simple dual cycle in this graph
+disconnects the primal lattice; minimality forces that single cycle to
+exhaust the cut, so it is a simple polygon C. Conversely the site
+interior/exterior of a simple dual polygon are connected in side
+adjacency: connect generic interior (or exterior) cell-center points by
+a path in the polygon interior (or unbounded exterior), perturb to avoid
+grid vertices, and record consecutive crossed cell edges. Thus positive
+shape translation classes correspond to dual polygon translation classes
+with area A=k and length L=l. These identifications apply before the
+Palm translation to 0. Dual complement of the UST is the full-plane dual
+UST. Avoiding every cut edge except e is exactly the event C\{e\emph{\}
+lies in the dual tree; the remaining edge e} cannot lie there (would
+create a cycle). Let w(C) denote the latter probability for any placed
+polygon; independent of choice by single-edge deletion/addition. By K239
+normalization the infinite unicycle translation-class law is
+\(\mathcal P(C)=8w(C)\), with total mass one; the factor uses
+square-grid unicycle-to-tree ratio 1/8 per vertex. Thus \[
+ \Pr(K=k,P=l)=\frac{l}{8}\mathcal P(A=k,L=l).
+\] This also verifies normalization directly: summing over k,l gives 1
+by Palm one-endedness, so \(\sum_C Lw(C)=1\), equivalently E\_\ensuremath{\mathcal P} L=8. The
+identity is exact, not a finite-box asymptotic. It implies E K=\ensuremath{\infty}
+independently by summing probabilities that x has 0 on its ray, using
+stationarity and the infinite outgoing ray.
+
+\subsection{3. New natural-length joint vague limit: a uniform
+weighted-net
+argument}\label{new-natural-length-joint-vague-limit-a-uniform-weighted-net-argument}
+
+Put \ensuremath{\kappa}=5/4, r\ensuremath{\to}\ensuremath{\infty} (positive real scales), and define an intensity on
+translation classes of polygons by \[
+ \eta_r=r^2\sum_{C}w(C)\delta_{(A(C)/r^2,L(C)/r^\kappa)}.
+\] We prove joint vague convergence on a\textgreater0, y\ensuremath{\ge}0, not just the
+area marginal. Specifically the limit is \[
+ \eta(da,dy)=c_0 a^{-2}\,da\;\text{Law}(a^{\kappa/2}Z)(dy),
+ \quad c_0=1/(4\pi),\quad Z\sim\rho,
+\] where \ensuremath{\rho} is an exact probability on (0,\ensuremath{\infty}) and its mean m\textsubscript{1} is finite
+and positive. The limiting scaled length in a joint limit with an
+unparametrized simple loop is a fixed lattice conversion constant times
+its 5/4-dimensional Minkowski content. This is the missing
+natural-length convergence. We give the argument rather than assuming it
+from convergence of unparametrized loops.
+
+\textbf{External inputs, all exact primary references.} (i)
+Barlow--Croydon--Kumagai, arXiv:1407.5162, Prop. 2.9 (2.13--2.15) and
+Prop. 2.8. (ii) Benoist--Dumaz--Werner, \emph{Near-critical spanning
+forests and renormalization}, arXiv:1503.08093, Prop. 13, p.~26,
+establishes whole-plane UST finite subtrees at deterministic point
+approximations converge in law with natural parametrization. Their \S{}2.3
+measures discrete length by \ensuremath{\delta}\^{}\{1/4\}/\ensuremath{\iota} times Euclidean length,
+i.e.~\ensuremath{\iota}\^{}\{-1\} r\^{}\{-\ensuremath{\kappa}\} times number of edges; denote the same
+positive constant \ensuremath{\iota} here. The theorem makes the natural parametrization
+of each finite-net path its 5/4 Minkowski-content length. Their related
+\S{}4.1 Lemma 8 and proof of Prop. 3 concern a specific dual cycle upon
+deleting a length-sampled edge of a fixed UST branch; credit that
+closely related prior result, not a new natural-parametrization theorem.
+Our extension below handles the complete localized polygon intensity
+using K239's uniform L\textsuperscript{2} density rather than a particular cut-edge law.
+(iii) Kassel--Kenyon arXiv:1211.6974 Theorem 20, Cor. 22 and Lemma 12:
+unparametrized area-squared-tilted loop scaling, simple positive-area
+loops locally absolutely continuous to SLE\textsubscript{2}. Standard SLE\textsubscript{2} Minkowski
+content is finite and atomless on compact naturally parametrized subarcs
+(Lawler--Rezaei); by the local absolute continuity the same holds on all
+compact local arcs of these simple loops. Cover a nonconstant compact
+loop by finitely many local arcs inside countably many chart pairs;
+content on each finite subarc is additive and gives an atomless finite
+measure on the curve. Agreement on overlaps follows from content being
+trace-defined; one can partition into finitely many arcs whose
+intersections are endpoints of zero measure, with separated compact
+trimmed subarcs to justify additivity. Denote this natural measure by
+m\_\ensuremath{\gamma}. No convergence of lengths of the full lattice loop is assumed.
+
+\textbf{Reviewed K239 inputs.} For unweighted polygon mass w, the
+weighted diameter-shell lemma gives for p\ensuremath{\ge}0 (p=0 by first part): \[
+ \sum_{d\le D(C)<2d} w(C)L(C)^p \le C_p d^{\kappa p-2}.
+\] In its proof, for all missing nearest-neighbor edges e of the
+ordinary infinite UST T whose fundamental cycles C\_e lie in a box of
+radius b r and have diameter \ensuremath{\ge}a r, define Z\_r(T)=\ensuremath{\Sigma}\_e 1/L(C\_e). For
+any fixed b,a\textgreater0, \(\sup_r E[Z_r^2]<\ensuremath{\infty}\), by the already
+reviewed exact coupled primal/dual net counting in K239. The same proof
+there gives this for any fixed positive diameter-to-box ratio. Area
+marginal scaling and exact c\textsubscript{0} from K239 \S{}Integrated tail. The proof of
+K239's unparametrized vague convergence extends unchanged to any bounded
+continuous test of the rescaled \emph{positioned loop trace} with
+continuous cutoffs on area away from zero, bounded diameter and bounded
+centroid location: compare central patterns with a large fixed smooth
+disk via its determinant comparison, divide test by scaled area\textsuperscript{2}, use
+Kassel--Kenyon convergence and the area\textsuperscript{2} normalization, then enlarge
+disk. The geometric area and centroid continuity at a positive-area
+simple limiting loop is exactly K239's winding-indicator argument. This
+supplies unique marginal contour measures on all such compact-scale
+localizations, not yet the length coordinate.
+
+Fix such a nonnegative continuous cutoff h of the scaled positioned
+loop, with 0\ensuremath{\le}h\ensuremath{\le}const, supported on A/r\textsuperscript{2}\ensuremath{\ge}a\textsubscript{0}\textgreater0 and D/r\ensuremath{\le}b\textsubscript{0},
+centroid in a fixed compact region. All counted cycles are contained in
+B(b r) and have diameter \ensuremath{\ge}a r for fixed b,a (area \ensuremath{\le}diam\textsuperscript{2}). On pairs
+(T,e) put \textbf{finite measure} \[
+ d\mathcal M_r(T,e)=d\Pr_{UST}(T)\, \frac{h(C_e/r)}{L(C_e)}
+ \mathbf1_{e\notin T}.
+\] The marginal on each positioned C/r is exactly w(C) h(C/r), by the
+deletion identity: for each edge e of C, the event that C\ensuremath{\setminus}e is contained
+in T implies e absent and fundamental cycle C; the L choices weighted by
+1/L yield w(C). The T marginal has density at most const Z\_r. If its
+mass tends to zero, convergence of bounded joint tests is trivial, and
+first moment contributions can be controlled by the uniform second
+moment of normalized cycle length from the shell lemma on this fixed
+localization (Cauchy--Schwarz). Otherwise normalize by its mass, which
+tends to a positive constant by contour marginal convergence. Call the
+resulting probability Q\_r. Its T density has uniformly bounded L\textsuperscript{2} norm
+under the original UST law. Therefore any event of ordinary tree
+probability \ensuremath{\varepsilon} has Q\_r probability at most C\ensuremath{\surd}\ensuremath{\varepsilon}. Finite-net path laws
+under Q\_r are tight; all their weak limit marginals are absolutely
+continuous with L\textsuperscript{2} bound w.r.t. the ordinary limiting finite-net laws,
+since \textbar E\_Q f\textbar\ensuremath{\le}C (E\_P \textbar f\textbar\textsuperscript{2})\^{}1/2 passes
+to the limit for bounded continuous f, then to all measurable f by
+density. In particular the natural parametrization property of every
+deterministic finite-net path persists in every subsequential Q limit.
+This use of bounded density requires no limiting law of the T marginal
+itself.
+
+\textbf{Deterministic nets and projection in a tree.} For each j choose
+K\_j\ensuremath{\to}\ensuremath{\infty} so rapidly that c exp(-c
+K\_j\textsuperscript{\{1/16\})\ensuremath{\le}2}\{-8j\}; pick B\textsubscript{0}\textgreater b a fixed
+disk radius containing all counted polygons. Apply BCK Prop. 2.9 with
+k=K\_j and lattice r\_j=2 B\textsubscript{0} r exp(-K\_j\^{}\{1/32\}), so R\_1=2 B\textsubscript{0} r,
+R\_2=r\_j exp(K\_j\^{}\{1/16\}). Choose a deterministic finite set of
+macroscopic net locations D\_j with scaled spacing smaller than
+r\_j/(36K\_j\textsuperscript{2}r), covering the ball of radius 6 R\_2/r; rounding its
+points to the lattice gives the required cover for all sufficiently
+large r (fixed j). Include all previous net points so sets nested; extra
+points cannot hurt. Let H\_\{j,r\} be the subtree spanned by rounded
+D\_j in the infinite UST T. The BCK good event ensures simultaneously
+every x in B(B\textsubscript{0}r) has a net vertex within graph distance at most 4
+r\_j\textsuperscript{\ensuremath{\kappa}/K\_j}\{1/4\} and one (not necessarily the same)
+within diameter metric 2r\_j/K\_j. Its ordinary failure probability
+\ensuremath{\le}2\^{}\{-8j\}. The unique projection \ensuremath{\pi}\_H(x) of x onto the subtree H is
+the same first intersection on the path to \emph{any} H vertex, so both
+estimates apply to that one projection, even if the chosen net vertices
+differ. In particular the unique path from x to \ensuremath{\pi}\_H(x) has length \ensuremath{\le}\ensuremath{\varepsilon}\_j
+r\^{}\ensuremath{\kappa}, diameter \ensuremath{\le}d\_j r, with deterministic \ensuremath{\varepsilon}\_j,d\_j\ensuremath{\to}0. Every e
+considered under Q\_r has endpoints x\_r,y\_r in this central box
+separated by a single lattice edge. Its fundamental tree path
+P\_r={[}x\_r,y\_r{]} (exclude e) intersects H\_\{j,r\} in at most one
+subpath. If projections differ, this intersection is exactly
+P'\_jr={[}\ensuremath{\pi}\_H(x\_r),\ensuremath{\pi}\_H(y\_r){]}; the two omitted original-path tails
+have combined length \ensuremath{\le}2\ensuremath{\varepsilon}\_j r\^{}\ensuremath{\kappa}, and are contained within d\_j r+1 of
+the midpoint of e. If projections coincide, the original path has length
+\ensuremath{\le}2\ensuremath{\varepsilon}\_j r\^{}\ensuremath{\kappa} (or entirely meets H in one point), and both tails
+likewise confined. For sufficiently large j with 2d\_j smaller than the
+fixed lower diameter of the loop, projections necessarily differ on the
+good event. Each retained P'\_jr lies along some full tree path between
+two of the finitely many net vertices (in the finite span, extend
+endpoints toward leaves unless already leaves). Encode that pair and the
+two selected normalized length parameters on the naturally parametrized
+net path. This is independent of how they were selected by the loop.
+
+\textbf{Pass to the limit.} Fix any sequence r\_n\ensuremath{\to}\ensuremath{\infty}. Under Q\_r joint
+data are tight: unparametrized C/r and scaled missing-edge midpoint p\_r
+(bounded by localization); Y\_r=L/r\^{}\ensuremath{\kappa} (second moment bounded by
+weighted shell and translations in the fixed central region); for each j
+all naturally parametrized net paths, the selected pair and interval
+endpoints with length bounded by net-path lengths, and the BCK good
+flag. On bad flags a default empty path representation is permitted. For
+countably many j use product tightness and a diagonal subsequence, then
+Skorokhod on this countable product of separable metric spaces. Net-path
+convergence includes their total natural times and uniform parametrized
+curves with constant extension at terminal time (BDW Prop.13). Each
+limit net path a.s. has its 5/4 Minkowski-content natural
+parametrization by the bounded density argument. Good flags are
+eventually constant for each j under this coupling. Their limiting
+failure probabilities are summable, since under Q\_r they are
+\ensuremath{\le}C\ensuremath{\cdot}2\^{}\{-4j\}; Borel--Cantelli implies all sufficiently large j good
+a.s. The loop marginal limit \ensuremath{\gamma} is a nonconstant simple loop, with p\ensuremath{\in}\ensuremath{\gamma}
+the limit of p\_r. On a fixed eventual good j the retained path limit
+\ensuremath{\Gamma}\_j is an oriented subarc of a limiting net path, with its natural
+measure equal to \ensuremath{\iota}\^{}\{-1\} times the limit of the scaled number of
+retained lattice edges. Indeed time endpoints converge, the path uniform
+convergence and simplicity ensure that subarc property; even a zero
+interval has zero content. By Hausdorff containment it is a subset of \ensuremath{\gamma},
+and because the only omitted tails and closing edge lie within d\_j+o(1)
+of p\_r, \ensuremath{\Gamma}\_j contains every point of \ensuremath{\gamma} at distance \textgreater d\_j
+from p.~The total scaled number Y of loop edges differs from
+\ensuremath{\iota}\ensuremath{\cdot}m\_\ensuremath{\gamma}(\ensuremath{\Gamma}\_j) by at most 2\ensuremath{\varepsilon}\_j (closing edge contributes o(1)). Since
+m\_\ensuremath{\gamma} is finite and atomless and p belongs to \ensuremath{\gamma}, \[
+ m_\ensuremath{\gamma}(\ensuremath{\gamma}\setminus \ensuremath{\Gamma}_j)\le m_\ensuremath{\gamma}(\gamma\cap B(p,2d_j))\longrightarrow0.
+\] It follows that every joint subsequential limit obeys \textbf{Y=\ensuremath{\iota}
+m\_\ensuremath{\gamma}(\ensuremath{\gamma})} a.s. This is a deterministic measurable functional of the
+unparametrized loop trace, independent of the added tree/net coupling.
+The contour marginal is unique; hence the local joint law is unique.
+Subsequence compactness proves convergence of the entire localized
+intensity including Y. The argument avoids both a moving-slit natural
+LERW theorem and the unproved assertion that unparametrized curve
+convergence alone implies length convergence.
+
+For completeness, the same comparison proves uniqueness even without
+assuming from local absolute continuity a priori a global finite content
+measure for the whole loop. Include in the joint tight data the positive
+measures \ensuremath{\lambda}\_r=r\^{}\{-\ensuremath{\kappa}\}\ensuremath{\Sigma}\_\{edge e' of C\} \ensuremath{\delta}\_\{midpoint(e')/r\},
+which have bounded support and tight total mass Y\_r. Their weak limit \ensuremath{\lambda}
+has mass Y. On each eventual good j, the measure \ensuremath{\lambda}'\emph{\{j,r\}
+restricted to the retained subpath differs from \ensuremath{\lambda}\_r by a positive
+omitted measure with mass \ensuremath{\le}2\ensuremath{\varepsilon}\_j+o(1) (including the closing edge). By
+convergence in natural parametrization of the net path and its selected
+time interval, the weak limit \ensuremath{\lambda}\_j of \ensuremath{\lambda}'}\{j,r\} is precisely \ensuremath{\iota} times
+the pushforward of natural time on \ensuremath{\Gamma}\_j, i.e.~its trace-defined finite
+atomless content measure. Positivity and the mass bound persist under
+weak convergence: \ensuremath{\lambda}\ensuremath{-}\ensuremath{\lambda}\_j is positive of mass \ensuremath{\le}2\ensuremath{\varepsilon}\_j. Thus \ensuremath{\lambda}\_j\ensuremath{\to}\ensuremath{\lambda} in
+total variation, making \ensuremath{\lambda} atomless (the singleton masses of every \ensuremath{\lambda}\_j
+vanish). For each compact subarc of \ensuremath{\gamma} avoiding p, all sufficiently large
+good \ensuremath{\Gamma}\_j contain that subarc; by the trace-defined content measure on
+the net path, \ensuremath{\lambda} restricts to its content multiplied by \ensuremath{\iota}. This is enough
+for unique determination even if the deleted-edge points vary between
+different subsequential laws: for a fixed \ensuremath{\gamma} and any possible \ensuremath{\lambda},\ensuremath{\lambda}' with
+corresponding p,p', both agree with the same trace-defined content on
+every compact subarc avoiding \{p,p'\} and both give zero mass to those
+two points. Such arcs exhaust the complement of the two points in the
+simple closed curve, so \ensuremath{\lambda}=\ensuremath{\lambda}'. This argument proves uniqueness of the
+limiting conditional length measure over \ensuremath{\gamma} via any regular conditional
+distribution of the tight joint data, and makes the trace-defined length
+identification independent of the chosen root, without a separate global
+content assumption.
+
+Now let \ensuremath{\psi}\ensuremath{\ge}0 be compact continuous with integral one, apply the preceding
+localization and test a bounded continuous function of (A/r\textsuperscript{2},L/r\^{}\ensuremath{\kappa})
+supported on a=A/r\textsuperscript{2} in {[}a\textsubscript{0},b\textsubscript{0}{]}, with factor \ensuremath{\psi}(centroid/r) and a
+continuous diameter cutoff \ensuremath{\le}B r. Uniform translation Riemann sums
+r\^{}\{-2\}\ensuremath{\Sigma}\_z \ensuremath{\psi}((centroid+z)/r)\ensuremath{\to}1 identify the positioned mass with
+\ensuremath{\eta}\_r. The large-diameter error for a bounded test is O(B\^{}\{-2\}) by
+the shell lemma; with one factor Y it is O(B\^{}\{\ensuremath{\kappa}-2\}), since
+\ensuremath{\kappa}\textless2. To make all needed moment passages explicit, local diameter
+cutoff gives uniform second moments after placing polygons and scaling,
+and the large-diameter tail just bounded is uniform for first moment.
+Therefore the joint limit exists on a\textgreater0 and has convergence
+against bounded continuous a-compact tests and first moment in y. The
+area marginal is K239's c\textsubscript{0} a\^{}\{-2\} da. Scaling exactly gives \[
+ \eta_r\bigl\{(t a,t^{\kappa/2}y):(a,y)\in E\bigr\}= t^{-1}\eta_{\sqrt t r}(E),
+\] hence the same relation in the unique limiting measure \ensuremath{\eta}. In
+coordinates (a,z=y/a\^{}\{\ensuremath{\kappa}/2\}), dilation affects only a and the
+measure has factor a\^{}\{-2\} da: for each Borel z set, multiply the
+resulting a measure by a, take log a, and use uniqueness of locally
+finite translation-invariant (Haar) measure; the dependence on z is a
+finite measure with total c\textsubscript{0} obtained by integrating a\ensuremath{\in}{[}1,2{]}. Thus \ensuremath{\eta}
+has the stated product decomposition. \ensuremath{\rho} is supported on positive z since
+the limiting simple nondegenerate local-SLE arcs have positive content
+(alternatively use K239 lower-length bound). Its first moment m\textsubscript{1} is
+finite from the uniform first moment on a\ensuremath{\in}{[}1,2{]}, positive from
+support. For example the constant is exactly \[
+ m_1 = 8\pi \int_{1\le a\le2} a^{-5/8}y\,\eta(da,dy).
+\] No number or closed elementary value of m\textsubscript{1} is asserted.
+
+\subsection{4. Exact-area conditional weak limit via K239 Fourier
+smoothing}\label{exact-area-conditional-weak-limit-via-k239-fourier-smoothing}
+
+Keep K239's positioned measure \ensuremath{\nu}=\ensuremath{\chi}\textsubscript{0} \ensuremath{\mu} (polygon encloses 0), so
+\ensuremath{\nu}(A=j)=j\ensuremath{\cdot}\ensuremath{\mathcal P}(A=j)/8 and for any function of length the analogous relation
+holds. With k integer, R=\ensuremath{\surd}k and Y=L/R\^{}\ensuremath{\kappa}, fix T\ensuremath{\ge}0 and consider \[
+ Q_k(T,j):=k\nu[\exp(-TY)\mathbf1_{A=j}].
+\] We claim \[
+ Q_k(T,k)\longrightarrow c_0\int e^{-Tz}\rho(dz).
+\] Use K239 \S{}local Fourier and \S{}matching lower scale. For central
+E=\{\ensuremath{\chi}\textsubscript{0}=1,m(C)\ensuremath{\le}BR\} use finite comparison box of radius M=\ensuremath{\lambda}BR with fixed
+B large, \ensuremath{\lambda} large. Its local Fourier transform with Laplace weight
+e\^{}\{-TY\}, after inserting the same smooth f(A/k) identically one
+near 1, obeys for each q\textsubscript{1}\textgreater2 a bound
+C\_\{B,\ensuremath{\lambda},T,q\textsubscript{1}\}(1+\textbar u\textbar)\^{}\{-q\textsubscript{1}\} on
+\textbar u\textbar\ensuremath{\le}\ensuremath{\pi}k, by K239's reviewed conditional independent-block
+product argument. That proof uses arbitrary finite T\ensuremath{\ge}1; for
+0\textless T\textless1 the same bound follows with T replaced by 1 in
+the upper estimates, and T=0 already proved. Fourier inversion and
+\textbar exp(-iuj/k)\ensuremath{-}exp(-iu)\textbar\ensuremath{\le}\textbar u\textbar\textbar j-k\textbar/k
+give a Lipschitz bound for the central finite Q coefficient. Transfer
+positive area-point masses under determinant comparison (ratio
+1+O(\ensuremath{\lambda}\^{}\{-2\})), not the signed transform; since e\^{}\{-TY\}\ensuremath{\le}1 and
+K239 pointbounds hold for weight 1, its discrepancy \ensuremath{\le}C \ensuremath{\lambda}\^{}\{-2\}.
+Outer shells in infinite Q have tail \ensuremath{\le}C B\^{}\{-\ensuremath{\delta}\} uniformly j/k near
+one by those same pointbounds. Therefore averaging
+j=k,\ldots,floor((1+\ensuremath{\varepsilon})k) gives \[
+ \left|Q_k(T,k)-\frac1{\lfloor\varepsilon k\rfloor+1}\sum_{j=k}^{\lfloor(1+\varepsilon)k\rfloor}Q_k(T,j)\right|
+ \le C B^{-\delta}+C\lambda^{-2}+C_{B,\lambda,T}\varepsilon.
+\] On the other hand, the \textbf{new} joint intensity limit (\S{}3) gives
+\[
+ \sum_{k\le j\le(1+\varepsilon)k}\nu[e^{-TY}\mathbf1_{A=j}]
+ \to c_0\int_1^{1+\varepsilon} a^{-1}\int e^{-T a^{5/8} z}\rho(dz)\,da.
+\] Endpoint atom issues vanish since \ensuremath{\eta} has continuous a marginal.
+Multiply by k/(floor(\ensuremath{\varepsilon}k)+1) for the average. First k\ensuremath{\to}\ensuremath{\infty}, then take B and
+\ensuremath{\lambda} large, then \ensuremath{\varepsilon} small. The last integral divided by \ensuremath{\varepsilon} converges by
+bounded continuity to c\textsubscript{0} times the Laplace transform of \ensuremath{\rho}. This proves
+the claim. Divide by Q\_k(0,k)\ensuremath{\to}c\textsubscript{0}, giving convergence of conditional
+Laplace transforms for every T\ensuremath{\ge}0; the continuity theorem gives \[
+ \mathcal P(L/k^{5/8}\in\cdot\mid A=k)\Rightarrow\rho.
+\]
+
+\subsection{5. Uniform integrability at exact area (first
+moment)}\label{uniform-integrability-at-exact-area-first-moment}
+
+It remains to control the mean, not just weak convergence. K239 already
+proves k\ensuremath{\nu}{[}Y 1\_\{A=k,m\textgreater BR\}{]}\ensuremath{\le}C B\^{}\{-\ensuremath{\delta}\}, uniformly in
+k. For fixed central B prove the additional estimate \[
+ k\nu[Y^2\mathbf1_{A=k,m\le BR}]\le C_B.
+\] Here is the required extension of K239 local Fourier. In the same
+fixed finite comparison M=\ensuremath{\lambda}\textsubscript{0}BR, the perimeter weight Y=Y\textsubscript{0}+\ensuremath{\Sigma}\_i Y\_i is a
+sum of nonnegative block weights and an outside weight Y\textsubscript{0} measurable
+given the skeleton. Expand its square into products Y\textsubscript{0}\textsuperscript{2}, 2Y\textsubscript{0}Y\_i, Y\_i\textsuperscript{2}
+and 2Y\_iY\_j. On a good skeleton with n qualifying independent blocks,
+the Fourier frequency analysis of K239 gives strict contraction factor
+\ensuremath{\rho}\textsubscript{0}\textless1 for each untouched qualifying block. Each square term
+touches \textbf{at most two blocks}, so the absolute value of its
+conditional weighted Fourier expectation is bounded by
+\ensuremath{\rho}\textsubscript{0}\^{}\{max(n\ensuremath{-}2,0)\} times its nonnegative unweighted conditional
+moment. Sum all terms: the resulting bound is at most
+\ensuremath{\rho}\textsubscript{0}\^{}\{max(n\ensuremath{-}2,0)\} E{[}Y\textsuperscript{2}\textbar skeleton{]}. This exact step
+accounts for coincident block indices and needs no assumption on
+dependence of a block's volume and perimeter. Integrating good skeletons
+uses the uniform second moment. The contribution of bad skeletons in
+E\ensuremath{\cap}W\_R (where the cutoff g is supported) is bounded by Cauchy--Schwarz,
+using fourth moment of Y and the reviewed K239 exponentially small
+qualification failure. The needed unconditional central fourth moment
+under \ensuremath{\sigma}\_V follows from the reviewed diameter shell lemma exactly as its
+stated arbitrary fixed positive moment extension (D/R and M/R fixed).
+The remaining high Fourier v contribution is controlled by rapid decay
+of the cutoff and finite second moment, exactly as K239. Thus the
+central transform with Y\textsuperscript{2} has arbitrary power decay
+C\_\{B,q\textsubscript{1}\}(1+\textbar u\textbar)\^{}\{-q\textsubscript{1}\}. Lattice inversion yields
+the claimed second-moment area-point bound on the central event, and
+transfer \emph{positive} coefficients to the infinite measure yields the
+displayed bound. No estimate with p\ensuremath{\ge}8/5 over all exterior diameter
+shells is used.
+
+Divide these bounds by k\ensuremath{\nu}(A=k), bounded below. For every fixed B, \[
+ \limsup_k \mathcal E[Y\mathbf1_{Y>J}\mid A=k]
+ \le CB^{-\delta}+C_B/J.
+\] Choose B large and then J large. This proves conditional uniform
+integrability (finitely many small k are harmless). In combination with
+the new weak limit (\S{}4), it yields \[
+ \mathcal E[L\mid A=k]\sim m_1 k^{5/8}.
+\] This is stronger than K239's current two-sided order, and supplies
+the natural-length first moment needed in K268. It does not assert
+all-positive-moment convergence.
+
+\subsection{6. Complete bush asymptotic
+candidate}\label{complete-bush-asymptotic-candidate}
+
+From \S{}2 exactly, \[
+ \Pr(K=k)=\tfrac18\mathcal P(A=k)\mathcal E[L\mid A=k].
+\] Use K239's internally reviewed sharp area mass
+\(\mathcal P(A=k)\sim2/(\pi k^2)\) and the new proved mean limit (\S{}5),
+giving \[
+ \boxed{\Pr(K=k)\sim \frac{m_1}{4\pi}k^{-11/8}.}
+\] Since m\textsubscript{1}\textgreater0, summing the regularly decaying sequence and
+comparing with \(\int_k^\infty x^{-11/8}dx\) gives \[
+ \boxed{\Pr(K\ge k)\sim \frac{2m_1}{3\pi}k^{-3/8}.}
+\] For s\ensuremath{\ge}0 this gives E K\^{}s finite precisely when s\textless3/8,
+including divergence at equality by the positive harmonic series.
+Finally conditional on K=k the Y=L/k\^{}\{5/8\} law equals the \ensuremath{\mathcal P}-law
+conditional on A=k weighted by Y and normalized by E Y. By weak
+convergence plus first-moment uniform integrability, integrals of Y
+times any bounded continuous function converge. Hence \[
+ \mathrm{Law}(P/k^{5/8}\mid K=k)\Rightarrow x\rho(dx)/m_1.
+\] It is not established here that every moment of this size-biased
+limiting law is finite or that all conditional moments converge; this
+stronger statement was explicitly removed from the old K239 and must not
+be reinstated. The exact constant is expressed via the universal
+loop-content measure (\S{}3), not an elementary formula.
+
+The entire exact finite law (\S{}\S{}1--2) is independent of K239's principal
+scaling candidate. The asymptotic proof is now a written candidate using
+its reviewed inputs, BDW/BCK primary theorems and the new uniform
+weighted-net/natural-length convergence. No additional assumption of
+natural-length conditional convergence. Independent adversarial review
+passed; specialist validation pending; no new Lean principal theorem.
+AI-assisted research and written mathematical review must remain clearly
+labeled.
+
+\subsection{7. Prior art / scope}\label{prior-art-scope}
+
+The source's exact finite-lattice law is a direct application of
+transfer current and a Palm/dual-polygon count; credit the classical
+tools and do not claim the mechanism itself novel. The exact K239 area
+law and Fourier smoothing are current candidates, not published
+consensus. Benoist--Dumaz--Werner \S{}4.1 Lemma 8 and proof of Prop. 3
+prove a closely related natural-length convergence for the special dual
+cycle of an edge chosen by natural length on a fixed branch; that prior
+result does NOT alone establish joint natural-length intensity and exact
+area conditioning used here. Our argument extends it via a bounded-L\textsuperscript{2}
+density under the full ordinary infinite UST, all-scale weighted net
+projection, and pointwise Fourier interpolation/central second moment.
+See the separate primary-source prior-art audit; no exhaustive novelty
+guarantee.
+
+Specific current primary update: Li--Liu--Shiraishi, \emph{Tail
+exponents of the three-dimensional uniform spanning tree and Abelian
+sandpile}, arXiv:2605.19419, Table 1 and Remark 3.6
+(https://arxiv.org/pdf/2605.19419\#page=12), explicitly proves/discusses
+the corresponding 2D leading past exponents 3/4 extrinsic, 3/5
+intrinsic, 3/8 volume. Thus 3/8 alone is not new (already predicted by
+Hutchcroft in February 2025). This prior work does not give the 2D
+pointwise mass equivalent, equivalent tail positive coefficient, or
+exact-area conditional perimeter law proposed here. See
+K268\_prior\_art.md for the separate prior-art audit including BDW
+Proposition 13, Lemma 8 and proof of Proposition 3. No matching exact
+equivalent theorem was found in targeted primary searches; no exhaustive
+priority claim.

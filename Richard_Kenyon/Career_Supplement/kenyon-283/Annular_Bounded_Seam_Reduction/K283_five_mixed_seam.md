@@ -1,0 +1,59 @@
+# Five total annular seam crossings in arbitrary rank (candidate theorem, exact certificate)
+
+Use the definitions, reduction to essential exterior-labelled circles, and rank comparison of K283_four_mixed_seam.md. We extend the same statement from at most four crossings to at most five. All ranks ≤4 are prior art (Pylyavskyy, arXiv:2611.29860v2, Thm 1.6). Reverse all signs if necessary. Only 5+0, 4+1 and 3+2 remain. This is still only a scoped response to the original DKS §5 open problem, not a full response.
+
+## 5+0
+
+The winding polynomial is homogeneous of degree five; restriction to k active colors (all other colors avoid the seam, and their matchings are fixed in each summand) is an ordinary specialization setting remaining variables to zero. Thus every elementary coefficient except that of e5 follows by restriction to rank four. For e5 restrict to rank five. If the minimum matching winding is ≥1, all five matchings in each coloring must have winding exactly 1, giving only e5 with nonnegative coefficient. Otherwise minimum winding is zero, so the winding polynomial equals Pylyavskyy's height-normalized Z_H. Proposition 7.7 gives Phi(Q)=c e5^t Z_H with t≥0 and c>0 for an interval antisymmetrizer product Q. The coefficient of e5^(t+1) in five variables equals the corresponding full symmetric-function elementary coefficient (specialization simply annihilates parts >5). By the sign-twist identity (8) this coefficient is the monomial character of the corresponding interval symmetrizer product on the rectangular partition (5^(t+1)). Stembridge's conjecture for rectangles is known (Pylyavskyy p.5, reference 42). Hence it is nonnegative. This argument uses prior art, not a new proof of the rectangular character theorem.
+
+## 4+1
+
+Assume r≥5. Fix a color b for the single negative crossing. Let H_b^(s) be the degree-four symmetric-in-the-other-colors polynomial of positive seam assignments, restricted to s active colors including b, and let T^(k) denote the degree-four polynomial of positive assignments on k active colors when the negative crossing bears a distinct color not among the k. All counts are counts of complete colorings of the original graph; the active restriction is on seam assignments only. T^(k) is stable under setting extra variables zero, and for k≤4 its coefficients in elementary products are nonnegative by fixing the full matching for the negative color, then fixing all other inactive matchings. Consequently the degree-four elementary expression T extends to every k≤r−1; its unique universal elementary expression (all parts ≤4) defines T^(r) as well. At the monomial level it counts each fixed assignment to at most four colors with the negative crossing fixed to a distinct absent color, so the universal extension is justified.
+
+Since H_b^(s)|_{x_b=0}=T^(s)|_{x_b=0}, the difference is divisible by x_b. The full Laurent polynomial at artificial rank s is T^(s) f1 + R_s where R_s=Σ_b(H_b^(s)−T^(s))/x_b is homogeneous degree three. On setting the (s+1)st variable x_b=0 in R_{s+1}, all old summands become those of R_s; the new summand is a polynomial G_s in the other s colors. In fact G_s is the coefficient of x_b^1 in H_b^(s+1)−T^(s+1).
+
+For any prescribed other three positive colors (possibly repeated), let d be a fresh color outside b and these names (possible since r≥5). The coefficient of x_b in T counts colorings with negative d, a single positive b, and d absent from positive crossings. The b,d alternating component containing the negative d cannot contain the positive b, as both crossings would contribute the same oriented intersection sign. Toggle that component. The result has both b crossings, and d absent. This is a bijection onto those resulting colorings in which the two b crossings lie on different b,d components. Its complement gives the coefficient of G_s. In this complement fix the entire b,d matching pair. The remaining graph, after additionally fixing unused inactive color matchings, has only three positive crossings and no negative ones. Its polynomial is elementary-positive by the rank-three theorem after restriction to three other active colors. Fixing the b,d matchings preserves the complement condition. The coefficient counts depend only on the selected other color pattern, not the fresh d, by color permutation symmetry. Thus the stable degree-three expression G_s has nonnegative elementary coefficients for s≥3 (restriction to rank three suffices). For s≥3 the elementary coefficients of R_{s+1} therefore equal those of R_s plus the nonnegative coefficients of G_s, since degree-three elementary products are stable and independent.
+
+At artificial rank four, the T f1 terms become products e_lambda e3 with lambda a partition of four and parts ≤3, except e4 f1=e3 on determinant one. The independent degree-three monomials e1^3 and e1 e2 in R4 do not collide with any of them, so their coefficients are nonnegative by rank-four positivity. At artificial rank three, T f1 becomes e_lambda e2 with e3=1, e4=0. None of these monomials is constant. The only constant from R3 is its e3 coefficient, which is nonnegative by rank-three positivity. Monotonicity therefore yields all three nonnegative coefficients at r≥5, and T f1 already has nonnegative coefficients.
+
+## 3+2
+
+### Exact finite certificate of rank-five positivity and monotonicity
+
+Code verify_five_seam.py and five_seam_certificate.json are an exact finite rational proof; default replay needs Python standard library only (optional --generate uses SciPy to find a witness, not required for verification). Counts are averaged over permutations of positive positions and of negative positions. This does not affect the Laurent polynomial. There are sixteen types of assignments, classified by the sorted tuple of pairs (number of positive, number of negative occurrences) for each used color. Averaging is permitted because every constraint below can be constructed before averaging, its entire indexed family is invariant under those permutations, and the constraints are linear. Relabeling colors does not require averaging: that symmetry already holds. Restrict any r≥5 graph to five active colors, partitioning colorings into fixed full matchings of inactive colors avoiding the seam. The resulting pattern counts for specified names among the five are exactly those in the original graph. Thus they satisfy every rank-five linear constraint even when r>5.
+
+The 562 variables consist of the sixteen nonnegative assignment counts and nonnegative variables recording pair-flip orbits. The following linear constraints are necessary for true counts.
+
+1. For each subset of seam positions freed for k=2,3,4 specified colors and each fixed pattern of the remaining positions with distinct other color names, take the corresponding Laurent polynomial in the k colors. Fixing the complete matchings of all other colors leaves a k-regular residual graph, so Pylyavskyy Thm 1.6 says every coefficient in elementary variables is nonnegative. Multiply the Laurent polynomial by e_k^q (q negative free positions) before converting it to elementary products. The determinant shift affects only the power of e_k and preserves positivity, because the height-normalized polynomial is homogeneous and the original exponents are ≥−q. Homogeneity means no two of its elementary products coalesce on setting e_k=1.
+
+2. For each subset u of positions occupied by a fixed pair of colors, and each pattern on the remaining positions, fix the full union of the pair matchings, i.e. its disjoint alternating cycles. Each component touching u induces a nonempty block of positions. Its signed intersection in either orientation is 0 or ±1, since an embedded simple annular circle has winding in {−1,0,1}. Independent switching of its two colors gives all binary assignments in one orbit. The code lists every orbit from all partitions of u and binary assignments obeying this intersection bound. Every actual orbit appears in the list, though not every listed orbit need be geometrically realizable. The y variable for an orbit is the common number of full colorings for each assignment in that orbit, with the fixed remaining pattern. (Components not touching seam have equal multiplicity for all assignments.) Sum the y variables of orbits containing a given binary assignment; that equals the corresponding ordinary assignment count. These are the 612 equality constraints.
+
+3. Hold fixed u and an admissible pair-flip orbit, freeing any subset of remaining positions for k=2 or 3 colors and fixing the remaining pattern. The same positivity from Thm 1.6 applies to the Laurent polynomial whose assignment counts are these y variables: choose one representative binary pattern in the orbit, sum over the exact pair matchings inducing this orbit and that representative, and fix all other inactive matchings. What remains is a k-regular graph. Neither the fixed union nor its orbit depends on how the residual colors are assigned. This produces additional elementary-coefficient inequalities. Together with (1) there are 1636 inequalities.
+
+Every conversion to elementary coefficients in the code uses an exact integer greedy algorithm: shift exponents by q and extract the lexicographically largest monomial, whose ordered exponent tuple d corresponds to the unique leading monomial of product of elementary powers e_i^(d_i−d_(i+1)); subtract that product times the leading coefficient, repeating. There are finitely many monomials of the given degree. The principal certificate verifies every nontrivial objective as a linear combination of the equality rows and NONNEGATIVE rational multiples of the inequality rows, plus a coordinatewise nonnegative remainder. The objectives include the eight nontrivial elementary coefficients at artificial rank five (the ninth is manifestly nonnegative) and all four required finite differences. Replay obtains all inequalities exactly, with Fraction rational arithmetic; the LP search is not part of the logical verification.
+
+### All-rank algebra
+
+Put f_j=e_j(x^{-1}). All nine Laurent monomial orbit coefficients belong to the following representatives. A,B,C,D,E,F are the counts on fixed distinct names for positive/negative lists aaa/bb, aaa/bc, aac/bb, aac/bd, acd/bb, acd/be, respectively. Each count includes all orderings of each list on the indicated positions. G,H,I are coefficients of monomials x_a²/x_b, x_a x_c/x_b, x_a. In terms of similarly order-inclusive fixed-name counts,
+- G=G_a+G_b+(r−2)G3, with patterns aaa/ab, aab/bb, aac/bc.
+- H=2H_a+H_b+(r−3)H3, with patterns aac/ab, acb/bb, acd/bd.
+- I=I0+(r−1)(I1+I2)+binom(r−1,2)I3, with patterns aaa/aa, aab/ab, abb/bb, abc/bc.
+
+Ordered basis is
+e1³ f1², e1³ f2, e1e2 f1², e1e2 f2, e3 f1², e3 f2, e1² f1, e2 f1, e1.
+Matching the nine Laurent monomial orbit coefficients yields the following coefficients (direct expansion, in this order):
+A;
+B−2A;
+C−3A;
+D+6A−3B−2C;
+E+3A−3C;
+F−6A+3B+6C−3D−2E;
+u=G−B−C−(r−2)D;
+v=H−2G+2B+2C−E+(r−3)(2D−F);
+w=−A+B−(r−2)C+(2r−3)D+(r−1)E+(r−1)(r−4)F/2−G−(r−1)H+I.
+
+At rank five the products, after determinant e5=1, are distinct polynomial monomials in e1...e4; their rank-five objective rows are exactly those supplied by the certificate. The first six coefficients are independent of r; u,v are affine, and w is quadratic. Certificate also proves u(6)−u(5)≥0, v(6)−v(5)≥0, w(6)−w(5)≥0, and w(7)−2w(6)+w(5)≥0 on the same fixed-name count vector. It follows that every coefficient is nonnegative at all integer ranks r≥5. This proves the theorem if the above hypotheses and coefficient conversion pass independent review.
+
+## Limitations
+
+No claim for six or more seam crossings, arbitrary annuli, or general surfaces. The original K283 remains partial. The proof is exact written and computer-assisted, not Lean formalization. The unrestricted annular case is equivalent to an open interval-product conjecture; see Pylyavskyy Thm 1.5.
