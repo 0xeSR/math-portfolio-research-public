@@ -124,7 +124,7 @@ The literal universal symmetry-family prediction in Kenyon–Radin–Ren–Sadun
 
 ## K154
 
-**Exact Dimer Counts on Three-Dimensional Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-154/kenyon-154.pdf) · [Lean package](kenyon-154/Kenyon154.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829513) · [Prior DOI](https://doi.org/10.5281/zenodo.25732758).
+**Exact Dimer Counts on Three-Dimensional Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-154/kenyon-154.pdf) · [Lean package](kenyon-154/Kenyon154.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25834431) · [Prior DOI](https://doi.org/10.5281/zenodo.25829513) · [Prior DOI](https://doi.org/10.5281/zenodo.25732758).
 
 Exact finite lattice dimer count algorithm; source lecture's statistical-mechanical context concerns thermodynamic asymptotics, which are not determined. The finite enumeration question is completely addressed, not a bulk solution. Direct finite theorem on integer lattice enumeration; no asymptotic theorem.
 
