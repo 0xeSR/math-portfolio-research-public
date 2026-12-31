@@ -10,19 +10,19 @@ Fixed-edge-count exact enumeration and an effective planar growth enclosure. Unr
 
 ## K062
 
-**Normal motion at a polymer contact and recovery from two measurements.** [Original question](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised PDF](kenyon-062/kenyon-062.pdf) · [Lean package](kenyon-062/Kenyon062.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732178). · [Fresh verified supporting Lean](kenyon-062/K062-Global-Contact-Metric-Supporting-Lean.zip).
+**Normal motion at a polymer contact and recovery from two measurements.** [Original question](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised PDF](kenyon-062/kenyon-062.pdf) · [Lean package](kenyon-062/Kenyon062.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829306) · [Prior DOI](https://doi.org/10.5281/zenodo.25732178). · [Fresh verified supporting Lean](kenyon-062/K062-Global-Contact-Metric-Supporting-Lean.zip).
 
 Affirmative answer to the broader published 2009 Q1: global contact-based metric-measure geometry for anchored polymer configurations, compatible with ambient topology and exact angular Hausdorff measure, including singular strata and a regular-wall coarea flux identity. Extends to centers in any dimension ≥2; independent written proof review. No novelty or full end-to-end Lean claim. Fresh official Lean 4.37 proof of rational pairwise variance identity, Cauchy path bound and squared displacement bound; checked supporting finite analogue. Real semialgebraic topology, Hausdorff geometry and wall calculus are written proofs.
 
 ## K113
 
-**Four Alternating Poles and Marked Toroidal Bipolar Maps.** [Original question](https://arxiv.org/pdf/1511.04068v2#page=29) · [Revised PDF](kenyon-113/kenyon-113.pdf) · [Lean package](kenyon-113/Kenyon113.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732492).
+**Four Alternating Poles and Marked Toroidal Bipolar Maps.** [Original question](https://arxiv.org/pdf/1511.04068v2#page=29) · [Revised PDF](kenyon-113/kenyon-113.pdf) · [Lean package](kenyon-113/Kenyon113.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829316) · [Prior DOI](https://doi.org/10.5281/zenodo.25732492).
 
 Four-pole disk triangulation encoding, enumeration and scaling analysis; marked torus construction with specified seams. Unmarked toroidal classification and general surface scaling theory are not established. Arms113.saddle, Arms113.tableau, Arms113.lifted, Arms113.limiting and ArmTails.tail check supporting finite identities and estimates; written geometry and continuum correspondence not end-to-end formalized.
 
 ## K120
 
-**Aggregate Conformal Tiles with Oscillating or Collapsing Shapes.** [Original question](https://arxiv.org/pdf/1703.04371v1#page=12) · [Revised PDF](kenyon-120/kenyon-120.pdf) · [Lean package](kenyon-120/Kenyon120.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732534).
+**Aggregate Conformal Tiles with Oscillating or Collapsing Shapes.** [Original question](https://arxiv.org/pdf/1703.04371v1#page=12) · [Revised PDF](kenyon-120/kenyon-120.pdf) · [Lean package](kenyon-120/Kenyon120.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829322) · [Prior DOI](https://doi.org/10.5281/zenodo.25732534).
 
 Counterexamples to universal convergence and a classification for synchronous rectangular refinements; general combinatorial subdivision limiting behavior is not classified. The Lean direct theorem verifies the restricted rectangle result. Direct theorem on restricted alternating and collapsed rectangles, not a general subdivision classification. Retains actual flat-grid proof supplement.
 
@@ -34,13 +34,13 @@ Further independently reviewed full geometric in-situ finite-prototype subdivisi
 
 ## K218
 
-**Tests and sharp thresholds for KPZ universality.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-218/kenyon-218.pdf) · [Lean package](kenyon-218/Kenyon218.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733088).
+**Tests and sharp thresholds for KPZ universality.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-218/kenyon-218.pdf) · [Lean package](kenyon-218/Kenyon218.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829334) · [Prior DOI](https://doi.org/10.5281/zenodo.25733088).
 
 Directed-landscape convergence criteria and restricted thresholds, sparse rewards, local observations and clock results. General range of KPZ universality and an endpoint tail condition remain open. Supporting comparison, threshold, projection and martingale identities; written stochastic estimates and convergence not end-to-end formalized.
 
 ## K221
 
-**When does a critical model admit a common conformal geometry?.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-221/kenyon-221.pdf) · [Lean package](kenyon-221/Kenyon221.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733106).
+**When does a critical model admit a common conformal geometry?.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-221/kenyon-221.pdf) · [Lean package](kenyon-221/Kenyon221.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829343) · [Prior DOI](https://doi.org/10.5281/zenodo.25733106).
 
 Obstructions to particular common planar conformal charts and an incidence construction; the broader undefined discrete-geometry outlook is not resolved. Supporting algebraic and geometric identities for specified obstruction examples, not unrestricted outlook.
 
