@@ -381,25 +381,25 @@ Internally reviewed sharp q^{-3/2} rational-denominator order of endpoint-near s
 
 ## K001
 
-**An exact minimum for square tilings of an integer rectangle.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-001/kenyon-001.pdf) · [Lean](kenyon-001/Kenyon001.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731785).
+**An exact minimum for square tilings of an integer rectangle.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-001/kenyon-001.pdf) · [Lean](kenyon-001/Kenyon001.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829995) · [Prior DOI](https://doi.org/10.5281/zenodo.25731785).
 
 Recovered exact original author-hosted Yale problem-list archive at the exact 2025-09-05 URL, cross-checked with 2020-05-08 and 2022-01-22 snapshots and CDX content digests. Literal item now verified. Complete effective answer: the reviewed plane-network enumeration and independent coordinate-elimination decision theorem give the exact minimum number of arbitrary real square tiles for every integer-sided rectangle, including the two source examples. Prior Kenyon logarithmic bound and classical electrical correspondence credited. No elementary closed formula required. Original Direct theorem coverage retained; archived executable MinimumSquares and arbitrary-orientation result, no fresh replay performed.
 
 ## K003
 
-**A determinant criterion for signed ternary expansions.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-003/kenyon-003.pdf) · [Lean](kenyon-003/Kenyon003.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731893).
+**A determinant criterion for signed ternary expansions.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-003/kenyon-003.pdf) · [Lean](kenyon-003/Kenyon003.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25830000) · [Prior DOI](https://doi.org/10.5281/zenodo.25731893).
 
 Recovered exact original author-hosted Yale problem-list archive at the exact 2025-09-05 URL, cross-checked with 2020-05-08 and 2022-01-22 snapshots and CDX content digests. Literal item now verified. Complete exact decision classification of signed base-three digit triples: congruence, parity and determinant criterion, plus executable finite division test and rooted-tree description. All four source examples match. Prior Matula/Lagarias division method credited; no claim of priority for that algorithm. Original Direct theorem coverage retained; archived CompleteTernary classification relates the test to all integer representations. No fresh replay performed.
 
 ## K004
 
-**Finiteness of equal-area triangulations of a fixed triangle.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-004/kenyon-004.pdf) · [Lean](kenyon-004/Kenyon004.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731905).
+**Finiteness of equal-area triangulations of a fixed triangle.** [Source](https://web.archive.org/web/20250905225905id_/https://gauss.math.yale.edu/~rwk25/openprobs/index.html) · [Revised paper](kenyon-004/kenyon-004.pdf) · [Lean](kenyon-004/Kenyon004.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25830014) · [Prior DOI](https://doi.org/10.5281/zenodo.25731905).
 
 Recovered exact original author-hosted Yale problem-list archive at the exact 2025-09-05 URL, cross-checked with 2020-05-08 and 2022-01-22 snapshots and CDX content digests. Literal item now verified. Complete negative answer to uncountability and affirmative geometric rigidity: finite number at every fixed equal-area edge-to-edge tile count even with extra outer-side vertices, hence countable union. Internal reviewed signed-area pole proof handles zero-area auxiliary boundary fans. Frolov 2023/2025 fixed-area finiteness theorem explicitly excludes additional outer-boundary vertices and is credited. No novelty claim for his result. Original Lean archive verifies supporting finite oriented systems and arithmetic/rigidity lemmas. Principal general geometric valuation proof is written; no fresh replay or external specialist review.
 
 ## K214
 
-**Square Tilings and the Invariant of a Branched Torus Cover.** [Source](https://web.archive.org/web/20080425152823id_/http://www.math.brown.edu/~rkenyon/papers/squares.ps.Z) · [Revised paper](kenyon-214/kenyon-214.pdf) · [Lean](kenyon-214/Kenyon214.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733065).
+**Square Tilings and the Invariant of a Branched Torus Cover.** [Source](https://web.archive.org/web/20080425152823id_/http://www.math.brown.edu/~rkenyon/papers/squares.ps.Z) · [Revised paper](kenyon-214/kenyon-214.pdf) · [Lean](kenyon-214/Kenyon214.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25830024) · [Prior DOI](https://doi.org/10.5281/zenodo.25733065).
 
 Recovered the author-hosted archived compressed PostScript of Kenyon, Tiling with squares and square-tileable surfaces, 25 April 2008 capture, exact CDX digest verified. Printed p17 Theorem 11 necessity and p19 Section 5 closing sufficiency conjecture explicitly matched; square convention includes boundary identifications and no edge-to-edge hypothesis. The independently internally reviewed genus-three branched square-torus double cover has J=2(1⊗1) and no square tiling in that precise convention. Complete negative written answer to original sufficiency conjecture, with explicit topology and rational-phase obstruction. Original Lean archive checks supporting branch-pattern, rational tensor, phase and genus arithmetic; principal geometric proof written. No fresh replay or external specialist review.
 
