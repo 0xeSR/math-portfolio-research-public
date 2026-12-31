@@ -169,31 +169,31 @@ Exact conditional mean-total-variation formulation of the hextree distant-depend
 
 ## K263
 
-**Random Beltrami Coefficients in Small Disks on a Torus.** [Original question](https://aimath.org/WWN/randomzeros/arcc2.pdf#page=2) · [Revised PDF](kenyon-263/kenyon-263.pdf) · [Lean package](kenyon-263/Kenyon263.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733322).
+**Random Beltrami Coefficients in Small Disks on a Torus.** [Original question](https://aimath.org/WWN/randomzeros/arcc2.pdf#page=2) · [Revised PDF](kenyon-263/kenyon-263.pdf) · [Lean package](kenyon-263/Kenyon263.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829589) · [Prior DOI](https://doi.org/10.5281/zenodo.25733322).
 
 A specified disk deformation addressing a collective workshop research direction; no general model or probability law was specified by source. Supporting finite derivative/geometry identities, not generalized workshop research direction.
 
 ## K268
 
-**The Size and Perimeter Law of a Typical Spanning-Tree Bush.** [Original question](https://arxiv.org/pdf/1001.4028v3#page=4) · [Revised PDF](kenyon-268/kenyon-268.pdf) · [Lean package](kenyon-268/Kenyon268.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733353).
+**The Size and Perimeter Law of a Typical Spanning-Tree Bush.** [Original question](https://arxiv.org/pdf/1001.4028v3#page=4) · [Revised PDF](kenyon-268/kenyon-268.pdf) · [Lean package](kenyon-268/Kenyon268.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829603) · [Prior DOI](https://doi.org/10.5281/zenodo.25733353).
 
 Answers Kenyon arXiv:1001.4028v3 p.4 exact bush-size question: the infinite-volume edge Palm law has every mass as an explicit boundary cofactor polynomial, with exact unicycle length-bias identity. New independently internally reviewed written candidate derives the previously missing joint natural-length vague law, exact-integer-area conditional weak law and first-moment uniform integrability via weighted L² UST finite-net projection, primary Barlow–Croydon–Kumagai and Benoist–Dumaz–Werner natural-subtree results, and reviewed K239 shell/Fourier/area estimates. Hence P(B=k)~m1/(4π) k^(-11/8), P(B≥k)~2m1/(3π) k^(-3/8) with exact positive finite continuum-defined constant m1, and weak conditional perimeter limit xρ(dx)/m1. This is conditional on correctness of K239's reviewed candidate, not assumed all-moment convergence. Li–Liu–Shiraishi 2026 prior 3/8 exponent explicitly credited; no exhaustive novelty claim, no elementary constant or all-positive-perimeter-moment claim. The exact finite source answer does not depend on K239 scaling. Original supporting exact finite Palm cut, transfer-current and conditional tail transfer Lean archive remains byte-identical. New natural-length and exact asymptotics proof is written and separately internally reviewed, not end-to-end Lean and not specialist validated.
 
 ## K256
 
-**Double-dimer paths between corners of the even square.** [Original question](https://arxiv.org/pdf/math/0106036#page=46) · [Revised PDF](kenyon-256/kenyon-256.pdf) · [Lean package](kenyon-256/Kenyon256.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733313).
+**Double-dimer paths between corners of the even square.** [Original question](https://arxiv.org/pdf/math/0106036#page=46) · [Revised PDF](kenyon-256/kenyon-256.pdf) · [Lean package](kenyon-256/Kenyon256.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829608) · [Prior DOI](https://doi.org/10.5281/zenodo.25733313).
 
 Exact Rohde–Schramm Problem 9.8 asks weak convergence modulo reparametrization of an even-square two-corner double-dimer path. Independent structural reviews of the marked transfer and companion K187 cofactor and field argument found no concrete gap, conditional on the expressly cited September 2026 ordinary half-plane double-dimer loop theorem. The proof candidate covers the literal source question, but is not independently peer-reviewed and is not a complete Lean formalization. Finite marked-current and comparison estimates are checked; the ordinary loop theorem is an external literature input, and analytic path transfer, GFF identification and conformal limit are written arguments.
 
 ## K264
 
-**Exponent Growth in Cyclically Colored Plane Partitions.** [Original question](https://arxiv.org/pdf/0802.3948v2#page=27) · [Revised PDF](kenyon-264/kenyon-264.pdf) · [Lean package](kenyon-264/Kenyon264.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733331). · [Fresh supporting Lean](kenyon-264/K264_PrimitiveLineCover_Lean.zip).
+**Exponent Growth in Cyclically Colored Plane Partitions.** [Original question](https://arxiv.org/pdf/0802.3948v2#page=27) · [Revised PDF](kenyon-264/kenyon-264.pdf) · [Lean package](kenyon-264/Kenyon264.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829615) · [Prior DOI](https://doi.org/10.5281/zenodo.25733331). · [Fresh supporting Lean](kenyon-264/K264_PrimitiveLineCover_Lean.zip).
 
 Source Young arXiv:0802.3948v2 §8 reports Kenyon's informal prediction of no nice product formula. New coefficient-independent theorem rules out every finite affine-line-supported binomial product, even arbitrary complex coefficient/power growth and Laurent monomial shifts in positive total grading; thus no finite product or quotient of standard shifted/weighted monomial MacMahon blocks. Primitive face-log coefficients and finite-line obstruction independently checked. This is a decisive written negative for the standard comparable monomial-product class, not all imaginable meanings of 'nice' or nonmonomial arguments. Original finite combinatorial and arithmetic evidence retained. Fresh standalone Lean 4.37 finite-affine-line noncoverage of the primitive cone, independently kernel checked, with formal coefficient extraction written.
 
 ## K014
 
-**The joint law and conditional area tail of square-grid double-dimer loops.** [Source](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised paper](kenyon-014/kenyon-014.pdf) · [Lean package](kenyon-014/Kenyon014.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731959).
+**The joint law and conditional area tail of square-grid double-dimer loops.** [Source](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised paper](kenyon-014/kenyon-014.pdf) · [Lean package](kenyon-014/Kenyon014.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829625) · [Prior DOI](https://doi.org/10.5281/zenodo.25731959).
 
 Unconditional finite joint loop distribution extends Kenyon’s credited one-loop method. Large-area coefficient and spatial law are conditional on Goel v2 whole-plane spherical CLE4 convergence; continuum proof and preprint not independently established here. Direct finite two-sample probability and conditional limit statements; full continuum result not end-to-end Lean. Original historical sources and reports retained.
 
