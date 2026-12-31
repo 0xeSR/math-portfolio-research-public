@@ -26,6 +26,8 @@ Four-pole disk triangulation encoding, enumeration and scaling analysis; marked 
 
 Counterexamples to universal convergence and a classification for synchronous rectangular refinements; general combinatorial subdivision limiting behavior is not classified. The Lean direct theorem verifies the restricted rectangle result. Direct theorem on restricted alternating and collapsed rectangles, not a general subdivision classification. Retains actual flat-grid proof supplement.
 
+Internally reviewed deterministic flat-grid S-tetromino rule with continuum-many nondegenerate Jordan similarity limits; exact finite-state phase cluster classification (finite or continuum) for proper exponentially growing flat square-grid substitutions with simple aggregate boundaries. Includes translational one-type spectral cases. Nonflat general conformal rules and non-exponential cases remain open. [Scoped supplement](kenyon-120/General_Flat_Phase_Classification/K120_GENERAL_FLAT_EXPONENTIAL_PHASE_CLASSIFICATION.md). Original Lean package unchanged.
+
 ## K218
 
 **Tests and sharp thresholds for KPZ universality.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-218/kenyon-218.pdf) · [Lean package](kenyon-218/Kenyon218.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733088).
@@ -39,6 +41,8 @@ Directed-landscape convergence criteria and restricted thresholds, sparse reward
 Obstructions to particular common planar conformal charts and an incidence construction; the broader undefined discrete-geometry outlook is not resolved. Supporting algebraic and geometric identities for specified obstruction examples, not unrestricted outlook.
 
 New independently internally reviewed obstruction for every fixed Euclidean dimension d to a common scalar power-law distance chart with arbitrary pointwise normalizations; d+5 sites suffice via Ptolemy and strict negative type. General non-Euclidean or infinite-dimensional geometry and undefined broad source remain open. [Reviewed supplement](kenyon-221/Finite_Dimensional_Chart_Obstruction/K221_any_finite_dimension_chart_obstruction.md).
+
+Internally reviewed positive continuous rotated-chart mixture representation for every analytic positive homogeneous planar matrix covariance, with one common ellipticity ratio and uniqueness of fixed-r mixing measure. Sharpens distinction from finite-chart obstruction; original vague general discrete geometry outlook is not resolved. [Scoped supplement](kenyon-221/Continuous_Elliptic_Chart_Mixtures/K221_continuous_elliptic_chart_mixture.md). Original Lean package unchanged.
 
 ## K222
 
@@ -106,11 +110,15 @@ The literal universal symmetry-family prediction in Kenyon–Radin–Ren–Sadun
 
 Exact finite lattice dimer count algorithm; source lecture's statistical-mechanical context concerns thermodynamic asymptotics, which are not determined. The finite enumeration question is completely addressed, not a bulk solution. Direct finite theorem on integer lattice enumeration; no asymptotic theorem.
 
+Reviewed nonnegative orientation weights and explicit O(N^{-1/2}) normalized open-boundary error by refined shell. Prior portfolio already contains reflected signature and capping method; Friedland–Peled spectral computability credited. Standard cubic leading thermodynamic limit was already controlled, broader lattice and closed form remain outside scope. [Scoped supplement](kenyon-154/Nonnegative_Activity_Refinement/K154_nonnegative_weight_refinement.md). Original Lean package unchanged.
+
 ## K155
 
 **Counting Lattice Trimers by a Finite Transfer.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-155/kenyon-155.pdf) · [Lean package](kenyon-155/Kenyon155.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732764).
 
 Exact finite lattice trimer count algorithm and written complexity result; source lecture's broader thermodynamic free energy remains open. Direct finite theorem on lattice trimer counts; complexity result written separately.
+
+Internally reviewed exact free-sided compatible skyline theorem, constructive linear-height transitions and sharp-order linear lower bound even in neutral irreducible sector. Classical irreducible word credited. Does not establish straight-only unrestricted pressure or entropy sector dominance. [Scoped supplement](kenyon-155/Straight_Trimer_Sector_Connectivity/K155_straight_trimer_sector_connectivity.md). Original Lean package unchanged.
 
 ## K156
 
@@ -124,11 +132,15 @@ The finite enumeration and spatial interpolation are retained. A new weighted th
 
 Specific higher-difference height family yields Gaussian limits and other examples, not general universality classification. Same mathematical body as K220, two question associations. Supporting orthogonality and comparison estimates, not complete field convergence.
 
+Internally reviewed hard-conditioned stable local elliptic Gibbs height family with explicit characteristic ratio, domain-of-attraction universality, Sobolev tightness/convergence and sharp weak limit-shape threshold contrasting failure of uniform height/N in all dimensions. Cauchy special case, classical stable bridges and existing Levy field regularity credited. No universal universality-class classification. [Scoped supplement](kenyon-219/Stable_Microcanonical_Height_Fields/K219_K220_stable_microcanonical_height_shapes.md). Original Lean package unchanged.
+
 ## K220
 
 **A dimension threshold for deterministic interface shapes.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-220/kenyon-220.pdf) · [Lean package](kenyon-220/Kenyon220.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733099).
 
 Threshold for stated higher-difference height family, not general higher-dimensional limit-shape theory. Same mathematical body as K219, two question associations. Supporting minimization and dimension comparisons, not general probabilistic convergence.
+
+Internally reviewed stable hard-conditioned height family gives sharp distributional deterministic threshold d(1−1/alpha)>m−1 and uniform normalized height divergence in every dimension, with explicit attraction and Sobolev control. Uses common K219 supplement. No general higher-dimensional limit-shape classification. [Scoped supplement](kenyon-219/Stable_Microcanonical_Height_Fields/K219_K220_stable_microcanonical_height_shapes.md). Original Lean package unchanged.
 
 ## K239
 
@@ -180,6 +192,8 @@ Unconditional finite joint loop distribution extends Kenyon’s credited one-loo
 **Rational Realization of Marked Maps and the Cost of Exact Coefficients.** [Source](https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf#page=24) · [Revised paper](kenyon-159/kenyon-159.pdf) · [Lean](kenyon-159/Kenyon159.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732788).
 
 Rational realization degree obstruction excludes polynomial-time dense exact coefficient output, but broader succinct or approximate output and general marking-recognition efficiency remain unresolved. Checked CriticalDegree.irreducible/degreeR supporting coefficient-field degree bound; general efficiency theorem not formalized.
+
+Two independently reviewed constructive polynomial-in-explicit-degree/input-size/precision algorithms for affine and cellular (2,2,2,2) pillowcase orbifold realization. Exact classical criterion and Weierstrass/Vélu formulas credited; absolute coefficient approximations, not arbitrary-map algorithm or dense exact algebraic output. [Scoped supplement](kenyon-159/Affine_Pillowcase_Efficient_Realization/K159_AFFINE_PILLOWCASE_POLYNOMIAL_PRECISION.md). Original Lean package unchanged.
 
 ## K126
 
@@ -317,6 +331,8 @@ New independently reviewed stronger universal single zero-radius law realizing e
 
 Independently reviewed expanded parameter theory for Kenyon–Wilson pre-Lemma 1: negative uniform cube-root extension, sharp separated thresholds, growing detuning and joint singular order-zero windows, exact radial activity correction throughout near-critical regime with sharp fixed-q endpoints, all-A order-zero classification under stated mesh and tiny-factor conditions including a tuned far-supercritical root, fixed-q arbitrary activity/detuning classification under tiny-factor condition, singular subcritical A≤1 finite signed alias criterion across the whole h→0 regime, and exact negative-binomial Fourier alias characterization for nonsingular subcritical activity with polynomially growing q, including all detuning. Six written appendices and independent cross-reviews supplied. Uniform simultaneous arbitrary growing q with singular A approaching 1 outside the mesh regime, higher derivatives at singular factors, and arbitrary tiny-factor failures remain open. The far-supercritical cancellation is outside the original physical critical-resonance regime. No claim that all possible parameter trajectories have been classified. Original Kenyon181.zip retained byte-identically. Fresh supporting finite arithmetic checks ResonanceDetuning/ResonanceActivity are included in source bundle with trust-zero Lean and independent kernel passes, not analytic asymptotics. Principal new results are internally independently reviewed written proofs.
 
+Internally reviewed full arithmetic alias error cluster formula in the nonsingular near-critical subcritical q comparable n^{1/3}, compact B<0, bounded alpha window. Every trajectory has a nonvanishing simultaneous fixed-derivative error; uniform finite-order bound. Other activities and detuning regimes remain distinct. [Scoped supplement](kenyon-181/Cube_Root_Lattice_Endpoint/K181_CUBEROOT_LATTICE_ENDPOINT.md). Original Lean package unchanged.
+
 ## K191
 
 **Dense double-dimer chords and the Dirichlet arc loop ensemble.** [Source](https://arxiv.org/pdf/1007.2006v2#page=17) · [Revised paper](kenyon-191/kenyon-191.pdf) · [Lean](kenyon-191/Kenyon191.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732940).
@@ -344,6 +360,8 @@ Kenyon–Prause arXiv:2101.04195v3 §§2.1–2.2 asks existence, uniqueness and 
 All Parts I–VI have now received separate internal written review, including entire open below-one pure-liquid marked-contour, conditional-gate and deterministic-response/spectral uniqueness chain, above-one and curved-boundary pure phases, fixed-sector coexistence selection, boundary fields, nonselection examples and association/variance. The scope summary records a reflected-saddle chart conjugation erratum and exact remaining scalar zero-field mixture reduction. Principal pure-phase conjecture has an internally reviewed written candidate, but array-by-array zero-field scalar weak cluster classification in the broader original question remains unresolved. Existing Lean covers supporting statements, not the full infinite-volume theorem; no external endorsement or novelty claim. [Reviewed supplement](kenyon-148/Periodic_Gibbs_And_Mixture_Reviews/K148_scope_summary.md).
 
 New independently reviewed all-product-period zero-field selection: rational sparse endpoint lower and interior/irrational endpoint sub-sqrt(N) upper, mixed rational/irrational velocities select explicit west/north law; dense Gδ genuinely periodic fixed arrays have every north/west mixture subsequential, symmetric rational factor multisets select half/half, relative existential open classes of asymmetric doubly-rational arrays select a single endpoint. Remaining all-array asymmetric both-rational competition and full both-irrational scalar cluster law not determined. [Reviewed supplement](kenyon-148/Two_Period_Zero_Field_Selection/K148_new_selection_summary.md).
+
+Internally reviewed sharp q^{-3/2} rational-denominator order of endpoint-near sqrt(N)-scale pressure, with fixed denominator asymptotics and compact fixed-period constants, plus near-rational windows. Does not compute exact competing endpoint coefficients, arbitrary rational comparison or irrational selection. [Scoped supplement](kenyon-148/Sharp_Rational_Pressure/K148_sharp_rational_denominator_pressure.md). Original Lean package unchanged.
 
 ## K001
 
@@ -375,8 +393,16 @@ Recovered the author-hosted archived compressed PostScript of Kenyon, Tiling wit
 
 New exact adjacent-stratum reduction removes the implicit overlap indicator and gives an explicit collision-area quadrature for the complete fixed labelled 8-vertex tree; general nonconsecutive two-branch strata yield six rational formulas. Independent mathematical review passed. The arbitrary-tree volume evaluation and equal-radius rationality remain open. Original mesh, displacement and conditional window checks retained. Fresh Lean 4.37.0 standalone StratumMoments.lean exact six rational arithmetic certificates and separate leanchecker pass; analytic collision quadrature and geometric reduction in prose.
 
+Exact theta-graph random-flight reduction, normalized radial Stieltjes identity and spanning-tree-constrained multiaffine coefficients. Internal review passed; total-volume invariance alone does not determine the unresolved six-vertex collision moment. Arbitrary equal-radius tree volume rationality remains open. [Scoped supplement](kenyon-063/Theta_Flight_Arithmetic/K063_theta_flight_identity_and_arithmetic_barrier.md). Original Lean package unchanged.
+
 ## K064
 
 **Finite-size bounds for graph and Euclidean diameters of planar branched polymers.** [Source](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised paper](kenyon-064/kenyon-064.pdf) · [Lean](kenyon-064/Kenyon064.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25810646).
 
 New marked-path Bessel exponential Euclidean tail at 7n/12 and three-step turn transfer eigenfunction give an improved graph linear upper-tail threshold about 0.862854n, crediting Shin's prior local turn constraints. Independent review passed. Preserve prior sublinear Euclidean expectation bound and cut identities; geometric and graph asymptotic orders remain unresolved. Original finite diameter and geometry checks retained. Fresh Lean 4.37.0 standalone DiameterRational.lean exact rational certificates and separate leanchecker pass; marked-path and operator proofs in prose.
+
+Internally reviewed sharp deterministic planar diameter packing constant, strict tree-contact realizations with positive angular neighborhoods, and exact excluded-area convolution identity. This does not establish the expected random tree or Euclidean diameter exponent. [Scoped supplement](kenyon-064/Geometric_Packing_And_Excluded_Area/K064_geometric_packing_sharpness_and_excluded_area.md). Original Lean package unchanged.
+
+## K115
+
+Primary-source scope audit: Fig. 1 square ordinary chordal SLE12 interpretation excluded by existing half-turn/time-reversal proof; correct four-corner force-point and bulk Euclidean ordered-tour limits remain open. Recent height GFF results do not supply ordered-path tightness/slit boundary data. No new principal proof. [Scoped supplement](kenyon-115/Primary_Source_SLE_Audit/K115_primary_scope_and_gap.md). Original Lean package unchanged.

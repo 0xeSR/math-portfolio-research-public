@@ -1,0 +1,36 @@
+# K064 — sharp deterministic packing obstruction and excluded-area diameter convolution
+These are new scoped geometric bounds for the precise equal-disk source model. They do not determine its random expected graph or Euclidean growth exponent, and do not contradict any explicit source exponent (the source asks an open question without asserting one).
+
+## 1. Stronger deterministic lower constant
+Let D be center diameter of n disjoint-interior disks at contact center separation1, and C convex hull of centers. Apply Oler's packing inequality n≤(2/√3)Area(C)+Perimeter(C)/2+1 to the distance≥1 centers (if strict version, scale by 1+ε then ε↓0). Source elementary proof: J.H. Folkman & R.L. Graham, *A packing inequality for compact convex subsets of the plane*, Canadian Math. Bull. 12 (1969), 745–752, DOI https://doi.org/10.4153/CMB-1969-096-7 , Theorem (Oler), p.745. Isodiametric inequality Area(C)≤π D²/4 and Cauchy perimeter≤π D give
+ n≤π D²/(2√3)+π D/2+1.
+Hence D≥sqrt(2√3/π) sqrt(n)−O(1), strictly sharper leading constant than elementary area bound D≥sqrt(n)−1. The graph diameter G≥D inherits it. Both are deterministic, hence expected bounds also.
+
+## 2. The deterministic geometric constant is sharp within strict contact-tree polymers
+Let Λ be triangular lattice with unit nearest-neighbor spacing, rows y_j=√3 j/2, x=k+j/2. Take all lattice points in disk radius R; n_R=(2π/√3)R²+O(R) by counting fundamental cells (only O(R) cells meet boundary strip of fixed width). Every nonempty row is contiguous, has x-values symmetric about0, and contains either x=0 (even j) or x=±1/2 (odd j). Nonempty rows are consecutive up to omitting a possible extremal odd row empty; if an odd row is empty, |y| near R within O(1/R), no more distant row exists for large R.
+
+Modify each row as a rigid unit-spaced chain tilted around x=0 by a tiny generic angle θ_j∈(−δ_R/R,δ_R/R), where δ_R↓0. Local coordinates of a row point with original x-coordinate x are (x cos θ_j, x sin θ_j). Fix vertical position of bottom row at original level and successively stack rows. For consecutive rows j,j+1 choose vertical origin difference
+ h_j=max_{a,b: |x_a cosθ_j−x_b cosθ_(j+1)|<1} [ x_a sinθ_j−x_b sinθ_(j+1) + sqrt(1−(x_a cosθ_j−x_b cosθ_(j+1))²) ].
+Then all distances between the two rows ≥1: for horizontal gap≥1 immediate, otherwise vertical gap at least required nonnegative square root. Active pairs have original horizontal gap 1/2 for δ_R small, other half-integer gaps ≥3/2 remain outside after O(δ_R²/R) perturbation. Such a nearest-gap pair exists in each adjacent nonempty pair because even row contains0 and odd contains±1/2. Thus h_j=√3/2+O(δ_R) uniformly.
+
+Choose the tilt angles generically so each maximum unique. Indeed on the tiny angle box each candidate expression analytic, and any two distinct pairs are nonidentical: at θ_j=θ_(j+1)=0 their two first derivatives are (x_a,−x_b), giving distinct derivative pairs. Finite union equality sets has measure zero. Therefore exactly one interrow contact for consecutive rows. Nonconsecutive rows have vertical separation ≥2(√3/2−Cδ_R)−2δ_R>1 for large R, and each row has only its successive unit contacts. The contact graph is a sequence of path graphs joined by one edge between consecutive rows, hence a tree, and every nonedge strictly separated. The modified centers differ from original triangular packing by O(δ_R R) in y and o(1) in x, uniformly over its O(R) rows. Thus
+ D≤2R+o(R)=(sqrt(2√3/π)+o(1)) sqrt(n_R).
+Strictly separated nonedges make this an open positive-angular-volume neighborhood for its fixed tree. Hence the essential infimum of geometric diameter has exactly that optimal leading deterministic constant along this subsequence; packing cannot yield a universal exponent >1/2 even under the strict tree requirement.
+
+Similarly deterministic graph order √n is attainable: comb with vertical spine (0,j), j=0,…,2r, and horizontal teeth (x,2j), x=1,…,r, j=0,…,r. Exact unit contacts only spine and tooth edges, all nonedges strictly farther than1; n_r=(2r+1)+r(r+1)~r², G≤4r, geometric diameter O(r). Again positive-volume neighborhood. Packing lower exponent1/2 is thus sharp as a **configuration-wise** exponent for both metrics. This does NOT say anything decisive about their typical scales.
+
+## 3. Connected Minkowski-sum lower bound from torus degree
+For any compact path-connected planar sets K,L and chords u=k1−k0 in K and v=l1−l0 in L, Area(K+L)≥|det(u,v)|. If dependent trivial. Otherwise choose continuous paths p:[0,1]→K from k0 to k1 and q:[0,1]→L from l0 to l1. In torus T=R²/(Zu+Zv), F(s,t)=p(s)+q(t) mod lattice descends from the unit square with opposite sides identified. Homotope p(s) to k0+s u and q(t) to l0+t v by linear interpolation in the ambient plane (images need not remain in K,L for the homotopy), preserving endpoint differences and well-definedness on torus. Hence F homotopic to degree-one affine torus isomorphism. A continuous torus map of nonzero degree is surjective (omitting a point factors through punctured torus with zero second homology). Thus projection of K+L covers T. Integrating indicator over a lattice fundamental parallelogram, area(K+L) equals integral of count of its translated indicators, which is at least area of fundamental domain by surjectivity. This proves the bound without convexity or multiplicity assumptions on planar path sum.
+
+Apply K_i union of radius1/2 disks in connected polymer and −K_j from independent polymer. Their Minkowski sum is precisely excluded region U_{i,j}=∪_{a,b}B(X_a−X_b,1). Choose diameter chords of full unions of lengths d_i=1+D_i, d_j=1+D_j. Conditional on shapes up to rotation, independent uniform rotations make average |sin relative angle|=2/π. If a shape has multiple diameter pairs choose any measurable pair before introducing independent extra uniform rotation (rotation invariance of ensemble permits this). Therefore
+ E A_{i,j} ≥ (2/π) E(1+D_i) E(1+D_j).
+This complements existing Brunn–Minkowski lower bound E A_{i,j}≥(π/4)(sqrt i+sqrt j)² by bringing expected diameter into the recurrence.
+
+Using independently established gyration identity h_n=E S_n=(1/(2π))Σ_{i+j=n} E A_{i,j}, we obtain
+ h_n ≥ (1/π²) Σ_{i=1}^{n−1} E(1+D_i) E(1+D_{n−i}).
+Since S_n= n^−1 Σ_{u<v}|X_u−X_v|²≤(n−1)D_n²/2, this gives
+ E D_n² ≥ [2/(π²(n−1))] Σ_{i=1}^{n−1} E(1+D_i) E(1+D_{n−i}).
+The inequality is exact all sizes, no asymptotic assumptions. It is nonmatching for exponent determination; for hypothetical D scale n^β the right side has same order n^{2β}, not a contradiction or sharp coefficient determination.
+
+## Scope
+Kenyon–Winkler, Branched Polymers, arXiv:0709.2325v1 §4 Q3, p.16 (PDF p.15), asks expected combinatorial or geometric diameter of random two-dimensional polymer, after their 3D square-root theorem. The exact equal-disk distribution—not arbitrary scaled radii—is intended. Existing Euclidean strict upper power and graph sub-ballistic/log-power results already rule out linear growth, but actual expected exponents not determined. The new packing-sharpness theorem excludes proving a stronger *deterministic* lower exponent from geometry/tree alone; expected exponent needs stochastic entropy information. The torus lemma supplies a new geometric convolution lower estimate but not a matching exponent. No principal Lean or novelty assertion.
