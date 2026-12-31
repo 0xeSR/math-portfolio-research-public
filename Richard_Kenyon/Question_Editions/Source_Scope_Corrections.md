@@ -237,7 +237,7 @@ The revised 18-page manuscript supplies a full candidate proof of Kenyon–Radin
 
 ## K023
 
-**Optimal rates for successive rectangle cuts.** [Source](https://arxiv.org/pdf/math/9411215v1#page=6) · [Revised paper](kenyon-023/kenyon-023.pdf) · [Lean](kenyon-023/Kenyon023.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830736) · [Prior DOI](https://doi.org/10.5281/zenodo.25829699) · [Prior DOI](https://doi.org/10.5281/zenodo.25731996).
+**Optimal rates for successive rectangle cuts.** [Source](https://arxiv.org/pdf/math/9411215v1#page=6) · [Revised paper](kenyon-023/kenyon-023.pdf) · [Lean](kenyon-023/Kenyon023.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25830979) · [Prior DOI](https://doi.org/10.5281/zenodo.25830736) · [Prior DOI](https://doi.org/10.5281/zenodo.25829699) · [Prior DOI](https://doi.org/10.5281/zenodo.25731996).
 
 Sharp optima for stated two-move menu and prefactor conventions; wider transverse-strip limiting envelope and strict lower-bound result. Does not optimize arbitrary multiactive rectangles or non-strip square placement; exact broader strip numerical optimum remains unresolved. Checked finite algebra and supporting inequalities for stated moves and strips; no universal optimization theorem.
 
@@ -309,7 +309,7 @@ Reviewed regular continuous invertible orbitwise geodesic time-change obstructio
 
 ## K024
 
-**A finite column exchange for the 12-6-4 lattice and directed square trees.** [Source](https://arxiv.org/pdf/math/9903025v2#page=28) · [Revised paper](kenyon-024/kenyon-024.pdf) · [Lean](kenyon-024/Kenyon024.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829804) · [Prior DOI](https://doi.org/10.5281/zenodo.25731998).
+**A finite column exchange for the 12-6-4 lattice and directed square trees.** [Source](https://arxiv.org/pdf/math/9903025v2#page=28) · [Revised paper](kenyon-024/kenyon-024.pdf) · [Lean](kenyon-024/Kenyon024.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25831030) · [Prior DOI](https://doi.org/10.5281/zenodo.25829804) · [Prior DOI](https://doi.org/10.5281/zenodo.25731998).
 
 Finite weighted exchange under explicit annular/wired boundary conventions, stationary line-mark cylinder identity and proposed nonlocal Borel coding preserve a line. Full sitewise geometric correspondence and full exchange/forest assembly remain unreviewed. Finite matching and column-exchange statements, not universal sitewise correspondence.
 
