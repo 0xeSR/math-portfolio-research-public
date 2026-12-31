@@ -72,6 +72,8 @@ New independently reviewed fixed integral rhombic-hole polygon with fixed positi
 
 New independently reviewed actual unweighted rational translated-hole geometry, genus-one equilibrium spectral curve and rational residues; rational filling iff an integral multiple of explicit differential is a meromorphic logarithmic derivative, via A/B periods and free-gap equality. No rational shift with irrational filling exhibited; literal unweighted aperiodic obstruction remains open. [Reviewed supplement](kenyon-069/Unweighted_Elliptic_Period_Criterion/K069_unweighted_elliptic_period_criterion.md).
 
+New independently reviewed fixed exact rational unweighted polygon family with arbitrarily many rhombic holes, 2r+2 regular soft bands and all-order genus 2r+1 theta expansion, via exact section enumeration, scaled charge equilibrium and quadrature plus credited BG matrix-model theorem. Six exact finite checks. No specific irrational unweighted filling nor arbitrary-polygon classification. [Reviewed supplement](kenyon-069/Unweighted_Multihole_Theta_Expansion/K069_unweighted_arbitrary_genus_theta_polygons.md).
+
 ## K089
 
 **A common-noise coupling of a bundle Gaussian field and random forests.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-089/kenyon-089.pdf) · [Lean package](kenyon-089/Kenyon089.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732370).
@@ -139,6 +141,8 @@ Resolves the explicit long-tail predictions in Kassel–Kenyon–Wu arXiv:1203.4
 Unconditional independence and conditional result for continuous positive input densities, not all full-support input laws. Supporting formulas and restricted conditional results, not full arbitrary-input claim.
 
 New independently reviewed full-support purely singular continuous length law whose cosh support has no positive-measure algebraically independent subset, yet exact global unordered endpoint recovery from one observation and exact X_i recovery from its two incident observations by superlacunary digit polynomial faithfulness. Mean distant conditional influence vanishes in this family; unrestricted arbitrary singular law remains open. [Reviewed supplement](kenyon-251/Singular_Digit_Exact_Recovery/K251_full_support_digit_exact_recovery.md).
+
+New independently reviewed explicit random-Cantor full-support singular law with nonatomic finite posteriors, two-edge conditional smoothing; general exponential mean TV forgetting when some fixed block has positive joint component absolutely continuous relative endpoint-product and an observation reference measure, equivalently some posterior endpoint pair has nonzero AC relative prior product. Averaged parity-Cauchy–Schwarz crossed-likelihood bound replaces uniform positivity; arbitrary pure singular laws still unresolved. [Reviewed supplement](kenyon-251/Block_Conditional_Forgetting/K251_common_dominated_block_forgetting.md).
 
 ## K263
 
