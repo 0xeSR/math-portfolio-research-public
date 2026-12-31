@@ -1,0 +1,3 @@
+# K024 further structural obstructions
+
+The [two-line theorem](K024_Two_Line_Obstruction.md) rules out native mark preservation on any two parallel lines, arbitrary nonzero spacings and offsets. The [periodic local-move theorem](K024_Periodic_Local_Move_Obstruction.md) rules out disk-supported finite-depth exact classwise conversion via distinct Newton polygons, including superperiods. [Entropy obstruction](K024_entropy_obstruction.md) rules out primitive translation-equivariant measure conjugacy both for native parent symbols and the standard integer-label lift; arithmetic checks included. AI-assisted written arguments. These do not exclude all nonlocal non-equivariant or differently decorated correspondence notions; source remains partial.
