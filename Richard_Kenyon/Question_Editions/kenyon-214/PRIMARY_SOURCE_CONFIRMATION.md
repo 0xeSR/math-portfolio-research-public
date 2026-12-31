@@ -1,0 +1,35 @@
+# K214 — recovered primary source; exact negative source answer confirmed
+
+## Retrieval and provenance
+
+Original author-hosted compressed PostScript:
+http://www.math.brown.edu/~rkenyon/papers/squares.ps.Z
+
+Verified archived capture:
+https://web.archive.org/web/20080425152823id_/http://www.math.brown.edu/~rkenyon/papers/squares.ps.Z
+
+The Wayback CDX query for the original path records status 200, MIME application/x-compress, captures 2008-04-24, 2008-04-25 and 2010-06-18, all with the same content digest QBTXOGW2XIX2MQWKL7BN2AYJAZWCDXIC. The retrieved compressed bytes have SHA-1 base32 exactly that digest, byte count 161995, SHA-256 5e6b82e2ed479ca664134df28b03c8e32426296a33cce58ac976034aaf1acd80. This confirms the archived document is the original authored file, not a third-party reconstruction. Uncompressed with uncompress, converted with Ghostscript ps2pdf, and extracted locally via pdftotext. The 22-page preprint is Richard Kenyon, *Tiling with squares and square-tileable surfaces*. The recovered original file was retained for audit; the public proof bundle contains this provenance note and archive link, not a redistribution of the original preprint.
+
+## Literal question and conventions
+
+Printed p.17, §5.1, Theorem 11: square-tileability of the pair (Σ,ω) implies symmetry and positive semidefiniteness of J(ω). Printed p.19, at the end of §5, Kenyon conjectures that "the conditions in Theorem 11 are sufficient for a surface to be square-tileable." This is precisely the general sufficiency conjecture addressed by the K214 candidate.
+
+Printed pp.16–17: ω is a holomorphic quadratic differential, with associated flat metric and horizontal line field. A square is the closure of an open subset isometric to an open Euclidean square with a side parallel to that field; the definition permits boundary identifications. A square tiling is locally finite, covers the surface, and has pairwise disjoint square interiors. Thus the source does not require all tiles to form an edge-to-edge combinatorial grid or to have equal size. Printed p.17 defines J by the symplectic period tensor sum for a translation surface (even zeros), and its proof states the rectangle sum J=Σ_j α_j⊗β_j, so in a square tiling J=Σ_j ℓ_j⊗ℓ_j. These are exactly the conventions used by K214.
+
+## Independent source-to-proof matching and mathematical check
+
+The existing K214 manuscript in the K214 manuscript constructs a genus-three branched double cover of the unit square torus, with a pulled-back abelian differential η and quadratic differential ω=η². Its four simple branch points project to {0,α}×{0,α} for irrational α=√2−1. Every absolute period of η is an integral vector because it is pulled back from the unit square torus. The symplectic period tensor formula is therefore an integer multiple of 1⊗1; by the bilinear area identity the multiple is 2. Thus J=2(1⊗1), symmetric and positive semidefinite under the source's definition. The branch singularities are zeros of η of order one, hence zeros of ω of order two with cone angle 4π, valid in the source's surface category.
+
+The four-point cover exists: on the fundamental group of the four-punctured torus send the two fundamental torus generators and each branch-loop generator to the nontrivial element of Z/2. The single relation holds because the commutator maps trivially and there are four branch loops. The cover is connected and fills in with simple ramification, yielding χ=−4 and genus3. A regular horizontal or vertical circle has nontrivial monodromy: moving past any branch row/column changes monodromy by two branch-loop exchanges, hence does not change it. Therefore each regular circle has connected lift.
+
+Suppose a square tiling in the SOURCE'S exact sense existed. Compactness and local finiteness make it finite. Using the source's square tensor sum identity, apply f⊗f for any rational linear functional f on the finite-dimensional span of the side lengths and 1 that annihilates 1. Then Σ f(ℓ)^2=0, so all square lengths are rational. An open square on the cover develops in the global pulled-back translation coordinate and projects to an axis-parallel Euclidean square modulo Z², extending continuously to its boundary. Its opposite vertical sides therefore have congruent horizontal coordinates mod Q and its opposite horizontal sides congruent vertical coordinates mod Q. The difference is the rational side length, even if the projection wraps or the surface square has boundary identifications.
+
+At generic y (outside finitely many projected horizontal side heights and branch rows), a connected lift of the horizontal torus circle can move from square to square only at vertical sides. Consecutive squares share the projected side coordinate even for a partial side contact, so the rational-offset class of their vertical sides is the same. This gives a single horizontal phase P(y) for every square meeting any lift at that y. Analogously define Q(x) for horizontal sides along generic columns. These phases are locally constant between finitely many excluded coordinates. If P changes at y0 between adjacent intervals, then for every generic x any lift of (x,y0) cannot be in a square interior (continuity would give equal phases both sides), or on a vertical side (generic x). It lies on a horizontal side, implying Q(x)=[y0] for every generic x. Thus either P or Q is constant.
+
+If P is constant P0, every vertical side has horizontal coordinate class P0. For any branch value (x,y) with [x]≠P0, its ramified lift cannot lie in a square interior (it has angle4π), on a vertical side, or at a corner. Hence it occurs on a horizontal side, forcing Q(x')=[y] on generic x' sufficiently near x. Two such branch values in the same column must have rationally congruent y coordinates. But each of the two columns 0,α has two branch values with y difference α irrational; both columns are exceptional and their x classes differ. They cannot both lie in P0. Contradiction. If Q is constant, transpose axes and obtain the same contradiction from the two exceptional rows. Hence no square tiling exists in the exact source's sense.
+
+This independently checks the counterexample with no edge-to-edge restriction, and the source permits exactly such flat singularities and identified square boundaries. Its genus-three example alone disproves the general conjecture regardless of further higher-genus extension. The theorem is written and mathematically source-matched; only the specified discrete/arithmetic support lemmas have Lean verification, not the full geometric contradiction.
+
+## Result status
+
+**Full negative written answer to the literal end-of-§5 sufficiency conjecture**, once the earlier archival-source gap is removed. The present primary source directly confirms the conjecture and the precise tiling definition, not merely a secondary reference. No need to claim full Lean verification or priority of every related result. A separate novelty audit is required if claiming first publication; this closure concerns exact source correspondence and written mathematical validity.
