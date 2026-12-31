@@ -32,9 +32,9 @@ Mathematical and quantum research manuscripts, organized by faculty research are
 
 ### Browse by professor
 
-| Professor | Collection entries | Complete written | Partial / pending | Related research | Lean evidence | Papers |
+| Professor | Collection entries | Written answers / candidates | Partial / pending | Related research | Lean evidence | Papers |
 | :--- | ---: | ---: | ---: | ---: | :---: | :--- |
-| **Richard Kenyon** | **319** | **289** | **30** | 0 | [✅ Yes](Richard_Kenyon/CATALOG.md#verification) | [**View all →**](Richard_Kenyon/CATALOG.md) |
+| **Richard Kenyon** | **319** | **289** | **30** | 0 | [Scope varies](Richard_Kenyon/CATALOG.md#verification) | [**View all →**](Richard_Kenyon/CATALOG.md) |
 | **Charles Smart** | **25** | **17** | **8** | 0 | [✅ Yes](Charles_Smart/README.md) | [View →](Charles_Smart/README.md) |
 | **Anna C. Gilbert** | **8** | **8** | **0** | 0 | [✅ Yes](Anna_Gilbert/README.md) | [View →](Anna_Gilbert/README.md) |
 | **Aleksander Kubica** | **7** | 0 | 0 | **7**<br>quantum error correction and many-body physics | [✅ Yes](Aleksander_Kubica/README.md) | [View →](Aleksander_Kubica/README.md) |
@@ -46,7 +46,9 @@ Mathematical and quantum research manuscripts, organized by faculty research are
 | **Daniel Spielman** | **31** | **26** | **2** | **3**<br>spectral matrices and spanning trees | [✅ Yes](Daniel_Spielman/README.md) | [View →](Daniel_Spielman/README.md) |
 | **Steven Girvin** | **1** | 0 | 0 | **1**<br>coherent quantum control (adjacent) | [✅ Yes](Steven_Girvin/README.md) | [View →](Steven_Girvin/README.md) |
 
-**Yale: 415 indexed manuscripts.** Each professor’s collection-entry total equals complete + partial + related research. Answer counts describe the written resolutions of the stated questions; manuscripts are unrefereed and exact Lean verification coverage is documented individually. University/global totals count unique primary manuscripts, excluding duplicate cross-links.
+**Kenyon:** 289 written answers or internally reviewed proof candidates, including 67 credited literature notes; 30 partial or scope-limited answers. These counts are not counts of new proofs or end-to-end Lean verifications. [Exact verification scope](Richard_Kenyon/CATALOG.md#verification).
+
+**Yale: 415 indexed manuscripts.** Each professor’s collection-entry total equals written answers/candidates + partial/pending + related research. Manuscripts are unrefereed and exact Lean verification coverage is documented individually. University/global totals count unique primary manuscripts, excluding duplicate cross-links.
 
 [Spielman source intake · 14 of 41 packages under review](Daniel_Spielman/Source_Intake_Dec29/README.md) · [Machine-readable reconciled counts](PORTFOLIO_COUNTS.csv) · [Research index](FAMILY_INDEX.csv) · [Yale R-series question status](QUESTION_STATUS.csv) · [Publication registers](#publication-and-reproducibility)
 
