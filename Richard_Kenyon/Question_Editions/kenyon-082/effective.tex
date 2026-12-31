@@ -1,0 +1,401 @@
+\section{K082: a terminating certified algorithm for every unicycle
+area-moment
+constant}\label{k082-a-terminating-certified-algorithm-for-every-unicycle-area-moment-constant}
+
+\textbf{Complete written proof candidate, passed separate internal
+adversarial review and depends on the cited classical continuum LERW
+results.} AI-assisted mathematical research; no full Lean or specialist
+review claim.
+
+The source Kassel--Kenyon--Wu,
+\href{https://arxiv.org/pdf/1203.4858v2\#page=9}{arXiv:1203.4858v2, \S{}6
+item 1 after Theorem 8}, asks to compute the higher constants C\_k with
+E A\_n\^{}k\textasciitilde C\_k n\^{}(2k\ensuremath{-}2). The exact finite marked
+Wilson recursion in the main K082 manuscript, with the tree/unicycle
+normalization, is the starting point. The annular series in the previous
+supplement gives a separate analytic representation but does not by
+itself supply a numerical error oracle for its chart integrals. Here we
+construct a deterministic terminating rational interval algorithm for
+every k\ensuremath{\ge}2 and requested precision, not a runtime estimate or Monte Carlo
+confidence interval. It uses the explicit whole-plane Loewner law and
+classical potential theory; no unknown global enclosing-loop
+distribution is an input.
+
+\subsection{1. Effective probability and compact hyperspace
+facts}\label{effective-probability-and-compact-hyperspace-facts}
+
+Use the standard computable probability representation on a computable
+Polish space, e.g.~Hoyrup--Rojas
+\href{https://arxiv.org/abs/0709.0907}{arXiv:0709.0907}: one can sample
+a computable probability measure almost surely by a computable map of
+independent fair bits. A bounded almost surely computable real function
+on this bit space has a computable expectation: for nonnegative X\ensuremath{\le}B
+enumerate open cylinders on which lower rational strict bounds on X are
+certified, integrate simple lower bounds, and repeat for B\ensuremath{-}X. The two
+increasing lower integrals have sum B, so search until their
+complementary interval is short. This is uniform relative to supplied
+input names. For example Brownian paths on finite time intervals, and
+compatible two-sided stationary circle Brownian paths, have computable
+laws by their Gaussian increments and effective uniform path modulus
+constructions. The free Brownian driver can thus be named almost surely.
+
+The space of nonempty compact subsets of a computably bounded closed
+disk or square, with Hausdorff metric, is effectively compact: finite
+rational nets of the original compact give finite nets of its
+hyperspace. A nonempty co-c.e. closed singleton in an effectively
+compact metric space is a computable point: search rational small balls
+whose complements are covered by the enumerably open complement of the
+singleton. Logarithmic capacity cap(L) is upper semicomputable uniformly
+in computed compact L, using the decreasing infimum of finite
+transfinite diameters cap(L)=inf\_\{N\ensuremath{\ge}2\}
+{[}max\_\{z\_1,\ldots,z\_N\ensuremath{\in}L\}\ensuremath{\prod}\_\{i\textless j\}\textbar z\_i\ensuremath{-}z\_j\textbar{]}\^{}\{2/(N(N\ensuremath{-}1))\}.
+Every finite maximum is computable by finite nets and uniform
+continuity. The properties of connectedness, containing a given point,
+and being a subset of another co-c.e. closed compact are co-c.e. closed
+in this hyperspace (failure is certified by finite separated open covers
+meeting the compact, positive distance to the point, or intersection
+with the open complement).
+
+\subsection{2. Computable simple whole-plane Loewner
+hulls}\label{computable-simple-whole-plane-loewner-hulls}
+
+For a computable continuous whole-plane circle driving law \ensuremath{\xi}, on its
+simple SLE2 realization, the hull K\_t is a compact simple arc started
+at 0 and its logarithmic capacity is e\^{}t. These are the classical
+simple trace and capacity properties of whole-plane SLE2. Use the
+normalized whole-plane Loewner map \ensuremath{\phi}\_t of Zhan,
+\href{https://arxiv.org/abs/0809.2230}{arXiv:0809.2230}, \S{}2.2. Its
+exterior is computably enumerable open and \ensuremath{\phi}\_t is computable there.
+Here is the explicit early-time justification.
+
+Put u\_s=e\^{}s \ensuremath{\phi}\_s(z) for an exterior point. The radial equation gives
+u'\_s=2e\^{}\{s+i\ensuremath{\xi}\_s\} \ensuremath{\phi}\_s/(e\^{}\{i\ensuremath{\xi}\_s\}\ensuremath{-}\ensuremath{\phi}\_s). While
+\textbar \ensuremath{\phi}\_s\textbar\ensuremath{\ge}2 this is O(e\^{}s); in u the derivative bound is
+O(e\^{}\{2s\}/\textbar z\textbar\textsuperscript{2}) for sufficiently early s when u is
+close to z. Koebe normalization bounds (Zhan (2.7),(2.10)) give
+u\_a=z+O(e\^{}a) with absolute effective bound and hull inside radius
+4e\^{}a. Validated forward ordinary differential equation solving from a
+sufficiently negative a propagates this starting enclosure with
+arbitrarily small error: early Lipschitz integral is bounded, and on
+each later interval strictly separated from \textbar \ensuremath{\phi}\_s\textbar=1 the
+vector field is locally Lipschitz with computable bounds. All exterior
+points have such a separation up to t; hence search for certificates
+yields the open exterior (with rational disk certificates by interval
+solutions), and computes \ensuremath{\phi}\_t there. The exterior inverse is computable
+by local analytic inversion with validated small rational disks and
+nonzero derivative (or computational Rouché/contraction). These
+arguments are uniform for named t and driving path on finite windows and
+the Koebe early-time bound.
+
+Within a known effectively compact disk containing K\_t, the following
+three conditions on L define a co-c.e. closed singleton: L is connected
+and contains 0; L\ensuremath{\subset}K\_t; cap(L)\ensuremath{\ge}e\^{}t. Indeed a proper connected compact
+subset of a simple arc starting at 0 is a proper prefix, with strictly
+smaller capacity in the whole-plane parametrization. Thus effective
+compact singleton extraction computes K\_t in Hausdorff distance,
+uniformly in t and driver on the probability-one simple-trace event. In
+particular the continuous map t\ensuremath{\mapsto}K\_t is Type-2 computable on this valid
+input. This avoids assuming any effective rate of convergence from
+discrete LERW or of a reconstructed SLE trace.
+
+\subsection{3. Effective potential theory for separated compact slits
+and terminal
+tails}\label{effective-potential-theory-for-separated-compact-slits-and-terminal-tails}
+
+During a safe interior prefix we need the Dirichlet harmonic measures in
+a bounded square minus pairwise separated computable compact connected
+nondegenerate targets (the old tree and the current hull), with an
+optional interior pole. For each such compact named target produce an
+outer finite union of rational squares lying within \ensuremath{\varepsilon} of it, disjoint
+from other components. Brownian exit from the resulting
+polygon-complement domain is almost surely computable: its boundary is
+regular by exterior cones, so a first boundary hit is followed
+arbitrarily soon by an open forbidden-component visit. Lower exit-time
+certificates come from the positive clearance on pre-exit compact
+intervals, upper certificates from rational-time open exterior visits;
+the component label is decided by positive separation. Exit position
+follows from the computable path. Thus bounded continuous exit payoffs
+and component indicators have computable expectations.
+
+A uniform effective weak Beurling bound is sufficient. There is a
+computably positive Brownian probability of a robust open
+polygonal-corridor event forming a winding circuit in a fixed-factor
+annulus. For example require crossings of successive narrow rectangles
+winding around the center, including two transverse crossings of the
+overlap near the starting rectangle; any such crossing paths intersect,
+forcing a circuit. The event contains a uniform neighborhood of a
+polygonal test path and has positive Brownian probability by full
+support. Enumerate a positive rational lower bound from its computable
+lower integral. Rotation/scaling invariance and strong Markov on
+factor-8 annuli then give an effective decreasing function \ensuremath{\beta}(\ensuremath{\varepsilon}/r)
+tending to zero (a constant times a positive power of \ensuremath{\varepsilon}/r) bounding the
+probability of escaping radius r before hitting any connected target
+crossing the intermediate radii, when started within distance O(\ensuremath{\varepsilon}). Only
+use radii below the target diameter and separation from other boundary
+components. The corresponding lattice limsup estimate for fixed scales
+follows from ordinary invariance and robust corridors, uniformly over
+starting angular locations by compactness. No effective discrete
+convergence rate is needed.
+
+Couple actual and thickened-target Brownian paths until the first
+approximate hit. Except on probability \ensuremath{\beta}(C\ensuremath{\varepsilon}/r) the remaining path stays
+in an r-ball to the true hit. For outer boundary or other components use
+their positive separation and same argument. This controls the exit
+label and exit-position expectation by that explicit tail plus modulus
+of the payoff. Thus harmonic hitting probabilities are computable
+uniformly relative to the named compact targets and starts with positive
+separations (effectively find lower bounds by search). A connected
+nondegenerate target accessible in the domain has positive harmonic
+measure. For the Green kernel of \ensuremath{-}\ensuremath{\Delta} with pole v, use g\_D(z,v)=(E\_z
+log\textbar B\_\ensuremath{\tau}\ensuremath{-}v\textbar\ensuremath{-}log\textbar z\ensuremath{-}v\textbar)/(2\ensuremath{\pi}). The boundary
+payoff is computable and bounded away from its pole; the same
+modulus/error approximation applies. This proves the needed effective
+Green and harmonic functions in slit domains without smoothness of the
+slit.
+
+For Zhan's drift, map the safe current hull exterior by its computable
+\ensuremath{\phi}\_t. Evaluate the harmonic function \ensuremath{\widetilde J} by the computed inverse and the
+above potential oracle. In a positive-width circular collar, it vanishes
+on the real line in lifted logarithmic coordinates; reflect oddly to
+evaluate derivatives by harmonic circle integrals. The denominator
+normal derivative is positive by the Hopf lemma in that smooth strip and
+thus computably invertible by search.
+
+We will truncate the terminal curve near its target. For connected
+target and conditioned stopped LERW, use the first raw walk approach to
+\ensuremath{\delta} distance and Beurling estimate; after that approach the raw path up to
+target hit stays in a radius-R ball, except probability at most
+\ensuremath{\beta}(C\ensuremath{\delta}/R)/h, where h\textgreater0 is the original target-hit probability
+(divide the unconditional exception by h). In particular if its final
+loop erasure has a \ensuremath{\delta}-close point, its tail after that point is within
+the doubled ball on this event. For a point target v, use its
+conditioned-walk Green h-transform: escape of R before hitting v
+starting within 2\ensuremath{\delta} has probability at most the ratio
+sup\_\{\textbar w\ensuremath{-}v\textbar\ensuremath{\approx}R\} G(w,v) /
+inf\_\{\textbar y\ensuremath{-}v\textbar\ensuremath{\le}2\ensuremath{\delta}\} G(y,v). Divide out the common discrete
+diagonal Green factor. Limiting containing/contained disk Green
+comparisons and discrete off-diagonal Green convergence give a bound of
+the form log(D'/R)/log(d\_boundary/(2\ensuremath{\delta})), where D' a known larger
+diameter and d\_boundary a positive inner radius at v. The minimum in
+the small ball is controlled on its boundary by harmonicity. These are
+effective as \ensuremath{\delta}\ensuremath{\to}0 for fixed R. Transfer the full curve bounds with fixed
+slack factors via Zhan Theorem 6.1 (point target) and \S{}6.5 (whole
+boundary side). Therefore a prefix containing a \ensuremath{\delta}-near target point has
+omitted terminal suffix within Hausdorff distance O(R) except an
+explicitly small probability.
+
+\subsection{4. Effective localized drift and Girsanov
+density}\label{effective-localized-drift-and-girsanov-density}
+
+Zhan defines X\_t=(\ensuremath{\partial}\_x\ensuremath{\partial}\_y \ensuremath{\widetilde J}\_t)/(\ensuremath{\partial}\_y \ensuremath{\widetilde J}\_t) at \ensuremath{\xi}\_t, with J the target
+Green for a point or target harmonic measure for a boundary side. The
+driving solves \ensuremath{\xi}=B\_\ensuremath{\kappa}+\ensuremath{\lambda}\ensuremath{\int}X (Theorem 3.2 and \S{}3 for other targets), here
+\ensuremath{\kappa}=2, \ensuremath{\lambda}=3\ensuremath{-}\ensuremath{\kappa}/2. On a safe prefix compute the physical margin
+g\_t=distance(K\_t,outer boundary and target) and lifted circular margin
+h\_t=min log\textbar \ensuremath{\phi}\_t(boundary and target)\textbar. Both are
+positive and computable on that safe interval. Zhan Lemma 4.5 bounds
+\textbar X\_t\textbar{} by S\_1(h\_t), an explicit strip Poisson-kernel
+derivative ratio, computable by the convergent Fourier series and
+positive normal derivative. Lemma 4.4 gives early
+h\ensuremath{\ge}log(R\_0/e\^{}t\ensuremath{-}C\_H) for R\_0 a positive starting separation. In
+Lemma 4.6 and (4.26)--(4.28), for h\ensuremath{\ge}4 the denominator lower bound is
+1/(2h), and numerator upper bound
+8e\textsuperscript{(\ensuremath{-}h)/(1\ensuremath{-}e}(\ensuremath{-}h))\^{}4. Consequently
+\textbar X\_t\textbar\ensuremath{\le}C h e\^{}\ensuremath{-}h in this early regime with effective
+constant C, and h\ensuremath{\ge}log(R\_0/2)\ensuremath{-}t for sufficiently early t. A
+deterministic effective bound V\_a on the squared drift integral from \ensuremath{-}\ensuremath{\infty}
+to a tends to zero as a\ensuremath{\to}\ensuremath{-}\ensuremath{\infty}.
+
+On finite time interval {[}a,T\_max{]}, choose continuous physical and
+collar cutoffs equal one above chosen positive thresholds g\_0,h\_0 and
+zero below half-thresholds. Define b\_t=(\ensuremath{\lambda}/\ensuremath{\surd}\ensuremath{\kappa}) X\_t times their product,
+zero where the margins are unsafe. The process is adapted and a.s.
+continuously computable on this compact time interval (when first cutoff
+is zero do not need the collar oracle, and near its transition the
+computable S\_1 bound controls the product). A deterministic bound M is
+computable from S\_1(h\_0/2), using a uniform strip bound for larger h.
+The cutoffs can be applied pointwise, and on every prefix for which the
+margins never exit their safe range they are identically one. Let
+Z=exp(I\ensuremath{-}\ensuremath{\int}b\textsuperscript{2}/2), I=\ensuremath{\int}b dB under plain Brownian driving. Itô integral
+computable in L\textsuperscript{2}: form left dyadic sums and search until
+E\ensuremath{\int}\textbar b\_t\ensuremath{-}b\_grid\textbar\textsuperscript{2}dt is below the desired squared
+tolerance. This bounded nonnegative expectation is computable from the
+a.s. path computation and integration; it tends to zero by
+continuity/dominated convergence. Itô isometry certifies the L\textsuperscript{2} error.
+Quadratic integral is likewise computable. For bounded a.s.-computable
+test f, compute the expectation of f under density Z by truncation:
+min(Z,L) is L-Lipschitz in the log density, E Z=1 and E
+Z\textsuperscript{2}\ensuremath{\le}exp(M\textsuperscript{2}(T\_max\ensuremath{-}a)) give tail E{[}Z
+1\_\{Z\textgreater L\}{]}\ensuremath{\le}exp(M\textsuperscript{2}(T\_max\ensuremath{-}a))/L. Thus no appeal is made to
+an unknown integrability modulus.
+
+Mathematically include the exact early drift from \ensuremath{-}\ensuremath{\infty} up to a; choose a
+very negative with margins certainly safe by Koebe. The density
+truncation error in TV is \ensuremath{\le}sqrt(exp(V\_a)\ensuremath{-}1) by the early quadratic
+bound, the exponential martingale L\textsuperscript{2} bound, and the conditional mean-one
+future density. Under exact early and localized density the shifted
+driving increments are those of Brownian by Girsanov on every finite
+subinterval; the corrected circle angle has its required uniform
+marginal by heat-kernel mixing as the starting time tends to \ensuremath{-}\ensuremath{\infty}. Up to
+first safety exit the cutoff drift equals the target drift, so Zhan
+pathwise uniqueness identifies the exact target-prefix law there. This
+localization is only used on safe prefix events; no unsupported global
+density against plain whole-plane SLE beyond hitting the target is
+asserted.
+
+\subsection{5. From safe prefixes to a computable target branch
+law}\label{from-safe-prefixes-to-a-computable-target-branch-law}
+
+Fix Hausdorff accuracy R and error \ensuremath{\varepsilon}. Choose \ensuremath{\delta} from the explicit
+terminal estimate in \S{}3, using the computed positive h and geometry.
+Randomize a target-distance threshold in {[}\ensuremath{\delta}/2,\ensuremath{\delta}{]}, and physical and
+circular margins independently in {[}1/(2j),1/j{]}, with continuous
+uniform distributions. For finite rational time grids covering
+{[}\ensuremath{-}j,T\_max{]}, where T\_max is a deterministic upper bound from
+containment/capacity before target hit, select the first tested time
+where the hull lies within the target threshold and both margins have
+remained above their thresholds up to that time. The earlier interval
+before a is uniformly safe by Koebe. Event indicators are almost surely
+decidable: test physical clearance minimum first, and when safe compute
+circular margin minimum on compact interval; random thresholds
+independently avoid equality. Finite-grid disjoint selection events are
+measurable at their selected times, so expectation under the terminal
+exponential martingale equals expectation under the stopped density. The
+cutoffs in \S{}4 give that exact targeted prefix law on these events, up to
+computable early truncation error.
+
+For fixed positive target threshold every actual continuous targeted
+simple curve has a preterminal time at which it is that close to the
+target and its earlier margins are strictly positive. Consequently as j
+increases, thresholds tend to zero and grids refine, selected total true
+target mass tends to one by dominated convergence. Compute selected mass
+via \S{}4 weighted expectations with arbitrarily small known early and
+integral errors, and search until the lower bound exceeds 1\ensuremath{-}\ensuremath{\varepsilon}. This
+terminates without a quantitative convergence rate. The selected prefix
+compact distribution is a computable subprobability (integrate bounded
+computable tests as above); add leftover mass at a fixed dummy compact.
+Coupling it with exact target law gives total variation errors only from
+early truncation and the discarded mass, and the terminal estimate gives
+Hausdorff distance O(R) outside an additional \ensuremath{\varepsilon} probability. Thus the
+computable distributions approximate the full target compact law with
+explicit Prokhorov/Wasserstein error O(R+\ensuremath{\varepsilon}). On the bounded compact
+hyperspace computing integrals of bounded Lipschitz test functions with
+these errors determines a computable probability measure. Equivalently
+approximate by rational finite nets using a.e.-decidable random ball
+radii and compute the finite weight integrals. This construction is
+uniform relative to the valid named inputs. The computable-probability
+sampling theorem now gives an almost surely computable EXACT compact
+sample with the full targeted LERW law, rather than replacing its random
+geometry by an unproved numerical topology approximation.
+
+Recursive use is valid: prior sampled tree is a computable compact union
+of finitely many simple branches, each meets old tree only at its
+endpoint and is otherwise disjoint, hence connected, nonseparating and
+in the interior. It is a valid input to the next whole-side target law.
+SLE2 traces have zero planar area (local absolute continuity with simple
+SLE2 of dimension 5/4, terminal point negligible), so independent
+continuously distributed marks are off the tree almost surely;
+separations are then computably positive. No oracle is required to
+recognize invalid inputs outside this probability-one domain.
+
+\subsection{6. Independent moving-slit convergence and identification of
+all
+constants}\label{independent-moving-slit-convergence-and-identification-of-all-constants}
+
+Use Zhan \S{}6.1 fixed-domain grid approximation (edges wholly inside the
+domain, first crossing edge cut at boundary); Theorem 6.1 gives
+interior-point target nearest-vertex curve convergence and \S{}6.5
+explicitly extends the theorem to a whole boundary side in any finitely
+connected domain. The complement of a nonseparating finite compact tree
+in the square is doubly connected and its entire inner boundary is one
+side, so no smooth-boundary hypothesis is needed. For initial ordinary
+u,v translate nearest grid start to zero; the translated domain changes
+by O(mesh). Couple inner/outer grid domains, or sandwich killed Green
+functions, to get hit-event probabilities with ratios tending to one,
+using diagonal logarithmic divergence and positive off-diagonal Green
+convergence (common normalization cancels). The actual target vertex and
+Zhan canonical nearest point can differ by a bounded number of lattice
+steps. For those two targets v\_n,v\ensuremath{\prime}\_n the probability of hitting both
+before exit conditional on either hit tends to one: after the first hit
+the probability of hitting the other is G(v\_n,v\ensuremath{\prime}\_n)/G(v\ensuremath{\prime}\_n,v\ensuremath{\prime}\_n)\ensuremath{\to}1
+since the bounded-separation potential-kernel difference is O(1) and
+diagonal grows logarithmically. Couple via the common path conditioned
+to hit both, then stop at each target. The additional segment near the
+first target is small with the point-target Green h-transform bound of
+\S{}3, and the first-neighborhood erasure localization below controls the
+changed suffix. Thus the conditional path laws agree asymptotically with
+the fixed-domain version to which Zhan applies.
+
+For subsequent random target discrete trees K\_n\ensuremath{\to}K in Hausdorff
+distance, compare on the same raw lattice random walk the actual stopped
+walk and canonical crossing-stop graph from fixed $D\setminus K$, including the
+translated start. Both connected targets are close in Hausdorff distance
+and have positive separation from the outer boundary for the valid fixed
+limiting tree. At the earliest of the two stopping times the location is
+within O(\ensuremath{\eta}) of the other target, \ensuremath{\eta}=Hausdorff distance plus mesh;
+canonical crossing endpoint rounding costs at most mesh. If it is an
+outer exit, both labels agree except for the same boundary-coupling
+exception. For inner stop, separation from the outer boundary is fixed.
+Lattice corridor estimates of \S{}3 apply also to canonical intersections:
+a lattice circuit around a radial connected continuum target must cross
+it at an edge, causing the proper canonical stop. Fix r\ensuremath{\ll}R. The extra raw
+tail stays in an r-ball about the early hit except probability \ensuremath{\le}\ensuremath{\beta}(C\ensuremath{\eta}/r).
+Before the common raw path first enters the 3r-neighborhood of target
+union it cannot meet that extra tail. From the first such entrance the
+remainder of common and extra raw walks before their stops stays in an
+R-ball except \ensuremath{\le}\ensuremath{\beta}(Cr/R) (use the same radial-connection argument for each
+target and the occasional outer-boundary case). Chronological loop
+erasure of the extended walk can only remove a suffix starting where the
+extra tail visits a point on the earlier erasure. Any such point must
+have been visited after that first neighborhood entry; consequently all
+changed suffix of the earlier and later erasures lies in the R-ball. On
+the good event path distance modulo monotone reparametrization is at
+most 2R+O(mesh), and stop labels agree. First let mesh plus Hausdorff
+error tend to zero, then r/R\ensuremath{\to}0, then R\ensuremath{\to}0. Hitting probabilities
+converge, and since target mass is positive the conditional laws inherit
+this approximation. Zhan fixed whole-side convergence and iterative
+coupling of a finite number of branch laws therefore give precisely the
+moving-slit marked Wilson limit. Conditioning on random convergent
+targets is justified by the preceding deterministic sequential
+continuity and a Skorokhod coupling; independent marks avoid the tree.
+
+The exact finite marked Wilson recursion in the main paper identifies
+the scaled constants, with the square-lattice tree-to-unicycle ratio and
+discrete Green bound C(1+log\^{}+(1/\textbar u\ensuremath{-}v\textbar)) integrable,
+so dominated convergence yields C\_\{2+r\}=8 \ensuremath{\int}\_\{Q\^{}(2+r)\} g\_Q(u,v)
+E{[}\ensuremath{\prod}\emph{\{j=1\}\^{}r h(z\_j,K}\{j\ensuremath{-}1\}){]} du dv dz, where the initial
+tree is the point-target continuum LERW from u to v in Q and each
+subsequent tree is enlarged by a successful (conditioned) targeted LERW
+from the corresponding mark. Q is the unit square. This is the exact
+integral already proposed in the main paper; the new argument supplies
+its missing moving-slit justification and, independently, an effective
+integration algorithm.
+
+\subsection{7. Deterministic certified interval
+algorithm}\label{deterministic-certified-interval-algorithm}
+
+Sample u uniformly in Q. Sample independent uniforms U,V\ensuremath{\in}(0,1), uniform
+angle, and let v=u+2\ensuremath{\surd}(UV) times its unit direction. This proposal has
+density q\_u(v)=(1/2\ensuremath{\pi})log(2/\textbar v\ensuremath{-}u\textbar) on the radius-2 disk
+(product uniforms have density \ensuremath{-}log x, which by polar transformation
+gives the formula). If v lies outside Q return zero. Otherwise start
+weight 8g\_Q(u,v)/q\_u(v)\ensuremath{\in}{[}0,8{]} by containing-disk Green comparison;
+sample the initial point-target branch by \S{}5. For each remaining
+independent uniform mark z\_j compute h(z\_j,K\_\{j\ensuremath{-}1\}) by \S{}3, multiply
+the weight, and sample the conditioned branch by \S{}5; enlarge by compact
+union. The final nonnegative weight X has exactly E X=C\_k by \S{}6 and
+Fubini. All operations are a.s. computable from independent fair bits;
+X\ensuremath{\le}8 uniformly. Boundary/equality exceptional cases have probability
+zero.
+
+For desired rational error 2\^{}\ensuremath{-}p enumerate finite-bit cylinders
+certifying lower rational thresholds for X and 8\ensuremath{-}X, constructing
+monotone rational lower expectation bounds L\_1,L\_2. Since both
+converge and L\_1+L\_2\ensuremath{\to}8, stop when 8\ensuremath{-}L\_1\ensuremath{-}L\_2\textless2\^{}\ensuremath{-}p.~Return
+interval {[}L\_1,8\ensuremath{-}L\_2{]}. This is deterministic, certified,
+terminating on every integer k\ensuremath{\ge}2 and precision p, with no asserted
+practical runtime. The previous explicit C\_2 sine-series value remains
+valid. The proof identifies the original constants rather than only a
+related local law. The existing Lean archive verifies finite marked
+identities and conditional algebra; these continuum and computability
+arguments are written and require specialist review.
