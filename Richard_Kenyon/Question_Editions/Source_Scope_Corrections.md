@@ -4,7 +4,7 @@
 
 ## K021
 
-**Spanning-tree maxima at fixed size and an effective planar growth bound.** [Original question](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised PDF](kenyon-021/kenyon-021.pdf) · [Lean package](kenyon-021/Kenyon021.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830121) · [Prior DOI](https://doi.org/10.5281/zenodo.25811060) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731990).
+**Spanning-tree maxima at fixed size and an effective planar growth bound.** [Original question](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised PDF](kenyon-021/kenyon-021.pdf) · [Lean package](kenyon-021/Kenyon021.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25830669) · [Prior DOI](https://doi.org/10.5281/zenodo.25830121) · [Prior DOI](https://doi.org/10.5281/zenodo.25811060) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731990).
 
 Fixed-edge-count exact enumeration and an effective planar growth enclosure. Unrestricted sharp rate credited to Majchrzak. The planar extremal value and square-grid sharpness are not determined. Supporting rate and recursion bounds; planar embedding and separately cited unrestricted sharpness theorem not independently formalized here.
 
@@ -24,7 +24,7 @@ Four-pole disk triangulation encoding, enumeration and scaling analysis; marked 
 
 ## K120
 
-**Aggregate Conformal Tiles with Oscillating or Collapsing Shapes.** [Original question](https://arxiv.org/pdf/1703.04371v1#page=12) · [Revised PDF](kenyon-120/kenyon-120.pdf) · [Lean package](kenyon-120/Kenyon120.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829322) · [Prior DOI](https://doi.org/10.5281/zenodo.25732534).
+**Aggregate Conformal Tiles with Oscillating or Collapsing Shapes.** [Original question](https://arxiv.org/pdf/1703.04371v1#page=12) · [Revised PDF](kenyon-120/kenyon-120.pdf) · [Lean package](kenyon-120/Kenyon120.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830770) · [Prior DOI](https://doi.org/10.5281/zenodo.25829322) · [Prior DOI](https://doi.org/10.5281/zenodo.25732534).
 
 Counterexamples to universal convergence and a classification for synchronous rectangular refinements; general combinatorial subdivision limiting behavior is not classified. The Lean direct theorem verifies the restricted rectangle result. Direct theorem on restricted alternating and collapsed rectangles, not a general subdivision classification. Retains actual flat-grid proof supplement.
 
@@ -237,7 +237,7 @@ The revised 18-page manuscript supplies a full candidate proof of Kenyon–Radin
 
 ## K023
 
-**Optimal rates for successive rectangle cuts.** [Source](https://arxiv.org/pdf/math/9411215v1#page=6) · [Revised paper](kenyon-023/kenyon-023.pdf) · [Lean](kenyon-023/Kenyon023.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829699) · [Prior DOI](https://doi.org/10.5281/zenodo.25731996).
+**Optimal rates for successive rectangle cuts.** [Source](https://arxiv.org/pdf/math/9411215v1#page=6) · [Revised paper](kenyon-023/kenyon-023.pdf) · [Lean](kenyon-023/Kenyon023.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830736) · [Prior DOI](https://doi.org/10.5281/zenodo.25829699) · [Prior DOI](https://doi.org/10.5281/zenodo.25731996).
 
 Sharp optima for stated two-move menu and prefactor conventions; wider transverse-strip limiting envelope and strict lower-bound result. Does not optimize arbitrary multiactive rectangles or non-strip square placement; exact broader strip numerical optimum remains unresolved. Checked finite algebra and supporting inequalities for stated moves and strips; no universal optimization theorem.
 
@@ -289,7 +289,7 @@ Answers Kassel–Kenyon–Wu's exact closing question 1 in arXiv:1203.4858v2: fo
 
 ## K020
 
-**Optimal constants for square tilings of rectangles.** [Source](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised paper](kenyon-020/kenyon-020.pdf) · [Lean](kenyon-020/Kenyon020.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829772) · [Prior DOI](https://doi.org/10.5281/zenodo.25731979).
+**Optimal constants for square tilings of rectangles.** [Source](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised paper](kenyon-020/kenyon-020.pdf) · [Lean](kenyon-020/Kenyon020.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830643) · [Prior DOI](https://doi.org/10.5281/zenodo.25829772) · [Prior DOI](https://doi.org/10.5281/zenodo.25731979).
 
 Upper sharp coefficient in integer-size convention identified; lower constant is characterized by certified arbitrary-precision enclosures, not explicitly evaluated. No closed-form lower value claimed. Encoding, upper bound and error estimates checked; geometric and network arguments written.
 
@@ -313,7 +313,7 @@ Finite weighted exchange under explicit annular/wired boundary conventions, stat
 
 ## K081
 
-**Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829811) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
+**Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830764) · [Prior DOI](https://doi.org/10.5281/zenodo.25829811) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
 
 Literal canonical total-space rank obstruction and specified compact three-cycle model obstruction; mirror lattice comparison under stated conventions. Other physical or enriched relative or noncompact period constructions and general IIB/quantum identification are not settled. Finite lattice arguments, not full IIB duality.
 
@@ -353,7 +353,7 @@ The claimed glued independent Catalan polygon triangulation diameter exponent is
 
 ## K147
 
-**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829893) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
+**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830781) · [Prior DOI](https://doi.org/10.5281/zenodo.25829893) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
 
 Source 1511.04068v2 Remark 1 contains distinct finite-second-moment and broad exceptional-regime characterization questions. The finite-second-moment Brownian excursion result, Brownian versus non-Brownian dichotomy, empirical frequencies and escaped degree were independently structurally reviewed without concrete defect; finer scaling limits and law-by-law characterization in exceptional regimes remain open. Both clauses share this catalog entry. The archive supports the specified renewal and finite inequalities, but the conditioned excursion convergence, escape analysis and exceptional-map characterization are written arguments, not end-to-end Lean.
 
@@ -397,7 +397,7 @@ Kenyon–Pemantle 1404.1354v2 p2 deliberately asks in what sense local identitie
 
 ## K148
 
-**Gibbs laws, torus limits and coexistence in the periodic five-vertex model.** [Source](https://arxiv.org/pdf/2101.04195v3#page=4) · [Revised paper](kenyon-148/kenyon-148.pdf) · [Lean](kenyon-148/Kenyon148.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829963) · [Prior DOI](https://doi.org/10.5281/zenodo.25732736).
+**Gibbs laws, torus limits and coexistence in the periodic five-vertex model.** [Source](https://arxiv.org/pdf/2101.04195v3#page=4) · [Revised paper](kenyon-148/kenyon-148.pdf) · [Lean](kenyon-148/Kenyon148.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830790) · [Prior DOI](https://doi.org/10.5281/zenodo.25829963) · [Prior DOI](https://doi.org/10.5281/zenodo.25732736).
 
 Kenyon–Prause arXiv:2101.04195v3 §§2.1–2.2 asks existence, uniqueness and selection across fixed-winding/field ensembles. Independently checked Part I concrete answers include coordinate-side nonuniqueness, explicit smooth-field nonuniqueness, positive-diagonal equal mixture, approach to full occupancy and distinct full/one-vacancy limits above one, including a floor-sector nonconvergence counterexample. Parts II–VI have since received substantive separate internal written review, including the full open pure-liquid chain. Individual gate, finite comparison and algebraic supporting statements are verified. Long-range Gibbs uniqueness, contour selection and ensemble limit theorems are written candidate arguments, rather than end-to-end Lean.
 
@@ -443,7 +443,7 @@ Exact theta-graph random-flight reduction, normalized radial Stieltjes identity 
 
 ## K064
 
-**Finite-size bounds for graph and Euclidean diameters of planar branched polymers.** [Source](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised paper](kenyon-064/kenyon-064.pdf) · [Lean](kenyon-064/Kenyon064.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25829211) · [Prior DOI](https://doi.org/10.5281/zenodo.25810646).
+**Finite-size bounds for graph and Euclidean diameters of planar branched polymers.** [Source](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised paper](kenyon-064/kenyon-064.pdf) · [Lean](kenyon-064/Kenyon064.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25830748) · [Prior DOI](https://doi.org/10.5281/zenodo.25829211) · [Prior DOI](https://doi.org/10.5281/zenodo.25810646).
 
 New marked-path Bessel exponential Euclidean tail at 7n/12 and three-step turn transfer eigenfunction give an improved graph linear upper-tail threshold about 0.862854n, crediting Shin's prior local turn constraints. Independent review passed. Preserve prior sublinear Euclidean expectation bound and cut identities; geometric and graph asymptotic orders remain unresolved. Original finite diameter and geometry checks retained. Fresh Lean 4.37.0 standalone DiameterRational.lean exact rational certificates and separate leanchecker pass; marked-path and operator proofs in prose.
 
