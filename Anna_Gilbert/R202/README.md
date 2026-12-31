@@ -6,7 +6,7 @@ Faculty research matches: Anna C. Gilbert
 
 **Research target.** Bounded average slimness with arbitrarily large mean additive tree-fitting error, weighted and uniform unweighted samples
 
-[Read the paper](Manuscript/R202_Bounded_mean_slimness_and_linear_mean_tree_fitting_error.pdf) · **[Prior Zenodo edition (DOI 10.5281/zenodo.25733485)](https://doi.org/10.5281/zenodo.25733485)** · [Revised GitHub source and verification package](Published_Verification/R202_Lean_Source_and_Verification.zip)
+[Read the paper](Manuscript/R202_Bounded_mean_slimness_and_linear_mean_tree_fitting_error.pdf) · **[Corrected Zenodo v2 (DOI 10.5281/zenodo.25830094)](https://doi.org/10.5281/zenodo.25830094)** · [Revised GitHub source and verification package](Published_Verification/R202_Lean_Source_and_Verification.zip)
 
 [Formal proof and mathematical evidence](frozen_reviewed/) · [Subsequent proof development](latest_post_master/) · [Historical research archive](archived_research/) · [Supporting source documents](frozen_attachment/)
 

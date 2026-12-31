@@ -6,7 +6,7 @@ Sai Suhas Rangineeni
 
 [Read the paper](H005.pdf) · [LaTeX source](H005-TeX.zip) · [Revised Lean project](Principal_Lean_Edition/H005-Lean-Source-and-Verification.zip) · [Historic Lean project](Harvard005.zip)
 
-**Revised GitHub principal formal edition (prior Zenodo DOI; update pending):** [Zenodo DOI](https://doi.org/10.5281/zenodo.25791157) · [PDF](Principal_Lean_Edition/H005.pdf) · [LaTeX](Principal_Lean_Edition/H005.tex) · [Lean sources and replay](Principal_Lean_Edition/H005-Lean-Source-and-Verification.zip). Eight standard-axiom declarations, fresh trust-zero Lean 4.34.1 and independent kernel replay PASS. Exact equal-rate two-site kernel obstruction under stated stationary, projected-hop and origin-preservation conditions; excludes broader model interpretation and ancillary refinements.
+**Revised principal formal edition (Zenodo v2 published):** [Zenodo DOI](https://doi.org/10.5281/zenodo.25830081) · [PDF](Principal_Lean_Edition/H005.pdf) · [LaTeX](Principal_Lean_Edition/H005.tex) · [Lean sources and replay](Principal_Lean_Edition/H005-Lean-Source-and-Verification.zip). Eight standard-axiom declarations, fresh trust-zero Lean 4.34.1 and independent kernel replay PASS. Exact equal-rate two-site kernel obstruction under stated stationary, projected-hop and origin-preservation conditions; excludes broader model interpretation and ancillary refinements.
 
 ## Question
 

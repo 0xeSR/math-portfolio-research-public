@@ -5,4 +5,4 @@ Sankar–Spielman–Teng, arXiv:cs/0310022v1 §7.3, PDF p.24 (https://arxiv.org/
 - 14 strict checked Lean modules, independent final replay. Endpoints: SymGEPPRecovery.reconstructed_actual_symmetric_masked_full_GEPP, any_tie_completed, fullLargeEvent_measurable, actual_saved_upper_entry.
 - Exact normalized masked law, full rank with probability one, actual Schur trace, legal maximizing pivot, saved upper row and full continuation. Source-only ZIP; prior source constructions explicitly credited; no priority claim.
 
-**Prior Zenodo edition; revised GitHub files above:** [10.5281/zenodo.25792865](https://doi.org/10.5281/zenodo.25792865).
+**Corrected Zenodo v2; matching files above:** [10.5281/zenodo.25830077](https://doi.org/10.5281/zenodo.25830077).
