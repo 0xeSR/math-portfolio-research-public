@@ -1,0 +1,32 @@
+# K120 independent review: branched nonflat continuum of shapes
+
+Reviewed the proof in `K120_NONFLAT_BRANCHED_CONE_CONTINUUM.md`, independently of its writer. **PASS for its stated fixed-cone construction, with a minor missing explanation of the base lattice tiling supplied below.** This is not a classification of arbitrary subdivision rules.
+
+## Check of the construction and convergence
+
+The base rule uses a marked S-tetromino tiling with a determinant-four matrix A and translation by p. Its fixed homeomorphism G fixes 0 and transports each marked unit square to the translated four-cell patch. The unit-square tangle of patches and marking at 0 are unchanged at every transported level. On the punctured plane an orientation-preserving homeomorphism fixing 0 has induced map +1 on the infinite cyclic fundamental group. In particular it lifts through the cyclic cover of degree ell, and the inverse lifts with suitable deck normalization, yielding the global homeomorphism of the filled cover. The local square-cell metric is the pullback of the flat metric under beta(w)=w^ell; the canonical power chart at the one valence-4ell vertex is w. The global uniformization is therefore correctly determined, in contrast to a mere nonlinear deformation of a flat conformal tiling. All other vertices retain valence four. A branch side touching the apex is not interior branching: base G^n(square) is a closed Jordan disk with 0 only on the boundary, so the distinct lifts of its interior close at 0, with each closure injectively mapped to the base compact disk.
+
+The phase convergence follows by lifting the uniformly convergent marked base boundary parametrizations, choosing a compatible branch at one interior parameter and using compact subintervals away from 0. The modulus relation uniformly controls both endpoint tails. The limiting closed lifted boundary is injective modulo its first/last parameter because its projection is injective. Winding index at every point outside the limit Jordan curve establishes convergence of filled compact sets. The normalization 2^(-n/ell) in w is an honest Euclidean similarity; branch choices differ by deck rotations.
+
+The base finite-type arc-separation argument is valid. Undoing A^(-n) makes every fine-limit arc a translate of one of a finite set of fixed side arcs. Among integer-relative translations with distance less than one there are finitely many patterns. Disjoint compact pairs have a positive minimum distance; nonadjacent parametrization subintervals give disjoint pairs because the prior Jordan proof establishes injection. Comparing the first nonadjacent depth to its immediately preceding same/adjacent parent depth proves bounded turning uniformly.
+
+## Base lattice tiling clarification
+
+The effective Harnack proof uses that K+Z^2 tiles the plane with disjoint interiors. This can be proved directly rather than invoking an unstated previous fact. Every finite K_n+Z^2 is a tiling (apply A^(-n) to T_n+A^n Z^2 and translate). The K_n are uniformly bounded and converge to K. For any fixed x, choose a v_n in Z^2 with x in K_n+v_n. Only finitely many v_n are possible, so a constant subsequence proves x in K+v. If two limiting translated interiors met, their intersection would contain a point x at positive distance from each boundary. Uniform boundary convergence and constancy of winding number off the limit curves imply x lies in both corresponding finite interiors for all sufficiently large n, impossible. Hence the translated interiors are disjoint. Every x on the boundary of one tile belongs to another tile by approximating x by exterior points and extracting a constant finite translate. The same argument applies to B_phi(K)+B_phi Z^2.
+
+## Harmonic exponent and numerical constants
+
+For the effective branch-order argument, let c and each child center f_d(c) have straight interior connecting paths of clearance >= eta and length <= M. The exact certificate was rerun independently:
+- 1114 edges of level six;
+- c interior, polygon boundary clearance >= 3/16;
+- all four rational paths length <= 1/2 and polygon clearance >= 3/32.
+
+The claimed tail error follows independently from the Q-isometry: the largest Q-squared discrepancy at horizontal replacement breakpoints is 5/18, vertical replacement is straight, and the geometric sum in Q-norm after level n has bound 2 sqrt(5/18) 2^-n. Since the smallest eigenvalue of Q is 3, this is <2^-n in Euclidean norm. Thus c has a disk of radius 1/8 in the limiting interior and paths have clearance >=1/16. A^-n B_phi has operator norms between (1/2)2^-n and 2*2^-n. A path transformed to a descendant copy has length <=2 M 2^-n and clearance >=(eta/2)2^-n. Harnack disks of radius (eta/4)2^-n spaced no more than (eta/8)2^-n require <=ceil(16M/eta)+2 steps; each gives a factor >=1/3. This checks N=130.
+
+For a boundary point x, there are nested inside and neighboring outside descendants containing x, by the tiling clarification. Their interior disks have radii proportional to 2^-n and lie within O(2^-n) of x. Brownian motion from the inside center hits the outside disk before leaving a fixed larger disk around it with a uniformly positive probability by the annulus formula. On that unrestricted Brownian event it must first leave the inside tile through the prescribed O(2^-n) boundary neighborhood. Applying n path Harnack comparisons transports the bound to c. This yields omega(B(x,r)) >= c r^(2N), while the standard Beurling estimate gives omega(B(x,r)) <= C r^(1/2) for each fixed phase and basepoint. The bound on exponent d_omega is consequently [1/2, 260].
+
+At any nonzero boundary point, the root branch extends locally analytically with nonzero derivative, so d_omega is preserved. At apex the identity omega_hat(B(0,r)) = omega(B(0,r^ell)) gives d_hat(0) = ell d(0). The integer ell=521 separates the apex's exponent (>=260.5) from every other point (<=260). A Euclidean similarity must send the apex to the apex, and powers then descend to a base similarity. The prior unmarked continuum theorem therefore survives this nonlinear root uniformization. No fresh principal Lean verification is claimed.
+
+## Scope
+
+The reviewed example is genuinely nonflat (one valence-2084 intrinsic vertex) and all its aggregate subsequential limits are Jordan closures. It does not by itself answer the broader arbitrary-rule classification in source arXiv:1703.04371v1 §7 Q3.

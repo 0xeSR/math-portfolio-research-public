@@ -121,3 +121,5 @@ for d=2..91, hence all larger d by monotonicity of the right side and constant l
 The checker proves eta(1+s+3/4-4log4)>3/500. As in §4 the additive O(log m) is removed by wedge amplification. The induction reductions still apply since B''>sqrt(3).
 
 This version uses the credited input plus an elementary weighted dart determinant identity and exact finite degree bounds. Its independent root written review passed; it is independently reviewable from these details and is not represented as fully Lean-verified, as the exact source extremum, or as globally novelty-verified.
+
+**Prior-literature correction:** The separately credited Majchrzak December 15, 2026 preprint gives the stronger general planar rate 1.804993720^m; this portfolio bound is weaker. See [the prior-rate verification and attribution](../Prior_Planar_Bound_Attribution/K021_prior_planar_rate_check.md).

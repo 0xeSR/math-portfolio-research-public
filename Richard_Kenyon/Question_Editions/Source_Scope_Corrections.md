@@ -8,6 +8,8 @@
 
 Fixed-edge-count exact enumeration and an effective planar growth enclosure. Unrestricted sharp rate credited to Majchrzak. The planar extremal value and square-grid sharpness are not determined. Supporting rate and recursion bounds; planar embedding and separately cited unrestricted sharpness theorem not independently formalized here.
 
+Credited independent prior preprint by Majchrzak (Dec 15, 2026, DOI 10.5281/zenodo.25242968) gives a stronger general planar bound 1.804993720^m; official exact rational finite verifier independently replayed. The separate portfolio 1.826127605319 bound is weaker, not an improvement over that literature. Exact planar extremum remains open. [Scoped supplement](kenyon-021/Prior_Planar_Bound_Attribution/K021_prior_planar_rate_check.md). Original Lean package unchanged.
+
 ## K062
 
 **Normal motion at a polymer contact and recovery from two measurements.** [Original question](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised PDF](kenyon-062/kenyon-062.pdf) · [Lean package](kenyon-062/Kenyon062.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829306) · [Prior DOI](https://doi.org/10.5281/zenodo.25732178). · [Fresh verified supporting Lean](kenyon-062/K062-Global-Contact-Metric-Supporting-Lean.zip).
@@ -31,6 +33,8 @@ Internally reviewed deterministic flat-grid S-tetromino rule with continuum-many
 Further independently reviewed exact polynomial-growth flat classification completes finite-state flat-grid simple-boundary shape cluster sets; exact fractal boundary dimension and expanding topology addenda; nonflat finite-oriented in-situ geometric subdivision H-homogenization proves finite Jordan cluster limits (primitive affine) without rotated-pair assumption. Arbitrary general non-geometrically-realizable combinatorial subdivisions remain open. [Scoped supplement](kenyon-120/General_Flat_Phase_Classification/K120_Complete_Classifications.md). Original Lean package unchanged.
 
 Further independently reviewed full geometric in-situ finite-prototype subdivision classification: arbitrary rotations and unchanged-tile recurrent classes, finite peripheral periods from side alignment, summable conductivity deficits and H-convergence give finite Jordan limit family. Geometrically nonrealizable abstract nonflat rules remain open; no universal original source upgrade. [Scoped supplement](kenyon-120/General_Flat_Phase_Classification/K120_GEOMETRIC_SUBSTITUTION_ARBITRARY_ROTATIONS.md). Original Lean package unchanged.
+
+Independently reviewed nonflat cone of angle 1042 pi (valence 2084) has a continuum of distinct unmarked Jordan similarity limits; explicit harmonic-measure branch-order certificate independently replayed. Reviewed normalized {4,6} genuinely hyperbolic finite-state synchronous rectangular subclass classified into finite shape phases or segment collapse; robust oscillation survives arbitrary disk automorphisms. Disk normalization ambiguity noted. Arbitrary combinatorial rules remain unclassified. [Scoped supplement](kenyon-120/Nonflat_Cone_And_Hyperbolic_Classification/K120_NONFLAT_BRANCHED_CONE_CONTINUUM.md). Original Lean package unchanged.
 
 ## K218
 
@@ -235,6 +239,8 @@ Sharp optima for stated two-move menu and prefactor conventions; wider transvers
 
 Independently internally reviewed all-shape finite-prefix electrical conductance approximation with arbitrary connected or disconnected residuals, leading to badly approximable-input overall geometric-decrease lower bound λ≥S^(-2)≈0.299873 using K021 written bound. This is not the golden-rate unrestricted theorem or exact optimum; conditional conductance-count approach remains unproved. [Reviewed supplement](kenyon-023/Arbitrary_Prefix_Conductance/K023_ARBITRARY_PREFIX_PRESSURE.md).
 
+Reviewed written golden squared lower rate lambda>=phi^(-2) for arbitrary many nonrectangular residual components touching the horizontal boundary along infinitely many prefixes, and for corner-localized tails of matching geometric depth. Includes the original source-style shrinking-corner class, sharp on the golden rectangle; arbitrary interior islands and the exact best uniform rate over all input ratios remain unresolved. [Scoped supplement](kenyon-023/Boundary_Residual_Golden_Rate/K023_boundary_residual_golden_lower.md). Original Lean package unchanged.
+
 ## K203
 
 **Extremal blue facets in a quadratic five-vertex example.** [Source](https://arxiv.org/pdf/1812.11934v3#page=29) · [Revised paper](kenyon-203/kenyon-203.pdf) · [Lean](kenyon-203/Kenyon203.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829107) · [Prior DOI (v1)](https://doi.org/10.5281/zenodo.25733002). · [Fresh supporting Lean](kenyon-203/K203-InducedWedge-Lean.zip).
@@ -279,6 +285,8 @@ Answers Kassel–Kenyon–Wu's exact closing question 1 in arXiv:1203.4858v2: fo
 
 Upper sharp coefficient in integer-size convention identified; lower constant is characterized by certified arbitrary-precision enclosures, not explicitly evaluated. No closed-form lower value claimed. Encoding, upper bound and error estimates checked; geometric and network arguments written.
 
+Independently reviewed written cofacial modular-uniqueness assembly and primitive Laurent-Laplacian criterion give full per-edge tree entropy as a primitive rectangle-height rate for arbitrary doubly periodic plane unit lattices with primitive determinant. General planar supremum and nonprimitive periodic obstructions remain open. [Scoped supplement](kenyon-020/Periodic_Primitive_Height/K020_PRIMITIVE_PERIODIC_LATTICE_HEIGHT.md). Original Lean package unchanged.
+
 ## K053
 
 **A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829785) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
@@ -298,6 +306,8 @@ Finite weighted exchange under explicit annular/wired boundary conventions, stat
 **Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829811) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
 
 Literal canonical total-space rank obstruction and specified compact three-cycle model obstruction; mirror lattice comparison under stated conventions. Other physical or enriched relative or noncompact period constructions and general IIB/quantum identification are not settled. Finite lattice arguments, not full IIB duality.
+
+Reviewed compact-period torus/Jacobian nonisomorphism in every positive even genus with all boundary coefficients fixed and one transcendental interior coefficient varied. Exact symmetric monodromy, credited Zarhin criterion and cyclic isogeny yield even unpolarized obstruction. Full IIB physical charge interpretation remains open. [Scoped supplement](kenyon-081/Fixed_Boundary_Higher_Genus_Periods/K081_FIXED_BOUNDARY_HIGHER_GENUS_PERIOD_OBSTRUCTION.md). Original Lean package unchanged.
 
 ## K086
 
@@ -341,6 +351,8 @@ New independently reviewed strictly positive zero-radius single weight law with 
 
 New independently reviewed stronger universal single zero-radius law realizing every possible deterministic sorted normalized degree-profile cluster in compact product space (each degree ≤1, total mass ≤2), with explicit varying-width finite-profile contour polytope laws, and every probability measure on that compact profile space as a weak subsequential distributional limit via simultaneous disjoint spike families. Complete profile-cluster description for this constructed law, not arbitrary-law geometrical classification. [Reviewed supplement](kenyon-147/Universal_Profile_Laws/K147_universal_profile_distribution.md).
 
+Independently reviewed full fixed-endpoint Brownian excursion and sharp killed transition kernels for all centered Gaussian-domain-of-attraction tandem laws, including irregular infinite variance, using credited arithmetic renewal theorem. Separate exact fixed-start survival asymptotic h(x) f_alpha(0)/(N b_N) for every centered stable or Gaussian marginal attraction domain 1<alpha<=2 via credited Bousquet-Melou–Fusy–Raschel formula and Lagrange inversion. Reviewed sharp two-fixed-boundary partition probability in every centered nonGaussian stable domain ~g h(0,b)h(0,c) C_alpha/(N² b_N⁴) with C_alpha>0, exact CT finite checks independently replayed. Conditioned nonGaussian paths and arbitrary exceptional weights remain unresolved. [Scoped supplement](kenyon-147/Gaussian_Boundary_And_Stable_Survival/K147_arbitrary_gaussian_domain_excursion.md). Original Lean package unchanged.
+
 ## K181
 
 **Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829912) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
@@ -378,6 +390,8 @@ All Parts I–VI have now received separate internal written review, including e
 New independently reviewed all-product-period zero-field selection: rational sparse endpoint lower and interior/irrational endpoint sub-sqrt(N) upper, mixed rational/irrational velocities select explicit west/north law; dense Gδ genuinely periodic fixed arrays have every north/west mixture subsequential, symmetric rational factor multisets select half/half, relative existential open classes of asymmetric doubly-rational arrays select a single endpoint. Remaining all-array asymmetric both-rational competition and full both-irrational scalar cluster law not determined. [Reviewed supplement](kenyon-148/Two_Period_Zero_Field_Selection/K148_new_selection_summary.md).
 
 Internally reviewed sharp q^{-3/2} rational-denominator order of endpoint-near sqrt(N)-scale pressure, with fixed denominator asymptotics and compact fixed-period constants, plus near-rational windows. Does not compute exact competing endpoint coefficients, arbitrary rational comparison or irrational selection. [Scoped supplement](kenyon-148/Sharp_Rational_Pressure/K148_sharp_rational_denominator_pressure.md). Original Lean package unchanged.
+
+Reviewed explicit Diophantine finite-type endpoint pressure power saving O(N^(1/2−tau/3)), tau=1/[1000(nu+1)], and pure Liouville frozen endpoint selection along explicit compatible subsequences against a finite-type competitor. All arrays remain in the exact periodic small-r zero-field setting; full cluster-law classification remains open. [Scoped supplement](kenyon-148/Finite_Type_Power_Saving/K148_finite_type_quantitative_endpoint_selection.md). Original Lean package unchanged.
 
 ## K001
 
@@ -418,6 +432,8 @@ Exact theta-graph random-flight reduction, normalized radial Stieltjes identity 
 New marked-path Bessel exponential Euclidean tail at 7n/12 and three-step turn transfer eigenfunction give an improved graph linear upper-tail threshold about 0.862854n, crediting Shin's prior local turn constraints. Independent review passed. Preserve prior sublinear Euclidean expectation bound and cut identities; geometric and graph asymptotic orders remain unresolved. Original finite diameter and geometry checks retained. Fresh Lean 4.37.0 standalone DiameterRational.lean exact rational certificates and separate leanchecker pass; marked-path and operator proofs in prose.
 
 Internally reviewed sharp deterministic planar diameter packing constant, strict tree-contact realizations with positive angular neighborhoods, and exact excluded-area convolution identity. This does not establish the expected random tree or Euclidean diameter exponent. [Scoped supplement](kenyon-064/Geometric_Packing_And_Excluded_Area/K064_geometric_packing_sharpness_and_excluded_area.md). Original Lean package unchanged.
+
+Reviewed exact all-radius marked-pair distance law by the credited arbitrary-length angular-volume theorem, including all positive radial moments. A separate reviewed conditional theorem excludes a full-sequence square-root occupation limit with compact positive-density support of finite expected perimeter (including convex support) and bounded E[D_n]/sqrt(n), using rotation-averaged Fourier convolution control and boundary strip geometry. Actual diameter exponent and other possible diffusive limits remain open. [Scoped supplement](kenyon-064/Pair_Distance_And_Diffusive_Obstruction/K064_review_and_compact_convex_limit_obstruction.md). Original Lean package unchanged.
 
 ## K115
 
