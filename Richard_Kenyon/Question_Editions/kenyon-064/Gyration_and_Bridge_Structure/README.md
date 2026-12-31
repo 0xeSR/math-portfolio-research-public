@@ -1,0 +1,7 @@
+# K064: exact moment identities and spatial bridge condensation
+
+[Excluded region moment identities](K064_excluded_area_and_perimeter.md) relate expected squared gyration and graph Wiener index exactly to excluded area and perimeter of two independent polymers at all sizes; the expected graph distance is bounded above by expected squared Euclidean distance. [Overlap components](K064_overlap_components.md) and [two-predecessor exclusion](K064_two_predecessor_exclusion.md) give additional exact geometric identities and the quantitative upper bound limsup E[D_n]/n<0.72. See the [independent written review](K064_independent_review.md) and finite coefficient Lean check.
+
+[Cleared bridge renewal factorization](K064_cleared_bridge_renewal.md) gives exact normalized generating series, infinite mean irreducible block law, and Θ(log n) expected horizontal renewal count. [Giant irreducible block theorem](K064_giant_irreducible_bridge.md) gives expected edge deficit O(n/log n) from the largest block, hence a giant piece containing asymptotically all edges. [Separate written review](K064_bridge_independent_review.md) included.
+
+These are exact finite and asymptotic structural results, not the full Euclidean or graph diameter exponent asked in Kenyon–Winkler §8 Q3. The principal analytic arguments are written and internally reviewed, not end-to-end Lean. AI-assisted research; published total-volume and forest-root formula inputs credited.
