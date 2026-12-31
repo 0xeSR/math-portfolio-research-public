@@ -199,7 +199,7 @@ Unconditional finite joint loop distribution extends Kenyon’s credited one-loo
 
 ## K159
 
-**Rational Realization of Marked Maps and the Cost of Exact Coefficients.** [Source](https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf#page=24) · [Revised paper](kenyon-159/kenyon-159.pdf) · [Lean](kenyon-159/Kenyon159.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732788).
+**Rational Realization of Marked Maps and the Cost of Exact Coefficients.** [Source](https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf#page=24) · [Revised paper](kenyon-159/kenyon-159.pdf) · [Lean](kenyon-159/Kenyon159.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829635) · [Prior DOI](https://doi.org/10.5281/zenodo.25732788).
 
 Rational realization degree obstruction excludes polynomial-time dense exact coefficient output, but broader succinct or approximate output and general marking-recognition efficiency remain unresolved. Checked CriticalDegree.irreducible/degreeR supporting coefficient-field degree bound; general efficiency theorem not formalized.
 
@@ -209,7 +209,7 @@ Further independently reviewed polynomial decision and p-bit numerical marked ra
 
 ## K126
 
-**Random and deterministic limits of boxed five-vertex paths.** [Source](https://arxiv.org/pdf/2101.04195v3#page=26) · [Revised paper](kenyon-126/kenyon-126.pdf) · [Lean](kenyon-126/Kenyon126.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732592).
+**Random and deterministic limits of boxed five-vertex paths.** [Source](https://arxiv.org/pdf/2101.04195v3#page=26) · [Revised paper](kenyon-126/kenyon-126.pdf) · [Lean](kenyon-126/Kenyon126.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829657) · [Prior DOI](https://doi.org/10.5281/zenodo.25732592).
 
 Homogeneous-box five-vertex path ensemble with specified free/fixed endpoint prescriptions and aspect threshold; general periodic inhomogeneous weights and arbitrary microscopic boundary prescriptions remain open. Free126 and Aspect126 supporting finite interlacing and threshold identities; variational and probabilistic convergence are written proofs.
 
@@ -217,19 +217,19 @@ New reviewed synthetic opposite inverse plateau examples under identical macrosc
 
 ## K137
 
-**Scaling Limits of Gaussian Multinomial Edge Fields.** [Source](https://arxiv.org/pdf/2506.12171v3#page=66) · [Revised paper](kenyon-137/kenyon-137.pdf) · [Lean](kenyon-137/Kenyon137.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732669). · [Fresh supporting Lean](kenyon-137/K137_CellProjection_Fresh_Lean.zip).
+**Scaling Limits of Gaussian Multinomial Edge Fields.** [Source](https://arxiv.org/pdf/2506.12171v3#page=66) · [Revised paper](kenyon-137/kenyon-137.pdf) · [Lean](kenyon-137/Kenyon137.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829662) · [Prior DOI](https://doi.org/10.5281/zenodo.25732669). · [Fresh supporting Lean](kenyon-137/K137_CellProjection_Fresh_Lean.zip).
 
 Question 10.3 does not specify a graph sequence, embedding or normalization. The revised source-facing answer gives exact general current-energy and orthogonal potential-projection covariance, arbitrary-normalization Hilbert Gaussian trace-tightness criteria, variational Gamma/Mosco compactness and necessary/sufficient covariance convergence characterization, all cell-constant periodic degeneracy rates via normalized Pluecker minors, and an explicit massive crossover. Two simple connected uniformly 3-regular bipartite sequences with identical local marked data and constant critical weight 1/3 have distinct exact full spatial Gaussian limits, proving that no universal scaling law can depend only on the local data. Explicit regular periodic homogenization results retained. Separate internal adversarial review passed with terminology/transpose repairs. This is a complete written framework candidate for the open-ended unspecified source question, not a unique universal geometric limit or classification of all realizable coefficients. Specialist review pending. Both original supporting Lean archives retained byte-identically; old finite projection and rational arithmetic evidence only. The new general variational, probabilistic and degeneration results are internally reviewed written proofs, not end-to-end Lean.
 
 ## K111
 
-**Analytic Phases for Two Graph Densities: Above-Curve Result and General Candidate.** [Source](https://arxiv.org/pdf/1509.05370v1#page=2) · [Revised paper](kenyon-111/kenyon-111.pdf) · [Lean](kenyon-111/Kenyon111.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732474).
+**Analytic Phases for Two Graph Densities: Above-Curve Result and General Candidate.** [Source](https://arxiv.org/pdf/1509.05370v1#page=2) · [Revised paper](kenyon-111/kenyon-111.pdf) · [Lean](kenyon-111/Kenyon111.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829675) · [Prior DOI](https://doi.org/10.5281/zenodo.25732474).
 
 The revised 18-page manuscript supplies a full candidate proof of Kenyon–Radin–Ren–Sadun's exact open-dense maximal-entropy analyticity conjecture for edge density and one arbitrary fixed simple graph, both above and below the independent-edge curve. Two separate internal adversarial written reviews reconstructed the nonlinear row equation, PSD analytic extension, proper analytic curve, omitted-value/harmonic and Green extraction, valuation contradiction, finite-root stability and dense analytic stratification without identifying an unresolved step. The revisions expand the critical arguments. This is an internally reviewed complete written proof candidate, not independent specialist endorsement or a certified novelty claim. The above-curve theorem has a separate positive-multiplier proof; the full general analytic proof still merits specialist review. The cited source defines phase by entropy analyticity, not uniqueness of optimizers. The original supporting Lean archive is byte-identical and no new principal theorem formalization is claimed; the complete graphon theorem remains written. Formal statements verify abstract support/contact, finite-dimensional estimates and conditional contradiction rather than the entire analytic theorem.
 
 ## K023
 
-**Optimal rates for successive rectangle cuts.** [Source](https://arxiv.org/pdf/math/9411215v1#page=6) · [Revised paper](kenyon-023/kenyon-023.pdf) · [Lean](kenyon-023/Kenyon023.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25731996).
+**Optimal rates for successive rectangle cuts.** [Source](https://arxiv.org/pdf/math/9411215v1#page=6) · [Revised paper](kenyon-023/kenyon-023.pdf) · [Lean](kenyon-023/Kenyon023.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829699) · [Prior DOI](https://doi.org/10.5281/zenodo.25731996).
 
 Sharp optima for stated two-move menu and prefactor conventions; wider transverse-strip limiting envelope and strict lower-bound result. Does not optimize arbitrary multiactive rectangles or non-strip square placement; exact broader strip numerical optimum remains unresolved. Checked finite algebra and supporting inequalities for stated moves and strips; no universal optimization theorem.
 
