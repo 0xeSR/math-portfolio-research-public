@@ -94,6 +94,8 @@ Further internal written reviews: [K069 rational-filling/spectral algebraicity e
 
 **31 December additional reviewed scoped progress (no count changes):** [K113](Richard_Kenyon/Question_Editions/kenyon-113/Higher_Genus_Green_Band_Decomposition/K113_HIGHER_GENUS_GREEN_BAND_DECOMPOSITION.md); [K181](Richard_Kenyon/Question_Editions/kenyon-181/Compact_Cube_Root_Meromorphic_Obstruction/K181_cube_root_meromorphic_obstruction.md). These reviewed written extensions retain partial classifications; principal Lean packages remain unchanged; the reviewed direct notes are now included on the latest verified Zenodo versions.
 
+**31 December additional reviewed scoped progress (no count changes):** [K092](Richard_Kenyon/Question_Editions/kenyon-092/Free_Torus_Logarithmic_Cycle_Bound/K092_free_torus_logarithmic_total_cycle_bound.md). These reviewed written extensions retain partial classifications; principal Lean packages remain unchanged; newly added direct notes are not yet on the latest Zenodo versions.
+
 **Kenyon review status:** 289 complete written answers or internally reviewed proof candidates, including 67 credited literature notes; 30 partial or scope-limited answers; all four archival source confirmations are now recovered. All 319 catalog IDs accounted for. Internal AI-assisted review is not independent specialist peer review, and the archived Lean declarations do not in general formalize the entire source question.
 
 [K057 fresh frozen-layer Gaussian bridge supplement](Richard_Kenyon/Question_Editions/kenyon-057/Frozen_Layer_CLT/RESULT.md): a second-scale central limit theorem for a one-layer perturbation at any positive aspect ratio; written probability proof and freshly checked supporting arithmetic. K057 remains partial.

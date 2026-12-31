@@ -112,6 +112,8 @@ Nonexistence of finite simple multiloop limit in stated uniform/magnetic regimes
 
 Internally reviewed critical dimension four logarithmically many collapsing magnetic cycles with high probability, elementary plaquette marked Poisson law at d=4, d>4 normalized deterministic plaquette density. Exact loop/determinant and bridge inputs credited. General higher-dimensional continuum trace limit and d=3 uniqueness remain open. [Scoped supplement](kenyon-092/Critical_Microcycle_Limits/K092_critical_four_dimensional_microcycle_limit.md). Original Lean package unchanged.
 
+Independently internally reviewed O_A(log n) expected total component-cycle count for the stated free 3D cubic torus with fixed smooth nontrivial magnetic U(1) connection. Constant-mode regularized scalar comparison, killed Dirichlet gap from connected-set Green energy, and exact quadratic unicycle normalization. Exact UST rare-detour curvature/length tilted representation isolates the unproved inverse-capacity tail. No O(1) tight count, full curve-level limit, general higher-dimensional classification or principal Lean verification. [Scoped supplement](kenyon-092/Free_Torus_Logarithmic_Cycle_Bound/K092_free_torus_logarithmic_total_cycle_bound.md). Original Lean package unchanged.
+
 ## K116
 
 **A Three-Block Entropy Witness Against Every Bipodal Competitor.** [Original question](https://arxiv.org/pdf/1701.04444v2#page=2) · [Revised PDF](kenyon-116/kenyon-116.pdf) · [Lean package](kenyon-116/Kenyon116.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829500) · [Prior DOI](https://doi.org/10.5281/zenodo.25732503).
