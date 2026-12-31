@@ -1,0 +1,5 @@
+# K113: arbitrary boundary and unmarked toroidal bipolar maps
+
+The new [arbitrary-boundary decomposition](K113_Arbitrary_Boundary_Decomposition.md) gives exact finite walk sectors for any number of boundary extrema, with canonical directed cuts and inverse compatibility. The [unmarked torus theorem](K113_Unmarked_Torus_Local_Count_and_Scaling_Obstruction.md) proves the exact local characterization of no-pole lift-acyclic orientations, a corner-capacity counting formula with two parity restrictions, and an exact counterexample to determination of extremal cycle lengths from local data and limiting flat modulus. It requires no choice of toroidal seams for the finite counting theorem. Direct orientation enumeration and all shears through size 40 were replayed.
+
+Written proofs and exact finite checks provide the stated extension; uniform random-map scaling on arbitrary surfaces is not established and the deterministic obstruction does not refute it. AI-assisted proof supplement, no principal end-to-end formalization or priority claim.
