@@ -203,7 +203,7 @@ Unconditional finite joint loop distribution extends Kenyon’s credited one-loo
 
 ## K159
 
-**Rational Realization of Marked Maps and the Cost of Exact Coefficients.** [Source](https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf#page=24) · [Revised paper](kenyon-159/kenyon-159.pdf) · [Lean](kenyon-159/Kenyon159.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829635) · [Prior DOI](https://doi.org/10.5281/zenodo.25732788).
+**Rational Realization of Marked Maps and the Cost of Exact Coefficients.** [Source](https://personal.math.vt.edu/wfloyd/research/papers/ratsub.pdf#page=24) · [Revised paper](kenyon-159/kenyon-159.pdf) · [Lean](kenyon-159/Kenyon159.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25831222) · [Prior DOI](https://doi.org/10.5281/zenodo.25829635) · [Prior DOI](https://doi.org/10.5281/zenodo.25732788).
 
 Rational realization degree obstruction excludes polynomial-time dense exact coefficient output, but broader succinct or approximate output and general marking-recognition efficiency remain unresolved. Checked CriticalDegree.irreducible/degreeR supporting coefficient-field degree bound; general efficiency theorem not formalized.
 
@@ -359,7 +359,7 @@ The claimed glued independent Catalan polygon triangulation diameter exponent is
 
 ## K147
 
-**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830781) · [Prior DOI](https://doi.org/10.5281/zenodo.25829893) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
+**The Brownian threshold for weighted bipolar maps.** [Source](https://arxiv.org/pdf/1511.04068v2#page=14) · [Revised paper](kenyon-147/kenyon-147.pdf) · [Lean](kenyon-147/Kenyon147.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25831207) · [Prior DOI](https://doi.org/10.5281/zenodo.25830781) · [Prior DOI](https://doi.org/10.5281/zenodo.25829893) · [Prior DOI](https://doi.org/10.5281/zenodo.25732732).
 
 Source 1511.04068v2 Remark 1 contains distinct finite-second-moment and broad exceptional-regime characterization questions. The finite-second-moment Brownian excursion result, Brownian versus non-Brownian dichotomy, empirical frequencies and escaped degree were independently structurally reviewed without concrete defect; finer scaling limits and law-by-law characterization in exceptional regimes remain open. Both clauses share this catalog entry. The archive supports the specified renewal and finite inequalities, but the conditioned excursion convergence, escape analysis and exceptional-map characterization are written arguments, not end-to-end Lean.
 
@@ -379,7 +379,7 @@ Reviewed sharp regular noncritical two-giant partition asymptotic with explicit 
 
 ## K181
 
-**Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829912) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
+**Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25831239) · [Prior DOI](https://doi.org/10.5281/zenodo.25829912) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
 
 Independently reviewed expanded parameter theory for Kenyon–Wilson pre-Lemma 1: negative uniform cube-root extension, sharp separated thresholds, growing detuning and joint singular order-zero windows, exact radial activity correction throughout near-critical regime with sharp fixed-q endpoints, all-A order-zero classification under stated mesh and tiny-factor conditions including a tuned far-supercritical root, fixed-q arbitrary activity/detuning classification under tiny-factor condition, singular subcritical A≤1 finite signed alias criterion across the whole h→0 regime, and exact negative-binomial Fourier alias characterization for nonsingular subcritical activity with polynomially growing q, including all detuning. Six written appendices and independent cross-reviews supplied. Uniform simultaneous arbitrary growing q with singular A approaching 1 outside the mesh regime, higher derivatives at singular factors, and arbitrary tiny-factor failures remain open. The far-supercritical cancellation is outside the original physical critical-resonance regime. No claim that all possible parameter trajectories have been classified. Original Kenyon181.zip retained byte-identically. Fresh supporting finite arithmetic checks ResonanceDetuning/ResonanceActivity are included in source bundle with trust-zero Lean and independent kernel passes, not analytic asymptotics. Principal new results are internally independently reviewed written proofs.
 
