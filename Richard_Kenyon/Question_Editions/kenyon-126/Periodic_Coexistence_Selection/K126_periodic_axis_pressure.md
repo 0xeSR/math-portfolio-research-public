@@ -100,3 +100,5 @@ The exact rotation of all paths by (x,y)→(A+M+1−x,B+M+1−y), followed by re
 uniformly. At the critical free wall c=G(a,b), the two affine bounds agree. This proves deterministic uniform F/n→U_x x+U_y y, and hence deterministic full physical height by projection, for every integer approximating sequence, even at the characteristic intersection G=R that was not included in the strict c>R theorem. No uncontrolled rate division at a rare cap and no fixed phase-residue assumption enter.
 
 For c<G, the two bounds leave a strictly positive interval; they do not select a unique bulk-active residual profile. The exact pressure argument shows the global shift disappears, but other macroscopic randomness in that remaining regime is still unresolved. The primary K126 source question is therefore still partial overall.
+
+Independent second review by the continuum lane passed the complete gauge/axis harmonic formula (including trial indices, parameter signs and failure stopping), paired affine free shape, full association argument, and critical complement selection. The separate K126_periodic_critical_bulk.md also treats every critical bulk wall c=R(a,b), including R<G.
