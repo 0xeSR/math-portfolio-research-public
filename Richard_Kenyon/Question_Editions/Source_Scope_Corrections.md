@@ -24,7 +24,7 @@ Four-pole disk triangulation encoding, enumeration and scaling analysis; marked 
 
 ## K120
 
-**Aggregate Conformal Tiles with Oscillating or Collapsing Shapes.** [Original question](https://arxiv.org/pdf/1703.04371v1#page=12) · [Revised PDF](kenyon-120/kenyon-120.pdf) · [Lean package](kenyon-120/Kenyon120.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830770) · [Prior DOI](https://doi.org/10.5281/zenodo.25829322) · [Prior DOI](https://doi.org/10.5281/zenodo.25732534).
+**Aggregate Conformal Tiles with Oscillating or Collapsing Shapes.** [Original question](https://arxiv.org/pdf/1703.04371v1#page=12) · [Revised PDF](kenyon-120/kenyon-120.pdf) · [Lean package](kenyon-120/Kenyon120.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25831174) · [Prior DOI](https://doi.org/10.5281/zenodo.25830770) · [Prior DOI](https://doi.org/10.5281/zenodo.25829322) · [Prior DOI](https://doi.org/10.5281/zenodo.25732534).
 
 Counterexamples to universal convergence and a classification for synchronous rectangular refinements; general combinatorial subdivision limiting behavior is not classified. The Lean direct theorem verifies the restricted rectangle result. Direct theorem on restricted alternating and collapsed rectangles, not a general subdivision classification. Retains actual flat-grid proof supplement.
 
@@ -215,7 +215,7 @@ Reviewed polynomial-bit exact marked rational realization under existence promis
 
 ## K126
 
-**Random and deterministic limits of boxed five-vertex paths.** [Source](https://arxiv.org/pdf/2101.04195v3#page=26) · [Revised paper](kenyon-126/kenyon-126.pdf) · [Lean](kenyon-126/Kenyon126.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829657) · [Prior DOI](https://doi.org/10.5281/zenodo.25732592).
+**Random and deterministic limits of boxed five-vertex paths.** [Source](https://arxiv.org/pdf/2101.04195v3#page=26) · [Revised paper](kenyon-126/kenyon-126.pdf) · [Lean](kenyon-126/Kenyon126.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25831184) · [Prior DOI](https://doi.org/10.5281/zenodo.25829657) · [Prior DOI](https://doi.org/10.5281/zenodo.25732592).
 
 Homogeneous-box five-vertex path ensemble with specified free/fixed endpoint prescriptions and aspect threshold; general periodic inhomogeneous weights and arbitrary microscopic boundary prescriptions remain open. Free126 and Aspect126 supporting finite interlacing and threshold identities; variational and probabilistic convergence are written proofs.
 
@@ -319,7 +319,7 @@ Reviewed aperiodic reversible all-flux bulk-local conversion obstruction: fracti
 
 ## K081
 
-**Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830764) · [Prior DOI](https://doi.org/10.5281/zenodo.25829811) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
+**Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25831155) · [Prior DOI](https://doi.org/10.5281/zenodo.25830764) · [Prior DOI](https://doi.org/10.5281/zenodo.25829811) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
 
 Literal canonical total-space rank obstruction and specified compact three-cycle model obstruction; mirror lattice comparison under stated conventions. Other physical or enriched relative or noncompact period constructions and general IIB/quantum identification are not settled. Finite lattice arguments, not full IIB duality.
 
