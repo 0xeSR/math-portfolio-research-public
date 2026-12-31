@@ -299,7 +299,7 @@ Independently reviewed written cofacial modular-uniqueness assembly and primitiv
 
 ## K053
 
-**A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829785) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
+**A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25831081) · [Prior DOI](https://doi.org/10.5281/zenodo.25829785) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
 
 Complete unreﬂected geodesic flow has no invariant probability; rooted forward digit decoder samples specified dimer cylinder law at stated information cost. Intrinsic canonical entropy-preserving dynamical geometric identification remains open. Coding/countable-orbit statements, not intrinsic geometric equivalence.
 
@@ -455,7 +455,7 @@ Exact theta-graph random-flight reduction, normalized radial Stieltjes identity 
 
 ## K064
 
-**Finite-size bounds for graph and Euclidean diameters of planar branched polymers.** [Source](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised paper](kenyon-064/kenyon-064.pdf) · [Lean](kenyon-064/Kenyon064.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25830748) · [Prior DOI](https://doi.org/10.5281/zenodo.25829211) · [Prior DOI](https://doi.org/10.5281/zenodo.25810646).
+**Finite-size bounds for graph and Euclidean diameters of planar branched polymers.** [Source](https://arxiv.org/pdf/0709.2325v1#page=16) · [Revised paper](kenyon-064/kenyon-064.pdf) · [Lean](kenyon-064/Kenyon064.zip) · [Current DOI (v5)](https://doi.org/10.5281/zenodo.25831135) · [Prior DOI](https://doi.org/10.5281/zenodo.25830748) · [Prior DOI](https://doi.org/10.5281/zenodo.25829211) · [Prior DOI](https://doi.org/10.5281/zenodo.25810646).
 
 New marked-path Bessel exponential Euclidean tail at 7n/12 and three-step turn transfer eigenfunction give an improved graph linear upper-tail threshold about 0.862854n, crediting Shin's prior local turn constraints. Independent review passed. Preserve prior sublinear Euclidean expectation bound and cut identities; geometric and graph asymptotic orders remain unresolved. Original finite diameter and geometry checks retained. Fresh Lean 4.37.0 standalone DiameterRational.lean exact rational certificates and separate leanchecker pass; marked-path and operator proofs in prose.
 
