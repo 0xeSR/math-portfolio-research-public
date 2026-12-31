@@ -1,0 +1,10 @@
+# K120: reviewed shape-cluster classifications for two substantial classes of subdivision rules
+
+These are mathematical supplements to Kenyon–Stephenson, *Shape Convergence for Aggregate Tiles in Conformal Tilings* ([arXiv:1703.04371](https://arxiv.org/abs/1703.04371)), §7 Question 3. They do not classify arbitrary general non-geometrically-realizable combinatorial conformal subdivision tilings.
+
+- [General flat exponential phase classification](K120_GENERAL_FLAT_EXPONENTIAL_PHASE_CLASSIFICATION.md): exact phase cluster sets, with finite/continuum dichotomy, under appropriate flat finite-state boundary hypotheses.
+- [Polynomial-growth flat exact classification](K120_POLYNOMIAL_GROWTH_FINITE_CLUSTER.md): exact effective unique compact filled limit for each polynomial-growth blocked residue, completing the preceding classification for all finite-state flat square-grid simple-boundary rules.
+- [One-type S-tetromino continuum Jordan phases](K120_CONTINUUM_JORDAN_LIMIT_SHAPES.md): continuum-many nondegenerate Jordan domains as similarity limits and exact Hausdorff dimension of their boundaries. [Translational one-type spectral and topology classification](K120_TRANSLATIONAL_FLAT_CLASSIFICATION.md).
+- [Nonflat finite-oriented geometric subdivisions via H-homogenization](K120_GEOMETRIC_SUBSTITUTION_HOMOGENIZATION.md): finite Jordan cluster limits for finite actual orientation/type in-situ refinements with shrinking mesh. The effective conductivities determine normalized limits; primitive case gives an affine limit, without assuming the dense congruent-rotated-pair condition of Kenyon–Stephenson §4.
+
+These distinct hypotheses matter. A complete classification of flat simple-boundary rules is not a classification of arbitrary nonflat rules. The latter geometric theorem still assumes an in-situ Euclidean realization with finite actual orientations. See the accompanying independent internal reviews and prior-art note. No new end-to-end Lean formalization; original source remains partial.

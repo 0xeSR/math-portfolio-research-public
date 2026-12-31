@@ -28,6 +28,8 @@ Counterexamples to universal convergence and a classification for synchronous re
 
 Internally reviewed deterministic flat-grid S-tetromino rule with continuum-many nondegenerate Jordan similarity limits; exact finite-state phase cluster classification (finite or continuum) for proper exponentially growing flat square-grid substitutions with simple aggregate boundaries. Includes translational one-type spectral cases. Nonflat general conformal rules and non-exponential cases remain open. [Scoped supplement](kenyon-120/General_Flat_Phase_Classification/K120_GENERAL_FLAT_EXPONENTIAL_PHASE_CLASSIFICATION.md). Original Lean package unchanged.
 
+Further independently reviewed exact polynomial-growth flat classification completes finite-state flat-grid simple-boundary shape cluster sets; exact fractal boundary dimension and expanding topology addenda; nonflat finite-oriented in-situ geometric subdivision H-homogenization proves finite Jordan cluster limits (primitive affine) without rotated-pair assumption. Arbitrary general non-geometrically-realizable combinatorial subdivisions remain open. [Scoped supplement](kenyon-120/General_Flat_Phase_Classification/K120_Complete_Classifications.md). Original Lean package unchanged.
+
 ## K218
 
 **Tests and sharp thresholds for KPZ universality.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-218/kenyon-218.pdf) · [Lean package](kenyon-218/Kenyon218.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733088).
@@ -66,6 +68,8 @@ Rational spectral realization using Schubert reality and Gaudin correspondence a
 
 Expectation-centered height fluctuations in stated regular interlacing/polygonal classes, with connected-liquid and obstacle hypotheses; general faceted-domain fluctuation law remains open. Supporting row moments and covariance estimates; general field convergence not formalized.
 
+Internally reviewed exact mean-centered L2 area test bound C K sqrt(B)/n for lattice disk slab thickness K and boundary count B; arbitrary admissible O(1/n) coordinate-plane wire approximants vanish at O(n^{-1/2}), independent of microscopic boundary pattern. Mixed liquid/facet or arbitrary-rate fluctuation law remains open. [Scoped supplement](kenyon-057/Bounded_Slab_Planar_Facets/K057_PLANAR_FACET_ALL_BOUNDARY_APPROXIMATIONS.md). Original Lean package unchanged.
+
 ## K069
 
 **All-order dimer expansions and a parity gap for polygonal regions.** [Original question](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised PDF](kenyon-069/kenyon-069.pdf) · [Lean package](kenyon-069/Kenyon069.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732249). · [Fresh verified supporting Lean](kenyon-069/K069-Rectangle-Parity-Supporting-Lean.zip).
@@ -98,6 +102,8 @@ The source asks for a Levi–Civita continuum framework and its count distributi
 
 Nonexistence of finite simple multiloop limit in stated uniform/magnetic regimes; smooth magnetic d=3 and alternative topology limits remain open. Supporting overwrite probabilities and conditional topology implication, not all scaling limits.
 
+Internally reviewed critical dimension four logarithmically many collapsing magnetic cycles with high probability, elementary plaquette marked Poisson law at d=4, d>4 normalized deterministic plaquette density. Exact loop/determinant and bridge inputs credited. General higher-dimensional continuum trace limit and d=3 uniqueness remain open. [Scoped supplement](kenyon-092/Critical_Microcycle_Limits/K092_critical_four_dimensional_microcycle_limit.md). Original Lean package unchanged.
+
 ## K116
 
 **A Three-Block Entropy Witness Against Every Bipodal Competitor.** [Original question](https://arxiv.org/pdf/1701.04444v2#page=2) · [Revised PDF](kenyon-116/kenyon-116.pdf) · [Lean package](kenyon-116/Kenyon116.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732503).
@@ -119,6 +125,8 @@ Reviewed nonnegative orientation weights and explicit O(N^{-1/2}) normalized ope
 Exact finite lattice trimer count algorithm and written complexity result; source lecture's broader thermodynamic free energy remains open. Direct finite theorem on lattice trimer counts; complexity result written separately.
 
 Internally reviewed exact free-sided compatible skyline theorem, constructive linear-height transitions and sharp-order linear lower bound even in neutral irreducible sector. Classical irreducible word credited. Does not establish straight-only unrestricted pressure or entropy sector dominance. [Scoped supplement](kenyon-155/Straight_Trimer_Sector_Connectivity/K155_straight_trimer_sector_connectivity.md). Original Lean package unchanged.
+
+Further exact reviewed inverse-word sector padding gives log rho/(3(m+2k))≤box pressure and binomial row upper bound excluding extreme defect density. No neutral-sector dominance or unrestricted straight-trimer pressure proved. [Scoped supplement](kenyon-155/Straight_Trimer_Sector_Connectivity/K155_sector_entropy_padding_bounds.md). Original Lean package unchanged.
 
 ## K156
 
@@ -195,6 +203,8 @@ Rational realization degree obstruction excludes polynomial-time dense exact coe
 
 Two independently reviewed constructive polynomial-in-explicit-degree/input-size/precision algorithms for affine and cellular (2,2,2,2) pillowcase orbifold realization. Exact classical criterion and Weierstrass/Vélu formulas credited; absolute coefficient approximations, not arbitrary-map algorithm or dense exact algebraic output. [Scoped supplement](kenyon-159/Affine_Pillowcase_Efficient_Realization/K159_AFFINE_PILLOWCASE_POLYNOMIAL_PRECISION.md). Original Lean package unchanged.
 
+Further independently reviewed polynomial decision and p-bit numerical marked rational realization for all six parabolic orbifold signatures under explicit cellular input: finite cyclic torus lifts, exact degree-D pole/quotient data and safe interpolation, powers and signed Chebyshev. Classical Douady–Hubbard and Euclidean cover constructions credited; arbitrary hyperbolic and stronger exact algebraic-output cases remain. [Scoped supplement](kenyon-159/Affine_Pillowcase_Efficient_Realization/K159_ALL_PARABOLIC_ORBIFOLD_POLYNOMIAL_CONSTRUCTION.md). Original Lean package unchanged.
+
 ## K126
 
 **Random and deterministic limits of boxed five-vertex paths.** [Source](https://arxiv.org/pdf/2101.04195v3#page=26) · [Revised paper](kenyon-126/kenyon-126.pdf) · [Lean](kenyon-126/Kenyon126.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732592).
@@ -228,6 +238,8 @@ Independently internally reviewed all-shape finite-prefix electrical conductance
 **Extremal blue facets in a quadratic five-vertex example.** [Source](https://arxiv.org/pdf/1812.11934v3#page=29) · [Revised paper](kenyon-203/kenyon-203.pdf) · [Lean](kenyon-203/Kenyon203.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733002).
 
 Exact linear forced blue facet and parabolic largest possible blue facet for neutral variational continuations of same outer trace; actual microscopic probabilistic selected blue-white boundary remains unresolved. Supporting red characteristic and gap estimates; microscopic selection is not formalized.
+
+Two independently adversarially reviewed exact unmodified homogeneous Gibbs ensembles on compact red-trace domain with O(1/n) microscopic rounding of identical macroscopic boundary and trace, selecting H_- and H_+ in uniform probability. Actual fronts line y=1-q+qx ending (1,1) vs parabola y=(1+qx)^2/(4q) ending (1/q,1/q), without volume fields. Genuine negative nonuniqueness of macroscopic red-trace selection; unspecified original full unbounded-wedge law and universal microtrace classification remain distinct. [Scoped supplement](kenyon-203/Homogeneous_Red_Trace_Nonuniqueness/K203_untilted_red_trace_minimal_selection.md). Original Lean package unchanged.
 
 ## K038
 
@@ -270,6 +282,8 @@ Upper sharp coefficient in integer-size convention identified; lower constant is
 **A geodesic-ray construction of a dimer tiling.** [Source](https://arxiv.org/pdf/math/0310326v1#page=26) · [Revised paper](kenyon-053/kenyon-053.pdf) · [Lean](kenyon-053/Kenyon053.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732124).
 
 Complete unreﬂected geodesic flow has no invariant probability; rooted forward digit decoder samples specified dimer cylinder law at stated information cost. Intrinsic canonical entropy-preserving dynamical geometric identification remains open. Coding/countable-orbit statements, not intrinsic geometric equivalence.
+
+Independent written review of finite KS entropy for the regular specular hyperbolic billiard in the periodic ideal-polyhedron quotient, using finite wall flux, finite Shannon itinerary entropy and local flow expansion. No nonzero dimer translation can be a fixed-time factor under normalized Liouville. Arbitrary non-equivariant canonical geometric constructions remain open. [Scoped supplement](kenyon-053/Reflected_Billiard_Entropy/K053_reflected_billiard_finite_entropy.md). Original Lean package unchanged.
 
 ## K024
 
