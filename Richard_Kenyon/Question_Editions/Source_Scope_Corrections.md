@@ -94,13 +94,13 @@ The original source asks for a relation with the bundle Gaussian free field and 
 
 ## K090
 
-**The full loop-count law by determinant interpolation.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-090/kenyon-090.pdf) · [Lean package](kenyon-090/Kenyon090.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732380).
+**The full loop-count law by determinant interpolation.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-090/kenyon-090.pdf) · [Lean package](kenyon-090/Kenyon090.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829477) · [Prior DOI](https://doi.org/10.5281/zenodo.25732380).
 
 The source asks for a Levi–Civita continuum framework and its count distribution. The manuscript combines its existing finite determinant interpolation and total-variation limit with exact direct continuum annular SLE and scalar heat-trace integrals from the revised K086 proof candidate. The exact count coefficients and entire probability generating function, with locally uniform convergence on the complex plane and convergence of all derivatives, follow by the published superexponential loop-count tail. Internal cross-check passed; this candidate depends on the written K086 identification, not an independently specialist-validated closed elementary formula. Original Lean archive byte-identical: finite interpolation and conditional count convergence, not the K086 analytic continuum theorem or its complete direct count-law consequence. No end-to-end formalization claim.
 
 ## K092
 
-**Microscopic cycles obstruct finite multiloop limits in higher dimensions.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-092/kenyon-092.pdf) · [Lean package](kenyon-092/Kenyon092.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732399).
+**Microscopic cycles obstruct finite multiloop limits in higher dimensions.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-092/kenyon-092.pdf) · [Lean package](kenyon-092/Kenyon092.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829489) · [Prior DOI](https://doi.org/10.5281/zenodo.25732399).
 
 Nonexistence of finite simple multiloop limit in stated uniform/magnetic regimes; smooth magnetic d=3 and alternative topology limits remain open. Supporting overwrite probabilities and conditional topology implication, not all scaling limits.
 
@@ -108,13 +108,13 @@ Internally reviewed critical dimension four logarithmically many collapsing magn
 
 ## K116
 
-**A Three-Block Entropy Witness Against Every Bipodal Competitor.** [Original question](https://arxiv.org/pdf/1701.04444v2#page=2) · [Revised PDF](kenyon-116/kenyon-116.pdf) · [Lean package](kenyon-116/Kenyon116.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732503).
+**A Three-Block Entropy Witness Against Every Bipodal Competitor.** [Original question](https://arxiv.org/pdf/1701.04444v2#page=2) · [Revised PDF](kenyon-116/kenyon-116.pdf) · [Lean package](kenyon-116/Kenyon116.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829500) · [Prior DOI](https://doi.org/10.5281/zenodo.25732503).
 
 The literal universal symmetry-family prediction in Kenyon–Radin–Ren–Sadun 1701.04444v2 is false. An exact rational three-podal asymmetric graphon at edge density 10^-12 strictly exceeds the entropy of every finite-step graphon in at most two groups of equal-size exchangeable pods at the same densities, uniformly over all group sizes and arbitrary pod counts. The proof supplies a nonempty open undersaturated region excluding every A(n,0), B(n,1), C(n,2) family, not just symmetric bipodal examples. The actual optimal states and alternative phase portrait remain undetermined. The general localized core construction of DiCarlo–Sadun is credited; new all-family exclusion is supported by independent written review and exact polynomial checks, not specialist peer review or certified novelty. Historical finite bipodal comparison Lean remains unchanged. Fresh K116AllFamilies.lean checks six exact supporting scalar arithmetic identities axiom-free with Lean 4.37.0 trust-zero and separate kernel checker. Independent exact rational tests and written proof reviews passed. The full entropy/graphon theorem is not end-to-end Lean formalized.
 
 ## K154
 
-**Exact Dimer Counts on Three-Dimensional Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-154/kenyon-154.pdf) · [Lean package](kenyon-154/Kenyon154.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732758).
+**Exact Dimer Counts on Three-Dimensional Lattice Regions.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-154/kenyon-154.pdf) · [Lean package](kenyon-154/Kenyon154.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829513) · [Prior DOI](https://doi.org/10.5281/zenodo.25732758).
 
 Exact finite lattice dimer count algorithm; source lecture's statistical-mechanical context concerns thermodynamic asymptotics, which are not determined. The finite enumeration question is completely addressed, not a bulk solution. Direct finite theorem on integer lattice enumeration; no asymptotic theorem.
 
@@ -122,7 +122,7 @@ Reviewed nonnegative orientation weights and explicit O(N^{-1/2}) normalized ope
 
 ## K155
 
-**Counting Lattice Trimers by a Finite Transfer.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-155/kenyon-155.pdf) · [Lean package](kenyon-155/Kenyon155.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732764).
+**Counting Lattice Trimers by a Finite Transfer.** [Original question](https://proceedings.centre-mersenne.org/item/10.5802/xups.2001-03.pdf#page=17) · [Revised PDF](kenyon-155/kenyon-155.pdf) · [Lean package](kenyon-155/Kenyon155.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829518) · [Prior DOI](https://doi.org/10.5281/zenodo.25732764).
 
 Exact finite lattice trimer count algorithm and written complexity result; source lecture's broader thermodynamic free energy remains open. Direct finite theorem on lattice trimer counts; complexity result written separately.
 
