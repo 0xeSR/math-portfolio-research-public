@@ -6,7 +6,7 @@
 
 | Manuscripts | Complete resolution | Partial resolution |
 | :---: | :---: | :---: |
-| **258** | **228** | **30** |
+| **258** | **229** | **29** |
 
 [Correction: K063/K064](Polymer_Questions_Correction.md). *Complete resolution* reflects the supplied catalog classification, including credited literature answers; the [source classification](questions.csv) retains the original breakdown. *Lean verified* links to checked formal statements.
 
@@ -172,7 +172,7 @@
 | **K200** | Degenerating the Chromatic Integral to Two-Terminal Factors | Complete resolution | [✅ Yes](kenyon-200/Kenyon200.zip) | [Paper](kenyon-200/kenyon-200.pdf) | [10.5281/zenodo.25732985](https://doi.org/10.5281/zenodo.25732985) |
 | **K201** | A Four-Wire Interval Outside Type A Bruhat Order | Complete resolution | [✅ Yes](kenyon-201/Kenyon201.zip) | [Paper](kenyon-201/kenyon-201.pdf) | [10.5281/zenodo.25732989](https://doi.org/10.5281/zenodo.25732989) |
 | **K202** | Zero Entropy for Return Exchanges with Null Boundary | Complete resolution | [✅ Yes](kenyon-202/Kenyon202.zip) | [Paper](kenyon-202/kenyon-202.pdf) | [10.5281/zenodo.25732994](https://doi.org/10.5281/zenodo.25732994) |
-| **K203** | Extremal blue facets in a quadratic five-vertex example | Partial resolution (extremal variational continuations) | [Supporting statements](kenyon-203/Kenyon203.zip) · [Scope correction](Source_Scope_Corrections.md#k203) · [New reviewed scoped supplement](kenyon-203/Homogeneous_Red_Trace_Nonuniqueness/K203_untilted_red_trace_minimal_selection.md) · [New reviewed scoped supplement](kenyon-203/Full_Wedge_Nonunique_Selection/K203_full_wedge_nonunique_selection.md) | [Revised paper](kenyon-203/kenyon-203.pdf) | [10.5281/zenodo.25733002](https://doi.org/10.5281/zenodo.25733002) (prior edition) |
+| **K203** | Nonuniqueness of the blue facet in the quadratic five-vertex wedge | Complete negative written answer (macroscopic data do not uniquely determine boundary) | [Supporting statements](kenyon-203/Kenyon203.zip) · [Fresh supporting Lean](kenyon-203/K203-InducedWedge-Lean.zip) · [Scope correction](Source_Scope_Corrections.md#k203) · [New reviewed scoped supplement](kenyon-203/Homogeneous_Red_Trace_Nonuniqueness/K203_untilted_red_trace_minimal_selection.md) · [New reviewed scoped supplement](kenyon-203/Full_Wedge_Nonunique_Selection/K203_full_wedge_nonunique_selection.md) · [Exact induced graph proof](kenyon-203/Exact_Induced_Wedge/K203_exact_induced_wedge_boundary_convention.md) | [Revised paper](kenyon-203/kenyon-203.pdf) | [10.5281/zenodo.25733002](https://doi.org/10.5281/zenodo.25733002) (prior edition) |
 | **K204** | Boundary Tangents of a Harmonic Plane Envelope | Complete resolution | [✅ Yes](kenyon-204/Kenyon204.zip) | [Paper](kenyon-204/kenyon-204.pdf) | [10.5281/zenodo.25733006](https://doi.org/10.5281/zenodo.25733006) |
 | **K205** | Nonuniqueness of the Infinite Honeycomb Critical Gauge | Complete resolution | [✅ Yes](kenyon-205/Kenyon205.zip) | [Paper](kenyon-205/kenyon-205.pdf) | [10.5281/zenodo.25733012](https://doi.org/10.5281/zenodo.25733012) |
 | **K206** | A non-Gaussian harmonic mode in Aztec fortress fluctuations | Complete resolution | [✅ Yes](kenyon-206/Kenyon206.zip) | [Paper](kenyon-206/kenyon-206.pdf) | [10.5281/zenodo.25733016](https://doi.org/10.5281/zenodo.25733016) |

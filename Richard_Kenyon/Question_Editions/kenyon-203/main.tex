@@ -12,7 +12,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
 pdfauthor={Sai Suhas Rangineeni},
-pdftitle={Extremal blue facets in a quadratic five-vertex example},
+pdftitle={Nonuniqueness of the blue facet in the quadratic five-vertex wedge},
 pdfsubject={Kenyon research questions, no. 203}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -28,50 +28,25 @@ pdfsubject={Kenyon research questions, no. 203}}
 \allowdisplaybreaks[1]
 % Author edition, Colin de Verdiere reference layout.
 
-\title{\textbf{Extremal blue facets in a\\quadratic five-vertex example}\\[0.4em]
+\title{\textbf{Nonuniqueness of the blue facet in the\\quadratic five-vertex wedge}\\[0.4em]
 \large Kenyon research questions, no. 203}
 \author{Sai Suhas Rangineeni}
-\date{}
+\date{31 December 2026}
 
 \begin{document}
-\begin{titlepage}
-\section*{K203: Scope correction}
-\textbf{Extremal blue facets in a quadratic five-vertex example}
 
-Sai Suhas Rangineeni
-
-This edition corrects the scope classification. It is a partial result toward the source question, not a complete resolution. The original mathematical text follows without alterations; the correction does not itself independently validate every written proof.
-
-\subsection*{Original source}
-Jan de Gier, Richard Kenyon and Samuel S. Watson, Limit shapes for the asymmetric five vertex model, Section 7.5.1, blue boundary in Figure 7.1 (arXiv:1812.11934v3, PDF p. 29).
-
-\subsection*{Actual contribution}
-The manuscript constructs the pointwise extremal neutral variational continuations of the prescribed quadratic trace. It gives an exact linear boundary for the blue facet forced for all minimizers and a distinct parabolic boundary for the largest possible blue facet. Both are realized by neutral extensions of the same outer trace.
-
-\subsection*{Remaining scope and limitation}
-The source asks for the actual boundary between the blue facet and the white neutral region, and explicitly notes that the neutral height appears random. The manuscript shows that the variational data alone do not select a unique boundary. It does not establish a microscopic probabilistic selection law or the actual selected physical boundary, as its final paragraphs state. This is a genuine partial result, not a retraction of the extremal variational formulas.
-
-\subsection*{Formal verification}
-RedCharacteristics.touch, RedCharacteristics.support and RedCharacteristics.gap check contact, supporting-plane and separation identities. The global continuation and variational proof are written. No complete physical selection law or end-to-end formal proof is claimed.
-
-\href{https://arxiv.org/pdf/1812.11934v3\#page=29}{Primary source.}
-
-The earlier Lean sources and reports are retained unchanged. This edition updates their scope metadata; it does not claim a new replay. The following pages reproduce the prior manuscript for transparency.
-\end{titlepage}
 
 \maketitle
 
 \begin{abstract}
-
-Write $q=r^2$ with $0<q<1$. Among neutral continuations of the prescribed quadratic trace, the forced blue facet ends at $y=1-q+qx$ up to $(1,1)$. The largest possible blue facet ends at $y=(1+qx)^2/(4q)$ up to $(1/q,1/q)$. Both occur for the same outer data.
-
+The quadratic example of de Gier, Kenyon and Watson leaves the boundary between the blue facet and the neutral region unspecified. We prove that the macroscopic data in that example do not determine a unique actual boundary. For each $q=r^2\in(0,1)$ we construct two homogeneous five-vertex ensembles on the same exact induced lattice domains exhausting the source wedge. They have the same macroscopic boundary data, the same homogeneous local weights and the same quadratic liquid region, but distinct admissible integer boundary roundings. Their heights converge in probability to opposite extremal neutral extensions. One has the continuation $y=1-q+qx$ of the blue boundary, ending at $(1,1)$; the other has the continuation $y=(1+qx)^2/(4q)$, ending at $(1/q,1/q)$. We establish global invertibility of the quadratic liquid parametrization, a divergence-free calibration, and the microscopic selections by decreasing-event conditioning of Bernoulli recursions. Thus a unique boundary cannot be inferred from the original macroscopic prescription alone. The limit under a separately fixed microscopic prescription is not identified.
 \end{abstract}
 
 \section*{Question and result}
 
 Locate the boundary between the blue facet and the neutral white region in the quadratic five-vertex example~\cite{QuestionSource}.
 
-The variational boundary is nonunique. We bound every admissible height by integrating slope inequalities along chords and then construct heights attaining the two bounds. The formulas distinguish the blue set common to every minimizer from its maximal extension. A microscopic selection rule would require additional input.
+We give a negative answer to determinacy from the supplied macroscopic data, rather than assert a single boundary for an additionally specified microscopic sequence. Our first step is an exact variational envelope statement (Theorem~\ref{t:blue}); the main theorem thereafter proves actual homogeneous Gibbs selection of both envelopes on the source's exact induced lattice graph convention. This strengthens the earlier variational-only edition. The separate archived Lean statements check the stated supporting identities; no end-to-end Lean verification of the new analytic and probabilistic theorem is claimed.
 
 \section{Boundary data and statement}
 Put $q=r^2$ with $0<r<1$. In the quadratic example of \cite[Section 7.5.1]{DKW} the blue facet has height $y$ and the purple one has height $x$. Their continuation into the white region is the issue here. Write
@@ -205,14 +180,16 @@ For $x<y$ the left minimum equals $y$ precisely for $y\le L_q(x)$, giving the fo
 \]
 At $x=X_p$ the first is nonpositive and the second nonnegative. For the right stationary parameter the first is nonnegative exactly at or past $p_*=(1+qx)/2$, apart from the left contact. Both $p_*\ge z$ and $p_*\le1$ hold precisely on $X_q\le x\le1/q$. On the decreasing branch of $L_p$ the test becomes $y\le L_{p_*}(x)=(1+qx)^2/(4q)$. In the fixed endpoint case $P_1=x<y$, so it adds no blue points. This proves Theorem~\ref{t:blue}.
 
-For example at $q=1/4$, $x=0$, $y=7/8$, one extension has height $7/8$ and the other has height about $0.86515$. Both extensions fit the same red trace. A boundary for a particular sampled surface would require a microscopic selection law beyond the variational data.
+For example at $q=1/4$, $x=0$, $y=7/8$, one extension has height $7/8$ and the other has height about $0.86515$. Both extensions fit the same red trace. The next sections construct actual homogeneous microscopic selections attaining the two extremal profiles.
+
+\input{fullwedge.tex}
 
 \section*{Verification}
-The file \texttt{RedCharacteristics.lean} checks the support inequality, tangent and envelope identities. The program \texttt{blue\_envelopes.py} numerically checks 58806 interior points and 594 red contacts. The envelope comparison and interpretation are in the text.
+The file \texttt{RedCharacteristics.lean} checks the support inequality, tangent and envelope identities. The program \texttt{blue\_envelopes.py} numerically checks 58806 interior points and 594 red contacts. The envelope comparison, exact induced graph construction, calibration, and probabilistic selection arguments are in the text. The script \texttt{check\_K203\_induced\_convention.py} supplies supplementary exact finite checks (not prerequisites). Multiple independent internal mathematical reviews of the full-wedge proof and induced convention are supplied separately.
 
 \subsection*{Reproducible source identification}
 
-{\raggedright \texttt{RedCharacteristics.touch}, \texttt{RedCharacteristics.support} and \texttt{RedCharacteristics.gap} verify contact, supporting-plane and separation identities. The global continuation and variational arguments appear in the text.\par}
+{\raggedright \texttt{RedCharacteristics.touch}, \texttt{RedCharacteristics.support} and \texttt{RedCharacteristics.gap} verify contact, supporting-plane and separation identities. The global continuation, variational calibration and stochastic selection arguments appear in the text and are not principal Lean theorems. No fresh end-to-end replay is claimed.\par}
 
 The accompanying \texttt{Kenyon203.zip} contains the Lean~4.37.0 project, its dependency reports and instructions for rebuilding the checked statements.
 
