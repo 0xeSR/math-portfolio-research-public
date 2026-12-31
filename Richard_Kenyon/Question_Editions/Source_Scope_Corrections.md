@@ -30,6 +30,8 @@ Internally reviewed deterministic flat-grid S-tetromino rule with continuum-many
 
 Further independently reviewed exact polynomial-growth flat classification completes finite-state flat-grid simple-boundary shape cluster sets; exact fractal boundary dimension and expanding topology addenda; nonflat finite-oriented in-situ geometric subdivision H-homogenization proves finite Jordan cluster limits (primitive affine) without rotated-pair assumption. Arbitrary general non-geometrically-realizable combinatorial subdivisions remain open. [Scoped supplement](kenyon-120/General_Flat_Phase_Classification/K120_Complete_Classifications.md). Original Lean package unchanged.
 
+Further independently reviewed full geometric in-situ finite-prototype subdivision classification: arbitrary rotations and unchanged-tile recurrent classes, finite peripheral periods from side alignment, summable conductivity deficits and H-convergence give finite Jordan limit family. Geometrically nonrealizable abstract nonflat rules remain open; no universal original source upgrade. [Scoped supplement](kenyon-120/General_Flat_Phase_Classification/K120_GEOMETRIC_SUBSTITUTION_ARBITRARY_ROTATIONS.md). Original Lean package unchanged.
+
 ## K218
 
 **Tests and sharp thresholds for KPZ universality.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=11) · [Revised PDF](kenyon-218/kenyon-218.pdf) · [Lean package](kenyon-218/Kenyon218.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733088).
@@ -240,6 +242,8 @@ Independently internally reviewed all-shape finite-prefix electrical conductance
 Exact linear forced blue facet and parabolic largest possible blue facet for neutral variational continuations of same outer trace; actual microscopic probabilistic selected blue-white boundary remains unresolved. Supporting red characteristic and gap estimates; microscopic selection is not formalized.
 
 Two independently adversarially reviewed exact unmodified homogeneous Gibbs ensembles on compact red-trace domain with O(1/n) microscopic rounding of identical macroscopic boundary and trace, selecting H_- and H_+ in uniform probability. Actual fronts line y=1-q+qx ending (1,1) vs parabola y=(1+qx)^2/(4q) ending (1/q,1/q), without volume fields. Genuine negative nonuniqueness of macroscopic red-trace selection; unspecified original full unbounded-wedge law and universal microtrace classification remain distinct. [Scoped supplement](kenyon-203/Homogeneous_Red_Trace_Nonuniqueness/K203_untilted_red_trace_minimal_selection.md). Original Lean package unchanged.
+
+New complete negative written theorem for determinacy from the stated original macroscopic wedge data: rigorous global grey-map homeomorphism/calibration and two exact unmodified homogeneous full-wedge exhaustions on identical geometric polygons, with common quadratic grey region, identical limiting outer trace and exact straight-ray heights, different microscopic boundary roundings selecting distinct line and parabola fronts. Three separate internal mathematical reviews passed; no principal Lean. An additionally specified fixed microscopic Gibbs convention or all possible limiting distributions are not identified; original broad status retained. [Scoped supplement](kenyon-203/Full_Wedge_Nonunique_Selection/K203_full_wedge_nonunique_selection.md). Original Lean package unchanged.
 
 ## K038
 
