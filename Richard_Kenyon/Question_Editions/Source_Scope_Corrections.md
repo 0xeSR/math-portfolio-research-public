@@ -4,7 +4,7 @@
 
 ## K021
 
-**Spanning-tree maxima at fixed size and an effective planar growth bound.** [Original question](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised PDF](kenyon-021/kenyon-021.pdf) · [Lean package](kenyon-021/Kenyon021.zip) · [Corrected v2 DOI](https://doi.org/10.5281/zenodo.25811060) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731990).
+**Spanning-tree maxima at fixed size and an effective planar growth bound.** [Original question](https://arxiv.org/pdf/math/9411215v1#page=19) · [Revised PDF](kenyon-021/kenyon-021.pdf) · [Lean package](kenyon-021/Kenyon021.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830121) · [Prior DOI](https://doi.org/10.5281/zenodo.25811060) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25731990).
 
 Fixed-edge-count exact enumeration and an effective planar growth enclosure. Unrestricted sharp rate credited to Majchrzak. The planar extremal value and square-grid sharpness are not determined. Supporting rate and recursion bounds; planar embedding and separately cited unrestricted sharpness theorem not independently formalized here.
 
