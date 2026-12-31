@@ -18,7 +18,7 @@ Affirmative answer to the broader published 2009 Q1: global contact-based metric
 
 ## K113
 
-**Four Alternating Poles and Marked Toroidal Bipolar Maps.** [Original question](https://arxiv.org/pdf/1511.04068v2#page=29) · [Revised PDF](kenyon-113/kenyon-113.pdf) · [Lean package](kenyon-113/Kenyon113.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829316) · [Prior DOI](https://doi.org/10.5281/zenodo.25732492).
+**Four Alternating Poles and Marked Toroidal Bipolar Maps.** [Original question](https://arxiv.org/pdf/1511.04068v2#page=29) · [Revised PDF](kenyon-113/kenyon-113.pdf) · [Lean package](kenyon-113/Kenyon113.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25832180) · [Prior DOI](https://doi.org/10.5281/zenodo.25829316) · [Prior DOI](https://doi.org/10.5281/zenodo.25732492).
 
 Four-pole disk triangulation encoding, enumeration and scaling analysis; marked torus construction with specified seams. Unmarked toroidal classification and general surface scaling theory are not established. Arms113.saddle, Arms113.tableau, Arms113.lifted, Arms113.limiting and ArmTails.tail check supporting finite identities and estimates; written geometry and continuum correspondence not end-to-end formalized.
 
@@ -381,7 +381,7 @@ Reviewed sharp regular noncritical two-giant partition asymptotic with explicit 
 
 ## K181
 
-**Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25831239) · [Prior DOI](https://doi.org/10.5281/zenodo.25829912) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
+**Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Current DOI (v4)](https://doi.org/10.5281/zenodo.25832158) · [Prior DOI](https://doi.org/10.5281/zenodo.25831239) · [Prior DOI](https://doi.org/10.5281/zenodo.25829912) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
 
 Independently reviewed expanded parameter theory for Kenyon–Wilson pre-Lemma 1: negative uniform cube-root extension, sharp separated thresholds, growing detuning and joint singular order-zero windows, exact radial activity correction throughout near-critical regime with sharp fixed-q endpoints, all-A order-zero classification under stated mesh and tiny-factor conditions including a tuned far-supercritical root, fixed-q arbitrary activity/detuning classification under tiny-factor condition, singular subcritical A≤1 finite signed alias criterion across the whole h→0 regime, and exact negative-binomial Fourier alias characterization for nonsingular subcritical activity with polynomially growing q, including all detuning. Six written appendices and independent cross-reviews supplied. Uniform simultaneous arbitrary growing q with singular A approaching 1 outside the mesh regime, higher derivatives at singular factors, and arbitrary tiny-factor failures remain open. The far-supercritical cancellation is outside the original physical critical-resonance regime. No claim that all possible parameter trajectories have been classified. Original Kenyon181.zip retained byte-identically. Fresh supporting finite arithmetic checks ResonanceDetuning/ResonanceActivity are included in source bundle with trust-zero Lean and independent kernel passes, not analytic asymptotics. Principal new results are internally independently reviewed written proofs.
 
