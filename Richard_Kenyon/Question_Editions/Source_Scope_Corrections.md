@@ -70,6 +70,8 @@ Additional exact simple-polygon obstruction: tiled 2n×n square-grid domino rect
 
 New independently reviewed fixed integral rhombic-hole polygon with fixed positive two-valued strip weight, exact flux tilt, irrational equilibrium filling, and nonconstant theta finite part on every arithmetic progression via credited Borot–Guionnet multicut theorem. Twenty exact finite weighted enumeration checks. Not an unweighted rational polygon construction or all-order classification. [Reviewed supplement](kenyon-069/Aperiodic_Weighted_Polygon/K069_aperiodic_weighted_exact_polygon.md).
 
+New independently reviewed actual unweighted rational translated-hole geometry, genus-one equilibrium spectral curve and rational residues; rational filling iff an integral multiple of explicit differential is a meromorphic logarithmic derivative, via A/B periods and free-gap equality. No rational shift with irrational filling exhibited; literal unweighted aperiodic obstruction remains open. [Reviewed supplement](kenyon-069/Unweighted_Elliptic_Period_Criterion/K069_unweighted_elliptic_period_criterion.md).
+
 ## K089
 
 **A common-noise coupling of a bundle Gaussian field and random forests.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-089/kenyon-089.pdf) · [Lean package](kenyon-089/Kenyon089.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732370).
@@ -135,6 +137,8 @@ Resolves the explicit long-tail predictions in Kassel–Kenyon–Wu arXiv:1203.4
 **Exponential decay of conditional influence along a hextree boundary.** [Original question](https://arxiv.org/pdf/1503.05510v1#page=8) · [Revised PDF](kenyon-251/kenyon-251.pdf) · [Lean package](kenyon-251/Kenyon251.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733266).
 
 Unconditional independence and conditional result for continuous positive input densities, not all full-support input laws. Supporting formulas and restricted conditional results, not full arbitrary-input claim.
+
+New independently reviewed full-support purely singular continuous length law whose cosh support has no positive-measure algebraically independent subset, yet exact global unordered endpoint recovery from one observation and exact X_i recovery from its two incident observations by superlacunary digit polynomial faithfulness. Mean distant conditional influence vanishes in this family; unrestricted arbitrary singular law remains open. [Reviewed supplement](kenyon-251/Singular_Digit_Exact_Recovery/K251_full_support_digit_exact_recovery.md).
 
 ## K263
 
@@ -300,6 +304,8 @@ New independently reviewed written theorem for a_k=(k!)^κ for every κ>0: two g
 
 New independently reviewed strictly positive zero-radius single weight law with no nontrivial deterministic scalar contour normalization, explicit subsequences for every fixed finite q≥2 equal macroscopic giant faces with uniform polytope jump law, and credited finite-moment Brownian subsequence. Arbitrary-weight macro classification remains open. [Reviewed supplement](kenyon-147/Irregular_Weight_Subsequences/K147_arbitrary_giant_count_subsequences.md).
 
+New independently reviewed stronger universal single zero-radius law realizing every possible deterministic sorted normalized degree-profile cluster in compact product space (each degree ≤1, total mass ≤2), with explicit varying-width finite-profile contour polytope laws, and every probability measure on that compact profile space as a weak subsequential distributional limit via simultaneous disjoint spike families. Complete profile-cluster description for this constructed law, not arbitrary-law geometrical classification. [Reviewed supplement](kenyon-147/Universal_Profile_Laws/K147_universal_profile_distribution.md).
+
 ## K181
 
 **Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
@@ -331,6 +337,8 @@ Kenyon–Pemantle 1404.1354v2 p2 deliberately asks in what sense local identitie
 Kenyon–Prause arXiv:2101.04195v3 §§2.1–2.2 asks existence, uniqueness and selection across fixed-winding/field ensembles. Independently checked Part I concrete answers include coordinate-side nonuniqueness, explicit smooth-field nonuniqueness, positive-diagonal equal mixture, approach to full occupancy and distinct full/one-vacancy limits above one, including a floor-sector nonconvergence counterexample. Parts II–VI have since received substantive separate internal written review, including the full open pure-liquid chain. Individual gate, finite comparison and algebraic supporting statements are verified. Long-range Gibbs uniqueness, contour selection and ensemble limit theorems are written candidate arguments, rather than end-to-end Lean.
 
 All Parts I–VI have now received separate internal written review, including entire open below-one pure-liquid marked-contour, conditional-gate and deterministic-response/spectral uniqueness chain, above-one and curved-boundary pure phases, fixed-sector coexistence selection, boundary fields, nonselection examples and association/variance. The scope summary records a reflected-saddle chart conjugation erratum and exact remaining scalar zero-field mixture reduction. Principal pure-phase conjecture has an internally reviewed written candidate, but array-by-array zero-field scalar weak cluster classification in the broader original question remains unresolved. Existing Lean covers supporting statements, not the full infinite-volume theorem; no external endorsement or novelty claim. [Reviewed supplement](kenyon-148/Periodic_Gibbs_And_Mixture_Reviews/K148_scope_summary.md).
+
+New independently reviewed all-product-period zero-field selection: rational sparse endpoint lower and interior/irrational endpoint sub-sqrt(N) upper, mixed rational/irrational velocities select explicit west/north law; dense Gδ genuinely periodic fixed arrays have every north/west mixture subsequential, symmetric rational factor multisets select half/half, relative existential open classes of asymmetric doubly-rational arrays select a single endpoint. Remaining all-array asymmetric both-rational competition and full both-irrational scalar cluster law not determined. [Reviewed supplement](kenyon-148/Two_Period_Zero_Field_Selection/K148_new_selection_summary.md).
 
 ## K001
 

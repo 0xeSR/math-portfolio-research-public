@@ -1,0 +1,19 @@
+# New asymmetric doubly-rational selection classes by uniformity near irrational velocity
+This corollary of the generalized two-period upper/lower estimates supplies explicit open-relative parameter classes with both v0 and v1 rational and *unequal* limiting endpoint weights (all-west or all-north). It does not classify every doubly-rational array.
+
+## Strengthened upper bound under varying arrays
+The proof of K148_two_period_upper.md applies along parameter sequences converging in the allowed open parameter region, even if each member's corresponding endpoint velocity is rational, provided its *limiting* velocity is irrational. In fact all geometry/Chernoff estimates uniform on compact parameter lists. Only the diffusive h sqrt(N) regime uses irrationality: consecutive root-factor ratios converge uniformly to exp(±2πi lim v_i), by K→−av(1/a)/av C for the limiting arrays. The fixed-J block approximation uses this limiting irrational rotation, not irrationality of each varying member. Thus for arrays p_N→p_* with v_i(p_*) irrational and s_N→i, positive log W_{m_N}(p_N)=o(sqrt(N)). Interior uniform estimate unchanged. This sequential statement follows verbatim from proof section 6, case C, with constants chosen at limit array.
+
+## Relative neighborhood theorem
+Fix an allowed array p_* with v0(p_*)=r rational and v1(p_*) irrational. Then there exists an open relative neighborhood U of p_* in the rational level set {v0=r}, such that for *every fixed array p in U*, regardless of whether v1(p) is rational or irrational, the zero-field local torus limit is all-west.
+
+Choose a compact neighborhood intersected with v0=r, where rational endpoint lower theorem supplies an endpoint-near sector W_m≥exp(c sqrt(N)) uniformly with c>0. We claim some neighborhood U and N0 have
+ sup_{p∈U, m/N≥1/2} log^+W_m(p) ≤ (c/2) sqrt(N)   for compatible N≥N0.
+Otherwise choose p_l→p_*, N_l→∞ and violating m_l/N_l≥1/2. Pass to subsequence s_l→s∈[1/2,1]. If s<1, compact interior upper bound contradicts. If s=1, the varying-array endpoint upper bound above contradicts, since v1(p_*) irrational. This proves claim. For each fixed p∈U, interior bound for all m/N in [ε,1/2] and claim for m/N≥1/2 force m/N→0 in probability, since sum over at most N+1 is negligible beside rational lower sector. Zero-field curve concentration then t→1; local law all-west.
+
+Analogous theorem: relative neighborhood of an array with v1 fixed rational and v0 irrational, within {v1 fixed rational}, selects all-north even if v0 nearby rational.
+
+## Existence of doubly-rational asymmetric classes
+Where at least one factor list nonconstant, velocity map has rank two (K148_two_period_nonselection.md). Pick any patch with a local velocity section; take point in its open velocity rectangle with v0 rational, v1 irrational. Relative neighborhood theorem yields interval of v1 along section where all-west selection holds, including infinitely many rational values of v1 (positive denominators, can avoid v1=1/v0). These are both-rational arrays selecting only west, unlike symmetric rational class selecting half and half. Reversing roles yields both-rational arrays selecting only north. More generally, near any regular rational/irrational velocity point, all sufficiently near arrays with the rational coordinate fixed lie in the same endpoint-selection class, independently of rationality of the other coordinate.
+
+No effective radius estimate is claimed (the sequential proof gives existence); no claim about arbitrary perturbations changing the rational velocity itself. This adds genuine classification of neighborhoods within each rational velocity level, including many doubly-rational arrays, while the full both-rational asymmetric competition outside these neighborhoods and both-irrational cluster sets remain open.
