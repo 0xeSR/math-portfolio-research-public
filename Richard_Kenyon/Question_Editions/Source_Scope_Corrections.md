@@ -46,6 +46,8 @@ New independently internally reviewed obstruction for every fixed Euclidean dime
 
 Multicolor currents and marked pairwise transition limits on specified half-plane lattices. General reduced branching-web interfaces and higher-rank SLE remain open. Supporting current and algebraic identities, not the claimed joint continuum limit end to end.
 
+New independently reviewed all-rank separated bulk Miura W-current correlations using credited height moments and planar trace ratios, exact higher-spin constants, naive unscaled continuum Wick-mollified W-current non-tightness and radially mollified δ^(k−1)-rescaled continuum white-noise joint limit. Successive limits and continuum model only, not uniform microscopic or geometric branching/SLE convergence. [Reviewed supplement](kenyon-222/Bulk_W_Currents/K222_bulk_W_current_correlations.md).
+
 ## K223
 
 **Real Schubert solutions from a semiclassical web transfer family.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=21) · [Revised PDF](kenyon-223/kenyon-223.pdf) · [Lean package](kenyon-223/Kenyon223.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733128).
@@ -65,6 +67,8 @@ Expectation-centered height fluctuations in stated regular interlacing/polygonal
 **All-order dimer expansions and a parity gap for polygonal regions.** [Original question](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised PDF](kenyon-069/kenyon-069.pdf) · [Lean package](kenyon-069/Kenyon069.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732249). · [Fresh verified supporting Lean](kenyon-069/K069-Rectangle-Parity-Supporting-Lean.zip).
 
 Additional exact simple-polygon obstruction: tiled 2n×n square-grid domino rectangles have parity-dependent constant terms in the expansion. Figure 16 and cut-hexagon expansions remain; arbitrary polygon asymptotics unresolved. Fresh official Lean 4.37 core verifies rectangle recurrence closed form and negative-power parity; full asymptotic analysis written, not end-to-end Lean.
+
+New independently reviewed fixed integral rhombic-hole polygon with fixed positive two-valued strip weight, exact flux tilt, irrational equilibrium filling, and nonconstant theta finite part on every arithmetic progression via credited Borot–Guionnet multicut theorem. Twenty exact finite weighted enumeration checks. Not an unweighted rational polygon construction or all-order classification. [Reviewed supplement](kenyon-069/Aperiodic_Weighted_Polygon/K069_aperiodic_weighted_exact_polygon.md).
 
 ## K089
 
@@ -173,6 +177,8 @@ Rational realization degree obstruction excludes polynomial-time dense exact coe
 **Random and deterministic limits of boxed five-vertex paths.** [Source](https://arxiv.org/pdf/2101.04195v3#page=26) · [Revised paper](kenyon-126/kenyon-126.pdf) · [Lean](kenyon-126/Kenyon126.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732592).
 
 Homogeneous-box five-vertex path ensemble with specified free/fixed endpoint prescriptions and aspect threshold; general periodic inhomogeneous weights and arbitrary microscopic boundary prescriptions remain open. Free126 and Aspect126 supporting finite interlacing and threshold identities; variational and probabilistic convergence are written proofs.
+
+New reviewed synthetic opposite inverse plateau examples under identical macroscopic shape and local deterministic inequalities (not actual conditioned-law counterexamples), exact rank deletion and exp(-Cℓn) cap-conditioned surgery, exact finite rank-layer transfer partition-ratio inverse-tail law for arbitrary Bernoulli odds given other rank labels. 54,730 exact small transfer checks. Random rank environment and macroscopic inverse-edge selection remain open. [Reviewed supplement](kenyon-126/Rank_Layer_Inverse_Edge/K126_exact_rank_layer_transfer_law.md).
 
 ## K137
 
@@ -291,6 +297,8 @@ The claimed glued independent Catalan polygon triangulation diameter exponent is
 Source 1511.04068v2 Remark 1 contains distinct finite-second-moment and broad exceptional-regime characterization questions. The finite-second-moment Brownian excursion result, Brownian versus non-Brownian dichotomy, empirical frequencies and escaped degree were independently structurally reviewed without concrete defect; finer scaling limits and law-by-law characterization in exceptional regimes remain open. Both clauses share this catalog entry. The archive supports the specified renewal and finite inequalities, but the conditioned excursion convergence, escape analysis and exceptional-map characterization are written arguments, not end-to-end Lean.
 
 New independently reviewed written theorem for a_k=(k!)^κ for every κ>0: two giant faces and interior contour law; κ>1/2 exact two-face concentration with first-order failure 2^κ N^(1−2κ), κ=1/2 Poisson(√2) excess digons, κ<1/2 exact LLN for excess faces and log-normalizer, almost all excess faces digons. Two exact enumerations support combinatorial inequalities. Arbitrary-weight macro classification remains open. [Reviewed supplement](kenyon-147/Factorial_Face_Weights/K147_factorial_two_giant_faces.md).
+
+New independently reviewed strictly positive zero-radius single weight law with no nontrivial deterministic scalar contour normalization, explicit subsequences for every fixed finite q≥2 equal macroscopic giant faces with uniform polytope jump law, and credited finite-moment Brownian subsequence. Arbitrary-weight macro classification remains open. [Reviewed supplement](kenyon-147/Irregular_Weight_Subsequences/K147_arbitrary_giant_count_subsequences.md).
 
 ## K181
 

@@ -1,0 +1,42 @@
+# K126: exact macroscopic-profile / microscopic-edge counterexample
+
+**Scope:** not a counterexample to convergence under the actual periodic conditional Gibbs law. This is a rigorous counterexample to the proposed deterministic implication from uniform convergence of the full (unclipped) physical chain field, a cap, and the stochastic bulk upper/lower estimates to convergence of the output-edge inverse threshold. In fact the stronger construction also meets the local lower-increment condition in every open below-obstacle region used in the prior reference-profile argument. These fields need not realize a variational minimizer, nor occur with nonvanishing conditional probability; the construction exhibits the missing edge information precisely.
+
+The source is Kenyon–Prause, *The genus-zero five-vertex model*, arXiv:2101.04195, §5 Q1, with K126 strictly bulk-active reduction and periodic stationary shape from `prior strict bulk-active reduction` and `K126_periodic_boundary_active.md`. Let d be the already established periodic Bernoulli strict-chain shape. It is monotone, homogeneous, concave and bounded by min(x,y). The explicit envelope
+`d(x,y)=inf_{t≥0} [S(t)x+T(t)y]`
+has finite nonzero characteristic endpoints from the lists of positive A_i and B_j with A_i B_j<1. In particular there are finite integers L,L' with d(L,1)=1, d(1,L')=1. Fix positive integer dimensions a,b,c and integer source z>0 with
+`a-z>(L-1)c,quad a>Lc,quad b>L'c,quad a+c≥L(b+c)`.
+These can be met by first taking c,z small positive integers and b>L'c, then a sufficiently large. Set A=an, B=bn, M=cn, X=A+M, Y=B+M, Z=zn. The strict bulk-active condition holds: d(a+c,b+c)=b+c>c, so by continuity of d and the inverse-root characterization R(a,b)>c.
+
+## 1. Elementary two-field construction: exact +1 in the inverse threshold
+
+On the integer physical rectangle [1,X]×[1,Y], let U have 1 at exactly the M sites (Li,B+i), i=1,…,M, and no other successes. Let V instead have 1 at exactly (Li,B+i−1), i=1,…,M. Write D_U(x,y), D_V(x,y) for maximum strict chain length in the corresponding southwest prefix rectangles. Both fields satisfy D(X,Y)=M exactly. Their prefix chain values everywhere differ by at most one: the successful sites are totally ordered, and shifting the chain up/down by one row alters the set of qualifying indices by at most one. Hence the scaled full fields converge uniformly to the same deterministic continuous profile
+`D_*(x,y)=min(c,x/L,(y-b)_+)`.
+The clipped projected profiles therefore agree as well. The scaled upper-chain shape bound holds uniformly over *every* subrectangle, not just prefixes: with width w and height h such a rectangle contains at most min(h,w/L+1) chain successes. Monotonicity, homogeneity and d(L,1)=1 imply d(w,h)≥min(w/L,h). Thus any rectangle chain is at most d(w,h)+1.
+
+For the inverse test at source Z on the horizontal axis use exactly
+`q_h=(X-Z-h,Y-h),qquad D(q_h)≤M-h,qquad 0≤h≤M.`
+All successes on eligible rows are in the prefix columns since
+`X-Z-h - L(M-h+1) = A-Z-(L-1)M + (L-1)h-L>0`
+for all sufficiently large n. Consequently
+`D_U(q_h)=M-h` for every h, while `D_V(q_0)=M` and `D_V(q_h)=M-h+1` for every 1≤h≤M. The maximal allowed axis height is M in U and zero in V. The two inverse thresholds differ by cn despite uniform difference of at most one in the full chain field. Thus controlling D/n to arbitrary precision o(1), even O(1/n), does not control the exact inverse threshold on a plateau.
+
+## 2. Stronger construction satisfying the local below-obstacle condition
+
+Start with two disjoint rectangular blocks
+`Q_1=[1,A]×[B+1,B+M]`, `Q_2=[A+1,A+M]×[1,B]`.
+Give each block a deterministic realization of the periodic Bernoulli field satisfying the uniform passage LLN at error o(n) over all its subrectangles; such a realization exists for every sufficiently large n by the uniform upper/lower estimates in the prior bulk shape proof, using slowly decreasing tolerances. In Q_1 additionally force all M slanted sites (Li,B+i), i=1,…,M, to be successes. In Q_2 force the rotated M slanted sites (A+i,L'i), i=1,…,M, to be successes. Both sets fit by a>Lc, b>L'c. Put zeros elsewhere, obtaining U'.
+
+Planting these paths preserves the uniform upper-chain estimate. For a strict chain in a subrectangle that touches planted sites, replace its subchain between the first and last planted sites by the planted chain segment. This replacement cannot reduce length because the planted segment uses every intervening row in Q_1, or every intervening column in Q_2, which no strict chain can exceed. The new chain consists of a prefix in the original field, a contiguous planted segment, and a suffix in the original field. Each original segment has length at most d of its enclosing rectangle dimensions plus o(n); the planted segment has the upper bound of §1 (or its rotated version). The enclosing rectangles for the three successive segments have summed widths and heights at most the full subrectangle dimensions plus O(1), because their sites are coordinate-increasing and can be partitioned at the first and last planted points, with at most a constant number of boundary cells counted twice. By superadditivity of d (homogeneity plus concavity), and its coordinate Lipschitz property inherited from strict-chain bounds, the total length is at most d(full dimensions)+o(n). If no planted site was used, apply the original upper LLN. All constants are uniform. Original sites are only added to, so their lower passage estimates are retained.
+
+No chain can combine successes from Q_1 and Q_2: every point of Q_1 is west and strictly north of every point of Q_2. Thus chain lengths in their union are the maximum of the two block lengths, capped by M, and each block has a planted chain of length M. The cap is exactly saturated. The scaled prefix field converges uniformly to
+`D_*(x,y)=max{d(min(x,a),(y-b)_+),d((x-a)_+,min(y,b))}`
+on [0,a+c]×[0,b+c]. In particular D_*≤l, where l=max(0,x−a,y−b), and D_*=l on x≥a,y≥b because the two saturated aspect conditions give d(a,y−b)=y−b and d(x−a,b)=x−a. On x≤a,y≤b both are zero. The open region D_*<l therefore lies entirely in the interiors of the two off-diagonal blocks, where D_* is the corresponding translated d, and its increment between comparable points is at least d of their displacement by superadditivity. This is precisely the local lower-increment condition below the obstacle from the previous reduction.
+
+For V', shift the entire Q_1 realization (including planted successes) one row earlier to [1,A]×[B,B+M−1], leave Q_2 and other zeros unchanged. The two blocks still cannot be combined in a strict chain because their row ranges now touch only at B, where strict inequality is required. The uniform upper estimate still holds after this translation (the deterministic geometric bound and d apply to translated rectangles); prefix field changes by at most one, since a one-row extension or deletion changes strict chain count by at most one. Thus V' has all the same limiting fields and local lower-increment properties. Its cap remains exactly M. At q_h=(X-Z-h,Y-h), q_h.x≤X-Z may exceed A but Q_2 contributes at most M-Z-h whenever q_h.x>A and zero otherwise, strictly less than M-h when h<M; therefore this block cannot affect the threshold. The planted Q_1 chain guarantees the same exact values as in §1: U' has M−h, whereas V' has M−h+1 for h≥1, with V'(q_0)=M. Maximum allowed height is again M versus zero.
+
+The block realization does not assume that its clipped limiting profile l minimizes the boxed surface energy, and no probability lower bound under the conditioned law is claimed. Its purpose is to show even the proposed extra local lower estimates alone do not remove the exact equality problem. All four finite fields have strictly positive product probability because all site success probabilities are strictly between 0 and 1.
+
+## Implication for the proof program
+
+Neither uniform D convergence nor the availability of typical subrectangle behavior below the lower clipping obstacle is enough by itself to establish the inverse-edge limit. To close K126 one must exploit actual conditioned probability weights or an additional property of the specific variational minimizer that quantitatively resolves the equality plateau, rather than appealing to the deterministic shape convergence already sought. The original strictly bulk-active full-profile question remains partial.
