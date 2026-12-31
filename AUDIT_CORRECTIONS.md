@@ -28,7 +28,9 @@
 
 [K113 general boundary and unmarked torus theorem](Richard_Kenyon/Question_Editions/kenyon-113/General_Boundary_and_Torus/README.md) extends exact finite bipolar walk encodings and characterizes/counts no-pole lift-acyclic unmarked torus orientations by local capacity and parity. Uniform ensemble scaling remains open.
 
-[K092 compact trace limits and critical dimension](Richard_Kenyon/Question_Editions/kenyon-092/Higher_Dimensional_Trace_Limits/K092_wired_trace_dimension.md) prove wired smooth 3D trace-multiset tightness, noncollapse and dimension at most 2, and a microscopic plaquette obstruction to unmodified noncollapsed finite-multiloop scaling above dimension 3. Unique simple-curve scaling remains open.
+[K092 compact trace limits and critical dimension](Richard_Kenyon/Question_Editions/kenyon-092/Higher_Dimensional_Trace_Limits/K092_wired_trace_dimension.md) prove wired smooth 3D trace-multiset tightness, noncollapse and dimension at most 2, and a microscopic plaquette obstruction to unmodified noncollapsed finite-multiloop scaling above dimension 3. Positive macroscopic probability now extends to every smooth connection with nonzero interior curvature. Unique simple-curve scaling remains open.
+
+[K063 complete radius-two zero-volume classification](Richard_Kenyon/Question_Editions/kenyon-063/Radius_Two_Realizability/README.md) gives exact positivity conditions and eight primitive obstructions, including five further types relative to cited Shin cases, plus a precise six-vertex positive-volume integral reduction. General positive-volume rationality remains open.
 
 **Kenyon review status:** 279 complete written answers or internally reviewed proof candidates, including 66 credited literature notes; 36 partial or scope-limited answers; 4 awaiting exact original-source confirmation (K001, K003, K004, K214). All 319 catalog IDs accounted for. Internal AI-assisted review is not independent specialist peer review, and the archived Lean declarations do not in general formalize the entire source question.
 
