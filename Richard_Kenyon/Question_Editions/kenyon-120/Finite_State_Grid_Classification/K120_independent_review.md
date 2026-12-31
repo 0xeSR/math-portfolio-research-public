@@ -1,0 +1,5 @@
+# K120 independent written review
+
+Separate internal researcher checked the original §7 Q3 source and the scoped class proof (December 30–31). PASS. Finite edge alphabet includes ordered adjacent types/orientation/directed side, compatible deterministic child refinements yield nonempty words and αM^n1. Choosing p lcm periods of SCCs and B=M^p ensures all peripheral eigenvalues of reachable maximal-radius primitive classes positive real ρ, no cancellation by positive terminal/PF lower bound; Jordan/rational generating function gives algebraic c, integer u. The product family A_i→A_i A_i A_(i−1), B→BB is seam-compatible and exact count L_i(n)=2^n Σ_{j≤i}binom(n,j)2^(−j), giving all integer polynomial collapse exponents. Regular-grid Euclidean conformal unfolding justified by ordinary full square-grid hypothesis. Across residue classes the equal-ratio criterion also covers all-zero collapsed limit; mixed zeros/positive ratios yield no full limit. No claim about arbitrary non-grid polygons, no principal Lean.
+
+AI-assisted internal mathematical review, not expert peer review.

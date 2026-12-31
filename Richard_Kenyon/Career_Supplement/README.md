@@ -2,7 +2,7 @@
 
 > **Source-to-proof audit in progress (30 December 2026).** Catalog classifications are provisional and are not independent certifications that the original research questions have been fully resolved. A checked Lean statement proves its own formal proposition under its stated hypotheses; it does not automatically prove the entire source question. Corrections will be published as revised editions, preserving the DOI history.
 
-**61 manuscripts** · 42 provisional written answers or exact methods · 17 credited literature notes · 2 partial resolutions
+**61 manuscripts** · 42 provisional written answers or exact methods · 18 credited literature notes · 1 partial resolution
 
 **61/61 public DOI records; 0 unpublished.**
 
@@ -42,7 +42,7 @@ The collection contains the completed answers in the supplied supplement; each a
 | K279 | Computing feasible regions of binary subsequence densities | Complete answer in stated scope | [✓](kenyon-279/Kenyon279.zip) | [PDF](kenyon-279/kenyon-279.pdf) | [10.5281/zenodo.25790136](https://doi.org/10.5281/zenodo.25790136) |
 | K280 | Conditional laws for binary words with prescribed pattern counts | Complete answer in stated scope | [✓](kenyon-280/Kenyon280.zip) | [PDF](kenyon-280/kenyon-280.pdf) | [10.5281/zenodo.25790139](https://doi.org/10.5281/zenodo.25790139) |
 | K281 | Prescribing tile laws for right-angled hyperbolic polygons | Complete answer in stated scope | [✓](kenyon-281/Kenyon281.zip) | [PDF](kenyon-281/kenyon-281.pdf) | [10.5281/zenodo.25790141](https://doi.org/10.5281/zenodo.25790141) |
-| K283 | Polygonal skein reduction for higher rank multiwebs | Partial resolution | [Supporting statements](kenyon-283/Kenyon283.zip) | [Revised PDF](kenyon-283/kenyon-283.pdf) | [10.5281/zenodo.25790181](https://doi.org/10.5281/zenodo.25790181) (prior edition) |
+| K283 | Polygonal skein reduction for higher rank multiwebs | Partial resolution | [Supporting statements](kenyon-283/Kenyon283.zip) · [New scoped proof supplement](kenyon-283/Annular_Bounded_Seam_Reduction/K283_four_mixed_seam.md) | [Revised PDF](kenyon-283/kenyon-283.pdf) | [10.5281/zenodo.25790181](https://doi.org/10.5281/zenodo.25790181) (prior edition) |
 | K284 | Poisson periods and the double-dimer partition ratio | Complete answer in stated scope | [✓](kenyon-284/Kenyon284.zip) | [PDF](kenyon-284/kenyon-284.pdf) | [10.5281/zenodo.25790187](https://doi.org/10.5281/zenodo.25790187) |
 | K285 | Lozenge height variance in arbitrary directions | Complete answer in stated scope | [✓](kenyon-285/Kenyon285.zip) | [PDF](kenyon-285/kenyon-285.pdf) | [10.5281/zenodo.25790191](https://doi.org/10.5281/zenodo.25790191) |
 | K286 | The domino height variance from a diagonal staircase | Complete answer in stated scope | [✓](kenyon-286/Kenyon286.zip) | [PDF](kenyon-286/kenyon-286.pdf) | [10.5281/zenodo.25790205](https://doi.org/10.5281/zenodo.25790205) |
@@ -77,7 +77,7 @@ The collection contains the completed answers in the supplied supplement; each a
 | K270 | Computing chord-arc partitions from the medial axis | Complete resolution (via literature notes) | [✓](kenyon-270/Kenyon270.zip) | [PDF](kenyon-270/kenyon-270.pdf) | [10.5281/zenodo.25790053](https://doi.org/10.5281/zenodo.25790053) |
 | K273 | Foliations without transverse topological one-forms | Complete resolution (via literature notes) | [✓](kenyon-273/Kenyon273.zip) | [PDF](kenyon-273/kenyon-273.pdf) | [10.5281/zenodo.25790056](https://doi.org/10.5281/zenodo.25790056) |
 | K282 | The binary multiplicative shift with a forbidden triple | Complete resolution (via literature notes) | [✓](kenyon-282/Kenyon282.zip) | [PDF](kenyon-282/kenyon-282.pdf) | [10.5281/zenodo.25790154](https://doi.org/10.5281/zenodo.25790154) |
-| K291 | Critical mating coordinates and Brownian cone excursions | Partial resolution | [Supporting statements](kenyon-291/Kenyon291.zip) | [Revised PDF](kenyon-291/kenyon-291.pdf) | [10.5281/zenodo.25790628](https://doi.org/10.5281/zenodo.25790628) (prior edition) |
+| K291 | A critical peanosphere analogue and Brownian cone excursions | Complete resolution (via Literature notes; cited preprint candidate) | [Supporting statements](kenyon-291/Kenyon291.zip) · [Primary literature audit](kenyon-291/K291_critical_sphere_literature_answer.md) | [Revised PDF](kenyon-291/kenyon-291.pdf) | [10.5281/zenodo.25790628](https://doi.org/10.5281/zenodo.25790628) (prior edition) |
 | K303 | Aperiodic monotiles and finite tests for approximate periods | Complete resolution (via literature notes) | [✓](kenyon-303/Kenyon303.zip) | [PDF](kenyon-303/kenyon-303.pdf) | [10.5281/zenodo.25790791](https://doi.org/10.5281/zenodo.25790791) |
 | K304 | Free energy of periodic isoradial dimers | Complete resolution (via literature notes) | [✓](kenyon-304/Kenyon304.zip) | [PDF](kenyon-304/kenyon-304.pdf) | [10.5281/zenodo.25790798](https://doi.org/10.5281/zenodo.25790798) |
 | K305 | Whole-plane height tests on periodic isoradial graphs | Complete resolution (via literature notes) | [✓](kenyon-305/Kenyon305.zip) | [PDF](kenyon-305/kenyon-305.pdf) | [10.5281/zenodo.25790897](https://doi.org/10.5281/zenodo.25790897) |
