@@ -106,7 +106,7 @@ The source asks for a Levi–Civita continuum framework and its count distributi
 
 ## K092
 
-**Microscopic cycles obstruct finite multiloop limits in higher dimensions.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-092/kenyon-092.pdf) · [Lean package](kenyon-092/Kenyon092.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829489) · [Prior DOI](https://doi.org/10.5281/zenodo.25732399).
+**Microscopic cycles obstruct finite multiloop limits in higher dimensions.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-092/kenyon-092.pdf) · [Lean package](kenyon-092/Kenyon092.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25832647) · [Prior DOI](https://doi.org/10.5281/zenodo.25829489) · [Prior DOI](https://doi.org/10.5281/zenodo.25732399).
 
 Nonexistence of finite simple multiloop limit in stated uniform/magnetic regimes; smooth magnetic d=3 and alternative topology limits remain open. Supporting overwrite probabilities and conditional topology implication, not all scaling limits.
 
