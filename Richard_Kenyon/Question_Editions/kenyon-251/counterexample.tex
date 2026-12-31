@@ -1,0 +1,175 @@
+\section{A counterexample for arbitrary full-support laws}
+The density assumption in Theorem~\ref{thm:tail} cannot be dropped.
+This addresses the full-support input class in Kenyon's Theorem~1 and the distant-boundary dependence outlook in \cite[Section~3.4, final sentence]{K}: in the exact, sequential conditional mean-TV sense, the unrestricted exponential assertion is false. The source does not specify a norm or which other observations are held fixed, so we explicitly distinguish the result below from unconditional independence, weak metrics, and influence of omitting an observation after conditioning on every other observation.
+
+\begin{theorem}\label{thm:counterexample}
+There exists a fixed full-support, nonatomic, Lebesgue-singular common law $\nu$ on $(0,\infty)$, an unbounded increasing sequence of integers $d_s$, and a constant $c_*>0$ such that
+\[
+\begin{split}
+\mathbb E\|\mathcal L(X_0\mid\mathcal B_{d_s+2})
+      -\mathcal L(X_0\mid\mathcal B_{d_s})\|_{\rm TV}
+ &\ge c_*d_s^{-12},\\
+\mathbb E\|\mathcal L(X_0\mid\mathcal B)
+      -\mathcal L(X_0\mid\mathcal B_{d_s})\|_{\rm TV}
+ &\ge c_*d_s^{-12}.
+\end{split}
+\]
+In particular, for some $k_s\in\{d_s,d_s+1\}$,
+\[
+\mathbb E\|\mathcal L(X_0\mid\mathcal B_{k_s+1})
+     -\mathcal L(X_0\mid\mathcal B_{k_s})\|_{\rm TV}
+     \ge \tfrac12 c_*d_s^{-12}.
+\]
+Thus neither the distant-tail bound in Theorem~\ref{thm:tail} nor the mean effect of revealing a single far observation given all preceding observations admits an exponential rate for every full-support law.
+\end{theorem}
+
+We prove this using critical random Cantor measures which exhibit an exact conditional-recovery contrast: a finite bridge with both outside endpoints known is recoverable; with just one outside endpoint known each unknown coordinate instead has a nonatomic posterior. A sparse tail mixture then supplies rare, observable events which reveal sufficiently accurate endpoint information. All conditioning fields use exact observations.
+
+\subsection{Fixed environments and critical singular measures}
+Work in cosh coordinates $a,b,c>1$. The observed cosh is
+\[
+g(a,b,c)=\frac{c+ab}{\sqrt{a^2-1}\sqrt{b^2-1}}.
+\]
+On any prescribed compact coordinate ranges inside $(1,\infty)$, $g$ is Lipschitz and its three partial derivatives have magnitudes bounded below by a positive constant. Indeed the derivatives in $c$ and $a$ are respectively
+\[
+\frac{1}{\sqrt{a^2-1}\sqrt{b^2-1}},\qquad
+-\frac{b+ac}{(a^2-1)^{3/2}\sqrt{b^2-1}},
+\]
+and the derivative in $b$ is symmetric. Passing through $\operatorname{arcosh}$ is a measurable bijection of the relevant coordinate ranges.
+
+Choose $A>1$ and an integer $n_0$ sufficiently large that the successive ratios of
+\[
+ R_n=4^{-n}\left(\frac{n+n_0}{n_0}\right)^A\quad(n\ge0)
+\]
+are bounded above by some $r_*<1/2$. In each of the countably many compact intervals with rational endpoints contained in $(1,\infty)$, construct an independent random binary Cantor measure. A parent interval of length $L$ and depth $n-1$ has children of length $(R_n/R_{n-1})L$. Their left offsets relative to the parent's length are independent uniforms on $[0,\eta]$ and $[1/2+\eta,1/2+2\eta]$, with $\eta=(1/2-r_*)/3$. All these offsets are independent across branches and roots. Children are disjoint and contained in the parent. Assign fair binary mass; a sample is specified by its root label and an independent sequence of fair bits. The level-$n$ cover has total length $O(2^nR_n)\to0$. Each root's measure is therefore nonatomic and singular. A probability mixture over all roots with strictly positive weights has full support and remains nonatomic and singular, even if supports of different roots intersect.
+
+The following two lemmas hold for one fixed realized collection of roots and for every probability mixture of its root measures. We first condition on root labels; countably many finite assignments of distinct labeled cylinders cover independent sample tuples almost surely. Probability-one events for offsets and fixed sample paths will be obtained separately for every such finite assignment and every finite block length. Taking countable intersections and applying Fubini produces the required single environment, independently of subsequent mixture weights.
+
+\subsection{One outside endpoint: nonatomic posterior}
+\begin{lemma}\label{lem:oneendpoint}
+For the fixed environment, with either one outside hidden endpoint and $m$ consecutive observed lengths known, the conditional distribution of every other hidden coordinate in the block is almost surely nonatomic.
+\end{lemma}
+\begin{proof}
+Fix $m$ and the right outside endpoint; reversal treats the left. The $2m$ unknown coordinates are the noises and left endpoints of the observation rows. Fix distinct labeled cylinders for these coordinates and the fixed endpoint, so that their descendant randomness is disjoint. Sample two independent unknown-coordinate tuples $U,V$ from their normalized cylinder measures. For unknown coordinate $v$, let $D_v$ be the first differing bit of the two paths after its fixed cylinder. The $D_v$ are independent, with $\mathbb P(D_v=d)=2^{-d}$ for $d\ge1$.
+
+Condition on the two digit lists and all offsets except selected offsets as follows. At a chosen pivot coordinate expose the uniform offset on the branch of $U_v$ at its first divergence from $V_v$. It does not affect $V_v$, the fixed endpoint, or any other coordinate. The candidate $U_v$ is affine in this offset, with scale given by the deterministic length of its parent interval. If the cylinder was at depth $l$, the density of this affine coordinate is at most $C_l/R_{l+D_v-1}\le C'_l4^{D_v}/D_v^A$. The constants are uniform in the divergent bits and descendant offsets within this fixed assignment.
+
+For each observation row $j$, choose a pivot among its left endpoint and its noise with smaller divergence depth $d_j$. The $m$ pivots are distinct and the $d_j$ independent, with $\mathbb P(d_j=d)=3\cdot4^{-d}$. Every pivot affects its own row and at most the preceding row. Integrating in ascending row order, the uniform nonzero-derivative bound gives the conditional small-ball estimate for the observation vectors
+\[
+ \mathbb P(\|g(U)-g(V)\|_\infty\le t\mid
+        \text{all other randomness})
+ \le C t^m\prod_{j=1}^m\frac{4^{d_j}}{d_j^A}.
+\]
+The product is integrable, since $A>1$. If $\lambda$ is the observation law for a realized environment and the fixed endpoint, smoothing by the uniform probability density $\phi_t$ on $[-t,t]^m$ gives
+\[
+ \|\lambda*\phi_t\|_2^2\le(2t)^{-m}
+       (\lambda\otimes\lambda)\{\|y-y'\|_\infty\le2t\}.
+\]
+Averaging over offsets and endpoint paths, the preceding bound is uniformly finite. Fatou on a sequence $t\downarrow0$, weak compactness in $L^2$, and weak convergence of the approximate identity imply that $\lambda$ has an $L^2$ density $f$ for almost every environment and endpoint path.
+
+To establish nonatomicity for an arbitrary unknown coordinate $v$, restrict both paths at that coordinate to the same depth-$n$ prefix $\beta$ after its assigned cylinder. Let $\lambda_\beta$ be the corresponding observation subprobability with density $f_\beta\le f$. Summing the smoothed intersection-volume inequalities over these disjoint prefixes, the same bound gives
+\[
+ \mathbb E\sum_\beta\|\lambda_\beta*\phi_t\|_2^2
+ \le C\mathbb E\left[
+   {\bf1}_{\{D_v>n\}}\prod_j 4^{d_j}/d_j^A\right].
+\]
+The right side tends to zero by dominated convergence. For each fixed $n$ use $L^2$ convergence of convolution and Fatou to deduce the same bound on $\mathbb E\int\sum_\beta f_\beta^2$. Under prefix refinement these sums decrease, since child densities sum to their parent. Thus $\sum_\beta f_\beta(y)^2\to0$ almost everywhere. For $f(y)>0$, the conditional probability that two independent posterior paths agree at all these $n$ bits is precisely $\sum_\beta f_\beta(y)^2/f(y)^2$. Its limit is zero. Hence the posterior path is nonatomic; unique nested coding within the assigned root gives nonatomicity of its value.
+
+Take the countable union of assignments, or a disjoint partition obtained by keeping the first assignment which applies. Restricting a nonatomic conditional marginal by a further event cannot create atoms, and neither can a countable mixture of nonatomic measures. Fubini over the endpoint sampling paths yields the assertion conditional on its physical value, since any additional mixture over possible endpoint codes still has nonatomic marginal. Take the countable intersection over all finite blocks, endpoint choices, unknown coordinates and cylinder assignments. As explained above, it is an environment property independent of mixture weights, proving the lemma.
+\end{proof}
+
+\subsection{Both outside endpoints: exact finite recovery}
+\begin{lemma}\label{lem:twoendpoint}
+For the same fixed collection of roots, $m$ observed lengths and both outside hidden endpoints determine all the internal hidden lengths and noises almost surely, for every finite $m$.
+\end{lemma}
+\begin{proof}
+Consider an actual latent tuple and its labeled paths, with two endpoint values fixed. Compare any candidate tuple with pairwise distinct values, also distinct from the outside endpoints. Such tuples form a probability-one event for actual samples and for two conditional replicas. If an outside endpoint has more than one root representation, give its candidate copy the original endpoint code; the physical value is unchanged. All other candidate values differ from both outside endpoints.
+
+Call an unknown coordinate \emph{new} if its candidate labeled path is not in the finite list of original paths. If there are $q>0$ new coordinates, choose a fixed depth $l$ at which their labeled cylinders are pairwise disjoint and avoid every original path. We can take a countable union over the cylinder assignments and assignments of the other (nonnew) coordinates to original paths. Fix such an assignment, and condition on the original sampled digit paths and on all offsets except selected offsets of the new branches. These offsets will not affect any original coordinate or any other candidate coordinate.
+
+The new variables have an incidence graph on the observation rows: a new internal length is an edge between consecutive rows, and a new noise marks its single row. A nonempty connected component has $r$ rows connected by $r-1$ new-length edges and $z$ noise marks, $0\le z\le r$. If $z\ge1$, choose one noise as root pivot and orient edges out from its row, choosing each edge as pivot of its child row. There are $M_c=r$ pivots. If $z=0$, leave one root row unmatched and use its outward edges as child-row pivots; there are $M_c=r-1$, with $r\ge2$. In either case $2M_c>r-1+z$, the number of new variables in that component. Across all components the number $M$ of distinct pivots satisfies $2M>q$.
+
+Approximate every new candidate coordinate by its depth-$n$ cylinder left endpoint, $n\ge l$. There are at most $2^{qn}$ candidate tuples of prefixes for this fixed assignment. All observation errors relative to the actual alternate values are bounded by $CR_n$, by compactness and Lipschitz continuity of $g$. For each candidate prefix expose a uniform terminal-branch offset at fixed level $l$ for every pivot cylinder, holding other offsets fixed. The approximate pivot coordinates are affine in their own independent exposed offsets at a fixed positive deterministic scale; other candidate and original coordinates are unaffected. Integrate from root row toward child rows, ignoring unmatched root rows. Each pivot affects only its own assigned row and possibly the already eliminated parent row. The nonzero derivative bound then gives probability at most $C'R_n^M$ that all matched output rows are within $CR_n$ of the original outputs. Constants depend on the fixed compact assignment and block length, not $n$ or the candidate continuation bits.
+
+Hence the probability of at least one such approximation is bounded by
+\[
+ C'2^{qn}R_n^M= C'2^{(q-2M)n}
+       \left(\frac{n+n_0}{n_0}\right)^{AM}\longrightarrow0.
+\]
+Any exact alternate of this assignment would give such an approximation at every level. Countable unions of these measurable events exclude almost surely all alternate tuples containing a new path. This conclusion applies jointly over original independent sample paths and the environment. Fubini and countable intersections, with no need to choose a measurable exact alternate, give the property for the fixed environment simultaneously for every finite block and each original root-label assignment.
+
+It remains to exclude permutations of original values. For any fixed nonatomic law, a finite independent tuple is almost surely algebraically independent over $\mathbb Q$: for a nonzero polynomial use induction on arity and the finite root set of a nonzero univariate polynomial, then take a union over the countably many rational polynomials. For each observation, equality of the squared cosh values
+\[
+  \frac{(c+ab)^2}{(a^2-1)(b^2-1)}
+\]
+on these independent variables therefore implies equality of rational functions in the formal variables. The denominator is reduced for distinct entries $a,b,c$: setting $a=\pm1$ or $b=\pm1$ does not annihilate the numerator polynomial in the other independent variables. Unique factorization identifies the unordered endpoint pair. The third value is then unique by positivity and strict monotonicity in $c$. Since the first outside endpoint is given, these pairs and third values identify all ordered hidden endpoints and noises by recursion. Thus a candidate using only original paths is identical in physical values.
+
+For two independent conditional replicas given the outside endpoint values and observation block, each has the original latent law as its unconditional marginal, hence its geometric coordinates are almost surely distinct. Apply the no-alternate conclusion (using the original codes for the common outside endpoint values). The replicas have identical physical tuple almost surely. This is exactly the statement that their regular conditional distribution is a point mass. Countable root-label assignments and finite block lengths give the same fixed environment as in the preceding lemma.
+\end{proof}
+
+\subsection{Sparse tail mixture and the lower bound}
+We now prove Theorem~\ref{thm:counterexample}. Fix the realized collection of critical Cantor roots satisfying both lemmas, and a full-support probability mixture $\nu_{\rm base}$ on all roots, pushed forward to length coordinates. Choose integers $d_s\ge2$ tending to infinity so rapidly that $w_s=d_s^{-3}$ satisfies $w_{s+1}\le w_s/4$ and $\sum_s w_s\le1$. At stage $s$ add mass $w_s$ on one of the already realized roots, to be selected. Write $\nu_{\rm pre}$ for the normalized base plus all earlier additions, and $\nu$ for the final normalized law. For every stage,
+\[
+ \|\nu-\nu_{\rm pre}\|_{\rm TV}\le
+       \sum_{h\ge s}w_h\le 2w_s .
+\]
+The TV distance of joint laws of at most $2d_s+3$ independent coordinates is at most $(2d_s+3)2w_s=o(1)$ by product coupling. This error is independent of where the added roots are located. The measurability and simultaneous environment properties of both lemmas allow adaptive selections from the countable fixed root collection.
+
+Fix a stage and abbreviate $d=d_s$, $a=X_{-1}$, $b=X_{d-1}$ and $W=(Y_0,\ldots,Y_{d-1})$. Under $\nu_{\rm pre}$ the posterior of $X_0$ given $(a,W)$ is nonatomic by Lemma~\ref{lem:oneendpoint}. Choose a finite Borel partition $\mathcal P$ of $(0,\infty)$ such that
+\[
+  \mathbb E_{\rm pre}\max_{C\in\mathcal P}
+       \mathbb P_{\rm pre}(X_0\in C\mid a,W)\le 1/16 .
+\]
+Indeed, nested finite generating partitions have maximal cell mass tending to zero for a nonatomic measure, and dominated convergence applies. This expectation is the optimal success of measurable prediction rules choosing one cell from $(a,W)$. Under the final law its change is bounded by the TV distance of the finite \emph{joint} law of $(a,W,X_0)$, because that distance bounds the change in success for every fixed prediction rule and therefore also for their suprema. For all sufficiently large stages the expectation under $\nu$ is at most $1/8$.
+
+Under $\nu_{\rm pre}$, Lemma~\ref{lem:twoendpoint} determines the cell of $X_0$ from $(a,b,W)$. By inner regularity of the finitely many Borel labeled input fibers, choose disjoint compact sets $K_\ell$ in the corresponding correct-label fibers such that
+\[
+ E=\{(a,b,W)\in K_{\ell(X_0)}\}
+ \quad\text{has probability }\mathbb P_{\rm pre}(E)\ge15/16 .
+\]
+Nonempty distinct compact sets have positive separation. The nearest-compact classifier with deterministic tie breaking gives the correct label on $E$ even when both endpoint arguments are perturbed by less than some fixed $s_0>0$ (keep $W$ unchanged). Since $E$ includes the actual target label, the comparison uses the finite joint input/target law, not merely membership of unlabeled inputs in the compact union. It gives $\mathbb P_\nu(E)\ge7/8$ for sufficiently large stages.
+
+Use the observable events
+\[
+  G_L=\{Y_{-2}<\epsilon\},\qquad
+  G_R=\{Y_{d+1}<\epsilon\}.
+\]
+The events are independent and each is independent of the entire bridge latent tuple and of $Z_{-1},Z_d$. The left event is in $\mathcal B_d$ and the right one is independent of $\mathcal B_d$. Recall $u(x)=\log\coth(x/2)$. If $G_L$ occurs, the hexagon formula gives $X_{-2}>u^{-1}(\epsilon)$, since $Y_{-2}>u(X_{-2})+u(X_{-3})$. With $f(x,a,z)$ denoting the observed length for triple $(x,a,z)$,
+\[
+ 0\le f(x,a,z)-u(a)
+   \le f(u^{-1}(\epsilon),a,z)-u(a)\longrightarrow0
+\]
+uniformly as $\epsilon\downarrow0$ for $(a,z)$ in any compact range inside $(0,\infty)^2$. This follows by monotonicity in $x$ and the explicit formula. Symmetrically $G_R$ gives the same approximation to $u(b)$ by $Y_d$.
+
+Choose compact ranges for $a,b,Z_{-1},Z_d$ of joint $\nu_{\rm pre}$ probability at least $15/16$, hence final-law probability at least $7/8$ for sufficiently large stages. The continuity of $u^{-1}$ on compact subranges permits choosing $\epsilon>0$ sufficiently small before the new root is selected so that on these ranges and $G_L\cap G_R$, the estimates
+\[
+   \widehat a=u^{-1}(Y_{-1}),\qquad \widehat b=u^{-1}(Y_d)
+\]
+are both within $s_0$ of the correct endpoints. The nearest-compact classifier $T_{\rm obs}$ based on $(\widehat a,\widehat b,W)$ therefore correctly identifies the cell of $X_0$, conditional on $G_L\cap G_R$, with final-law probability at least $3/4$. In detail, the two good events $E$ and the compact range restriction each have unconditional probability at least $7/8$ under $\nu$ and are independent of the two tiny-neighbor events exactly. They depend on at most $2d+3$ independent original lengths, so the earlier unconditional TV estimates are valid without dividing an error by a small event probability.
+
+Now choose the new root of mass $w_s$ with all its lengths so large that $f(x,b,z)<\epsilon$ whenever both outside hidden lengths $x,b$ lie in it and $z$ belongs to a fixed compact interval of positive $\nu_{\rm base}$ mass. Such a rational cosh-coordinate root exists because $\cosh f(x,b,z)=\coth x\coth b+\cosh z/(\sinh x\sinh b)\to1$ uniformly for bounded $z$ as both hidden lengths tend to infinity. The final mixture mass on this root is at least $w_s/2$; the noise interval retains at least half its original base mass. Consequently
+\[
+ \mathbb P_\nu(G_L),\ \mathbb P_\nu(G_R)\ge c_0 w_s^2
+\]
+for $c_0>0$ independent of the stage. The choice of root cannot spoil the classifier comparison because the product-TV perturbation bound depends only on the added weights, not the chosen positions. This completes the recursive construction.
+
+The random test
+\[
+ h(x)={\bf1}_{G_L\cap G_R}
+       {\bf1}_{\{x\text{ in the cell predicted by }T_{\rm obs}\}}
+\]
+takes values in $[0,1]$ and depends on observations in $\mathcal B_{d+2}$ (its last used observation is $Y_{d+1}$). Under either $\mathcal B_{d+2}$ or $\mathcal B$ the expectation of applying this test to the conditional law of $X_0$ equals its joint expectation at the actual $X_0$. It is at least $\frac34\mathbb P(G_L)\mathbb P(G_R)$, by the classifier success conditional on the two events. By contrast, applying it to the conditional law of $X_0$ given $\mathcal B_d$ has expected value at most
+\[
+ \mathbb P(G_R)\,\mathbb E\left[{\bf1}_{G_L}
+       \max_{C\in\mathcal P}\mathbb P(X_0\in C\mid\mathcal B_d)\right].
+\]
+Here $G_R$ is independent of $\mathcal B_d$. Conditional Jensen after revealing $a=X_{-1}$ bounds the last expectation above by the same expression with conditioning $(a,\mathcal B_d)$. Given $a$, the iid latent Markov separation makes the entire earlier observed past irrelevant to $(X_0,W)$, so the conditional law is $\mathcal L(X_0\mid a,W)$. This separation extends from finite windows by a monotone-class argument. Since $G_L$ is independent of the bridge tuple, the expectation is at most $\mathbb P(G_L)/8$ by the previously established finite posterior maximum bound.
+
+The expected TV between either of the two larger-field conditional laws and the $\mathcal B_d$ law is at least the difference of their expected tests (pointwise TV bounds all $[0,1]$ tests), so it is at least
+\[
+ (3/4-1/8)\mathbb P(G_L)\mathbb P(G_R)
+     \ge (5/8)c_0^2 w_s^4=c_*d_s^{-12}.
+\]
+Triangle inequality through $\mathcal B_{d_s+1}$ proves the single-new-observation conclusion and completes Theorem~\ref{thm:counterexample}. In particular any proposed bound $Ce^{-c d}$ with fixed $C,c>0$ for this same fixed law is impossible.
+
+\paragraph{Algorithmic scope.} Lemma~\ref{lem:twoendpoint} at $m=2$ also implies that at stationary data the single-site heat-bath update with the two hidden neighbors and incident observations given cannot change the central hidden length, almost surely. Countably many alternating updates preserve the initial sequence. This does not establish nondegeneracy of the full conditioned sequence, so it is not a claim about failure of conditional independence of two complete posterior samples. Nor does the polynomial lower bound refute ordinary mean forgetting or give a lower bound when omitting one observation from the entire two-sided field. It is a counterexample to the unrestricted exponential theorem in the exact conditional mean-TV, one-new-observation and distant-tail formulations.

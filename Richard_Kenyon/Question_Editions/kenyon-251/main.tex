@@ -12,7 +12,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
 pdfauthor={Sai Suhas Rangineeni},
-pdftitle={Exponential decay of conditional influence along a hextree boundary},
+pdftitle={Conditional influence along a hextree boundary: exponential decay and a singular counterexample},
 pdfsubject={Kenyon research questions, no. 251}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -28,7 +28,7 @@ pdfsubject={Kenyon research questions, no. 251}}
 \allowdisplaybreaks[1]
 % Author edition, Colin de Verdiere reference layout.
 
-\title{\textbf{Exponential decay of conditional\\influence along a hextree boundary}\\[0.4em]
+\title{\textbf{Conditional influence along a hextree boundary:\\ exponential decay and a singular counterexample}\\[0.4em]
 \large Kenyon research questions, no. 251}
 \author{Sai Suhas Rangineeni}
 \date{}
@@ -38,18 +38,17 @@ pdfsubject={Kenyon research questions, no. 251}}
 
 \begin{abstract}
 
-Each perpendicular length is independent of the entire family of nonincident boundary lengths for any independent input law. For continuous strictly positive input densities we prove exponential decay of conditional influence in mean total variation and almost surely. This includes the distinguished hextree law.
+Each perpendicular length is independent of the entire family of nonincident boundary lengths for any independent input law. For continuous strictly positive input densities we prove exponential decay of conditional influence in mean total variation and almost surely. This includes the distinguished hextree law. For arbitrary full-support laws the exponential assertion is false: we construct a single full-support singular continuous law for which the expected total variation effect of one newly revealed far boundary observation is at least order $d^{-12}$ along a sparse sequence. A critical random Cantor finite-bridge recovery phenomenon combined with sparse tail localization supplies the counterexample.
 
 \end{abstract}
 
-\paragraph{Scope correction (30 December 2026).} The source asks about dependence on distant boundary data in the hextree resampling problem. The unconditional independence conclusion holds for every input law. The stronger conditional influence bound proved here assumes a continuous strictly positive density and gives mean and almost-sure bounds under the random observation law; it also covers the distinguished hextree density. The original setting allows arbitrary full-support input measures, so the conditional estimate for singular or general discrete full-support input measures and a worst-case estimate over all data are not established. The checked Lean statements concern supporting likelihood algebra and finite identities, not the full infinite conditional-law proof. This is a partial response to the original research outlook.
-
+\paragraph{Scope and revision (31 December 2026).} We answer the precise conditional mean-total-variation formulation of the distant-boundary dependence question in Kenyon's Section~3.4, including the sequential effect of one new boundary datum. The exponential estimate holds for the distinguished density and every continuous strictly positive density, but its extension to arbitrary full-support laws is false. Prior supporting likelihood and finite identities are preserved in Lean. The infinite probability proof and new counterexample are written mathematical results with independent internal reviews, not principal theorems checked end to end in Lean, nor specialist peer review. The source's informal dependence statement does not specify a conditioning convention or metric; we do not identify every such convention with this one.
 
 \section*{Question and result}
 
-Prove exponential decay of the dependence of hextree variables x i on the boundary data y j with separation of their indices~\cite{QuestionSource}.
+The source asks about exponential decay of distant conditional dependence of hextree lengths~\cite{QuestionSource}.
 
-Conditioning on intervening sides couples lengths that were originally independent. A comparison of two conditional copies gives cancellation at well-separated favorable indices. We also obtain a direct contraction estimate for the distinguished law. The bound in mean concerns the random boundary distribution, with no worst-case assertion.
+Conditioning on intervening sides couples lengths that were originally independent. A comparison of two conditional copies gives cancellation at well-separated favorable indices. We also obtain a direct contraction estimate for the distinguished law. The bound in mean concerns the random boundary distribution, with no worst-case assertion. The unrestricted assertion in this metric is refuted by Theorem~\ref{thm:counterexample}.
 
 \section{Dependence along a boundary}
 The hextree of \cite[Sections~3.1 and~3.4]{K} uses independent lengths at the edges of a trivalent tree. Along a chosen geodesic, write $X_k$ for the perpendicular between boundary segments $Y_k,Y_{k+1}$, and $Z_k$ for the third independent side of the hexagon with boundary segment $Y_k$. Thus all $X$'s and $Z$'s are independent with common law $\nu$ on the positive half-line. The right-angled hexagon relation \cite[(1)]{K} is
@@ -137,8 +136,9 @@ Choose increasing windows exhausting the two half-lines. Conditional expectation
 
 For an intermediate observation field between $\mathcal B_j$ and $\mathcal B$, conditional Jensen gives the same mean bound between that intermediate posterior and the $\mathcal B_j$ posterior. Apply the triangle inequality to omit just $Y_j$. This completes the proof. The mean estimate also gives almost sure exponential decay for a fixed $i$ at any smaller exponent, by Markov's inequality and Borel--Cantelli. The density hypothesis in the conditional estimates is explicit. The unconditioned independence observation needs no density assumption.
 
+\input{counterexample.tex}
 \section{Verification scope}
-The Lean file \texttt{HextreeDecay} checks the likelihood factorization algebra, product bounds, the common-mass contraction, and the two signed and unsigned finite sum identities used in the swap argument. The hyperbolic geometry, posterior disintegration and limiting arguments are given here.
+The Lean file \texttt{HextreeDecay} checks the likelihood factorization algebra, product bounds, the common-mass contraction, and the two signed and unsigned finite sum identities used in the swap argument. The hyperbolic geometry, posterior disintegration, limiting arguments, Cantor construction and diagonal counterexample are given here. The original Lean archive is byte-identical to the previous edition and contains no formalization of the new principal theorem.
 
 \subsection*{Reproducible source identification}
 
