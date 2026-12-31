@@ -50,7 +50,7 @@ Internally reviewed positive continuous rotated-chart mixture representation for
 
 ## K222
 
-**Higher-rank dimer limits and W-algebra current insertions.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=21) · [Revised PDF](kenyon-222/kenyon-222.pdf) · [Lean package](kenyon-222/Kenyon222.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733121).
+**Higher-rank dimer limits and W-algebra current insertions.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=21) · [Revised PDF](kenyon-222/kenyon-222.pdf) · [Lean package](kenyon-222/Kenyon222.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829354) · [Prior DOI](https://doi.org/10.5281/zenodo.25733121).
 
 Multicolor currents and marked pairwise transition limits on specified half-plane lattices. General reduced branching-web interfaces and higher-rank SLE remain open. Supporting current and algebraic identities, not the claimed joint continuum limit end to end.
 
@@ -58,7 +58,7 @@ New independently reviewed all-rank separated bulk Miura W-current correlations 
 
 ## K223
 
-**Real Schubert solutions from a semiclassical web transfer family.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=21) · [Revised PDF](kenyon-223/kenyon-223.pdf) · [Lean package](kenyon-223/Kenyon223.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733128).
+**Real Schubert solutions from a semiclassical web transfer family.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=21) · [Revised PDF](kenyon-223/kenyon-223.pdf) · [Lean package](kenyon-223/Kenyon223.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829388) · [Prior DOI](https://doi.org/10.5281/zenodo.25733128).
 
 Rational spectral realization using Schubert reality and Gaudin correspondence as inputs. General higher-rank Loewner evolution and stochastic semiclassical web scaling are not established. Supporting finite operator identities, not full spectral and analytic correspondence.
 
@@ -66,7 +66,7 @@ Rational spectral realization using Schubert reality and Gaudin correspondence a
 
 ## K057
 
-**Fluctuations across frozen facets and the effect of a single layer.** [Original question](https://arxiv.org/pdf/math-ph/0405052v2#page=6) · [Revised PDF](kenyon-057/kenyon-057.pdf) · [Lean package](kenyon-057/Kenyon057.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732142).
+**Fluctuations across frozen facets and the effect of a single layer.** [Original question](https://arxiv.org/pdf/math-ph/0405052v2#page=6) · [Revised PDF](kenyon-057/kenyon-057.pdf) · [Lean package](kenyon-057/Kenyon057.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829401) · [Prior DOI](https://doi.org/10.5281/zenodo.25732142).
 
 Expectation-centered height fluctuations in stated regular interlacing/polygonal classes, with connected-liquid and obstacle hypotheses; general faceted-domain fluctuation law remains open. Supporting row moments and covariance estimates; general field convergence not formalized.
 
@@ -74,7 +74,7 @@ Internally reviewed exact mean-centered L2 area test bound C K sqrt(B)/n for lat
 
 ## K069
 
-**All-order dimer expansions and a parity gap for polygonal regions.** [Original question](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised PDF](kenyon-069/kenyon-069.pdf) · [Lean package](kenyon-069/Kenyon069.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732249). · [Fresh verified supporting Lean](kenyon-069/K069-Rectangle-Parity-Supporting-Lean.zip).
+**All-order dimer expansions and a parity gap for polygonal regions.** [Original question](https://arxiv.org/pdf/0910.3129v1#page=54) · [Revised PDF](kenyon-069/kenyon-069.pdf) · [Lean package](kenyon-069/Kenyon069.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829442) · [Prior DOI](https://doi.org/10.5281/zenodo.25732249). · [Fresh verified supporting Lean](kenyon-069/K069-Rectangle-Parity-Supporting-Lean.zip).
 
 Additional exact simple-polygon obstruction: tiled 2n×n square-grid domino rectangles have parity-dependent constant terms in the expansion. Figure 16 and cut-hexagon expansions remain; arbitrary polygon asymptotics unresolved. Fresh official Lean 4.37 core verifies rectangle recurrence closed form and negative-power parity; full asymptotic analysis written, not end-to-end Lean.
 
@@ -88,7 +88,7 @@ New independently reviewed exact arithmetic characterization in the rational reg
 
 ## K089
 
-**A common-noise coupling of a bundle Gaussian field and random forests.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-089/kenyon-089.pdf) · [Lean package](kenyon-089/Kenyon089.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25732370).
+**A common-noise coupling of a bundle Gaussian field and random forests.** [Original question](https://arxiv.org/pdf/1211.6974v2#page=32) · [Revised PDF](kenyon-089/kenyon-089.pdf) · [Lean package](kenyon-089/Kenyon089.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829451) · [Prior DOI](https://doi.org/10.5281/zenodo.25732370).
 
 The original source asks for a relation with the bundle Gaussian free field and expects loops at all scales for a choice of infinite curvature. The revised paper provides an exact conditional-GFF sequential magnetic-forest sampler, explicit conditional forest density, full joint cycle inclusion law in terms of Gaussian zero densities, and an explicit fixed L1 singular connection with distributional curvature of infinite total variation. Its mesh-discretizations have subsequential joint window-contained simple-multiloop laws with loops at every sufficiently fine geometric scale almost surely. Independent internal review reconstructed the finite Gaussian and determinant arguments, local loop-intensity bounds and product tightness without identifying a gap, and supplied the fixed singular connection strengthening. This is a complete written candidate for those precise source interpretations; a unique full infinite-curvature ensemble, canonical continuum operator, and GFF-level-line identification are not claimed. Published annulus results and projection-DPP sampling ingredients credited; specialist review remains pending. Original Lean archive byte-identical, certifying earlier finite common-noise/determinant identities. The new Gaussian-driven sampler and singular connection/continuum window theorem are written, not end-to-end Lean. No specialist endorsement claimed.
 
