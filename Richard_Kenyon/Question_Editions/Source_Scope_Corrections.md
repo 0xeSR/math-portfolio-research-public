@@ -249,6 +249,8 @@ New exact double-reviewed 53-square strictly interior self-similar macro for one
 
 The 18 fresh Lean 4.37.0 supporting declarations certify both explicit macro tile-coordinate listings, endpoint sign/containment/shape/disjointness/area polynomial identities, contraction and exact rate inequalities with zero axioms; independent trust-zero replay and kernel PASS. Infinite geometric/Cantor implication remains written. [Fresh supporting Lean archive](kenyon-023/Interior_Golden_Rate_Counterexample/K023-Interior-Macros-Supporting-Lean.zip).
 
+Classical finite continued-fraction prefix maps the all-irrational certified interior Cantor family into every open aspect interval. A dense set of individual ratios admits the same faster .38 area factor with prefix-dependent prefactors; still no uniform all-input or corner-preserving faster algorithm. [Scoped supplement](kenyon-023/Dense_Interior_Family_Corollary/K023_dense_irrational_corollary.md). Original Lean package unchanged.
+
 ## K203
 
 **Extremal blue facets in a quadratic five-vertex example.** [Source](https://arxiv.org/pdf/1812.11934v3#page=29) · [Revised paper](kenyon-203/kenyon-203.pdf) · [Lean](kenyon-203/Kenyon203.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829107) · [Prior DOI (v1)](https://doi.org/10.5281/zenodo.25733002). · [Fresh supporting Lean](kenyon-203/K203-InducedWedge-Lean.zip).
@@ -311,6 +313,8 @@ Reviewed regular continuous invertible orbitwise geodesic time-change obstructio
 
 Finite weighted exchange under explicit annular/wired boundary conventions, stationary line-mark cylinder identity and proposed nonlocal Borel coding preserve a line. Full sitewise geometric correspondence and full exchange/forest assembly remain unreviewed. Finite matching and column-exchange statements, not universal sitewise correspondence.
 
+Reviewed exact unmatched covariance interval for one horizontal flagged 6/4 pair; all 420 nearby square-tree displacements and all distant ones rigorously excluded by integer path coefficients/geometric tails. No coupling can preserve even these two marks under any deterministic site assignment, including non-equivariant or noninjective assignments. General configuration-dependent weighted correspondence remains open. [Scoped supplement](kenyon-024/Unmatched_Covariance/K024_unmatched_covariance_obstruction.md). Original Lean package unchanged.
+
 ## K081
 
 **Toric periods, dimer lattices and the index of the boundary normals.** [Source](https://arxiv.org/pdf/1107.5588v2#page=15) · [Revised paper](kenyon-081/kenyon-081.pdf) · [Lean](kenyon-081/Kenyon081.zip) · [Current DOI (v3)](https://doi.org/10.5281/zenodo.25830764) · [Prior DOI](https://doi.org/10.5281/zenodo.25829811) · [Prior DOI](https://doi.org/10.5281/zenodo.25732296).
@@ -367,6 +371,8 @@ Independently reviewed full fixed-endpoint Brownian excursion and sharp killed t
 
 Reviewed full functional fixed-boundary cadlag J1 contour and partition limits for every centered critical stable-domain alpha in (1,2), with explicit marked Vervaat entrance law from credited BFR involution and verified kernel/endpoint bounds. Together with Gaussian domain covers all ordinary critical stable domains. Constructed strictly positive radius-one exactly critical infinite-variance weights with incompatible Brownian and stable excursion subsequences, no nonzero full-sequence scalar normalization. Fresh ten supporting algebraic declarations (boundary polynomial, divided difference, derivative/phase/CT identities) independently replayed Lean trust-zero/kernel, not analytic theorem. General noncritical and no-attraction classification remains open. [Scoped supplement](kenyon-147/Stable_Functional_Excursion_And_Irregular_Critical_Laws/K147_stable_fixed_boundary_functional_excursion.md). Original Lean package unchanged.
 
+Reviewed noncritical positive-drift regularly varying per-split law theorem: exactly two macroscopic face widths delta N, endpoint times and essentially vertical/horizontal jumps, deterministic interior contour (delta t,delta(1−t)). Irregular strictly positive radius-one noncritical law constructed with incompatible sublinear Brownian and deterministic linear-condensation subsequences. Five fresh supporting uniform split arithmetic Lean declarations pass trust-zero/kernel, not principal stochastic proof. General arbitrary exceptional-law classification remains open. [Scoped supplement](kenyon-147/Noncritical_Regular_And_Irregular_Condensation/K147_positive_drift_regular_two_giant_faces.md). Original Lean package unchanged.
+
 ## K181
 
 **Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Current DOI (v2)](https://doi.org/10.5281/zenodo.25829912) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
@@ -376,6 +382,8 @@ Independently reviewed expanded parameter theory for Kenyon–Wilson pre-Lemma 1
 Internally reviewed full arithmetic alias error cluster formula in the nonsingular near-critical subcritical q comparable n^{1/3}, compact B<0, bounded alpha window. Every trajectory has a nonvanishing simultaneous fixed-derivative error; uniform finite-order bound. Other activities and detuning regimes remain distinct. [Scoped supplement](kenyon-181/Cube_Root_Lattice_Endpoint/K181_CUBEROOT_LATTICE_ENDPOINT.md). Original Lean package unchanged.
 
 Reviewed explicit necessary-and-sufficient signed entropy/polylog alias criterion for every subcritical 0<A<=1, even superpolynomial activity approach, any polynomial q and detuning, all fixed nonsingular derivatives and source-allowed singular logarithm. Unique near-critical ray gives sharp scalar all-order conditions and concrete high-derivative failures even q=1. Reviewed explicit all-fixed-order Gaussian-polynomial Fourier alias criterion for every compact supercritical 1<=A<=Amax, polynomial q and arbitrary detuning with a sparse exact radial-band correction. Together covers bounded positive activity, polynomial q. Unbounded activity and superpolynomial denominator classification remain unresolved. [Scoped supplement](kenyon-181/All_Subcritical_Alias_Classification/K181_all_orders_unique_ray.md). Original Lean package unchanged.
+
+Reviewed unrestricted moving-parameter finite circular-convolution approximation with explicit radial separation, boundedly many exact near factors, adaptive truncations and uniform additive error; all positive activity and denominator scales with source-allowed derivatives. Gives computational equivalence test, not efficient scalar growth-rate classification of arbitrary trajectories. Prior analytic compact-activity sharp criteria remain strongest explanatory results. [Scoped supplement](kenyon-181/Unrestricted_Circular_Alias_Criterion/K181_unrestricted_circular_alias_criterion.md). Original Lean package unchanged.
 
 ## K191
 
@@ -450,6 +458,8 @@ New marked-path Bessel exponential Euclidean tail at 7n/12 and three-step turn t
 Internally reviewed sharp deterministic planar diameter packing constant, strict tree-contact realizations with positive angular neighborhoods, and exact excluded-area convolution identity. This does not establish the expected random tree or Euclidean diameter exponent. [Scoped supplement](kenyon-064/Geometric_Packing_And_Excluded_Area/K064_geometric_packing_sharpness_and_excluded_area.md). Original Lean package unchanged.
 
 Reviewed exact all-radius marked-pair distance law by the credited arbitrary-length angular-volume theorem, including all positive radial moments. A separate reviewed conditional theorem excludes a full-sequence square-root occupation limit with compact positive-density support of finite expected perimeter (including convex support) and bounded E[D_n]/sqrt(n), using rotation-averaged Fourier convolution control and boundary strip geometry. Actual diameter exponent and other possible diffusive limits remain open. [Scoped supplement](kenyon-064/Pair_Distance_And_Diffusive_Obstruction/K064_review_and_compact_convex_limit_obstruction.md). Original Lean package unchanged.
+
+Reviewed exact lacunary stripe-island bounded density example defeating unrestricted geometric o(r²) no-overlap estimate for arbitrary occupation supports. This is a barrier to removing the finite-perimeter condition, not an example of an actual polymer limit or a diameter theorem. [Scoped supplement](kenyon-064/Irregular_Stripe_Geometry_Barrier/K064_stripe_island_obstruction.md). Original Lean package unchanged.
 
 ## K115
 
