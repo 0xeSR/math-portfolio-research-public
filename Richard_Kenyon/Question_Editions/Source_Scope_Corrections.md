@@ -38,6 +38,8 @@ Directed-landscape convergence criteria and restricted thresholds, sparse reward
 
 Obstructions to particular common planar conformal charts and an incidence construction; the broader undefined discrete-geometry outlook is not resolved. Supporting algebraic and geometric identities for specified obstruction examples, not unrestricted outlook.
 
+New independently internally reviewed obstruction for every fixed Euclidean dimension d to a common scalar power-law distance chart with arbitrary pointwise normalizations; d+5 sites suffice via Ptolemy and strict negative type. General non-Euclidean or infinite-dimensional geometry and undefined broad source remain open. [Reviewed supplement](kenyon-221/Finite_Dimensional_Chart_Obstruction/K221_any_finite_dimension_chart_obstruction.md).
+
 ## K222
 
 **Higher-rank dimer limits and W-algebra current insertions.** [Original question](https://www.ipam.ucla.edu/wp-content/uploads/2024/07/White-Paper-for-IPAM-Spring-GSI2024.pdf#page=21) · [Revised PDF](kenyon-222/kenyon-222.pdf) · [Lean package](kenyon-222/Kenyon222.zip) · [Original v1 DOI](https://doi.org/10.5281/zenodo.25733121).
@@ -190,6 +192,8 @@ The revised 18-page manuscript supplies a full candidate proof of Kenyon–Radin
 
 Sharp optima for stated two-move menu and prefactor conventions; wider transverse-strip limiting envelope and strict lower-bound result. Does not optimize arbitrary multiactive rectangles or non-strip square placement; exact broader strip numerical optimum remains unresolved. Checked finite algebra and supporting inequalities for stated moves and strips; no universal optimization theorem.
 
+Independently internally reviewed all-shape finite-prefix electrical conductance approximation with arbitrary connected or disconnected residuals, leading to badly approximable-input overall geometric-decrease lower bound λ≥S^(-2)≈0.299873 using K021 written bound. This is not the golden-rate unrestricted theorem or exact optimum; conditional conductance-count approach remains unproved. [Reviewed supplement](kenyon-023/Arbitrary_Prefix_Conductance/K023_ARBITRARY_PREFIX_PRESSURE.md).
+
 ## K203
 
 **Extremal blue facets in a quadratic five-vertex example.** [Source](https://arxiv.org/pdf/1812.11934v3#page=29) · [Revised paper](kenyon-203/kenyon-203.pdf) · [Lean](kenyon-203/Kenyon203.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25733002).
@@ -286,6 +290,8 @@ The claimed glued independent Catalan polygon triangulation diameter exponent is
 
 Source 1511.04068v2 Remark 1 contains distinct finite-second-moment and broad exceptional-regime characterization questions. The finite-second-moment Brownian excursion result, Brownian versus non-Brownian dichotomy, empirical frequencies and escaped degree were independently structurally reviewed without concrete defect; finer scaling limits and law-by-law characterization in exceptional regimes remain open. Both clauses share this catalog entry. The archive supports the specified renewal and finite inequalities, but the conditioned excursion convergence, escape analysis and exceptional-map characterization are written arguments, not end-to-end Lean.
 
+New independently reviewed written theorem for a_k=(k!)^κ for every κ>0: two giant faces and interior contour law; κ>1/2 exact two-face concentration with first-order failure 2^κ N^(1−2κ), κ=1/2 Poisson(√2) excess digons, κ<1/2 exact LLN for excess faces and log-normalizer, almost all excess faces digons. Two exact enumerations support combinatorial inequalities. Arbitrary-weight macro classification remains open. [Reviewed supplement](kenyon-147/Factorial_Face_Weights/K147_factorial_two_giant_faces.md).
+
 ## K181
 
 **Sharp uniform windows for critical resonance.** [Source](https://arxiv.org/pdf/math/0111199v4#page=12) · [Revised paper](kenyon-181/kenyon-181.pdf) · [Lean](kenyon-181/Kenyon181.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732887).
@@ -314,7 +320,9 @@ Kenyon–Pemantle 1404.1354v2 p2 deliberately asks in what sense local identitie
 
 **Gibbs laws, torus limits and coexistence in the periodic five-vertex model.** [Source](https://arxiv.org/pdf/2101.04195v3#page=4) · [Revised paper](kenyon-148/kenyon-148.pdf) · [Lean](kenyon-148/Kenyon148.zip) · [Prior DOI](https://doi.org/10.5281/zenodo.25732736).
 
-Kenyon–Prause arXiv:2101.04195v3 §§2.1–2.2 asks existence, uniqueness and selection across fixed-winding/field ensembles. Independently checked Part I concrete answers include coordinate-side nonuniqueness, explicit smooth-field nonuniqueness, positive-diagonal equal mixture, approach to full occupancy and distinct full/one-vacancy limits above one, including a floor-sector nonconvergence counterexample. Parts II–VI retain proposed liquid/coexistence classification proofs; the largest-past gate strictness and determinant-response-entropy chain have not received complete independent review. Individual gate, finite comparison and algebraic supporting statements are verified. Long-range Gibbs uniqueness, contour selection and ensemble limit theorems are written candidate arguments, rather than end-to-end Lean.
+Kenyon–Prause arXiv:2101.04195v3 §§2.1–2.2 asks existence, uniqueness and selection across fixed-winding/field ensembles. Independently checked Part I concrete answers include coordinate-side nonuniqueness, explicit smooth-field nonuniqueness, positive-diagonal equal mixture, approach to full occupancy and distinct full/one-vacancy limits above one, including a floor-sector nonconvergence counterexample. Parts II–VI have since received substantive separate internal written review, including the full open pure-liquid chain. Individual gate, finite comparison and algebraic supporting statements are verified. Long-range Gibbs uniqueness, contour selection and ensemble limit theorems are written candidate arguments, rather than end-to-end Lean.
+
+All Parts I–VI have now received separate internal written review, including entire open below-one pure-liquid marked-contour, conditional-gate and deterministic-response/spectral uniqueness chain, above-one and curved-boundary pure phases, fixed-sector coexistence selection, boundary fields, nonselection examples and association/variance. The scope summary records a reflected-saddle chart conjugation erratum and exact remaining scalar zero-field mixture reduction. Principal pure-phase conjecture has an internally reviewed written candidate, but array-by-array zero-field scalar weak cluster classification in the broader original question remains unresolved. Existing Lean covers supporting statements, not the full infinite-volume theorem; no external endorsement or novelty claim. [Reviewed supplement](kenyon-148/Periodic_Gibbs_And_Mixture_Reviews/K148_scope_summary.md).
 
 ## K001
 
